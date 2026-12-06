@@ -1,0 +1,1123 @@
+{
+  "schema_version": 2,
+  "purpose": "offline installer UI/resource recovery for original CatHorizon implementation",
+  "method": {
+    "kind": "original read-only Python PE resource parser and offset-checked byte-span recovery",
+    "target_executed": false,
+    "extracted_code_executed": false,
+    "network_or_endpoint_access": false,
+    "opaque_payload_extracted_or_decrypted": false,
+    "software_installed": false,
+    "source_modified": false
+  },
+  "source": {
+    "path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite-V5-Setup.exe",
+    "name": "GambiarraInfinite-V5-Setup.exe",
+    "size": 345701668,
+    "sha256": "e498513d726806d52ae504926980cc7c925061a83514b64fa48eb3444b15bb6b",
+    "version_metadata": {
+      "ProductName": "GambiarraInfinite",
+      "ProductVersion": "5.0.0",
+      "FileVersion": "5.0.0.0",
+      "CompanyName": "GambiarraInfinite",
+      "FileDescription": "GambiarraInfinite Setup"
+    },
+    "v5_relationship": "This is the provided GambiarraInfinite-V5-Setup.exe. The public source/installer/LarpCode-Setup.iss is an older, distinct Inno Setup script and is not evidence of how this V5 Rust installer was built."
+  },
+  "pe": {
+    "pe_offset": 128,
+    "pe_machine": "0x8664",
+    "pe_timestamp_unix": 1796222608,
+    "pe32_plus": true,
+    "image_base": "0x140000000",
+    "sections": [
+      {
+        "name": ".text",
+        "rva": 4096,
+        "virtual_size": 873344,
+        "raw_size": 873472,
+        "raw_offset": 1024
+      },
+      {
+        "name": ".data",
+        "rva": 880640,
+        "virtual_size": 6000,
+        "raw_size": 6144,
+        "raw_offset": 874496
+      },
+      {
+        "name": ".rdata",
+        "rva": 888832,
+        "virtual_size": 467632,
+        "raw_size": 467968,
+        "raw_offset": 880640
+      },
+      {
+        "name": ".eh_fram",
+        "rva": 1359872,
+        "virtual_size": 4,
+        "raw_size": 512,
+        "raw_offset": 1348608
+      },
+      {
+        "name": ".pdata",
+        "rva": 1363968,
+        "virtual_size": 19248,
+        "raw_size": 19456,
+        "raw_offset": 1349120
+      },
+      {
+        "name": ".xdata",
+        "rva": 1384448,
+        "virtual_size": 33264,
+        "raw_size": 33280,
+        "raw_offset": 1368576
+      },
+      {
+        "name": ".bss",
+        "rva": 1421312,
+        "virtual_size": 9248,
+        "raw_size": 0,
+        "raw_offset": 0
+      },
+      {
+        "name": ".idata",
+        "rva": 1433600,
+        "virtual_size": 11212,
+        "raw_size": 11264,
+        "raw_offset": 1401856
+      },
+      {
+        "name": ".tls",
+        "rva": 1445888,
+        "virtual_size": 16,
+        "raw_size": 512,
+        "raw_offset": 1413120
+      },
+      {
+        "name": ".rsrc",
+        "rva": 1449984,
+        "virtual_size": 71368,
+        "raw_size": 71368,
+        "raw_offset": 1413632
+      },
+      {
+        "name": ".reloc",
+        "rva": 1523712,
+        "virtual_size": 4196,
+        "raw_size": 4608,
+        "raw_offset": 1485312
+      }
+    ],
+    "overlay_offset": 1489920,
+    "security_directory_offset": 0,
+    "security_directory_size": 0,
+    "manifest": {
+      "resource_type": 24,
+      "resource_id": 1,
+      "language": 1033,
+      "file_offset": 1484384,
+      "size": 599
+    }
+  },
+  "installer_identification": {
+    "observed": "Native x64 PE; Rust artifacts and native installer source path; Tao 0.31.1, Wry 0.48.1, WebView2.",
+    "not_found_in_whole_file_search": [
+      "Inno Setup",
+      "Nullsoft"
+    ],
+    "NSIS_string_at": "0x34762a9 in opaque overlay; not sufficient to identify NSIS",
+    "conclusion": "Custom Rust/Wry/WebView2 installer, not identified as Inno or NSIS"
+  },
+  "resources": {
+    "entries": [
+      {
+        "path": [
+          3,
+          1,
+          1033
+        ],
+        "rva": 1450576,
+        "file_offset": 1414224,
+        "size": 900,
+        "codepage": 0,
+        "sha256": "fe9f9dca4fca788f0cf21f330550996794ac035d56b5e57099d2be3ea1df0a0f"
+      },
+      {
+        "path": [
+          3,
+          2,
+          1033
+        ],
+        "rva": 1451480,
+        "file_offset": 1415128,
+        "size": 1563,
+        "codepage": 0,
+        "sha256": "27613467d9d576928cc75164fb0ba747aec011ac5c9c61abfd7068d67609ebb9"
+      },
+      {
+        "path": [
+          3,
+          3,
+          1033
+        ],
+        "rva": 1453048,
+        "file_offset": 1416696,
+        "size": 2345,
+        "codepage": 0,
+        "sha256": "b93d95b940ae0f8febd4a13cc4b418db0a4d2871a6f535395a0b786a5b172d4d"
+      },
+      {
+        "path": [
+          3,
+          4,
+          1033
+        ],
+        "rva": 1455400,
+        "file_offset": 1419048,
+        "size": 4055,
+        "codepage": 0,
+        "sha256": "7f0f51b75f037678825f8153bbad511b97335e0292ecc313266153f079013f91"
+      },
+      {
+        "path": [
+          3,
+          5,
+          1033
+        ],
+        "rva": 1459456,
+        "file_offset": 1423104,
+        "size": 6024,
+        "codepage": 0,
+        "sha256": "9f1423d0e6a0c329823586576f570f6fdc5a8fda17f883f3cd16d3a1f2d0f357"
+      },
+      {
+        "path": [
+          3,
+          6,
+          1033
+        ],
+        "rva": 1465480,
+        "file_offset": 1429128,
+        "size": 15710,
+        "codepage": 0,
+        "sha256": "dda3f2b92a4ce9abe1ff24586e51e1097533871247f8c106124135057908a45c"
+      },
+      {
+        "path": [
+          3,
+          7,
+          1033
+        ],
+        "rva": 1481192,
+        "file_offset": 1444840,
+        "size": 38701,
+        "codepage": 0,
+        "sha256": "8d705095c55eb66e863e10660d58177a1da04281e8944ec440a5151f4fed4de6"
+      },
+      {
+        "path": [
+          14,
+          1,
+          1033
+        ],
+        "rva": 1519896,
+        "file_offset": 1483544,
+        "size": 104,
+        "codepage": 0,
+        "sha256": "f47ff9946d0eeeb74dcb0f5ad549e5d6c341d1779b7c07895c5156c85248056c"
+      },
+      {
+        "path": [
+          16,
+          1,
+          1033
+        ],
+        "rva": 1520000,
+        "file_offset": 1483648,
+        "size": 732,
+        "codepage": 0,
+        "sha256": "bf86ef966fdd4c6b4d7fb0c0e216e32e8b61e8052de345acc5669cc973ac6633"
+      },
+      {
+        "path": [
+          24,
+          1,
+          1033
+        ],
+        "rva": 1520736,
+        "file_offset": 1484384,
+        "size": 599,
+        "codepage": 0,
+        "sha256": "c49e12b411ba820555aa7d693881fb66907e32f8e0c27c0908955f12f24f1254"
+      }
+    ],
+    "manifest": {
+      "resource_type": 24,
+      "resource_id": 1,
+      "language": 1033,
+      "file_offset": 1484384,
+      "size": 599
+    },
+    "manifest_sha256": "c49e12b411ba820555aa7d693881fb66907e32f8e0c27c0908955f12f24f1254",
+    "png_images_in_pe": [
+      {
+        "file_offset": 904699,
+        "size": 110555,
+        "sha256": "ce35477327b84f564523d83ea25a39a03a9feb7c1ff4b52da4d6b7b077c37fc5",
+        "width": 512,
+        "height": 512,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "resource_entry": null
+      },
+      {
+        "file_offset": 1414224,
+        "size": 900,
+        "sha256": "fe9f9dca4fca788f0cf21f330550996794ac035d56b5e57099d2be3ea1df0a0f",
+        "width": 16,
+        "height": 16,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "resource_entry": [
+          3,
+          1,
+          1033
+        ]
+      },
+      {
+        "file_offset": 1415128,
+        "size": 1563,
+        "sha256": "27613467d9d576928cc75164fb0ba747aec011ac5c9c61abfd7068d67609ebb9",
+        "width": 24,
+        "height": 24,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "resource_entry": [
+          3,
+          2,
+          1033
+        ]
+      },
+      {
+        "file_offset": 1416696,
+        "size": 2345,
+        "sha256": "b93d95b940ae0f8febd4a13cc4b418db0a4d2871a6f535395a0b786a5b172d4d",
+        "width": 32,
+        "height": 32,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "resource_entry": [
+          3,
+          3,
+          1033
+        ]
+      },
+      {
+        "file_offset": 1419048,
+        "size": 4055,
+        "sha256": "7f0f51b75f037678825f8153bbad511b97335e0292ecc313266153f079013f91",
+        "width": 48,
+        "height": 48,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "resource_entry": [
+          3,
+          4,
+          1033
+        ]
+      },
+      {
+        "file_offset": 1423104,
+        "size": 6024,
+        "sha256": "9f1423d0e6a0c329823586576f570f6fdc5a8fda17f883f3cd16d3a1f2d0f357",
+        "width": 64,
+        "height": 64,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "resource_entry": [
+          3,
+          5,
+          1033
+        ]
+      },
+      {
+        "file_offset": 1429128,
+        "size": 15710,
+        "sha256": "dda3f2b92a4ce9abe1ff24586e51e1097533871247f8c106124135057908a45c",
+        "width": 128,
+        "height": 128,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "resource_entry": [
+          3,
+          6,
+          1033
+        ]
+      },
+      {
+        "file_offset": 1444840,
+        "size": 38701,
+        "sha256": "8d705095c55eb66e863e10660d58177a1da04281e8944ec440a5151f4fed4de6",
+        "width": 256,
+        "height": 256,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "resource_entry": [
+          3,
+          7,
+          1033
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "resource": {
+          "path": [
+            3,
+            1,
+            1033
+          ],
+          "rva": 1450576,
+          "file_offset": 1414224,
+          "size": 900,
+          "codepage": 0,
+          "sha256": "fe9f9dca4fca788f0cf21f330550996794ac035d56b5e57099d2be3ea1df0a0f"
+        },
+        "output": "recovered/installer/icon-16.png",
+        "format": "PNG bytes, extracted unchanged from RT_ICON resource",
+        "dimensions": [
+          16,
+          16
+        ]
+      },
+      {
+        "resource": {
+          "path": [
+            3,
+            2,
+            1033
+          ],
+          "rva": 1451480,
+          "file_offset": 1415128,
+          "size": 1563,
+          "codepage": 0,
+          "sha256": "27613467d9d576928cc75164fb0ba747aec011ac5c9c61abfd7068d67609ebb9"
+        },
+        "output": "recovered/installer/icon-24.png",
+        "format": "PNG bytes, extracted unchanged from RT_ICON resource",
+        "dimensions": [
+          24,
+          24
+        ]
+      },
+      {
+        "resource": {
+          "path": [
+            3,
+            3,
+            1033
+          ],
+          "rva": 1453048,
+          "file_offset": 1416696,
+          "size": 2345,
+          "codepage": 0,
+          "sha256": "b93d95b940ae0f8febd4a13cc4b418db0a4d2871a6f535395a0b786a5b172d4d"
+        },
+        "output": "recovered/installer/icon-32.png",
+        "format": "PNG bytes, extracted unchanged from RT_ICON resource",
+        "dimensions": [
+          32,
+          32
+        ]
+      },
+      {
+        "resource": {
+          "path": [
+            3,
+            4,
+            1033
+          ],
+          "rva": 1455400,
+          "file_offset": 1419048,
+          "size": 4055,
+          "codepage": 0,
+          "sha256": "7f0f51b75f037678825f8153bbad511b97335e0292ecc313266153f079013f91"
+        },
+        "output": "recovered/installer/icon-48.png",
+        "format": "PNG bytes, extracted unchanged from RT_ICON resource",
+        "dimensions": [
+          48,
+          48
+        ]
+      },
+      {
+        "resource": {
+          "path": [
+            3,
+            5,
+            1033
+          ],
+          "rva": 1459456,
+          "file_offset": 1423104,
+          "size": 6024,
+          "codepage": 0,
+          "sha256": "9f1423d0e6a0c329823586576f570f6fdc5a8fda17f883f3cd16d3a1f2d0f357"
+        },
+        "output": "recovered/installer/icon-64.png",
+        "format": "PNG bytes, extracted unchanged from RT_ICON resource",
+        "dimensions": [
+          64,
+          64
+        ]
+      },
+      {
+        "resource": {
+          "path": [
+            3,
+            6,
+            1033
+          ],
+          "rva": 1465480,
+          "file_offset": 1429128,
+          "size": 15710,
+          "codepage": 0,
+          "sha256": "dda3f2b92a4ce9abe1ff24586e51e1097533871247f8c106124135057908a45c"
+        },
+        "output": "recovered/installer/icon-128.png",
+        "format": "PNG bytes, extracted unchanged from RT_ICON resource",
+        "dimensions": [
+          128,
+          128
+        ]
+      },
+      {
+        "resource": {
+          "path": [
+            3,
+            7,
+            1033
+          ],
+          "rva": 1481192,
+          "file_offset": 1444840,
+          "size": 38701,
+          "codepage": 0,
+          "sha256": "8d705095c55eb66e863e10660d58177a1da04281e8944ec440a5151f4fed4de6"
+        },
+        "output": "recovered/installer/icon-256.png",
+        "format": "PNG bytes, extracted unchanged from RT_ICON resource",
+        "dimensions": [
+          256,
+          256
+        ]
+      }
+    ],
+    "standalone_logo": {
+      "file_offset": 904699,
+      "size": 110555,
+      "sha256": "ce35477327b84f564523d83ea25a39a03a9feb7c1ff4b52da4d6b7b077c37fc5",
+      "format": "512x512 RGBA PNG in PE .rdata, before the opaque overlay",
+      "output": "recovered/installer/logo.png"
+    },
+    "ico": {
+      "output": "recovered/installer/installer.ico",
+      "provenance": "ICO directory rebuilt from unchanged RT_GROUP_ICON fields and unchanged RT_ICON PNGs; not a contiguous source byte span."
+    },
+    "ipc_bridge": {
+      "file_offset": 902416,
+      "size": 122,
+      "sha256": "4356f2e75661dd62f7231d47d20dc4011d87b0b3edc3b5768d89729f75a491fa",
+      "output": "recovered/installer/ipc_bridge.js"
+    }
+  },
+  "template": {
+    "start_file_offset": 1015276,
+    "end_file_offset_exclusive": 1037926,
+    "file_size": 22650,
+    "raw_file_sha256": "da13ef0350904d227df3f3b0f6777492fa0c3fef44c63279fa3dfaee50714531",
+    "raw_template_output": "recovered/installer/template.raw.bin",
+    "format_stream_output": "recovered/installer/template.format.bin",
+    "format_stream_file_offset": 1015273,
+    "format_stream_size": 22654,
+    "literal_segments": [
+      {
+        "file_offset": 1015276,
+        "size": 11409,
+        "sha256": "1d37e0011c67c693a2ef94dd11727ccfbef10ef37aaff8f9e6bd066f01b92a01"
+      },
+      {
+        "file_offset": 1026689,
+        "size": 595,
+        "sha256": "0896fb794618e8679e2f76ede04d6deb9834f381b055962e37423db633cca6c2"
+      },
+      {
+        "file_offset": 1027290,
+        "size": 1893,
+        "sha256": "3978d33f0de6ed5c8ae6f3149c04d86e4cfd492229a2eafbfb3772605cbf4865"
+      },
+      {
+        "file_offset": 1029185,
+        "size": 2,
+        "sha256": "ab2cd774889293a061562883ef36019d203ac809e3562e4571907e991a8e6171"
+      },
+      {
+        "file_offset": 1029193,
+        "size": 1093,
+        "sha256": "72e703bd40970b5a6da572f411f2c7c33de40eff2b93a2b2458abb666688c35b"
+      },
+      {
+        "file_offset": 1030290,
+        "size": 7636,
+        "sha256": "a770ae4fb2783b36e2a28e9e2d27d228801010513aa59e6a28c6a5bdc43c09b1"
+      }
+    ],
+    "html_wrapper_reconstructed_from_unique_markers": true,
+    "wrapper_known_limitation": "The recovered substring is embedded inside Rust formatter metadata; raw bytes preserve formatting placeholders and are intentionally not presented as usable HTML."
+  },
+  "transformation": {
+    "output": "native/installer/ui/index.html",
+    "rendering_claim": "All native HTML literal segments are preserved except six scoped product-text replacements. CSS is byte-identical; JavaScript differs only in the recovered path initializer. No visual execution or parity claim.",
+    "substitutions": [
+      {
+        "name": "logo_base64",
+        "argument_index": 0,
+        "raw_relative_offsets": [
+          11409
+        ],
+        "raw_file_offsets": [
+          1026685
+        ],
+        "raw_file_offset_hex": "0xfaa7d",
+        "before_hex": "c0805302",
+        "before_sha256": "ebf9e47b1b8cfa294a84885491b3088ab39e6e7ed6507863d38e0142851a9037",
+        "after_size": 147408,
+        "after_sha256": "0bd2a32de0b8e933c2c7b58d5fabe0eef4ccb1b77fb1a8d5a9de8ccb7b92a86a",
+        "after_value": "base64 of unchanged recovered/installer/logo.png",
+        "next_literal_size": 595,
+        "evidence": "Native argument 0: PNG bytes at 0xDCDFB, length 0x1AFDB, base64 encoding call at RVA 0x24180."
+      },
+      {
+        "name": "logo_base64",
+        "argument_index": 0,
+        "raw_relative_offsets": [
+          12008
+        ],
+        "raw_file_offsets": [
+          1027284
+        ],
+        "raw_file_offset_hex": "0xfacd4",
+        "before_hex": "c80000806507",
+        "before_sha256": "08b5f144c04c18785ef8ce1f10e94363d8c3cf8d1d216522c11d6eaa39134d86",
+        "after_size": 147408,
+        "after_sha256": "0bd2a32de0b8e933c2c7b58d5fabe0eef4ccb1b77fb1a8d5a9de8ccb7b92a86a",
+        "after_value": "base64 of unchanged recovered/installer/logo.png",
+        "next_literal_size": 1893,
+        "evidence": "Native argument 0: PNG bytes at 0xDCDFB, length 0x1AFDB, base64 encoding call at RVA 0x24180."
+      },
+      {
+        "name": "install_dir_html_attribute",
+        "argument_index": 1,
+        "raw_relative_offsets": [
+          13907
+        ],
+        "raw_file_offsets": [
+          1029183
+        ],
+        "raw_file_offset_hex": "0xfb43f",
+        "before_hex": "c002",
+        "before_sha256": "3c2477780e503e2afdd03d63f6625e3d0670430a9b6ab505a8aa152ca6a603ab",
+        "after_size": 13,
+        "after_sha256": "5fccb59510dab7c10c195d30d1fdd26916576366b0956fc1cc9d1edc2e775b21",
+        "after_value": "%INSTALL_DIR%",
+        "next_literal_size": 2,
+        "evidence": "Native argument 1: chained replacements for &, <, >, double quote at RVA 0x2430A-0x243E9; used for title and text."
+      },
+      {
+        "name": "install_dir_html_text",
+        "argument_index": 1,
+        "raw_relative_offsets": [
+          13911
+        ],
+        "raw_file_offsets": [
+          1029187
+        ],
+        "raw_file_offset_hex": "0xfb443",
+        "before_hex": "c80100804504",
+        "before_sha256": "93dac9fbd681821f5bbebe64a2aa45a8b039a7b27ab4e3939833487e5d3032c1",
+        "after_size": 13,
+        "after_sha256": "5fccb59510dab7c10c195d30d1fdd26916576366b0956fc1cc9d1edc2e775b21",
+        "after_value": "%INSTALL_DIR%",
+        "next_literal_size": 1093,
+        "evidence": "Native argument 1: chained replacements for &, <, >, double quote at RVA 0x2430A-0x243E9; used for title and text."
+      },
+      {
+        "name": "install_dir_json",
+        "argument_index": 2,
+        "raw_relative_offsets": [
+          15010
+        ],
+        "raw_file_offsets": [
+          1030286
+        ],
+        "raw_file_offset_hex": "0xfb88e",
+        "before_hex": "c080d41d",
+        "before_sha256": "8a093815c2731485a31783098b07ff9f1d1d5bbcfacad831f514b566453b98fb",
+        "after_size": 15,
+        "after_sha256": "1000116cbd4585f3c93d89710d85d74da4960b52abf19eafda22ad0d4cd3149c",
+        "after_value": "\"%INSTALL_DIR%\"",
+        "next_literal_size": 7636,
+        "evidence": "Native argument 2: quoted JSON string serializer called at RVA 0x244A9; serializer at RVA 0x339E0 writes quotes and escapes."
+      }
+    ],
+    "product_rename": [
+      {
+        "before": "<title>GambiarraInfinite V5</title>",
+        "after": "<title>CatHorizon V5</title>",
+        "count": 1,
+        "raw_file_offset": 1015415,
+        "scope": "visible HTML title, text, or image alt attribute"
+      },
+      {
+        "before": "<span>GambiarraInfinite V5</span>",
+        "after": "<span>CatHorizon V5</span>",
+        "count": 1,
+        "raw_file_offset": 1026709,
+        "scope": "visible HTML title, text, or image alt attribute"
+      },
+      {
+        "before": "alt=\"GambiarraInfinite V5\"",
+        "after": "alt=\"CatHorizon V5\"",
+        "count": 1,
+        "raw_file_offset": 1027292,
+        "scope": "visible HTML title, text, or image alt attribute"
+      },
+      {
+        "before": "<div class=\"hero-title\">GambiarraInfinite</div>",
+        "after": "<div class=\"hero-title\">CatHorizon</div>",
+        "count": 1,
+        "raw_file_offset": 1027345,
+        "scope": "visible HTML title, text, or image alt attribute"
+      },
+      {
+        "before": ">Abrir GambiarraInfinite</button>",
+        "after": ">Abrir CatHorizon</button>",
+        "count": 1,
+        "raw_file_offset": 1030163,
+        "scope": "visible HTML title, text, or image alt attribute"
+      },
+      {
+        "before": ">Abrir rapidamente digitando gambiarra</span>",
+        "after": ">Abrir rapidamente digitando cathorizon</span>",
+        "count": 1,
+        "raw_file_offset": 1028749,
+        "scope": "visible HTML title, text, or image alt attribute"
+      }
+    ],
+    "version": {
+      "before": "V5",
+      "after": "V5",
+      "scope": "Version token remains unchanged; recovered VersionInfo is 5.0.0."
+    },
+    "preserved_controls": [
+      {
+        "id": "optNet",
+        "label": "Conexão otimizada",
+        "default_checked": true,
+        "behavior": "kept visible in original options state; value supplies install_warp, connect_warp, and enable_tor_auto"
+      },
+      {
+        "id": "optDesktop",
+        "label": "Atalhos no Windows",
+        "default_checked": true,
+        "behavior": "value supplies desktop_shortcut"
+      },
+      {
+        "id": "optPath",
+        "label": "Comando no Terminal",
+        "default_checked": true,
+        "behavior": "value supplies add_path"
+      }
+    ],
+    "options_panel_transition": "Original behavior preserved: optNet is visible and checked in options; starting installation replaces the complete options panel with progress. No feature or checkbox is removed or selectively hidden.",
+    "checks": {
+      "css_byte_identical": true,
+      "javascript_identical_except_path_initializer": true,
+      "unresolved_formatter_segments": [],
+      "target_or_extracted_scripts_executed": false
+    },
+    "install_destination": {
+      "source": "CatHorizon V5 installer selectedInstallDir Rust formatting placeholder; standalone original HTML default unavailable.",
+      "output": "%INSTALL_DIR% runtime placeholder",
+      "evidence": "installed path displayed by JS __onDirPicked; startInstall submits selectedInstallDir in install_dir; native code initializes selected path and accepts pick_dir.",
+      "integration": "Main resolves %LOCALAPPDATA%\\Programs\\CatHorizon and fills the runtime token before loading the page.",
+      "escaping": "First replace the complete JavaScript literal \"%INSTALL_DIR%\" with JSON serialization of the resolved path; then replace the remaining HTML tokens with &, <, >, double quote escaped in that order.",
+      "limitations": "The HTML does not resolve environment variables; it requires the host-provided install path."
+    },
+    "product_ui_rename": "Only the six listed visible HTML/title/alt spans were renamed; no IPC identifiers were renamed.",
+    "source_object_bytes_sha256": "da13ef0350904d227df3f3b0f6777492fa0c3fef44c63279fa3dfaee50714531",
+    "derived_html_sha256": "871317301208ed474348b929c9bc60c94e21421eb3b0b68d698356cf025ef435",
+    "derived_html_size": 317451
+  },
+  "native_reconstruction_evidence": [
+    {
+      "rva": "0x24169",
+      "end_rva_exclusive": "0x24185",
+      "file_offset": 144745,
+      "size": 28,
+      "sha256": "880b43d33cf9fd0c4613e8dbd81e97ff489e28b2bee697a0f27d8bc08d79d92c",
+      "bytes_hex": "488d0d48ab0b00488d1584ac0b0041b8dbaf01004989c1e8db460100",
+      "static_observation": "PNG source pointer, 0x1AFDB byte length, base64 encoder call."
+    },
+    {
+      "rva": "0x2430a",
+      "end_rva_exclusive": "0x243e9",
+      "file_offset": 145162,
+      "size": 223,
+      "sha256": "6050990e7528bcdc4fecc3c2cf4ba69861a57ec84923b4addc6fa874cf60fba7",
+      "bytes_hex": "488d05c55a0d00488944242048c744242805000000488d8c24300100004889da4989e841b926000000e8f8e9fdff488b9424380100004c8b842440010000488d058c5a0d00488944242048c744242804000000488d8c24f80900004989d541b93c000000e8bde9fdff488b9424000a00004c8b8424080a0000488d05555a0d00488944242048c744242804000000488d8c24500800004989d641b93e000000e882e9fdff4c8ba424580800004c8b842460080000488d051e5a0d00488944242048c744242806000000488d8c24700700004c89e241b922000000e847e9fdff",
+      "static_observation": "Four chained HTML escapes: &, <, >, double quote."
+    },
+    {
+      "rva": "0x2447b",
+      "end_rva_exclusive": "0x244ae",
+      "file_offset": 145531,
+      "size": 51,
+      "sha256": "42dbbae44499515e1ec85a70c8ec503696ecd30b08866819d7d8f8100437b19f",
+      "bytes_hex": "48c784243001000080000000488984243801000048c784244001000000000000488d8c24300100004889da4989e8e832f50000",
+      "static_observation": "Native path string passed to serializer at RVA 0x339E0."
+    },
+    {
+      "rva": "0x339e0",
+      "end_rva_exclusive": "0x33a0f",
+      "file_offset": 208352,
+      "size": 47,
+      "sha256": "40e9c6f2ea62e69c2a9021192e12aa34fcb7af5bec15dd55ef1b7796422eabc0",
+      "bytes_hex": "4157415641554154565755534883ec284889ce488b79104839390f8406020000488b4608c604382248ffc748897e10",
+      "static_observation": "Serializer writes initial double quote; later branches emit JSON escape sequences."
+    },
+    {
+      "rva": "0x24591",
+      "end_rva_exclusive": "0x245fc",
+      "file_offset": 145809,
+      "size": 107,
+      "sha256": "e32aea4af247da0f475532ef4533c77bf9e0dfac9b77c3a55b6cc8542a4f34ef",
+      "bytes_hex": "488d8424600600004889842430010000488d05a80c01004889842438010000488d8c247007000048898c24400100004889842448010000488d8c24f809000048898c24500100004889842458010000488d1502580d00488d8c24580700004c8d842430010000e8c43c0100",
+      "static_observation": "Three argument pointers passed to native format stream at file offset 0xF7DE9."
+    }
+  ],
+  "window_size_static_candidate": {
+    "file_offset": 883808,
+    "bytes_hex": "0000000000808b400000000000108340",
+    "width": 880.0,
+    "height": 610.0,
+    "use_site_rva": "0x221C0",
+    "interpretation": "Likely initial logical window size from native construction; rendered size and DPI behavior were not observed."
+  },
+  "ui_message_contract": {
+    "evidence": "Exact sender strings and callback definitions in recovered template.raw.bin; native initialization bridge at file offset 0xDC510, extracted as ipc_bridge.js.",
+    "source_anchors": {
+      "function startInstall()": {
+        "raw_file_offset": 1036138,
+        "raw_file_offset_hex": "0xfcf6a"
+      },
+      "window.__onDirPicked =": {
+        "raw_file_offset": 1035714,
+        "raw_file_offset_hex": "0xfcdc2"
+      },
+      "window.__onProgress =": {
+        "raw_file_offset": 1036888,
+        "raw_file_offset_hex": "0xfd258"
+      },
+      "window.__onDone =": {
+        "raw_file_offset": 1037131,
+        "raw_file_offset_hex": "0xfd34b"
+      },
+      "window.__onError =": {
+        "raw_file_offset": 1037617,
+        "raw_file_offset_hex": "0xfd531"
+      }
+    },
+    "transport": {
+      "sender": "window.ipc.postMessage(string)",
+      "bridge": "Object.defineProperty(window, 'ipc', { value: Object.freeze({ postMessage: s=> window.chrome.webview.postMessage(s) }) });",
+      "initialization": "Host injects the extracted bridge before the page scripts; index.html deliberately has no simulated host or success handler."
+    },
+    "ui_to_native_ipc": [
+      {
+        "message": "drag",
+        "trigger": "mousedown on title bar unless event target is a button",
+        "arguments": "none"
+      },
+      {
+        "message": "minimize",
+        "trigger": "minimize button",
+        "arguments": "none"
+      },
+      {
+        "message": "close",
+        "trigger": "close button; cancel button; successful completion replaces cancel label with Fechar",
+        "arguments": "none"
+      },
+      {
+        "message": "pick_dir",
+        "trigger": "Alterar destination folder",
+        "arguments": "none"
+      },
+      {
+        "message": "launch",
+        "trigger": "post-install open-app button",
+        "arguments": "none"
+      },
+      {
+        "message": "JSON",
+        "trigger": "install button; serialized schema below",
+        "arguments": {
+          "cmd": {
+            "type": "string",
+            "value": "install"
+          },
+          "install_warp": {
+            "type": "boolean",
+            "source": "optNet.checked"
+          },
+          "connect_warp": {
+            "type": "boolean",
+            "source": "optNet.checked"
+          },
+          "enable_tor_auto": {
+            "type": "boolean",
+            "source": "optNet.checked"
+          },
+          "desktop_shortcut": {
+            "type": "boolean",
+            "source": "optDesktop.checked"
+          },
+          "add_path": {
+            "type": "boolean",
+            "source": "optPath.checked"
+          },
+          "install_dir": {
+            "type": "string",
+            "source": "selectedInstallDir; initialized by native before UI load; updated by __onDirPicked"
+          }
+        }
+      }
+    ],
+    "native_to_ui_callbacks": [
+      {
+        "callback": "window.__onDirPicked(newPath)",
+        "semantics": "non-empty path updates displayed destination and selectedInstallDir; null/empty ignored"
+      },
+      {
+        "callback": "window.__onProgress(pct, msg)",
+        "semantics": "display percent and progress text"
+      },
+      {
+        "callback": "window.__onDone()",
+        "semantics": "completion state; show launch button"
+      },
+      {
+        "callback": "window.__onError(err)",
+        "semantics": "display Erro: + err; re-enable cancel and install"
+      }
+    ],
+    "limitations": [
+      "Recovered web document does not identify the native implementation of drag, close, path picker, launch, or install commands.",
+      "Native callback payload types, percentage bounds, message ordering, cancellation semantics, error taxonomy, validation rules and filesystem effects are not fully recoverable from this UI template.",
+      "The WebView2 IPC transport evidence is native WebView2 API use plus the recovered window.chrome.webview.postMessage bridge; no target execution was performed."
+    ],
+    "caller_confirmed_backend_scope": {
+      "path": "native/installer/src",
+      "responsible_agent": "agent8 ses_db3fea718ffeT9vdmHHvYleqBf",
+      "preserved_optional_fields": [
+        "install_warp",
+        "connect_warp",
+        "enable_tor_auto"
+      ],
+      "msi_execution_gate": "Validate the MSI Authenticode signature before execution.",
+      "verification_status": "Caller-directed integration for separate backend work; no backend implementation or verification performed by this UI recovery task."
+    }
+  },
+  "installation_behavior_static_evidence": {
+    "default_destination": {
+      "value": "%LOCALAPPDATA%\\Programs\\GambiarraInfinite",
+      "evidence": "Rust helper x64 RVA 0x31f90; startInstall sends selectedInstallDir at HTML file offset 0xFD219.",
+      "fallback_literal": "C:\\GambiarraInfinite at PE file offset 0xFD717; exceptional branch semantics not confirmed."
+    },
+    "principal_install_flow": [
+      "stop named processes; additionally search process images under selected installation directory",
+      "remove *.old.* under selected directory and LarpCode\\integrity-cache-*.json under LOCALAPPDATA",
+      "wait 800 ms and test destination write permission using .gb-write-probe-*.tmp",
+      "extract and integrity-check private application package",
+      "write launcher gambiarra.cmd",
+      "create Start Menu GUI and CLI shortcuts; conditionally create Desktop shortcut",
+      "append selected shortcut directory to per-user PATH if add_path is true",
+      "register version 5.0.0 in HKCU uninstall registry key"
+    ],
+    "process_names_stopped": [
+      "GambiarraInfinite",
+      "electron",
+      "opencode-cli",
+      "whisper-server"
+    ],
+    "old_shortcuts_and_start_menu_entries_removed": [
+      "LarpCode.lnk",
+      "GambiarraCode.lnk",
+      "GambiarraInfinite V4.lnk",
+      "GambiarraInfinite V4.1.lnk",
+      "GambiarraInfinite V4.2.lnk",
+      "GambiarraInfinite V4.3.lnk",
+      "Electron.lnk",
+      "LarpCode",
+      "GambiarraCode",
+      "GambiarraInfinite V4",
+      "GambiarraInfinite V4.3"
+    ],
+    "optional_network_flow": {
+      "all_ui_network_flags_share_optNet": true,
+      "caller_directed_backend_requirement": "Keep install_warp/connect_warp/enable_tor_auto optional and validate MSI Authenticode signature before execution; backend is separate work in native/installer/src.",
+      "backend_owner": "agent8 ses_db3fea718ffeT9vdmHHvYleqBf",
+      "status": "Required by caller; implementation not verified in this UI recovery task.",
+      "warp_component": "Downloads Cloudflare_WARP_V5.msi from two embedded URL templates, minimum 1,000,001 bytes, invokes msiexec /passive /norestart; no endpoint accessed.",
+      "warp_proxy": "warp-cli registration new, mode proxy, port 40000, connect.",
+      "registry_side_effects": "HKCU\\Software\\GambiarraCode WarpInstalledBySetup and WarpInstalledAt."
+    },
+    "uninstall": {
+      "physical_uninstaller_in_supplied_GambiarraInfinite_tree": false,
+      "method": "UninstallString PowerShell in HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\GambiarraInfiniteV5",
+      "actions": [
+        "stop GambiarraInfinite and opencode-cli processes",
+        "recursively remove installation directory",
+        "remove user Desktop shortcut and Start Menu product directory",
+        "remove uninstall registry key"
+      ],
+      "not_removed_by_embedded_command": [
+        "user PATH entry",
+        "HKCU\\Software\\GambiarraCode flags",
+        "Cloudflare WARP installation",
+        "app data outside install directory",
+        "whisper-server process"
+      ]
+    }
+  },
+  "opaque_overlay": {
+    "start_file_offset": 1489920,
+    "end_file_offset_exclusive": 345701668,
+    "size": 344211748,
+    "footer_file_offset": 345701576,
+    "footer_size": 92,
+    "payload_length_little_endian_at_footer": 344211656,
+    "trailing_magic": "GMBV5VLT",
+    "static_format_markers": [
+      "VaultManifest",
+      "VaultEntryMeta",
+      "rel_path",
+      "size",
+      "blake3_hex",
+      "version",
+      "build_id",
+      "entries",
+      "VAULT_AEAD_AUTH_FAILED",
+      "flate2",
+      "miniz_oxide"
+    ],
+    "limitation": "7-Zip list failed to recognize archive. No extractor, decryption, key recovery, authenticity override, or payload entry inspection was performed."
+  },
+  "public_inno_source": {
+    "path": "source/installer/LarpCode-Setup.iss",
+    "observed_app_name": "LarpCode",
+    "observed_engine": "Electron",
+    "relationship": "Older, distinct Inno installer source; must not be represented as the V5 Rust installer source or implementation."
+  },
+  "outputs": {
+    "recovered/installer/template.raw.bin": {
+      "size": 22650,
+      "sha256": "da13ef0350904d227df3f3b0f6777492fa0c3fef44c63279fa3dfaee50714531"
+    },
+    "recovered/installer/template.format.bin": {
+      "size": 22654,
+      "sha256": "b638d884fbdff9d863e0a097e957942974aa551b2dbee31dbe8add2e0c31df3b"
+    },
+    "recovered/installer/logo.png": {
+      "size": 110555,
+      "sha256": "ce35477327b84f564523d83ea25a39a03a9feb7c1ff4b52da4d6b7b077c37fc5"
+    },
+    "recovered/installer/manifest.xml": {
+      "size": 599,
+      "sha256": "c49e12b411ba820555aa7d693881fb66907e32f8e0c27c0908955f12f24f1254"
+    },
+    "native/installer/ui/index.html": {
+      "size": 317451,
+      "sha256": "871317301208ed474348b929c9bc60c94e21421eb3b0b68d698356cf025ef435"
+    },
+    "recovered/installer/ipc_bridge.js": {
+      "size": 122,
+      "sha256": "4356f2e75661dd62f7231d47d20dc4011d87b0b3edc3b5768d89729f75a491fa"
+    },
+    "recovered/installer/icon-group.bin": {
+      "size": 104,
+      "sha256": "f47ff9946d0eeeb74dcb0f5ad549e5d6c341d1779b7c07895c5156c85248056c"
+    },
+    "recovered/installer/version-info.bin": {
+      "size": 732,
+      "sha256": "bf86ef966fdd4c6b4d7fb0c0e216e32e8b61e8052de345acc5669cc973ac6633"
+    },
+    "recovered/installer/icon-16.png": {
+      "size": 900,
+      "sha256": "fe9f9dca4fca788f0cf21f330550996794ac035d56b5e57099d2be3ea1df0a0f"
+    },
+    "recovered/installer/icon-24.png": {
+      "size": 1563,
+      "sha256": "27613467d9d576928cc75164fb0ba747aec011ac5c9c61abfd7068d67609ebb9"
+    },
+    "recovered/installer/icon-32.png": {
+      "size": 2345,
+      "sha256": "b93d95b940ae0f8febd4a13cc4b418db0a4d2871a6f535395a0b786a5b172d4d"
+    },
+    "recovered/installer/icon-48.png": {
+      "size": 4055,
+      "sha256": "7f0f51b75f037678825f8153bbad511b97335e0292ecc313266153f079013f91"
+    },
+    "recovered/installer/icon-64.png": {
+      "size": 6024,
+      "sha256": "9f1423d0e6a0c329823586576f570f6fdc5a8fda17f883f3cd16d3a1f2d0f357"
+    },
+    "recovered/installer/icon-128.png": {
+      "size": 15710,
+      "sha256": "dda3f2b92a4ce9abe1ff24586e51e1097533871247f8c106124135057908a45c"
+    },
+    "recovered/installer/icon-256.png": {
+      "size": 38701,
+      "sha256": "8d705095c55eb66e863e10660d58177a1da04281e8944ec440a5151f4fed4de6"
+    },
+    "recovered/installer/installer.ico": {
+      "size": 69416,
+      "sha256": "a47f01347f89ef7955dae2ea22eea231df49547a8ab542606feaa0bf176c1f6f"
+    }
+  },
+  "tool_source_sha256": "11a42f31a79735795c9d3c24a4f027a81cb6cca632bdfa8e3ca06cd748893f5e"
+}

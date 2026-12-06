@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "command": "python -B -I tools/test_verify_release.py --report-json analysis/final-review.json --report-md analysis/final-review.md",
+  "subjects_sha256_before": {
+    "tools/verify_release.py": "6b4d02c35abc0c8f3e090bd019bc44930c269c6f584545fc27a8d830b654b8f0",
+    "tools/build_release.ps1": "7f73a2be7b97531632d589ae6cece1c82e561428ad054d2c53e027616652dbef"
+  },
+  "subjects_sha256_after": {
+    "tools/verify_release.py": "6b4d02c35abc0c8f3e090bd019bc44930c269c6f584545fc27a8d830b654b8f0",
+    "tools/build_release.ps1": "7f73a2be7b97531632d589ae6cece1c82e561428ad054d2c53e027616652dbef"
+  },
+  "subjects_unchanged": true,
+  "coordinator_after_tests_static_review": {
+    "path": "tools/build_release.ps1",
+    "sha256": "37926158664733076ce751772165e47b168f2d1387ebcf9570f147aae7b1928a",
+    "external_update_observed": true,
+    "change": "Após os testes, atualização externa acrescentou cópia de USO.md e ENTREGA.md depois da verificação. A revisão estática final conferiu a nova revisão; encadeamento, vínculo ao hash do engine e flags de paridade não mudaram.",
+    "executed": false
+  },
+  "tests_run": 3,
+  "failures": 3,
+  "errors": 0,
+  "successful": false,
+  "findings": [
+    {
+      "id": "FIN-001",
+      "severity": "P2",
+      "lines": [
+        63,
+        66,
+        67,
+        69,
+        115
+      ],
+      "summary": "O manifesto interno do engine não é validado.",
+      "evidence": "engine/manifest.json declarava SHA-256 de zeros para opencode-cli.exe. O manifesto externo e os hashes da entrega foram atualizados corretamente; verify retornou success=True e inventory_verified=True.",
+      "test": "test_manifesto_interno_engine_divergente_nao_aprova"
+    },
+    {
+      "id": "FIN-002",
+      "severity": "P2",
+      "lines": [
+        43,
+        44,
+        69,
+        115,
+        120
+      ],
+      "summary": "Um payload sem o executável desktop recebe aprovação final.",
+      "evidence": "CatHorizon.exe foi removido do ZIP e do manifesto; os hashes e o embedding foram recalculados. verify retornou success=True pois só exige engine/opencode-cli.exe na lista do payload.",
+      "test": "test_payload_sem_desktop_nao_aprova"
+    },
+    {
+      "id": "FIN-003",
+      "severity": "P2",
+      "lines": [
+        43,
+        44,
+        52,
+        66,
+        116,
+        120
+      ],
+      "summary": "Um arquivo de fontes sem componentes de reconstrução recebe aprovação final.",
+      "evidence": "CatHorizon-Source.zip ficou somente com README.md e LICENSE. Código público, desktop, instalador, ferramentas e recursos necessários foram omitidos do ZIP e do manifesto. verify retornou success=True e sources.inventory_verified=True.",
+      "test": "test_fontes_sem_codigo_publico_proprio_e_recursos_nao_aprovam"
+    }
+  ],
+  "tests": [
+    {
+      "test": "test_fontes_sem_codigo_publico_proprio_e_recursos_nao_aprovam",
+      "status": "failed",
+      "detail": "Traceback (most recent call last):\n  File \"${PROJECT_ROOT}\\tools\\test_verify_release.py\", line 132, in test_fontes_sem_codigo_publico_proprio_e_recursos_nao_aprovam\n    self.assert_invalid_delivery_rejected(\"success=True para CatHorizon-Source.zip contendo somente README.md e LICENSE, sem os componentes de reconstrução.\")\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"${PROJECT_ROOT}\\tools\\test_verify_release.py\", line 115, in assert_invalid_delivery_rejected\n    self.assertFalse(result.get(\"success\"), explanation)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false : success=True para CatHorizon-Source.zip contendo somente README.md e LICENSE, sem os componentes de reconstrução.\n"
+    },
+    {
+      "test": "test_manifesto_interno_engine_divergente_nao_aprova",
+      "status": "failed",
+      "detail": "Traceback (most recent call last):\n  File \"${PROJECT_ROOT}\\tools\\test_verify_release.py\", line 122, in test_manifesto_interno_engine_divergente_nao_aprova\n    self.assert_invalid_delivery_rejected(\"success=True apesar de engine/manifest.json conter hash diferente dos bytes reais de opencode-cli.exe.\")\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"${PROJECT_ROOT}\\tools\\test_verify_release.py\", line 115, in assert_invalid_delivery_rejected\n    self.assertFalse(result.get(\"success\"), explanation)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false : success=True apesar de engine/manifest.json conter hash diferente dos bytes reais de opencode-cli.exe.\n"
+    },
+    {
+      "test": "test_payload_sem_desktop_nao_aprova",
+      "status": "failed",
+      "detail": "Traceback (most recent call last):\n  File \"${PROJECT_ROOT}\\tools\\test_verify_release.py\", line 127, in test_payload_sem_desktop_nao_aprova\n    self.assert_invalid_delivery_rejected(\"success=True para o payload sem CatHorizon.exe, necessário ao aplicativo desktop.\")\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"${PROJECT_ROOT}\\tools\\test_verify_release.py\", line 115, in assert_invalid_delivery_rejected\n    self.assertFalse(result.get(\"success\"), explanation)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false : success=True para o payload sem CatHorizon.exe, necessário ao aplicativo desktop.\n"
+    }
+  ],
+  "provenance_and_parity": {
+    "source_scope": "Snapshot dos inputs próprios, da base pública e de fontes/JavaScript recuperados com origem por arquivo; frontend TSX e fontes nativos originais não recuperados. Não comprova identidade integral com os fontes V5 nem licença aberta sobre todo material recuperado.",
+    "runtime_parity_verified": false,
+    "observed": "verify_release retorna runtime_parity_verified=False; build_release grava runtimeParityVerified=False. O coordenador vincula SourceBuildReport ao hash do engine fornecido e exige sucesso do verificador antes de integrityVerified=True."
+  },
+  "limitations": [
+    "Somente três contraexemplos novos foram executados, sem repetir a suíte sintética anterior de quatro contratos.",
+    "Todas as entradas e saídas dos testes são temporárias. O carrier sintético contém o payload exato e não é um executável; nenhum programa de produto foi iniciado.",
+    "Nenhum builder, packager, arquivo original, serviço, provedor, modelo ou rede externa foi executado ou alterado.",
+    "A leitura de build_release.ps1 foi estática; não houve execução do coordenador ou edição dos scripts revisados.",
+    "Leitura das tabelas ZIP, manifestos, quatro JSONs de procedência e avisos pequenos; hashes de grandes arquivos e embedding não foram repetidos. Os hashes de artefatos e bytes exatos embutidos são evidência do integrity-verification.json já existente."
+  ],
+  "real_release": {
+    "directory": "${PROJECT_ROOT}\\dist\\release-5.0.0",
+    "material_issues": [],
+    "inventory_cross_checks_passed": true,
+    "artifacts": [
+      {
+        "name": "CatHorizon-Payload.zip",
+        "size": 345187533,
+        "sha256_recorded": "ae84dfddb34dd7e55ecc9bcec218d67718af6c7e25578be59cc55ad210d92274",
+        "whole_file_hash_recomputed": false
+      },
+      {
+        "name": "CatHorizon-Setup.exe",
+        "size": 346951168,
+        "sha256_recorded": "d9055968b7fe5b34ec9c80cd171e51780226778310246a0b5878b0fe7aad92d6",
+        "whole_file_hash_recomputed": false
+      },
+      {
+        "name": "CatHorizon-Source.zip",
+        "size": 76620990,
+        "sha256_recorded": "673a7f85402676d9dd8d4cc2b78dd5aaf9992126794f475d5da74cbde9eda664",
+        "whole_file_hash_recomputed": false
+      }
+    ],
+    "version": "5.0.0",
+    "payload_files": 37,
+    "source_files": 12253,
+    "required_v5_inputs": 3004,
+    "required_v5_inputs_missing": [],
+    "v5_hash_label_comparisons": 2999,
+    "v5_hash_label_mismatches": [],
+    "internal_engine_manifest_records": 23,
+    "internal_engine_manifest_mismatches": [],
+    "whisper_original_files_compared": 16,
+    "whisper_mismatches": [],
+    "engine_matches_source_build_and_smoke": true,
+    "engine_sha256_recorded": "6e7d725f12b67c9425910b4d7d0fc2835095ab46a22d8a1bc28c4c985ce6c1be",
+    "host_matches_native_build_report": true,
+    "host_sha256_recorded": "2c103b53c8dece3e394919763e9746fdcb1089b76d37672ab65f62c2348fb19f",
+    "tor_license_matches_notice": true,
+    "origin": {
+      "stored_source_fidelity": "Stored texts; no claim to original frontend TSX or native source recovery",
+      "recovered_license_scope": "Public source MIT remains applicable to the public source; recovered-only provenance is recorded without assigning a new license",
+      "web_representation": "Reconstructed deployment assets with readable generated JavaScript; original frontend TSX and sourcemaps unavailable",
+      "host_origin": "new implementation; not recovered original source",
+      "recovered_notice_present": true
+    },
+    "runtime_parity_verified": false,
+    "product_executed": false,
+    "scope": "Leitura das tabelas ZIP, manifestos, quatro JSONs de procedência e avisos pequenos; hashes de grandes arquivos e embedding não foram repetidos. Os hashes de artefatos e bytes exatos embutidos são evidência do integrity-verification.json já existente."
+  },
+  "real_release_command": "python -B -I tools/test_verify_release.py --inspect-release-only dist/release-5.0.0 --report-json analysis/final-review.json --report-md analysis/final-review.md"
+}

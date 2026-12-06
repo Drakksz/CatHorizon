@@ -1,0 +1,28 @@
+{
+  "product": "CatHorizon",
+  "version": "5.0.0",
+  "status": "real_install_and_reinstall_passed",
+  "installer_sha256": "57bac9e8e19343197529ee6a656ddbf2c378649fa268451fb2c4df29dd852b6a",
+  "host_sha256": "3e551609525d6ba35de2d29fdf6ca593de34a9e18247084151e2294ea667ea83",
+  "engine_sha256": "6e578a84f3cbda88c8b395f2dfd895b62bc74fe8cb963a69423161f0bf387552",
+  "installed_directory": "%LOCALAPPDATA%/Programs/CatHorizon",
+  "real_setup_clicks": 2,
+  "both_runs_reached_100_percent": true,
+  "verified_files_per_run": 37,
+  "start_menu_shortcuts_verified": true,
+  "user_path_verified": true,
+  "uninstall_registry_verified": true,
+  "fresh_profile_autojb": {"enabled": true, "profile": "auto"},
+  "reinstallation_preserved_autojb_bytes": true,
+  "existing_warp_reused": true,
+  "warp_after_install": "Connected; Network: healthy",
+  "fresh_cloudflare_msi_required_or_executed": false,
+  "new_cat_visible_in_real_wizard": true,
+  "raw_result": "analysis/real-install-cat-01/result.json",
+  "screenshots": [
+    "analysis/real-install-cat-01/01-install/installed.png",
+    "analysis/real-install-cat-01/02-reinstall/installed.png"
+  ],
+  "model_requests_sent": false,
+  "full_original_parity_claimed": false
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "splash rendered; bridge deliberately omitted",
+  "tool": {
+    "file": "tools/render_ui.py",
+    "sha256": "c0383f6c127032f17fce7bc2edaa63ed1650ea11da142621da8d9d89a2e36f6a",
+    "provenance": "Original deterministic transformation tool, not target source or recovered code.",
+    "execution": "Python script itself only; target and extracted HTML/JavaScript were not executed."
+  },
+  "source": {
+    "file": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\GambiarraInfinite.exe",
+    "length": 155397534,
+    "sha256": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6",
+    "original_file_modified": false
+  },
+  "input_manifest": {
+    "file": "analysis/ui.json",
+    "sha256": "c03eb66336d6c56e86c1cef011333177009a4c006f5f9d2bb52936d9c6717ff4"
+  },
+  "inputs": {
+    "splash": {
+      "file": "recovered/ui/splash.template.raw.html",
+      "source_offset": "0x107b61",
+      "length": 8581,
+      "sha256": "5f1e68b7712cb2a7252fe6bb00c57b55e4a5a143f5c9c1b8133c57bd3fc170a8",
+      "read_only": true
+    },
+    "logo": {
+      "file": "recovered/ui/logo-512.png",
+      "source_offset": "0xecb83",
+      "length": 110555,
+      "sha256": "ce35477327b84f564523d83ea25a39a03a9feb7c1ff4b52da4d6b7b077c37fc5",
+      "dimensions": [
+        512,
+        512
+      ],
+      "read_only": true,
+      "runtime_splash_association": "inferred; PNG is adjacent to the splash template"
+    }
+  },
+  "output": {
+    "file": "native/desktop/ui/splash.html",
+    "length": 155957,
+    "sha256": "5a3ec9bf596d05e2a3cff054bf6e8a0daff8dbc66d01a82b4d7ae7f850a18e0d",
+    "encoding": "UTF-8; no BOM",
+    "logo_data_uri": {
+      "output_relative_offset": 2952,
+      "png_base64_length": 147408,
+      "decoded_png_sha256": "ce35477327b84f564523d83ea25a39a03a9feb7c1ff4b52da4d6b7b077c37fc5",
+      "decoded_png_equals_recovered_asset": true
+    }
+  },
+  "transformations": [
+    {
+      "operation": "replace_exact_visible_brand_text",
+      "from": "GambiarraInfinite",
+      "to": "CatHorizon",
+      "occurrences": [
+        {
+          "input_relative_offset": 146,
+          "context": "HTML document title"
+        },
+        {
+          "input_relative_offset": 2970,
+          "context": "logo image alt text (V5 suffix preserved)"
+        },
+        {
+          "input_relative_offset": 3036,
+          "context": "visible splash title text"
+        },
+        {
+          "input_relative_offset": 7963,
+          "context": "animated title target"
+        }
+      ],
+      "other_source_bytes_changed": false
+    },
+    {
+      "operation": "replace_manifest_bounded_native_logo_bytes_with_real_png_data",
+      "source_marker_hex": "c080f215",
+      "source_marker_sha256": "7bbb5f8cffa6d4c71a3e52b4d0e03711fbcac580e56ba050e5ce668ff93172ee",
+      "source_marker_length": 4,
+      "source_resource_offset": "0xb8f",
+      "source_executable_offset": "0x1086f0",
+      "source_context": "data:image/png;base64, [exact four-byte native field] \" alt=\"GambiarraInfinite V5\" />",
+      "output_relative_offset": 2952,
+      "replacement": "Base64 of recovered/ui/logo-512.png, independently verified against its manifest SHA-256.",
+      "no other_non_text_bytes_repaired_or_removed": true
+    }
+  ],
+  "bridge": {
+    "output_created": false,
+    "raw_file": "recovered/ui/bridge.template.raw.js",
+    "raw_sha256": "356cf361163c20e9f2a4b1204cbb297d644c33ea773148717fc47e7123f67bf6",
+    "native_fields_retained_unmodified": [
+      {
+        "field": "window.__GAMBIARRA_RUST__.version",
+        "source_offset": "0xec447",
+        "length": 2,
+        "raw_hex": "c02c",
+        "runtime_value": null
+      },
+      {
+        "field": "window.__GAMBIARRA_RUST__.shieldHash",
+        "source_offset": "0xec475",
+        "length": 4,
+        "raw_hex": "c0807004",
+        "runtime_value": null
+      },
+      {
+        "field": "window.electron.larpcode.appVersion return value",
+        "source_offset": "0xec8e9",
+        "length": 6,
+        "raw_hex": "c80000808f01",
+        "runtime_value": null
+      }
+    ],
+    "version_literal_observed": {
+      "text": "5.0.0",
+      "source_offset": "0xeb3d0",
+      "context": "Native WebView2 runtime initialization-error string.",
+      "proves_js_metadata_value": false
+    },
+    "reason_omitted": [
+      "Recovered bridge contains non-UTF-8 native fields in its version, shieldHash, and appVersion expressions.",
+      "The observed 5.0.0 literal is in a separate runtime error string; no evidence binds it to either bridge version expression.",
+      "The actual shield hash, formatter encoding/field widths, and CatHorizon backend injection contract are unverified.",
+      "Replacing or removing these bytes, assigning null defaults, or inventing an injection ABI would exceed the proven transformation boundary."
+    ],
+    "raw_recovered_bridge_modified": false
+  },
+  "verification": {
+    "source_executable_sha256_rechecked": true,
+    "resource_lengths_and_sha256_checked": true,
+    "logo_png_integrity_checked_against_recovery_manifest": true,
+    "native_marker_offsets_bytes_and_sha256_checked": true,
+    "branding_occurrence_offsets_checked": true,
+    "output_matches_deterministic_transform_byte_for_byte": true,
+    "original_executable_and_recovered_files_modified": false,
+    "target_or_original_app_executed": false,
+    "javascript_executed": false,
+    "network_or_extracted_endpoints_accessed": false,
+    "vault_or_installer_touched": false
+  },
+  "limitations": [
+    "This reconstructs only the embedded splash, not the absent main-frontend source or other screens.",
+    "The exact runtime value of the embedded 512x512 image's native logo substitution was not observed; using the adjacent verified PNG is an explicit inference from the requested reconstruction.",
+    "No runnable bridge is delivered; version/hash values and backend injection ABI remain unknown.",
+    "The document is statically reconstructed, not validated by executing it in a browser."
+  ]
+}

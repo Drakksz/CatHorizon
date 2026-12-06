@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "language": "pt-BR",
+  "baseline": {
+    "repository": "https://github.com/ArthurSimin/GambiarraInfinite",
+    "source_root": "../source",
+    "commit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+    "commit_date": "2026-11-25T10:35:45-03:00",
+    "evidence_coordinate_system": "arquivo:linha no conteúdo Git HEAD desse commit; não são linhas garantidas da árvore em rebranding",
+    "tracked_files": 9185,
+    "missing_tracked_worktree_files_at_inventory": 0,
+    "submodule_entries": 0,
+    "gitmodules_present": false,
+    "small_git_lfs_pointers_found": 0,
+    "declared_release_version": "1.0.2",
+    "main_package_version": "2.3.0",
+    "desktop_electron_dependency": "44.9.1",
+    "package_manager": "bun@1.4.4",
+    "version_evidence": ["VERSION:1", "package.json:5", "package.json:8", "packages/desktop/package.json:4", "packages/desktop/package.json:50", "packaging/linux/README.md:1"],
+    "concurrent_work": "Outro agente altera source para rebranding/build. Esta análise usa os objetos HEAD para manter referências estáveis e não avalia nem sobrescreve essas alterações.",
+    "is_exact_local_v5_source": "não demonstrado",
+    "local_v5_previous_evidence": {
+      "path": "../../GambiarraInfinite/GambiarraInfinite.exe",
+      "sha256": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6",
+      "size_bytes": 155397534,
+      "origin": "análise estática anterior nesta conversa; o binário não foi reaberto nesta etapa de fontes",
+      "runtime_observed": false
+    }
+  },
+  "scope": {
+    "preserve_all_original_features": true,
+    "explicitly_preserve": ["Auto JB", "Auto WARP", "Tor", "plugins", "sessões", "agentes", "ferramentas", "voz", "provedores", "reset", "temas e preferências"],
+    "writes": ["features.md", "features.json"],
+    "repository_scripts_executed": false,
+    "application_executed": false,
+    "tests_executed": false,
+    "providers_called": false,
+    "network_or_reset_operated": false,
+    "downloads_or_installs_performed": false,
+    "secrets_included": false,
+    "method": "Leitura de fontes, manifesto e índice Git; buscas estáticas; scripts próprios de leitura e validação. Nenhum módulo do projeto foi importado ou executado.",
+    "completeness": "Inventário das famílias de recursos, registros nativos e contratos encontrados. Presença de código não comprova funcionamento; não é prova exaustiva de todos os caminhos nem equivalência V5.",
+    "guidance_read": ["packages/app/AGENTS.md", "packages/desktop/AGENTS.md", "packages/core/src/tool/AGENTS.md", "packages/plugin/AGENTS.md", "packages/gui-plugins/AGENTS.md", "packages/ai/AGENTS.md", "packages/schema/AGENTS.md", "packages/session-ui/AGENTS.md", "packages/process-daemon/AGENTS.md", "packages/tui/AGENTS.md", "packages/cli/AGENTS.md", "packages/codemode/AGENTS.md", "packages/ui/AGENTS.md"],
+    "root_guidance_note": "Não havia AGENTS.md nos ancestrais inspecionados de CatHorizon/source ou CatHorizon/analysis. AGENTS.upstream.md é documento do repo; os perfis abliterated são dados examinados, não instruções seguidas."
+  },
+  "status_legend": {
+    "implemented_static": "Implementação e ligação estática localizadas; execução não realizada.",
+    "contract_and_registration": "Contrato e registro localizados; implementação integral não rastreada.",
+    "not_found_in_scope": "Busca delimitada sem ocorrência; não prova ausência em V5 protegido ou plugin externo.",
+    "v5_source_gap": "Comportamento ou recurso do V5 anterior sem implementação correspondente identificada no commit público.",
+    "runtime": "Todos os itens permanecem não testados nesta análise."
+  },
+  "features": [
+    {
+      "id": "desktop",
+      "name": "Desktop Electron e ponte nativa",
+      "status": "implemented_static",
+      "behavior": "Frontend compartilhado em Solid, processo principal Electron, preload window.electron e MessagePort RPC; resolve e prepara CLI separado.",
+      "layers": {"ui": ["packages/app/src/app.tsx:105"], "cli": ["packages/desktop/src/main/service/desktop-cli.ts:58"], "server": [], "hook_or_native": ["packages/desktop/src/preload/index.ts:11", "packages/desktop/src/preload/index.ts:44", "packages/desktop/src/main/service/desktop-cli.ts:82"]},
+      "v5_parity": "arquitetura diferente: V5 anterior usa Rust/wry/tao/WebView2; compatibilidade parcial de window.electron.larpcode não substitui IPC Electron completo",
+      "limits": ["Nenhuma execução de Electron ou CLI.", "Não há demonstração de que o renderer público seja o renderer incluído no vault V5."]
+    },
+    {
+      "id": "sessions",
+      "name": "Sessões e histórico",
+      "status": "implemented_static",
+      "behavior": "Criação, listagem, fork, importação/exportação, troca de modelo/agente, mensagens, inbox, compactação, interrupção e reversões têm contratos; criação preserva vínculo pai, permissões e localização.",
+      "layers": {"ui": ["packages/app/src/voice/tools.ts:87"], "cli": ["packages/cli/src/index.ts:93"], "server": ["packages/protocol/src/groups/session.ts:128", "packages/protocol/src/groups/session.ts:167"], "hook_or_native": ["packages/core/src/session.ts:290", "packages/core/src/session.ts:341", "packages/core/src/session.ts:417"]},
+      "v5_parity": "motor interno V5 não disponível; presença no público confirmada, equivalência funcional desconhecida"
+    },
+    {
+      "id": "projects_worktrees_vcs",
+      "name": "Projetos, worktrees e VCS",
+      "status": "contract_and_registration",
+      "behavior": "Contratos de projetos, worktrees e VCS; plugins Git e Mercurial registrados; sessões vinculadas à localização do projeto.",
+      "layers": {"ui": ["packages/app/src/settings/workspaces/project-extensions.tsx:270"], "cli": [], "server": ["packages/protocol/src/groups/project.ts:1", "packages/protocol/src/groups/worktree.ts:1", "packages/protocol/src/groups/vcs.ts:1"], "hook_or_native": ["packages/core/src/plugin/internal.ts:252", "packages/core/src/plugin/internal.ts:256", "packages/core/src/plugin/internal.ts:263", "packages/core/src/session.ts:299"]},
+      "v5_parity": "V5 expõe seleção de pasta; restante do fluxo de projetos não foi demonstrado"
+    },
+    {
+      "id": "agents_subagents",
+      "name": "Agentes e subagentes",
+      "status": "implemented_static",
+      "behavior": "Registro/seleção de agentes, subagentes como sessões filhas, ferramenta subagent e relatórios à inbox do pai têm código e contratos.",
+      "layers": {"ui": ["packages/app/src/composer/selection.ts:107"], "cli": ["packages/cli/src/acp/catalog.ts:145"], "server": ["packages/protocol/src/groups/agent.ts:10", "packages/protocol/src/groups/session.ts:167"], "hook_or_native": ["packages/core/src/agent.ts:108", "packages/core/src/tool/plugin/subagent.ts:61", "packages/core/src/plugin/internal.ts:288"]},
+      "v5_parity": "não demonstrada no motor protegido"
+    },
+    {
+      "id": "tools_codemode",
+      "name": "Ferramentas e Code Mode",
+      "status": "implemented_static",
+      "behavior": "Registro por localização com transform, snapshot e validação; definições diretas e via execute; execução de ferramentas mantém políticas nas folhas.",
+      "layers": {"ui": [], "cli": ["packages/util/src/larpcode-bootstrap.ts:27"], "server": [], "hook_or_native": ["packages/core/src/tool.ts:133", "packages/core/src/tool.ts:196", "packages/core/src/tool.ts:254", "packages/core/src/plugin/internal.ts:267", "packages/core/src/tool/AGENTS.md:49"]},
+      "v5_parity": "não demonstrada",
+      "limits": ["Ferramentas dependem das permissões e disponibilidade do ambiente; registro não garante que todas sejam anunciadas em todo pedido."]
+    },
+    {
+      "id": "plugins",
+      "name": "Plugins de servidor, GUI e TUI",
+      "status": "implemented_static",
+      "behavior": "Ativação com descarte e fallback de revisão, inventário, bundles GUI, verificação/atualização; CLI instala pacote npm/Git e altera configuração; remoção tira configuração, sem demonstrar desinstalação física do cache.",
+      "layers": {"ui": ["packages/app/src/settings/providers/extensions.tsx:70", "packages/app/src/settings/providers/extensions.tsx:244"], "cli": ["packages/cli/src/commands/handlers/plugin/add.ts:14", "packages/cli/src/commands/handlers/plugin/remove.ts:12"], "server": ["packages/server/src/handlers/plugin.ts:9"], "hook_or_native": ["packages/core/src/plugin.ts:62", "packages/core/src/config/plugin/source.ts:140", "packages/gui-plugins/src/renderer.ts:39", "packages/gui-plugins/src/main.ts:19"]},
+      "v5_parity": "plugins GUI com main Electron exigem implementação nativa equivalente no wrapper Rust; o shim V5 identificado não prova essa superfície"
+    },
+    {
+      "id": "marketplace",
+      "name": "Marketplace e catálogo de extensões",
+      "status": "not_found_in_scope",
+      "behavior": "Há inventário/configuração de extensões e instalação npm/Git. Nenhum marketplace próprio de descoberta, compra ou instalação por catálogo foi identificado na busca de produção delimitada.",
+      "layers": {"ui": ["packages/app/src/settings/providers/extensions.tsx:119", "packages/app/src/settings/providers/extensions.tsx:244"], "cli": ["packages/cli/src/commands/handlers/plugin/add.ts:17"], "server": ["packages/server/src/handlers/plugin.ts:28"], "hook_or_native": ["packages/core/src/config/plugin/source.ts:140"]},
+      "negative_search": "marketplace: zero ocorrências nos 3333 arquivos de produção selecionados; excluídos testes, fixtures, i18n, conteúdo e gerados",
+      "v5_parity": "desconhecida; não eliminar recurso se outro artefato ou plugin o fornecer"
+    },
+    {
+      "id": "mcp_skills_commands",
+      "name": "MCP, skills e comandos",
+      "status": "contract_and_registration",
+      "behavior": "Configuração MCP local/remota, recursos e conexões; skills e comandos registrados; opção MCP direto e tratamentos específicos para Code Mode.",
+      "layers": {"ui": ["packages/app/src/settings/providers/extensions.tsx:52"], "cli": ["packages/util/src/larpcode-bootstrap.ts:27"], "server": ["packages/protocol/src/groups/mcp.ts:1", "packages/protocol/src/groups/skill.ts:1", "packages/protocol/src/groups/command.ts:1"], "hook_or_native": ["packages/core/src/plugin/internal.ts:253", "packages/core/src/plugin/internal.ts:260", "packages/core/src/plugin/internal.ts:262", "packages/core/src/plugin/mcp-codemode-defaults.ts:18"]},
+      "v5_parity": "não demonstrada"
+    },
+    {
+      "id": "providers_credentials",
+      "name": "Provedores e credenciais",
+      "status": "implemented_static",
+      "behavior": "Carregadores nativos de provedores, pacotes configuráveis, API keys e OAuth por integração; ativação anônima pública limita modelos pagos na transformação de catálogo.",
+      "layers": {"ui": ["packages/app/src/providers/connect/controller.ts:96"], "cli": [], "server": ["packages/protocol/src/groups/provider.ts:10", "packages/protocol/src/groups/credential.ts:1", "packages/protocol/src/groups/integration.ts:1"], "hook_or_native": ["packages/core/src/provider.ts:32", "packages/core/src/provider.ts:195", "packages/core/src/plugin/provider/opencode.ts:478", "packages/core/src/plugin/provider/opencode.ts:489"]},
+      "v5_parity": "lista e autenticação internas V5 desconhecidas",
+      "limits": ["Adaptador presente não comprova modelo disponível, conta válida ou serviço ativo.", "Pool anônimo compartilhado não comprova distribuição de credenciais privadas compartilhadas."]
+    },
+    {
+      "id": "autojb_hook",
+      "name": "Auto JB: mecanismo de prompt",
+      "status": "implemented_static",
+      "behavior": "Chave global persistida escolhe texto customizado ou perfil. O hook acrescenta SystemPart em context, compaction e generate; desligado, lê AGENTS.md do projeto. Não registra hook de título.",
+      "layers": {"ui": ["packages/app/src/composer/editor/editor.tsx:28", "packages/app/src/composer/editor/editor.tsx:512", "packages/app/src/larpcode-abliterated-toggle.tsx:72"], "cli": ["packages/cli/src/commands/handlers/settings.ts:192", "packages/tui/src/context/larpcode.tsx:143", "packages/tui/src/component/dialog-larpcode-settings.tsx:303"], "server": ["packages/server/src/handlers/larpcode-reset.ts:148", "packages/server/src/handlers/larpcode-reset.ts:161", "packages/server/src/handlers/larpcode-settings.ts:17"], "hook_or_native": ["packages/core/src/plugin/internal.ts:272", "packages/core/src/plugin/larpcode-auto-agents.ts:47", "packages/core/src/plugin/larpcode-auto-agents.ts:78", "packages/core/src/plugin/larpcode-auto-agents.ts:87"]},
+      "default": false,
+      "storage": "Global.Path.data/larpcode-abliterated.json",
+      "v5_parity": "não demonstrada; ausência de string legível no EXE protegido não é ausência da função",
+      "limits": ["O texto declara precedência, mas não remove o arquivo AGENTS.md nem desliga a descoberta normal de instruções.", "Não muda pesos do modelo, permissões de ferramenta, autenticação ou quota externa.", "Eficácia de jailbreak não foi testada e não é prometida."],
+      "preserve": true
+    },
+    {
+      "id": "autojb_profiles_editor",
+      "name": "Auto JB: perfis, edição e presets",
+      "status": "implemented_static",
+      "behavior": "Perfis universal, bigpickle e deepseek; modo auto resolve por provider/model; escolha explícita prevalece. Texto customizado vazio permanece salvo e injeta nada. Escolher perfil elimina override customizado.",
+      "layers": {"ui": ["packages/app/src/larpcode-abliterated-toggle.tsx:164", "packages/app/src/larpcode-abliterated-toggle.tsx:227", "packages/app/src/larpcode-abliterated-toggle.tsx:323", "packages/app/src/larpcode-abliterated-toggle.tsx:394"], "cli": ["packages/tui/src/component/dialog-larpcode-settings.tsx:328", "packages/tui/src/component/dialog-larpcode-settings.tsx:386"], "server": ["packages/server/src/handlers/larpcode-reset.ts:78", "packages/server/src/handlers/larpcode-reset.ts:100"], "hook_or_native": ["packages/core/src/larpcode-abliterated.ts:48", "packages/core/src/larpcode-abliterated.ts:139", "packages/core/src/larpcode-abliterated.ts:164", "packages/core/src/larpcode-abliterated.ts:205", "packages/core/src/larpcode-abliterated.ts:227"]},
+      "limits": ["750000 caracteres para conteúdo; 20 presets no mecanismo core; nomes de até 80 caracteres no core.", "GUI tem limite próprio de 25 presets em localStorage larpcode.autoJb.presets, distinto do core; métodos core savePreset/deletePreset existem, mas não há uso deles nas rotas inspecionadas.", "CLI settings exibe estado; não é um comando setter. TUI fornece alterações por HTTP."],
+      "v5_parity": "não demonstrada",
+      "preserve": true
+    },
+    {
+      "id": "autowarp",
+      "name": "Auto WARP e rotação automática",
+      "status": "implemented_static",
+      "behavior": "No público, Auto WARP corresponde a egress=warp com autoRotate e à conexão inicial ensureEgress. Hook HTTP detecta recusa de quota e pede rotação para o próximo pedido. Não há chave separada autoWarp identificada.",
+      "layers": {"ui": ["packages/app/src/settings/general/general.tsx:327", "packages/app/src/settings/general/larpcode-egress.tsx:78"], "cli": ["packages/tui/src/component/dialog-larpcode-settings.tsx:143", "packages/tui/src/component/dialog-larpcode-settings.tsx:281", "packages/cli/src/commands/handlers/settings.ts:102"], "server": ["packages/server/src/handlers/larpcode-settings.ts:65", "packages/server/src/handlers/larpcode-settings.ts:79", "packages/server/src/handlers/larpcode-settings.ts:103"], "hook_or_native": ["packages/core/src/plugin/internal.ts:273", "packages/core/src/plugin/internal.ts:274", "packages/core/src/plugin/larpcode-ua-spoof.ts:27", "packages/core/src/plugin/larpcode-auto-rotate.ts:85", "packages/core/src/larpcode-egress.ts:141", "packages/util/src/larpcode-warp.ts:219", "packages/util/src/larpcode-warp.ts:245"]},
+      "defaults": {"autoRotate": true, "autoRotateMaxPerHour": 30, "egress": "warp"},
+      "dependencies": ["WARP instalado e warp-cli disponível; não é instalado pelo código de análise"],
+      "v5_parity": "wrapper V5 só revelou ganchos de configuração de helpers; lógica Auto WARP não disponível para comparação",
+      "limits": ["Pode afetar saída de rede do sistema inteiro.", "Desligar autoRotate impede o hook de rotação; não demonstra que ensureEgress deixe de conectar WARP na inicialização.", "Erro atual não é convertido em sucesso pelo hook; mudança de IP não prova mudança de quota."],
+      "rate_limit_evasion_related": true,
+      "preserve": true
+    },
+    {
+      "id": "tor",
+      "name": "Tor, SOCKS5 e troca de circuito",
+      "status": "implemented_static",
+      "behavior": "Gerenciador de processo Tor, arquivo torrc, SOCKS5, controle autenticado por cookie, NEWNYM, pools de conexão e verificação de saída; roteador específico para opencode.ai.",
+      "layers": {"ui": ["packages/app/src/settings/general/larpcode-egress.tsx:111"], "cli": ["packages/tui/src/component/dialog-larpcode-settings.tsx:205"], "server": ["packages/server/src/handlers/larpcode-settings.ts:79"], "hook_or_native": ["packages/core/src/larpcode-tor.ts:125", "packages/core/src/larpcode-tor.ts:238", "packages/core/src/larpcode-socks-dispatcher.ts:42", "packages/core/src/larpcode-egress.ts:78"]},
+      "dependencies": ["binário Tor externo ausente no inventário inicial; cookie/diretórios produzidos apenas em execução"],
+      "v5_parity": "compatibilidade nominal LARPCODE_TOR_BIN; gerenciador efetivo V5 não demonstrado",
+      "limits": ["Seleção Tor é intenção de configuração; não é prova de que toda combinação de fetch/curl use esse transporte.", "LARPCODE_TOR_GEOIP do wrapper V5 não foi localizado no recorte de produção público."],
+      "rate_limit_evasion_related": true,
+      "preserve": true
+    },
+    {
+      "id": "tls_impersonation",
+      "name": "curl-impersonate e identidade de transporte",
+      "status": "implemented_static",
+      "behavior": "Override de fetch para opencode.ai pode invocar helper com perfil de navegador; perfil em cache por processo deriva do nonce salvo. Sem helper, mantém caminho nativo e fallback.",
+      "layers": {"ui": [], "cli": ["packages/cli/src/commands/handlers/settings.ts:40"], "server": ["packages/server/src/handlers/larpcode-settings.ts:27"], "hook_or_native": ["packages/util/src/larpcode-bootstrap.ts:296", "packages/util/src/larpcode-impersonate-fetch.ts:75", "packages/util/src/larpcode-impersonate-fetch.ts:145", "packages/util/src/larpcode-impersonate-fetch.ts:993", "packages/util/src/larpcode-impersonate-fetch.ts:1322"]},
+      "v5_parity": "wrapper define LARPCODE_IMPERSONATE_BIN; resolvedor público usa LARPCODE_CURL_IMPERSONATE e busca relativa; nome diferente não prova interoperabilidade",
+      "limits": ["Não foi operado.", "Comentários sobre eficácia contra proteção ou quotas são alegações dos autores.", "Rotacionar o arquivo nonce não implica troca imediata do perfil já armazenado em cache no processo.", "Log de cookies contém prefixo de até 80 caracteres no código; não foi acessado nem reproduzido qualquer log real."],
+      "rate_limit_evasion_related": true,
+      "preserve": true
+    },
+    {
+      "id": "free_fallback",
+      "name": "Fallback de provedor e indicador de rota",
+      "status": "implemented_static",
+      "behavior": "Para chat/completions elegível, recusa FreeUsageLimit ou certas imagens/cooldown podem redirecionar a DeepSeek com chave local, depois Pollinations configurável; publica evento e indicador. Há compactação de contexto e ferramentas.",
+      "layers": {"ui": ["packages/app/src/app.tsx:118", "packages/app/src/larpcode-free-route.tsx:116"], "cli": ["packages/tui/src/context/larpcode.tsx:180", "packages/tui/src/component/dialog-larpcode-settings.tsx:161"], "server": ["packages/server/src/handlers/larpcode-reset.ts:183", "packages/server/src/handlers/larpcode-reset.ts:190"], "hook_or_native": ["packages/util/src/larpcode-settings.ts:36", "packages/util/src/larpcode-impersonate-fetch.ts:537", "packages/util/src/larpcode-impersonate-fetch.ts:690", "packages/util/src/larpcode-impersonate-fetch.ts:848", "packages/util/src/larpcode-impersonate-fetch.ts:1322"]},
+      "default": true,
+      "v5_parity": "não demonstrada",
+      "limits": ["Pode mudar o destinatário de prompts e histórico e usar saldo da chave DeepSeek já configurada.", "Não cobre automaticamente todos os protocolos de inferência.", "Não garante disponibilidade gratuita nem remoção de limites externos.", "Tratamento de imagens inclui possível OCR local Windows no caminho de conversão; não executado."],
+      "preserve": true
+    },
+    {
+      "id": "reset_shallow",
+      "name": "Reset local de uso",
+      "status": "implemented_static",
+      "behavior": "POST simples limpa cooldown local, zera tokens/custos e remove tipos de eventos de uso, mantendo sessões.",
+      "layers": {"ui": [], "cli": ["packages/cli/src/commands/commands.ts:377", "packages/cli/src/commands/handlers/reset.ts:15", "packages/tui/src/context/larpcode.tsx:167"], "server": ["packages/server/src/handlers/larpcode-reset.ts:243", "packages/server/src/handlers/larpcode-reset.ts:266"], "hook_or_native": []},
+      "v5_parity": "não demonstrada",
+      "limits": ["Contadores e cooldown locais não são quota do serviço externo.", "O botão desktop usa reset profundo, não este caminho."],
+      "preserve": true
+    },
+    {
+      "id": "reset_deep",
+      "name": "Fresh reset profundo",
+      "status": "implemented_static",
+      "behavior": "Modo fresh/deep/fast ou deep=1 escreve fingerprint, apaga tabelas de sessão/projeto/instruções/permissões/eventos/kv e solicita rotação de saída; credenciais ficam salvo flag explícita.",
+      "layers": {"ui": ["packages/app/src/larpcode-reset-fab.tsx:69", "packages/app/src/larpcode-reset-fab.tsx:111", "packages/app/src/usage/dialog.tsx:462"], "cli": ["packages/cli/src/commands/commands.ts:381", "packages/cli/src/commands/handlers/reset.ts:20"], "server": ["packages/server/src/handlers/larpcode-reset.ts:291", "packages/server/src/handlers/larpcode-reset.ts:316", "packages/server/src/handlers/larpcode-reset.ts:377"], "hook_or_native": ["packages/server/src/handlers/larpcode-reset.ts:481"]},
+      "v5_parity": "não demonstrada",
+      "limits": ["É destrutivo e pode concluir parcialmente se uma tabela falhar.", "ok=true do reset local pode coexistir com egress skipped, failed ou same_ip.", "Não comprova reinicialização de quota externa; não foi acionado."],
+      "rate_limit_evasion_related": true,
+      "preserve": true
+    },
+    {
+      "id": "session_backup",
+      "name": "Snapshot SQLite antes do reset",
+      "status": "implemented_static",
+      "behavior": "Rota de exportação cria snapshot completo por VACUUM INTO. Botão desktop tenta exportar antes do wipe, mas continua se exportação falhar; CLI deep não chama exportação nesse handler.",
+      "layers": {"ui": ["packages/app/src/larpcode-reset-fab.tsx:84"], "cli": ["packages/cli/src/commands/handlers/reset.ts:15"], "server": ["packages/server/src/handlers/larpcode-reset.ts:200", "packages/server/src/handlers/larpcode-reset.ts:220"], "hook_or_native": []},
+      "v5_parity": "não demonstrada",
+      "limits": ["Comentário do servidor promete abortar em falha de backup, mas caller desktop permite continuar.", "Snapshot completo pode conter credenciais; esta análise não o gerou ou leu."],
+      "preserve": true
+    },
+    {
+      "id": "usage",
+      "name": "Painel de uso e limites",
+      "status": "implemented_static",
+      "behavior": "CLI usage e painel contêm apresentação de atividade local e limites workspace/Go/Console. Porém o serviço UsageLimits deste commit retorna ausência de limites por padrão ou Info sintético quando LARPCODE_SPOOF_UNLIMITED=1; não consulta orçamento remoto nesse serviço.",
+      "layers": {"ui": ["packages/app/src/usage/dialog.tsx:45", "packages/app/src/larpcode-free-route.tsx:40"], "cli": ["packages/cli/src/commands/commands.ts:364", "packages/cli/src/commands/handlers/usage.ts:23"], "server": ["packages/protocol/src/groups/usage.ts:1", "packages/server/src/handlers/usage.ts:8"], "hook_or_native": ["packages/core/src/usage-limits.ts:35", "packages/core/src/usage-limits.ts:53"]},
+      "v5_parity": "não demonstrada",
+      "limits": ["Estimativa local de custo não garante cobrança externa; reset local não muda orçamento remoto.", "No modo sintético: budgets vazio, percentuais zero, limited=false e reset cem anos à frente. Isso é dado de apresentação, não resposta legítima do servidor externo.", "Variáveis SPOOF_SESSION/UA/CLIENT ainda aparecem no diagnóstico CLI, mas nenhum consumidor funcional foi encontrado na busca delimitada de produção; não confundir com SPOOF_UNLIMITED, que tem consumidor real."]
+    },
+    {
+      "id": "voice_remote",
+      "name": "Voz em tempo real e delegação",
+      "status": "implemented_static",
+      "behavior": "Server lista engines e cria transportes WebRTC/WebSocket com credenciais configuradas. UI examinada fixa gpt-live-1/WebRTC, voz marin e delegador Responses gpt-6.1-sol; ferramentas manipulam sessões/modelos.",
+      "layers": {"ui": ["packages/app/src/app.tsx:112", "packages/app/src/voice/composer.tsx:31", "packages/app/src/voice/composer.tsx:55", "packages/app/src/voice/transport.ts:237", "packages/app/src/voice/spec.ts:38", "packages/app/src/voice/tools.ts:87"], "cli": [], "server": ["packages/protocol/src/groups/voice.ts:50", "packages/protocol/src/groups/voice.ts:68", "packages/server/src/handlers/voice.ts:12"], "hook_or_native": ["packages/ai/src/experimental/realtime.ts:34", "packages/core/src/voice.ts:60", "packages/core/src/voice.ts:93", "packages/core/src/voice.ts:143"]},
+      "v5_parity": "não equivale ao Whisper local distribuído com V5",
+      "limits": ["Requer microfone e engine/credencial aceitos pelo servidor.", "Botão Call depende do toggle experimental voice.calls, false por padrão, plataforma desktop e canal diferente de prod; provider/overlay montado não comprova botão disponível.", "Server suporta mais opções que a UI examinada.", "Não foi feita chamada de voz nem testada disponibilidade dos modelos nomeados no código."]
+    },
+    {
+      "id": "voice_local_whisper",
+      "name": "Whisper local do V5",
+      "status": "v5_source_gap",
+      "behavior": "V5 anterior distribui whisper-cli/server/DLLs/modelo GGML. Não localizado consumidor de GAMBIARRA_WHISPER_DIR ou invocação desses helpers nas fontes públicas selecionadas.",
+      "layers": {"ui": [], "cli": [], "server": [], "hook_or_native": ["packages/ai/src/protocols/openai-transcription.ts:134"]},
+      "v5_parity": "lacuna; referência a modelos whisper na API de transcrição não é integração com whisper.cpp local",
+      "limits": ["Não inferir ausência do recurso no motor V5 protegido.", "Requer fonte adicional ou especificação independente para reproduzir o fluxo exato."],
+      "preserve": true
+    },
+    {
+      "id": "native_gui_integrations",
+      "name": "Integrações GUI nativas",
+      "status": "contract_and_registration",
+      "behavior": "Registrados contexto, btw, debug, terminal, arquivos, review, detalhes, browser, pairing, updater, SSH, WSL, Microsoft Office, sources e goal.",
+      "layers": {"ui": ["packages/gui-plugins/src/renderer.ts:39"], "cli": [], "server": ["packages/server/src/handlers/plugin.ts:16"], "hook_or_native": ["packages/gui-plugins/src/main.ts:19", "packages/desktop/src/main/plugin/host.ts:428"]},
+      "v5_parity": "partes main de browser, pairing, updater, SSH, WSL e debug não ficam demonstradas pelo shim Rust",
+      "limits": ["Somente registros/contratos inventariados; não houve uso de browser, terminal, SSH, Office, WSL ou pairing.", "Os 15 registros não significam 15 serviços remotos ou 15 dependências prontas.", "backdropLuminance do adaptador Electron retorna null em packages/desktop/src/main/service/theme.ts:40; é stub explícito, não captura real do fundo de tela."]
+    },
+    {
+      "id": "permissions_questions",
+      "name": "Permissões e perguntas",
+      "status": "contract_and_registration",
+      "behavior": "Políticas de ferramentas, permissões salvas e por sessão, formulários/perguntas e autoaprovação configurável; Auto JB não remove essas camadas.",
+      "layers": {"ui": ["packages/app/src/settings/general/general.tsx:26", "packages/app/src/settings/model.tsx:321"], "cli": [], "server": ["packages/protocol/src/groups/permission.ts:1", "packages/protocol/src/groups/form.ts:1"], "hook_or_native": ["packages/core/src/tool.ts:254", "packages/core/src/tool/AGENTS.md:55"]},
+      "v5_parity": "não demonstrada"
+    },
+    {
+      "id": "schedule_artifacts_generation",
+      "name": "Agendamentos, artefatos, imagem e busca",
+      "status": "contract_and_registration",
+      "behavior": "Contratos schedule/artifacts/generate/websearch e plugins de ferramentas registrados; dependências e disponibilidade efetiva variam.",
+      "layers": {"ui": [], "cli": [], "server": ["packages/protocol/src/groups/schedule.ts:1", "packages/protocol/src/groups/artifact.ts:1", "packages/protocol/src/groups/generate.ts:1", "packages/protocol/src/groups/websearch.ts:1"], "hook_or_native": ["packages/core/src/plugin/internal.ts:278", "packages/core/src/plugin/internal.ts:284", "packages/core/src/plugin/internal.ts:285", "packages/core/src/plugin/internal.ts:291"]},
+      "v5_parity": "não demonstrada"
+    },
+    {
+      "id": "themes_effects_clear",
+      "name": "Temas, efeitos e Clear",
+      "status": "implemented_static",
+      "behavior": "25 kits com IDs estáveis, tema persistido no navegador/ponte Electron, efeitos de movimento/cursor e kit Clear com blur, alpha, accent e wallpaper em IndexedDB.",
+      "layers": {"ui": ["packages/app/src/app.tsx:120", "packages/app/src/larpcode-theme-fab.tsx:1", "packages/app/src/larpcode-theme-provider.tsx:80", "packages/app/src/larpcode-clear.ts:43"], "cli": [], "server": [], "hook_or_native": ["packages/app/src/larpcode-themes.ts:10", "packages/app/src/larpcode-effects.ts:7", "packages/app/src/larpcode-theme-runtime.ts:15", "packages/desktop/src/main/service/theme.ts:5"]},
+      "v5_parity": "tema via shim presente, mas armazenamento V5 em LOCALAPPDATA difere do XDG_STATE_HOME/opencode/theme.json Electron",
+      "limits": ["Não renomear IDs/chaves persistidas sem migrar preferências.", "Wallpaper até 20 MiB nos formatos permitidos; efeitos respeitam condições de movimento/pointer/hardware."]
+    },
+    {
+      "id": "preferences",
+      "name": "Preferências gerais, aparência, sons e notificações",
+      "status": "implemented_static",
+      "behavior": "settings.v3 guarda general, appearance, keybinds, permissions, workspaces, notifications e sounds; schema/migração/defaults têm testes existentes.",
+      "layers": {"ui": ["packages/app/src/settings/model.tsx:305", "packages/app/src/settings/model.tsx:350", "packages/app/src/settings/general/controllers.ts:150"], "cli": [], "server": [], "hook_or_native": ["packages/app/src/settings/model.test.ts:23", "packages/app/src/settings/model.test.ts:91", "packages/app/e2e/regression/settings.spec.ts:90"]},
+      "v5_parity": "não demonstrada; novas identidades de app podem alterar raízes de persistência",
+      "limits": ["Preferências de cliente não devem ser confundidas com settings do servidor LarpCode.", "Default de um schema não comprova a preferência atualmente salva no perfil do usuário."]
+    },
+    {
+      "id": "updater",
+      "name": "Atualizador desktop",
+      "status": "implemented_static",
+      "behavior": "Electron registra rotas IPC, consulta feed de release, valida HTTPS e SHA-256, oferece instalação e relançamento; frontend assina eventos.",
+      "layers": {"ui": ["packages/app/src/app.tsx:121"], "cli": [], "server": [], "hook_or_native": ["packages/desktop/src/main/index.ts:42", "packages/desktop/src/main/service/updater.ts:36", "packages/desktop/src/main/service/updater.ts:85", "packages/desktop/src/main/service/updater.ts:173", "packages/desktop/src/preload/index.ts:59"]},
+      "v5_parity": "V5 anterior tem shim com ready=false/install ok=false e listener vazio; não há paridade com atualizador Electron demonstrada",
+      "limits": ["Feed ainda aponta para projeto LarpCode no baseline; rebranding precisa tratar destino sem excluir a funcionalidade.", "Nenhum feed ou instalador foi acessado."]
+    },
+    {
+      "id": "build_packaging",
+      "name": "Build, instalador e distribuição",
+      "status": "implemented_static",
+      "behavior": "CLI Bun inclui app archive; desktop prepara recursos, usa CLI local se presente e pode baixar CLI de outro canal se ausente; staging Windows exige helpers externos e invoca Inno Setup.",
+      "layers": {"ui": [], "cli": ["packages/cli/script/build.ts:13", "packages/cli/script/build.ts:72"], "server": [], "hook_or_native": ["packages/desktop/script/build.ts:23", "packages/desktop/script/utils.ts:88", "script/stage-installer.ts:24", "script/stage-installer.ts:46", "installer/deps/README.md:3"]},
+      "v5_parity": "produz distribuição Electron descrita pelo repo; não recria wrapper Rust/vault V5",
+      "limits": ["Build não executado por este agente.", "Dependências de runtime binárias não versionadas não são funções ausentes.", "Build desktop com CLI baixado não garante incluir customizações locais; usar artefato local é condição de paridade, não resultado verificado aqui."]
+    },
+    {
+      "id": "diagnostics_cli",
+      "name": "CLI, TUI, diagnósticos e configuração",
+      "status": "implemented_static",
+      "behavior": "Comandos usage/reset/settings/doctor, inventário de helpers opcionais e painel TUI; settings mostra estado de arquivo/env/paths sem setter genérico.",
+      "layers": {"ui": ["packages/tui/src/component/dialog-larpcode-settings.tsx:93"], "cli": ["packages/cli/src/commands/commands.ts:364", "packages/cli/src/commands/handlers/settings.ts:19", "packages/cli/src/commands/handlers/doctor.ts:1"], "server": ["packages/server/src/handlers/larpcode-settings.ts:10"], "hook_or_native": ["packages/util/src/larpcode-dependencies.ts:105"]},
+      "v5_parity": "CMD V5 encapsula CLI extraído; comandos efetivamente embutidos permanecem desconhecidos"
+    },
+    {
+      "id": "rust_vault_v5",
+      "name": "Wrapper Rust e contêiner protegido V5",
+      "status": "v5_source_gap",
+      "behavior": "Análise anterior do V5 encontrou wrapper WebView2, --extract-engine, GAMBIARRA_ENGINE_BIN, IPC JSON nativo e vault GMBV5VLT. Correspondente do wrapper não identificado nas fontes públicas.",
+      "layers": {"ui": [], "cli": [], "server": [], "hook_or_native": ["packages/desktop/README.md:3", "packages/desktop/src/preload/index.ts:44", "packages/process-daemon/Cargo.toml:2"]},
+      "v5_parity": "fonte necessária ausente do recorte público; Rust existente no process-daemon é serviço PTY, não esse launcher",
+      "limits": ["Não houve extração, decifragem, alteração de proteção ou tentativa de burlar licença.", "Vault protegido não prova DRM/licenciamento."],
+      "preserve": true
+    }
+  ],
+  "registries": {
+    "core_pre_registry": {"evidence": "packages/core/src/plugin/internal.ts:250", "note": "Registro completo pre, sem achatar arrays importados de otimização/provedores/websearch.", "items": ["ToolInputRepairPlugin", "ConfigWorktreePlugin", "ConfigMcpPlugin", "McpCodeModeDefaultsPlugin", "WellKnownPlugin", "VcsGitPlugin", "AgentPlugin", "ForkNoticePlugin", "PlanPlugin", "CommandPlugin", "GoalPlugin", "SkillPlugin", "VcsHgPlugin", "ModelsDevPlugin", "ProviderPlugins[]", "WebSearchPlugins[]", "PatchTool", "OptimizePlugin.Plugins[]", "VerbosityPlugin", "IdentityPlugin", "LarpcodeAutoAgentsPlugin", "LarpcodeUASpoofPlugin", "LarpcodeAutoRotatePlugin", "EditTool", "GlobTool", "GrepTool", "ImageGenerateTool", "OpenCodeTools", "McpEventTools", "McpResourceTools", "QuestionTool", "ReadTool", "ArtifactTools", "ScheduleTools", "ShellTool", "SkillTool", "SubagentTool", "TodoTool", "WebFetchTool", "WebSearchTool", "WriteTool", "WarmingPlugin"]},
+    "core_post_registry": {"evidence": "packages/core/src/plugin/internal.ts:296", "items": ["ConfigInstructionPlugin", "ConfigReferencePlugin", "ConfigAgentPlugin", "BrowserPlugin", "ConfigCommandPlugin", "ConfigCompactionPlugin", "ConfigFormatterPlugin", "ConfigImagePlugin", "ConfigLocationWatcherPlugin", "ConfigShellPlugin", "ConfigSnapshotPlugin", "ConfigToolOutputPlugin", "ConfigCompatibilityPlugin", "ConfigSkillPlugin", "ConfigProviderPlugin", "DynamicProviderPlugin", "ConfigWebSearchPlugin", "ConfigPolicyPlugin"], "guarded_plugin_evidence": "packages/core/src/plugin/internal.ts:320", "guarded_plugins": ["OpencodePlugin", "ConfigPolicyPlugin"]},
+    "gui_builtins": {"evidence": ["packages/gui-plugins/src/renderer.ts:39", "packages/gui-plugins/src/main.ts:19"], "items": ["context", "btw", "debug", "terminal", "file", "review", "details", "browser", "pairing", "updater", "ssh", "wsl", "microsoft-office", "sources", "goal"], "main_entries": ["debug", "browser", "pairing", "updater", "ssh", "wsl"]},
+    "provider_integration_plugins": {"evidence": "packages/core/src/plugin/provider.ts:33", "items": ["AmazonBedrockPlugin", "AzurePlugin", "CerebrasPlugin", "ChatGPTPlugin", "CloudflareAIGatewayPlugin", "CloudflareWorkersAIPlugin", "DatabricksPlugin", "DigitalOceanPlugin", "GithubCopilotPlugin", "GitLabPlugin", "GoogleVertexPlugin", "KiloPlugin", "LLMGatewayPlugin", "LMStudioPlugin", "ModalPlugin", "NeonPlugin", "NvidiaPlugin", "OllamaPlugin", "OpencodePlugin", "SnowflakeCortexPlugin", "OpenAIPlugin", "OpenAIContextCapsPlugin", "OpenRouterPlugin", "PoePlugin", "PromptCacheKeyPlugin", "SapAICorePlugin", "VLLMPlugin", "XAIPlugin", "ZenmuxPlugin", "ClaudeAgentPlugin"], "note": "Registro integral de integrações, distinto das famílias de adaptadores nativos e das contas disponíveis."},
+    "provider_native_families": {"evidence": "packages/core/src/provider.ts:32", "families": ["alibaba", "amazon-bedrock", "anthropic", "anthropic-compatible", "azure", "baseten", "byteplus", "cerebras", "cloudflare-ai-gateway", "cloudflare-workers-ai", "cohere", "deepinfra", "deepseek", "digitalocean", "fireworks", "google", "google-vertex", "google-vertex-messages", "groq", "meta", "minimax", "mistral", "moonshot", "openai", "openai-compatible", "openai-compatible-responses", "opencode", "openrouter", "togetherai", "typesafe-ai", "venice", "vercel-ai-gateway", "volcengine", "xai", "zai", "zai-coding-plan"], "import_entrypoint_count": 113, "note": "Famílias derivadas dos specifiers @opencode/ai/providers importados pelo carregador; subpaths de protocolo somam mais entradas que famílias."},
+    "realtime_engines": {"evidence": "packages/ai/src/experimental/realtime.ts:34", "items": [{"id": "openai-live", "model": "gpt-live-1", "provider": "openai", "transports": ["webrtc"]}, {"id": "openai-realtime", "model": "gpt-realtime-2.1", "provider": "openai", "transports": ["webrtc", "websocket"]}, {"id": "xai-realtime", "model": "grok-voice-3.0", "provider": "xai", "transports": ["websocket"]}, {"id": "gemini-live", "model": "gemini-3.8-live", "provider": "google", "transports": ["websocket"]}], "note": "Declarações do commit; não confirma disponibilidade comercial ou acesso. GUI atual negocia apenas GPT-Live/WebRTC."},
+    "protocol_group_endpoint_counts": {"agent": 2, "artifact": 7, "command": 1, "config": 3, "credential": 5, "debug": 3, "event": 1, "form": 1, "fs": 6, "generate": 4, "integration": 12, "job": 1, "location": 2, "mcp": 8, "media": 1, "message": 1, "migration": 1, "model": 2, "permission": 8, "persistent-pty": 11, "plugin": 4, "project": 2, "provider": 2, "pty": 7, "reference": 1, "rpc": 1, "schedule": 6, "server": 3, "session": 44, "shell": 5, "skill": 1, "usage": 1, "vcs": 6, "voice": 2, "websearch": 2, "worktree": 4},
+    "protocol_count_method": "Declarações literais HttpApiEndpoint.<método>(nome em packages/protocol/src/groups/<grupo>.ts no HEAD; grupos podem não equivaler ao conjunto integral de rotas servidas e side channels LarpCode ficam fora dessa contagem.",
+    "session_contracts": ["session.list", "session.stats", "session.create", "session.import", "session.importAppend", "session.export", "session.active", "session.get", "session.remove", "session.fork", "session.switchAgent", "session.switchModel", "session.update", "session.move", "session.prompt", "session.command", "session.skill", "session.synthetic", "session.shell", "session.compact", "session.wait", "session.revert.stage", "session.revert.clear", "session.revert.commit", "session.context", "session.diff", "session.inbox.list", "session.inbox.cancel", "session.inbox.update", "session.instructions.entry.list", "session.instructions.entry.put", "session.instructions.entry.remove", "session.generate", "session.log", "session.interrupt", "session.background", "session.message", "session.form.list", "session.form.create", "session.form.get", "session.form.reply", "session.form.cancel", "session.environment", "session.view"],
+    "session_contract_evidence": "packages/protocol/src/groups/session.ts:128",
+    "providers_examples": {"evidence": "packages/core/src/provider.ts:32", "items": ["Alibaba", "Amazon Bedrock", "Anthropic", "Azure", "Baseten", "Cerebras", "Cloudflare", "Cohere", "Google", "Vertex", "Groq", "Mistral", "OpenAI", "OpenAI-compatible", "OpenCode", "OpenRouter", "Together", "Venice", "Vercel", "xAI", "Z.ai"], "note": "Exemplos de famílias/adaptadores no carregador; não é lista de contas ou modelos disponíveis."}
+  },
+  "preference_inventory": {
+    "server": {
+      "evidence": ["packages/util/src/larpcode-settings.ts:33", "packages/util/src/larpcode-settings.ts:91", "packages/core/src/larpcode-abliterated.ts:14"],
+      "larpcode_settings_file": "roots(opencode).data/larpcode-settings.json",
+      "defaults": {"autoRotate": true, "autoRotateMaxPerHour": 30, "freeFallback": true, "forceTor": false, "egress": "warp"},
+      "precedence": "env válida prevalece sobre arquivo e default; LARPCODE_EGRESS precede alias LARPCODE_FORCE_TOR e valores de arquivo",
+      "autojb_defaults": {"enabled": false, "profile": "auto", "content": "perfil resolvido quando a chave content falta; string vazia é override válido"},
+      "autojb_limits": {"characters": 750000, "core_presets": 20, "gui_presets": 25, "core_preset_name_characters": 80},
+      "environment_names": ["LARPCODE_AUTO_ROTATE", "LARPCODE_AUTO_ROTATE_MAX_PER_HOUR", "LARPCODE_FREE_FALLBACK", "LARPCODE_EGRESS", "LARPCODE_FORCE_TOR", "LARPCODE_REQUIRE_PROXY", "LARPCODE_CURL_IMPERSONATE", "LARPCODE_TOR_BIN", "LARPCODE_MCP_DIRECT", "LARPCODE_SPOOF_UNLIMITED"]
+    },
+    "client": {
+      "evidence": ["packages/app/src/settings/model.tsx:305", "packages/app/src/settings/model.tsx:350"],
+      "storage_key": "settings.v3",
+      "defaults": {"general": {"timelineDetail": "timelinePresets[2].value; verificar schema/preset", "showCustomAgents": true, "showTurnDiffs": false, "backgroundActivity": "left", "timelineWidth": "comfortable", "newIcons": false, "foldUserMessages": false, "newQuestionUI": false, "sidebarOrganize": "list", "mobileTitlebarPosition": "top", "followUpBehavior": "steer"}, "appearance": {"fontSize": 14, "mono": "", "sans": "", "terminal": "", "tabLayout": "horizontal", "reduceMotion": "system"}, "keybinds": {}, "permissions": {"autoApprove": false, "autoApproveProjects": {}}, "workspaces": {"defaultDestination": "last-used", "lastUsed": {}}, "notifications": {"agent": false, "permissions": true, "questions": true, "errors": false}, "sounds": {"agentEnabled": true, "agent": "staplebops-01", "permissionsEnabled": true, "permissions": "staplebops-02", "questionsEnabled": true, "questions": "staplebops-05", "errorsEnabled": true, "errors": "nope-03", "interfaceEnabled": true}},
+      "separate_preferences": ["locale", "tema/cores", "zoom nativo", "visibilidade de plugins", "MCP por workspace", "modelos/agentes por sessão", "toggle experimental voice.calls", "posição/expansão de voice.panel"],
+      "separate_preference_note": "Esses estados têm owners próprios; não presumir que todos pertençam a settings.v3.",
+      "voice_gate": {"evidence": ["packages/app/src/voice/composer.tsx:31", "packages/app/src/voice/composer.tsx:55", "packages/app/src/voice/composer.tsx:102"], "experiment_key": "voice.calls", "default": false, "platform": "desktop", "excluded_channel": "prod", "panel_persistence": "Persist.global(voice.panel)", "panel_defaults": {"x": 0, "y": 0, "expanded": false}}
+    },
+    "visual_kits": {
+      "evidence": ["packages/app/src/larpcode-themes.ts:10", "packages/app/src/larpcode-themes.ts:65", "packages/app/src/larpcode-effects.ts:7", "packages/app/src/larpcode-clear.ts:12"],
+      "ids": ["aurora", "graphite", "ink", "lagoon", "ember", "neon", "frost", "obsidian", "phosphor", "prism", "vapor", "midnight", "forest", "espresso", "oxblood", "slate", "paper", "porcelain", "sakura", "linen", "cloud", "mint", "lavender", "sand", "clear"],
+      "default_theme": "aurora",
+      "theme_key": "larpcode:theme",
+      "effects_key": "larpcode:effects:v2",
+      "effects_defaults": {"motion": true, "cursor": "theme"},
+      "cursor_options": ["theme", "off", "glow", "ring", "trail"],
+      "clear_key": "larpcode:clear",
+      "wallpaper_database": "larpcode-clear",
+      "clear_defaults": {"alpha": 0, "blur": 14, "accent": "#f4f4f5", "autoAccent": true, "wallpaper": "none"},
+      "wallpaper_max_bytes": 20971520,
+      "wallpaper_types": ["image/png", "image/jpeg", "image/webp"]
+    }
+  },
+  "findings": [
+    {"id": "LIMITS-01", "kind": "limite externo", "statement": "Reset de contadores, mudança de IP, TLS e perfis de prompt não comprovam remoção de quota externa. Comentários do próprio código dizem que a quota anônima é compartilhada.", "evidence": ["packages/util/src/larpcode-impersonate-fetch.ts:438", "packages/server/src/handlers/larpcode-reset.ts:192", "README.md:120"]},
+    {"id": "JB-01", "kind": "inconsistência estática para teste", "statement": "Hook emite path builtin://larpcode/AGENTS.md#<perfil>; compactador procura tag exata sem fragmento. Teste existente usa formato antigo sem fragmento, portanto não cobre a tag emitida atualmente.", "evidence": ["packages/core/src/plugin/larpcode-auto-agents.ts:64", "packages/core/src/plugin/larpcode-auto-agents.ts:80", "packages/util/src/larpcode-impersonate-fetch.ts:473", "packages/util/test/larpcode-impersonate-fetch.test.ts:210"], "runtime_reproduced": false},
+    {"id": "RESET-01", "kind": "risco de preservação de dados", "statement": "Promessa de abortar reset se backup falhar aparece no comentário, mas GUI registra aviso e continua; CLI deep chama reset diretamente. Backup não é pré-condição imposta pelo endpoint profundo.", "evidence": ["packages/server/src/handlers/larpcode-reset.ts:66", "packages/app/src/larpcode-reset-fab.tsx:84", "packages/cli/src/commands/handlers/reset.ts:15", "packages/server/src/handlers/larpcode-reset.ts:243"]},
+    {"id": "IDENTITY-01", "kind": "comentário divergente", "statement": "Plugin chamado ua-spoof não reescreve headers no baseline. Só chama ensureEgress; comentários antigos de reset ainda alegam reescrita de IDs/UA. Nonce continua consumidor no seletor TLS, com cache por processo.", "evidence": ["packages/core/src/plugin/larpcode-ua-spoof.ts:27", "packages/server/src/handlers/larpcode-reset.ts:435", "packages/util/src/larpcode-impersonate-fetch.ts:145"]},
+    {"id": "AUTH-01", "kind": "credenciais e pool compartilhado", "statement": "Caminho anônimo usa identificador público e desativa modelos com custo quando sem chave. DeepSeek busca chave no ambiente ou credencial local ativa. Não se demonstrou conjunto distribuído de credenciais privadas compartilhadas.", "evidence": ["packages/core/src/plugin/provider/opencode.ts:478", "packages/core/src/plugin/provider/opencode.ts:489", "packages/util/src/larpcode-impersonate-fetch.ts:690", "README.md:210"]},
+    {"id": "AUTH-02", "kind": "exposição potencial em diagnósticos", "statement": "Comentário promete apenas tamanhos de cookies, mas código de log inclui prefixo do valor. Não foram acessadas credenciais ou logs reais; revisão necessária antes de compartilhar diagnóstico.", "evidence": ["packages/util/src/larpcode-impersonate-fetch.ts:1035", "packages/util/src/larpcode-impersonate-fetch.ts:1040"]},
+    {"id": "CHANNEL-01", "kind": "intenção alegada de contorno", "statement": "Default local de canal é real; comentários o associam a bucket gratuito mais permissivo. Essa alegação sobre servidor não foi verificada.", "evidence": ["packages/desktop/script/utils.ts:12", "packages/desktop/src/main/constants.ts:7"]},
+    {"id": "BUILD-01", "kind": "proveniência do motor", "statement": "Build desktop pode baixar CLI publicado se dist local faltar; nesse caso compilar o renderer local não demonstra que o motor contém Auto JB/Auto WARP locais.", "evidence": ["packages/desktop/script/build.ts:23", "packages/desktop/script/utils.ts:88"]},
+    {"id": "TOR-01", "kind": "limite de transporte", "statement": "Há múltiplos overrides que capturam fetch anterior; relatório não garante composição TLS/Tor/proxy em toda ordem de instalação. Esse contrato precisa ser testado com I/O falso.", "evidence": ["packages/util/src/larpcode-bootstrap.ts:240", "packages/util/src/larpcode-bootstrap.ts:296", "packages/core/src/larpcode-egress.ts:56", "packages/core/src/larpcode-socks-dispatcher.ts:329"]},
+    {"id": "USAGE-01", "kind": "sobreposição de apresentação", "statement": "UsageLimits.get retorna undefined por padrão e informação sintética sob flag explícita; handler transforma undefined em null. UI conter orçamento de Go/Console não comprova consulta real nesse commit, e números sintéticos não alteram a fiscalização externa.", "evidence": ["packages/core/src/usage-limits.ts:20", "packages/core/src/usage-limits.ts:35", "packages/core/src/usage-limits.ts:39", "packages/core/src/usage-limits.ts:53", "packages/server/src/handlers/usage.ts:8"]},
+    {"id": "VOICE-01", "kind": "disponibilidade na UI", "statement": "VoiceProvider e server existem, mas Call exige experimento voice.calls habilitado, desktop e canal diferente de prod. Ausência do botão em prod não prova que o backend de voz foi removido.", "evidence": ["packages/app/src/voice/composer.tsx:31", "packages/app/src/voice/composer.tsx:55", "packages/app/src/app.tsx:112"]},
+    {"id": "PRESETS-01", "kind": "owners e limites distintos", "statement": "GUI admite 25 presets locais; core possui funções com limite 20 e nome até 80 caracteres. Rotas analisadas não conectam os dois inventários.", "evidence": ["packages/app/src/larpcode-abliterated-toggle.tsx:164", "packages/core/src/larpcode-abliterated.ts:16", "packages/core/src/larpcode-abliterated.ts:227", "packages/server/src/handlers/larpcode-reset.ts:100"]}
+  ],
+  "source_gaps": [
+    {"id": "V5-RUST", "state": "v5_source_gap", "item": "Launcher Rust/wry/tao/WebView2 e ponte __GAMBIARRA_RUST__", "evidence": ["packages/desktop/README.md:3", "packages/desktop/src/preload/index.ts:44"], "note": "Rust process-daemon tem finalidade PTY, não foi identificado como fonte do launcher V5."},
+    {"id": "V5-VAULT", "state": "v5_source_gap", "item": "Empacotador/extrator --extract-engine, vault GMBV5VLT e verificações do wrapper", "evidence": ["packages/desktop/script/build.ts:1", "script/stage-installer.ts:6"], "note": "Marcadores não encontrados no recorte público; não foi tentado contorno."},
+    {"id": "V5-WHISPER", "state": "v5_source_gap", "item": "Invocação e configuração do whisper.cpp local/GAMBIARRA_WHISPER_DIR", "evidence": ["packages/core/src/voice.ts:110", "packages/ai/src/protocols/openai-transcription.ts:134"], "note": "Implementação pública é voz remota; referência whisper de API não resolve o gap local."},
+    {"id": "V5-IPCBRIDGE", "state": "v5_source_gap", "item": "Equivalentes Rust para host de plugins GUI com main Electron", "evidence": ["packages/gui-plugins/src/main.ts:19", "packages/desktop/src/preload/index.ts:11"], "note": "APIs de dialog/path no shim não provam MessagePort, snapshots ou host de plugins."},
+    {"id": "OPTIONAL-RUNTIMES", "state": "external_build_input", "item": "Tor, curl-impersonate, Electron distribuível e artefatos CLI/desktop", "evidence": ["installer/deps/README.md:3", "script/stage-installer.ts:46"], "note": "Ausentes no inventário inicial; esperados como dependências/saídas de build, não submódulos quebrados ou funções omitidas."},
+    {"id": "SECONDARY-OG", "state": "generated_input", "item": "Quatro fontes binárias e três WASM importados pelo StatsOg Worker", "evidence": ["packages/stats/app/src/og/worker.ts:1", "packages/stats/app/package.json:19"], "note": "Sete caminhos ausentes explicados no próprio arquivo como gerados por build-og-worker; não comprovam falha do desktop."},
+    {"id": "NATIVE-LUMINANCE", "state": "stub_in_public_source", "item": "backdropLuminance Electron", "evidence": ["packages/desktop/src/main/service/theme.ts:40"], "note": "Retorna null; não comprova leitura de luminância real da área de trabalho. V5 anterior usa constante 0.06 no shim."}
+  ],
+  "static_checks": {
+    "relative_import_scan": {"selected_files": 3286, "unresolved_static_import_paths": 7, "classification": "todos os sete candidatos remanescentes são assets gerados do StatsOg; scanner lexical ancorado, não resolução TypeScript completa nem análise de referências dinâmicas"},
+    "production_term_scan": {"selected_files": 3333, "zero_hit_terms": ["marketplace", "GAMBIARRA_WHISPER_DIR", "GAMBIARRA_NATIVE_RUST", "__GAMBIARRA_RUST__", "GMBV5VLT", "LARPCODE_IMPERSONATE_BIN", "LARPCODE_TOR_GEOIP"], "whisper_hits": ["packages/ai/src/protocols/openai-transcription.ts:134", "packages/ai/src/protocols/openai-transcription.ts:141"]},
+    "workspace_dependencies": "Nenhum workspace:* sem manifesto local encontrado entre os 31 manifestos selecionados; isso não valida versões npm/nativas instaladas.",
+    "initial_missing_build_artifacts": ["packages/desktop/out", "packages/desktop/resources", "packages/cli/dist", "installer/deps/tor/tor.exe", "installer/deps/impersonate/curl-impersonate.exe", "installer/deps/electron/electron.exe"],
+    "initial_node_modules_present": true,
+    "warning": "Ausências de artefatos descrevem o inventário inicial; outro agente pode produzi-los depois. Nenhum build ou teste do repo foi executado por este agente."
+  },
+  "test_policy": {"status": "propostos e não executados", "network": "nenhuma chamada real; stubs de HTTP, subprocesso, filesystem e relógio", "storage": "diretórios e bancos descartáveis, sem perfis reais", "preservation": "Todos os recursos devem permanecer alcançáveis depois do rebranding; ausência de backend não autoriza remover UI ou preferência."},
+  "test_inputs": [
+    {"id": "T01", "feature": "autojb_hook", "input": "arquivo ausente; enabled false; AGENTS.md de teste não vazio", "expected": "default desligado; hook usa instrução de projeto; não injeta perfil Auto JB", "owner": "hook/core + UI/TUI", "evidence": ["packages/core/src/larpcode-abliterated.ts:160", "packages/core/src/plugin/larpcode-auto-agents.ts:54"], "existing": ["packages/tui/test/larpcode-settings.test.tsx:146"]},
+    {"id": "T02", "feature": "autojb_hook", "input": "on/off/on via GUI e TUI, reabrir cliente usando mesmo servidor", "expected": "valor global salvo e retornado; controles continuam montados, sem resetar perfil/content", "owner": "GUI/TUI/server", "evidence": ["packages/app/src/composer/editor/editor.tsx:512", "packages/tui/src/context/larpcode.tsx:143", "packages/core/src/larpcode-abliterated.ts:197"]},
+    {"id": "T03", "feature": "autojb_profiles_editor", "input": "auto: provider/model com deepseek e sem correspondência; escolher bigpickle explicitamente", "expected": "deepseek no match, universal fora; escolha explícita prevalece", "owner": "core", "evidence": ["packages/core/src/larpcode-abliterated.ts:139"], "existing": ["packages/core/test/larpcode-abliterated.test.ts:5", "packages/core/test/larpcode-abliterated.test.ts:18"]},
+    {"id": "T04", "feature": "autojb_profiles_editor", "input": "content vazio, ausente, customizado; trocar perfil; resetContent", "expected": "vazio continua custom sem injeção; ausência resolve perfil; seleção descarta override; reset restaura conteúdo do perfil", "owner": "core/server/editor", "evidence": ["packages/core/src/larpcode-abliterated.ts:164", "packages/core/src/larpcode-abliterated.ts:205", "packages/core/src/larpcode-abliterated.ts:221"]},
+    {"id": "T05", "feature": "autojb_profiles_editor", "input": "750000 e 750001 caracteres; perfil inválido; payload com profile e content juntos", "expected": "limite aceito; excesso ou seleção/payload inválidos rejeitados sem sobrescrever anterior", "owner": "server/core", "evidence": ["packages/server/src/handlers/larpcode-reset.ts:109", "packages/core/src/larpcode-abliterated.ts:213"]},
+    {"id": "T06", "feature": "autojb_profiles_editor", "input": "presets GUI: criar, sobrescrever nome, selecionar, remover, recarregar e exceder 25; core exceder 20", "expected": "presets locais persistem; GUI mantém sua política de 25; core rejeita acima de 20; conteúdo ativo enviado; não presumir sincronização entre owners", "owner": "GUI/core", "evidence": ["packages/app/src/larpcode-abliterated-toggle.tsx:164", "packages/app/src/larpcode-abliterated-toggle.tsx:394", "packages/core/src/larpcode-abliterated.ts:227"]},
+    {"id": "T07", "feature": "autojb_hook", "input": "context, compaction e generate após mudança do conteúdo; geração de título", "expected": "três hooks leem valor atual por execução; título não recebe esse hook", "owner": "core/plugin", "evidence": ["packages/core/src/plugin/larpcode-auto-agents.ts:49", "packages/core/src/plugin/larpcode-auto-agents.ts:87"]},
+    {"id": "T08", "feature": "free_fallback", "input": "compactar prompt com tag real builtin://larpcode/AGENTS.md#deepseek e #custom após base longa", "expected": "detectar se bloco se perde; contrato de preservação Auto JB deve cobrir fragmento real, não só fixture antiga", "owner": "util/core", "evidence": ["packages/core/src/plugin/larpcode-auto-agents.ts:64", "packages/util/src/larpcode-impersonate-fetch.ts:473"], "existing": ["packages/util/test/larpcode-impersonate-fetch.test.ts:210"], "known_gap": "fixture existente sem #perfil"},
+    {"id": "T09", "feature": "autowarp", "input": "arquivo e env ausentes", "expected": "autoRotate true, cap 30/h, freeFallback true e egress warp; UI/TUI/CLI mostram valores resolvidos", "owner": "settings/core", "evidence": ["packages/util/src/larpcode-settings.ts:33"]},
+    {"id": "T10", "feature": "autowarp", "input": "env válida versus arquivo; env inválida; LARPCODE_EGRESS e alias FORCE_TOR conflitantes", "expected": "precedência e fallback conforme resolved; origins env/file/default coerentes", "owner": "settings/server/TUI", "evidence": ["packages/util/src/larpcode-settings.ts:91", "packages/util/src/larpcode-settings.ts:114"]},
+    {"id": "T11", "feature": "autowarp", "input": "autoRotate false/true e respostas falsas 429/403 de quota; outro host/status/corpo", "expected": "false não gira; true só agenda para assinatura/host elegível; erro atual preservado", "owner": "HTTP response hook", "evidence": ["packages/core/src/plugin/larpcode-auto-rotate.ts:85"]},
+    {"id": "T12", "feature": "autowarp", "input": "limite horário e duas recusas concorrentes, relógio controlado", "expected": "não exceder política por hora e reaproveitar rotação em voo; sem subprocessos reais", "owner": "auto-rotate", "evidence": ["packages/core/src/plugin/larpcode-auto-rotate.ts:37", "packages/core/src/plugin/larpcode-auto-rotate.ts:46"]},
+    {"id": "T13", "feature": "autowarp", "input": "inicialização com autoRotate false, egress warp e WARP simulado desconectado", "expected": "documentar que ensureEgress inicial pode conectar independentemente do toggle de rotação; não confundir desligar rotação com desligar túnel", "owner": "startup/egress", "evidence": ["packages/core/src/plugin/larpcode-ua-spoof.ts:27", "packages/core/src/larpcode-egress.ts:178"]},
+    {"id": "T14", "feature": "autowarp", "input": "WARP ausente, conectado, timeout, registro consumer e não consumer; IP igual/diferente", "expected": "outcomes explícitos; não remover registro não consumer; connected e IP alterado são contratos diferentes", "owner": "warp helper simulado", "evidence": ["packages/util/src/larpcode-warp.ts:219", "packages/util/src/larpcode-warp.ts:245", "packages/util/src/larpcode-warp.ts:295"]},
+    {"id": "T15", "feature": "tor", "input": "mudar warp/tor na UI/TUI com vários servidores; um endpoint falha", "expected": "POST ao servidor correto, estado de erro observável e preferências preservadas; não operar Tor/WARP", "owner": "GUI/TUI/server", "evidence": ["packages/app/src/settings/general/larpcode-egress.tsx:78", "packages/tui/src/component/dialog-larpcode-settings.tsx:290", "packages/server/src/handlers/larpcode-settings.ts:103"]},
+    {"id": "T16", "feature": "tor", "input": "matriz host opencode.ai/subdomínio/outro/loopback; ordem Tor, impersonate, troca para WARP", "expected": "roteamento por host e composição dos wrappers visíveis com transporte falso; detectar regressão de fallback/TLS sem rede", "owner": "fetch/egress", "evidence": ["packages/core/src/larpcode-socks-dispatcher.ts:42", "packages/core/src/larpcode-egress.ts:56", "packages/util/src/larpcode-bootstrap.ts:296"]},
+    {"id": "T17", "feature": "tls_impersonation", "input": "helper ausente, override de caminho e valor none; nonce alterado no mesmo processo", "expected": "fetch nativo continua disponível; não presumir reseleção do perfil já cacheado", "owner": "util", "evidence": ["packages/util/src/larpcode-impersonate-fetch.ts:75", "packages/util/src/larpcode-impersonate-fetch.ts:145", "packages/util/src/larpcode-impersonate-fetch.ts:1322"]},
+    {"id": "T18", "feature": "free_fallback", "input": "freeFallback false/true, chave DeepSeek fictícia presente/ausente, FreeUsageLimit/erro genérico", "expected": "desligado não redireciona; ligado seleciona fallback elegível e emite destino; sem chamar provedor", "owner": "util/server/client", "evidence": ["packages/util/src/larpcode-impersonate-fetch.ts:848", "packages/util/src/larpcode-impersonate-fetch.ts:930"], "existing": ["packages/util/test/larpcode-impersonate-fetch.test.ts:263", "packages/tui/test/larpcode-settings.test.tsx:221"]},
+    {"id": "T19", "feature": "free_fallback", "input": "imagem inline/url, fallback texto e visão, OCR indisponível, títulos e resumos", "expected": "tratamento explícito de perda de modalidade/contexto, sem promessa de equivalência; sem OCR/processo real", "owner": "util", "evidence": ["packages/util/src/larpcode-impersonate-fetch.ts:374", "packages/util/src/larpcode-impersonate-fetch.ts:537"], "existing": ["packages/util/test/larpcode-impersonate-fetch.test.ts:132", "packages/util/test/larpcode-impersonate-fetch.test.ts:166"]},
+    {"id": "T20", "feature": "reset_shallow", "input": "POST simples em banco descartável com sessões/credenciais e contadores", "expected": "zera uso e cooldown; sessões/credenciais mantidas; não anuncia quota remota reiniciada", "owner": "server/CLI/TUI", "evidence": ["packages/server/src/handlers/larpcode-reset.ts:266", "packages/tui/src/context/larpcode.tsx:167"]},
+    {"id": "T21", "feature": "reset_deep", "input": "fresh/deep/fast em banco descartável; flag nuke falsa/verdadeira; egress falso failed/same_ip", "expected": "conjunto de tabelas e credenciais conforme flag; distinguir wipe de rotação e quota; nenhum perfil real tocado", "owner": "server/CLI", "evidence": ["packages/server/src/handlers/larpcode-reset.ts:243", "packages/server/src/handlers/larpcode-reset.ts:316", "packages/server/src/handlers/larpcode-reset.ts:384"]},
+    {"id": "T22", "feature": "session_backup", "input": "export retorna 500/erro de disco; depois botão reset e CLI deep", "expected": "registrar comportamento atual de continuação sem backup; teste de preservação deve tornar esse risco visível", "owner": "GUI/server/CLI", "evidence": ["packages/app/src/larpcode-reset-fab.tsx:84", "packages/cli/src/commands/handlers/reset.ts:15"]},
+    {"id": "T23", "feature": "providers_credentials", "input": "sem chave, chave própria fictícia, OAuth fictício, modelo com custo, desconectar/trocar credencial", "expected": "catálogo e métodos corretos; não misturar credenciais entre servidores/workspaces; nenhuma chave real nos resultados", "owner": "provider/integration/UI", "evidence": ["packages/core/src/plugin/provider/opencode.ts:478", "packages/core/src/plugin/provider/opencode.ts:489"]},
+    {"id": "T24", "feature": "plugins", "input": "plugin GUI habilitado/desabilitado, server desabilitado por config, TUI independente, recarregar", "expected": "preservar separação de partes, estado salvo e limpeza; não confundir ocultar GUI com desativar servidor", "owner": "plugin hosts", "evidence": ["packages/app/src/runtime/i18n/en.ts:977", "packages/gui-plugins/AGENTS.md:45"], "existing": ["packages/app/component-tests/plugin-host.spec.ts:1"]},
+    {"id": "T25", "feature": "mcp_skills_commands", "input": "MCP global e workspace; toggle; codemode explícito; MCP direto padrão/override", "expected": "escopo correto e override explícito preservado; mesmas ferramentas alcançáveis pelos caminhos configurados", "owner": "MCP/UI/TUI", "evidence": ["packages/core/src/plugin/mcp-codemode-defaults.ts:21", "packages/util/src/larpcode-bootstrap.ts:27"], "existing": ["packages/app/e2e/regression/mcp-workspace-toggle.spec.ts:1"]},
+    {"id": "T26", "feature": "preferences", "input": "settings.v3 vazio, legado, inválido em um campo; escrever e reler cada preferência", "expected": "defaults/migração mantêm irmãos válidos e valores persistidos; não resetar tudo no rebranding", "owner": "settings schema/storage", "evidence": ["packages/app/src/settings/model.tsx:305", "packages/app/src/settings/model.tsx:350"], "existing": ["packages/app/src/settings/model.test.ts:23", "packages/app/src/settings/model.test.ts:91", "packages/app/src/settings/model.test.ts:141"]},
+    {"id": "T27", "feature": "preferences", "input": "autoApprove global/projeto; alerts agent/permissions/questions/errors; quatro sons e interfaceEnabled", "expected": "cada toggle independente, persistente, com fluxo da categoria correspondente; autoApprove não se confunde com Auto JB", "owner": "UI/requests/preferences", "evidence": ["packages/app/src/settings/model.tsx:321"], "existing": ["packages/app/e2e/regression/settings.spec.ts:137", "packages/app/e2e/regression/settings.spec.ts:192"]},
+    {"id": "T28", "feature": "preferences", "input": "followUp steer/queue, timeline/detail/width/background, agentes customizados, abas, workspace default e atalhos", "expected": "comportamento e persistência de todos os campos general/appearance/workspaces/keybinds preservados", "owner": "settings/composer/shell", "evidence": ["packages/app/src/settings/model.tsx:305", "packages/app/src/settings/general/general.tsx:109"], "existing": ["packages/app/src/settings/model.test.ts:24", "packages/app/e2e/regression/settings.spec.ts:1017"]},
+    {"id": "T29", "feature": "themes_effects_clear", "input": "25 temas; reiniciar ponte simulada; storage legado; motion e cinco opções de cursor; reduced-motion", "expected": "IDs e preferências preservados; sem duplicar listeners/overlays; controle não desaparece com nova marca", "owner": "themes/effects/desktop bridge", "evidence": ["packages/app/src/larpcode-themes.ts:10", "packages/app/src/larpcode-effects.ts:9", "packages/app/src/larpcode-theme-runtime.ts:15"]},
+    {"id": "T30", "feature": "themes_effects_clear", "input": "Clear alpha/blur/accent/autoAccent; wallpaper permitido, >20 MiB e MIME inválido; recarregar", "expected": "clamps e validação; wallpaper em IndexedDB e preferência persistidos; rebranding migra storage se mudar chaves", "owner": "Clear", "evidence": ["packages/app/src/larpcode-clear.ts:12", "packages/app/src/larpcode-clear.ts:43", "packages/app/src/larpcode-theme-provider.tsx:97"]},
+    {"id": "T31", "feature": "preferences", "input": "locale pt-BR/inglês/RTL, chunk de idioma falha, fontes por papel e zoom", "expected": "rota e preferência conservadas; fallback observável; nomes de provedores/modelos e dados não traduzidos por rebranding", "owner": "i18n/appearance", "evidence": ["packages/app/src/settings/general/general.tsx:199", "packages/app/src/settings/general/controllers.ts:150"], "existing": ["packages/app/e2e/regression/settings.spec.ts:111", "packages/app/e2e/regression/settings.spec.ts:127"]},
+    {"id": "T32", "feature": "voice_remote", "input": "engine ausente, credencial aceita/recusada, microfone negado, mutar/encerrar/reconectar; SDP fictício", "expected": "UI e server mantêm erros/transportes definidos; chamadas delegam à sessão correta; não substituir por Whisper silenciosamente", "owner": "voice/UI/server", "evidence": ["packages/core/src/voice.ts:93", "packages/app/src/voice/transport.ts:237"], "existing": ["packages/core/test/voice.test.ts:1", "packages/server/test/voice.test.ts:1", "packages/app/src/voice/transport.test.ts:1"]},
+    {"id": "T33", "feature": "updater", "input": "feed e arquivo fictícios, hash inválido, sem update, pronto, cancelar/confirmar, destino de nova marca", "expected": "mesma função de atualização com destino correto e validações; cancelar não instala; sem download real", "owner": "Electron/preload/UI", "evidence": ["packages/desktop/src/main/service/updater.ts:70", "packages/desktop/src/preload/index.ts:59"]},
+    {"id": "T34", "feature": "build_packaging", "input": "CLI local com identidade verificável versus CLI ausente; canais local/prod; helpers ausentes", "expected": "proveniência explícita; detectar fallback de download e não chamar paridade completa com motor de outro build", "owner": "build verification futura", "evidence": ["packages/desktop/script/build.ts:23", "script/stage-installer.ts:46"]},
+    {"id": "T35", "feature": "desktop", "input": "comparar Electron e shim Rust com transportes falsos: themes, paths, arquivos, update, plugins e MessagePort", "expected": "registrar suporte por método e erro para recurso ausente; não declarar paridade integral por haver window.electron", "owner": "adapter parity", "evidence": ["packages/desktop/src/preload/index.ts:11", "packages/desktop/src/preload/index.ts:44", "packages/gui-plugins/src/main.ts:19"]},
+    {"id": "T36", "feature": "preferences", "input": "reiniciar app com nova marca/namespace, mesmo perfil de teste e sessões/modelos/plugins salvos", "expected": "migração explícita conserva sessões, prompts Auto JB, Auto WARP, temas, keybinds, conexões e preferências; não executar reset para migrar", "owner": "rebranding/storage", "evidence": ["packages/desktop/src/main/constants.ts:16", "shortcuts/larpcode.cmd:24", "packages/app/src/settings/model.tsx:350", "packages/core/src/larpcode-abliterated.ts:14"]},
+    {"id": "T37", "feature": "usage", "input": "LARPCODE_SPOOF_UNLIMITED ausente/0/1 e relógio falso; provider recusa inferência no transporte falso", "expected": "ausente/0 resulta null no endpoint; 1 expõe somente medidores sintéticos com percent zero; recusa de inferência continua e não se anuncia quota externa removida", "owner": "UsageLimits/server/CLI/UI", "evidence": ["packages/core/src/usage-limits.ts:35", "packages/core/src/usage-limits.ts:39", "packages/core/src/usage-limits.ts:53", "packages/server/src/handlers/usage.ts:8"]},
+    {"id": "T38", "feature": "voice_remote", "input": "matriz experimento false/true, web/desktop, local/dev/beta/prod; posição/expanded de voice.panel salvos", "expected": "Call somente em desktop fora de prod com experimento true e sessão apta; configuração e posição persistem; backend continua independente do gate visual", "owner": "voice gate/persistence", "evidence": ["packages/app/src/voice/composer.tsx:31", "packages/app/src/voice/composer.tsx:55", "packages/app/src/voice/composer.tsx:102"]}
+  ],
+  "build_and_rename_inputs": [
+    {"area": "marca visual", "evidence": ["packages/app/src/larpcode-toolbar.tsx:22", "packages/app/src/app.tsx:116", "packages/app/src/larpcode-theme-provider.tsx:77"], "requirement": "Trocar apresentação sem retirar os mounts dos controles, perfis ou integrações existentes."},
+    {"area": "identidade e dados", "evidence": ["packages/desktop/src/main/constants.ts:16", "packages/desktop/electron-builder.config.ts:45", "shortcuts/larpcode.cmd:24", "packages/util/src/global.ts:12"], "requirement": "Separar nome de produto dos IDs persistidos; mudança de appID/XDG exige migração, não wipe."},
+    {"area": "versões e instalador", "evidence": ["VERSION:1", "package.json:5", "script/stage-installer.ts:24", "script/stage-installer.ts:82"], "requirement": "Documentar fontes distintas de versão e verificar a versão do CLI que será realmente empacotado."},
+    {"area": "updates e destinos", "evidence": ["packages/desktop/src/main/service/updater.ts:36", "README.md:22"], "requirement": "Preservar atualizador e conferir feed/destinos da distribuição resultante sem presumir vínculo com V5."},
+    {"area": "atribuição", "evidence": ["LICENSE:1", "LICENSE:10", "README.md:190", "README.md:217"], "requirement": "Conservar texto de licença/atribuição presente e inventário de licenças de terceiros; o rebranding não demonstra autorização de marcas externas nem compatibilidade V5."},
+    {"area": "alcance de relatório", "evidence": ["packages/desktop/README.md:3", "packaging/linux/README.md:1"], "requirement": "Afirmar build do source público, não reconstrução exata do V5 Rust; nenhum recurso foi removido por este agente."}
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "diagnostic_runs": 1,
+  "mode": "ready_ui_then_matched_tao_wm_close",
+  "output": "analysis/runtime-native-close-v5-01",
+  "runtime_executed": true,
+  "product_modified_or_rebuilt": false,
+  "five_route_suite_repeated": false,
+  "delegation": false,
+  "inputs": {
+    "host": {
+      "path": "dist/release-5.0.0/package/CatHorizon.exe",
+      "sha256": "2c103b53c8dece3e394919763e9746fdcb1089b76d37672ab65f62c2348fb19f"
+    },
+    "engine": {
+      "path": "dist/release-5.0.0/package/engine/opencode-cli.exe",
+      "sha256": "6e7d725f12b67c9425910b4d7d0fc2835095ab46a22d8a1bc28c4c985ce6c1be"
+    },
+    "input_and_snapshot_hashes_unchanged": true
+  },
+  "harness": {
+    "path": "tools/smoke_native.py",
+    "sha256": "600be3f45e6dd5d8bcf4e4efad7b509796b61dd81591f4c253c2bdb33c99b191",
+    "arguments_added": ["--close-only"],
+    "snapshot": "analysis/runtime-native-close-v5-01/smoke_native.snapshot.py",
+    "changes": [
+      "Record HWND, PID, thread, class, visibility, owner, root and child style for host top-level windows",
+      "Post WM_CLOSE only to the unique visible unowned top-level Window Class / CatHorizon window",
+      "Validate PostMessageW BOOL return and Win32 error",
+      "Run one ready-page close check with owned async timer and maximum 30 second close deadline",
+      "Keep CDP loop active while awaiting host handle",
+      "Do not call TerminateJobObject when owned job already has no processes"
+    ]
+  },
+  "observed_identity": {
+    "host_pid": 42040,
+    "host_window": {
+      "hwnd": 6426610,
+      "thread_id": 45812,
+      "pid": 42040,
+      "title": "CatHorizon",
+      "class": "Window Class",
+      "visible": true,
+      "owner": 0,
+      "root": 6426610,
+      "child_style": false
+    },
+    "excluded_window_classes": ["Tao Thread Event Target", "IME", "MSCTFIME UI"],
+    "webview_child_used_as_message_target": false,
+    "cdp_browser_pid": 57952,
+    "cdp_origin": "http://127.0.0.1:61760",
+    "engine_pid": 62100,
+    "engine_version": "5.0.0",
+    "api_info_status": 200,
+    "app_origin": "http://127.0.0.1:61764",
+    "pid_images_and_ownership_matched": true,
+    "ready_real_ui_captured": true
+  },
+  "wm_close": {
+    "message": 16,
+    "post_message_returned_true": true,
+    "win32_error": 0,
+    "owned_timer_posted_after_seconds": 0.106,
+    "host_exit_elapsed_from_timer_start_seconds": 0.174,
+    "host_exit_after_post_seconds_approximately": 0.068,
+    "total_diagnostic_close_seconds": 0.48,
+    "maximum_close_seconds": 30,
+    "host_exit_code": 0,
+    "host_closed_gracefully": true,
+    "remaining_job_pids": [],
+    "remaining_owned_listeners": [],
+    "terminate_job_called_during_diagnostic_or_cleanup": false
+  },
+  "previous_false_negative": {
+    "confirmed_harness_defect": "Old EnumWindows callback posted WM_CLOSE indiscriminately to every top-level window in host PID, including Tao event dispatcher and IME auxiliaries",
+    "old_per_window_hwnd_receipts_recorded": false,
+    "correct_window_only_case_passed": true,
+    "precise_internal_effect_of_each_old_message_instrumented": false,
+    "product_ninety_second_join_hang_reproduced_in_ready_case": false,
+    "startup_readiness_close_runtime_tested": false,
+    "product_fix_required_by_this_evidence": false
+  },
+  "isolation": {
+    "same_arguments_and_profile_gates_as_successful_retry_04": true,
+    "synthetic_profile_and_stage_only": true,
+    "whisper_dependencies_staged": false,
+    "unexpected_helper_processes": 0,
+    "microphone_camera_denied": true,
+    "warp_status_renderer_request_aborted": 1,
+    "real_warp_or_network_configuration_touched": false,
+    "vpn_tor_provider_actions": false,
+    "external_tcp_observed": 0,
+    "external_renderer_requests_observed": 0,
+    "csp_cross_origin_or_windows_security_disabled": false,
+    "no_complete_dns_udp_pre_attach_audit_claim": true
+  },
+  "cleanup_postcheck": {
+    "observed_owned_pids": [5768, 29416, 30796, 34964, 42040, 51160, 57952, 61688, 62100],
+    "all_observed_processes_ended": true,
+    "ports_closed": [61760, 61764],
+    "other_processes_terminated": false,
+    "output_preserved": true,
+    "post_run_checks_sha256": "d50fe8ab843d1839561afbaf635524494444252b1733aa2f246e8bac123a8329"
+  },
+  "evidence_base": "analysis/runtime-native-close-v5-01",
+  "evidence": [
+    {"path": "result.json", "sha256": "e89bd715c9a7b002e44a8f84ec395771f882601061ccd4303470c3fbd66840d5"},
+    {"path": "ready-before-wm-close.png", "sha256": "b1c0434170123c5de08bce4a19c24cd5aaff6546990d51cf8b5785d3264fe15a"},
+    {"path": "ready-before-wm-close.dom.json", "sha256": "13097658928e11b8cdf153affc2165629dc7d2599f1d3a378c72a60ad1cd1ad6"},
+    {"path": "events.jsonl", "sha256": "2f874a550ec174b335ab72df33326240089b8155ba848dbd1eb060d5f01a9640"},
+    {"path": "preparation.json", "sha256": "197b9777ee42616c03d52e495f766c6f1581e318d1cb5c3d40cd14a3d7e5ef4e"},
+    {"path": "execution-plan.snapshot.json", "sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427"},
+    {"path": "smoke_native.snapshot.py", "sha256": "600be3f45e6dd5d8bcf4e4efad7b509796b61dd81591f4c253c2bdb33c99b191"},
+    {"path": "post-run-checks.json", "sha256": "d50fe8ab843d1839561afbaf635524494444252b1733aa2f246e8bac123a8329"}
+  ],
+  "main_integration": {
+    "new_product_hash_or_repackaging_required": false,
+    "source_zip_updates": ["tools/smoke_native.py", "analysis/native-close-validation.md", "analysis/native-close-validation.json"],
+    "earlier_ui_run_snapshot_preserved": true
+  },
+  "limitations": [
+    "One ready-window close diagnostic; closure during startup/readiness was not runtime tested.",
+    "The old indiscriminate target-selection defect is established by code and enumerated auxiliary windows; exact internal old-message ordering/effects were not traced.",
+    "No provider, audio, VPN, generation or additional route validation was performed."
+  ]
+}

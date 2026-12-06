@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "actual_final_v5_ui_smoke_passed_results_separate",
+  "successful_run": "analysis/runtime-native-v5-01/retry-04",
+  "tool": "tools/smoke_native.py",
+  "execution_plan": "analysis/v5-smoke-execution-plan.json",
+  "runtime_result_files": ["analysis/native-ui-validation.md", "analysis/native-ui-validation.json"],
+  "host_changed": false,
+  "source_or_recovered_changed": false,
+  "delegation": false,
+  "dependencies": {
+    "python": "3.13 on Windows",
+    "playwright_observed": "1.55.0",
+    "browser": "existing WebView2 opened by staged CatHorizon host",
+    "browser_installation": false,
+    "orca_used": false
+  },
+  "arguments": {
+    "required": ["--host", "--host-sha256", "--engine-cli", "--engine-sha256", "--plan", "--output"],
+    "optional": ["--prepare-only", "--close-only", "--timeout"],
+    "output_rule": "new directory, existing parent, no reparse points; never overwritten or recursively removed",
+    "known_host_sha256": "2c103b53c8dece3e394919763e9746fdcb1089b76d37672ab65f62c2348fb19f",
+    "engine_sha256": "6e7d725f12b67c9425910b4d7d0fc2835095ab46a22d8a1bc28c4c985ce6c1be",
+    "authorized_output": "analysis/runtime-native-v5-01"
+  },
+  "preboot": {
+    "snapshot_verified_before_and_after_copy": true,
+    "inputs_modified": false,
+    "stage_files": ["CatHorizon.exe", "engine/opencode-cli.exe", "engine/manifest.json"],
+    "manifest_schema": {"schema_version": 1, "algorithm": "sha256", "file_fields": ["path", "size", "sha256"]},
+    "plan_configuration_written_to": "sandbox/user/AppData/Local/CatHorizon/config/opencode/opencode.json",
+    "uses_OPENCODE_CONFIG_CONTENT": false,
+    "reason": "Host removes OPENCODE_CONFIG_CONTENT; file gates must exist before startup",
+    "updated_gates": {"GAMBIARRA_NATIVE_RUST": "1", "LARPCODE_WARP_ROTATE": "0"},
+    "environment_policy": "empty environment plus reviewed OS paths, synthetic profile paths, exact plan gates and WebView2 arguments",
+    "inherited_credentials_proxies_mcp_otel": false,
+    "shared_profile_root": "sandbox/user/AppData/Local/CatHorizon",
+    "whisper_tor_curl_dependencies_copied": false,
+    "all_known_whisper_candidates_checked": true,
+    "original_executable_hashes_refused": true
+  },
+  "process_ownership": {
+    "launch": "CreateProcessW suspended; assign exclusive KILL_ON_JOB_CLOSE job; resume",
+    "host_creates_engine": true,
+    "host_job_retained": true,
+    "process_names_permitted": ["staged CatHorizon.exe", "staged opencode-cli.exe", "msedgewebview2.exe", "conhost.exe"],
+    "termination_scope": "exclusive job of this run only; WM_CLOSE selects unique visible unowned top-level Tao Window Class / CatHorizon window in host PID; dispatcher/IME excluded",
+    "terminate_job_when_job_empty": false,
+    "close_only_mode": "one ready UI and matched WM_CLOSE, maximum 30 seconds; result in analysis/native-close-validation.json",
+    "terminate_by_name": false,
+    "raw_command_lines_or_child_environments_read": false
+  },
+  "cdp": {
+    "attach": "playwright.chromium.connect_over_cdp",
+    "remote_debugging_port": "ephemeral",
+    "bind": "127.0.0.1",
+    "variable": "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS",
+    "owner_verified": "job PID, msedgewebview2.exe image and loopback TCP listener",
+    "substitute_browser_or_html": false,
+    "unavailable_result": "explicit failure",
+    "service_workers": "Network.setBypassServiceWorker",
+    "microphone_camera": "Browser.setPermission denied",
+    "audio_muted": true
+  },
+  "request_policy": {
+    "allowed_network_origin": "exact IPv4 loopback engine origin derived from owned listener",
+    "methods": ["GET", "HEAD", "OPTIONS"],
+    "outside_origin": "abort and fail",
+    "blocked_operations": ["mutations", "marketplace", "stt", "gateway", "warp", "tor", "rich-presence", "reset", "rotate", "probe", "generate", "import", "export"],
+    "websockets_routed": true,
+    "windows_security_policy_changed": false,
+    "background_browser_arguments": "closed loopback HTTP(S) proxy with local engine bypass, MAP external hosts to ~NOTFOUND, DoH off, QUIC off; no proxy/listener process created",
+    "backend_controls": "reviewed V5 environment and preboot plugin exclusions",
+    "process_tcp_sampling_interval_seconds": 0.15,
+    "global_network_isolation_claim": false
+  },
+  "states": [
+    {"name": "01-home", "path": "/"},
+    {"name": "02-new-session-autojb", "path": "/new-session?draftId=<actual client draft>", "preparation": "GET location for synthetic empty workspace, then actual New session button; no prompt, model selection or backend session creation"},
+    {"name": "03-settings", "path": "/settings?tab=general"},
+    {"name": "04-image", "path": "/image"},
+    {"name": "05-extensions", "path": "/settings?tab=extensions"}
+  ],
+  "checks": [
+    "native window title CatHorizon",
+    "actual engine /api/info PID belongs to staged engine image and job",
+    "engine and bridge version 5.0.0",
+    "same-origin real frontend root, scripts and visible content",
+    "document title contains CatHorizon",
+    "Auto JB control visible in at least one captured state; never toggled",
+    "Settings/Image/Extensions route and component visible",
+    "no pageerrors or failed application script/CSS assets",
+    "no observed outside-origin renderer requests or external TCP connections",
+    "owned process tree cleaned up; input hashes unchanged"
+  ],
+  "evidence": {
+    "files": ["preparation.json", "execution-plan.snapshot.json", "smoke_native.snapshot.py", "result.json", "events.jsonl", "*.png", "*.dom.json"],
+    "planned_environment_saved": true,
+    "origin_pids_images_hashes_saved": true,
+    "cookies_headers_storage_cdp_traces_saved": false,
+    "full_html_or_input_values_saved": false,
+    "pairing_codes_queries_credentials_redacted": true,
+    "screenshots_mask_sensitive_inputs": true,
+    "synthetic_profile_preserved": true
+  },
+  "validation_this_delivery": {
+    "python_syntax": "passed",
+    "plan_gate_checks": "passed including rejection of changed gateway gate",
+    "request_policy_and_redaction": "passed with synthetic URL cases",
+    "snapshot_and_profile_fixtures": "passed with synthetic x64 PE fixture, hash mismatch rejection, exact profile config and empty/nonempty Whisper discovery checks; fixture never executed",
+    "windows_process_lifecycle": "first attempts verified own-job cleanup; final result in native-ui-validation.json",
+    "cdp_and_visual": "CDP attached to actual host in first attempts; final result in native-ui-validation.json",
+    "harness_csp_correction": "replace wait_for_function eval with direct CDP function calls; CSP unchanged",
+    "observed_background_network_correction": "attempt 2 observed WebView2 TCP 8.8.8.8:443 and terminated own job; closed-loopback proxy and resolver arguments added only to harness"
+  },
+  "limitations": [
+    "CDP interception starts after attachment; no complete pre-attachment, backend, DNS or UDP audit.",
+    "Application gates and TCP sampling are not an OS firewall; Windows security is unchanged.",
+    "Selectors and final V5 UI were exercised in retry-04; later artifact or route changes require a new smoke.",
+    "If empty profile cannot display Auto JB, smoke fails and preserves evidence instead of creating a fake marker.",
+    "No inference, model/provider selection, probe, reset, import/export or audio validation is performed.",
+    "Runtime result is recorded separately from this protocol; main authorized this agent to run final rebuilt artifacts."
+  ]
+}

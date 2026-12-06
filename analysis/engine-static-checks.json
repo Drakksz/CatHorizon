@@ -1,0 +1,40 @@
+{
+  "method": "Babel parser syntax-only validation; AST comparison excludes comments, positions and literal raw formatting",
+  "parser_path": "C:\\Users\\Drakksz\\AppData\\Roaming\\npm\\node_modules\\rea-agents\\node_modules\\@babel\\parser\\lib\\index.js",
+  "parser_sha256": "89f8791c98786ef68ac50f0ec9cc3c09e9061132c75d8d9a6f5a3f54f0cdb7a9",
+  "groups": {
+    "application_sourcemap_text": {
+      "examined": 1501,
+      "parsed": 1501,
+      "failed": 0
+    },
+    "dependency_sourcemap_text": {
+      "examined": 2359,
+      "parsed": 2359,
+      "failed": 0
+    },
+    "bundled_javascript_module": {
+      "examined": 660,
+      "parsed": 660,
+      "failed": 0
+    },
+    "deployed_web_javascript": {
+      "examined": 2646,
+      "parsed": 2646,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "source_representation_counts": {
+    "stored_source_text": 1361,
+    "build_plugin_replacement_source": 3,
+    "jsx_transformed_build_source": 136
+  },
+  "differing_public_source_ast_counts": {
+    "different_syntax": 212,
+    "same_syntax_without_comments_or_locations": 2
+  },
+  "no_target_execution": true,
+  "no_dependency_resolution": true,
+  "no_semantic_equivalence_claim": true
+}

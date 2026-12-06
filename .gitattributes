@@ -1,0 +1,6 @@
+# Preserve exact bytes for SHA-256 provenance across platforms.
+* -text
+*.png binary
+*.ico binary
+*.rgba binary
+*.wasm binary

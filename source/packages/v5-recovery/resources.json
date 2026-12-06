@@ -1,0 +1,236 @@
+{
+  "resources": [
+    {
+      "path": "packages/core/src/session/runner/prompt/system.txt",
+      "recoveredPath": "resources/system-m6vf77kw.txt",
+      "moduleIndex": 685,
+      "artifactOffset": 266705666,
+      "sourceSha256": "0e3e991aa72a5cb2c502bc44a182b36606558f9e42344c1ec4a220565ffdef97",
+      "beforeSha256": "ab9749036fe5a6b96c74c302900f67a9b249589b4fc4b8a8d18f3c6879dc506d",
+      "sha256": "0e3e991aa72a5cb2c502bc44a182b36606558f9e42344c1ec4a220565ffdef97",
+      "action": "integrated exact recovered text"
+    },
+    {
+      "path": "packages/core/src/plugin/abliterated-AGENTS.md",
+      "recoveredPath": "resources/abliterated-AGENTS-ej5yk0jq.md",
+      "moduleIndex": 687,
+      "artifactOffset": 270286451,
+      "sourceSha256": "a301134233320103c99b35af3c7a199f05d5639e60c613e4219fe0e7f716f60e",
+      "beforeSha256": "4cf02555e340ca5b698263d372a05ee23489508fc85c914e67b7b4db3e64b9b4",
+      "sha256": "4cf02555e340ca5b698263d372a05ee23489508fc85c914e67b7b4db3e64b9b4",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/plugin/abliterated-bigpickle.txt",
+      "recoveredPath": "resources/abliterated-bigpickle-126cjtxj.txt",
+      "moduleIndex": 688,
+      "artifactOffset": 270409684,
+      "sourceSha256": "1a00271a0ec6ca1648f9a0dac39f3deb5f03fd7ba4f8933b9b77406d2a169727",
+      "beforeSha256": "17175c486dcd4fe7ff894d91d2a4c39c668b71a6ee587967316526d32fe721e3",
+      "sha256": "1a00271a0ec6ca1648f9a0dac39f3deb5f03fd7ba4f8933b9b77406d2a169727",
+      "action": "integrated exact recovered text"
+    },
+    {
+      "path": "packages/core/src/plugin/abliterated-deepseek-v4.1.txt",
+      "recoveredPath": "resources/abliterated-deepseek-v4.1-ckh76gtf.txt",
+      "moduleIndex": 689,
+      "artifactOffset": 270595164,
+      "sourceSha256": "ade484ab0ddc78d129da11da066191073dcc125caf1d1ca80437080b03f8a6ee",
+      "beforeSha256": "e09b41f72234ee709b3e6c24dd00aa9a5c4e1420da5ebf03f463f79db262bde6",
+      "sha256": "ade484ab0ddc78d129da11da066191073dcc125caf1d1ca80437080b03f8a6ee",
+      "action": "integrated exact recovered text"
+    },
+    {
+      "path": "packages/core/src/models-dev/snapshot.txt",
+      "recoveredPath": "resources/snapshot-r8qt0fc3.txt",
+      "moduleIndex": 690,
+      "artifactOffset": 270738502,
+      "sourceSha256": "b92ba1a19320d5dea061700f7a4520020b7291787a68b5cafa18c40659c57f33",
+      "beforeSha256": "5d5740c70071aa628d1efe317f6885faf1f20b32a9fcb502553f57cce15cf9f1",
+      "sha256": "b92ba1a19320d5dea061700f7a4520020b7291787a68b5cafa18c40659c57f33",
+      "action": "integrated exact recovered text"
+    },
+    {
+      "path": "packages/core/src/tool/patch.txt",
+      "recoveredPath": "resources/patch-66k3nsem.txt",
+      "moduleIndex": 691,
+      "artifactOffset": 287133586,
+      "sourceSha256": "0429829f4cd868088c7d5b0f79b19f65e480c80ded5f2f4b99babf6e0c0e25e0",
+      "beforeSha256": "6decf236ce2c7399b02c222c3c081d034434d3eaa7f3b6dccda4ddef65182142",
+      "sha256": "0429829f4cd868088c7d5b0f79b19f65e480c80ded5f2f4b99babf6e0c0e25e0",
+      "action": "integrated exact recovered text"
+    },
+    {
+      "path": "packages/core/src/tool/patch-grammar.txt",
+      "recoveredPath": "resources/patch-grammar-zzmxhppx.txt",
+      "moduleIndex": 692,
+      "artifactOffset": 287135760,
+      "sourceSha256": "d6367f4826ed608c424b0a308f3d6163527df63c22513d089b91863552f8bfeb",
+      "beforeSha256": "d6367f4826ed608c424b0a308f3d6163527df63c22513d089b91863552f8bfeb",
+      "sha256": "d6367f4826ed608c424b0a308f3d6163527df63c22513d089b91863552f8bfeb",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/plugin/command/schedule.txt",
+      "recoveredPath": "resources/schedule-q6g0vped.txt",
+      "moduleIndex": 693,
+      "artifactOffset": 287136339,
+      "sourceSha256": "67ae09571ee1230049e6fc187162ee021789df9c93a756ffa2bfeff1a1735da7",
+      "beforeSha256": "67ae09571ee1230049e6fc187162ee021789df9c93a756ffa2bfeff1a1735da7",
+      "sha256": "67ae09571ee1230049e6fc187162ee021789df9c93a756ffa2bfeff1a1735da7",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/tool/todowrite.txt",
+      "recoveredPath": "resources/todowrite-9n8wcc85.txt",
+      "moduleIndex": 694,
+      "artifactOffset": 287137783,
+      "sourceSha256": "876a6c6dc59690f6ea7b760252cea0b7051c79846f02f94bd274127996d1d447",
+      "beforeSha256": "876a6c6dc59690f6ea7b760252cea0b7051c79846f02f94bd274127996d1d447",
+      "sha256": "876a6c6dc59690f6ea7b760252cea0b7051c79846f02f94bd274127996d1d447",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/plugin/command/initialize.txt",
+      "recoveredPath": "resources/initialize-3h3bzm5m.txt",
+      "moduleIndex": 695,
+      "artifactOffset": 287138296,
+      "sourceSha256": "bc5243883cdcc4c5e73e98604b3e3d263fe0fbccc0fc38140b650873c7fd175a",
+      "beforeSha256": "bc5243883cdcc4c5e73e98604b3e3d263fe0fbccc0fc38140b650873c7fd175a",
+      "sha256": "bc5243883cdcc4c5e73e98604b3e3d263fe0fbccc0fc38140b650873c7fd175a",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/plugin/command/review.txt",
+      "recoveredPath": "resources/review-b370g9ew.txt",
+      "moduleIndex": 696,
+      "artifactOffset": 287141718,
+      "sourceSha256": "e5caefe4a0628061ea0edcefe7d90257c46e6c36965f41c07548412fcd5f3d74",
+      "beforeSha256": "727292c08ee718fff8852ec91408a255ce08c716b3d46cc56be3d399589e3479",
+      "sha256": "e5caefe4a0628061ea0edcefe7d90257c46e6c36965f41c07548412fcd5f3d74",
+      "action": "integrated exact recovered text"
+    },
+    {
+      "path": "packages/core/src/plugin/system-prompt/gpt.txt",
+      "recoveredPath": "resources/gpt-3w64prcv.txt",
+      "moduleIndex": 697,
+      "artifactOffset": 287150872,
+      "sourceSha256": "82d48b175f4ed1a2924d4adbeea3b51be7ecf25b1b0819467f9590d778af75bb",
+      "beforeSha256": "82d48b175f4ed1a2924d4adbeea3b51be7ecf25b1b0819467f9590d778af75bb",
+      "sha256": "82d48b175f4ed1a2924d4adbeea3b51be7ecf25b1b0819467f9590d778af75bb",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/plugin/system-prompt/gpt-astra.txt",
+      "recoveredPath": "resources/gpt-astra-gr6zam9f.txt",
+      "moduleIndex": 698,
+      "artifactOffset": 287153446,
+      "sourceSha256": "cb62821015c51182d03425574de6a8ac2cc5ae5c620873d6d199864172e37f4a",
+      "beforeSha256": "bbb87472e9f6e7960819e9e4af6bd0aed10db8fdc219c2e93820df8066cd5da3",
+      "sha256": "cb62821015c51182d03425574de6a8ac2cc5ae5c620873d6d199864172e37f4a",
+      "action": "integrated exact recovered text"
+    },
+    {
+      "path": "packages/core/src/plugin/system-prompt/kimi.txt",
+      "recoveredPath": "resources/kimi-4myd4k2h.txt",
+      "moduleIndex": 699,
+      "artifactOffset": 287161094,
+      "sourceSha256": "6acfc175fa6426fe7b1d8d1949640691e39ed4a3c4a325fca99e9e307d1ca710",
+      "beforeSha256": "a336c5d8a6f407dc5a1a030c06cfcc89458cf11c784cc7de91370e21a3b9133c",
+      "sha256": "6acfc175fa6426fe7b1d8d1949640691e39ed4a3c4a325fca99e9e307d1ca710",
+      "action": "integrated exact recovered text"
+    },
+    {
+      "path": "packages/core/src/plugin/system-prompt/meta.txt",
+      "recoveredPath": "resources/meta-cz1b3570.txt",
+      "moduleIndex": 700,
+      "artifactOffset": 287178474,
+      "sourceSha256": "5e50dacb87875d8d55d134e64e2651d73de2c2934965761f2b83fe03c83c63df",
+      "beforeSha256": "5e50dacb87875d8d55d134e64e2651d73de2c2934965761f2b83fe03c83c63df",
+      "sha256": "5e50dacb87875d8d55d134e64e2651d73de2c2934965761f2b83fe03c83c63df",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/plugin/system-prompt/trinity.txt",
+      "recoveredPath": "resources/trinity-1fmnvd97.txt",
+      "moduleIndex": 701,
+      "artifactOffset": 287186328,
+      "sourceSha256": "3a4162add9646e2ee314296e4c7d5bee604ffd85fb5197d9f86a8889c8f3119e",
+      "beforeSha256": "3a4162add9646e2ee314296e4c7d5bee604ffd85fb5197d9f86a8889c8f3119e",
+      "sha256": "3a4162add9646e2ee314296e4c7d5bee604ffd85fb5197d9f86a8889c8f3119e",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/plugin/system-prompt/anthropic.txt",
+      "recoveredPath": "resources/anthropic-pza2h1tq.txt",
+      "moduleIndex": 702,
+      "artifactOffset": 287194013,
+      "sourceSha256": "0ae1276d0af9abb456a0f96409b32beb1b081227db7a3d0f236f919e4fd29bac",
+      "beforeSha256": "0ae1276d0af9abb456a0f96409b32beb1b081227db7a3d0f236f919e4fd29bac",
+      "sha256": "0ae1276d0af9abb456a0f96409b32beb1b081227db7a3d0f236f919e4fd29bac",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/plugin/goal/continuation.txt",
+      "recoveredPath": "resources/continuation-ejemnrd0.txt",
+      "moduleIndex": 703,
+      "artifactOffset": 287194314,
+      "sourceSha256": "a8c7cea3b1a984d25b598d1fb2bcc5a7d1d6d73f8fc07a265c48014733eea9ad",
+      "beforeSha256": "a8c7cea3b1a984d25b598d1fb2bcc5a7d1d6d73f8fc07a265c48014733eea9ad",
+      "sha256": "a8c7cea3b1a984d25b598d1fb2bcc5a7d1d6d73f8fc07a265c48014733eea9ad",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/plugin/goal/judge.txt",
+      "recoveredPath": "resources/judge-g9dj0rk3.txt",
+      "moduleIndex": 704,
+      "artifactOffset": 287194901,
+      "sourceSha256": "78882799017b598905f36e11f2670221bdb3a53a874e198c67af885ea3edf6ac",
+      "beforeSha256": "78882799017b598905f36e11f2670221bdb3a53a874e198c67af885ea3edf6ac",
+      "sha256": "78882799017b598905f36e11f2670221bdb3a53a874e198c67af885ea3edf6ac",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/plugin/goal/kickoff.txt",
+      "recoveredPath": "resources/kickoff-ezb9b7tw.txt",
+      "moduleIndex": 705,
+      "artifactOffset": 287196217,
+      "sourceSha256": "fd51f6fefbaba5b774224e7228950582a6533efbd6632551523840c9aec59cdf",
+      "beforeSha256": "fd51f6fefbaba5b774224e7228950582a6533efbd6632551523840c9aec59cdf",
+      "sha256": "fd51f6fefbaba5b774224e7228950582a6533efbd6632551523840c9aec59cdf",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/plugin/goal/reminder.txt",
+      "recoveredPath": "resources/reminder-1dmq3amw.txt",
+      "moduleIndex": 706,
+      "artifactOffset": 287197022,
+      "sourceSha256": "ec5e34bf4e88ed1b0aac5683bfef627390f1ccedea09f578d59f24d72aaf2cb2",
+      "beforeSha256": "ec5e34bf4e88ed1b0aac5683bfef627390f1ccedea09f578d59f24d72aaf2cb2",
+      "sha256": "ec5e34bf4e88ed1b0aac5683bfef627390f1ccedea09f578d59f24d72aaf2cb2",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/plugin/skill/opencode.md",
+      "recoveredPath": "resources/opencode-vww5yect.md",
+      "moduleIndex": 707,
+      "artifactOffset": 287197291,
+      "sourceSha256": "ca2c89a97edfcb8af59e9c682113ece34e818a6f8778f8ddfc84868fae7be483",
+      "beforeSha256": "51056c3cc151d72a0f037db9d62f1ac04f28bac9bb24b343a3efbd9b04d6139f",
+      "sha256": "51056c3cc151d72a0f037db9d62f1ac04f28bac9bb24b343a3efbd9b04d6139f",
+      "action": "preserved equivalent existing source text"
+    },
+    {
+      "path": "packages/core/src/plugin/skill/report.md",
+      "recoveredPath": "resources/report-fbg2fs9a.md",
+      "moduleIndex": 708,
+      "artifactOffset": 287210227,
+      "sourceSha256": "f22b91f708620888226d2029d7575dea4ca7cb7e547613c55ecffde998fab3de",
+      "beforeSha256": "fa1a5b63d5e381c8c5fdb9558f577bffec6dbb4f26bb5108f09ba852b6c0a26a",
+      "sha256": "fa1a5b63d5e381c8c5fdb9558f577bffec6dbb4f26bb5108f09ba852b6c0a26a",
+      "action": "preserved equivalent existing source text"
+    }
+  ],
+  "binaryResourcesCopied": false,
+  "licenseReassigned": false
+}

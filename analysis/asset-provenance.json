@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "purpose": "Comparação estática de procedência e evidências de licença dos recursos gráficos recuperados.",
+  "write_allowlist": ["analysis/asset-provenance.md", "analysis/asset-provenance.json", "notices/ASSETS.md"],
+  "method": {
+    "source_root": "source",
+    "candidate_roots": ["packages/desktop/icons", "packages/identity", "packages/app/public", "packages/web/public", "packages/ui/src/assets/favicon", ".github/assets", "packages/web/src/assets", "packages/stats/app/src/asset", "packages/ui/src/assets/images"],
+    "extensions": [".png", ".ico", ".svg", ".icns"],
+    "web_src_assets_name_allowlist": ["logo-light.svg", "logo-dark.svg"],
+    "directory_exclusions": ["node_modules", ".git", ".cathorizon-build"],
+    "follow_directory_links": false,
+    "file_identity": "SHA-256 dos bytes completos, sem normalização; grupos recuperados também comparados diretamente byte a byte.",
+    "dimensions": "PNG IHDR; tabela de diretórios para ICO. Dimensões não estabelecem equivalência.",
+    "embedded_members": "Payloads de ICO e blocos ICNS comparados pelos offsets e comprimentos de seus contêineres, sem escrever arquivos extraídos.",
+    "visual_method": "Leitura estática de oito PNGs representativos; observação direta do conteúdo por este agente. Sem comparação de pixels ou algoritmo perceptual.",
+    "javascript_executed": false,
+    "target_executed": false,
+    "network_used": false,
+    "delegation_used": false,
+    "vault_or_installer_extracted": false,
+    "contacts_or_keys_copied": false,
+    "inventory_fingerprints": {
+      "canonicalization": "SHA-256 de json.dumps(rows, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode('ascii').",
+      "candidate_row_fields": ["file", "length", "sha256", "format", "dimensions: somente PNG"],
+      "candidate_sort": "file crescente; file relativo à raiz CatHorizon com barras /.",
+      "path_reference_detection": "Arquivo menor que 256 bytes cujo texto ASCII, com strip(), começa em ../ e não contém CR ou LF; demais formatos identificados pelas assinaturas PNG, ICO, icns ou <svg.",
+      "candidate_inventory_sha256": "697352d1517e65b933d8b5517c058a0037c84e33d56c69c5ef75a3b2039c2d49",
+      "member_row_fields": ["file", "index: somente ICO", "chunk_type: somente ICNS", "length", "sha256", "format"],
+      "member_formats": ["PNG", "DIB: ICO sem assinatura PNG", "not_decoded: ICNS sem assinatura PNG"],
+      "member_sort": "(file, index ou -1, chunk_type ou string vazia).",
+      "member_inventory_sha256": "ee51ed4b3240ec3c4bcc5f89c726670470f05daf2eea28d5d70a113fbd85c20e",
+      "recovered_row_fields": ["file", "length", "sha256"],
+      "recovered_selection": "Arquivos PNG, ICO e BIN com group no nome, diretamente em recovered/ui e recovered/installer.",
+      "recovered_sort": "file crescente.",
+      "recovered_inventory_sha256": "48d6adb7569c308192533c11962dd555d3699a44c80db4d611efee3729c3a4de"
+    }
+  },
+  "summary": {
+    "public_candidates": 202,
+    "public_formats": {"PNG": 161, "ICO": 5, "ICNS": 3, "SVG": 9, "path_reference": 24},
+    "public_pngs_with_recovered_dimensions": 27,
+    "public_standalone_png_dimension_counts": {"16x16": 0, "24x24": 0, "32x32": 3, "48x48": 6, "64x64": 3, "128x128": 3, "256x256": 6, "512x512": 6},
+    "public_ico_members": 24,
+    "public_ico_member_formats": {"PNG": 18, "DIB": 6},
+    "public_icns_chunks": 33,
+    "public_icns_chunk_formats": {"PNG": 24, "not_decoded": 9},
+    "public_whole_file_matches_to_recovered": 0,
+    "public_member_matches_to_recovered": 0,
+    "recovered_graphic_files": 19,
+    "recovered_unique_file_sha256_count": 10,
+    "ui_installer_exact_file_pairs": 9,
+    "ui_installer_exact_png_pairs": 8,
+    "recovered_art_license": "NOASSERTION",
+    "recovered_art_copyright_holder": null,
+    "bounded_conclusion": "Nenhuma correspondência exata na seleção local. A ausência de correspondência não comprova ausência em outras pastas, versões ou repositórios."
+  },
+  "recovery_evidence": [
+    {"file": "analysis/ui.json", "sha256": "c03eb66336d6c56e86c1cef011333177009a4c006f5f9d2bb52936d9c6717ff4", "original_artifact": "GambiarraInfinite/GambiarraInfinite.exe", "original_artifact_sha256_reported": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6"},
+    {"file": "analysis/installer.json", "sha256": "7f25f3274b31e018fd8a457b32bf78afcbeff41f6343230ff217b72a68fc04b5", "original_artifact": "GambiarraInfinite-V5-Setup.exe", "original_artifact_sha256_reported": "e498513d726806d52ae504926980cc7c925061a83514b64fa48eb3444b15bb6b"}
+  ],
+  "recovery_evidence_scope": "Hashes dos manifestos e dos recursos locais recalculados nesta tarefa. Hashes dos executáveis de origem reportados pelos manifestos existentes; não houve nova extração ou leitura integral dos executáveis.",
+  "recovered_exact_groups": [
+    {"files": ["recovered/ui/logo-512.png", "recovered/installer/logo.png"], "dimensions": [512, 512], "length": 110555, "sha256": "ce35477327b84f564523d83ea25a39a03a9feb7c1ff4b52da4d6b7b077c37fc5", "ui_source_offset": 969603, "installer_source_offset": 904699, "byte_equal": true, "license": "NOASSERTION"},
+    {"files": ["recovered/ui/pe-icon-1-16x16-lang-1033.png", "recovered/installer/icon-16.png"], "dimensions": [16, 16], "length": 900, "sha256": "fe9f9dca4fca788f0cf21f330550996794ac035d56b5e57099d2be3ea1df0a0f", "ui_source_offset": 1470544, "installer_source_offset": 1414224, "byte_equal": true, "license": "NOASSERTION"},
+    {"files": ["recovered/ui/pe-icon-2-24x24-lang-1033.png", "recovered/installer/icon-24.png"], "dimensions": [24, 24], "length": 1563, "sha256": "27613467d9d576928cc75164fb0ba747aec011ac5c9c61abfd7068d67609ebb9", "ui_source_offset": 1471448, "installer_source_offset": 1415128, "byte_equal": true, "license": "NOASSERTION"},
+    {"files": ["recovered/ui/pe-icon-3-32x32-lang-1033.png", "recovered/installer/icon-32.png"], "dimensions": [32, 32], "length": 2345, "sha256": "b93d95b940ae0f8febd4a13cc4b418db0a4d2871a6f535395a0b786a5b172d4d", "ui_source_offset": 1473016, "installer_source_offset": 1416696, "byte_equal": true, "license": "NOASSERTION"},
+    {"files": ["recovered/ui/pe-icon-4-48x48-lang-1033.png", "recovered/installer/icon-48.png"], "dimensions": [48, 48], "length": 4055, "sha256": "7f0f51b75f037678825f8153bbad511b97335e0292ecc313266153f079013f91", "ui_source_offset": 1475368, "installer_source_offset": 1419048, "byte_equal": true, "license": "NOASSERTION"},
+    {"files": ["recovered/ui/pe-icon-5-64x64-lang-1033.png", "recovered/installer/icon-64.png"], "dimensions": [64, 64], "length": 6024, "sha256": "9f1423d0e6a0c329823586576f570f6fdc5a8fda17f883f3cd16d3a1f2d0f357", "ui_source_offset": 1479424, "installer_source_offset": 1423104, "byte_equal": true, "license": "NOASSERTION"},
+    {"files": ["recovered/ui/pe-icon-6-128x128-lang-1033.png", "recovered/installer/icon-128.png"], "dimensions": [128, 128], "length": 15710, "sha256": "dda3f2b92a4ce9abe1ff24586e51e1097533871247f8c106124135057908a45c", "ui_source_offset": 1485448, "installer_source_offset": 1429128, "byte_equal": true, "license": "NOASSERTION"},
+    {"files": ["recovered/ui/pe-icon-7-256x256-lang-1033.png", "recovered/installer/icon-256.png"], "dimensions": [256, 256], "length": 38701, "sha256": "8d705095c55eb66e863e10660d58177a1da04281e8944ec440a5151f4fed4de6", "ui_source_offset": 1501160, "installer_source_offset": 1444840, "byte_equal": true, "license": "NOASSERTION"},
+    {"files": ["recovered/ui/pe-group-icon-1-lang-1033.bin", "recovered/installer/icon-group.bin"], "length": 104, "sha256": "f47ff9946d0eeeb74dcb0f5ad549e5d6c341d1779b7c07895c5156c85248056c", "ui_source_offset": 1539864, "installer_source_offset": 1483544, "byte_equal": true, "license": "NOASSERTION"}
+  ],
+  "recovered_ico": {
+    "file": "recovered/installer/installer.ico", "length": 69416,
+    "sha256": "a47f01347f89ef7955dae2ea22eea231df49547a8ab542606feaa0bf176c1f6f",
+    "provenance": "Diretório ICO reconstruído a partir de RT_GROUP_ICON e RT_ICON; não é intervalo contíguo do executável.",
+    "license": "NOASSERTION",
+    "members": [
+      {"index": 0, "offset": 118, "length": 900, "exact_file": "recovered/installer/icon-16.png"},
+      {"index": 1, "offset": 1018, "length": 1563, "exact_file": "recovered/installer/icon-24.png"},
+      {"index": 2, "offset": 2581, "length": 2345, "exact_file": "recovered/installer/icon-32.png"},
+      {"index": 3, "offset": 4926, "length": 4055, "exact_file": "recovered/installer/icon-48.png"},
+      {"index": 4, "offset": 8981, "length": 6024, "exact_file": "recovered/installer/icon-64.png"},
+      {"index": 5, "offset": 15005, "length": 15710, "exact_file": "recovered/installer/icon-128.png"},
+      {"index": 6, "offset": 30715, "length": 38701, "exact_file": "recovered/installer/icon-256.png"}
+    ],
+    "all_members_byte_equal_to_extracted_pngs": true
+  },
+  "public_same_dimension_pngs": [
+    {"file": "source/packages/identity/mark-512x512.png", "dimensions": [512, 512], "length": 330, "sha256": "155f9d13398adbe2725934c15c64d043c73422da9766c15def587dd72090f240"},
+    {"file": "source/packages/identity/mark-512x512-light.png", "dimensions": [512, 512], "length": 330, "sha256": "a6163f7f3467b102415a01573352cc4b7bb0c9b8334e5f4a22fd79bc8175f494"},
+    {"file": "source/packages/ui/src/assets/favicon/web-app-manifest-512x512.png", "dimensions": [512, 512], "length": 7194, "sha256": "63495f813cb7ea507cb6eb2cd1ee9d673e456a6af3eeb4138bc920d24ec9f15f"},
+    {"file": "source/packages/desktop/icons/prod/icon.png", "dimensions": [512, 512], "length": 190179, "sha256": "324bd6ab9499f006519209eaa883519f37b9373a59d6eb01235189d4ac67ea27"},
+    {"file": "source/packages/desktop/icons/dev/icon.png", "dimensions": [512, 512], "length": 264014, "sha256": "2f9a3e05c900fdea6aaa99fcc406e517ae70aaf8c8dd320ea5514d78e9d25109"},
+    {"file": "source/packages/desktop/icons/beta/icon.png", "dimensions": [512, 512], "length": 172485, "sha256": "92515850eeea6fb8c823769812793a52b27f8af9daa341f2b925aa05ab06ad81"},
+    {"file": "source/packages/desktop/icons/prod/32x32.png", "dimensions": [32, 32], "length": 1255, "sha256": "e875f8c2607d13fa189ba863eca6f1d2da6a3786c49598b5b64a564961a2471e"},
+    {"file": "source/packages/desktop/icons/dev/32x32.png", "dimensions": [32, 32], "length": 1973, "sha256": "19c7eeaa1a9f923eedc45ed1423a620dabb5174943446c0e482c18e0dee04a38"},
+    {"file": "source/packages/desktop/icons/beta/32x32.png", "dimensions": [32, 32], "length": 1309, "sha256": "815a682458c2f386a0ab2fe6d565725f3961ddb5516b5a1c1a1224e6edcfe720"},
+    {"file": "source/packages/desktop/icons/prod/64x64.png", "dimensions": [64, 64], "length": 2971, "sha256": "c5bc90e8797fa595580a9d823f37c2b2ef53c78b72b81d902c90591d23073b13"},
+    {"file": "source/packages/desktop/icons/dev/64x64.png", "dimensions": [64, 64], "length": 5469, "sha256": "41947d4446299ec81651233279093d5a6735630700d723fde2b3f1e143ea8b38"},
+    {"file": "source/packages/desktop/icons/beta/64x64.png", "dimensions": [64, 64], "length": 3587, "sha256": "e40f59c5f6565057e851f20344544af1b87948ae62605e480f0a8ea3639ec394"},
+    {"file": "source/packages/desktop/icons/prod/128x128.png", "dimensions": [128, 128], "length": 9013, "sha256": "9eb56d05980830707c8b8222b18eb50c4550d67c5a37effb27936795fb724938"},
+    {"file": "source/packages/desktop/icons/dev/128x128.png", "dimensions": [128, 128], "length": 16568, "sha256": "b976ca975540f9740ff39dd720c4266aa88541bac7fdb1b8e3136dc6a6d66117"},
+    {"file": "source/packages/desktop/icons/beta/128x128.png", "dimensions": [128, 128], "length": 10186, "sha256": "696b2d95cf412e4b8f2b6b79774e1e0e504e5e99127e290f5a4fa65ab7b2b217"},
+    {"file": "source/packages/desktop/icons/prod/128x128@2x.png", "dimensions": [256, 256], "length": 36840, "sha256": "37e3eb8046e0bffdd1f45b18badf63866334e1604810cf449f6b2f0985c8f0cd"},
+    {"file": "source/packages/desktop/icons/dev/128x128@2x.png", "dimensions": [256, 256], "length": 59884, "sha256": "f47fe377796032b1615faa94c3c30e4414c11f44b5efa4da2a6d6f5338d486dc"},
+    {"file": "source/packages/desktop/icons/beta/128x128@2x.png", "dimensions": [256, 256], "length": 36252, "sha256": "485ef82f3f7e682e7eaeacc9916225a6794c8aeb19fc7e0fbc75c990b00b3040"},
+    {"file": "source/packages/desktop/icons/prod/dock.png", "dimensions": [256, 256], "length": 27751, "sha256": "b6e4384a4c40f273eeb664a35ca3c2fd57733fb85520ee942ba05e8629a670eb"},
+    {"file": "source/packages/desktop/icons/dev/dock.png", "dimensions": [256, 256], "length": 42072, "sha256": "49f5043b4d1301b2bad6c171b7bfc37138ee5349e529d598d7e784023865a06c"},
+    {"file": "source/packages/desktop/icons/beta/dock.png", "dimensions": [256, 256], "length": 29690, "sha256": "ac67c3514c495fa8239ed5f2efd50c9c73bb4d7cbd6fd6d864bc9c289d134d50"},
+    {"file": "source/packages/desktop/icons/prod/android/mipmap-mdpi/ic_launcher.png", "dimensions": [48, 48], "length": 1873, "sha256": "d3472c409c19473f61def04bc91a5d680ed0f92c5c75a9bc34a0dcd08882283e"},
+    {"file": "source/packages/desktop/icons/prod/android/mipmap-mdpi/ic_launcher_round.png", "dimensions": [48, 48], "length": 1751, "sha256": "1e9738c8a38695a65e830272daf00c39fb900cde6d25b3603577684765bb80a7"},
+    {"file": "source/packages/desktop/icons/dev/android/mipmap-mdpi/ic_launcher.png", "dimensions": [48, 48], "length": 3016, "sha256": "33436f1f91747c4165ef4369b258a632b7c3cf667ee273e6b382057904aacfb0"},
+    {"file": "source/packages/desktop/icons/dev/android/mipmap-mdpi/ic_launcher_round.png", "dimensions": [48, 48], "length": 2702, "sha256": "83bc8c00d23dbbab17fdfede105f3c996aa7aa7c64d099f81e20c9c308aae2e9"},
+    {"file": "source/packages/desktop/icons/beta/android/mipmap-mdpi/ic_launcher.png", "dimensions": [48, 48], "length": 2083, "sha256": "9789f47b7a8a0beb6fc3ecf5dfbc42da5960325e4ed4f48945ecb3eff7e4d5df"},
+    {"file": "source/packages/desktop/icons/beta/android/mipmap-mdpi/ic_launcher_round.png", "dimensions": [48, 48], "length": 1792, "sha256": "3c8ef931ad63b5d84f56040df5963d5845a6e240ec3f24b12a0344f8838e0be5"}
+  ],
+  "public_containers": [
+    {"file": "source/packages/desktop/icons/prod/icon.ico", "length": 47600, "sha256": "1e06bbd99bd63c3ce5a0241ff2aea61ac7b8cf1d97728845eb212cb59343edc0"},
+    {"file": "source/packages/desktop/icons/dev/icon.ico", "length": 73182, "sha256": "42b39be7d9c8b3b2b57e4dbeadfbb016799c72c4bdef8134e851f9a41324bf82"},
+    {"file": "source/packages/desktop/icons/beta/icon.ico", "length": 49612, "sha256": "140a313ee1b03657a7ada8c2e948a6f687858eb3bfb4414681e2729c43498483"},
+    {"file": "source/packages/ui/src/assets/favicon/favicon.ico", "length": 15086, "sha256": "808e1ca7659cb52e0240aac075ccecdf5539047da02150f2b95e0aa78a44056f"},
+    {"file": "source/packages/ui/src/assets/favicon/favicon-v3.ico", "length": 15086, "sha256": "808e1ca7659cb52e0240aac075ccecdf5539047da02150f2b95e0aa78a44056f"},
+    {"file": "source/packages/desktop/icons/prod/icon.icns", "length": 923007, "sha256": "b950ddde718e67da30b7467c1462e680fa901105f525ab600f9ad2f78583e67f"},
+    {"file": "source/packages/desktop/icons/dev/icon.icns", "length": 1085149, "sha256": "25c0c5d1989c0d1598ef5748fb9a0e7178126b4542acf42b8ef8491363e46ac2"},
+    {"file": "source/packages/desktop/icons/beta/icon.icns", "length": 832780, "sha256": "adc67d19debdde3d5c24e50ab77fcf7b9ad94402304c2883b565a7872e073251"}
+  ],
+  "public_internal_exact_groups": [
+    {"files": ["source/packages/identity/mark.svg", "source/packages/ui/src/assets/favicon/favicon.svg", "source/packages/ui/src/assets/favicon/favicon-v3.svg"], "length": 618, "sha256": "3170e5551c0efca021076a9ced9411e5ae64345c846aa87ae99c90bf467c9a3a"},
+    {"files": ["source/.github/assets/logo-ornate-light.svg", "source/packages/web/src/assets/logo-light.svg", "source/packages/stats/app/src/asset/logo-ornate-light.svg"], "length": 1095, "sha256": "86a95218666fbd3685d67efaeac1ca7e85a4cad5b53378b7a0e30777d72de060"},
+    {"files": ["source/.github/assets/logo-ornate-dark.svg", "source/packages/web/src/assets/logo-dark.svg"], "length": 1095, "sha256": "36b254e65aa308fb5607c94cfdff72b04d22e17a3368955112a933c4cc118df6"},
+    {"files": ["source/packages/ui/src/assets/favicon/favicon.ico", "source/packages/ui/src/assets/favicon/favicon-v3.ico"], "length": 15086, "sha256": "808e1ca7659cb52e0240aac075ccecdf5539047da02150f2b95e0aa78a44056f"}
+  ],
+  "public_path_references": {
+    "parent_folders": ["source/packages/app/public", "source/packages/web/public"],
+    "basenames_per_parent": ["apple-touch-icon-v3.png", "apple-touch-icon.png", "favicon-96x96-v3.png", "favicon-96x96.png", "favicon-v3.ico", "favicon-v3.svg", "favicon.ico", "favicon.svg", "social-share-zen.png", "social-share.png", "web-app-manifest-192x192.png", "web-app-manifest-512x512.png"],
+    "literal_target_rule": "../../ui/src/assets/favicon/<basename>, exceto social-share*.png que apontam para ../../ui/src/assets/images/<basename>.",
+    "all_24_local_targets_exist": true,
+    "classification": "Arquivos contendo caminhos relativos; não são bytes PNG/ICO/SVG nesta cópia local.",
+    "targets_used_only_inside_source": true
+  },
+  "visual_comparisons": [
+    {"files": ["recovered/ui/logo-512.png", "recovered/ui/pe-icon-7-256x256-lang-1033.png"], "classification": "visualmente semelhantes, arquivos diferentes", "observation": "Motivo de cão com óculos pixelados, losango, esfera e estrelas; ícone tem enquadramento, escala e fundo próprios.", "exact_file_match": false, "derivation_proven": false, "license_inferred": false},
+    {"reference": "recovered/ui/logo-512.png", "candidates": ["source/packages/desktop/icons/prod/icon.png", "source/packages/desktop/icons/dev/icon.png", "source/packages/desktop/icons/beta/icon.png", "source/packages/identity/mark-512x512.png", "source/packages/identity/mark-512x512-light.png", "source/packages/ui/src/assets/favicon/web-app-manifest-512x512.png"], "classification": "conteúdo visual distinto do motivo recuperado", "observation": "Candidatos mostram marca geométrica retangular; não foi identificado o cão nesta amostra.", "scope": "Somente os PNGs nomeados; sem alegação sobre todo o repositório."},
+    {"files": ["source/packages/identity/mark-512x512.png", "source/packages/ui/src/assets/favicon/web-app-manifest-512x512.png"], "classification": "visualmente semelhantes entre candidatos públicos", "exact_file_match": false, "pixel_equality_checked": false, "license_inferred": false}
+  ],
+  "license_evidence": [
+    {"file": "source/LICENSE", "sha256": "b5c625d157735f04e1b2b7ceccee849130b554bdb23cd58db55a38a257efbbdd", "length": 1086, "lines": [1, 21], "declared_license": "MIT", "copyright_notice": "Copyright (c) 2025 opencode", "scope": "Software e documentação associada conforme texto; não identifica a arte recuperada.", "obligation": "Manter o aviso de copyright e de permissão em cópias ou partes substanciais do Software."},
+    {"file": "source/packages/ui/LICENSE", "sha256": "b5c625d157735f04e1b2b7ceccee849130b554bdb23cd58db55a38a257efbbdd", "length": 1086, "lines": [1, 21], "declared_license": "MIT", "byte_identical_to_root_license": true, "scope": "Licença do pacote público; nenhum asset recuperado coincide exatamente com os candidatos públicos desse pacote."},
+    {"file": "source/README.md", "sha256": "b7598a847efa57209d82ffabca3e6bda6327e8d5e47619b800f1335cdcdf3003", "relevant_lines": [[188, 218]], "observation": "Nomes, logos e marcas pertencem aos respectivos titulares; MIT é declarada para o código-fonte. O aviso não identifica titular ou licença do desenho recuperado."},
+    {"file": "source/packages/desktop/icons/README.md", "sha256": "2faf74f008f95d4b4477f06a4b06dcb559393e3f09d692ae44bf5546fa7c9108", "lines": [1, 18], "observation": "Procedimento de geração de ícones; não contém autoria nem licença específica para o desenho recuperado."},
+    {"file": "source/packages/desktop/icons/prod/icon.icon/icon.json", "sha256": "c2f568015ca0184d63e5bc6e63d7f4ccedf08a8513f3f98b1fcdf58ec6374fcb", "lines": [4, 8], "observation": "Grupo e camada OpenCode com image-name icon.png; identificação não estabelece permissão de uso da arte recuperada."},
+    {"file": "source/packages/desktop/script/copy-icons.ts", "sha256": "e80badeb8dac334e1a2d7ee003b1f764463d124bf87920583d63801ba2dbc79f", "lines": [6, 19], "observation": "Seleciona diretório de ícones por canal; local usa dev. Código apenas lido, sem executar cópias."}
+  ],
+  "local_license_search": {
+    "prefixes": ["LICENSE", "LICENCE", "COPYING", "NOTICE", "COPYRIGHT", "TRADEMARK"],
+    "scope": "Ancestrais dos candidatos sob source; árvores selecionadas de desktop/icons, identity e ui/src/assets, além dos diretórios de logos consultados.",
+    "applicable_text_files_found": ["source/LICENSE", "source/packages/ui/LICENSE"],
+    "specific_recovered_art_notice_found": false,
+    "recovered_png_text_chunks_found": false,
+    "recovered_png_chunks": ["IHDR", "IDAT", "IEND"],
+    "package_json_mit_declarations": ["source/package.json", "source/packages/ui/package.json", "source/packages/desktop/package.json", "source/packages/app/package.json", "source/packages/web/package.json"],
+    "mit_declarations_applied_to_recovered_art": false
+  },
+  "current_product_observation": {
+    "file": "native/desktop/ui/splash.html",
+    "length": 155957,
+    "sha256": "5a3ec9bf596d05e2a3cff054bf6e8a0daff8dbc66d01a82b4d7ae7f850a18e0d",
+    "png_data_uri_count": 1,
+    "decoded_png_sha256": "ce35477327b84f564523d83ea25a39a03a9feb7c1ff4b52da4d6b7b077c37fc5",
+    "decoded_png_byte_equal_to": "recovered/ui/logo-512.png",
+    "license_for_embedded_art": "NOASSERTION",
+    "read_only": true,
+    "rendered_this_task": false
+  },
+  "protected_files": [
+    {"file": "native/desktop/ui/splash.html", "length": 155957, "sha256": "5a3ec9bf596d05e2a3cff054bf6e8a0daff8dbc66d01a82b4d7ae7f850a18e0d"},
+    {"file": "analysis/visual/installer-cathorizon.png", "length": 164470, "sha256": "be1c3470f5b8e9cad9e6fe5429cd500a0f3f813bff9e8f8cfe98baa56abbb181"},
+    {"file": "analysis/visual/splash-cathorizon.png", "length": 133070, "sha256": "a560bb324830f6e1e409caa72e869e2f676b778240753ecc276f3826e79143cb"}
+  ],
+  "gaps": [
+    "Autor, titular dos direitos e licença da arte recuperada não foram estabelecidos.",
+    "Permissões de redistribuição comercial, alteração e uso como marca não foram demonstradas pelos arquivos consultados.",
+    "NOASSERTION significa ausência de evidência suficiente; não significa domínio público, proibição ou licença proprietária.",
+    "Não foi provado que o clone público corresponda à distribuição V5 fornecida.",
+    "Sem correspondência SHA-256 não se pode excluir igualdade visual ou de pixels após outra codificação; tais equivalências não foram alegadas.",
+    "A seleção é limitada às pastas e nomes descritos; não cobre outros históricos, repositórios, imagens embutidas em código ou assets em dependências.",
+    "Licenças de HTML, JavaScript, fontes e dependências não são avaliadas neste relatório de imagens.",
+    "Não foi auditado todo o empacotamento final do produto."
+  ]
+}

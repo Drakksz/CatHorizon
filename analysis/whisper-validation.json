@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "status": "passed_synthetic_speech",
+  "manifest": "analysis\\original-files.json",
+  "manifest_sha256": "2847c111b782cc0a333b98ef1c8922b03cf8d05dfb2a2ba985f4a490df70342c",
+  "tool": "tools\\smoke_whisper.py",
+  "tool_sha256": "c91d6b2992cacae4d04d764a6c8219591cfbb8b3c4c5b1a42ac07180f467ecb4",
+  "runtime_directory": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace",
+  "helper_directory": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper",
+  "files": [
+    {
+      "path": "GambiarraInfinite/deps/whisper/SDL2.dll",
+      "bytes": 2500096,
+      "sha256": "de23db1694a3c7a4a735e7ecd3d214b2023cc2267922c6c35d30c7fc7370d677",
+      "name": "SDL2.dll",
+      "copy_sha256": "de23db1694a3c7a4a735e7ecd3d214b2023cc2267922c6c35d30c7fc7370d677",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\SDL2.dll"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/ggml-base.dll",
+      "bytes": 730112,
+      "sha256": "8d39c07aa87336605b9f635a620dca54717a05ee469a0a8360a98548c13f79f0",
+      "name": "ggml-base.dll",
+      "copy_sha256": "8d39c07aa87336605b9f635a620dca54717a05ee469a0a8360a98548c13f79f0",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-base.dll"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/ggml-cpu-alderlake.dll",
+      "bytes": 1020928,
+      "sha256": "ad8f82b0844638d32ae3430164253c2959c6ced3df91dfe537bf4a4659a78192",
+      "name": "ggml-cpu-alderlake.dll",
+      "copy_sha256": "ad8f82b0844638d32ae3430164253c2959c6ced3df91dfe537bf4a4659a78192",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-alderlake.dll"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/ggml-cpu-cannonlake.dll",
+      "bytes": 1064448,
+      "sha256": "ee77279108cabd969f343d59e1b276cd4865e253fd9a95ff2964a3ffc8deb1e1",
+      "name": "ggml-cpu-cannonlake.dll",
+      "copy_sha256": "ee77279108cabd969f343d59e1b276cd4865e253fd9a95ff2964a3ffc8deb1e1",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-cannonlake.dll"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/ggml-cpu-cascadelake.dll",
+      "bytes": 1069056,
+      "sha256": "5fc36128c3fd4bdd9695a15a6fb107f0ddae8dfdfff5ebeb2c164cb86fab6c44",
+      "name": "ggml-cpu-cascadelake.dll",
+      "copy_sha256": "5fc36128c3fd4bdd9695a15a6fb107f0ddae8dfdfff5ebeb2c164cb86fab6c44",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-cascadelake.dll"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/ggml-cpu-haswell.dll",
+      "bytes": 1021952,
+      "sha256": "4f73242546d21ac9d969d7f0b65b59425b6735f200a282217e4bcdb1241b7412",
+      "name": "ggml-cpu-haswell.dll",
+      "copy_sha256": "4f73242546d21ac9d969d7f0b65b59425b6735f200a282217e4bcdb1241b7412",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-haswell.dll"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/ggml-cpu-icelake.dll",
+      "bytes": 1069056,
+      "sha256": "0c81fb0c1eb667d16704db6769746452204765948e0acccf5a4ac0c24d48de87",
+      "name": "ggml-cpu-icelake.dll",
+      "copy_sha256": "0c81fb0c1eb667d16704db6769746452204765948e0acccf5a4ac0c24d48de87",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-icelake.dll"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/ggml-cpu-sandybridge.dll",
+      "bytes": 1051136,
+      "sha256": "7359322839c10611644a5f4905ae2bf94727f0d75199f7952c0156bbc07428a4",
+      "name": "ggml-cpu-sandybridge.dll",
+      "copy_sha256": "7359322839c10611644a5f4905ae2bf94727f0d75199f7952c0156bbc07428a4",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-sandybridge.dll"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/ggml-cpu-skylakex.dll",
+      "bytes": 1064448,
+      "sha256": "1677c24c9dfc47e78af1a23151c39d7275198bc6195c6d3c6b303ab845527d48",
+      "name": "ggml-cpu-skylakex.dll",
+      "copy_sha256": "1677c24c9dfc47e78af1a23151c39d7275198bc6195c6d3c6b303ab845527d48",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-skylakex.dll"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/ggml-cpu-sse42.dll",
+      "bytes": 854016,
+      "sha256": "12750ca1f363f89aac65897eec07e263f529fd4935d0ee12922663c7904b95e2",
+      "name": "ggml-cpu-sse42.dll",
+      "copy_sha256": "12750ca1f363f89aac65897eec07e263f529fd4935d0ee12922663c7904b95e2",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-sse42.dll"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/ggml-cpu-x64.dll",
+      "bytes": 859136,
+      "sha256": "c693e520294a5c4c664676d32a5adbd4dd4afc737abd7f722299833d46807ad1",
+      "name": "ggml-cpu-x64.dll",
+      "copy_sha256": "c693e520294a5c4c664676d32a5adbd4dd4afc737abd7f722299833d46807ad1",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-x64.dll"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/ggml-small-q5_1.bin",
+      "bytes": 190085487,
+      "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+      "name": "ggml-small-q5_1.bin",
+      "copy_sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-small-q5_1.bin"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/ggml.dll",
+      "bytes": 62464,
+      "sha256": "854b3c776bf7b5dfe12dc64206a81fece241582d49adff87346b934e1f006361",
+      "name": "ggml.dll",
+      "copy_sha256": "854b3c776bf7b5dfe12dc64206a81fece241582d49adff87346b934e1f006361",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml.dll"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/whisper-cli.exe",
+      "bytes": 500736,
+      "sha256": "5d6dfed3346283b7deda6059540903c9fcffb438bdb9691dbbef8703215e74ab",
+      "name": "whisper-cli.exe",
+      "copy_sha256": "5d6dfed3346283b7deda6059540903c9fcffb438bdb9691dbbef8703215e74ab",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\whisper-cli.exe"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/whisper-server.exe",
+      "bytes": 747520,
+      "sha256": "214418f6705775f8a10fa21f9e4c76f1cd64b3446253cb4d6d9ce0d7c54e9292",
+      "name": "whisper-server.exe",
+      "copy_sha256": "214418f6705775f8a10fa21f9e4c76f1cd64b3446253cb4d6d9ce0d7c54e9292",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\whisper-server.exe"
+    },
+    {
+      "path": "GambiarraInfinite/deps/whisper/whisper.dll",
+      "bytes": 1315840,
+      "sha256": "9b97c86cc0980bf630c673916b2ab7a3f8f591bc8ed59361210d21d111b61e79",
+      "name": "whisper.dll",
+      "copy_sha256": "9b97c86cc0980bf630c673916b2ab7a3f8f591bc8ed59361210d21d111b61e79",
+      "copy_path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\whisper.dll"
+    }
+  ],
+  "processes": [
+    {
+      "label": "whisper-help",
+      "argv": [
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\whisper-cli.exe",
+        "--help"
+      ],
+      "cwd": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper",
+      "executable_sha256": "5d6dfed3346283b7deda6059540903c9fcffb438bdb9691dbbef8703215e74ab",
+      "timeout_seconds": 20,
+      "started_utc": "2026-12-06T16:49:48.810191+00:00",
+      "stdout_path": "analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\output\\whisper-help.stdout.txt",
+      "stderr_path": "analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\output\\whisper-help.stderr.txt",
+      "timed_out": false,
+      "terminated_pid": null,
+      "pid": 29340,
+      "duration_seconds": 0.147,
+      "exit_code": 0,
+      "exit_code_unsigned_hex": "0x0",
+      "process_exited": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b0caf3753bcc13c5eae72b4b660b5384ab3f9774d0fe97c54ed530880eed804f",
+      "observed_component_and_vc_modules": [],
+      "observed_total_module_paths": 0,
+      "failure_category": null
+    },
+    {
+      "label": "sapi-synthesis",
+      "argv": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-File",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\synthesize.ps1"
+      ],
+      "cwd": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper",
+      "executable_sha256": "3247bcfd60f6dd25f34cb74b5889ab10ef1b3ec72b4d4b3d95b5b25b534560b8",
+      "timeout_seconds": 30,
+      "started_utc": "2026-12-06T16:50:09.389634+00:00",
+      "stdout_path": "analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\output\\sapi-synthesis.stdout.txt",
+      "stderr_path": "analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\output\\sapi-synthesis.stderr.txt",
+      "timed_out": false,
+      "terminated_pid": null,
+      "pid": 57668,
+      "duration_seconds": 0.917,
+      "exit_code": 0,
+      "exit_code_unsigned_hex": "0x0",
+      "process_exited": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_component_and_vc_modules": [],
+      "observed_total_module_paths": 0,
+      "failure_category": null
+    },
+    {
+      "label": "whisper-transcription",
+      "argv": [
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\whisper-cli.exe",
+        "--model",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-small-q5_1.bin",
+        "--file",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\output\\synthetic-speech.wav",
+        "--language",
+        "pt",
+        "--threads",
+        "4",
+        "--no-gpu",
+        "--output-txt",
+        "--output-file",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\output\\transcription"
+      ],
+      "cwd": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper",
+      "executable_sha256": "5d6dfed3346283b7deda6059540903c9fcffb438bdb9691dbbef8703215e74ab",
+      "timeout_seconds": 90,
+      "started_utc": "2026-12-06T16:50:10.319678+00:00",
+      "stdout_path": "analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\output\\whisper-transcription.stdout.txt",
+      "stderr_path": "analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\output\\whisper-transcription.stderr.txt",
+      "timed_out": false,
+      "terminated_pid": null,
+      "pid": 42368,
+      "duration_seconds": 3.908,
+      "exit_code": 0,
+      "exit_code_unsigned_hex": "0x0",
+      "process_exited": true,
+      "stdout_sha256": "1cd16568547c9075759588715df3874739a56d328204d427fc8e589ceb4e1ccd",
+      "stderr_sha256": "2d337da3c34eb716a11b5cec29a52e78c390c98e24d23965bbcc63e85d3bd47a",
+      "observed_component_and_vc_modules": [
+        {
+          "path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-base.dll",
+          "sha256": "8d39c07aa87336605b9f635a620dca54717a05ee469a0a8360a98548c13f79f0",
+          "matches_fixture": true
+        },
+        {
+          "path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-haswell.dll",
+          "sha256": "4f73242546d21ac9d969d7f0b65b59425b6735f200a282217e4bcdb1241b7412",
+          "matches_fixture": true
+        },
+        {
+          "path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml.dll",
+          "sha256": "854b3c776bf7b5dfe12dc64206a81fece241582d49adff87346b934e1f006361",
+          "matches_fixture": true
+        },
+        {
+          "path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\whisper-cli.exe",
+          "sha256": "5d6dfed3346283b7deda6059540903c9fcffb438bdb9691dbbef8703215e74ab",
+          "matches_fixture": true
+        },
+        {
+          "path": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\whisper.dll",
+          "sha256": "9b97c86cc0980bf630c673916b2ab7a3f8f591bc8ed59361210d21d111b61e79",
+          "matches_fixture": true
+        },
+        {
+          "path": "C:\\Windows\\SYSTEM32\\MSVCP140.dll",
+          "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca"
+        },
+        {
+          "path": "C:\\Windows\\System32\\ucrtbase.dll",
+          "sha256": "d93ce42cd625510b2355de086bcd19e2c11307ccade7bad62b09c7f340a866ba"
+        },
+        {
+          "path": "C:\\Windows\\SYSTEM32\\VCOMP140.DLL",
+          "sha256": "95d4ce4a6802d1e18b5e0e1722cc30ea72ca7e033f83828f05c0b7b993fe7cbf"
+        },
+        {
+          "path": "C:\\Windows\\SYSTEM32\\VCRUNTIME140.dll",
+          "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+        },
+        {
+          "path": "C:\\Windows\\SYSTEM32\\VCRUNTIME140_1.dll",
+          "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+        }
+      ],
+      "observed_total_module_paths": 19,
+      "failure_category": null
+    }
+  ],
+  "threads": 4,
+  "helper_timeout_seconds": 90,
+  "isolation": {
+    "environment_allowlist": true,
+    "fresh_profile_temp_cwd": true,
+    "credentials_inherited": false,
+    "microphone_used": false,
+    "audio_played": false,
+    "network_client_used_by_test": false,
+    "network_capture_used": false,
+    "network_os_blocking_or_capture": false,
+    "original_app_or_cli_executed": false,
+    "whisper_server_executed": false,
+    "process_cleanup": "only handles/PIDs created by this tool"
+  },
+  "limitations": [
+    "This validates the isolated whisper.cpp CLI component, not the integrated V5 STT backend or desktop UI.",
+    "Only the backend selected on this CPU is tested; copying/hashing nine CPU DLLs does not execute all ISA variants.",
+    "Local files and installed SAPI voice are used; network traffic is not captured or firewalled by this test."
+  ],
+  "help": {
+    "flags": {
+      "--model": "-m FNAME,  --model FNAME          [models/ggml-base.en.bin] model path",
+      "--file": "-f FNAME,  --file FNAME           [       ] input audio file path",
+      "--language": "-l LANG,   --language LANG        [en     ] spoken language ('auto' for auto-detect)",
+      "--threads": "-t N,      --threads N            [4      ] number of threads to use during computation",
+      "--no-gpu": "-ng,       --no-gpu               [false  ] disable GPU",
+      "--output-txt": "-otxt,     --output-txt           [false  ] output result in a text file",
+      "--output-file": "-of FNAME, --output-file FNAME    [       ] output file path (without file extension)"
+    },
+    "exit_code": 0,
+    "all_required_flags_present": true
+  },
+  "synthesis": {
+    "decisive_words": [
+      "teste",
+      "local",
+      "transcricao"
+    ],
+    "audio_played": false,
+    "voices": [
+      {
+        "culture": "pt-BR",
+        "name": "Microsoft Maria Desktop"
+      },
+      {
+        "culture": "en-US",
+        "name": "Microsoft Zira Desktop"
+      }
+    ],
+    "microphone_used": false,
+    "expected_text": "Este é um teste local de transcrição do CatHorizon.",
+    "voice": {
+      "culture": "pt-BR",
+      "name": "Microsoft Maria Desktop",
+      "rate": -1
+    },
+    "engine": "System.Speech.Synthesis.SpeechSynthesizer",
+    "language": "pt",
+    "status": "synthesized",
+    "script_sha256": "e96e4645e8ee47fddd11be5be554d6b5b0d7acec8174ed063f38c11da1ff7fab"
+  },
+  "audio": {
+    "path": "analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\output\\synthetic-speech.wav",
+    "sha256": "0e090323cc6a7c8faddbea8a05c0756f272dfa71dbebb1173f4e7df2e3ffa7cc",
+    "riff_complete": true,
+    "encoding": "PCM signed 16-bit little endian",
+    "format_tag": 1,
+    "channels": 1,
+    "sample_rate": 16000,
+    "bits_per_sample": 16,
+    "frames": 88237,
+    "data_bytes": 176474,
+    "duration_seconds": 5.5148125,
+    "peak_absolute_sample": 16221,
+    "rms_sample": 2064.625,
+    "is_digital_silence": false
+  },
+  "result": {
+    "test_kind": "synthetic_speech",
+    "speech_recognition_tested": true,
+    "speech_recognition_passed": true,
+    "transcript": "Este é um teste local de transcrição do Cat Horizon.",
+    "normalized_transcript_tokens": [
+      "este",
+      "e",
+      "um",
+      "teste",
+      "local",
+      "de",
+      "transcricao",
+      "do",
+      "cat",
+      "horizon"
+    ],
+    "expected_text": "Este é um teste local de transcrição do CatHorizon.",
+    "decisive_words": [
+      "teste",
+      "local",
+      "transcricao"
+    ],
+    "missing_decisive_words": [],
+    "exact_normalized_text_match": false,
+    "product_name_recognized": true,
+    "output_txt_exists": true,
+    "output_txt_sha256": "a34bd2cdc5bfb4742a2ae92d3052caf7af2351051324f87e3be1380c631b37db",
+    "output_txt_path": "analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\output\\transcription.txt",
+    "exit_code": 0,
+    "failure_category": null,
+    "loaded_backend_lines": [
+      "load_backend: loaded CPU backend from ${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-haswell.dll",
+      "system_info: n_threads = 4 / 12 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | "
+    ],
+    "model_load_lines": [
+      "whisper_init_from_file_with_params_no_state: loading model from '${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-small-q5_1.bin'",
+      "whisper_init_with_params_no_state: use gpu    = 0",
+      "whisper_model_load: loading model",
+      "whisper_model_load: n_vocab       = 51865",
+      "whisper_model_load: n_audio_layer = 12",
+      "whisper_model_load: n_text_layer  = 12",
+      "whisper_model_load: ftype         = 9",
+      "whisper_model_load: model size    =  189.49 MB"
+    ],
+    "diagnostic_error_lines": [],
+    "observed_fixture_modules_match": true
+  },
+  "final_integrity": {
+    "original_and_copy_files_verified": 16,
+    "original_files_changed": false,
+    "copied_files_changed": false
+  },
+  "completed_utc": "2026-12-06T16:51:11.387641+00:00",
+  "reporting_tool_sha256": "e6c7107d891e5039d83379b42fb721da555a083ba74c771ec21e55ef40cd8893",
+  "all_recorded_processes_exited": true,
+  "terminated_pids": [],
+  "static_import_evidence": {
+    "tool": "REA inspect-pe-imports",
+    "path": "analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\output\\cli-pe-imports.json",
+    "sha256": "566c467990f019b7b441a9a6e78a658f22fd8662eee0d9000469be0f2fca8bbf",
+    "evidence_id": "ev_86714224d495bef4f0b5d81126967d0f8eba9785be685950de1b74d21dfc5b51",
+    "limitations": [
+      "Rows reproduce the PE import and delay-load directories; they do not establish that an import is bound, forwarded or reachable at runtime.",
+      "Bound import snapshots, the import address table as loaded, and export-forward resolution in another DLL remain unobserved."
+    ]
+  }
+}

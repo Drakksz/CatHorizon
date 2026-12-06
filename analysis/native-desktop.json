@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "component": "independent-cathorizon-windows-host",
+  "implementation_origin": "new implementation; not recovered original source",
+  "host_version": "5.0.0+local",
+  "cargo_package_version": "5.0.0",
+  "dependencies": {
+    "tao": "0.31.1",
+    "wry": "0.48.1",
+    "rfd": "0.18.0",
+    "windows-sys": "0.59.0"
+  },
+  "output": "dist/native/CatHorizon.exe",
+  "artifact": {
+    "configuration": "release",
+    "target": "x86_64-pc-windows-msvc",
+    "rustc": "1.96.1 (31fca3adb 2026-06-26)",
+    "cargo": "1.96.1 (356927216 2026-06-26)",
+    "size": 2053632,
+    "sha256": "2c103b53c8dece3e394919763e9746fdcb1089b76d37672ab65f62c2348fb19f",
+    "build_command": "CARGO_NET_OFFLINE=true; powershell -NoProfile -File tools/build_native_desktop.ps1 -Configuration Release -SkipTests",
+    "tests_run_separately": false,
+    "current_validation_scope": "release build, actual executable self-test, static resources/pixel identity and relocated resource compilation; full suite retained from preceding bridge round",
+    "dependency_versions_changed": false,
+    "description_remains_independent_host": true
+  },
+  "splash": {
+    "path": "native/desktop/ui/splash.html",
+    "expected_sha256": "5a3ec9bf596d05e2a3cff054bf6e8a0daff8dbc66d01a82b4d7ae7f850a18e0d",
+    "observed_sha256": "5a3ec9bf596d05e2a3cff054bf6e8a0daff8dbc66d01a82b4d7ae7f850a18e0d",
+    "edited_by_this_implementation": false
+  },
+  "windows_resources": {
+    "compiler": {
+      "program": "Windows SDK rc.exe",
+      "observed_path": "C:/Program Files (x86)/Windows Kits/10/bin/10.0.26100.0/x64/rc.exe",
+      "observed_file_version": "10.0.26100.8249",
+      "environment_import": "VsDevCmd.bat when cl.exe or rc.exe is absent from PATH",
+      "override": "RC",
+      "additional_rust_dependencies": false,
+      "resource_files_generated_in": "OUT_DIR",
+      "link_target": "CatHorizon binary only"
+    },
+    "pe_icon": {
+      "source": "recovered/installer/installer.ico",
+      "sha256": "a47f01347f89ef7955dae2ea22eea231df49547a8ab542606feaa0bf176c1f6f",
+      "image_count": 7,
+      "dimensions": [16, 24, 32, 48, 64, 128, 256],
+      "resource_type": "RT_ICON",
+      "resource_ids": [1, 2, 3, 4, 5, 6, 7],
+      "language": 1033,
+      "all_png_payloads_match_original_bytes": true,
+      "group_resource_id": 1,
+      "group_matches": "recovered/ui/pe-group-icon-1-lang-1033.bin",
+      "group_byte_identity_verified": true
+    },
+    "tao_window_icon": {
+      "source": "recovered/ui/pe-icon-3-32x32-lang-1033.png",
+      "source_sha256": "b93d95b940ae0f8febd4a13cc4b418db0a4d2871a6f535395a0b786a5b172d4d",
+      "source_matches_ico_32px_member": true,
+      "output": "native/desktop/ui/window-icon.rgba",
+      "size": 4096,
+      "sha256": "677c49d79554c760c31e1c6e7034d9dc1ab71c0128a7d57cc4091a50084665a0",
+      "dimensions": [32, 32],
+      "conversion": "Pillow 12.3.0: decode existing PNG RGBA8 with image.tobytes('raw', 'RGBA'); row-major top-to-bottom R,G,B,A bytes",
+      "resampled": false,
+      "redrawn": false,
+      "alpha_premultiplied": false,
+      "independent_stdlib_png_decode_matches": true,
+      "exact_rgba_bytes_found_in_executable": true,
+      "api": "Icon::from_rgba(..., 32, 32) and WindowBuilder::with_window_icon"
+    },
+    "version_info": {
+      "resource_id": 1,
+      "language": 1033,
+      "code_page": 1200,
+      "fixed_file_version": "5.0.0.0",
+      "fixed_product_version": "5.0.0.0",
+      "strings": {
+        "Comments": "Independently implemented CatHorizon host; not recovered original source.",
+        "FileDescription": "CatHorizon - independent Windows host",
+        "FileVersion": "5.0.0.0",
+        "InternalName": "CatHorizon",
+        "OriginalFilename": "CatHorizon.exe",
+        "ProductName": "CatHorizon",
+        "ProductVersion": "5.0.0"
+      },
+      "copied_original_publisher": false,
+      "CompanyName_present": false,
+      "LegalCopyright_present": false,
+      "static_values_verified": true
+    },
+    "source_zip_build": {
+      "ico_lookup": "CARGO_MANIFEST_DIR/../../recovered/installer/installer.ico",
+      "include_generated_asset": "native/desktop/ui/window-icon.rgba",
+      "python_or_pillow_required_for_build": false,
+      "relocated_resource_compilation": "passed with unrelated cwd and source path containing spaces and non-ASCII characters",
+      "relocated_full_cargo_build": "not run"
+    },
+    "asset_license": "NOASSERTION; unchanged notices/ASSETS.md applies to the recovered icons and their RGBA conversion"
+  },
+  "engine_contract": {
+    "executable": "opencode-cli.exe",
+    "manifest": "engine/manifest.json",
+    "schema_version": 1,
+    "algorithm": "sha256",
+    "file_fields": ["path", "size", "sha256"],
+    "paths_relative_to": "engine/",
+    "required_manifest_entry": "opencode-cli.exe",
+    "search_order": ["%LOCALAPPDATA%/CatHorizon/engine", "<host-directory>/engine"],
+    "extraction_command": "CatHorizon.exe --extract-engine [--package-dir DIR]",
+    "staging": true,
+    "previous_engine_preserved": true,
+    "unlisted_files_copied": false,
+    "original_engine_executed": false,
+    "downloads": false
+  },
+  "sidecar": {
+    "command": ["serve", "--hostname", "127.0.0.1", "--port", "<ephemeral>"],
+    "auth": "OS-generated per-process password; OS-generated username with documented source-compatible opencode fallback on HTTP 401",
+    "auth_environment": ["OPENCODE_SERVER_USERNAME", "OPENCODE_SERVER_PASSWORD", "OPENCODE_PASSWORD"],
+    "helper_environment": {
+      "paths_relative_to": "selected engine executable parent directory",
+      "LARPCODE_TOR_BIN": "deps/tor/tor.exe",
+      "LARPCODE_TOR_GEOIP": "deps/tor/geoip",
+      "LARPCODE_CURL_IMPERSONATE": "deps/impersonate/curl-impersonate.exe",
+      "LARPCODE_IMPERSONATE_BIN": "deps/impersonate/curl-impersonate.exe",
+      "GAMBIARRA_WHISPER_DIR": "deps/whisper",
+      "file_overrides_require": "existing regular files without symlinks or reparse points",
+      "whisper_override_requires": "existing directory without symlinks or reparse points",
+      "missing_or_wrong_type": "no override added; inherited environment retained, matching the CLI launcher",
+      "helpers_executed_during_configuration_or_tests": false
+    },
+    "readiness_path": "/api/info",
+    "readiness_requires": ["HTTP 200", "bounded JSON", "exact child PID", "nonempty version", "HTML frontend with application scripts"],
+    "readiness_timeout_seconds": 90,
+    "per_request_total_timeout_seconds": 3,
+    "environment_proxies_used_for_readiness": false,
+    "pairing": ["POST /api/pair with Basic credentials", "GET /auth/connect/<single-use-code>", "engine-owned HTTP-only session cookie"],
+    "frontend_navigation_timeout_seconds": 30,
+    "process_cleanup": "Windows Job Object KILL_ON_JOB_CLOSE plus child reap",
+    "profile_root": "%LOCALAPPDATA%/CatHorizon",
+    "profile_environment": {
+      "XDG_CONFIG_HOME": "%LOCALAPPDATA%/CatHorizon/config",
+      "XDG_DATA_HOME": "%LOCALAPPDATA%/CatHorizon/data",
+      "XDG_STATE_HOME": "%LOCALAPPDATA%/CatHorizon/state",
+      "XDG_CACHE_HOME": "%LOCALAPPDATA%/CatHorizon/cache",
+      "OPENCODE_CONFIG_DIR": "%LOCALAPPDATA%/CatHorizon/config/opencode"
+    },
+    "global_network_modified_by_this_integration": false,
+    "engine_features_removed": []
+  },
+  "bridge": {
+    "file": "native/desktop/src/bridge.js",
+    "origin": "independently written",
+    "version_source": "Cargo package version plus CATHORIZON_BUILD_REVISION",
+    "fabricated_recovered_shield_hash": false,
+    "method_allowlist": ["pickDirectory", "pickFiles", "saveFile", "openPath", "revealPath", "openExternal", "restart", "themeGet", "themeSet", "confirmDialog", "toggleFullscreen"],
+    "response_fields": ["id", "ok", "result", "error"],
+    "guards": ["exact loopback origin", "per-window random capability", "main-frame initialization", "typed arguments", "URL scheme allowlist", "no shell-command method"],
+    "compatibility_aliases": ["__GAMBIARRA_RUST__", "electron.larpcode"],
+    "v5_contracts": {
+      "native_detection": "presence of __GAMBIARRA_RUST__; engine frontend selects desktop/windows; no fabricated shield flag required",
+      "pickFiles": "string[] | null, including single selection; title/multiple/extensions forwarded to native dialog",
+      "pickDirectory": "string | string[] | null, according to multiple",
+      "saveFile": "boolean; true only after real UTF-8 file write, false on cancellation, rejection on error",
+      "defaultPath": "plain filename or absolute local path; nested relative paths, traversal and ADS rejected",
+      "revealPath": "true after successful Windows API call; validation and system errors reject",
+      "confirmDialog": "boolean from native confirmation",
+      "confirmUpdate": "{ok:boolean} from actual confirmDialog answer",
+      "image_and_stt": "real engine HTTP routes; bridge exposes no fabricated image/STT success APIs",
+      "additional_electron_apis_added": []
+    },
+    "v5_static_evidence": [
+      {
+        "path": "recovered/engine-sources/web-assets/_assets/index-DQ8o4doe.js",
+        "sha256": "b0d401d22f79a41a85664d38d34cbac16814bb0fb024c2a69aad39b7edc10028",
+        "character_offsets_zero_based": {"session_export":143273,"native_loopback_check":921643,"confirm_update_result":933199,"native_platform_adapter":937859}
+      },
+      {
+        "path": "recovered/engine-sources/web-assets/_assets/host-apis-k2WfHA0x.js",
+        "sha256": "11c2d6316d00aa8aa0d6bf2c8d7777f65718ffb0ed60b3324e3ec7712660dcef",
+        "character_offsets_zero_based": {"directory_picker":11949,"file_picker_extensions":68283}
+      },
+      {
+        "path": "recovered/engine-sources/web-assets/_assets/image-studio-CJyCW02B.js",
+        "sha256": "bd578f0e536a51374fc9a144d094886ef656070bf59b34a49b09df21b9160089",
+        "character_offsets_zero_based": {"stt_warmup":3576,"stt_transcribe":4566,"microphone":5989,"image_config":14615}
+      }
+    ],
+    "updater_available": false
+  },
+  "validation": {
+    "build": "passed; release executable copied to dist/native/CatHorizon.exe",
+    "cargo_test": "preceding bridge round: 14 passed, 0 failed; 2 loopback tests filtered out; not rerun for icon-only changes",
+    "cargo_test_command": "cargo test --locked --offline --manifest-path native/desktop/Cargo.toml -- --skip readiness_checks_exact_child_pid --skip readiness_surfaces_fixed_username_compatibility",
+    "filtered_tests": ["readiness_checks_exact_child_pid", "readiness_surfaces_fixed_username_compatibility"],
+    "filtered_tests_reason": "No network permitted in this V5 bridge integration round; retained tests were not removed",
+    "bridge_test": "preceding bridge round: 5 passed; not rerun because IPC and extraction are unchanged",
+    "pe_resources": "passed static pefile inspection: 7 original PNG payloads, exact recovered group, own VERSIONINFO and embedded RGBA bytes",
+    "full_suite_repeated_for_icon_change": false,
+    "confirmation_regression": "observed fail before fix: expected object, actual boolean",
+    "save_file_test": "real temporary file replacement, UTF-8 bytes, false cancellation, filesystem failure without successful result",
+    "helper_command": "program, loopback args, helper aliases, paths with spaces, shared XDG/config, absent helpers and incorrect file types verified through Command inspection only",
+    "helpers_executed_in_tests": false,
+    "global_network_operations_in_tests": false,
+    "network_operations_this_round": false,
+    "cargo_network": "offline",
+    "recovered_javascript_executed": false,
+    "engine_executed_this_round": false,
+    "version_check": "CatHorizon 5.0.0+local from final release executable",
+    "self_test": "passed with captured JSON from final release executable; engine_started=false, profile_modified=false",
+    "missing_manifest": "real executable returns exit 1 and explicit Engine manifest missing error",
+    "pe_subsystem": 2,
+    "webview2_runtime_installed": "158.0.4370.61",
+    "cli_extraction": "tested through real executable in temporary LOCALAPPDATA; preserves previous engine and listed dependencies",
+    "real_engine_ui": "final rebuilt V5 smoke pending integrator; public CLI 2.3.0 smoke reported by main is not final V5 validation",
+    "visual": "blocked: Orca command not installed",
+    "originals_executed": false,
+    "originals_or_recovered_files_modified": false
+  },
+  "before_final_v5_smoke": [
+    "Package rebuilt engine with OPENCODE_VERSION 5.0.0 and recovered V5 web assets, keeping chunk names and /_larpcode/ delegation.",
+    "Include actual whisper-cli.exe or whisper-server.exe, a supported model and required runtime dependencies under engine/deps/whisper.",
+    "Allow microphone access in Windows/WebView2 when testing transcription.",
+    "Recovered GambiarraMarketplaceLayer calls GambiarraStt.warmup at startup (line 220); launching the final engine may start the packaged helper.",
+    "Recreate package/engine manifests after replacing host and engine binaries; validate the final V5 UI and backend together."
+  ],
+  "limitations": [
+    "Public checkout fixes the auth username to opencode; random password remains required.",
+    "Manifest hashes prove integrity relative to that manifest, not package authenticity.",
+    "V5 consumer shapes are statically confirmed; native dialogs and full control wiring still require runtime smoke of the rebuilt V5 application.",
+    "Image/STT outcomes depend on real recovered backend integration, microphone permission, installed dependencies and provider configuration; the native marker alone does not prove availability.",
+    "A completed WebView navigation is observed, but application hydration and full frontend behavior require a real rebuilt engine test.",
+    "The port reservation closes before engine spawn because the CLI does not accept an inherited socket.",
+    "The child is assigned to the Windows Job Object immediately after spawn, with a short assignment window.",
+    "Full frontend and functional parity require a rebuilt engine and installed WebView2 Runtime."
+  ]
+}

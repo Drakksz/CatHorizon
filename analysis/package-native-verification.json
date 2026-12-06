@@ -1,0 +1,13 @@
+{
+  "host": "dist/release-5.0.0/package/CatHorizon.exe",
+  "engine": "dist/release-5.0.0/package/engine",
+  "exit_code": 0,
+  "result": {
+    "executed": false,
+    "files": 23,
+    "ok": true
+  },
+  "stderr": "",
+  "engine_started": false,
+  "profile_modified": false
+}

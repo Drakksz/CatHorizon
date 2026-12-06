@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>CatHorizon</title>
+  <desc>Gato de óculos pixelados sobre um losango com horizonte e estrelas.</desc>
+  <g stroke="#080808" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M135 170 151 39Q153 29 163 36L227 86Q256 75 285 86L349 36Q359 29 361 39L377 170Q399 191 379 222L354 259Q313 290 256 289 199 290 158 259L133 222Q113 191 135 170Z" fill="#ff173d"/>
+    <path d="m155 139 9-71 43 35Z" fill="#a90824" stroke="none"/>
+    <path d="m305 103 43-35 9 71Z" fill="#a90824" stroke="none"/>
+    <path d="m140 199-20 17 30 11-19 18 45 11M372 199l20 17-30 11 19 18-45 11" fill="#ff173d"/>
+    <path d="M226 228q9 15 30 0 21 15 30 0M256 216v12"/>
+    <path d="m244 205 12 12 12-12Z" fill="#080808" stroke-width="3"/>
+    <path d="m189 208-39-5m39 18-34 6m168-19 39-5m-39 18 34 6" stroke-width="5"/>
+    <path d="m256 254 178 110-178 114L78 364Z" fill="#ff173d"/>
+    <path d="m104 305-78 59 78 60h39l-77-60 77-59Zm304 0 78 59-78 60h-39l77-60-77-59Z" fill="#ff173d"/>
+    <path d="M128 248q-29 0-34 29l-4 14q-3 18 14 22 9 2 16-4 8 8 20 2 11 4 19-5 16 2 18-13l-3-17q-7-28-46-28Z" fill="#ff173d"/>
+    <path d="m114 281 6 28m17-29 4 30m14-32 4 28" stroke-width="5"/>
+    <path d="M384 248q29 0 34 29l4 14q3 18-14 22-9 2-16-4-8 8-20 2-11 4-19-5-16 2-18-13l3-17q7-28 46-28Z" fill="#ff173d"/>
+    <path d="m398 281-6 28m-17-29-4 30m-14-32-4 28" stroke-width="5"/>
+  </g>
+  <path d="m143 144 104 0 9 10 9-10h104v21h-13v24h-12v13h-55v-13h-12v-24h-42v24h-12v13h-55v-13h-12v-24h-13Z" fill="#080808"/>
+  <path d="M167 157h10v10h-10zm20 10h10v10h-10zm20 10h10v10h-10zm82-20h10v10h-10zm20 10h10v10h-10zm20 10h10v10h-10z" fill="#ff173d"/>
+  <circle cx="256" cy="365" r="64" fill="#080808"/>
+  <path d="M193 351q62-18 126 16" stroke="#ff173d" stroke-width="13"/>
+  <g fill="#ff173d">
+    <path d="m236 379 2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1zm38 25 2 4 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1zm13-24 1 3 4 1-3 2 1 4-3-2-3 2 1-4-3-2 4-1z"/>
+    <circle cx="215" cy="375" r="2.5"/><circle cx="221" cy="400" r="2"/>
+    <circle cx="252" cy="406" r="2"/><circle cx="301" cy="390" r="2"/>
+    <circle cx="258" cy="382" r="2"/><circle cx="290" cy="342" r="2.5"/>
+  </g>
+</svg>

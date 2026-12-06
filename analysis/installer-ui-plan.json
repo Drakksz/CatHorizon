@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "executed_corrected_setup_passed",
+  "tool": "tools/smoke_installer_ui.py",
+  "tool_executed": true,
+  "installation_executed": false,
+  "product_modified": false,
+  "final_distribution_sha256": null,
+  "validation_setup_sha256": "331efa8f2459da9fcb85f378755aff3d033ff453cfe2c91d94834b63fb1df031",
+  "final_release_promotion_pending": true,
+  "observed_runtime_result": "analysis/installer-ui-validation.json",
+  "observed_screenshot": "analysis/runtime-installer-v5-02/final-01/initial.png",
+  "requirements": {
+    "os": "Windows with interactive desktop",
+    "python": "3.13, already installed",
+    "playwright": "existing Python package only; no package/browser installation",
+    "input_basename": "CatHorizon-Setup.exe",
+    "expected_sha256": "required caller-supplied hash from the final verified distribution",
+    "pe_brand": "CatHorizon",
+    "synthetic_or_original_inputs": "refused",
+    "output": "required NEW directory with existing parent"
+  },
+  "snapshot": {
+    "path": "<output>/snapshot/CatHorizon-Setup.exe",
+    "source_and_snapshot_sha256_required": true,
+    "windows_locks": "CreateFileW GENERIC_READ / FILE_SHARE_READ; deny write/delete during run",
+    "reparse_and_network_paths": "refused"
+  },
+  "environment": {
+    "root": "<output>/sandbox",
+    "disposable_variables": ["USERPROFILE", "HOME", "HOMEDRIVE", "HOMEPATH", "LOCALAPPDATA", "APPDATA", "TEMP", "TMP", "TMPDIR", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME", "OPENCODE_CONFIG_DIR", "WEBVIEW2_USER_DATA_FOLDER"],
+    "inherited_settings_and_credentials": false,
+    "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS": "--remote-debugging-port=<free-port> --remote-debugging-address=127.0.0.1",
+    "sandbox_or_web_security_disabled": false,
+    "real_account_or_registry_hive_virtualized": false
+  },
+  "process_control": {
+    "api": "CreateProcessW with safe Windows argv quoting, suspended and no inherited handles",
+    "resume_only_after_private_job_assignment": true,
+    "job_limit": "KILL_ON_JOB_CLOSE; no breakaway",
+    "cdp_listener_verified_against_job_pids": true,
+    "listener_address_required": "127.0.0.1",
+    "shutdown": "WM_CLOSE only for created PID; fallback only to private owned Job Object",
+    "generic_process_name_termination": false
+  },
+  "checks_planned": [
+    "Document title CatHorizon or CatHorizon V5",
+    "Stable heading Instalar.",
+    "Real WebView viewport 880x610 without emulation",
+    "Native Tao host recorded separately; allow its 1 px edge per side; real WebView/PNG must be exactly 880x610",
+    "Exactly three original checkboxes, all checked=true",
+    "Disposable LOCALAPPDATA/Programs/CatHorizon in visible path, title and JS state",
+    "Both logos loaded",
+    "Initial options/Install enabled; launch hidden",
+    "No observed console errors or JS exceptions",
+    "No installed product directory created"
+  ],
+  "ipc_capture": {
+    "after_initial_screenshot_and_dom": true,
+    "startInstall_sha256_normalized_utf8": "3e3eed9c17af621c8bccff77694ffc81f71f1548325345a62f068954eee1e611",
+    "spawnShock_sha256_normalized_utf8": "dc08da450c371c71477ad2dc4c80ab7aae32aef2b51c5b6aa73691ce64b2ebc4",
+    "replacement": "window.chrome.webview.postMessage JavaScript method; immutable Wry window.ipc kept intact",
+    "real_startInstall_invocations_planned": 2,
+    "optNet_values": [true, false],
+    "flags": ["install_warp", "connect_warp", "enable_tor_auto"],
+    "native_transport_invoked": false,
+    "install_button_clicked": false,
+    "restore_in_finally": ["delegated postMessage descriptor", "control attributes", "disabled state", "checkbox state", "canvas shocks"],
+    "restored_dom_compared": true
+  },
+  "artifacts_planned": ["initial.png", "initial.html", "initial-dom.json", "before-ipc.html", "restored.html", "console.json", "console.csv", "ipc-capture.json", "ui-checks.json", "report.json"],
+  "png": {"dimensions": [880, 610], "scale": "css", "source": "real attached WebView", "viewport_emulated": false},
+  "csv": {"writer": "csv.writer", "quoting": "QUOTE_ALL", "formula_prefix_protected": true},
+  "failures": "Nonzero exit, concrete error and phase; no simulated fallback or invented results",
+  "not_performed": ["installation", "launch", "folder picker", "registry/PATH writes", "MSI", "WARP", "Tor", "engine startup", "uninstaller", "build", "original input execution"],
+  "limits": [
+    "Corrected real-payload setup: GUI and IPC capture passed without invoking native installation. Previous blank setup evidence preserved.",
+    "Environment redirection does not virtualize the user's Windows account or registry hive.",
+    "No OS-wide network or registry tracing; incidental Windows/WebView behavior is not certified absent.",
+    "Observed console/log coverage starts with attachment plus available buffered Runtime entries.",
+    "Caller-supplied final hash identifies bytes, not source provenance or functional parity."
+  ]
+}

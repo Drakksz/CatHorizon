@@ -1,0 +1,11 @@
+{
+  "url": "https://gitlab.com/torproject/tor/-/raw/tor-0.4.9.16/LICENSE",
+  "final_url": "https://gitlab.com/torproject/tor/-/raw/tor-0.4.9.16/LICENSE",
+  "tag": "tor-0.4.9.16",
+  "path": "notices/Tor-LICENSE",
+  "size": 21086,
+  "sha256": "5dc29ea302cc75db6db4a7c88d7b5d4638b4e0f5f1d2e6d21ce71f707470b766",
+  "binary_rebuild_identity_verified": false,
+  "includes_third_party_and_geoip_notices": true,
+  "tor_executed": false
+}

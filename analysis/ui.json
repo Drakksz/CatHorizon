@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "source": {
+    "path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\GambiarraInfinite.exe",
+    "length": 155397534,
+    "sha256": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6",
+    "opened_for_reading_only": true
+  },
+  "extraction_tool": {
+    "file": "tools/recover_ui.py",
+    "sha256": "0fb3d310fea6d197f5258b4af87b0534b6e1875dcaa29156a546c068de05e4e6",
+    "provenance": "Original analysis tool, not recovered target code.",
+    "dependencies": "Python standard library only"
+  },
+  "constraints": {
+    "target_executed": false,
+    "extracted_javascript_executed": false,
+    "network_requests_made": false,
+    "vault_extracted": false,
+    "names_or_identity_replaced": false,
+    "native_markers_replaced": false
+  },
+  "verification": {
+    "method": "Each output is reread and compared byte-for-byte with its exact source slice; SHA-256 and lengths are also checked.",
+    "source_identity_checked_before_and_after": true,
+    "expected_source_sha256": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6",
+    "all_resource_outputs_match_source": true
+  },
+  "limitations": [
+    "HTML and JavaScript are raw native-template payload spans, not captured runtime documents.",
+    "Candidate substitution sites retain original binary bytes. No missing value was synthesized.",
+    "Native format prefixes are recorded as adjacent bytes, not decoded or included in HTML/JavaScript spans.",
+    "The 512px image's runtime association with the splash logo is inferred, not observed.",
+    "Main frontend source, fonts, themes, screenshots, and opaque vault content are outside this extraction."
+  ],
+  "resource_count": 11,
+  "resources": [
+    {
+      "file": "recovered/ui/splash.template.raw.html",
+      "kind": "embedded_html_native_template",
+      "source_offset": 1080161,
+      "source_offset_hex": "0x107b61",
+      "source_end_exclusive": 1088742,
+      "source_end_exclusive_hex": "0x109ce6",
+      "length": 8581,
+      "sha256": "5f1e68b7712cb2a7252fe6bb00c57b55e4a5a143f5c9c1b8133c57bd3fc170a8",
+      "extraction": "Exact contiguous source bytes; no transformation.",
+      "contains_native_format_bytes": true,
+      "native_substitution_sites": [
+        {
+          "field_context": "splash logo data URI payload",
+          "resource_offset": 2959,
+          "source_offset": 1083120,
+          "source_offset_hex": "0x1086f0",
+          "length": 4,
+          "bytes_hex": "c080f215",
+          "sha256": "7bbb5f8cffa6d4c71a3e52b4d0e03711fbcac580e56ba050e5ce668ff93172ee",
+          "observation": "Non-text bytes present unchanged in the source span.",
+          "interpretation": "Candidate native formatting/substitution site; inferred from surrounding literals.",
+          "runtime_substitution_value": null
+        }
+      ],
+      "standalone_runtime_document": false,
+      "encoding": "Contains non-UTF-8 bytes; preserved without decoding.",
+      "boundary": {
+        "start_anchor": "<!DOCTYPE html>\\n<html lang=\"pt-BR\">",
+        "end_anchor_inclusive": "</html>",
+        "excluded_following_nul_offset": 1088742,
+        "preceding_three_bytes_hex": "808f0b",
+        "scope": "HTML-shaped payload span, not the complete native formatter object."
+      }
+    },
+    {
+      "file": "recovered/ui/bridge.template.raw.js",
+      "kind": "embedded_javascript_native_template",
+      "source_offset": 966899,
+      "source_offset_hex": "0xec0f3",
+      "source_end_exclusive": 969342,
+      "source_end_exclusive_hex": "0xeca7e",
+      "length": 2443,
+      "sha256": "356cf361163c20e9f2a4b1204cbb297d644c33ea773148717fc47e7123f67bf6",
+      "extraction": "Exact contiguous source bytes; no transformation.",
+      "contains_native_format_bytes": true,
+      "native_substitution_sites": [
+        {
+          "field_context": "window.__GAMBIARRA_RUST__.version",
+          "resource_offset": 852,
+          "source_offset": 967751,
+          "source_offset_hex": "0xec447",
+          "length": 2,
+          "bytes_hex": "c02c",
+          "sha256": "ca499083ebc32d5696996675e92cf88973eff41f975317cf88e6df06e7be74dd",
+          "observation": "Non-text bytes present unchanged in the source span.",
+          "interpretation": "Candidate native formatting/substitution site; inferred from surrounding literals.",
+          "runtime_substitution_value": null
+        },
+        {
+          "field_context": "window.__GAMBIARRA_RUST__.shieldHash",
+          "resource_offset": 898,
+          "source_offset": 967797,
+          "source_offset_hex": "0xec475",
+          "length": 4,
+          "bytes_hex": "c0807004",
+          "sha256": "cea4d7bbd1ec4a1ed4ffb9b60ba977536e081897a1c7a6fc8e66b684f15a6918",
+          "observation": "Non-text bytes present unchanged in the source span.",
+          "interpretation": "Candidate native formatting/substitution site; inferred from surrounding literals.",
+          "runtime_substitution_value": null
+        },
+        {
+          "field_context": "window.electron.larpcode.appVersion return value",
+          "resource_offset": 2038,
+          "source_offset": 968937,
+          "source_offset_hex": "0xec8e9",
+          "length": 6,
+          "bytes_hex": "c80000808f01",
+          "sha256": "a33ca6201e0431fc909e6f22efaefac5b9705605dda5a1b29866b1fe458c4671",
+          "observation": "Non-text bytes present unchanged in the source span.",
+          "interpretation": "Candidate native formatting/substitution site; inferred from surrounding literals.",
+          "runtime_substitution_value": null
+        }
+      ],
+      "standalone_runtime_document": false,
+      "encoding": "Contains non-UTF-8 and NUL bytes; preserved without decoding.",
+      "boundary": {
+        "start_anchor": "(function() {\\n  if (window.__GAMBIARRA_RUST_INSTALLED__) return;",
+        "end_anchor_inclusive": "  }, true);\\n})();",
+        "excluded_following_nul_offset": 969342,
+        "preceding_three_bytes_hex": "805403",
+        "scope": "IIFE-shaped payload span, not the complete native formatter object."
+      }
+    },
+    {
+      "file": "recovered/ui/logo-512.png",
+      "kind": "embedded_png",
+      "source_offset": 969603,
+      "source_offset_hex": "0xecb83",
+      "source_end_exclusive": 1080158,
+      "source_end_exclusive_hex": "0x107b5e",
+      "length": 110555,
+      "sha256": "ce35477327b84f564523d83ea25a39a03a9feb7c1ff4b52da4d6b7b077c37fc5",
+      "extraction": "Exact contiguous source bytes; no transformation.",
+      "contains_native_format_bytes": false,
+      "native_substitution_sites": [],
+      "png": {
+        "width": 512,
+        "height": 512,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "chunks": [
+          {
+            "type": "IHDR",
+            "data_length": 13
+          },
+          {
+            "type": "IDAT",
+            "data_length": 65536
+          },
+          {
+            "type": "IDAT",
+            "data_length": 44950
+          },
+          {
+            "type": "IEND",
+            "data_length": 0
+          }
+        ],
+        "all_chunk_crcs_valid": true
+      },
+      "association": {
+        "status": "inferred",
+        "description": "PNG adjacent to splash template; runtime insertion into its logo field was not observed."
+      }
+    },
+    {
+      "file": "recovered/ui/pe-icon-1-16x16-lang-1033.png",
+      "kind": "pe_rt_icon_png",
+      "source_offset": 1470544,
+      "source_offset_hex": "0x167050",
+      "source_end_exclusive": 1471444,
+      "source_end_exclusive_hex": "0x1673d4",
+      "length": 900,
+      "sha256": "fe9f9dca4fca788f0cf21f330550996794ac035d56b5e57099d2be3ea1df0a0f",
+      "extraction": "Exact contiguous source bytes; no transformation.",
+      "contains_native_format_bytes": false,
+      "native_substitution_sites": [],
+      "pe_resource": {
+        "type_id": 3,
+        "name_id": 1,
+        "language_id": 1033,
+        "codepage": 0
+      },
+      "png": {
+        "width": 16,
+        "height": 16,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "chunks": [
+          {
+            "type": "IHDR",
+            "data_length": 13
+          },
+          {
+            "type": "IDAT",
+            "data_length": 843
+          },
+          {
+            "type": "IEND",
+            "data_length": 0
+          }
+        ],
+        "all_chunk_crcs_valid": true
+      }
+    },
+    {
+      "file": "recovered/ui/pe-icon-2-24x24-lang-1033.png",
+      "kind": "pe_rt_icon_png",
+      "source_offset": 1471448,
+      "source_offset_hex": "0x1673d8",
+      "source_end_exclusive": 1473011,
+      "source_end_exclusive_hex": "0x1679f3",
+      "length": 1563,
+      "sha256": "27613467d9d576928cc75164fb0ba747aec011ac5c9c61abfd7068d67609ebb9",
+      "extraction": "Exact contiguous source bytes; no transformation.",
+      "contains_native_format_bytes": false,
+      "native_substitution_sites": [],
+      "pe_resource": {
+        "type_id": 3,
+        "name_id": 2,
+        "language_id": 1033,
+        "codepage": 0
+      },
+      "png": {
+        "width": 24,
+        "height": 24,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "chunks": [
+          {
+            "type": "IHDR",
+            "data_length": 13
+          },
+          {
+            "type": "IDAT",
+            "data_length": 1506
+          },
+          {
+            "type": "IEND",
+            "data_length": 0
+          }
+        ],
+        "all_chunk_crcs_valid": true
+      }
+    },
+    {
+      "file": "recovered/ui/pe-icon-3-32x32-lang-1033.png",
+      "kind": "pe_rt_icon_png",
+      "source_offset": 1473016,
+      "source_offset_hex": "0x1679f8",
+      "source_end_exclusive": 1475361,
+      "source_end_exclusive_hex": "0x168321",
+      "length": 2345,
+      "sha256": "b93d95b940ae0f8febd4a13cc4b418db0a4d2871a6f535395a0b786a5b172d4d",
+      "extraction": "Exact contiguous source bytes; no transformation.",
+      "contains_native_format_bytes": false,
+      "native_substitution_sites": [],
+      "pe_resource": {
+        "type_id": 3,
+        "name_id": 3,
+        "language_id": 1033,
+        "codepage": 0
+      },
+      "png": {
+        "width": 32,
+        "height": 32,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "chunks": [
+          {
+            "type": "IHDR",
+            "data_length": 13
+          },
+          {
+            "type": "IDAT",
+            "data_length": 2288
+          },
+          {
+            "type": "IEND",
+            "data_length": 0
+          }
+        ],
+        "all_chunk_crcs_valid": true
+      }
+    },
+    {
+      "file": "recovered/ui/pe-icon-4-48x48-lang-1033.png",
+      "kind": "pe_rt_icon_png",
+      "source_offset": 1475368,
+      "source_offset_hex": "0x168328",
+      "source_end_exclusive": 1479423,
+      "source_end_exclusive_hex": "0x1692ff",
+      "length": 4055,
+      "sha256": "7f0f51b75f037678825f8153bbad511b97335e0292ecc313266153f079013f91",
+      "extraction": "Exact contiguous source bytes; no transformation.",
+      "contains_native_format_bytes": false,
+      "native_substitution_sites": [],
+      "pe_resource": {
+        "type_id": 3,
+        "name_id": 4,
+        "language_id": 1033,
+        "codepage": 0
+      },
+      "png": {
+        "width": 48,
+        "height": 48,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "chunks": [
+          {
+            "type": "IHDR",
+            "data_length": 13
+          },
+          {
+            "type": "IDAT",
+            "data_length": 3998
+          },
+          {
+            "type": "IEND",
+            "data_length": 0
+          }
+        ],
+        "all_chunk_crcs_valid": true
+      }
+    },
+    {
+      "file": "recovered/ui/pe-icon-5-64x64-lang-1033.png",
+      "kind": "pe_rt_icon_png",
+      "source_offset": 1479424,
+      "source_offset_hex": "0x169300",
+      "source_end_exclusive": 1485448,
+      "source_end_exclusive_hex": "0x16aa88",
+      "length": 6024,
+      "sha256": "9f1423d0e6a0c329823586576f570f6fdc5a8fda17f883f3cd16d3a1f2d0f357",
+      "extraction": "Exact contiguous source bytes; no transformation.",
+      "contains_native_format_bytes": false,
+      "native_substitution_sites": [],
+      "pe_resource": {
+        "type_id": 3,
+        "name_id": 5,
+        "language_id": 1033,
+        "codepage": 0
+      },
+      "png": {
+        "width": 64,
+        "height": 64,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "chunks": [
+          {
+            "type": "IHDR",
+            "data_length": 13
+          },
+          {
+            "type": "IDAT",
+            "data_length": 5967
+          },
+          {
+            "type": "IEND",
+            "data_length": 0
+          }
+        ],
+        "all_chunk_crcs_valid": true
+      }
+    },
+    {
+      "file": "recovered/ui/pe-icon-6-128x128-lang-1033.png",
+      "kind": "pe_rt_icon_png",
+      "source_offset": 1485448,
+      "source_offset_hex": "0x16aa88",
+      "source_end_exclusive": 1501158,
+      "source_end_exclusive_hex": "0x16e7e6",
+      "length": 15710,
+      "sha256": "dda3f2b92a4ce9abe1ff24586e51e1097533871247f8c106124135057908a45c",
+      "extraction": "Exact contiguous source bytes; no transformation.",
+      "contains_native_format_bytes": false,
+      "native_substitution_sites": [],
+      "pe_resource": {
+        "type_id": 3,
+        "name_id": 6,
+        "language_id": 1033,
+        "codepage": 0
+      },
+      "png": {
+        "width": 128,
+        "height": 128,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "chunks": [
+          {
+            "type": "IHDR",
+            "data_length": 13
+          },
+          {
+            "type": "IDAT",
+            "data_length": 15653
+          },
+          {
+            "type": "IEND",
+            "data_length": 0
+          }
+        ],
+        "all_chunk_crcs_valid": true
+      }
+    },
+    {
+      "file": "recovered/ui/pe-icon-7-256x256-lang-1033.png",
+      "kind": "pe_rt_icon_png",
+      "source_offset": 1501160,
+      "source_offset_hex": "0x16e7e8",
+      "source_end_exclusive": 1539861,
+      "source_end_exclusive_hex": "0x177f15",
+      "length": 38701,
+      "sha256": "8d705095c55eb66e863e10660d58177a1da04281e8944ec440a5151f4fed4de6",
+      "extraction": "Exact contiguous source bytes; no transformation.",
+      "contains_native_format_bytes": false,
+      "native_substitution_sites": [],
+      "pe_resource": {
+        "type_id": 3,
+        "name_id": 7,
+        "language_id": 1033,
+        "codepage": 0
+      },
+      "png": {
+        "width": 256,
+        "height": 256,
+        "bit_depth": 8,
+        "color_type": 6,
+        "compression": 0,
+        "filter_method": 0,
+        "interlace": 0,
+        "chunks": [
+          {
+            "type": "IHDR",
+            "data_length": 13
+          },
+          {
+            "type": "IDAT",
+            "data_length": 38644
+          },
+          {
+            "type": "IEND",
+            "data_length": 0
+          }
+        ],
+        "all_chunk_crcs_valid": true
+      }
+    },
+    {
+      "file": "recovered/ui/pe-group-icon-1-lang-1033.bin",
+      "kind": "pe_rt_group_icon",
+      "source_offset": 1539864,
+      "source_offset_hex": "0x177f18",
+      "source_end_exclusive": 1539968,
+      "source_end_exclusive_hex": "0x177f80",
+      "length": 104,
+      "sha256": "f47ff9946d0eeeb74dcb0f5ad549e5d6c341d1779b7c07895c5156c85248056c",
+      "extraction": "Exact contiguous source bytes; no transformation.",
+      "contains_native_format_bytes": false,
+      "native_substitution_sites": [],
+      "pe_resource": {
+        "type_id": 14,
+        "name_id": 1,
+        "language_id": 1033,
+        "codepage": 0
+      },
+      "icon_entries": [
+        {
+          "width": 16,
+          "height": 16,
+          "color_count": 0,
+          "planes": 1,
+          "bits_per_pixel": 32,
+          "image_length": 900,
+          "icon_resource_id": 1
+        },
+        {
+          "width": 24,
+          "height": 24,
+          "color_count": 0,
+          "planes": 1,
+          "bits_per_pixel": 32,
+          "image_length": 1563,
+          "icon_resource_id": 2
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "color_count": 0,
+          "planes": 1,
+          "bits_per_pixel": 32,
+          "image_length": 2345,
+          "icon_resource_id": 3
+        },
+        {
+          "width": 48,
+          "height": 48,
+          "color_count": 0,
+          "planes": 1,
+          "bits_per_pixel": 32,
+          "image_length": 4055,
+          "icon_resource_id": 4
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "color_count": 0,
+          "planes": 1,
+          "bits_per_pixel": 32,
+          "image_length": 6024,
+          "icon_resource_id": 5
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "color_count": 0,
+          "planes": 1,
+          "bits_per_pixel": 32,
+          "image_length": 15710,
+          "icon_resource_id": 6
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "color_count": 0,
+          "planes": 1,
+          "bits_per_pixel": 32,
+          "image_length": 38701,
+          "icon_resource_id": 7
+        }
+      ],
+      "note": "Original RT_GROUP_ICON bytes; not a reconstructed ICO container."
+    }
+  ]
+}

@@ -1,0 +1,444 @@
+{
+  "status": "passed_real_stt_api",
+  "success": true,
+  "runtime_directory": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c",
+  "build": {
+    "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-134419-4a095c\\cli\\cli-windows-x64\\bin\\cathorizon.exe",
+    "sha256": "6e7d725f12b67c9425910b4d7d0fc2835095ab46a22d8a1bc28c4c985ce6c1be",
+    "snapshot": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\cathorizon.exe",
+    "bytes": 288553984,
+    "record_sha256": "ae8b5304c99c61271ed13f7fc22b9c7e9381c015b3ce7e06370d5779034bb617",
+    "version": "5.0.0"
+  },
+  "plan": {
+    "path": "analysis\\v5-smoke-execution-plan.json",
+    "sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427",
+    "environment_gates_exact": {
+      "OPENCODE_DISABLE_MODELS_FETCH": "1",
+      "OPENCODE_DISABLE_AUTOUPDATE": "1",
+      "OPENCODE_CONFIG_PROJECT_DISABLE": "1",
+      "OPENCODE_DISABLE_CLAUDE_CODE": "1",
+      "OPENCODE_DISABLE_FILEWATCHER": "1",
+      "OPENCODE_DISABLE_FFF": "1",
+      "LARPCODE_AUTO_ROTATE": "0",
+      "LARPCODE_WARP_ROTATE": "0",
+      "LARPCODE_FREE_FALLBACK": "0",
+      "LARPCODE_FORCE_TOR": "0",
+      "LARPCODE_CURL_IMPERSONATE": "none",
+      "LARPCODE_REQUIRE_PROXY": "0",
+      "GAMBIARRA_GATEWAY_ENABLED": "0",
+      "GAMBIARRA_NATIVE_RUST": "1",
+      "LARPCODE_RICH_PRESENCE": "0",
+      "DO_NOT_TRACK": "1"
+    },
+    "configuration": {
+      "plugins": [
+        "-larpcode.spoof.user-agent",
+        "-opencode.provider.ollama",
+        "-opencode.provider.lmstudio",
+        "-opencode.provider.vllm",
+        "-gambiarra.provider.beaverai",
+        "-larpcode.provider.puter"
+      ]
+    },
+    "intentional_test_change": "Whisper fixtures staged; automatic local STT warmup allowed"
+  },
+  "files": [
+    {
+      "name": "SDL2.dll",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\SDL2.dll",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\SDL2.dll",
+      "sha256": "de23db1694a3c7a4a735e7ecd3d214b2023cc2267922c6c35d30c7fc7370d677",
+      "bytes": 2500096
+    },
+    {
+      "name": "ggml-base.dll",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-base.dll",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-base.dll",
+      "sha256": "8d39c07aa87336605b9f635a620dca54717a05ee469a0a8360a98548c13f79f0",
+      "bytes": 730112
+    },
+    {
+      "name": "ggml-cpu-alderlake.dll",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-alderlake.dll",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-alderlake.dll",
+      "sha256": "ad8f82b0844638d32ae3430164253c2959c6ced3df91dfe537bf4a4659a78192",
+      "bytes": 1020928
+    },
+    {
+      "name": "ggml-cpu-cannonlake.dll",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-cannonlake.dll",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-cannonlake.dll",
+      "sha256": "ee77279108cabd969f343d59e1b276cd4865e253fd9a95ff2964a3ffc8deb1e1",
+      "bytes": 1064448
+    },
+    {
+      "name": "ggml-cpu-cascadelake.dll",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-cascadelake.dll",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-cascadelake.dll",
+      "sha256": "5fc36128c3fd4bdd9695a15a6fb107f0ddae8dfdfff5ebeb2c164cb86fab6c44",
+      "bytes": 1069056
+    },
+    {
+      "name": "ggml-cpu-haswell.dll",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-haswell.dll",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-haswell.dll",
+      "sha256": "4f73242546d21ac9d969d7f0b65b59425b6735f200a282217e4bcdb1241b7412",
+      "bytes": 1021952
+    },
+    {
+      "name": "ggml-cpu-icelake.dll",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-icelake.dll",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-icelake.dll",
+      "sha256": "0c81fb0c1eb667d16704db6769746452204765948e0acccf5a4ac0c24d48de87",
+      "bytes": 1069056
+    },
+    {
+      "name": "ggml-cpu-sandybridge.dll",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-sandybridge.dll",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-sandybridge.dll",
+      "sha256": "7359322839c10611644a5f4905ae2bf94727f0d75199f7952c0156bbc07428a4",
+      "bytes": 1051136
+    },
+    {
+      "name": "ggml-cpu-skylakex.dll",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-skylakex.dll",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-skylakex.dll",
+      "sha256": "1677c24c9dfc47e78af1a23151c39d7275198bc6195c6d3c6b303ab845527d48",
+      "bytes": 1064448
+    },
+    {
+      "name": "ggml-cpu-sse42.dll",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-sse42.dll",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-sse42.dll",
+      "sha256": "12750ca1f363f89aac65897eec07e263f529fd4935d0ee12922663c7904b95e2",
+      "bytes": 854016
+    },
+    {
+      "name": "ggml-cpu-x64.dll",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-x64.dll",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-x64.dll",
+      "sha256": "c693e520294a5c4c664676d32a5adbd4dd4afc737abd7f722299833d46807ad1",
+      "bytes": 859136
+    },
+    {
+      "name": "ggml-small-q5_1.bin",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-small-q5_1.bin",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-small-q5_1.bin",
+      "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+      "bytes": 190085487
+    },
+    {
+      "name": "ggml.dll",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml.dll",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml.dll",
+      "sha256": "854b3c776bf7b5dfe12dc64206a81fece241582d49adff87346b934e1f006361",
+      "bytes": 62464
+    },
+    {
+      "name": "whisper-cli.exe",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\whisper-cli.exe",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\whisper-cli.exe",
+      "sha256": "5d6dfed3346283b7deda6059540903c9fcffb438bdb9691dbbef8703215e74ab",
+      "bytes": 500736
+    },
+    {
+      "name": "whisper-server.exe",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\whisper-server.exe",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\whisper-server.exe",
+      "sha256": "214418f6705775f8a10fa21f9e4c76f1cd64b3446253cb4d6d9ce0d7c54e9292",
+      "bytes": 747520
+    },
+    {
+      "name": "whisper.dll",
+      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\whisper.dll",
+      "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\whisper.dll",
+      "sha256": "9b97c86cc0980bf630c673916b2ab7a3f8f591bc8ed59361210d21d111b61e79",
+      "bytes": 1315840
+    }
+  ],
+  "manifest_sha256": "2847c111b782cc0a333b98ef1c8922b03cf8d05dfb2a2ba985f4a490df70342c",
+  "audio": {
+    "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\synthetic-speech.wav",
+    "source": "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\output\\synthetic-speech.wav",
+    "sha256": "0e090323cc6a7c8faddbea8a05c0756f272dfa71dbebb1173f4e7df2e3ffa7cc",
+    "previous_record_sha256": "8101ca7d7cbeb9ef900e4d58339a0414c17e8d07cffb3104557293586662019e",
+    "frames": 88237,
+    "duration_seconds": 5.5148125,
+    "format": "PCM16 mono 16000 Hz",
+    "voice": {
+      "culture": "pt-BR",
+      "name": "Microsoft Maria Desktop",
+      "rate": -1
+    },
+    "language": "pt",
+    "expected_text": "Este é um teste local de transcrição do CatHorizon.",
+    "decisive_words": [
+      "teste",
+      "local",
+      "transcricao"
+    ]
+  },
+  "source_review": [
+    {
+      "path": "packages/server/src/handlers/gambiarra-marketplace.ts",
+      "sha256": "fb6bcadf1a4c141731cdc29c4a23de07cb1a67969fd8a7286bc664b5b15d1583"
+    },
+    {
+      "path": "packages/core/src/gambiarra-stt.ts",
+      "sha256": "fbb8e626c8b331e67b85179f0de4026b4fb715a434cd93086659d04b1e02280e"
+    },
+    {
+      "path": "packages/server/src/middleware/authorization.ts",
+      "sha256": "4bc548ca3d011a78cc0c921d5965403b55c3dbefc0fd7f80dac99a103ce209a0"
+    },
+    {
+      "path": "packages/cli/src/server-process.ts",
+      "sha256": "254cfac82a74510c4e45dfbd078645e7a5cf49455544368a668b58acb77ade94"
+    }
+  ],
+  "limits": {
+    "launch_to_cleanup_seconds": 120,
+    "startup_seconds": 35,
+    "transcribe_seconds": 90
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/_larpcode/stt/status",
+      "http_status": 200,
+      "response_sha256": "e8db5269f0bfe931194d8561890fbbe1976c44186cdd72fc108f2b5560bbdfff",
+      "duration_seconds": 0.03
+    },
+    {
+      "method": "GET",
+      "path": "/_larpcode/stt/status",
+      "http_status": 200,
+      "response_sha256": "e8db5269f0bfe931194d8561890fbbe1976c44186cdd72fc108f2b5560bbdfff",
+      "duration_seconds": 0.002
+    },
+    {
+      "method": "GET",
+      "path": "/_larpcode/stt/status",
+      "http_status": 200,
+      "response_sha256": "e8db5269f0bfe931194d8561890fbbe1976c44186cdd72fc108f2b5560bbdfff",
+      "duration_seconds": 0.002
+    },
+    {
+      "method": "GET",
+      "path": "/_larpcode/stt/status",
+      "http_status": 200,
+      "response_sha256": "e8db5269f0bfe931194d8561890fbbe1976c44186cdd72fc108f2b5560bbdfff",
+      "duration_seconds": 0.002
+    },
+    {
+      "method": "POST",
+      "path": "/_larpcode/stt/transcribe",
+      "http_status": 200,
+      "response_sha256": "d6a8e1786a3a963874758b635a7c4468cf56ef6b40e6cbcce03bfa7b7330b593",
+      "duration_seconds": 0.468
+    },
+    {
+      "method": "GET",
+      "path": "/_larpcode/stt/status",
+      "http_status": 200,
+      "response_sha256": "e8db5269f0bfe931194d8561890fbbe1976c44186cdd72fc108f2b5560bbdfff",
+      "duration_seconds": 0.002
+    }
+  ],
+  "processes": [
+    {
+      "pid": 56224,
+      "image": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\cathorizon.exe",
+      "command_line": "\"${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\cathorizon.exe\" serve --hostname 127.0.0.1 --port 0",
+      "exit_code_unsigned_hex": "0xe0000001",
+      "exited": true,
+      "sha256": "6e7d725f12b67c9425910b4d7d0fc2835095ab46a22d8a1bc28c4c985ce6c1be",
+      "modules": [
+        {
+          "path": "C:\\Windows\\System32\\ucrtbase.dll",
+          "sha256": "d93ce42cd625510b2355de086bcd19e2c11307ccade7bad62b09c7f340a866ba"
+        },
+        {
+          "path": "C:\\Windows\\System32\\msvcp_win.dll",
+          "sha256": "08f2fe38501a88a7d3c13976733c2ca08b5597c3328d51fa1f5f5d8474c33ecf"
+        }
+      ]
+    },
+    {
+      "pid": 42120,
+      "image": "C:\\Windows\\System32\\conhost.exe",
+      "command_line": "\\??\\C:\\Windows\\system32\\conhost.exe 0x4",
+      "exit_code_unsigned_hex": "0xe0000001",
+      "exited": true,
+      "sha256": "2266b396ef92534a2a2844438df043d4069a2ec47d4e464f55e8c1cd47124a98",
+      "modules": [
+        {
+          "path": "C:\\Windows\\System32\\msvcp_win.dll",
+          "sha256": "08f2fe38501a88a7d3c13976733c2ca08b5597c3328d51fa1f5f5d8474c33ecf"
+        },
+        {
+          "path": "C:\\Windows\\System32\\ucrtbase.dll",
+          "sha256": "d93ce42cd625510b2355de086bcd19e2c11307ccade7bad62b09c7f340a866ba"
+        }
+      ]
+    },
+    {
+      "pid": 4936,
+      "image": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\whisper-server.exe",
+      "command_line": "\"${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\whisper-server.exe\" -m \"${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-small-q5_1.bin\" --host 127.0.0.1 --port 55331 -t 8 -bs 1 -bo 1 -mc 0 -et 2.0 -nf -sns -l pt",
+      "exit_code_unsigned_hex": "0xe0000001",
+      "exited": true,
+      "sha256": "214418f6705775f8a10fa21f9e4c76f1cd64b3446253cb4d6d9ce0d7c54e9292",
+      "modules": []
+    },
+    {
+      "pid": 38448,
+      "image": "C:\\Windows\\System32\\conhost.exe",
+      "command_line": "\\??\\C:\\Windows\\system32\\conhost.exe 0x4",
+      "exit_code_unsigned_hex": "0xe0000001",
+      "exited": true,
+      "sha256": "2266b396ef92534a2a2844438df043d4069a2ec47d4e464f55e8c1cd47124a98",
+      "modules": [
+        {
+          "path": "C:\\Windows\\System32\\msvcp_win.dll",
+          "sha256": "08f2fe38501a88a7d3c13976733c2ca08b5597c3328d51fa1f5f5d8474c33ecf"
+        },
+        {
+          "path": "C:\\Windows\\System32\\ucrtbase.dll",
+          "sha256": "d93ce42cd625510b2355de086bcd19e2c11307ccade7bad62b09c7f340a866ba"
+        }
+      ]
+    }
+  ],
+  "tool_sha256": "e896a82d59c6d21729b4fc28fded9415f737b167e72eb7ffd6c4532e67983b2b",
+  "scope": {
+    "original_app_or_original_engine_executed": false,
+    "rebuild": false,
+    "external_providers_called": false,
+    "microphone": false,
+    "audio_playback": false,
+    "global_cache_used": false,
+    "ui_tested": false,
+    "network_packet_capture_or_os_firewall": false,
+    "api_requests_limited_to_stt_status_and_transcribe": true
+  },
+  "authentication": {
+    "method": "HTTP Basic",
+    "username": "opencode",
+    "password": "random, memory-only; value omitted"
+  },
+  "started_utc": "2026-12-06T16:58:11.245370+00:00",
+  "argv": [
+    "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\cathorizon.exe",
+    "serve",
+    "--hostname",
+    "127.0.0.1",
+    "--port",
+    "0"
+  ],
+  "pid": 56224,
+  "origin": "http://127.0.0.1:55330",
+  "status_before": {
+    "ok": true,
+    "available": true,
+    "engine": "whisper.cpp",
+    "warm": true
+  },
+  "warmup_ready_seconds": 1.772,
+  "warmup_observation": "whisper-server descendant with loopback listener before transcription POST",
+  "request_payload": {
+    "fields": [
+      "wavBase64",
+      "language",
+      "context"
+    ],
+    "audio_sha256": "0e090323cc6a7c8faddbea8a05c0756f272dfa71dbebb1173f4e7df2e3ffa7cc",
+    "context": "",
+    "raw_base64_not_recorded": true
+  },
+  "transcription": {
+    "text": "Este é um teste local de transcrição do Cat Horizon.",
+    "normalized_tokens": [
+      "este",
+      "e",
+      "um",
+      "teste",
+      "local",
+      "de",
+      "transcricao",
+      "do",
+      "cat",
+      "horizon"
+    ],
+    "missing_decisive_words": [],
+    "product_name_matches_ignoring_spaces": true,
+    "exact_normalized_phrase_match": false,
+    "http_api_success": true
+  },
+  "status_after": {
+    "ok": true,
+    "available": true,
+    "engine": "whisper.cpp",
+    "warm": true
+  },
+  "listeners_before_cleanup": [
+    {
+      "pid": 56224,
+      "state": 2,
+      "local_address": "127.0.0.1",
+      "local_port": 55330,
+      "family": 2
+    },
+    {
+      "pid": 4936,
+      "state": 2,
+      "local_address": "127.0.0.1",
+      "local_port": 55331,
+      "family": 2
+    }
+  ],
+  "cleanup": {
+    "method": "TerminateJobObject on private assigned job; no name/global kill",
+    "owned_pids_before": [
+      42120,
+      38448,
+      56224,
+      4936
+    ],
+    "termination_requested": true,
+    "job_pids_remaining": [],
+    "owned_listeners_remaining": [],
+    "all_observed_owned_processes_exited": true,
+    "api_port_accepts_after_cleanup": false
+  },
+  "stdout_tail": [
+    "server listening on http://127.0.0.1:55330"
+  ],
+  "stderr_tail": [],
+  "runtime_seconds": 2.712,
+  "finished_utc": "2026-12-06T16:58:13.957036+00:00",
+  "integrity": {
+    "whisper_original_and_copy_hashes_verified": 16,
+    "engine_original_and_snapshot_verified": true,
+    "synthetic_wav_unchanged": true,
+    "source_recovered_native_installer_modified": false
+  },
+  "limitations": [
+    "Real engine STT HTTP route tested; UI and microphone workflow not tested.",
+    "Network clients used by this tool were restricted to the two loopback STT endpoints; no packet capture or OS firewall was applied.",
+    "Internal HTTP inference versus CLI fallback was not instrumented; child process observations are recorded.",
+    "Whisper server DLL enumeration returned no module data in this run. The 13 staged DLL files were hash-verified; the prior standalone CLI test observed Haswell, which is separate evidence.",
+    "No rebuild, provider calls, additional test rounds, or package/runtime installation."
+  ],
+  "whisper_runtime": {
+    "server_started_by_engine": true,
+    "cli_fallback_process_observed": false,
+    "child_binary_sha256_matches": true,
+    "thread_count_observed_in_server_arguments": 8,
+    "server_dll_enumeration": "unavailable_in_this_run",
+    "staged_dll_files_sha256_verified": 13,
+    "prior_isolated_helper_validation": "analysis/whisper-validation.json",
+    "prior_helper_backend_is_not_current_server_dll_observation": true
+  }
+}

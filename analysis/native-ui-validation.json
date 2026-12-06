@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "status": "passed_after_documented_harness_corrections",
+  "runtime_executed": true,
+  "final_raw_status": "passed",
+  "final_exit_code": 0,
+  "final_run": "analysis/runtime-native-v5-01/retry-04",
+  "run_root": "analysis/runtime-native-v5-01",
+  "scope": "Actual rebuilt CatHorizon V5 host/WebView2 and own rebuilt V5 engine; visual rendering and navigation smoke",
+  "inputs": {
+    "host": {
+      "path": "dist/release-5.0.0/package/CatHorizon.exe",
+      "size": 2053632,
+      "sha256": "2c103b53c8dece3e394919763e9746fdcb1089b76d37672ab65f62c2348fb19f"
+    },
+    "engine": {
+      "path": "dist/release-5.0.0/package/engine/opencode-cli.exe",
+      "size": 288553984,
+      "sha256": "6e7d725f12b67c9425910b4d7d0fc2835095ab46a22d8a1bc28c4c985ce6c1be"
+    },
+    "host_and_engine_modified_or_rebuilt": false,
+    "input_and_snapshot_hashes_verified_after_run": true,
+    "original_binaries_executed": false
+  },
+  "harness": {
+    "path": "tools/smoke_native.py",
+    "snapshot": "analysis/runtime-native-v5-01/retry-04/smoke_native.snapshot.py",
+    "size": 48026,
+    "sha256": "5edf7af3287d7a20bfee5134814d596c96d35978cea7c134b1467b040b92be9a",
+    "sha256_scope": "historical harness snapshot used for the five-state UI run",
+    "current_tool_sha256": "600be3f45e6dd5d8bcf4e4efad7b509796b61dd81591f4c253c2bdb33c99b191",
+    "subsequent_close_validation": "analysis/native-close-validation.json",
+    "execution_plan": "analysis/v5-smoke-execution-plan.json",
+    "execution_plan_sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427",
+    "python": "3.13",
+    "playwright": "1.55.0",
+    "webview2": "158.0.4370.61",
+    "browser_installed_or_separately_launched": false,
+    "delegation": false
+  },
+  "observed_identity": {
+    "host_pid": 51172,
+    "native_window_title": "CatHorizon",
+    "cdp_browser_pid": 44968,
+    "cdp_origin": "http://127.0.0.1:50582",
+    "cdp_ownership": "Owned job PID, msedgewebview2.exe image and loopback listener matched before attachment",
+    "app_origin": "http://127.0.0.1:50586",
+    "engine_pid": 29716,
+    "api_info_status": 200,
+    "engine_version": "5.0.0",
+    "bridge_version": "5.0.0+local",
+    "bridge_implementation": "independent-cathorizon-host",
+    "bridge_native_marker_present": true,
+    "engine_image_matched_verified_snapshot": true,
+    "substitute_html_or_fabricated_marker": false
+  },
+  "checks": {
+    "native_window_title": true,
+    "home_rendered": true,
+    "actual_draft_composer_rendered": true,
+    "autojb_visible_and_not_toggled": true,
+    "settings_rendered": true,
+    "image_studio_rendered": true,
+    "extensions_rendered": true,
+    "all_document_titles_cathorizon": true,
+    "application_scripts_and_css_loaded": true,
+    "javascript_page_errors": 0,
+    "failed_script_or_css_assets": 0,
+    "screenshots_visually_inspected": 5,
+    "renderer_external_requests_observed_in_final_run": 0,
+    "external_tcp_observed_in_final_run": 0
+  },
+  "draft_context": {
+    "workspace": "analysis/runtime-native-v5-01/retry-04/sandbox/workspace",
+    "workspace_synthetic_and_empty": true,
+    "location_get_status": 200,
+    "ui_action": "Actual New session button creates a client draft tab with draftId",
+    "source_evidence": [
+      "source/packages/app/src/new-session/route.tsx:25",
+      "source/packages/app/src/shell/titlebar/titlebar.tsx:295",
+      "source/packages/app/src/shell/tabs/tabs.tsx:510",
+      "source/packages/protocol/src/groups/location.ts:36"
+    ],
+    "prompt_sent": false,
+    "model_or_provider_selected_by_harness": false,
+    "backend_session_created_by_harness": false,
+    "storage_dom_or_marker_fabricated": false
+  },
+  "isolation": {
+    "profile_and_stage_disposable": true,
+    "environment_constructed_from_allowlist": true,
+    "credentials_inherited": false,
+    "child_environment_or_command_lines_read": false,
+    "configuration_written_before_boot": true,
+    "configuration_sha256": "c79290791f0bef08613140a685981cfbaf93f26cd42248a82a96860295263485",
+    "engine_manifest_sha256": "14b3c83fb65bfbddb66471e6def96908e09a69e11749aedf0e1a17d3b6c1c488",
+    "whisper_tor_curl_dependencies_copied": false,
+    "whisper_discovery_candidates_empty": true,
+    "microphone_camera": "denied through CDP",
+    "audio": "muted; no recording invoked",
+    "windows_security_or_vpn_configuration_changed": false,
+    "csp_or_cross_origin_security_disabled": false,
+    "browser_arguments": "closed loopback HTTP(S) proxy, local bypass, external resolver MAP ~NOTFOUND, DoH off and QUIC off; only this smoke WebView",
+    "proxy_or_extra_listener_created": false,
+    "observed_process_classes": ["staged CatHorizon.exe", "staged opencode-cli.exe", "msedgewebview2.exe", "conhost.exe"],
+    "unexpected_helper_processes_observed": 0,
+    "provider_generation_probe_reset_import_export_actions": false,
+    "network_isolation_is_os_firewall": false
+  },
+  "final_network_evidence": {
+    "events": 1103,
+    "http_200_responses": 1065,
+    "http_302_responses": 1,
+    "blocked_local_requests": [
+      {"method": "GET", "path": "/_larpcode/warp-status", "count": 6},
+      {"method": "GET", "path": "/_larpcode/rich-presence", "count": 1},
+      {"method": "POST", "path": "/_larpcode/stt/warmup", "count": 2},
+      {"method": "POST", "path": "/api/worktree/refresh", "count": 1}
+    ],
+    "blocked_by_client_console_errors_expected": true,
+    "backend_external_tcp_observed": 0,
+    "renderer_external_requests_observed": 0,
+    "sampling_interval_seconds_approximately": 0.15,
+    "complete_dns_udp_or_pre_attach_audit": false
+  },
+  "attempts": [
+    {
+      "path": "analysis/runtime-native-v5-01",
+      "status": "failed",
+      "cause": "Harness wait_for_function internal eval blocked by the product CSP",
+      "correction": "Direct CDP function calls; product CSP unchanged",
+      "result_sha256": "802356f2680a61bee6144f90b04ebbf3d3d856b934545592565c7e1c18c70e3e",
+      "cleanup_remaining_pids": [],
+      "inputs_unchanged": true
+    },
+    {
+      "path": "analysis/runtime-native-v5-01/retry-02",
+      "status": "failed",
+      "cause": "Observed TCP outside loopback owned by msedgewebview2.exe",
+      "external_connection": {"remote_address": "8.8.8.8", "remote_port": 443, "state": 5, "pid": 57088},
+      "operation_identity": "Unknown; browser background traffic is an interpretation, not a proven provider request",
+      "response": "Immediately terminate only owned smoke job",
+      "correction": "Add closed-loopback browser proxy and external resolver/DoH/QUIC restrictions",
+      "result_sha256": "de138c858cff1254338d06ec82b99d88a524dea87abcd9425ad4fb6c01e4260d",
+      "cleanup_remaining_pids": [],
+      "inputs_unchanged": true
+    },
+    {
+      "path": "analysis/runtime-native-v5-01/retry-03",
+      "status": "failed_partial_ui_checks",
+      "cause": "New session URL without draft context redirected to Home; Auto JB not visible",
+      "passed_states": ["Home", "Settings", "Image", "Extensions"],
+      "external_tcp_observed": 0,
+      "correction": "Actual synthetic location GET and actual New session button; no fake DOM/storage",
+      "result_sha256": "39472ade0a70efb16829be78ee95a442b71fcdf02042f48e473898d6f411359e",
+      "cleanup_remaining_pids": [],
+      "inputs_unchanged": true
+    },
+    {
+      "path": "analysis/runtime-native-v5-01/retry-04",
+      "status": "passed",
+      "result_sha256": "165f461f769397ff854dc06cbf7e464d8135e96c794076041d49bcac45a8be63",
+      "cleanup_remaining_pids": [],
+      "inputs_unchanged": true
+    }
+  ],
+  "cleanup": {
+    "observed_owned_pids": [14072, 29716, 41204, 43432, 44968, 49456, 51172, 56772, 60032],
+    "wm_close_completed_within_five_seconds": false,
+    "terminate_own_job_required": true,
+    "remaining_owned_processes_after_independent_check": 0,
+    "cdp_and_engine_ports_closed_after_check": true,
+    "other_processes_terminated": false,
+    "output_preserved": true,
+    "graceful_product_exit_certified": false,
+    "historical_ui_run_only": true,
+    "subsequent_ready_ui_close_passed_without_terminate_job": "analysis/native-close-validation.json",
+    "post_run_checks": "analysis/runtime-native-v5-01/retry-04/post-run-checks.json",
+    "post_run_checks_sha256": "6c5d3d8f06aa7c74e509b2041fef33f4d18756c6395e3f60d9eff8290922743f"
+  },
+  "final_artifacts_base": "analysis/runtime-native-v5-01/retry-04",
+  "final_artifacts": [
+    {"path": "01-home.png", "size": 30375, "sha256": "209abf947883d04ccef21f901fa11d7d7a220919aeb99cc2d3b8873a684d18c7"},
+    {"path": "02-new-session-autojb.png", "size": 121416, "sha256": "4c59fd069ee98a6f616bd6419f3d71f05bce391f6278968c329c51c29cd7d930"},
+    {"path": "03-settings.png", "size": 108215, "sha256": "4c830b6ea95971df898014b23a6e033e2e347764970d159f0985e31b65c9d538"},
+    {"path": "04-image.png", "size": 91338, "sha256": "37048f34106689e7447068bb30d00cbf0e3ae53c5e92dfa27d52925c6c04cc3b"},
+    {"path": "05-extensions.png", "size": 63540, "sha256": "2ef3ba8c725114589b02c391d87ff9a229ace88d47ad53c5a17a9dccc1e459a2"},
+    {"path": "01-home.dom.json", "sha256": "5711e98a5706ad00e3140b62622b7b47ed2043f1ee2530f82b6e7ca46f93d8d0"},
+    {"path": "02-new-session-autojb.dom.json", "sha256": "f9588639934e445da4994ebc0f478e5730701b11b83c718d5d830d4021a7a639"},
+    {"path": "03-settings.dom.json", "sha256": "79e1b8b02bf90d84a946f672ab72a21fb20fe0b0ba5b9e767338f0e94baa0772"},
+    {"path": "04-image.dom.json", "sha256": "f9ac1dc9e1ca72eef50f04fcfd0e08838cdd3e930169c9c3c21e751f49b6e3b8"},
+    {"path": "05-extensions.dom.json", "sha256": "f0ace29c64d0424ea6eb1e8841a31f2948f4402c15130e924b7488aee7097e52"},
+    {"path": "events.jsonl", "sha256": "398b3bcfe50e597ea2ec060fd47137bfc40d3381edfaeba2117b93c07605d7ce"},
+    {"path": "result.json", "sha256": "165f461f769397ff854dc06cbf7e464d8135e96c794076041d49bcac45a8be63"},
+    {"path": "preparation.json", "sha256": "cde5953627f0954d29918f61caf2cee40f900c7906905791c1ba5b5b6c2e9b01"},
+    {"path": "smoke_native.snapshot.py", "sha256": "5edf7af3287d7a20bfee5134814d596c96d35978cea7c134b1467b040b92be9a"},
+    {"path": "execution-plan.snapshot.json", "sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427"},
+    {"path": "post-run-checks.json", "sha256": "6c5d3d8f06aa7c74e509b2041fef33f4d18756c6395e3f60d9eff8290922743f"}
+  ],
+  "installer_note": "Reported black installer window did not reproduce in the host's path to the actual V5 frontend; installer is a separate component and is not validated here",
+  "main_integration": {
+    "new_product_hash_for_repackaging": false,
+    "update_source_zip": ["tools/smoke_native.py", "analysis/native-ui-plan.md", "analysis/native-ui-plan.json", "analysis/native-ui-validation.md", "analysis/native-ui-validation.json"],
+    "attach_evidence": "Final screenshots, sanitized DOM/logs/results and harness snapshot; preserved sandbox is a disposable test fixture, not a distribution component"
+  },
+  "limitations": [
+    "Visual rendering and navigation smoke only; provider execution, generation, probes, reset, imports/exports, audio and VPN behavior were not exercised.",
+    "Settings controls rendered, but state persistence and action execution were not tested.",
+    "An earlier attempt observed external WebView2 TCP; final approved run had none observed after harness containment was reinforced.",
+    "CDP starts after attachment and TCP sampling is not a complete DNS/UDP/pre-attachment audit or OS firewall.",
+    "This historical UI run required terminating its owned job; a subsequent corrected matched-window diagnostic certified ready-host exit without TerminateJobObject, recorded in native-close-validation.json.",
+    "Screenshots are of the actual WebView viewport and do not establish pixel parity with every original screen or native titlebar."
+  ]
+}

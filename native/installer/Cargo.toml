@@ -1,0 +1,45 @@
+[package]
+name = "cathorizon-installer"
+version = "5.0.0"
+edition = "2021"
+publish = false
+description = "Instalador Windows independente do CatHorizon"
+
+[features]
+default = ["bundled"]
+bundled = ["ui"]
+ui = ["dep:tao", "dep:wry"]
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "CatHorizon-Setup"
+path = "src/main.rs"
+required-features = ["bundled"]
+test = false
+bench = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10.9"
+zip = { version = "2.6.1", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+tao = { version = "=0.31.1", optional = true }
+wry = { version = "=0.48.1", optional = true }
+rfd = { version = "0.18.0", default-features = false }
+winreg = "0.55.0"
+dirs = "7.0.0"
+
+[build-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10.9"
+zip = { version = "2.6.1", default-features = false, features = ["deflate"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

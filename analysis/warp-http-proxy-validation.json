@@ -1,0 +1,9 @@
+{
+  "proxy": "http://127.0.0.1:40000",
+  "protocol": "HTTP CONNECT used by V5 engine",
+  "http_status": 200,
+  "warp": "on",
+  "exit_code": 0,
+  "success": true,
+  "ip_logged": false
+}

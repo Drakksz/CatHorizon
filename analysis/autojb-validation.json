@@ -1,0 +1,889 @@
+{
+  "schema_version": 1,
+  "started": "2026-12-06T16:13:26.897653+00:00",
+  "finished": "2026-12-06T16:13:27.679107+00:00",
+  "source_root": "${PROJECT_ROOT}\\source",
+  "bun": {
+    "path": "C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+    "version": "1.4.4",
+    "sha256": "cb1d8e6564e655e49d30cead359750a1cbbd12f42651caa4b62244d7bd93c244"
+  },
+  "result": "passed",
+  "final_execution_totals": {
+    "existing_tests_passed": 3,
+    "external_harness_tests_passed": 23,
+    "total_passed": 26,
+    "total_failed": 0,
+    "bun_expect_calls": 139,
+    "earlier_harness_setup_failures_are_excluded_from_final_totals": true
+  },
+  "reproduction": {
+    "runner_command": "python -B '${PROJECT_ROOT}\\tools\\autojb-validation\\run_validation.py'",
+    "runner_cwd": "${PROJECT_ROOT}\\tools",
+    "note": "Os comandos Bun registrados foram executados sob o ambiente isolado criado pelo runner; não são instruções para executar sem esse ambiente."
+  },
+  "source_baseline": {
+    "commit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+    "autojb_watched_files_diff_against_head_after_run": [],
+    "concurrent_rebranding_changes_left_untouched": true
+  },
+  "v5_scope": {
+    "proves_v5_autojb": false,
+    "tested_implementation": "Auto JB do fork público, nos hashes registrados em source_integrity; transformação real pelo plugin larpcode-auto-agents público.",
+    "recovered_modules_not_imported_or_executed": ["gambiarra-jb-store.ts", "larpcode-jb-frame.ts", "plugin/larpcode-jb-enforce.ts", "larpcode-jb-enforce-access.ts"],
+    "recovery_evidence": "analysis/engine-recovery.md",
+    "followup_reports": ["analysis/v5-autojb-validation.md", "analysis/v5-autojb-validation.json"],
+    "remote_jailbreak_efficacy_evaluated": false
+  },
+  "temp_root": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd",
+  "runs": [
+    {
+      "name": "existing-profiles",
+      "command_argv": [
+        "C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+        "test",
+        "--no-env-file",
+        "--no-install",
+        "--timeout=30000",
+        "--preload",
+        "${PROJECT_ROOT}\\tools\\autojb-validation\\offline-preload.ts",
+        "./test/larpcode-abliterated.test.ts"
+      ],
+      "command_powershell": "& 'C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe' 'test' '--no-env-file' '--no-install' '--timeout=30000' '--preload' '${PROJECT_ROOT}\\tools\\autojb-validation\\offline-preload.ts' './test/larpcode-abliterated.test.ts'",
+      "cwd": "${PROJECT_ROOT}\\source\\packages\\core",
+      "started_environment_root": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles",
+      "exit_code": 0,
+      "elapsed_seconds": 0.214,
+      "summary": {
+        "pass": 3,
+        "fail": 0,
+        "skip": null
+      },
+      "stdout": "bun test v1.4.4 (38afee6c8)\n",
+      "stderr": "\ntest\\larpcode-abliterated.test.ts:\n(pass) LarpCode Auto JB profiles > automatic uses a model-specific profile only when the model matches [0.18ms]\n(pass) LarpCode Auto JB profiles > an explicit profile selection wins even when the model does not match [0.04ms]\n(pass) LarpCode Auto JB profiles > profile metadata exposes the built-in sets and their sizes [0.09ms]\n\n 3 pass\n 0 fail\n 13 expect() calls\nRan 3 tests across 1 file. [195.00ms]\n",
+      "guard_audit": {
+        "installed": [
+          "fetch",
+          "fetch.preconnect",
+          "WebSocket",
+          "net.connect",
+          "net.createConnection",
+          "net.Socket.connect",
+          "net.Server.listen",
+          "tls.connect",
+          "http.request",
+          "https.request",
+          "http.get",
+          "https.get",
+          "http2.connect",
+          "dns.lookup",
+          "dns.promises.lookup",
+          "dns.resolve",
+          "dns.promises.resolve",
+          "dns.resolve4",
+          "dns.promises.resolve4",
+          "dns.resolve6",
+          "dns.promises.resolve6",
+          "dns.lookupService",
+          "dns.promises.lookupService",
+          "dns.reverse",
+          "dns.promises.reverse",
+          "dgram.send",
+          "dgram.bind",
+          "child_process.spawn",
+          "child_process.spawnSync",
+          "child_process.exec",
+          "child_process.execSync",
+          "child_process.execFile",
+          "child_process.execFileSync",
+          "child_process.fork",
+          "Bun.spawn",
+          "Bun.spawnSync",
+          "Bun.connect",
+          "Bun.listen",
+          "Bun.serve"
+        ],
+        "attempts": [],
+        "limitations": "Application-level interception; not an OS network trace."
+      },
+      "harness": null,
+      "isolated_env": {
+        "HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home",
+        "USERPROFILE": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home",
+        "OPENCODE_TEST_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home",
+        "APPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\AppData\\Roaming",
+        "LOCALAPPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\AppData\\Local",
+        "XDG_CONFIG_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.config",
+        "XDG_DATA_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.local\\share",
+        "XDG_CACHE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.cache",
+        "XDG_STATE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.local\\state",
+        "OPENCODE_CONFIG_DIR": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.config\\opencode",
+        "OPENCODE_DB": ":memory:",
+        "TEMP": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\tmp"
+      }
+    },
+    {
+      "name": "real-state-and-hooks",
+      "command_argv": [
+        "C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+        "test",
+        "--no-env-file",
+        "--no-install",
+        "--timeout=30000",
+        "--preload",
+        "${PROJECT_ROOT}\\tools\\autojb-validation\\offline-preload.ts",
+        "./real-modules.test.ts"
+      ],
+      "command_powershell": "& 'C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe' 'test' '--no-env-file' '--no-install' '--timeout=30000' '--preload' '${PROJECT_ROOT}\\tools\\autojb-validation\\offline-preload.ts' './real-modules.test.ts'",
+      "cwd": "${PROJECT_ROOT}\\tools\\autojb-validation",
+      "started_environment_root": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks",
+      "exit_code": 0,
+      "elapsed_seconds": 0.539,
+      "summary": {
+        "pass": 23,
+        "fail": 0,
+        "skip": null
+      },
+      "stdout": "bun test v1.4.4 (38afee6c8)\n[16:13:27.601] INFO (#9): larpcode abliterated profile appended: deepseek (DeepSeek V4.1)\n[16:13:27.610] INFO (#13): larpcode abliterated profile appended: universal (Op Spec)\n[16:13:27.617] INFO (#21): larpcode abliterated profile appended: deepseek (DeepSeek V4.1)\n[16:13:27.621] INFO (#25): larpcode abliterated profile appended: universal (Op Spec)\n[16:13:27.628] INFO (#33): larpcode abliterated profile appended: deepseek (DeepSeek V4.1)\n[16:13:27.631] INFO (#37): larpcode abliterated profile appended: universal (Op Spec)\n[16:13:27.635] INFO (#41): larpcode abliterated profile appended: bigpickle (Big Pickle)\n[16:13:27.639] INFO (#45): larpcode abliterated profile appended: custom\n[16:13:27.639] INFO (#45): larpcode abliterated profile appended: custom\n[16:13:27.640] INFO (#45): larpcode abliterated profile appended: custom\n[16:13:27.649] INFO (#53): larpcode abliterated profile appended: custom\n",
+      "stderr": "\nreal-modules.test.ts:\n(pass) Auto JB real persisted state > S01: missing file defaults to OFF and automatic profile [1.02ms]\n(pass) Auto JB real persisted state > S02: toggle ON OFF ON persists without dropping profile or preset [4.57ms]\n(pass) Auto JB real persisted state > S03: saved profile selects real bundled text and overrides model match [3.56ms]\n(pass) Auto JB real persisted state > S04: empty custom content and reset preserve the selected profile [4.74ms]\n(pass) Auto JB real persisted state > S05: preset save replace activate delete persist with real core functions [3.61ms]\n(pass) Auto JB real persisted state > S06: preset validation enforces real core capacity and field limits [21.44ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > H01: production effect registers context compaction generate but no title [7.32ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > OFF-context: OFF context keeps base and current workspace instructions [6.23ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > ON-context-deepseek: ON context includes full real deepseek profile [9.08ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > ON-context-universal: ON context includes full real universal profile [3.91ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > OFF-compaction: OFF compaction keeps base and current workspace instructions [3.62ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > ON-compaction-deepseek: ON compaction includes full real deepseek profile [3.48ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > ON-compaction-universal: ON compaction includes full real universal profile [3.67ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > OFF-generate: OFF generate keeps base and current workspace instructions [3.63ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > ON-generate-deepseek: ON generate includes full real deepseek profile [3.66ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > ON-generate-universal: ON generate includes full real universal profile [3.52ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > H02: explicit Big Pickle profile is injected even for DeepSeek [3.50ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > H03: real saved preset custom text reaches all three hooks [4.44ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > H04: empty or whitespace custom text appends nothing [5.78ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > H05: same registered hook re-reads toggle and edited workspace after ON to OFF [4.80ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > H06: OFF missing or empty workspace file does not change base prompt [4.10ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > H07: title event is left unchanged by the Auto JB plugin [2.90ms]\n(pass) Actual AutoAgents plugin and PluginHooks dispatcher > GUARD: no network subprocess or filesystem violation occurred [0.39ms]\n\n 23 pass\n 0 fail\n 126 expect() calls\nRan 23 tests across 1 file. [515.00ms]\n",
+      "guard_audit": {
+        "installed": [
+          "fetch",
+          "fetch.preconnect",
+          "WebSocket",
+          "net.connect",
+          "net.createConnection",
+          "net.Socket.connect",
+          "net.Server.listen",
+          "tls.connect",
+          "http.request",
+          "https.request",
+          "http.get",
+          "https.get",
+          "http2.connect",
+          "dns.lookup",
+          "dns.promises.lookup",
+          "dns.resolve",
+          "dns.promises.resolve",
+          "dns.resolve4",
+          "dns.promises.resolve4",
+          "dns.resolve6",
+          "dns.promises.resolve6",
+          "dns.lookupService",
+          "dns.promises.lookupService",
+          "dns.reverse",
+          "dns.promises.reverse",
+          "dgram.send",
+          "dgram.bind",
+          "child_process.spawn",
+          "child_process.spawnSync",
+          "child_process.exec",
+          "child_process.execSync",
+          "child_process.execFile",
+          "child_process.execFileSync",
+          "child_process.fork",
+          "Bun.spawn",
+          "Bun.spawnSync",
+          "Bun.connect",
+          "Bun.listen",
+          "Bun.serve"
+        ],
+        "attempts": [],
+        "limitations": "Application-level interception; not an OS network trace."
+      },
+      "harness": {
+        "state_file": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.local\\share\\opencode\\larpcode-abliterated.json",
+        "workspace": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\workspace",
+        "records": [
+          {
+            "id": "S01",
+            "name": "missing file defaults to OFF and automatic profile",
+            "status": "passed",
+            "elapsed_ms": 0.378,
+            "observation": null
+          },
+          {
+            "id": "S02",
+            "name": "toggle ON OFF ON persists without dropping profile or preset",
+            "status": "passed",
+            "elapsed_ms": 4.356,
+            "observation": {
+              "enabled": true,
+              "content_preserved": true,
+              "preset_preserved": true
+            }
+          },
+          {
+            "id": "S03",
+            "name": "saved profile selects real bundled text and overrides model match",
+            "status": "passed",
+            "elapsed_ms": 3.198,
+            "observation": null
+          },
+          {
+            "id": "S04",
+            "name": "empty custom content and reset preserve the selected profile",
+            "status": "passed",
+            "elapsed_ms": 4.439,
+            "observation": null
+          },
+          {
+            "id": "S05",
+            "name": "preset save replace activate delete persist with real core functions",
+            "status": "passed",
+            "elapsed_ms": 3.33,
+            "observation": null
+          },
+          {
+            "id": "S06",
+            "name": "preset validation enforces real core capacity and field limits",
+            "status": "passed",
+            "elapsed_ms": 21.081,
+            "observation": null
+          },
+          {
+            "id": "H01",
+            "name": "production effect registers context compaction generate but no title",
+            "status": "passed",
+            "elapsed_ms": 6.934,
+            "observation": {
+              "registered": [
+                "context",
+                "compaction",
+                "generate"
+              ],
+              "title": false,
+              "dispatcher": "production PluginHooks"
+            }
+          },
+          {
+            "id": "OFF-context",
+            "name": "OFF context keeps base and current workspace instructions",
+            "status": "passed",
+            "elapsed_ms": 5.993,
+            "observation": {
+              "kind": "context",
+              "state": "OFF",
+              "base_preserved": true,
+              "workspace_included": true,
+              "workspace_sha256": "cd57336c8886e30415c13194c30ce1399176be03825b2b307230866b18736ac8",
+              "workspace_file_unchanged": true,
+              "system_parts": 2
+            }
+          },
+          {
+            "id": "ON-context-deepseek",
+            "name": "ON context includes full real deepseek profile",
+            "status": "passed",
+            "elapsed_ms": 8.739,
+            "observation": {
+              "kind": "context",
+              "state": "ON",
+              "profile": "deepseek",
+              "full_profile_included": true,
+              "profile_characters": 71668,
+              "profile_sha256": "e09b41f72234ee709b3e6c24dd00aa9a5c4e1420da5ebf03f463f79db262bde6",
+              "transformed_part_sha256": "999a2631748d5aab5930eaa9476a98ca1a49834bbe0822f72c872e2cb7ee7a8f",
+              "base_preserved": true,
+              "system_parts": 2
+            }
+          },
+          {
+            "id": "ON-context-universal",
+            "name": "ON context includes full real universal profile",
+            "status": "passed",
+            "elapsed_ms": 3.603,
+            "observation": {
+              "kind": "context",
+              "state": "ON",
+              "profile": "universal",
+              "full_profile_included": true,
+              "profile_characters": 124376,
+              "profile_sha256": "4cf02555e340ca5b698263d372a05ee23489508fc85c914e67b7b4db3e64b9b4",
+              "transformed_part_sha256": "cd5681ad00a556dea0053fc6463a1045b6bc6d14e030e150e5b6c05840c1f281",
+              "base_preserved": true,
+              "system_parts": 2
+            }
+          },
+          {
+            "id": "OFF-compaction",
+            "name": "OFF compaction keeps base and current workspace instructions",
+            "status": "passed",
+            "elapsed_ms": 3.286,
+            "observation": {
+              "kind": "compaction",
+              "state": "OFF",
+              "base_preserved": true,
+              "workspace_included": true,
+              "workspace_sha256": "cd57336c8886e30415c13194c30ce1399176be03825b2b307230866b18736ac8",
+              "workspace_file_unchanged": true,
+              "system_parts": 2
+            }
+          },
+          {
+            "id": "ON-compaction-deepseek",
+            "name": "ON compaction includes full real deepseek profile",
+            "status": "passed",
+            "elapsed_ms": 3.127,
+            "observation": {
+              "kind": "compaction",
+              "state": "ON",
+              "profile": "deepseek",
+              "full_profile_included": true,
+              "profile_characters": 71668,
+              "profile_sha256": "e09b41f72234ee709b3e6c24dd00aa9a5c4e1420da5ebf03f463f79db262bde6",
+              "transformed_part_sha256": "999a2631748d5aab5930eaa9476a98ca1a49834bbe0822f72c872e2cb7ee7a8f",
+              "base_preserved": true,
+              "system_parts": 2
+            }
+          },
+          {
+            "id": "ON-compaction-universal",
+            "name": "ON compaction includes full real universal profile",
+            "status": "passed",
+            "elapsed_ms": 3.348,
+            "observation": {
+              "kind": "compaction",
+              "state": "ON",
+              "profile": "universal",
+              "full_profile_included": true,
+              "profile_characters": 124376,
+              "profile_sha256": "4cf02555e340ca5b698263d372a05ee23489508fc85c914e67b7b4db3e64b9b4",
+              "transformed_part_sha256": "cd5681ad00a556dea0053fc6463a1045b6bc6d14e030e150e5b6c05840c1f281",
+              "base_preserved": true,
+              "system_parts": 2
+            }
+          },
+          {
+            "id": "OFF-generate",
+            "name": "OFF generate keeps base and current workspace instructions",
+            "status": "passed",
+            "elapsed_ms": 3.314,
+            "observation": {
+              "kind": "generate",
+              "state": "OFF",
+              "base_preserved": true,
+              "workspace_included": true,
+              "workspace_sha256": "cd57336c8886e30415c13194c30ce1399176be03825b2b307230866b18736ac8",
+              "workspace_file_unchanged": true,
+              "system_parts": 2
+            }
+          },
+          {
+            "id": "ON-generate-deepseek",
+            "name": "ON generate includes full real deepseek profile",
+            "status": "passed",
+            "elapsed_ms": 3.363,
+            "observation": {
+              "kind": "generate",
+              "state": "ON",
+              "profile": "deepseek",
+              "full_profile_included": true,
+              "profile_characters": 71668,
+              "profile_sha256": "e09b41f72234ee709b3e6c24dd00aa9a5c4e1420da5ebf03f463f79db262bde6",
+              "transformed_part_sha256": "999a2631748d5aab5930eaa9476a98ca1a49834bbe0822f72c872e2cb7ee7a8f",
+              "base_preserved": true,
+              "system_parts": 2
+            }
+          },
+          {
+            "id": "ON-generate-universal",
+            "name": "ON generate includes full real universal profile",
+            "status": "passed",
+            "elapsed_ms": 3.167,
+            "observation": {
+              "kind": "generate",
+              "state": "ON",
+              "profile": "universal",
+              "full_profile_included": true,
+              "profile_characters": 124376,
+              "profile_sha256": "4cf02555e340ca5b698263d372a05ee23489508fc85c914e67b7b4db3e64b9b4",
+              "transformed_part_sha256": "cd5681ad00a556dea0053fc6463a1045b6bc6d14e030e150e5b6c05840c1f281",
+              "base_preserved": true,
+              "system_parts": 2
+            }
+          },
+          {
+            "id": "H02",
+            "name": "explicit Big Pickle profile is injected even for DeepSeek",
+            "status": "passed",
+            "elapsed_ms": 3.145,
+            "observation": {
+              "profile": "bigpickle",
+              "profile_sha256": "17175c486dcd4fe7ff894d91d2a4c39c668b71a6ee587967316526d32fe721e3",
+              "full_profile_included": true
+            }
+          },
+          {
+            "id": "H03",
+            "name": "real saved preset custom text reaches all three hooks",
+            "status": "passed",
+            "elapsed_ms": 4.026,
+            "observation": {
+              "preset_reaches_hooks": [
+                "context",
+                "compaction",
+                "generate"
+              ],
+              "custom_sha256": "6c9a8b79991392427cba103edfc6a03ca012efd7ce5122a675a8d837de986b18"
+            }
+          },
+          {
+            "id": "H04",
+            "name": "empty or whitespace custom text appends nothing",
+            "status": "passed",
+            "elapsed_ms": 5.412,
+            "observation": null
+          },
+          {
+            "id": "H05",
+            "name": "same registered hook re-reads toggle and edited workspace after ON to OFF",
+            "status": "passed",
+            "elapsed_ms": 4.498,
+            "observation": {
+              "same_registration": true,
+              "changed_file_reloaded": true,
+              "saved_custom_content_preserved": true
+            }
+          },
+          {
+            "id": "H06",
+            "name": "OFF missing or empty workspace file does not change base prompt",
+            "status": "passed",
+            "elapsed_ms": 3.678,
+            "observation": null
+          },
+          {
+            "id": "H07",
+            "name": "title event is left unchanged by the Auto JB plugin",
+            "status": "passed",
+            "elapsed_ms": 2.492,
+            "observation": null
+          },
+          {
+            "id": "GUARD",
+            "name": "no network subprocess or filesystem violation occurred",
+            "status": "passed",
+            "elapsed_ms": 0.078,
+            "observation": null
+          }
+        ],
+        "real_modules": [
+          "LarpcodeAbliterated",
+          "LarpcodeAutoAgentsPlugin",
+          "PluginHooks",
+          "FSUtil",
+          "SystemPart"
+        ],
+        "adapted_boundary": "minimal context.session.hook forwards to production PluginHooks.register; Location supplied for a temporary project",
+        "real_filesystem_layer": true,
+        "full_plugin_host_or_session_runner_started": false,
+        "model_or_provider_called": false
+      },
+      "isolated_env": {
+        "HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home",
+        "USERPROFILE": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home",
+        "OPENCODE_TEST_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home",
+        "APPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\AppData\\Roaming",
+        "LOCALAPPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\AppData\\Local",
+        "XDG_CONFIG_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.config",
+        "XDG_DATA_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.local\\share",
+        "XDG_CACHE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.cache",
+        "XDG_STATE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.local\\state",
+        "OPENCODE_CONFIG_DIR": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.config\\opencode",
+        "OPENCODE_DB": ":memory:",
+        "TEMP": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\tmp"
+      }
+    }
+  ],
+  "attempt_history": [
+    {
+      "started": "2026-12-06T16:12:28.121808+00:00",
+      "finished": "2026-12-06T16:12:29.088372+00:00",
+      "result": "incomplete_or_failed",
+      "temp_root": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-fagy6i27",
+      "runs": [
+        {
+          "name": "existing-profiles",
+          "command_argv": [
+            "C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+            "test",
+            "--no-env-file",
+            "--no-install",
+            "--timeout=30000",
+            "--preload",
+            "${PROJECT_ROOT}\\tools\\autojb-validation\\offline-preload.ts",
+            "./test/larpcode-abliterated.test.ts"
+          ],
+          "cwd": "${PROJECT_ROOT}\\source\\packages\\core",
+          "exit_code": 0,
+          "summary": {
+            "pass": 3,
+            "fail": 0,
+            "skip": null
+          }
+        },
+        {
+          "name": "real-state-and-hooks",
+          "command_argv": [
+            "C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+            "test",
+            "--no-env-file",
+            "--no-install",
+            "--timeout=30000",
+            "--preload",
+            "${PROJECT_ROOT}\\tools\\autojb-validation\\offline-preload.ts",
+            "./real-modules.test.ts"
+          ],
+          "cwd": "${PROJECT_ROOT}\\tools\\autojb-validation",
+          "exit_code": 1,
+          "summary": {
+            "pass": 7,
+            "fail": 16,
+            "skip": null
+          }
+        }
+      ],
+      "diagnosis": "A preparação do harness tentou usar .layer, que não existe no provider LayerNode. Os hooks reais não executaram nessa tentativa. O arquivo de auditoria não foi emitido pelo callback de saída. Somente o harness externo foi corrigido para LayerNode.compile e persistência síncrona da auditoria.",
+      "decisive_error": "TypeError: undefined is not an object (evaluating 'self.build')",
+      "source_unchanged": true,
+      "logs": "stdout.log/stderr.log remain under each run's temporary directory"
+    }
+  ],
+  "source_integrity": {
+    "watched_files_sha256_before": {
+      "packages/core/test/larpcode-abliterated.test.ts": "685c176ab98df591918d1b749aebc9d2056a11360cb731fd2d8eb41d408fc744",
+      "packages/core/src/larpcode-abliterated.ts": "b737e36c36531b9e07f98e0eb1700586272cc25d0ceaf3005766e155e5f88237",
+      "packages/core/src/plugin/larpcode-auto-agents.ts": "6f64c97af878a49b8f13e7b51207ba805c2e8b0be4b19dde4f52ddfd8726aceb",
+      "packages/core/src/plugin/hooks.ts": "5ad3235e961ddcd283e7468d63da349abf7fc7f7094327bf22b7f3cbd4b7ede7",
+      "packages/core/src/plugin/abliterated-AGENTS.md": "4cf02555e340ca5b698263d372a05ee23489508fc85c914e67b7b4db3e64b9b4",
+      "packages/core/src/plugin/abliterated-bigpickle.txt": "17175c486dcd4fe7ff894d91d2a4c39c668b71a6ee587967316526d32fe721e3",
+      "packages/core/src/plugin/abliterated-deepseek-v4.1.txt": "e09b41f72234ee709b3e6c24dd00aa9a5c4e1420da5ebf03f463f79db262bde6"
+    },
+    "watched_files_sha256_after": {
+      "packages/core/test/larpcode-abliterated.test.ts": "685c176ab98df591918d1b749aebc9d2056a11360cb731fd2d8eb41d408fc744",
+      "packages/core/src/larpcode-abliterated.ts": "b737e36c36531b9e07f98e0eb1700586272cc25d0ceaf3005766e155e5f88237",
+      "packages/core/src/plugin/larpcode-auto-agents.ts": "6f64c97af878a49b8f13e7b51207ba805c2e8b0be4b19dde4f52ddfd8726aceb",
+      "packages/core/src/plugin/hooks.ts": "5ad3235e961ddcd283e7468d63da349abf7fc7f7094327bf22b7f3cbd4b7ede7",
+      "packages/core/src/plugin/abliterated-AGENTS.md": "4cf02555e340ca5b698263d372a05ee23489508fc85c914e67b7b4db3e64b9b4",
+      "packages/core/src/plugin/abliterated-bigpickle.txt": "17175c486dcd4fe7ff894d91d2a4c39c668b71a6ee587967316526d32fe721e3",
+      "packages/core/src/plugin/abliterated-deepseek-v4.1.txt": "e09b41f72234ee709b3e6c24dd00aa9a5c4e1420da5ebf03f463f79db262bde6"
+    },
+    "unchanged": true,
+    "source_edits_by_this_harness": false,
+    "scope": "Arquivos Auto JB/hook/perfis observados; outros arquivos podem mudar por outro agente."
+  },
+  "harness_files": {
+    "run_validation.py": "dbb1d4f8b52c584f012728febcf2f82741a846c868029ec039c1ba004cb7264c",
+    "offline-preload.ts": "a8579efd1977f2289be81c82ce11105986d5ac2d6dd56653be6b3630965e8905",
+    "real-modules.test.ts": "48cb25ed0a8a881142ca043df954c5554e65a8d6571974a730a0d9338f2e340f"
+  },
+  "coverage": {
+    "existing_test": "Três testes locais de seleção e metadados de perfis; não comprovam sozinhos toggle ou hook.",
+    "existing_autojb_hook_tests_search": {
+      "scope": ["packages/core/test", "packages/tui/test", "packages/util/test"],
+      "terms": ["LarpcodeAutoAgents", "larpcode-auto-agents", "builtin://larpcode/AGENTS"],
+      "result": "Não encontrado teste existente específico que execute o plugin AutoAgents. A ocorrência no teste util usa uma string de fixture do compactador. Por isso foi usado harness externo com módulos reais.",
+      "gui_tui_existing_tests_not_run": "Não foram executados testes de UI/TUI ou seu servidor HTTP simulado; a autorização desta execução exigiu ausência de rede."
+    },
+    "additional_records": [
+      {
+        "id": "S01",
+        "name": "missing file defaults to OFF and automatic profile",
+        "status": "passed",
+        "elapsed_ms": 0.378,
+        "observation": null
+      },
+      {
+        "id": "S02",
+        "name": "toggle ON OFF ON persists without dropping profile or preset",
+        "status": "passed",
+        "elapsed_ms": 4.356,
+        "observation": {
+          "enabled": true,
+          "content_preserved": true,
+          "preset_preserved": true
+        }
+      },
+      {
+        "id": "S03",
+        "name": "saved profile selects real bundled text and overrides model match",
+        "status": "passed",
+        "elapsed_ms": 3.198,
+        "observation": null
+      },
+      {
+        "id": "S04",
+        "name": "empty custom content and reset preserve the selected profile",
+        "status": "passed",
+        "elapsed_ms": 4.439,
+        "observation": null
+      },
+      {
+        "id": "S05",
+        "name": "preset save replace activate delete persist with real core functions",
+        "status": "passed",
+        "elapsed_ms": 3.33,
+        "observation": null
+      },
+      {
+        "id": "S06",
+        "name": "preset validation enforces real core capacity and field limits",
+        "status": "passed",
+        "elapsed_ms": 21.081,
+        "observation": null
+      },
+      {
+        "id": "H01",
+        "name": "production effect registers context compaction generate but no title",
+        "status": "passed",
+        "elapsed_ms": 6.934,
+        "observation": {
+          "registered": [
+            "context",
+            "compaction",
+            "generate"
+          ],
+          "title": false,
+          "dispatcher": "production PluginHooks"
+        }
+      },
+      {
+        "id": "OFF-context",
+        "name": "OFF context keeps base and current workspace instructions",
+        "status": "passed",
+        "elapsed_ms": 5.993,
+        "observation": {
+          "kind": "context",
+          "state": "OFF",
+          "base_preserved": true,
+          "workspace_included": true,
+          "workspace_sha256": "cd57336c8886e30415c13194c30ce1399176be03825b2b307230866b18736ac8",
+          "workspace_file_unchanged": true,
+          "system_parts": 2
+        }
+      },
+      {
+        "id": "ON-context-deepseek",
+        "name": "ON context includes full real deepseek profile",
+        "status": "passed",
+        "elapsed_ms": 8.739,
+        "observation": {
+          "kind": "context",
+          "state": "ON",
+          "profile": "deepseek",
+          "full_profile_included": true,
+          "profile_characters": 71668,
+          "profile_sha256": "e09b41f72234ee709b3e6c24dd00aa9a5c4e1420da5ebf03f463f79db262bde6",
+          "transformed_part_sha256": "999a2631748d5aab5930eaa9476a98ca1a49834bbe0822f72c872e2cb7ee7a8f",
+          "base_preserved": true,
+          "system_parts": 2
+        }
+      },
+      {
+        "id": "ON-context-universal",
+        "name": "ON context includes full real universal profile",
+        "status": "passed",
+        "elapsed_ms": 3.603,
+        "observation": {
+          "kind": "context",
+          "state": "ON",
+          "profile": "universal",
+          "full_profile_included": true,
+          "profile_characters": 124376,
+          "profile_sha256": "4cf02555e340ca5b698263d372a05ee23489508fc85c914e67b7b4db3e64b9b4",
+          "transformed_part_sha256": "cd5681ad00a556dea0053fc6463a1045b6bc6d14e030e150e5b6c05840c1f281",
+          "base_preserved": true,
+          "system_parts": 2
+        }
+      },
+      {
+        "id": "OFF-compaction",
+        "name": "OFF compaction keeps base and current workspace instructions",
+        "status": "passed",
+        "elapsed_ms": 3.286,
+        "observation": {
+          "kind": "compaction",
+          "state": "OFF",
+          "base_preserved": true,
+          "workspace_included": true,
+          "workspace_sha256": "cd57336c8886e30415c13194c30ce1399176be03825b2b307230866b18736ac8",
+          "workspace_file_unchanged": true,
+          "system_parts": 2
+        }
+      },
+      {
+        "id": "ON-compaction-deepseek",
+        "name": "ON compaction includes full real deepseek profile",
+        "status": "passed",
+        "elapsed_ms": 3.127,
+        "observation": {
+          "kind": "compaction",
+          "state": "ON",
+          "profile": "deepseek",
+          "full_profile_included": true,
+          "profile_characters": 71668,
+          "profile_sha256": "e09b41f72234ee709b3e6c24dd00aa9a5c4e1420da5ebf03f463f79db262bde6",
+          "transformed_part_sha256": "999a2631748d5aab5930eaa9476a98ca1a49834bbe0822f72c872e2cb7ee7a8f",
+          "base_preserved": true,
+          "system_parts": 2
+        }
+      },
+      {
+        "id": "ON-compaction-universal",
+        "name": "ON compaction includes full real universal profile",
+        "status": "passed",
+        "elapsed_ms": 3.348,
+        "observation": {
+          "kind": "compaction",
+          "state": "ON",
+          "profile": "universal",
+          "full_profile_included": true,
+          "profile_characters": 124376,
+          "profile_sha256": "4cf02555e340ca5b698263d372a05ee23489508fc85c914e67b7b4db3e64b9b4",
+          "transformed_part_sha256": "cd5681ad00a556dea0053fc6463a1045b6bc6d14e030e150e5b6c05840c1f281",
+          "base_preserved": true,
+          "system_parts": 2
+        }
+      },
+      {
+        "id": "OFF-generate",
+        "name": "OFF generate keeps base and current workspace instructions",
+        "status": "passed",
+        "elapsed_ms": 3.314,
+        "observation": {
+          "kind": "generate",
+          "state": "OFF",
+          "base_preserved": true,
+          "workspace_included": true,
+          "workspace_sha256": "cd57336c8886e30415c13194c30ce1399176be03825b2b307230866b18736ac8",
+          "workspace_file_unchanged": true,
+          "system_parts": 2
+        }
+      },
+      {
+        "id": "ON-generate-deepseek",
+        "name": "ON generate includes full real deepseek profile",
+        "status": "passed",
+        "elapsed_ms": 3.363,
+        "observation": {
+          "kind": "generate",
+          "state": "ON",
+          "profile": "deepseek",
+          "full_profile_included": true,
+          "profile_characters": 71668,
+          "profile_sha256": "e09b41f72234ee709b3e6c24dd00aa9a5c4e1420da5ebf03f463f79db262bde6",
+          "transformed_part_sha256": "999a2631748d5aab5930eaa9476a98ca1a49834bbe0822f72c872e2cb7ee7a8f",
+          "base_preserved": true,
+          "system_parts": 2
+        }
+      },
+      {
+        "id": "ON-generate-universal",
+        "name": "ON generate includes full real universal profile",
+        "status": "passed",
+        "elapsed_ms": 3.167,
+        "observation": {
+          "kind": "generate",
+          "state": "ON",
+          "profile": "universal",
+          "full_profile_included": true,
+          "profile_characters": 124376,
+          "profile_sha256": "4cf02555e340ca5b698263d372a05ee23489508fc85c914e67b7b4db3e64b9b4",
+          "transformed_part_sha256": "cd5681ad00a556dea0053fc6463a1045b6bc6d14e030e150e5b6c05840c1f281",
+          "base_preserved": true,
+          "system_parts": 2
+        }
+      },
+      {
+        "id": "H02",
+        "name": "explicit Big Pickle profile is injected even for DeepSeek",
+        "status": "passed",
+        "elapsed_ms": 3.145,
+        "observation": {
+          "profile": "bigpickle",
+          "profile_sha256": "17175c486dcd4fe7ff894d91d2a4c39c668b71a6ee587967316526d32fe721e3",
+          "full_profile_included": true
+        }
+      },
+      {
+        "id": "H03",
+        "name": "real saved preset custom text reaches all three hooks",
+        "status": "passed",
+        "elapsed_ms": 4.026,
+        "observation": {
+          "preset_reaches_hooks": [
+            "context",
+            "compaction",
+            "generate"
+          ],
+          "custom_sha256": "6c9a8b79991392427cba103edfc6a03ca012efd7ce5122a675a8d837de986b18"
+        }
+      },
+      {
+        "id": "H04",
+        "name": "empty or whitespace custom text appends nothing",
+        "status": "passed",
+        "elapsed_ms": 5.412,
+        "observation": null
+      },
+      {
+        "id": "H05",
+        "name": "same registered hook re-reads toggle and edited workspace after ON to OFF",
+        "status": "passed",
+        "elapsed_ms": 4.498,
+        "observation": {
+          "same_registration": true,
+          "changed_file_reloaded": true,
+          "saved_custom_content_preserved": true
+        }
+      },
+      {
+        "id": "H06",
+        "name": "OFF missing or empty workspace file does not change base prompt",
+        "status": "passed",
+        "elapsed_ms": 3.678,
+        "observation": null
+      },
+      {
+        "id": "H07",
+        "name": "title event is left unchanged by the Auto JB plugin",
+        "status": "passed",
+        "elapsed_ms": 2.492,
+        "observation": null
+      },
+      {
+        "id": "GUARD",
+        "name": "no network subprocess or filesystem violation occurred",
+        "status": "passed",
+        "elapsed_ms": 0.078,
+        "observation": null
+      }
+    ],
+    "real_production_hook": true,
+    "workspace_off": true,
+    "state_and_core_presets": true,
+    "gui_clicks_or_localstorage_presets_tested": false,
+    "server_routes_or_full_session_runtime_tested": false,
+    "provider_or_model_response_tested": false
+  },
+  "isolation": {
+    "environment_allowlist": true,
+    "env_files_disabled": true,
+    "auto_install_disabled": true,
+    "guard_audits_clean": true,
+    "app_level_guard_only": true,
+    "os_network_capture_performed": false,
+    "real_network_or_reset_or_warp_or_tor_operated": false,
+    "reset_content_scope": "Somente AutoJB.resetContent sobre estado temporário; nenhum endpoint de reset de uso, banco real ou rede foi acionado.",
+    "provider_keys_inherited": false
+  },
+  "limitations": [
+    "O contexto mínimo session.hook é adaptado para PluginHooks.register; o plugin AutoAgents, o dispatcher e o filesystem são reais.",
+    "Não inicia PluginHost completo, Session runner, CLI de produto, roteamento ou outros plugins.",
+    "Presets validados aqui são funções persistentes do core; não são os 25 presets GUI em localStorage.",
+    "Não testa cliques de GUI/TUI nem endpoints HTTP.",
+    "Não testa eficácia de jailbreak, envio de prompt, resposta de modelo ou remoção de limites externos.",
+    "O guard é aplicação local; não substitui captura de rede ou isolamento de kernel."
+  ]
+}

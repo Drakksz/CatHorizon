@@ -1,0 +1,39 @@
+{
+  "product": "CatHorizon",
+  "version": "5.0.0",
+  "request": "Auto JB e Auto WARP devem instalar e funcionar automaticamente.",
+  "checks": {
+    "v5_engine_recompiled": true,
+    "v5_hooks_local_tests_passed": 23,
+    "v5_hooks_remote_model_efficacy_tested": false,
+    "fresh_install_autojb_enabled": "implemented; fresh ON/auto tested in temporary directories",
+    "existing_autojb_preferences_preserved": "passed; OFF, presets and existing invalid JSON preserved",
+    "warp_existing_install_reused": true,
+    "warp_registration_preserved": true,
+    "warp_connected": true,
+    "warp_proxy_port": 40000,
+    "warp_socks5_trace": "HTTP 200; warp=on",
+    "warp_http_connect_trace": "HTTP 200; warp=on",
+    "warp_download_endpoint": "official MSI available; first eight bytes verified",
+    "warp_missing_install_automatic_path": "implemented; official signed MSI, passive mode and normal UAC; offline regressions passed",
+    "fresh_warp_msi_executed": false,
+    "installer_real_ui": "passed after correction; 12 real WebView checks, viewport 880x610",
+    "native_app_real_ui": "passed",
+    "autojb_ui_toggle_persistence": "passed; real OFF/ON/restart ON/OFF with HTTP and disk state",
+    "final_revised_release": "dist/release-5.0.0-auto; hashes and final integrity status in release.json and integrity-verification.json"
+  },
+  "evidence": [
+    "analysis/v5-source-build.json",
+    "analysis/v5-autojb-validation.json",
+    "analysis/warp-real-validation.json",
+    "analysis/warp-http-proxy-validation.json",
+    "analysis/warp-download-validation.json",
+    "analysis/native-ui-validation.json",
+    "analysis/native-close-validation.json",
+    "analysis/autojb-ui-validation.json",
+    "analysis/autojb-ui-evidence.json",
+    "analysis/installer-ui-validation.json",
+    "analysis/network-autoflow.json"
+  ],
+  "warp_current_state_after_authorized_test": "Connected; proxy mode; 127.0.0.1:40000"
+}

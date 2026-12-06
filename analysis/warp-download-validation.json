@@ -1,0 +1,12 @@
+{
+  "url": "https://downloads.cloudflareclient.com/v1/download/windows/ga",
+  "installer_executed": false,
+  "requested_bytes": 8,
+  "success": true,
+  "http_status": 200,
+  "final_url": "https://downloads.cloudflareclient.com/v1/download/windows/version/2026.9.4083.0",
+  "content_type": "application/octet-stream",
+  "declared_content_length": "68591616",
+  "msi_magic_verified": true,
+  "official_redirect": true
+}

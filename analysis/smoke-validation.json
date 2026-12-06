@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "subject": "tools/smoke_engine.py",
+  "subject_sha256_before": "0d1f36270688d104737483855175eebed688dee21f864c29192754b9a1e10757",
+  "subject_sha256_after": "0d1f36270688d104737483855175eebed688dee21f864c29192754b9a1e10757",
+  "subject_unchanged": true,
+  "command": "python -B -I tools/test_smoke_engine.py --report-json analysis/smoke-validation.json --report-md analysis/smoke-validation.md",
+  "python": "3.14.6",
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "successful": true,
+  "findings": [],
+  "tests": [
+    {
+      "test": "test_contratos_validos_passam_com_snapshot_verificado",
+      "status": "passed"
+    },
+    {
+      "test": "test_cookie_anterior_nao_comprova_pareamento",
+      "status": "passed"
+    },
+    {
+      "test": "test_hash_reportado_corresponde_aos_bytes_na_criacao_do_processo",
+      "status": "passed"
+    },
+    {
+      "test": "test_html_200_nao_comprova_api_autorizada_por_cookie",
+      "status": "passed"
+    },
+    {
+      "test": "test_html_de_fallback_nao_comprova_modulo_javascript",
+      "status": "passed"
+    },
+    {
+      "test": "test_redirecionamento_externo_nao_comprova_connect_local",
+      "status": "passed"
+    },
+    {
+      "test": "test_timeout_de_cleanup_nao_impede_fallback_redacao_e_relatorio",
+      "status": "passed"
+    },
+    {
+      "test": "test_tokens_de_cookie_e_pareamento_nao_permanecem_nos_logs",
+      "status": "passed"
+    }
+  ],
+  "baseline_evidence": {
+    "path": "analysis/runtime-public-01/result.json",
+    "sha256": "0a71537eb710a42b942b3b9d59f877c5f4dae01bd3a2f7e5856268ad3674a7fd",
+    "unchanged": true,
+    "success_recorded": true,
+    "passed_contracts": [
+      "authenticated-readiness-own-pid",
+      "anonymous-api-rejected",
+      "compiled-html-and-entry-modules",
+      "pairing-cookie-authorizes-session"
+    ],
+    "owned_process_stopped_recorded": true,
+    "scope": "Evidência do baseline público já concluído. Não demonstra que os contraexemplos ocorreram naquela execução nem estabelece paridade com o V5."
+  },
+  "limitations": [
+    "Popen foi substituído em todos os testes por um objeto Python; nenhum produto, builder ou script do fork foi executado e o smoke real não foi relançado.",
+    "Somente fixtures HTTP stdlib em 127.0.0.1 foram iniciadas e encerradas; conexões fora da origem temporária foram bloqueadas antes da abertura.",
+    "O cleanup normal dos contraexemplos HTTP usa um stub que atinge uma única vez o objeto criado. O teste de timeout usa stop_owned_process real com taskkill substituído por TimeoutExpired.",
+    "Senha, Authorization, cookie e código de pareamento são marcadores sintéticos; corpos, cabeçalhos e tokens não são incluídos no relatório.",
+    "Logs privados e perfis do baseline não foram lidos. Não houve acesso aos originais, source, native, recovered, builders ou ao arquivador corrigido."
+  ]
+}

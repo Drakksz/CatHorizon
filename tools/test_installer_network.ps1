@@ -1,0 +1,309 @@
+﻿[CmdletBinding()]
+param([string] $SourcePath, [string] $ReportDirectory)
+$ErrorActionPreference = 'Stop'
+if (-not $SourcePath) { $SourcePath = Join-Path (Split-Path -Parent $PSScriptRoot) 'native\installer\src\windows\network.ps1' }
+if (-not $ReportDirectory) { $ReportDirectory = Join-Path (Split-Path -Parent $PSScriptRoot) 'analysis' }
+$script:Cases = New-Object 'Collections.Generic.List[object]'
+
+function Assert-Check([bool] $Condition, [string] $Message) { if (-not $Condition) { throw $Message } }
+function Get-BytesHash([byte[]] $Bytes) {
+    $algorithm = [Security.Cryptography.SHA256]::Create()
+    try { ([BitConverter]::ToString($algorithm.ComputeHash($Bytes))).Replace('-', '').ToLowerInvariant() } finally { $algorithm.Dispose() }
+}
+function Assert-Throws([scriptblock] $Action, [string] $Expected) {
+    $message = $null
+    try { & $Action | Out-Null } catch { $message = $_.Exception.Message }
+    Assert-Check ($null -ne $message -and $message.Contains($Expected)) "Erro esperado ausente: $message"
+    return $message
+}
+function Test-Case([string] $Id, [scriptblock] $Body) {
+    try { $evidence = & $Body; $script:Cases.Add([ordered]@{id=$Id;passed=$true;evidence=$evidence}) }
+    catch { $script:Cases.Add([ordered]@{id=$Id;passed=$false;error=$_.Exception.Message}) }
+}
+
+function Invoke-Scenario([string] $Operation, [hashtable] $Options = @{}, [hashtable] $Replies = @{}) {
+    $config = @{ Installed=$true; AfterMsi=$true; MsiExit=0; RejectSignature=''; DownloadFailure=$false; ProxyFailure=$false; ServiceState='Running'; ForeignService=$false }
+    foreach ($key in $Options.Keys) { $config[$key] = $Options[$key] }
+    $state = [pscustomobject]@{ Steps=(New-Object 'Collections.Generic.List[string]'); Commands=(New-Object 'Collections.Generic.List[string]'); Output=(New-Object 'Collections.Generic.List[object]'); Counts=@{}; Downloads=0; MsiCalls=0; SleepCalls=0; ProxyCalls=0; Error=$null; Present=$config.Installed; ServiceState=$config.ServiceState }
+    $root = Join-Path $script:TemporaryRoot ([Guid]::NewGuid().ToString('N'))
+    $directory = Join-Path $root 'ProgramFiles\Cloudflare\Cloudflare WARP'
+    $null = [IO.Directory]::CreateDirectory($directory)
+    $cli = Join-Path $directory 'warp-cli.exe'
+    if ($config.Installed) {
+        [IO.File]::WriteAllText($cli, 'NON EXECUTABLE offline CLI fixture')
+        [IO.File]::WriteAllText((Join-Path $directory 'warp-svc.exe'), 'NON EXECUTABLE service fixture')
+    }
+    $prior = @{}
+    foreach ($key in @('ProgramFiles','ProgramW6432','CATHORIZON_WORK_DIR')) { $prior[$key]=[Environment]::GetEnvironmentVariable($key,'Process') }
+    $module = $null
+    try {
+        $env:ProgramFiles = Join-Path $root 'ProgramFiles'
+        $env:ProgramW6432 = $env:ProgramFiles
+        $env:CATHORIZON_WORK_DIR = $root
+        $module = New-Module -Name ('CatHorizonOffline_'+[Guid]::NewGuid().ToString('N')) -ArgumentList $script:Definitions,$state,$config,$Replies,$cli -ScriptBlock {
+            param($Definitions,$State,$Config,$Replies,$Cli)
+            . ([scriptblock]::Create($Definitions))
+            $script:State=$State; $script:Config=$Config; $script:Cli=$Cli
+            $replyOverrides=$Replies.Clone()
+            $script:Replies=@{
+                '--version'=@{ExitCode=0;Text='warp-cli 2026.1.150.0'}
+                'registration show'=@{ExitCode=0;Text='Account type: Team (existing registration)'}
+                'registration new'=@{ExitCode=0;Text='Success'}
+                'settings'=@(@{ExitCode=0;Text='Mode: Warp'},@{ExitCode=0;Text='Mode: WarpProxy on port 40000'})
+                'mode proxy'=@{ExitCode=0;Text='Success'}
+                'proxy port 40000'=@{ExitCode=0;Text='Success'}
+                'connect'=@{ExitCode=0;Text='Success'}
+                'status'=@(@{ExitCode=0;Text='Status update: Disconnected'},@{ExitCode=0;Text='Status update: Connected'})
+            }
+            foreach ($key in @($replyOverrides.Keys)) { $script:Replies[$key]=$replyOverrides[$key] }
+            # Esses adaptadores são as únicas dependências externas simuladas.
+            function Get-WarpService {
+                if (-not $script:State.Present) { return $null }
+                $path=Join-Path (Split-Path -Parent $script:Cli) 'warp-svc.exe'
+                if ($script:Config.ForeignService) { $path=Join-Path $env:CATHORIZON_WORK_DIR 'foreign.exe' }
+                [pscustomobject]@{Name='CloudflareWARP';PathName=('"'+$path+'"');State=$script:State.ServiceState}
+            }
+            function Assert-CloudflareSignature([string] $Path) {
+                if (-not $Path.StartsWith($env:CATHORIZON_WORK_DIR,[StringComparison]::OrdinalIgnoreCase)) { throw 'Assinatura fora da fixture bloqueada.' }
+                $script:State.Steps.Add('signature:'+[IO.Path]::GetFileName($Path))
+                if ($script:Config.RejectSignature -and $Path.EndsWith($script:Config.RejectSignature)) { throw 'Assinatura simulada inválida.' }
+            }
+            function Save-WarpMsi([string] $Msi) {
+                $script:State.Downloads++; $script:State.Steps.Add('download-official-mock')
+                if ($script:Config.DownloadFailure) { throw 'Download simulado falhou.' }
+                $bytes=New-Object byte[] 128
+                $magic=[byte[]]@(0xD0,0xCF,0x11,0xE0,0xA1,0xB1,0x1A,0xE1)
+                $magic.CopyTo($bytes,0)
+                [IO.File]::WriteAllBytes($Msi,$bytes)
+            }
+            function Start-Process([string] $FilePath,[string] $ArgumentList,[string] $Verb,[switch] $Wait,[switch] $PassThru) {
+                if ($FilePath -notlike '*\System32\msiexec.exe' -and $FilePath -notlike '*\System32\sc.exe') { throw 'Processo não autorizado pelo mock.' }
+                if ($Verb -ne 'RunAs' -or -not $Wait -or -not $PassThru) { throw 'Elevação UAC/espera ausente.' }
+                if ($FilePath -like '*\msiexec.exe') {
+                    if ($ArgumentList -notlike '*/passive /norestart' -or $ArgumentList -like '*/quiet*') { throw 'Argumentos MSI inesperados.' }
+                    $lockedPath=Join-Path $env:CATHORIZON_WORK_DIR 'Cloudflare-WARP.msi'
+                    $writer=$null
+                    try { $writer=[IO.File]::Open($lockedPath,[IO.FileMode]::Open,[IO.FileAccess]::Write,[IO.FileShare]::ReadWrite) }
+                    catch [IO.IOException] { $script:State.Steps.Add('msi-write-race-blocked') }
+                    if ($null -ne $writer) { $writer.Dispose(); throw 'MSI não está protegido contra escrita durante execução.' }
+                    $script:State.MsiCalls++; $script:State.Steps.Add('msi-runas-passive-mock')
+                    if ($script:Config.AfterMsi -and $script:Config.MsiExit -in @(0,1638)) {
+                        $script:State.Present=$true
+                        [IO.File]::WriteAllText($script:Cli,'NON EXECUTABLE newly installed fixture')
+                        [IO.File]::WriteAllText((Join-Path (Split-Path -Parent $script:Cli) 'warp-svc.exe'),'NON EXECUTABLE service fixture')
+                    }
+                    $result=[pscustomobject]@{ExitCode=$script:Config.MsiExit}
+                } else {
+                    $script:State.Steps.Add('service-start-runas-mock'); $script:State.ServiceState='Running'
+                    $result=[pscustomobject]@{ExitCode=0}
+                }
+                $result | Add-Member -MemberType ScriptMethod -Name Dispose -Value {}
+                return $result
+            }
+            function Invoke-Warp([string] $Cli,[string[]] $Arguments) {
+                if ($Cli -ne $script:Cli) { throw 'warp-cli real bloqueado.' }
+                $key=$Arguments -join ' '
+                $script:State.Commands.Add($key); $script:State.Steps.Add($key)
+                if (-not $script:Replies.ContainsKey($key)) { throw "Comando não permitido pelo mock: $key" }
+                $index=0
+                if ($script:State.Counts.ContainsKey($key)) { $index=$script:State.Counts[$key] }
+                $script:State.Counts[$key]=$index+1
+                $reply=$script:Replies[$key]
+                if ($reply -is [array]) { $reply=$reply[[Math]::Min($index,$reply.Length-1)] }
+                [pscustomobject]@{ExitCode=$reply.ExitCode;Text=$reply.Text}
+            }
+            function Test-WarpProxy {
+                $script:State.ProxyCalls++; $script:State.Steps.Add('socks5-probe-mock')
+                if ($script:Config.ProxyFailure) { throw 'Porta 40000 não é proxy SOCKS5.' }
+                [pscustomobject]@{ready=$true;protocol='socks5';address='127.0.0.1:40000'}
+            }
+            function Start-Sleep([int] $Seconds) { if ($Seconds -ne 1) { throw 'Espera inesperada.' }; $script:State.SleepCalls++ }
+            function Invoke-WebRequest { throw 'HTTP real bloqueado.' }
+            function Invoke-RestMethod { throw 'HTTP real bloqueado.' }
+        }
+        try {
+            & $module { param($Operation) switch ($Operation) {
+                'connect' { Connect-Warp }
+                'install' { Install-Warp }
+                'detect' { Get-WarpInstallation }
+                'auto' { Invoke-WarpSetup $true $true }
+                'off' { Invoke-WarpSetup $false $false }
+                'install-only' { Invoke-WarpSetup $true $false }
+                'connect-only' { Invoke-WarpSetup $false $true }
+            } } $Operation | ForEach-Object { $state.Output.Add($_) }
+        } catch { $state.Error=$_.Exception.Message }
+    } finally {
+        if ($module) { Remove-Module -ModuleInfo $module -Force -ErrorAction SilentlyContinue }
+        foreach ($key in $prior.Keys) { [Environment]::SetEnvironmentVariable($key,$prior[$key],'Process') }
+    }
+    return $state
+}
+
+function Assert-Scenario($Result,[string[]] $Commands,[string] $Error='',[int] $Downloads=0,[int] $MsiCalls=0) {
+    Assert-Check (($Result.Commands -join '|') -eq ($Commands -join '|')) ('Ordem divergente: '+($Result.Commands -join ' / '))
+    Assert-Check ($Result.Downloads -eq $Downloads -and $Result.MsiCalls -eq $MsiCalls) 'Download/MSI inesperado.'
+    if ($Error) {
+        Assert-Check ($Result.Error -and $Result.Error.Contains($Error) -and $Result.Output.Count -eq 0) "Falha esperada sem sucesso: $($Result.Error)"
+    } else { Assert-Check (-not $Result.Error -and $Result.Output.Count -eq 1) "Fluxo retornou erro/saída inesperados: $($Result.Error)" }
+    [ordered]@{commands=@($Result.Commands.ToArray());steps=@($Result.Steps.ToArray());downloads_mocked=$Result.Downloads;msi_mocked=$Result.MsiCalls;proxy_probes_mocked=$Result.ProxyCalls;sleeps_without_wait=$Result.SleepCalls;output_count=$Result.Output.Count;error=$Result.Error}
+}
+
+$sourceFullPath=(Resolve-Path -LiteralPath $SourcePath).Path
+$sourceBytes=[IO.File]::ReadAllBytes($sourceFullPath)
+$sourceHash=Get-BytesHash $sourceBytes
+$tokens=$null; $errors=$null
+$ast=[Management.Automation.Language.Parser]::ParseInput([Text.Encoding]::UTF8.GetString($sourceBytes).TrimStart([char]0xfeff),$sourceFullPath,[ref]$tokens,[ref]$errors)
+Assert-Check ($errors.Count -eq 0) 'network.ps1 inválido; nada carregado.'
+$names=@('Assert-OfficialUri','Assert-CloudflareSignature','Get-WarpInstallation','Install-Warp','Invoke-WarpMsi','Test-WarpProxySettings','Connect-Warp','Invoke-WarpSetup')
+$nodes=@($ast.FindAll({param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst]},$false))
+$definitions=@(); $records=@()
+foreach ($name in $names) {
+    $node=@($nodes | Where-Object {$_.Name -ceq $name})
+    Assert-Check ($node.Count -eq 1) "Definição ausente/ambígua: $name"
+    $definitions += $node[0].Extent.Text
+    $records += @{name=$name;sha256_utf8=(Get-BytesHash ([Text.Encoding]::UTF8.GetBytes($node[0].Extent.Text)))}
+}
+$script:Definitions=$definitions -join "`n"
+$script:TemporaryRoot=Join-Path ([IO.Path]::GetTempPath()) ('opencode\cathorizon-network-offline-'+[Guid]::NewGuid().ToString('N'))
+$null=[IO.Directory]::CreateDirectory($script:TemporaryRoot)
+$unsigned=Join-Path $script:TemporaryRoot 'unsigned.ps1'
+[IO.File]::WriteAllText($unsigned,'# unsigned fixture, never executed')
+$stopwatch=[Diagnostics.Stopwatch]::StartNew()
+$realModule=$null
+try {
+    $realModule=New-Module -Name ('CatHorizonReal_'+[Guid]::NewGuid().ToString('N')) -ArgumentList $script:Definitions -ScriptBlock {param($Definitions) . ([scriptblock]::Create($Definitions))}
+    foreach ($case in @(
+        @{id='uri-official';url='https://downloads.cloudflareclient.com/v1/download/windows/ga';ok=$true}
+        @{id='uri-cloudflare';url='https://developers.cloudflare.com/warp-client/';ok=$true}
+        @{id='uri-443';url='https://downloads.cloudflareclient.com:443/warp.msi';ok=$true}
+        @{id='uri-http-rejected';url='http://downloads.cloudflareclient.com/warp.msi';ok=$false}
+        @{id='uri-foreign-rejected';url='https://example.invalid/warp.msi';ok=$false}
+        @{id='uri-suffix-rejected';url='https://downloads.cloudflareclient.com.example.invalid/';ok=$false}
+        @{id='uri-prefix-rejected';url='https://evilcloudflare.com/';ok=$false}
+        @{id='uri-credentials-rejected';url='https://fixture:fixture@downloads.cloudflareclient.com/';ok=$false}
+        @{id='uri-port-rejected';url='https://downloads.cloudflareclient.com:8443/';ok=$false}
+    )) {
+        Test-Case $case.id {
+            $action={ & $realModule {param($Url) Assert-OfficialUri ([Uri]$Url)} $case.url }
+            if ($case.ok) { & $action } else { $null=Assert-Throws $action 'fora dos domínios HTTPS' }
+            @{uri=$case.url;accepted=$case.ok;http_requested=$false}
+        }
+    }
+    Test-Case 'authenticode-real-unsigned-rejected' {
+        $signature=Microsoft.PowerShell.Security\Get-AuthenticodeSignature -LiteralPath $unsigned
+        Assert-Check ($signature.Status.ToString() -eq 'NotSigned') 'Fixture não é NotSigned.'
+        $message=Assert-Throws { & $realModule {param($Path) Assert-CloudflareSignature $Path} $unsigned } 'Assinatura Authenticode ausente ou inválida'
+        @{status='NotSigned';error=$message}
+    }
+    foreach ($case in @(
+        @{text='Mode: WarpProxy on port 40000';ok=$true}
+        @{text='Service mode: WarpProxy on port 40000';ok=$true}
+        @{text="(user set)`tMode: WarpProxy on port 40000`r`r`n";ok=$true}
+        @{text="(user set)`tMode: WarpProxy on port 40001`r`r`n";ok=$false}
+        @{text="Mode: Proxy`nProxy port: 40000";ok=$true}
+        @{text='Mode: Warp';ok=$false}
+        @{text='Mode: WarpProxy on port 400000';ok=$false}
+        @{text='Mode: WarpProxy on port 40001';ok=$false}
+    )) {
+        Test-Case ('settings-'+$case.text.Replace("`n",'-')) {
+            $actual=& $realModule {param($Text) Test-WarpProxySettings $Text} $case.text
+            Assert-Check ($actual -eq $case.ok) 'Parser de modo/porta divergente.'
+            @{text=$case.text;accepted=$actual}
+        }
+    }
+    $order=@('--version','registration show','settings','mode proxy','proxy port 40000','settings','status','connect','status')
+    Test-Case 'auto-existing-signed-no-download-no-msi-no-new-registration' {
+        $result=Invoke-Scenario 'auto'
+        $evidence=Assert-Scenario $result $order
+        Assert-Check ($result.Output[0].installation.reused -and $result.Output[0].connection.proxy_ready) 'Reutilização/conexão não confirmadas.'
+        $evidence
+    }
+    Test-Case 'auto-absent-download-signed-msi-and-connect' {
+        $result=Invoke-Scenario 'auto' @{Installed=$false}
+        Assert-Scenario $result $order '' 1 1
+    }
+    Test-Case 'off-no-external-operation' { Assert-Scenario (Invoke-Scenario 'off') @() }
+    Test-Case 'install-only-reuse-without-connect' { Assert-Scenario (Invoke-Scenario 'install-only') @() }
+    Test-Case 'connect-only-does-not-download' { Assert-Scenario (Invoke-Scenario 'connect-only') $order }
+    Test-Case 'stopped-existing-service-runas-without-reinstall' {
+        $result=Invoke-Scenario 'auto' @{ServiceState='Stopped'}
+        $evidence=Assert-Scenario $result $order
+        Assert-Check ($result.Steps.Contains('service-start-runas-mock')) 'Serviço parado não foi iniciado com RunAs.'
+        $evidence
+    }
+    Test-Case 'proxy-policy-not-applied-blocks-done' {
+        $result=Invoke-Scenario 'connect' @{} @{'settings'=@{ExitCode=0;Text='Mode: Warp'}}
+        Assert-Scenario $result $order[0..5] 'não confirmou WarpProxy'
+    }
+    Test-Case 'already-connected-proxy-compatible-no-reconfigure' {
+        $result=Invoke-Scenario 'connect' @{} @{'settings'=@{ExitCode=0;Text='Mode: WarpProxy on port 40000'};'status'=@{ExitCode=0;Text='Status update: Connected'}}
+        Assert-Scenario $result @('--version','registration show','settings','status','status')
+    }
+    Test-Case 'installed-version-user-set-prefix-reused-without-reconfigure' {
+        $result=Invoke-Scenario 'connect' @{} @{'settings'=@{ExitCode=0;Text="(user set)`tMode: WarpProxy on port 40000`r`r`n"};'status'=@{ExitCode=0;Text="Status update: Connected`r`nNetwork: healthy"}}
+        Assert-Scenario $result @('--version','registration show','settings','status','status')
+    }
+    Test-Case 'missing-registration-create-once-then-confirm' {
+        $result=Invoke-Scenario 'connect' @{} @{'registration show'=@(@{ExitCode=1;Text='Missing Registration. Try running: warp-cli registration new'},@{ExitCode=0;Text='Account type: Free'})}
+        Assert-Check $result.Output[0].registration_created 'Registro novo não confirmado.'
+        Assert-Scenario $result (@('--version','registration show','registration new','registration show')+$order[2..8])
+    }
+    Test-Case 'registration-unknown-error-preserves-external-registration' {
+        Assert-Scenario (Invoke-Scenario 'connect' @{} @{'registration show'=@{ExitCode=7;Text='Service unavailable'}}) @('--version','registration show') 'registro existente preservado'
+    }
+    foreach ($name in @('warp-cli.exe','warp-svc.exe')) {
+        Test-Case ('existing-invalid-signature-'+$name) { Assert-Scenario (Invoke-Scenario 'auto' @{RejectSignature=$name}) @() 'Assinatura simulada inválida' }
+    }
+    Test-Case 'foreign-service-path-no-overwrite' { Assert-Scenario (Invoke-Scenario 'auto' @{ForeignService=$true}) @() 'outro executável' }
+    Test-Case 'download-failure-no-msi-no-connect' { Assert-Scenario (Invoke-Scenario 'auto' @{Installed=$false;DownloadFailure=$true}) @() 'Download simulado falhou' 1 0 }
+    Test-Case 'downloaded-msi-signature-rejection-before-runas' { Assert-Scenario (Invoke-Scenario 'auto' @{Installed=$false;RejectSignature='Cloudflare-WARP.msi'}) @() 'Assinatura simulada inválida' 1 0 }
+    Test-Case 'msi-error-no-connect-or-success' { Assert-Scenario (Invoke-Scenario 'auto' @{Installed=$false;MsiExit=1603}) @() 'MSI exit=1603' 1 1 }
+    Test-Case 'msi-1638-requires-installed-signed-binaries' { Assert-Scenario (Invoke-Scenario 'auto' @{Installed=$false;MsiExit=1638}) $order '' 1 1 }
+    Test-Case 'msi-1638-without-binaries-is-error' { Assert-Scenario (Invoke-Scenario 'auto' @{Installed=$false;MsiExit=1638;AfterMsi=$false}) @() 'CLI/serviço assinado não foi encontrado' 1 1 }
+    Test-Case 'msi-3010-reports-reboot-without-connect' {
+        $result=Invoke-Scenario 'auto' @{Installed=$false;MsiExit=3010}
+        $evidence=Assert-Scenario $result @() '' 1 1
+        Assert-Check ($result.Output[0].reboot_required -and $null -eq $result.Output[0].connection) '3010 anunciado como conectado.'
+        $evidence
+    }
+    foreach ($failure in @(
+        @{cmd='--version';expected=@('--version');error='incompatível'}
+        @{cmd='mode proxy';expected=$order[0..3];error='mode proxy falhou'}
+        @{cmd='proxy port 40000';expected=$order[0..4];error='proxy port 40000 falhou'}
+        @{cmd='connect';expected=$order[0..7];error='connect falhou'}
+        @{cmd='status';expected=$order[0..6];error='status falhou'}
+    )) {
+        Test-Case ('exit-error-'+$failure.cmd) {
+            $replies=@{}; $replies[$failure.cmd]=@{ExitCode=19;Text='Simulated error'}
+            Assert-Scenario (Invoke-Scenario 'connect' @{} $replies) $failure.expected $failure.error
+        }
+    }
+    Test-Case 'disconnected-no-success-after-30-immediate-replies' {
+        $result=Invoke-Scenario 'connect' @{} @{'status'=@{ExitCode=0;Text='Status update: Disconnected'}}
+        $evidence=Assert-Scenario $result ($order[0..7]+@(1..30|ForEach-Object{'status'})) 'Nenhum sucesso será informado'
+        Assert-Check ($result.SleepCalls -eq 30 -and $result.ProxyCalls -eq 0) 'Polling/proxy divergente.'
+        $evidence
+    }
+    Test-Case 'connected-with-nonproxy-port-blocks-success' {
+        $result=Invoke-Scenario 'connect' @{ProxyFailure=$true}
+        $evidence=Assert-Scenario $result ($order[0..7]+@(1..30|ForEach-Object{'status'})) 'Porta 40000 não é proxy SOCKS5'
+        Assert-Check ($result.ProxyCalls -eq 30 -and $result.SleepCalls -eq 30) 'Probe não foi exigido.'
+        $evidence
+    }
+} finally {
+    $stopwatch.Stop()
+    if ($realModule) { Remove-Module -ModuleInfo $realModule -Force -ErrorAction SilentlyContinue }
+    Remove-Item -LiteralPath $script:TemporaryRoot -Recurse -Force
+}
+$passed=@($script:Cases|Where-Object{$_.passed}).Count; $failed=@($script:Cases|Where-Object{-not $_.passed}).Count
+$unchanged=(Get-BytesHash ([IO.File]::ReadAllBytes($sourceFullPath))) -eq $sourceHash
+$report=[ordered]@{schema_version=2;observed_at=[DateTime]::UtcNow.ToString('o');status=$(if($failed -eq 0 -and $unchanged){'offline_validation_passed'}else{'offline_validation_failed'});source=@{path=$sourceFullPath;sha256=$sourceHash;unchanged_during_run=$unchanged;functions=$records};summary=@{passed=$passed;failed=$failed;elapsed_ms=$stopwatch.ElapsedMilliseconds};cases=@($script:Cases.ToArray());loading=@{method='FunctionDefinitionAst only';top_level_switch_executed=$false;production_http_downloader_loaded=$false;production_process_runner_loaded=$false};simulation=@{real_algorithms=$names;mocked_dependencies=@('Get-WarpService','Save-WarpMsi','Assert-CloudflareSignature for workflow cases','Start-Process','Invoke-Warp','Test-WarpProxy','Start-Sleep');real_authenticode='Unsigned temporary file rejected with NotSigned';live_connection_proven=$false};boundaries=@{http_requests_made=$false;msi_executed=$false;warp_installed=$false;warp_connected=$false;engine_executed=$false;real_profile_modified=$false;registry_modified=$false;temporary_fixtures_removed=$true};limits=@('CLI/MSI/service/HTTP/proxy results in workflow cases are mocks.','Real unsigned-file Authenticode rejection and URI/settings parsers executed.','No real MSI, UAC, signed Cloudflare certificate, TCP proxy probe or warp-cli process executed in this suite.','Separate main transport evidence: analysis/warp-real-validation.json; it does not prove a fresh MSI install.')}
+$null=[IO.Directory]::CreateDirectory([IO.Path]::GetFullPath($ReportDirectory))
+$utf8=New-Object Text.UTF8Encoding($false)
+[IO.File]::WriteAllText((Join-Path $ReportDirectory 'warp-validation.json'),($report|ConvertTo-Json -Depth 12),$utf8)
+$lines=@('# Auto WARP — regressão offline do fluxo automático','',"Resultado: **$passed passaram; $failed falharam**. Tempo: $($stopwatch.ElapsedMilliseconds) ms.",'','Nenhum WARP, MSI, engine ou HTTP externo foi executado. Perfil real e registro não foram alterados.','',('Fonte SHA-256: `'+$sourceHash+'`.'),'','Os algoritmos de detecção, reutilização, MSI, registro, modo/porta e orquestração são carregados por FunctionDefinitionAst. Dependências externas são mocks em temporários. A verificação Authenticode real usa somente arquivo temporário sem assinatura. O switch final, downloader HTTP e runner de processos de produção não são carregados.','','## Casos','')
+foreach($case in $script:Cases){$lines+='- `'+$case.id+'`: '+$(if($case.passed){'passou'}else{'FALHOU: '+$case.error})+'.'}
+$lines+=@('','## Limites','','Reutilização instalada, registro preservado, criação somente na ausência, /passive com RunAs, erros 1603/1638/3010, status e probe são testados com dependências simuladas. Não demonstram download, assinatura Cloudflare real, UAC/MSI ou conexão real. As 30 verificações de erro não esperam segundos reais.','','O main registrou transporte real separado em analysis/warp-real-validation.json. Nenhuma reconexão foi feita por esta suíte. MSI real continua não testado. Detalhes em warp-validation.json.')
+[IO.File]::WriteAllText((Join-Path $ReportDirectory 'warp-validation.md'),($lines -join "`n")+"`n",$utf8)
+[pscustomobject]@{status=$report.status;passed=$passed;failed=$failed;elapsed_ms=$stopwatch.ElapsedMilliseconds;source_unchanged=$unchanged;live_warp_connected=$false}|ConvertTo-Json -Compress
+if($failed -ne 0 -or -not $unchanged){throw 'Regressão offline falhou; consulte warp-validation.json.'}

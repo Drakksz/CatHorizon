@@ -1,0 +1,10 @@
+{
+  "status": "not_executed",
+  "success": false,
+  "url": "https://downloads.cloudflareclient.com/v1/download/windows/version/2026.9.4083.0",
+  "error": "failed to spawn C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE: Acesso negado. (os error 5)",
+  "signature_verified_by_this_attempt": false,
+  "msi_executed": false,
+  "existing_warp_reinstalled": false,
+  "note": "A consulta anterior ao endereço oficial verificou os oito bytes iniciais MSI. A assinatura do cliente WARP já instalado foi verificada separadamente; ela não comprova a assinatura deste download."
+}

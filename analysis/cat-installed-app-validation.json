@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "installed_binary": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\CatHorizon\\CatHorizon.exe",
+  "real_profile": true,
+  "model_request": false,
+  "saved_autojb_before_launch": false,
+  "checks": {
+    "title_cat": true,
+    "native_bridge": true,
+    "api_ready": true,
+    "engine_in_own_job": true,
+    "autojb_matches_saved_preference": true,
+    "autojb_file_preserved": true
+  },
+  "pages_observed": [
+    {
+      "url": "http://127.0.0.1:61636/",
+      "title": "CatHorizon",
+      "text": "Projetos\nAdicionar projeto\nConfigurações\nAjuda\nNada por aqui ainda\n\nCrie uma sessão para começar\n\nCatHorizon\nMarketplace\nUsage reset\nDiscord\nGambiarraAPI\nv5.0.0+local"
+    }
+  ],
+  "page_errors": [],
+  "observed": {
+    "title": "CatHorizon",
+    "native": true,
+    "infoStatus": 200,
+    "version": "5.0.0",
+    "pid": 59864,
+    "jbStatus": 200,
+    "autojbEnabled": false,
+    "images": [
+      {
+        "path": "/_assets/gambiarra-logo-DUqw1dSh.png",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "cleanup": {
+    "scope": "private Job Object containing only the created installer and its descendants",
+    "wm_close_sent": true,
+    "forced_owned_job": true,
+    "root_exit_code": 0,
+    "root_stopped": true
+  },
+  "evidence": "analysis/real-installed-app-cat-03/installed-app.png",
+  "previous_capture_attempts": [
+    {
+      "output": "real-installed-app-cat-01",
+      "result": "sync CDP event loop was not pumped while waiting for navigation"
+    },
+    {
+      "output": "real-installed-app-cat-02",
+      "result": "app loaded; saved Auto JB preference was OFF; preserved and tested as saved in the final run"
+    }
+  ],
+  "product_modified_to_pass_test": false,
+  "source_result_sha256": "2420099791fda972b34f4234f19b43f8c1b723fdc75ae8bc34405dca61814e49"
+}

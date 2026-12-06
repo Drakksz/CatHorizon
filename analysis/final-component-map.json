@@ -1,0 +1,13 @@
+{
+  "name": "CatHorizon",
+  "version": "5.0.0",
+  "engine_sha256": "6e7d725f12b67c9425910b4d7d0fc2835095ab46a22d8a1bc28c4c985ce6c1be",
+  "host_sha256": "2c103b53c8dece3e394919763e9746fdcb1089b76d37672ab65f62c2348fb19f",
+  "engine_matches_build_report": true,
+  "dependencies": {
+    "whisper_files": 16,
+    "tor_binary_and_license": true
+  },
+  "source_manifest": "source/packages/v5-recovery/integration.json",
+  "runtime_verification": "analysis/runtime-v5-01/result.json"
+}

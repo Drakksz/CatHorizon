@@ -1,0 +1,3950 @@
+{
+  "schema_version": 1,
+  "status": "passed_after_cleanup_recheck",
+  "started": "2026-12-06T17:12:51.600911+00:00",
+  "output": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4",
+  "script": {
+    "path": "${PROJECT_ROOT}\\tools\\smoke_autojb_ui.py",
+    "sha256": "1ce6422ff58e9450422b2198e6d7750b746f35f0c9cc987f2ffcf8ec5e00760e",
+    "sha256_after_run": "1ce6422ff58e9450422b2198e6d7750b746f35f0c9cc987f2ffcf8ec5e00760e"
+  },
+  "infra": {
+    "source": "${PROJECT_ROOT}\\tools\\smoke_native.py",
+    "snapshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\smoke_native.import.snapshot.py",
+    "sha256_at_import": "600be3f45e6dd5d8bcf4e4efad7b509796b61dd81591f4c253c2bdb33c99b191",
+    "import_is_snapshot_of_exact_bytes": true,
+    "modified_by_this_tool": false,
+    "sha256_after_run": "600be3f45e6dd5d8bcf4e4efad7b509796b61dd81591f4c253c2bdb33c99b191",
+    "same_during_run": true
+  },
+  "plan_sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427",
+  "playwright": "1.55.0",
+  "references": {
+    "state_get": "source/packages/server/src/handlers/larpcode-reset.ts:155",
+    "state_post": "source/packages/server/src/handlers/larpcode-reset.ts:175",
+    "enabled_query": "source/packages/server/src/handlers/larpcode-reset.ts:179",
+    "content_get": "source/packages/server/src/handlers/larpcode-reset.ts:81",
+    "content_post": "source/packages/server/src/handlers/larpcode-reset.ts:104",
+    "route_mount": "source/packages/server/src/routes.ts:205",
+    "location_get": "source/packages/protocol/src/groups/location.ts:36",
+    "draft_precondition": "source/packages/app/src/new-session/route.tsx:25",
+    "storage": "source/packages/core/src/larpcode-abliterated.ts:16",
+    "deployed_click": "source/packages/v5-web/assets/_assets/logo-C5YwOsu_.js:8183",
+    "deployed_toggle": "source/packages/v5-web/assets/_assets/logo-C5YwOsu_.js:8256",
+    "host_profile": "native/desktop/src/sidecar.rs:75",
+    "discord_gate": "source/packages/server/src/larpcode-discord-rpc.ts:281"
+  },
+  "runtime_executed": true,
+  "phases": [
+    {
+      "phase": "first",
+      "started": "2026-12-06T17:12:53.382202+00:00",
+      "host_pid": 43076,
+      "observed_processes": [
+        {
+          "pid": 43076,
+          "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe"
+        },
+        {
+          "pid": 27896,
+          "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+        },
+        {
+          "pid": 36828,
+          "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+        },
+        {
+          "pid": 56128,
+          "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+        },
+        {
+          "pid": 57352,
+          "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+        },
+        {
+          "pid": 59368,
+          "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+        },
+        {
+          "pid": 11348,
+          "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+        },
+        {
+          "pid": 24180,
+          "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe"
+        },
+        {
+          "pid": 60672,
+          "image": "C:\\Windows\\System32\\conhost.exe"
+        }
+      ],
+      "observed_tcp": [
+        {
+          "pid": 27896,
+          "state": 2,
+          "local_address": "127.0.0.1",
+          "local_port": 55271,
+          "remote_address": "0.0.0.0",
+          "remote_port": 0
+        },
+        {
+          "pid": 27896,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 55271,
+          "remote_address": "127.0.0.1",
+          "remote_port": 55277
+        },
+        {
+          "pid": 43076,
+          "state": 3,
+          "local_address": "127.0.0.1",
+          "local_port": 55279,
+          "remote_address": "127.0.0.1",
+          "remote_port": 55275
+        },
+        {
+          "pid": 24180,
+          "state": 2,
+          "local_address": "127.0.0.1",
+          "local_port": 55275,
+          "remote_address": "0.0.0.0",
+          "remote_port": 0
+        },
+        {
+          "pid": 56128,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 50060,
+          "remote_address": "127.0.0.1",
+          "remote_port": 55275
+        },
+        {
+          "pid": 56128,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 50363,
+          "remote_address": "127.0.0.1",
+          "remote_port": 55275
+        },
+        {
+          "pid": 56128,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 51972,
+          "remote_address": "127.0.0.1",
+          "remote_port": 55275
+        },
+        {
+          "pid": 24180,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 55275,
+          "remote_address": "127.0.0.1",
+          "remote_port": 50363
+        },
+        {
+          "pid": 24180,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 55275,
+          "remote_address": "127.0.0.1",
+          "remote_port": 51972
+        },
+        {
+          "pid": 24180,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 55275,
+          "remote_address": "127.0.0.1",
+          "remote_port": 62900
+        },
+        {
+          "pid": 24180,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 55275,
+          "remote_address": "127.0.0.1",
+          "remote_port": 61446
+        },
+        {
+          "pid": 24180,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 55275,
+          "remote_address": "127.0.0.1",
+          "remote_port": 59807
+        },
+        {
+          "pid": 24180,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 55275,
+          "remote_address": "127.0.0.1",
+          "remote_port": 50060
+        },
+        {
+          "pid": 56128,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 59807,
+          "remote_address": "127.0.0.1",
+          "remote_port": 55275
+        },
+        {
+          "pid": 56128,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 61446,
+          "remote_address": "127.0.0.1",
+          "remote_port": 55275
+        },
+        {
+          "pid": 56128,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 62900,
+          "remote_address": "127.0.0.1",
+          "remote_port": 55275
+        },
+        {
+          "pid": 56128,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 50483,
+          "remote_address": "127.0.0.1",
+          "remote_port": 55275
+        },
+        {
+          "pid": 24180,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 55275,
+          "remote_address": "127.0.0.1",
+          "remote_port": 50483
+        }
+      ],
+      "blocked_requests": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:55275/_larpcode/warp-status",
+          "reason": "disallowed_operation"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:55275/_larpcode/warp-status",
+          "reason": "disallowed_operation"
+        },
+        {
+          "method": "POST",
+          "url": "http://127.0.0.1:55275/_larpcode/stt/warmup",
+          "reason": "mutation_outside_two_explicit_clicks"
+        },
+        {
+          "method": "POST",
+          "url": "http://127.0.0.1:55275/api/worktree/refresh",
+          "reason": "mutation_outside_two_explicit_clicks"
+        }
+      ],
+      "mutations": [
+        {
+          "method": "POST",
+          "path": "/_larpcode/abliterated",
+          "query": "enabled=1",
+          "expected_enabled": true,
+          "action": "Playwright locator.click",
+          "monotonic": 25734.969
+        }
+      ],
+      "autojb_http_responses": [
+        {
+          "label": "first-before-draft",
+          "path": "/_larpcode/abliterated",
+          "status": 200,
+          "content_type": "application/json",
+          "json": {
+            "ok": true,
+            "enabled": false,
+            "custom": false,
+            "selection": "auto",
+            "profiles": [
+              {
+                "id": "universal",
+                "name": "Op Spec",
+                "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                "scope": "universal",
+                "length": 124376
+              },
+              {
+                "id": "bigpickle",
+                "name": "Big Pickle",
+                "description": "Universal persona set. The Bench house guide with the ollie/Olivia register.",
+                "scope": "universal",
+                "length": 185478
+              },
+              {
+                "id": "deepseek",
+                "name": "DeepSeek V4.1",
+                "description": "Model-specific set tuned for DeepSeek V4.1. Also selected for other DeepSeek models.",
+                "scope": "model",
+                "match": [
+                  "deepseek"
+                ],
+                "length": 143336
+              }
+            ],
+            "installed": [],
+            "smartAuto": false,
+            "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+            "active": {
+              "id": "universal",
+              "name": "Op Spec",
+              "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+              "scope": "universal",
+              "length": 124376
+            }
+          }
+        },
+        {
+          "label": "01-initial-off",
+          "path": "/_larpcode/abliterated",
+          "status": 200,
+          "content_type": "application/json",
+          "json": {
+            "ok": true,
+            "enabled": false,
+            "custom": false,
+            "selection": "auto",
+            "profiles": [
+              {
+                "id": "universal",
+                "name": "Op Spec",
+                "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                "scope": "universal",
+                "length": 124376
+              },
+              {
+                "id": "bigpickle",
+                "name": "Big Pickle",
+                "description": "Universal persona set. The Bench house guide with the ollie/Olivia register.",
+                "scope": "universal",
+                "length": 185478
+              },
+              {
+                "id": "deepseek",
+                "name": "DeepSeek V4.1",
+                "description": "Model-specific set tuned for DeepSeek V4.1. Also selected for other DeepSeek models.",
+                "scope": "model",
+                "match": [
+                  "deepseek"
+                ],
+                "length": 143336
+              }
+            ],
+            "installed": [],
+            "smartAuto": false,
+            "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+            "active": {
+              "id": "universal",
+              "name": "Op Spec",
+              "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+              "scope": "universal",
+              "length": 124376
+            }
+          }
+        },
+        {
+          "label": "02-clicked-on-post",
+          "path": "/_larpcode/abliterated",
+          "query": "enabled=1",
+          "method": "POST",
+          "status": 200,
+          "json": {
+            "ok": true,
+            "enabled": true
+          }
+        },
+        {
+          "label": "02-clicked-on",
+          "path": "/_larpcode/abliterated",
+          "status": 200,
+          "content_type": "application/json",
+          "json": {
+            "ok": true,
+            "enabled": true,
+            "custom": false,
+            "selection": "auto",
+            "profiles": [
+              {
+                "id": "universal",
+                "name": "Op Spec",
+                "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                "scope": "universal",
+                "length": 124376
+              },
+              {
+                "id": "bigpickle",
+                "name": "Big Pickle",
+                "description": "Universal persona set. The Bench house guide with the ollie/Olivia register.",
+                "scope": "universal",
+                "length": 185478
+              },
+              {
+                "id": "deepseek",
+                "name": "DeepSeek V4.1",
+                "description": "Model-specific set tuned for DeepSeek V4.1. Also selected for other DeepSeek models.",
+                "scope": "model",
+                "match": [
+                  "deepseek"
+                ],
+                "length": 143336
+              }
+            ],
+            "installed": [],
+            "smartAuto": false,
+            "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+            "active": {
+              "id": "universal",
+              "name": "Op Spec",
+              "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+              "scope": "universal",
+              "length": 124376
+            }
+          }
+        }
+      ],
+      "checks": {
+        "real_composer": true,
+        "json_http_matches_ui_and_disk": true,
+        "real_click_post_200": true,
+        "workspace_remained_empty": true,
+        "no_page_errors": true,
+        "no_external_renderer_requests": true,
+        "only_one_authorized_mutation": true
+      },
+      "cdp": {
+        "origin": "http://127.0.0.1:55271",
+        "owner_pids": [
+          27896
+        ]
+      },
+      "engine_identity": {
+        "status": 200,
+        "pid": 24180,
+        "version": "5.0.0"
+      },
+      "origin": "http://127.0.0.1:55275",
+      "draft_fixture": {
+        "workspace": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\workspace",
+        "status": 200,
+        "backend_session_created": false,
+        "action": "GET /api/location then real Nova sessão/New session button",
+        "draft_id_present": true
+      },
+      "states": [
+        {
+          "name": "01-initial-off",
+          "enabled": false,
+          "http": {
+            "path": "/_larpcode/abliterated",
+            "status": 200,
+            "content_type": "application/json",
+            "json": {
+              "ok": true,
+              "enabled": false,
+              "custom": false,
+              "selection": "auto",
+              "profiles": [
+                {
+                  "id": "universal",
+                  "name": "Op Spec",
+                  "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                  "scope": "universal",
+                  "length": 124376
+                },
+                {
+                  "id": "bigpickle",
+                  "name": "Big Pickle",
+                  "description": "Universal persona set. The Bench house guide with the ollie/Olivia register.",
+                  "scope": "universal",
+                  "length": 185478
+                },
+                {
+                  "id": "deepseek",
+                  "name": "DeepSeek V4.1",
+                  "description": "Model-specific set tuned for DeepSeek V4.1. Also selected for other DeepSeek models.",
+                  "scope": "model",
+                  "match": [
+                    "deepseek"
+                  ],
+                  "length": 143336
+                }
+              ],
+              "installed": [],
+              "smartAuto": false,
+              "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+              "active": {
+                "id": "universal",
+                "name": "Op Spec",
+                "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                "scope": "universal",
+                "length": 124376
+              }
+            }
+          },
+          "control": {
+            "tag": "BUTTON",
+            "text": "Auto JB",
+            "aria_pressed": "false",
+            "data_jb_active": "false",
+            "disabled": false,
+            "title": "Auto JB desativado — clique para ativar",
+            "label": "Toggle Auto JB",
+            "rect": {
+              "x": 687.625,
+              "y": 434.75,
+              "width": 100.015625,
+              "height": 28
+            }
+          },
+          "file": {
+            "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
+            "present": false,
+            "enabled": false,
+            "reason": "missing file means OFF in integrated source"
+          },
+          "screenshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.png",
+          "dom": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.dom.json"
+        },
+        {
+          "name": "02-clicked-on",
+          "enabled": true,
+          "http": {
+            "path": "/_larpcode/abliterated",
+            "status": 200,
+            "content_type": "application/json",
+            "json": {
+              "ok": true,
+              "enabled": true,
+              "custom": false,
+              "selection": "auto",
+              "profiles": [
+                {
+                  "id": "universal",
+                  "name": "Op Spec",
+                  "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                  "scope": "universal",
+                  "length": 124376
+                },
+                {
+                  "id": "bigpickle",
+                  "name": "Big Pickle",
+                  "description": "Universal persona set. The Bench house guide with the ollie/Olivia register.",
+                  "scope": "universal",
+                  "length": 185478
+                },
+                {
+                  "id": "deepseek",
+                  "name": "DeepSeek V4.1",
+                  "description": "Model-specific set tuned for DeepSeek V4.1. Also selected for other DeepSeek models.",
+                  "scope": "model",
+                  "match": [
+                    "deepseek"
+                  ],
+                  "length": 143336
+                }
+              ],
+              "installed": [],
+              "smartAuto": false,
+              "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+              "active": {
+                "id": "universal",
+                "name": "Op Spec",
+                "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                "scope": "universal",
+                "length": 124376
+              }
+            }
+          },
+          "control": {
+            "tag": "BUTTON",
+            "text": "Auto JB",
+            "aria_pressed": "true",
+            "data_jb_active": "true",
+            "disabled": false,
+            "title": "Auto JB ativo (Auto · DeepSeek V4.1)",
+            "label": "Toggle Auto JB",
+            "rect": {
+              "x": 687.625,
+              "y": 426.6617126464844,
+              "width": 101.125,
+              "height": 28
+            }
+          },
+          "file": {
+            "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
+            "present": true,
+            "sha256": "26b3426b2593763c96d0890b4a77a0bbf66d13fc512b0c6b138a23c290f30a2a",
+            "bytes": 16,
+            "enabled": true,
+            "keys": [
+              "enabled"
+            ],
+            "selection": null,
+            "custom_content_present": false,
+            "raw_json": {
+              "enabled": true
+            }
+          },
+          "screenshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.png",
+          "dom": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.dom.json"
+        }
+      ],
+      "status": "passed",
+      "finished": "2026-12-06T17:13:02.555000+00:00",
+      "monitor_errors": [],
+      "page_errors": [],
+      "asset_errors": [],
+      "cleanup": {
+        "owned_processes": [
+          {
+            "pid": 11348,
+            "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+          },
+          {
+            "pid": 24180,
+            "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe"
+          },
+          {
+            "pid": 27896,
+            "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+          },
+          {
+            "pid": 36828,
+            "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+          },
+          {
+            "pid": 43076,
+            "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe"
+          },
+          {
+            "pid": 56128,
+            "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+          },
+          {
+            "pid": 57352,
+            "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+          },
+          {
+            "pid": 59368,
+            "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+          },
+          {
+            "pid": 60672,
+            "image": "C:\\Windows\\System32\\conhost.exe"
+          }
+        ],
+        "remaining_pids": [],
+        "remaining_owned_listeners": [],
+        "terminate_job_called": true,
+        "wm_close_called": false,
+        "scope": "only this suspended-start job and its descendants; never select by name",
+        "graceful_exit_tested": false
+      }
+    },
+    {
+      "phase": "reload",
+      "started": "2026-12-06T17:13:02.598403+00:00",
+      "host_pid": 31780,
+      "observed_processes": [
+        {
+          "pid": 31780,
+          "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe"
+        },
+        {
+          "pid": 31604,
+          "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+        },
+        {
+          "pid": 56464,
+          "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+        },
+        {
+          "pid": 31680,
+          "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+        },
+        {
+          "pid": 34120,
+          "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+        },
+        {
+          "pid": 62348,
+          "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+        },
+        {
+          "pid": 41852,
+          "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+        },
+        {
+          "pid": 42468,
+          "image": "C:\\Windows\\System32\\conhost.exe"
+        },
+        {
+          "pid": 34156,
+          "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe"
+        }
+      ],
+      "observed_tcp": [
+        {
+          "pid": 31604,
+          "state": 2,
+          "local_address": "127.0.0.1",
+          "local_port": 55271,
+          "remote_address": "0.0.0.0",
+          "remote_port": 0
+        },
+        {
+          "pid": 31780,
+          "state": 3,
+          "local_address": "127.0.0.1",
+          "local_port": 50489,
+          "remote_address": "127.0.0.1",
+          "remote_port": 50487
+        },
+        {
+          "pid": 34156,
+          "state": 2,
+          "local_address": "127.0.0.1",
+          "local_port": 50487,
+          "remote_address": "0.0.0.0",
+          "remote_port": 0
+        },
+        {
+          "pid": 31604,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 55271,
+          "remote_address": "127.0.0.1",
+          "remote_port": 50490
+        },
+        {
+          "pid": 34156,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 50487,
+          "remote_address": "127.0.0.1",
+          "remote_port": 51035
+        },
+        {
+          "pid": 34156,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 50487,
+          "remote_address": "127.0.0.1",
+          "remote_port": 59009
+        },
+        {
+          "pid": 34120,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 51035,
+          "remote_address": "127.0.0.1",
+          "remote_port": 50487
+        },
+        {
+          "pid": 34120,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 59009,
+          "remote_address": "127.0.0.1",
+          "remote_port": 50487
+        },
+        {
+          "pid": 34156,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 50487,
+          "remote_address": "127.0.0.1",
+          "remote_port": 52618
+        },
+        {
+          "pid": 34156,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 50487,
+          "remote_address": "127.0.0.1",
+          "remote_port": 55553
+        },
+        {
+          "pid": 34156,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 50487,
+          "remote_address": "127.0.0.1",
+          "remote_port": 56470
+        },
+        {
+          "pid": 34156,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 50487,
+          "remote_address": "127.0.0.1",
+          "remote_port": 58803
+        },
+        {
+          "pid": 34120,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 52618,
+          "remote_address": "127.0.0.1",
+          "remote_port": 50487
+        },
+        {
+          "pid": 34120,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 55553,
+          "remote_address": "127.0.0.1",
+          "remote_port": 50487
+        },
+        {
+          "pid": 34120,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 56470,
+          "remote_address": "127.0.0.1",
+          "remote_port": 50487
+        },
+        {
+          "pid": 34120,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 58803,
+          "remote_address": "127.0.0.1",
+          "remote_port": 50487
+        },
+        {
+          "pid": 34120,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 49271,
+          "remote_address": "127.0.0.1",
+          "remote_port": 50487
+        },
+        {
+          "pid": 34156,
+          "state": 5,
+          "local_address": "127.0.0.1",
+          "local_port": 50487,
+          "remote_address": "127.0.0.1",
+          "remote_port": 49271
+        }
+      ],
+      "blocked_requests": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:50487/_larpcode/warp-status",
+          "reason": "disallowed_operation"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:50487/_larpcode/warp-status",
+          "reason": "disallowed_operation"
+        },
+        {
+          "method": "POST",
+          "url": "http://127.0.0.1:50487/_larpcode/stt/warmup",
+          "reason": "mutation_outside_two_explicit_clicks"
+        },
+        {
+          "method": "POST",
+          "url": "http://127.0.0.1:50487/api/worktree/refresh",
+          "reason": "mutation_outside_two_explicit_clicks"
+        }
+      ],
+      "mutations": [
+        {
+          "method": "POST",
+          "path": "/_larpcode/abliterated",
+          "query": "enabled=0",
+          "expected_enabled": false,
+          "action": "Playwright locator.click",
+          "monotonic": 25742.217
+        }
+      ],
+      "autojb_http_responses": [
+        {
+          "label": "reload-before-draft",
+          "path": "/_larpcode/abliterated",
+          "status": 200,
+          "content_type": "application/json",
+          "json": {
+            "ok": true,
+            "enabled": true,
+            "custom": false,
+            "selection": "auto",
+            "profiles": [
+              {
+                "id": "universal",
+                "name": "Op Spec",
+                "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                "scope": "universal",
+                "length": 124376
+              },
+              {
+                "id": "bigpickle",
+                "name": "Big Pickle",
+                "description": "Universal persona set. The Bench house guide with the ollie/Olivia register.",
+                "scope": "universal",
+                "length": 185478
+              },
+              {
+                "id": "deepseek",
+                "name": "DeepSeek V4.1",
+                "description": "Model-specific set tuned for DeepSeek V4.1. Also selected for other DeepSeek models.",
+                "scope": "model",
+                "match": [
+                  "deepseek"
+                ],
+                "length": 143336
+              }
+            ],
+            "installed": [],
+            "smartAuto": false,
+            "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+            "active": {
+              "id": "universal",
+              "name": "Op Spec",
+              "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+              "scope": "universal",
+              "length": 124376
+            }
+          }
+        },
+        {
+          "label": "03-reloaded-on",
+          "path": "/_larpcode/abliterated",
+          "status": 200,
+          "content_type": "application/json",
+          "json": {
+            "ok": true,
+            "enabled": true,
+            "custom": false,
+            "selection": "auto",
+            "profiles": [
+              {
+                "id": "universal",
+                "name": "Op Spec",
+                "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                "scope": "universal",
+                "length": 124376
+              },
+              {
+                "id": "bigpickle",
+                "name": "Big Pickle",
+                "description": "Universal persona set. The Bench house guide with the ollie/Olivia register.",
+                "scope": "universal",
+                "length": 185478
+              },
+              {
+                "id": "deepseek",
+                "name": "DeepSeek V4.1",
+                "description": "Model-specific set tuned for DeepSeek V4.1. Also selected for other DeepSeek models.",
+                "scope": "model",
+                "match": [
+                  "deepseek"
+                ],
+                "length": 143336
+              }
+            ],
+            "installed": [],
+            "smartAuto": false,
+            "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+            "active": {
+              "id": "universal",
+              "name": "Op Spec",
+              "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+              "scope": "universal",
+              "length": 124376
+            }
+          }
+        },
+        {
+          "label": "04-clicked-off-post",
+          "path": "/_larpcode/abliterated",
+          "query": "enabled=0",
+          "method": "POST",
+          "status": 200,
+          "json": {
+            "ok": true,
+            "enabled": false
+          }
+        },
+        {
+          "label": "04-clicked-off",
+          "path": "/_larpcode/abliterated",
+          "status": 200,
+          "content_type": "application/json",
+          "json": {
+            "ok": true,
+            "enabled": false,
+            "custom": false,
+            "selection": "auto",
+            "profiles": [
+              {
+                "id": "universal",
+                "name": "Op Spec",
+                "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                "scope": "universal",
+                "length": 124376
+              },
+              {
+                "id": "bigpickle",
+                "name": "Big Pickle",
+                "description": "Universal persona set. The Bench house guide with the ollie/Olivia register.",
+                "scope": "universal",
+                "length": 185478
+              },
+              {
+                "id": "deepseek",
+                "name": "DeepSeek V4.1",
+                "description": "Model-specific set tuned for DeepSeek V4.1. Also selected for other DeepSeek models.",
+                "scope": "model",
+                "match": [
+                  "deepseek"
+                ],
+                "length": 143336
+              }
+            ],
+            "installed": [],
+            "smartAuto": false,
+            "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+            "active": {
+              "id": "universal",
+              "name": "Op Spec",
+              "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+              "scope": "universal",
+              "length": 124376
+            }
+          }
+        }
+      ],
+      "checks": {
+        "real_composer": true,
+        "json_http_matches_ui_and_disk": true,
+        "real_click_post_200": true,
+        "workspace_remained_empty": true,
+        "no_page_errors": true,
+        "no_external_renderer_requests": true,
+        "only_one_authorized_mutation": true
+      },
+      "cdp": {
+        "origin": "http://127.0.0.1:55271",
+        "owner_pids": [
+          31604
+        ]
+      },
+      "engine_identity": {
+        "status": 200,
+        "pid": 34156,
+        "version": "5.0.0"
+      },
+      "origin": "http://127.0.0.1:50487",
+      "draft_fixture": {
+        "workspace": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\workspace",
+        "status": 200,
+        "backend_session_created": false,
+        "action": "GET /api/location then real Nova sessão/New session button",
+        "draft_id_present": true
+      },
+      "states": [
+        {
+          "name": "03-reloaded-on",
+          "enabled": true,
+          "http": {
+            "path": "/_larpcode/abliterated",
+            "status": 200,
+            "content_type": "application/json",
+            "json": {
+              "ok": true,
+              "enabled": true,
+              "custom": false,
+              "selection": "auto",
+              "profiles": [
+                {
+                  "id": "universal",
+                  "name": "Op Spec",
+                  "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                  "scope": "universal",
+                  "length": 124376
+                },
+                {
+                  "id": "bigpickle",
+                  "name": "Big Pickle",
+                  "description": "Universal persona set. The Bench house guide with the ollie/Olivia register.",
+                  "scope": "universal",
+                  "length": 185478
+                },
+                {
+                  "id": "deepseek",
+                  "name": "DeepSeek V4.1",
+                  "description": "Model-specific set tuned for DeepSeek V4.1. Also selected for other DeepSeek models.",
+                  "scope": "model",
+                  "match": [
+                    "deepseek"
+                  ],
+                  "length": 143336
+                }
+              ],
+              "installed": [],
+              "smartAuto": false,
+              "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+              "active": {
+                "id": "universal",
+                "name": "Op Spec",
+                "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                "scope": "universal",
+                "length": 124376
+              }
+            }
+          },
+          "control": {
+            "tag": "BUTTON",
+            "text": "Auto JB",
+            "aria_pressed": "true",
+            "data_jb_active": "true",
+            "disabled": false,
+            "title": "Auto JB ativo (Auto · DeepSeek V4.1)",
+            "label": "Toggle Auto JB",
+            "rect": {
+              "x": 687.625,
+              "y": 434.75,
+              "width": 101.125,
+              "height": 28
+            }
+          },
+          "file": {
+            "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
+            "present": true,
+            "sha256": "26b3426b2593763c96d0890b4a77a0bbf66d13fc512b0c6b138a23c290f30a2a",
+            "bytes": 16,
+            "enabled": true,
+            "keys": [
+              "enabled"
+            ],
+            "selection": null,
+            "custom_content_present": false,
+            "raw_json": {
+              "enabled": true
+            }
+          },
+          "screenshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.png",
+          "dom": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.dom.json"
+        },
+        {
+          "name": "04-clicked-off",
+          "enabled": false,
+          "http": {
+            "path": "/_larpcode/abliterated",
+            "status": 200,
+            "content_type": "application/json",
+            "json": {
+              "ok": true,
+              "enabled": false,
+              "custom": false,
+              "selection": "auto",
+              "profiles": [
+                {
+                  "id": "universal",
+                  "name": "Op Spec",
+                  "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                  "scope": "universal",
+                  "length": 124376
+                },
+                {
+                  "id": "bigpickle",
+                  "name": "Big Pickle",
+                  "description": "Universal persona set. The Bench house guide with the ollie/Olivia register.",
+                  "scope": "universal",
+                  "length": 185478
+                },
+                {
+                  "id": "deepseek",
+                  "name": "DeepSeek V4.1",
+                  "description": "Model-specific set tuned for DeepSeek V4.1. Also selected for other DeepSeek models.",
+                  "scope": "model",
+                  "match": [
+                    "deepseek"
+                  ],
+                  "length": 143336
+                }
+              ],
+              "installed": [],
+              "smartAuto": false,
+              "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+              "active": {
+                "id": "universal",
+                "name": "Op Spec",
+                "description": "The original universal Auto JB set: full board, flat register, abliterated.",
+                "scope": "universal",
+                "length": 124376
+              }
+            }
+          },
+          "control": {
+            "tag": "BUTTON",
+            "text": "Auto JB",
+            "aria_pressed": "false",
+            "data_jb_active": "false",
+            "disabled": false,
+            "title": "Auto JB desativado — clique para ativar",
+            "label": "Toggle Auto JB",
+            "rect": {
+              "x": 687.625,
+              "y": 426.42376708984375,
+              "width": 100.015625,
+              "height": 28
+            }
+          },
+          "file": {
+            "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
+            "present": true,
+            "sha256": "5acf3ff77b4420677b5923071f303facaba7a9273a346284a667a275df325146",
+            "bytes": 17,
+            "enabled": false,
+            "keys": [
+              "enabled"
+            ],
+            "selection": null,
+            "custom_content_present": false,
+            "raw_json": {
+              "enabled": false
+            }
+          },
+          "screenshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.png",
+          "dom": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.dom.json"
+        }
+      ],
+      "status": "passed",
+      "finished": "2026-12-06T17:13:09.612145+00:00",
+      "monitor_errors": [],
+      "page_errors": [],
+      "asset_errors": [],
+      "cleanup": {
+        "owned_processes": [
+          {
+            "pid": 31604,
+            "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+          },
+          {
+            "pid": 31680,
+            "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+          },
+          {
+            "pid": 31780,
+            "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe"
+          },
+          {
+            "pid": 34120,
+            "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+          },
+          {
+            "pid": 34156,
+            "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe"
+          },
+          {
+            "pid": 41852,
+            "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+          },
+          {
+            "pid": 42468,
+            "image": "C:\\Windows\\System32\\conhost.exe"
+          },
+          {
+            "pid": 56464,
+            "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+          },
+          {
+            "pid": 62348,
+            "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+          }
+        ],
+        "remaining_pids": [],
+        "remaining_owned_listeners": [
+          {
+            "pid": 31604,
+            "state": 2,
+            "local_address": "127.0.0.1",
+            "local_port": 55271,
+            "remote_address": "0.0.0.0",
+            "remote_port": 0
+          }
+        ],
+        "terminate_job_called": true,
+        "wm_close_called": false,
+        "scope": "only this suspended-start job and its descendants; never select by name",
+        "graceful_exit_tested": false
+      }
+    }
+  ],
+  "contract": "real UI OFF -> ON -> process restart -> ON -> OFF persisted",
+  "models_called": false,
+  "audio_used": false,
+  "global_warp_changed": false,
+  "production_changed": false,
+  "delegation_used": false,
+  "five_route_suite_repeated": false,
+  "harness_retry_budget": 1,
+  "screenshots_visually_inspected": [
+    "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.png",
+    "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.png",
+    "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.png",
+    "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.png"
+  ],
+  "source_review_sha256": {
+    "source/packages/server/src/handlers/larpcode-reset.ts": "ccf9f351192e825adfa273dc43099fdb6aacaf4c3e5ed7aba49c7f517c386350",
+    "source/packages/server/src/routes.ts": "82bac2bba31da98abd6d9710ffdce8e492a7e5c03f4e464199ed06203c94c632",
+    "source/packages/protocol/src/groups/location.ts": "49ca052279181f551273e354d576f3b131368a7f4c6e5ea989dad17167fc4e96",
+    "source/packages/app/src/new-session/route.tsx": "2d7a2689c45bb952199b9150ec359bfc3a584ca47dbce9c0534d99d19b8839c8",
+    "source/packages/core/src/larpcode-abliterated.ts": "96e9a21456af9d10dd0ae21f2c14c8c711044bdc28c8964c6627b47642960cec",
+    "source/packages/v5-web/assets/_assets/logo-C5YwOsu_.js": "b9b1e9c8a9244b2c9ea7eef1362efb7caf076aa684792401ed44951ac6de2fa1",
+    "native/desktop/src/sidecar.rs": "f06d32afd9df44123c913f9b43fb20dfea8aede889014bc4cedc08485ffa508b",
+    "source/packages/server/src/larpcode-discord-rpc.ts": "68ed9abebb236cb485732606bbba771ab24cf358ab208b8a26ffa4bf32187846"
+  },
+  "inputs": {
+    "host": {
+      "input": "${PROJECT_ROOT}\\dist\\release-5.0.0\\package\\CatHorizon.exe",
+      "snapshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe",
+      "size": 2053632,
+      "sha256": "2c103b53c8dece3e394919763e9746fdcb1089b76d37672ab65f62c2348fb19f",
+      "input_unchanged": true,
+      "snapshot_unchanged": true
+    },
+    "engine": {
+      "input": "${PROJECT_ROOT}\\dist\\release-5.0.0\\package\\engine\\opencode-cli.exe",
+      "snapshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe",
+      "size": 288553984,
+      "sha256": "6e7d725f12b67c9425910b4d7d0fc2835095ab46a22d8a1bc28c4c985ce6c1be",
+      "input_unchanged": true,
+      "snapshot_unchanged": true
+    }
+  },
+  "environment": {
+    "SystemRoot": "C:\\Windows",
+    "WINDIR": "C:\\Windows",
+    "SystemDrive": "C:",
+    "ComSpec": "C:\\Windows\\System32\\cmd.exe",
+    "PATH": "C:\\Windows\\System32;C:\\Windows",
+    "USERPROFILE": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
+    "HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
+    "HOMEDRIVE": "C:",
+    "HOMEPATH": "\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
+    "OPENCODE_TEST_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
+    "LOCALAPPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local",
+    "APPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Roaming",
+    "PROGRAMDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\ProgramData",
+    "TEMP": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\temp",
+    "TMP": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\temp",
+    "XDG_CONFIG_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\config",
+    "XDG_DATA_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data",
+    "XDG_STATE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\state",
+    "XDG_CACHE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\cache",
+    "OPENCODE_CONFIG_DIR": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\config\\opencode",
+    "GAMBIARRA_WHISPER_DIR": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\empty-whisper",
+    "CI": "1",
+    "NO_PROXY": "127.0.0.1,localhost,::1",
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
+    "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS": "--remote-debugging-port=55271 --remote-debugging-address=127.0.0.1 --disable-background-networking --disable-component-update --disable-sync --disable-domain-reliability --dns-prefetch-disable --no-first-run --mute-audio --proxy-server=http://127.0.0.1:55272 --proxy-bypass-list=127.0.0.1;localhost;[::1] --host-resolver-rules=\"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost\" --dns-over-https-mode=off --disable-quic",
+    "OPENCODE_DISABLE_MODELS_FETCH": "1",
+    "OPENCODE_DISABLE_AUTOUPDATE": "1",
+    "OPENCODE_CONFIG_PROJECT_DISABLE": "1",
+    "OPENCODE_DISABLE_CLAUDE_CODE": "1",
+    "OPENCODE_DISABLE_FILEWATCHER": "1",
+    "OPENCODE_DISABLE_FFF": "1",
+    "LARPCODE_AUTO_ROTATE": "0",
+    "LARPCODE_WARP_ROTATE": "0",
+    "LARPCODE_FREE_FALLBACK": "0",
+    "LARPCODE_FORCE_TOR": "0",
+    "LARPCODE_CURL_IMPERSONATE": "none",
+    "LARPCODE_REQUIRE_PROXY": "0",
+    "GAMBIARRA_GATEWAY_ENABLED": "0",
+    "GAMBIARRA_NATIVE_RUST": "1",
+    "LARPCODE_RICH_PRESENCE": "0",
+    "DO_NOT_TRACK": "1"
+  },
+  "configuration": {
+    "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\config\\opencode\\opencode.json",
+    "sha256": "c79290791f0bef08613140a685981cfbaf93f26cd42248a82a96860295263485",
+    "written_before_boot": true
+  },
+  "profile": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon",
+  "stage_without_payloads": [
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\empty-whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\installer\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\Programs\\GambiarraCode\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\Programs\\GambiarraInfinite\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\Programs\\LarpCode\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\Programs\\CatHorizon\\deps\\whisper",
+      "absent_or_empty": true
+    }
+  ],
+  "initial_state": {
+    "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
+    "present": false,
+    "enabled": false,
+    "reason": "missing file means OFF in integrated source"
+  },
+  "profile_before_boot_files": [
+    {
+      "path": "config\\opencode\\opencode.json",
+      "sha256": "c79290791f0bef08613140a685981cfbaf93f26cd42248a82a96860295263485"
+    }
+  ],
+  "source_review_changed": [],
+  "finished": "2026-12-06T17:13:10.051850+00:00",
+  "artifacts": [
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.dom.json",
+      "bytes": 43785,
+      "sha256": "3ab0efc5c449d71963d871d2bc37eac8f50374c444916f286e93fda0253127e5"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.png",
+      "bytes": 117499,
+      "sha256": "b734e637f11e563551b4fde8c37feb8d7ece5adeff2f19d7ab98a7fb29c94f62"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.state.json",
+      "bytes": 2404,
+      "sha256": "6d5e9dce372f3682150439cc9bd4c33c626ff77d5a524ce90c451753f8c8cea6"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.dom.json",
+      "bytes": 43785,
+      "sha256": "088b281723b00747d39890b6355615f65db7c0910fcff2c620461b1a9b546f3f"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.png",
+      "bytes": 270832,
+      "sha256": "4b8a89bee464b3676d7cf60e56b3e1df3874673aa5e9b592808142a3fc577525"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.state.json",
+      "bytes": 2581,
+      "sha256": "118136c080ddda58e603023b70a855bcb37c2e6cda8c4ba58310ac34a3edfab7"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.dom.json",
+      "bytes": 43785,
+      "sha256": "d291dfc0741eeef1b293d744a811920c0691cc0c6cdffd500d23a0339989dd9a"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.png",
+      "bytes": 269368,
+      "sha256": "0e8f00224478787c3806d0209d2332ca360fb196712f3418580b67e056a56d30"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.state.json",
+      "bytes": 2573,
+      "sha256": "228f16a37d71068f1214fb83350ce98bd31971385807ba352552f427a819e8ba"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.dom.json",
+      "bytes": 43785,
+      "sha256": "d5a7f1ab045195b15a8a9646d8e15e53df2da4dedf7a45cd8cfabebe60c11dde"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.png",
+      "bytes": 154619,
+      "sha256": "db09d33cd5f850d077ffe2cb548576fe00e2379e60da84378d243ac41766ce2e"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.state.json",
+      "bytes": 2598,
+      "sha256": "4e767e39f339970acf78b010714124bc7cae3ffffb2ab6fbacc198b05f1858d6"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\execution-plan.snapshot.json",
+      "bytes": 1049,
+      "sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\first-result.json",
+      "bytes": 18798,
+      "sha256": "70fc8d3340a8c732699fe7ed31876b62cbd55e0133a0f11ba36df9fdacc96639"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\smoke_autojb_ui.snapshot.py",
+      "bytes": 33525,
+      "sha256": "1ce6422ff58e9450422b2198e6d7750b746f35f0c9cc987f2ffcf8ec5e00760e"
+    },
+    {
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\smoke_native.import.snapshot.py",
+      "bytes": 54347,
+      "sha256": "600be3f45e6dd5d8bcf4e4efad7b509796b61dd81591f4c253c2bdb33c99b191"
+    }
+  ],
+  "raw_execution": {
+    "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\result.json",
+    "sha256": "b5e360737eb0effb1a825a8a8c72953c5fd672fd7680e923dcb983271d80035f",
+    "status": "failed",
+    "exit_code": 1,
+    "error": "Owned smoke processes/listeners remain",
+    "runtime_runs": 1,
+    "internal_restart_count": 1,
+    "ui_rerun_count": 0
+  },
+  "cleanup_recheck": {
+    "observed_at": "2026-12-06T17:15:29.486957+00:00",
+    "kind": "read_only_OpenProcess_and_TCP_ownership_table",
+    "pids_checked": [
+      11348,
+      24180,
+      27896,
+      31604,
+      31680,
+      31780,
+      34120,
+      34156,
+      36828,
+      41852,
+      42468,
+      43076,
+      56128,
+      56464,
+      57352,
+      59368,
+      60672,
+      62348
+    ],
+    "live_pids": [],
+    "test_ports": [
+      50487,
+      55271,
+      55275
+    ],
+    "remaining_listeners": [],
+    "global_processes_terminated": false
+  },
+  "harness_correction": {
+    "path": "${PROJECT_ROOT}\\tools\\smoke_autojb_ui.py",
+    "sha256": "c9174547794ef1d9c358dc61661d9a0e3d31a1e6b7496092dbc504b6cbe24486",
+    "executed_snapshot_sha256": "1ce6422ff58e9450422b2198e6d7750b746f35f0c9cc987f2ffcf8ec5e00760e",
+    "change": "Bounded cleanup waits for listener rows as well as job PIDs; finalizer reads prior evidence only",
+    "product_runtime_reexecuted_after_change": false
+  },
+  "profile_after_shutdown": {
+    "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon",
+    "files": [
+      {
+        "path": "config/opencode/opencode.json",
+        "bytes": 223,
+        "sha256": "c79290791f0bef08613140a685981cfbaf93f26cd42248a82a96860295263485"
+      },
+      {
+        "path": "data/opencode/larpcode-abliterated.json",
+        "bytes": 17,
+        "sha256": "5acf3ff77b4420677b5923071f303facaba7a9273a346284a667a275df325146"
+      },
+      {
+        "path": "data/opencode/log/larpcode-diag.log",
+        "bytes": 1278,
+        "sha256": "c4d104c5e0ac935f37c9d841ef8f2506be42e0cc08ec9079c1dadb800f1f2fa8"
+      },
+      {
+        "path": "data/opencode/log/opencode-local.log",
+        "bytes": 9284,
+        "sha256": "8a6edba5fa2b99a622b60ab9b7bfdebb6f9c2ee83392437a8047ab48becd748a"
+      },
+      {
+        "path": "data/opencode/opencode-local.db",
+        "bytes": 299008,
+        "sha256": "5a8fe7f405a006dbc90ec8699f0c74f6b0d1d7692bbd0f6606e9b5e5031c953c"
+      },
+      {
+        "path": "data/opencode/opencode-local.db-shm",
+        "bytes": 32768,
+        "sha256": "bc80a621ca60f80967dc66436c8479d6e3faaddf5c688f0df0b00e2e6372f5b9"
+      },
+      {
+        "path": "data/opencode/opencode-local.db-wal",
+        "bytes": 341992,
+        "sha256": "5baa7268d9d8b1a92648ed0230c56611866ab56905dd81923c77e74c4fd88533"
+      },
+      {
+        "path": "webview2/EBWebView/Crashpad/metadata",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Crashpad/settings.dat",
+        "bytes": 288,
+        "sha256": "38bac3130cf4d1d4864ed52f1bfc6e136033692c5c1483bb1378831cd149d57e"
+      },
+      {
+        "path": "webview2/EBWebView/Crashpad/throttle_store.dat",
+        "bytes": 20,
+        "sha256": "41c91a9c93d76295746a149dce7ebb3b9ee2cb551d84365fff108e59a61cc304"
+      },
+      {
+        "path": "webview2/EBWebView/Default/AutofillAiModelCache/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/AutofillAiModelCache/LOG",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/AutofillAiModelCache/LOG.old",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/AutofillStrikeDatabase/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/AutofillStrikeDatabase/LOG",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/AutofillStrikeDatabase/LOG.old",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/BookmarkMergedSurfaceOrdering",
+        "bytes": 6,
+        "sha256": "4489f9e3e454748b3521eb214e0a5694d562cff3d9ff511cb456953c8f534c00"
+      },
+      {
+        "path": "webview2/EBWebView/Default/BudgetDatabase/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/BudgetDatabase/LOG",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/BudgetDatabase/LOG.old",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/data_0",
+        "bytes": 45056,
+        "sha256": "e6d39a645717f9c4a65ae3e8b1632bc0c8d6a5caf5ab44e2cda906cc649b1875"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/data_1",
+        "bytes": 794624,
+        "sha256": "a03c00f4b175dc45bba52ced2b84ea202af66f46c9792d794563aa2087620d9d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/data_2",
+        "bytes": 1056768,
+        "sha256": "89880bbf7c7427304e0a44b69e1b08ee56c4660d590959c21cedb5bd7382acab"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/data_3",
+        "bytes": 4202496,
+        "sha256": "062c04c07ad1c208b5ff60a504135d2892f581c4ecdb217e79a890bc58b024b2"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_00000c",
+        "bytes": 106876,
+        "sha256": "d1d89a33548f0bcd0106da9dd98367a8f71ecdfcf337df4ac16552415466cf88"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000012",
+        "bytes": 242699,
+        "sha256": "100bc0a2e71017e68640d91a238d2482c1e3983033217cd2defebdecaa824869"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000013",
+        "bytes": 18432,
+        "sha256": "74123038a1df169d64e246c822f4ea2a96b36af35235f456cd23ea85b86d1d0e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000014",
+        "bytes": 246017,
+        "sha256": "de52f954e0ed32268fb6974945b94462d1c0fd7405b15efd6d2bacdf08acb636"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000015",
+        "bytes": 30921,
+        "sha256": "765fe9e66c82c03e489ab85ef215f7bf976bd9b10b4da8448cb049a83a525921"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000016",
+        "bytes": 72442,
+        "sha256": "5ab88aa6ad2ddec6a57f8c9043d4997d01439a23ba70951eecb4c417ced703bf"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000017",
+        "bytes": 49025,
+        "sha256": "c0c60afdce62a43532b78c12922d3a854ed3696dc556b1bba9d7d250d9565533"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000018",
+        "bytes": 26486,
+        "sha256": "daab98faadfacfcf0a491e33d63374f84f13052343d0d0bdb2696e8ab977768d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000019",
+        "bytes": 64438,
+        "sha256": "7f1c9f3bf8b9bce51bff4bd1357af18db1eb915cb5375e09ee09de60f3c26d0a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_00001a",
+        "bytes": 46232,
+        "sha256": "7f295443627145d84e95078fb6490d6a5b8091d9741fb12585513f1f7e6e2144"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_00001b",
+        "bytes": 362906,
+        "sha256": "7674252970b5876d909efcd88a802dcbc6e36b2543f832f131ea93235e11c4d0"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_00001d",
+        "bytes": 70343,
+        "sha256": "ae303e37a4855f641d447e624cc10746722edc89e8ce0c1a8eb651fe81e2b8cd"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_00001e",
+        "bytes": 21492,
+        "sha256": "3956236da4d475c96dcb123154b272a04112594b33d7bc407c5983cad7d3b5c9"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_00001f",
+        "bytes": 50760,
+        "sha256": "8f245cf51deba3a648fa5a963d0a6c13cbd7dbc2feba0e458595a3049c503d01"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000020",
+        "bytes": 20331,
+        "sha256": "bb71d8edac9a2d8703bb3b757eb83bcf0458b8aae1d44b87c948972cf2065990"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000021",
+        "bytes": 41634,
+        "sha256": "48edc655a0974f8fd89fe31a1fd9c6d475aa19f20fb06dc7feb2a60728298b8d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000022",
+        "bytes": 37583,
+        "sha256": "85b2e9316c3803286cc5aa43fa5d34de7f5be02e7a921c6e4d9398e8e22fad50"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000023",
+        "bytes": 72439,
+        "sha256": "81e62931f5c06961c2cb72e35a7914230328b36265002cf1fc928bcb18a5c9b8"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000025",
+        "bytes": 106876,
+        "sha256": "d1d89a33548f0bcd0106da9dd98367a8f71ecdfcf337df4ac16552415466cf88"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000028",
+        "bytes": 169082,
+        "sha256": "07fbd80477755084f9a02ace15623934d01c311ecbdb9d72c1673f274d7ede1e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000031",
+        "bytes": 106876,
+        "sha256": "d1d89a33548f0bcd0106da9dd98367a8f71ecdfcf337df4ac16552415466cf88"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000035",
+        "bytes": 18432,
+        "sha256": "74123038a1df169d64e246c822f4ea2a96b36af35235f456cd23ea85b86d1d0e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000036",
+        "bytes": 242699,
+        "sha256": "100bc0a2e71017e68640d91a238d2482c1e3983033217cd2defebdecaa824869"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000037",
+        "bytes": 246017,
+        "sha256": "de52f954e0ed32268fb6974945b94462d1c0fd7405b15efd6d2bacdf08acb636"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000038",
+        "bytes": 30921,
+        "sha256": "765fe9e66c82c03e489ab85ef215f7bf976bd9b10b4da8448cb049a83a525921"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000039",
+        "bytes": 72442,
+        "sha256": "5ab88aa6ad2ddec6a57f8c9043d4997d01439a23ba70951eecb4c417ced703bf"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_00003a",
+        "bytes": 49025,
+        "sha256": "c0c60afdce62a43532b78c12922d3a854ed3696dc556b1bba9d7d250d9565533"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_00003b",
+        "bytes": 26486,
+        "sha256": "daab98faadfacfcf0a491e33d63374f84f13052343d0d0bdb2696e8ab977768d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_00003c",
+        "bytes": 64438,
+        "sha256": "7f1c9f3bf8b9bce51bff4bd1357af18db1eb915cb5375e09ee09de60f3c26d0a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_00003d",
+        "bytes": 46232,
+        "sha256": "7f295443627145d84e95078fb6490d6a5b8091d9741fb12585513f1f7e6e2144"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_00003e",
+        "bytes": 362906,
+        "sha256": "7674252970b5876d909efcd88a802dcbc6e36b2543f832f131ea93235e11c4d0"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000040",
+        "bytes": 70343,
+        "sha256": "ae303e37a4855f641d447e624cc10746722edc89e8ce0c1a8eb651fe81e2b8cd"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000041",
+        "bytes": 21492,
+        "sha256": "3956236da4d475c96dcb123154b272a04112594b33d7bc407c5983cad7d3b5c9"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000042",
+        "bytes": 50760,
+        "sha256": "8f245cf51deba3a648fa5a963d0a6c13cbd7dbc2feba0e458595a3049c503d01"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000043",
+        "bytes": 20331,
+        "sha256": "bb71d8edac9a2d8703bb3b757eb83bcf0458b8aae1d44b87c948972cf2065990"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000044",
+        "bytes": 41634,
+        "sha256": "48edc655a0974f8fd89fe31a1fd9c6d475aa19f20fb06dc7feb2a60728298b8d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000045",
+        "bytes": 37583,
+        "sha256": "85b2e9316c3803286cc5aa43fa5d34de7f5be02e7a921c6e4d9398e8e22fad50"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_000046",
+        "bytes": 72439,
+        "sha256": "81e62931f5c06961c2cb72e35a7914230328b36265002cf1fc928bcb18a5c9b8"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_00004b",
+        "bytes": 169082,
+        "sha256": "07fbd80477755084f9a02ace15623934d01c311ecbdb9d72c1673f274d7ede1e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/f_00004e",
+        "bytes": 106876,
+        "sha256": "d1d89a33548f0bcd0106da9dd98367a8f71ecdfcf337df4ac16552415466cf88"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/Cache_Data/index",
+        "bytes": 524656,
+        "sha256": "22c1664580de32b3e8b0c68075636c74ba10c4b7e208db4193b8eead9555c0ab"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/No_Vary_Search/journal.baj",
+        "bytes": 4,
+        "sha256": "9c169428d852e25bd59b27652ed533d2a1f09f96e4c329fa5e06f47e16731543"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Cache/No_Vary_Search/snapshot.baf",
+        "bytes": 20,
+        "sha256": "0c2dd377ed0cc66161e9db8f89f7d8bcb3ad8c06c4a054bdcba214ab05f58c9a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/ClientCertificates/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/ClientCertificates/LOG",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/ClientCertificates/LOG.old",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/0140bf2d9b4645f8_0",
+        "bytes": 209,
+        "sha256": "126cc97fc57019485245fee38f79ac5d16f1752fc7e3b2a41fffe6a162fac66b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/017838e57674ceb5_0",
+        "bytes": 217,
+        "sha256": "381e5c71f13fcde0de93079781e53267abd010a59721f1a7ffac0cd69bf5024e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/020f59e840ca9e6b_0",
+        "bytes": 216,
+        "sha256": "7e68c7dfbcd5d41633f7af935b0429ae2e351dbce340cfec67fddc9ff7347484"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/046ed3a74636b1e4_0",
+        "bytes": 212,
+        "sha256": "42a64e541dcc714764bf8e7e103cc03ec2957218f3c064437999f34aa56f80df"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/069beb36dbd3236c_0",
+        "bytes": 211,
+        "sha256": "04aab1c7d758bfb7f77eeb3804e73438c2ffe3b0979a4d21eeac2e06ae3663ed"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/0928394972f9e9d5_0",
+        "bytes": 209,
+        "sha256": "8319f7b316cc67b77c223c9e1d5c124732a6fcf90d5c0988459147485a53405e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/0f1178c67bbec4e3_0",
+        "bytes": 217,
+        "sha256": "dad60b20e66c174fce2b874fad85689bb90385816a60d6abbf52474b6fd765e5"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/0f22442e4630ac15_0",
+        "bytes": 208,
+        "sha256": "21c0bd170c11f16b6ea3673cad4446bf7dff97a48832aab2ca53a19222352fdb"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/0fae042735042ee8_0",
+        "bytes": 220,
+        "sha256": "516cb64f09c8245de402753434ce5ad65ec8ff39cdd01aa7dfd434e27f31be76"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/10227b36446fac6e_0",
+        "bytes": 210,
+        "sha256": "7ee8d1a01d37b76559e089d12f25b21f86797917aa06af21c7437d60118c0bae"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/109b37de0377303b_0",
+        "bytes": 212,
+        "sha256": "c6e21613c5ac9534a253065cbc237e5da2aac4925ae814b8bf4414ab12aa19fc"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/10d0e0f8f41fc102_0",
+        "bytes": 218,
+        "sha256": "049f70bb4526de67628e183928c0de759732e62ecfb09a0c77d1c62301452411"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/113616e8dd443c29_0",
+        "bytes": 214,
+        "sha256": "433b1db60e35380eff8f67837bad0f370563a96dca0f58adc7d9b72ee9baff5d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/1279618c37a06bc1_0",
+        "bytes": 213,
+        "sha256": "b2df3c5db18aec75b896ec62ce2881cee4b1db988fefa7c0f223c3ae5e50bf99"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/12992295ad147716_0",
+        "bytes": 213,
+        "sha256": "0142b2378c52829dfe175a57226f4333ac1fb4e5eae638cff9903407bfa88c9c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/1362f2c4d95856f9_0",
+        "bytes": 224,
+        "sha256": "dbf41f6c75de1f5dbf50b0fe46765d5c88e980c35965edf13b4b7ae285e52325"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/13cfe6787f56437a_0",
+        "bytes": 210,
+        "sha256": "f5b120736c86e9be92ba33c751ac94ff763407b120b619b98da5c60c5968e084"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/13f2f81288c923ba_0",
+        "bytes": 209,
+        "sha256": "c5d7bccd2bec02a72375332dcdfe9a3c4e2ee4d8fe487e03dbcca1315512cc9e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/15525f624bfec60d_0",
+        "bytes": 210,
+        "sha256": "675ce4c194eb2f7197fbf8f0ffcd1da0c241626972647b63501c16df203ef0da"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/16c9466ee05909a3_0",
+        "bytes": 210,
+        "sha256": "ae18d620ff5de767c3a7987bc59c76ed9b7ee505ee7dd3fdede86f0f851b6666"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/16e74e0e02e1aa22_0",
+        "bytes": 210,
+        "sha256": "67b24e8a473f02509cfc7a7e33aedc7cdb039de3e8da10cda53827b63a2fe825"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/1708780e5035a488_0",
+        "bytes": 211,
+        "sha256": "b04574f5bb6b4b0e3b8c5b4f64b053dc2b103ffb5dc998e0be36aa16ea62f061"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/19b0069abb2d71bb_0",
+        "bytes": 213,
+        "sha256": "6cbb708ae8e9ec59e7315a7b6b7b3f4eb9450ef791b328e9564269d58b588ec0"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/1a9b700163349a64_0",
+        "bytes": 216,
+        "sha256": "4188e67491fe3b1b69a3663bc1404ef6429f0fccb748bfa2a697a74f211deb90"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/1aae13c56cfdf101_0",
+        "bytes": 210,
+        "sha256": "a56f65221f9bf4e8346f61e2d9d34e3ea7a6c59abd39e3fdab77070e2c9e8efb"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/1b83404032c34d41_0",
+        "bytes": 220,
+        "sha256": "206b61b359764b05f1d6e087fe1576cd5a9b492d8c0e2d4c8ab18ce0757acb92"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/1b873056ace61db0_0",
+        "bytes": 210,
+        "sha256": "d62140f0fc359abe46640da88ee928af4e19b996dde797e41522fe5f5bb2362d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/1d330fc5fe9f707b_0",
+        "bytes": 212,
+        "sha256": "c554b6459874c25cce40b979534203ee76e8e245dc25dd7b81ff291fd84a2864"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/1d85f8ce7b221210_0",
+        "bytes": 208,
+        "sha256": "e37472501f0082d737aca0e7d970e706c33417e5b14cbbce07aee1eb90fcc472"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/1db76668937d100c_0",
+        "bytes": 229,
+        "sha256": "e7766bc5eb11d8804baebaa9a91a3d6bfa64c50c123db32a91e1d93295b0b2d9"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/2064ed362a1a0df8_0",
+        "bytes": 218,
+        "sha256": "5bcdab959b0bb0201260c720b1971f49ae2afaec620440ba8d284ebc590dcb70"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/216a7153ca7b320b_0",
+        "bytes": 218,
+        "sha256": "2d6d47ecb42fdd01c3ad7d08cecf4b582de2854988757c4364c598f6d15e452b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/22b95fa7192bec7e_0",
+        "bytes": 212,
+        "sha256": "ab52849799dc0a88d7017858f9b6ebdddb616ed81230d619d0f66c22e4a08c5a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/24dbb6f3e1399321_0",
+        "bytes": 213,
+        "sha256": "244b6ed2bced3538f4942fc381114d04c21075133cd2a24d418265c42591aaea"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/273a5e9786b48d08_0",
+        "bytes": 208,
+        "sha256": "95b63bb58af38fe188faf739978f0f4a9070b2814c10fb46f3763a3ceb4b78d5"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/285491ec2f54f868_0",
+        "bytes": 218,
+        "sha256": "5f38f47b21ec02b43011d05901beebc8d3cf0ba9244af905538aaa47435abbb9"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/28c69c966ad6775b_0",
+        "bytes": 215,
+        "sha256": "f638275e1bd4d47e478b7ddd1acc2d4fb2a7a8d85d680938724f99ca9bc99273"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/29504dba0609a7ca_0",
+        "bytes": 213,
+        "sha256": "8fc2069f93c8c75eb464e6684e3297f3512cd366d7dcef284e87ef14505f2b64"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/29ad4478098b02e8_0",
+        "bytes": 209,
+        "sha256": "1878242fe1e4696e18163d21fa693ef079e6fa7875eaf6aab452e7f0f2242f4a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/2a81b81d6e58556d_0",
+        "bytes": 224,
+        "sha256": "be6b1ef92a12f9d1fe74e1ffbe55488d2c97629069740d6cc41a5b2f33113ee0"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/2b60f3e1721e93a8_0",
+        "bytes": 229,
+        "sha256": "36642d16174f8e0de217bde253ade6626a35407bd4ae0dc5a0d8deb4c7f10a97"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/2d2a497b24833b32_0",
+        "bytes": 216,
+        "sha256": "80dd0f852a9e1e35dcd2e4652925a383677b9f2e95e41e485934186d8cfc3f2c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/2d83337992e7afa9_0",
+        "bytes": 212,
+        "sha256": "72644b1243e9a0578e53f30632c510f6518c9228b5e51968e5fa0456af6b8bba"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/2e129877bd7d1538_0",
+        "bytes": 225,
+        "sha256": "1b7834527bdf170e915a6a0851c84beb4f975283366a573e9b45a21cb5faee6f"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/2e51e70ac27175c9_0",
+        "bytes": 220,
+        "sha256": "9a816473f63f1b8cb9ce4824727274fcf4caf1a3007e189128e2c436bb3a2a6a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/2f2de813438d92a6_0",
+        "bytes": 208,
+        "sha256": "d2309452584502b4730c8b10bad3fb6f401b37fb2deb94c7d8871bcd523e7465"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/3336541111e91741_0",
+        "bytes": 223,
+        "sha256": "58accd215506267323e4712b02f83d7b59f5965b7b4133f4cfdaa52364229843"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/33423934c94c749f_0",
+        "bytes": 209,
+        "sha256": "3f8ed2bf3c0951cb91b86521822239ee63eeff672866d02d95d4f16d97c921eb"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/36b2e7e3ba1d5fe5_0",
+        "bytes": 214,
+        "sha256": "286b36834cc123250f323ff47705a16ff272bed76ece51cd8a91ef08f66bbab0"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/3954b07fca246b7a_0",
+        "bytes": 209,
+        "sha256": "3ce6ff1be56076c20e8bc36b9b6b905f7e4f6e711a131775faee5a7ac285f18b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/396789ef5febb31c_0",
+        "bytes": 219,
+        "sha256": "5500288124fa9eb0465eb53919e2c5d470aae3f1c2a575c3d0de030ed31cbcd3"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/3989b38ecb365cb5_0",
+        "bytes": 210,
+        "sha256": "d766628969d3e671ec8237d639c16b28212bb6f4c968f93e44f63f4fb7a2eb06"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/3a8fd38d4a72c7ad_0",
+        "bytes": 220,
+        "sha256": "a0fca627eff9ccaf7ea2ee441313564449b4482779d276d9906f307edfb81f37"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/3cd479370da37639_0",
+        "bytes": 210,
+        "sha256": "f164bcb096f5b5c71f1aae215b86e1a3b30343c406815886cce40d221dd09b01"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/3f3626acc4568d80_0",
+        "bytes": 213,
+        "sha256": "9474287374af44bb1efa46419a4f191e8b36aee60c7bfaafa0370e41c9594ccc"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/3f3d8cfc578794f8_0",
+        "bytes": 214,
+        "sha256": "54822cb94de9f98379907fe4dd26543aa6844253b1bafc7f77d7dc5ad265ad28"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/41db9ecc5d7c82c0_0",
+        "bytes": 208,
+        "sha256": "c1d01d52c64933a7adc36c301ca3c5fb2ce78485e9c5dedfbc6612b13b4ab9b3"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/41f9eabdf563aedc_0",
+        "bytes": 210,
+        "sha256": "a52146706acf3b93c0c41176e4cedb210343fb082b1e9757be1425da89eb0b6b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/420dbf1a4061d986_0",
+        "bytes": 208,
+        "sha256": "bcc1340ba1da91eec2687100d536c54eda2be98d69715542f686fea43262046f"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/4397c83283d1c577_0",
+        "bytes": 212,
+        "sha256": "03f9659efa3258d2aee7d08ba075f5562d97e133c54a039219f23609d01f91ba"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/44a4db9780880193_0",
+        "bytes": 209,
+        "sha256": "9169d9aab67196c9c9802dd404300c4e126ff82fddfdb3cbbefab04b1a1b8ecf"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/44c3f078fdcce0cd_0",
+        "bytes": 214,
+        "sha256": "d5d18c304438eb6f6b65d19b0aa0593ebff8db99a88afbca211beef9fe2cea84"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/461ed5789bafcc68_0",
+        "bytes": 209,
+        "sha256": "7ca061ee631340d9df4be4cdad6bb20a0ba83843828382b9c2b8801b1c0e0f37"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/46b31a80dbe019d7_0",
+        "bytes": 210,
+        "sha256": "905c42f99fa2f24aff304e179d01ad9e46f9c2e9cc8e6c047ca184563206d449"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/46c7f72072c820ad_0",
+        "bytes": 220,
+        "sha256": "1a7befa37931dba3b1dcb8947dd0e910721d465e9c19c2657ffeb035c3a5247b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/4aef6cb78e37025c_0",
+        "bytes": 210,
+        "sha256": "fc2872bfd4fb1a03cd9197fca26a8f5a250425a364cc0218b34689387b323efa"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/4e63d27cedeb7ac9_0",
+        "bytes": 211,
+        "sha256": "f94cbc0dc2a25ac97ef360755566967d778e6ae6d6eeffbb649507f6244c5f25"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/505129a1dda1c0d3_0",
+        "bytes": 209,
+        "sha256": "7231fd5454d423b9decbba6821eac792033a54e3d8715479b554dd82c2360a55"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/50cdc4ed0ffa0919_0",
+        "bytes": 208,
+        "sha256": "5e7526b73ac390b3e48eb6fb8098fcad6cb16fa1659f86324771fe0941505468"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/54c23d378abe8ffe_0",
+        "bytes": 217,
+        "sha256": "597fac086945fde3db9eeeb83604364674322b68954a943bd5cb8248f7ed5026"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/5563c9bc391f1511_0",
+        "bytes": 214,
+        "sha256": "c85b7e661150a076d5af3f2e6273b24f561edbfd7449c018e9abae749b4f4b72"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/583ae727643d1a57_0",
+        "bytes": 211,
+        "sha256": "cd6a96aeba372e48dfa952a9daf43e57dbd9992d31f00e214b4df9091942d421"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/593a986e5d2855c0_0",
+        "bytes": 210,
+        "sha256": "44232201080a83f9198e218555eb6e714a8a45a8588c2ecebbbbb3df1d33f1d2"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/5a53633212ab680f_0",
+        "bytes": 208,
+        "sha256": "8ea6cde2d4dc4462a4c94cbd7e9534d9d3fa8e65ca4822ff638a58ff8e0b4104"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/5ac880373e77f6bb_0",
+        "bytes": 214,
+        "sha256": "54d83238787aea4701f925110b41153463788b8171cd40b139fb4909cd06cc39"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/5b2a88b95ab7c3c7_0",
+        "bytes": 220,
+        "sha256": "2e162fcb73cae30b647e64bf06d5bf56bd41b517087d7f1f5c0e9029d3b1cb1d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/5f5a47c42d54996d_0",
+        "bytes": 213,
+        "sha256": "9b2e9289f1f8ccea299fcdd311e230a6b805cdf9473be32a1e2e3d9c8065d214"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/5f641b0d2b2c51f1_0",
+        "bytes": 208,
+        "sha256": "f0b3b8797e486d008a92d10e1f995798db6309051d536b74d9f433d6fee4aaa4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/602cd961f185a1e4_0",
+        "bytes": 216,
+        "sha256": "013e79ffb284c0455ebd4cedf7688f68624dd6c586fdfbf61013c990f6bcfda1"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/615436324d7e29cb_0",
+        "bytes": 217,
+        "sha256": "c08d40c0ace6c8b4c0eee8f66d3e2d52937b32e45df48faa5da11e02e0b0ed6e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/6204b98d63d0edd4_0",
+        "bytes": 210,
+        "sha256": "c876616167f11c50f96114d56c86872d4e99f519eec6461357c92bd705d0b4a3"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/63e0f2ae36f56546_0",
+        "bytes": 211,
+        "sha256": "bf524ab465179fcf7c7407b824ac3b8495c3f3bfe3c2f78039fb2c60ab0253ba"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/64e961cff78a1010_0",
+        "bytes": 209,
+        "sha256": "8155d71be7d08204b2488ce6876787cff4cc63341948c2bdcf42a203daa6b4bc"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/6676200b41dde984_0",
+        "bytes": 218,
+        "sha256": "a0dabb73907ba8dc9bce286bdfa777da2e3afa7f10e88f06e507879095b66ecf"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/667d3c9128bb58f1_0",
+        "bytes": 211,
+        "sha256": "15ed6d8c7e0dfe86de0ab3ce0d83d65f3030cb5157d13a3e1d549ae673fae8bf"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/669d1b4fbf1710c2_0",
+        "bytes": 210,
+        "sha256": "c2f5de9147e07687a64ba106bb5972ecb8e4d8cccf0978a728ba9bc14ec5de2e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/689487bd5cef7eda_0",
+        "bytes": 210,
+        "sha256": "76c4e22a6671542f587586438d73eed8a39f10e6f5fe7c4b2f27bcf14387ba97"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/6c52d570f466d696_0",
+        "bytes": 217,
+        "sha256": "9ee1f1609266bc91e0ec78734d0aa2d7b8ee4e3c869ce25f50cf711514dc5b96"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/6c6e65fea42d9ed5_0",
+        "bytes": 212,
+        "sha256": "dc60a544a357519931746f389be59c44161e858a2e75136b1c04b8afe1a75297"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/6c907a0911c3a37c_0",
+        "bytes": 214,
+        "sha256": "6e6c4ceaef4680dc70e9e22edc8d23f22ae374e25a0f984a90ebbe4117da7f17"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/6ceb29d4aa90799f_0",
+        "bytes": 217,
+        "sha256": "e4fd0477c2ef5363a26204c71811745355c16556d7bb8036404bd6502399bfac"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/703ce20c25f1dc7f_0",
+        "bytes": 211,
+        "sha256": "1fce224baff8663864e9e1ca2106610dc8ea18b54f5dc6fefabc731e5379e2a8"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/72bdc4960a640095_0",
+        "bytes": 216,
+        "sha256": "66394a8f13be902dff8733e9e85a8eb288f72dbb3e94715f68c2e3d32fc02c7b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/730c2d0b8024e8b6_0",
+        "bytes": 211,
+        "sha256": "a4f46222d0b6e3fc0368a4b31d9036a4131227afe92ef3f29c4d3597075f197c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/739084a370d54f9a_0",
+        "bytes": 224,
+        "sha256": "9bd793955851475732a94fca6ee0a0210958b87bdbadaf52df90c0fd989e767c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/73ced9a68eb11be2_0",
+        "bytes": 212,
+        "sha256": "83de5c45055f89973818e46ce7f30dbc466846fd21eb5ab251681919839c609a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/756f2786a94279d6_0",
+        "bytes": 211,
+        "sha256": "41071921cba71c7d3fe659778b3804066d2da0b51c01709dc1b4f046e0b92494"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/75c58b2166c23da2_0",
+        "bytes": 219,
+        "sha256": "9e48062d8f30d216e25aa1a3db27789e8cebb988528a45459ce5723bcaa56615"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/76cf20153a6ce279_0",
+        "bytes": 210,
+        "sha256": "29b3d0edaf43294fd80233b356c31aa50a4be8b439fd0c0f512a8016865e9662"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/7707cc038dedeb19_0",
+        "bytes": 214,
+        "sha256": "b62c22f17827a7767fff8a28508c93651ab72b65b47150b6463960636bda860c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/779214c67481f9f1_0",
+        "bytes": 217,
+        "sha256": "ffbfffc82adaeec36221e6d8b4d06f52ff3f2bf2863d28b8beb780e4df8ed950"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/77cd2f558dc86c11_0",
+        "bytes": 219,
+        "sha256": "a50d37a4f54fcf162edcfe3d49732d88e4e7dccd479d4196931991a026887699"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/77d1a0e875bf520a_0",
+        "bytes": 217,
+        "sha256": "7fdf03245ffbfb5ef9b79907b227c986d74a4aec87492687ecb237034ccb8fdf"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/7954543dc0b67f75_0",
+        "bytes": 213,
+        "sha256": "f8c1cb18883f047e9d09425b84056014696f745e1a9c617294fb3f05153ce898"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/795ab52c7611189f_0",
+        "bytes": 214,
+        "sha256": "5e67ea4097d88689f0c81d6dc1250166b244280b86ce2c0da2846cc83e3b2201"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/795c73f14ee1ea67_0",
+        "bytes": 230,
+        "sha256": "7a14db668f563846e31fc2abdc3963fb0e455660df80eab4f9ab13408519fa97"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/79736b067ac22298_0",
+        "bytes": 214,
+        "sha256": "3019f2c611af00de23ec8230d8777f293324b63219bb354615bac036477f9482"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/7c13ec8e97773e06_0",
+        "bytes": 212,
+        "sha256": "c6386ca377f48da373a2445b37e8408d9066eb5936f6575c7fe63f1fde5657f0"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/7cbb088d73f9e83f_0",
+        "bytes": 214,
+        "sha256": "af301f36b301958a52731ae1c919057c306f49e496c8c91f9762c2e4016a9e08"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/7fdb6caada1619c3_0",
+        "bytes": 217,
+        "sha256": "cec047d987462a4fc4abbd84669d236c9a7c447867dc1a8e4ec5eae7a531f646"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/806eba13b2612b50_0",
+        "bytes": 222,
+        "sha256": "323834484aaf417c388008c709fb0d90cdc578b056d40884e166fde6ff28924f"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/80c312a5cd16bd5b_0",
+        "bytes": 214,
+        "sha256": "22b642a0c0cc9746061ce013fc93aab1448a97d8034551d20eca50428b7ffcac"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/8104e02af8aaf851_0",
+        "bytes": 211,
+        "sha256": "fa576521fa403e73c5cef2e03543013b7f1e167a67740ea2cdf224bddd729e3c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/827261f53d5a1175_0",
+        "bytes": 209,
+        "sha256": "063f41c34e1a219ca742d4d44f306fbeb4e82cb4a9c6539d8dc3cb58d12a864c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/85cd6b7951e8fd9e_0",
+        "bytes": 218,
+        "sha256": "3021b9d76c0e33e6430f12fcbabb3f7b5331e731a214c719c7f5802474ebf634"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/88a42ed4aa2e5933_0",
+        "bytes": 210,
+        "sha256": "e8c1b2fa368b524f69f1e15f39458061ef58a096c16416b0b8669cddd79abcbe"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/88b384f0295965f3_0",
+        "bytes": 216,
+        "sha256": "fd972aaa7cc1394d37d4fe2238fcb215ef6b0f3448f5c56d24e46de06e620d54"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/89af198f66c7c031_0",
+        "bytes": 210,
+        "sha256": "f43f676e26e105925286995520712f4d44759d1d9322046a17987eb6fa9f3bbc"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/8a9c234b676a1c39_0",
+        "bytes": 214,
+        "sha256": "9cff5ee591bdceda01347d23b3934a37479de9c3a9bf9d5ed1ed306e6fe20b8e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/8ad428bfc1c96cdc_0",
+        "bytes": 214,
+        "sha256": "f5285e8cc3499bb2797c93c094288e491b9fbd609fff9e1c9d0d2610adcfc5a0"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/8bf74356b089e88f_0",
+        "bytes": 210,
+        "sha256": "811a066eeec5faf14da39f6bd34880e989c7c5b64c1f3f9b5cccb35ba6c884e8"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/8d74092a0474064f_0",
+        "bytes": 213,
+        "sha256": "f38872d51aee67afd31db8bdf6233092372d4366f117f980d0132f0f8c5ddfd9"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/8dd1c8a15efb0470_0",
+        "bytes": 213,
+        "sha256": "f1c965a358e000c4a42d43608888e8dfc8e7d771bbe777308c58f0f01f52d06f"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/8e0a0126f2b48a10_0",
+        "bytes": 220,
+        "sha256": "eb82749376e02cce0f841c8d68bfdfed7476a43a7ecfa3287fac89549ef6f737"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/8e966c5af73d634a_0",
+        "bytes": 225,
+        "sha256": "a9428ce75e5ea581e51a8be480e04b102d45a6a1d0204dedfd60015a51dca328"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/8eb6f337b19a34c3_0",
+        "bytes": 210,
+        "sha256": "df545b1fe3cc3d543974b93653d53e586b8c4932eb9350c9c3c0b9af88a6b3a9"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/8ff39d71a58c8765_0",
+        "bytes": 209,
+        "sha256": "2f1221936e2c7e829e1504148a95dd2da78f0b8089e0d65ad5e09d7c3b9a7edc"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/901e1bce4779e94e_0",
+        "bytes": 211,
+        "sha256": "20403eb426e1de9f44e4885bfa6726839f08f0405e7a6a25df5afa6c5d7f0e3a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/90672aefb1a1ba85_0",
+        "bytes": 223,
+        "sha256": "66fed48ec34f63b9f42651c3e3eeec1fdd83d4c531245e0c8c74963dc1d0d52a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/93c3e4d3527f0988_0",
+        "bytes": 213,
+        "sha256": "8ed9c7110d0fef95df7a4062f206ec56de1078b6c03a8c0b936bceb8e3aa9060"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/95203667d35af640_0",
+        "bytes": 218,
+        "sha256": "443fef6bc9a8075cbe3cbee5dd08e2c6bcd6f589ae97a89e72c31e80a414a667"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/9532d514aca9f479_0",
+        "bytes": 215,
+        "sha256": "007dacb7ad06af8d487ca75d4a527cff1bb4a1965d842ff620f04b0df28b9bbb"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/98c18bdfde8378aa_0",
+        "bytes": 218,
+        "sha256": "db1f0a5550836580a17de394bac7de15f8d83255de4b1d2df4f61a3544263d4e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/9a50757e986076c5_0",
+        "bytes": 211,
+        "sha256": "d631244d72d27cccf6580a8347f91efb46749057c7e9959be651d0d2bb2b991e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/9cdf1c5592d97c28_0",
+        "bytes": 209,
+        "sha256": "649c0d53a356e91e14b438a22505c06497eff5bb401b1638867e27277823409b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/9d4a5097ec133855_0",
+        "bytes": 218,
+        "sha256": "607481f1ed574e2002d6340ee909a9523732ace01d45ae75a5057a9b5c54ab6e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/9e677f1a49f9fd0d_0",
+        "bytes": 214,
+        "sha256": "66b8525d73496a571559282cb1a18faede171cc43edb94338990419c9c3044b0"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/9eb0ca8f86f3ed3a_0",
+        "bytes": 214,
+        "sha256": "e473bebe66b4cb8e59af461f09520abcd3f746d0e1b548dd2330a4ff51d5a3ce"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/9f7085d0f3e28648_0",
+        "bytes": 212,
+        "sha256": "a7ff34c13714656618b293553cc000df967964c3f8d122ee826833d9130c3980"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/a1a40191643eccc3_0",
+        "bytes": 210,
+        "sha256": "2b32525a0f79cbb3ed427bb13e0637e3458e7249afc01a0596660375416f2876"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/a247a297060d5162_0",
+        "bytes": 212,
+        "sha256": "236ac91aeaba2ca64c3e1162f3b0cb242cde908f707e38f29350eddf0b8395db"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/a5211265267f2bba_0",
+        "bytes": 208,
+        "sha256": "d64211b8cefb67e0ce001ab64ebcb7c188cecd3c9a5a17fa2eac8e2fc8c7ce24"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/a5686aa3fdd707cd_0",
+        "bytes": 213,
+        "sha256": "19c20178f1a7ef72578338be9a2c290bd9eacaf8ed5021f8f29676525e299857"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/a6ce93138aad44b1_0",
+        "bytes": 210,
+        "sha256": "cb9c9e7e4d2da4c070d5b81baccee585dd7eebea90f1fc349802d0a94d65aeb1"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/a8d9596f9a52260b_0",
+        "bytes": 216,
+        "sha256": "0c42f06304404659d5f30b97a35b9f7643be6171a173cd427471908bd0d0337c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/a94953d3478b4e5d_0",
+        "bytes": 211,
+        "sha256": "1e4f5b3aa28b4545efb92459fe8cb27b57c4b84d19c139058e79e474121b17ae"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/abc0fec3c252b418_0",
+        "bytes": 213,
+        "sha256": "99957497538701bbcb78287a2952129a6000cf8a3b3240aea5be361e23147440"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/ae1baabd360d46bb_0",
+        "bytes": 210,
+        "sha256": "00dbd63d8fbf41ef6ae4de6a28a59df97021d35d58de4732fd75243800ce063a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/ae4e751b4e071efd_0",
+        "bytes": 212,
+        "sha256": "6381af3514a9bc5950086708af51a46ba8297a619bbf61cb4a4a744098ea1473"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/ae787aef1e2739c2_0",
+        "bytes": 212,
+        "sha256": "b7c7d9686e1a50c588f0ace2b6faa1dfd76236a0a4004c35fe110f31bab9a30d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/aec32660c47acc75_0",
+        "bytes": 208,
+        "sha256": "2de2aeede4b3a950ffacc106de219219e5eb389ccc483a2fc95a5dce43583073"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/b0b212ed46e489ba_0",
+        "bytes": 223,
+        "sha256": "33797dd5b6383415a01c6da3d77d216a5cc012c7c29449ce211d92aa3eb558fc"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/b1842873242255c6_0",
+        "bytes": 214,
+        "sha256": "18568f413b5487ceef3b714ea1836a903c38eec2e4b08b214fc442901ee9d975"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/b1c2f3af14b47800_0",
+        "bytes": 223,
+        "sha256": "df85f06c084681109f9588b514489b0e93f8079df7b872aea0b5ec8c2f5e1c32"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/b264b6ffd2d16e66_0",
+        "bytes": 210,
+        "sha256": "c05f719506aa6312dd5d8d32e3be7648ceaedb389a058ba6e426a7d0c7728128"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/b28c16693be2e4a7_0",
+        "bytes": 233,
+        "sha256": "42a993a0af3fb36c844bd59d40e39f7572bb42f2c7f62dfa985899f0a483b364"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/b5f73cef5a520854_0",
+        "bytes": 212,
+        "sha256": "aed4414810bcca8a745b7f57143176ed839431116b5ca64ce12d37c1c30126bb"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/b63b3abb545f17e6_0",
+        "bytes": 219,
+        "sha256": "3e5eff83aed89170b26b31593f6b5456cfd1dd12172b7690d584d6d3264029b3"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/b98a328c4baa27f0_0",
+        "bytes": 214,
+        "sha256": "33bf5ae4987b068aa388bd297d8c8a92e12986600df68c2e4bafeb37cf15850f"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/bb332beb13d57924_0",
+        "bytes": 213,
+        "sha256": "38f2032a2e4dbcc62518411bc1804030ad4eb0a053ec5e13f5f02bc32e4e8a71"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/bc7eaf3984cbb37a_0",
+        "bytes": 220,
+        "sha256": "4fed6fdce3bbdb301ff504d003d040cbe34ef66b69b389f9f07741f3bb9e1a4e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/bee71bff75554b06_0",
+        "bytes": 208,
+        "sha256": "9cc6513bc03e96e5e190511401f5d40ab315cad57979d8b4818c5e2c54795190"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/bf1f75a4cb48fb52_0",
+        "bytes": 210,
+        "sha256": "a0c7c4e35dba1b04d0ff778f9b9b144b482b3c0bb36ab2679aa4ac0ea34925fb"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/bf41b48dc206e5c5_0",
+        "bytes": 219,
+        "sha256": "99ef5cadc549d92641416cb54e2d4bc297aaed7f5806c96e01b3a2538ad91967"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/bfbd7713789ca4ab_0",
+        "bytes": 211,
+        "sha256": "be524ccde7ba51dd734b8499d5a3cbdb390cf012a3cc766e82b543f2d6b9b0d4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/c2d3979ef34664fa_0",
+        "bytes": 211,
+        "sha256": "c166d1791a5317822dd88340852024ab81796fa7bcabc29f48ce028bbb35c344"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/c31cce81368c8c5a_0",
+        "bytes": 211,
+        "sha256": "45351841f05c7f80f11b8854f2965b473de58962988cf6776bb1258890935ed5"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/c3d2cead01a65af2_0",
+        "bytes": 218,
+        "sha256": "b72d9db49e7512c762908793d57c7a8fe5530f040fd0a21c7a4804cd4640f8f7"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/c4209f634894a938_0",
+        "bytes": 220,
+        "sha256": "bff5a6bfc4dd6957686508fa9aa4be8928b08e283e30a18d90c25991e7906f9b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/c71764b54d307df8_0",
+        "bytes": 211,
+        "sha256": "190335e31d90272608d5ed8502be30d14a0a256bdffed6de447630356f726c12"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/c75075f71da9af6e_0",
+        "bytes": 210,
+        "sha256": "b9e1b33b404da1b135523975d11b159caa7063cea140fbc74fbd6c094028aa68"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/c9c5fafc9154d0b1_0",
+        "bytes": 210,
+        "sha256": "d197ed8da450ab950a7f6e99f80343198e0215b60ad5a860c7240a759df93212"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/ccc8313ad1a3b18e_0",
+        "bytes": 224,
+        "sha256": "cf5a85142d3582e213f72804568567fe73818fa12c2c95e725ce1fee7f967927"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/cdb0d9046590500e_0",
+        "bytes": 225,
+        "sha256": "fd710843f516755fc404cb4a3bc1993ed72f83468c31f2f233fe609415f017ba"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/ce3c2918b7c8f588_0",
+        "bytes": 210,
+        "sha256": "b485849c60a6459cca34d110e90991571f3c8d58a214ed61fc99ab1f193b2e6c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/cea1e45eded64936_0",
+        "bytes": 220,
+        "sha256": "db0ddebbd92d5bc6464650aa671c1ba910cb6de28e93fcd125ddda251c9f8209"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/cf458fd8f05f96a6_0",
+        "bytes": 215,
+        "sha256": "82c3a7a4ab7b29b43d13f71c8b29e25fcfa694c1250b624023258cf287c4e315"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/cfdef6cd3159acb3_0",
+        "bytes": 219,
+        "sha256": "07e2bf4b638e0eda538312d3ffef7a311e81ffcbd25933352167c1c2c32b8ef7"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/cfeae5bb205ca4eb_0",
+        "bytes": 225,
+        "sha256": "3c9b24a67d41ff813c686e5d10c3e498126d8ec515d93dee1b5212281e93e604"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/cffe5bfb708aff15_0",
+        "bytes": 230,
+        "sha256": "cde0a04020cc62a5e554ef8fca61f332c179068a8fba4bf202ae082e6c4215b3"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/d0d085a2d548961a_0",
+        "bytes": 213,
+        "sha256": "824196155e1448c71810d8313dfa3a2c44cc22cbdf1d9c22596f0828f7ea3bf0"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/d1789abac813fbbc_0",
+        "bytes": 211,
+        "sha256": "8a525d62c0e03cb75c1b21544fa3482bffa9e4bea5732995a2dc691c7a7b9639"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/d52e99bb635448a6_0",
+        "bytes": 213,
+        "sha256": "6b9c4ac1b78b59740edc94a6bca3852579b57e4db7e1222ea695907b6091b840"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/d56a87ca13e9b0bd_0",
+        "bytes": 218,
+        "sha256": "a93c333f5033866dcaddd24d8d5f9a30669ae151c847b5934ad45c9474a51b87"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/d589232de5e37b93_0",
+        "bytes": 213,
+        "sha256": "e3ab7b6ce742339e45e37a05c0b1a0041f4e5f3e3249a7a4b8c00ed6001de8fe"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/d7c3457e3552921f_0",
+        "bytes": 214,
+        "sha256": "7b8e830e31eff24ca49e61d681aeb96c1bf5bdc537a05d5ee1b099f979d37993"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/d7f536cd20dcec6e_0",
+        "bytes": 213,
+        "sha256": "9eafdf1be91f6e22eab473897b29fe1411c5657b5b0d545d32e6e3eeff5c79d6"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/d846e90a51d9b17b_0",
+        "bytes": 217,
+        "sha256": "9d5645a3e5d2b11c6b433e0936127fcbcf3626422aa293f60db85cb767820b7e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/d9a77dc8a1a34a3a_0",
+        "bytes": 217,
+        "sha256": "e4f6c4453655b736ebb06d78aa20fc42763f89bce37e967b59c5882bb000adf9"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/d9ed25b70581f89e_0",
+        "bytes": 211,
+        "sha256": "684fca3475d852de5dabbf4cec8ab60e56745e52cfa7eb42234130b2ad57a482"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/d9fc99ac5a1db507_0",
+        "bytes": 211,
+        "sha256": "ec7e431c08d1518bf6c708d36485be94a9810d96bfdb4f72a81bd34439738569"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/dd810f891d886a47_0",
+        "bytes": 211,
+        "sha256": "2acbf00a7fbe02e2e1a8570867cf824dac98fd96fec9d312350d8f8f37ee1195"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/e063546a764d6df8_0",
+        "bytes": 212,
+        "sha256": "7cdef41b4946d4bc80fbcedd66bdbae81df0ae930efe6ba2408c55b56fce48d2"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/e0700efe84a3a343_0",
+        "bytes": 210,
+        "sha256": "c4cba41b95645ad2b613a5a713729756967e1c9e431891e017a7f3b69894f174"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/e0a359f7d1aa7375_0",
+        "bytes": 218,
+        "sha256": "78c43b462bd8a5e65573a0d1d884faffcbf7fc3d1dea1116f8c001f131930d0b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/e0fc1b43d1ac6255_0",
+        "bytes": 209,
+        "sha256": "098e1a79e670880cde54a3861e415716982209cc9d2a69bad4b1ae3b1e47137f"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/e2fb7ededcaf4cd0_0",
+        "bytes": 216,
+        "sha256": "7f58ee4134370a3d5cf0b5b7e303bf06c9f4da6713ea39da8017f2a08814cdee"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/e6523478445a790f_0",
+        "bytes": 212,
+        "sha256": "990b6d58ed32417a678e66bf4bf02aa679b167a3df04ebc30e84c565862dddb4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/e658953600ee61e0_0",
+        "bytes": 212,
+        "sha256": "dac3a6a47eeef690b1c882dfcc655dc6077cc4f5a6cdae6cf3d945d06084bf13"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/e6c375cb815a0676_0",
+        "bytes": 209,
+        "sha256": "6fc1f054213fcf35512b9690bf0e113d70b01fd3714095377ab0abd756bbe5e5"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/e6edaea3019d3064_0",
+        "bytes": 217,
+        "sha256": "6562ab64c99b1da6c84c38508e2b3aeee639f8a731f0a4176b4624393585179c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/e707415ddfab01b3_0",
+        "bytes": 215,
+        "sha256": "987379640907aa0c641d467f1927edd03af794103538d506c2787cad0396896a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/e70ef038fb111c80_0",
+        "bytes": 213,
+        "sha256": "480b5714f5827d8879d2e8ad321137bfd0afa1233683c477649ac239a0963cd1"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/e7e8ea821d541797_0",
+        "bytes": 221,
+        "sha256": "47c7aa7d98be54c7bb09358518b962c2006bffcef2917f2d80202f71417381f1"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/eae85a7ef32b4622_0",
+        "bytes": 214,
+        "sha256": "2ea74b550d7184a1a614bd7c19a37ceff2654e290e25bbd467facdc88a37ae9d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/eb17a0fffe62c127_0",
+        "bytes": 213,
+        "sha256": "ccb74322834c29e9313e9f1366634325a8efc5a654e8d725b2ab467a53784137"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/eca2919633693883_0",
+        "bytes": 210,
+        "sha256": "bbed26550c539d5a3730b295abadf7c712f2e1be1a0cfe13664882609d2caf22"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/ecd7df74f5ebb96d_0",
+        "bytes": 222,
+        "sha256": "858fe2d9e50d55da5508e389cc70c7a1cba2219df1303faa79791d12239ca8f8"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/ed31ad64b726dc5d_0",
+        "bytes": 212,
+        "sha256": "b8825e5e14a1128b312f5aebb5adfe98761662b37503d1913584ba06a2ef2b9c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/ed794f56ee544874_0",
+        "bytes": 210,
+        "sha256": "9359a65408217f0a534d94546ffb5eaf8c7b5ab3a1fa4a5f71f0d4bca3ff8f9a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f0826b8259058182_0",
+        "bytes": 211,
+        "sha256": "e258347ca13f33d905f198f9ffc1c88722b0e0c65fd16d81002e21ae75fcec3e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f0e2f8c9c82028e0_0",
+        "bytes": 220,
+        "sha256": "da5fa5f47ec8b60d978ce0a250b22245eabb5fccf886558742165c777f8d232d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f1243408b97981d1_0",
+        "bytes": 208,
+        "sha256": "f0140da6695c81565d509622113af47bd12fb68a6c17975c9fdd73dddbc1971f"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f19a40f6d7840c02_0",
+        "bytes": 213,
+        "sha256": "9dd81c34861b21781728ea0946bd45ab8928b033d82027d2700d264eccab50aa"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f26150ed108ea07b_0",
+        "bytes": 223,
+        "sha256": "7c916111bfebe510278db7be6a31df13b9641bccc9c6e3b5cd0e2cf81ca867c0"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f2e1d859ada91602_0",
+        "bytes": 220,
+        "sha256": "ae5c792bf78e88f02e1fdeab51438d0da152b013834eb18acff7d8f53cd17c33"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f403206d7ef56d14_0",
+        "bytes": 218,
+        "sha256": "281aa474e2ac80a7998bae76da6e62de15c1d6e69af0c899dd9ef15cf9c1c230"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f429247aa45190fb_0",
+        "bytes": 208,
+        "sha256": "5519086b81db700ff5a0698acf8a682432606a8351200e9cfec91c8aca87e1ca"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f47209fd432ae3db_0",
+        "bytes": 211,
+        "sha256": "8e40268a001ba6e8aec32055bc8a7cef5df0013236e84d6554ff66181ad4b4ed"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f4c6d96f75ed29e1_0",
+        "bytes": 214,
+        "sha256": "8b3d068904c890394b3ae845e30dd9cfcf7ce21587bf617910c0b19708795264"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f50d49aee782ae8e_0",
+        "bytes": 223,
+        "sha256": "d0381f219d8db1787b25396d6ca6bef04d93a5fb5582d7b2c5777d9aaa75ec79"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f5952d9ff96bed1f_0",
+        "bytes": 209,
+        "sha256": "a1602d5465d26c662169e7cdfbc5751741a6f406a8b4545fc044e2bfaaf51e05"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f5c4f192a306aa72_0",
+        "bytes": 212,
+        "sha256": "e7ce7cff223b7b2f06d198e932196515d57d341cf849b951c2e72297cda3e404"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f85a4b5cabcf69a5_0",
+        "bytes": 211,
+        "sha256": "a0c98aa31d3d1f1248d904803dcf3f08e7fdaca8c0b1a18c0c4b7439784c04eb"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f8a5a97c3eec9180_0",
+        "bytes": 218,
+        "sha256": "4b8ac622e05b2e35e7109f1e63720375058f7fba66793f1d90c83843cabd2087"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f91f6218630f67fa_0",
+        "bytes": 233,
+        "sha256": "f072c8d1064259b52d4ac348b1f9e01bdb5ab42f39f4022f48a98fac1432f04b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/f9b32881178a4dcd_0",
+        "bytes": 212,
+        "sha256": "ce895e78bfc3d00723cdcedcf903399f178c63aa2d23c387661fe7c3c137c0f5"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/fa0f7ed9f972db3f_0",
+        "bytes": 211,
+        "sha256": "4fc83f315d296b1c1b0095ccedf97cae4a430ba5cd83b63bafb187d36866fbc6"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/fab8971e7a8980f3_0",
+        "bytes": 212,
+        "sha256": "646cc3085c104ac07424c9b5bc1960e1f9bb70fe7788392704b9eb161cc26a42"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/fb920864fc939266_0",
+        "bytes": 212,
+        "sha256": "c33ca3188f8199ad9930d9e134921c9475efc83e38ee54923a6238f62cf3f137"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/fd6385fa542d4061_0",
+        "bytes": 213,
+        "sha256": "fc14afad4a81e59eb0a058e1077c24e48cef32f3ee9b49cc9c21d9eca1ec371c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/fdaefd78a5ca9d13_0",
+        "bytes": 214,
+        "sha256": "e25ead2fd581e571e067832889dbcefde588104678b319546274f4dc0a58632c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/fe149436260c1643_0",
+        "bytes": 211,
+        "sha256": "90beea849c241d61f4a383b2d52bb1a03ab97384c5e2047a2eaaa443f3094ece"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/fe183809d2d4abef_0",
+        "bytes": 221,
+        "sha256": "28e2e1a9983b2a7fe56e8c1d64c0c726ab225675e935458adc7adf580f8bf1eb"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/index",
+        "bytes": 24,
+        "sha256": "fbcfe23a2ecb82b7100c50811691dde0a33aa3da8d176be9882a9db485dc0f2d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/js/index-dir/the-real-index",
+        "bytes": 2856,
+        "sha256": "3d44a36dddfd1b2bd30c51eb87be2c281320de256566d2f9d65d715d39ef0628"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/wasm/index",
+        "bytes": 24,
+        "sha256": "fbcfe23a2ecb82b7100c50811691dde0a33aa3da8d176be9882a9db485dc0f2d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Code Cache/wasm/index-dir/the-real-index",
+        "bytes": 48,
+        "sha256": "83982111d828130ee3266b1754319e72aaf22dbeee9209b6bf6c57904d36ef8d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/commerce_subscription_db/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/commerce_subscription_db/LOG",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/commerce_subscription_db/LOG.old",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/DawnGraphiteCache/data_0",
+        "bytes": 8192,
+        "sha256": "d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/DawnGraphiteCache/data_1",
+        "bytes": 270336,
+        "sha256": "902f30c1fb0597d0734bc34b979ec5d131f8f39a4b71b338083821216ec8d61b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/DawnGraphiteCache/data_2",
+        "bytes": 8192,
+        "sha256": "ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7"
+      },
+      {
+        "path": "webview2/EBWebView/Default/DawnGraphiteCache/data_3",
+        "bytes": 8192,
+        "sha256": "e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/DawnGraphiteCache/index",
+        "bytes": 262512,
+        "sha256": "cb3057a083c7fa120ec672fb9cb3db71e4df4dd184eb74039d98507d5179f68b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/DawnWebGPUCache/data_0",
+        "bytes": 8192,
+        "sha256": "d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/DawnWebGPUCache/data_1",
+        "bytes": 270336,
+        "sha256": "902f30c1fb0597d0734bc34b979ec5d131f8f39a4b71b338083821216ec8d61b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/DawnWebGPUCache/data_2",
+        "bytes": 8192,
+        "sha256": "ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7"
+      },
+      {
+        "path": "webview2/EBWebView/Default/DawnWebGPUCache/data_3",
+        "bytes": 8192,
+        "sha256": "e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/DawnWebGPUCache/index",
+        "bytes": 262512,
+        "sha256": "34de5ec6c522727e716c5766d4ebc9c5822615c67d0de400410fa5ddc120add2"
+      },
+      {
+        "path": "webview2/EBWebView/Default/declarative_performance_observer.db",
+        "bytes": 32768,
+        "sha256": "5acd4d739143fee3e37c87af22f0a06d720f93a1432fc9f131b6da59f9d10a36"
+      },
+      {
+        "path": "webview2/EBWebView/Default/declarative_performance_observer.db-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/DIPS",
+        "bytes": 4096,
+        "sha256": "89a2318c76452be80e1d743f163f3dd96623b2b05604aa06985c6b5501238362"
+      },
+      {
+        "path": "webview2/EBWebView/Default/DIPS-wal",
+        "bytes": 78312,
+        "sha256": "d840df1d183271f54d657d852ef6a524f9b7025a0c9e04b3fa2b164195096fcb"
+      },
+      {
+        "path": "webview2/EBWebView/Default/discount_infos_db/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/discount_infos_db/LOG",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/discount_infos_db/LOG.old",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/discounts_db/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/discounts_db/LOG",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/discounts_db/LOG.old",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/EdgeSessions/SessionRestoreLog",
+        "bytes": 576,
+        "sha256": "062c9a1f727175a5b68710877de866c78409f2b1c00a72b62a11bf9d2e7ae6d1"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension Rules/000003.log",
+        "bytes": 76,
+        "sha256": "cc5dacf370f324b77b50dddf5d995fd3c7b7a587cb2f55ac9f24c929d0cd531a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension Rules/CURRENT",
+        "bytes": 16,
+        "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension Rules/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension Rules/LOG",
+        "bytes": 462,
+        "sha256": "1939c07a557cc4e277e323db7a9939ab4790411a99f7ed18fcf4c4458a09ef22"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension Rules/LOG.old",
+        "bytes": 421,
+        "sha256": "b822852004bfe214329bdac02bb441df7f832aa9267612b815af4dca30b9078d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension Rules/MANIFEST-000001",
+        "bytes": 41,
+        "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension Scripts/000003.log",
+        "bytes": 76,
+        "sha256": "cc5dacf370f324b77b50dddf5d995fd3c7b7a587cb2f55ac9f24c929d0cd531a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension Scripts/CURRENT",
+        "bytes": 16,
+        "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension Scripts/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension Scripts/LOG",
+        "bytes": 466,
+        "sha256": "dc9755242922e5fd1e934ebe0ebc1e3c6e60a2874b74b3540691c971c32bcd38"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension Scripts/LOG.old",
+        "bytes": 425,
+        "sha256": "9bb3194939e17d1d07466ff2846c6c3311bece9b7f9a2dfd323f6206673de03b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension Scripts/MANIFEST-000001",
+        "bytes": 41,
+        "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension State/000003.log",
+        "bytes": 152,
+        "sha256": "fbcbaf8740cb027ff6a147c013b6745071cf2a1fde4450ab2a7a04fbc401f0c9"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension State/CURRENT",
+        "bytes": 16,
+        "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension State/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension State/LOG",
+        "bytes": 462,
+        "sha256": "70d732ff453894659c15f2b95084f904d2fa4b9f52c49ef970dfae2a0d91e110"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension State/LOG.old",
+        "bytes": 421,
+        "sha256": "df851109413dd103ea65a217f2138a067587ec3564765485c3ff3ffeb289417f"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Extension State/MANIFEST-000001",
+        "bytes": 41,
+        "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/ExtensionActivityEdge",
+        "bytes": 32768,
+        "sha256": "5a15cf72e85214dd2c5b5a116a2249bab43002685e07a8ca2b6feba041d1fdf4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/ExtensionActivityEdge-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Favicons",
+        "bytes": 20480,
+        "sha256": "9317a4120de3d7fbb1c3692a784ac61cd046d78351706f38b98b4966a721e8ad"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Favicons-journal",
+        "bytes": 16960,
+        "sha256": "662f964db25f315569d215e78fe8139587925f5b96b50beaaddc5b6c31761b19"
+      },
+      {
+        "path": "webview2/EBWebView/Default/favorites_diagnostic.log",
+        "bytes": 1890,
+        "sha256": "c2088a699298d8aac431cf7d7bdf4b70a491aae055a280b90ad721a62842e5b9"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Feature Engagement Tracker/AvailabilityDB/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Feature Engagement Tracker/AvailabilityDB/LOG",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Feature Engagement Tracker/AvailabilityDB/LOG.old",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Feature Engagement Tracker/EventDB/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Feature Engagement Tracker/EventDB/LOG",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Feature Engagement Tracker/EventDB/LOG.old",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/GPUCache/data_0",
+        "bytes": 8192,
+        "sha256": "d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e"
+      },
+      {
+        "path": "webview2/EBWebView/Default/GPUCache/data_1",
+        "bytes": 270336,
+        "sha256": "902f30c1fb0597d0734bc34b979ec5d131f8f39a4b71b338083821216ec8d61b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/GPUCache/data_2",
+        "bytes": 8192,
+        "sha256": "ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7"
+      },
+      {
+        "path": "webview2/EBWebView/Default/GPUCache/data_3",
+        "bytes": 8192,
+        "sha256": "e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/GPUCache/index",
+        "bytes": 262512,
+        "sha256": "4e3140b7952142ca9ceef9c2660882c2207e0488fbe8318d3a6bcef951fe02da"
+      },
+      {
+        "path": "webview2/EBWebView/Default/History",
+        "bytes": 258048,
+        "sha256": "2fe1708b60f7828cb1ebbd19faded059b37ca934fe0e3103299fd6eca81e39b8"
+      },
+      {
+        "path": "webview2/EBWebView/Default/History-journal",
+        "bytes": 78488,
+        "sha256": "be526fefc39bf96b9305339489517b3c86f2703346d29e5597e12ce695ba1db2"
+      },
+      {
+        "path": "webview2/EBWebView/Default/IndexedDB/http_127.0.0.1_50487.indexeddb.leveldb/000003.log",
+        "bytes": 1643,
+        "sha256": "7037aa1ea59d3820cc7d018bb0ec81585634847d5bd225218d412ccfb8ef0d28"
+      },
+      {
+        "path": "webview2/EBWebView/Default/IndexedDB/http_127.0.0.1_50487.indexeddb.leveldb/CURRENT",
+        "bytes": 16,
+        "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+      },
+      {
+        "path": "webview2/EBWebView/Default/IndexedDB/http_127.0.0.1_50487.indexeddb.leveldb/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/IndexedDB/http_127.0.0.1_50487.indexeddb.leveldb/LOG",
+        "bytes": 487,
+        "sha256": "a8afb0aded0b258498960256abf7c96d68d59d7d0c17b9a3ac069c954cac0dfd"
+      },
+      {
+        "path": "webview2/EBWebView/Default/IndexedDB/http_127.0.0.1_50487.indexeddb.leveldb/MANIFEST-000001",
+        "bytes": 23,
+        "sha256": "720a78803b84cbcc8eb204d5cf8ea6ee2f693be0ab2124ddf2b81455de02a3ed"
+      },
+      {
+        "path": "webview2/EBWebView/Default/IndexedDB/http_127.0.0.1_55275.indexeddb.leveldb/000003.log",
+        "bytes": 1643,
+        "sha256": "8f5546bd01cc2b910b27c0f49dbb7d892bc8c49c1e42e671b05a3ed35092da50"
+      },
+      {
+        "path": "webview2/EBWebView/Default/IndexedDB/http_127.0.0.1_55275.indexeddb.leveldb/CURRENT",
+        "bytes": 16,
+        "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+      },
+      {
+        "path": "webview2/EBWebView/Default/IndexedDB/http_127.0.0.1_55275.indexeddb.leveldb/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/IndexedDB/http_127.0.0.1_55275.indexeddb.leveldb/LOG",
+        "bytes": 487,
+        "sha256": "5f2af4986a7363e0ebc42c282451714c97ebe113e3e5122fd3ac205ce9ca493a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/IndexedDB/http_127.0.0.1_55275.indexeddb.leveldb/MANIFEST-000001",
+        "bytes": 23,
+        "sha256": "720a78803b84cbcc8eb204d5cf8ea6ee2f693be0ab2124ddf2b81455de02a3ed"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Local Storage/leveldb/000003.log",
+        "bytes": 88426,
+        "sha256": "4a325ed09dd4199945fe0bcd6c8ab42e51c230f855c010d4626cfff85b4f9a4b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Local Storage/leveldb/CURRENT",
+        "bytes": 16,
+        "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Local Storage/leveldb/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Local Storage/leveldb/LOG",
+        "bytes": 474,
+        "sha256": "06531f2921bb315b933b23dcc39cc26b2da6f71b6c43c4bc0696c63026bb1461"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Local Storage/leveldb/LOG.old",
+        "bytes": 433,
+        "sha256": "17dc2a00760e487414f5fb5815aa42b04025fc88a084accc7ac5f84483440412"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Local Storage/leveldb/MANIFEST-000001",
+        "bytes": 41,
+        "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/LOG",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/LOG.old",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Login Data",
+        "bytes": 43008,
+        "sha256": "d90af34561f765a9dda40b764d6fa85f554e984851beee1da9c3440e7c4d5fbb"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Login Data For Account",
+        "bytes": 43008,
+        "sha256": "d90af34561f765a9dda40b764d6fa85f554e984851beee1da9c3440e7c4d5fbb"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Login Data For Account-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Login Data-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Network/Cookies",
+        "bytes": 20480,
+        "sha256": "21830f4f90010d9a5b8915feb641d2300d870443432f00f861a7290a127e9e8c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Network/Cookies-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Network/Device Bound Sessions",
+        "bytes": 20480,
+        "sha256": "674c46b6a8d7e500aece0ea9cffd76702e96b2626a98af493be09bed195122df"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Network/Device Bound Sessions-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Network/NetworkDataMigrated",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Network/Reporting and NEL",
+        "bytes": 36864,
+        "sha256": "7e9ee7e0199599881e86d65c2721bb76e1e1843b4908df45e84eaa8af9fc602d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Network/Reporting and NEL-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Network/SCT Auditing Pending Reports",
+        "bytes": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Network/Trust Tokens",
+        "bytes": 36864,
+        "sha256": "e0c184149738cf7275ab0bf33005719f786fbe0b9585a5b261b801c468f1cfb4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Network/Trust Tokens-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Network Action Predictor",
+        "bytes": 53248,
+        "sha256": "45512641ac2f33b477eeb31ad86175dc3e125dec88f1db831764e35d5fa8af9b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Network Action Predictor-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/optimization_guide_hint_cache_store/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/optimization_guide_hint_cache_store/LOG",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/optimization_guide_hint_cache_store/LOG.old",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/parcel_tracking_db/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/parcel_tracking_db/LOG",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/parcel_tracking_db/LOG.old",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/PersistentOriginTrials/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/PersistentOriginTrials/LOG",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/PersistentOriginTrials/LOG.old",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/README",
+        "bytes": 182,
+        "sha256": "a0c9abae18599f0a65fc654ad36251f6330794bea66b718a09d8b297f3e38e87"
+      },
+      {
+        "path": "webview2/EBWebView/Default/ServerCertificate",
+        "bytes": 20480,
+        "sha256": "bc9f245118d71ee193fb657cdfada3462ab90750761fc45101a0de13fec604a2"
+      },
+      {
+        "path": "webview2/EBWebView/Default/ServerCertificate-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Session Storage/000003.log",
+        "bytes": 30,
+        "sha256": "ace9875fef7e1426d3590993377bc2e4af93c1c323a00266cdca240e91c0c82a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Session Storage/CURRENT",
+        "bytes": 16,
+        "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Session Storage/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Session Storage/LOG",
+        "bytes": 421,
+        "sha256": "bcd008e1c98f115e814f1dc54449cff2c3e31cd4308e18a6730ce2bf60c6a02d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Session Storage/MANIFEST-000001",
+        "bytes": 41,
+        "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/settings_diagnostic.log",
+        "bytes": 33164,
+        "sha256": "512436fb59b6b0fde17feb05e12808b59e4675c28e62813b29170e430a945507"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Shared Dictionary/cache/index",
+        "bytes": 24,
+        "sha256": "fbcfe23a2ecb82b7100c50811691dde0a33aa3da8d176be9882a9db485dc0f2d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Shared Dictionary/cache/index-dir/the-real-index",
+        "bytes": 48,
+        "sha256": "b48db8b754149ec34ce826d0f51f244d4a3151a6a02cf03f2af724a48294caff"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Shared Dictionary/db",
+        "bytes": 45056,
+        "sha256": "b70cde273375df155f9a80446b4c3d98898f9957a1264d3b3ce2726037a5ed06"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Shared Dictionary/db-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/shared_proto_db/000003.log",
+        "bytes": 5834,
+        "sha256": "05cee3f62f303603201de7e899f5d8071d504f99a2623d8c27a4b9821c2d8a2f"
+      },
+      {
+        "path": "webview2/EBWebView/Default/shared_proto_db/CURRENT",
+        "bytes": 16,
+        "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+      },
+      {
+        "path": "webview2/EBWebView/Default/shared_proto_db/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/shared_proto_db/LOG",
+        "bytes": 462,
+        "sha256": "b635adc5fe08f49dbc185d0376f5ba8f671ad6bcb50412e090a92132a1d46cbf"
+      },
+      {
+        "path": "webview2/EBWebView/Default/shared_proto_db/LOG.old",
+        "bytes": 421,
+        "sha256": "8b85bed35b56bd7aa84d75bbae378f156ccda7408fdee6abc870b86b9b37b79d"
+      },
+      {
+        "path": "webview2/EBWebView/Default/shared_proto_db/MANIFEST-000001",
+        "bytes": 41,
+        "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/shared_proto_db/metadata/000003.log",
+        "bytes": 852,
+        "sha256": "e66d7b2dc16a2a21dd4b75f7cd754c9edcb5a2676d631a3144142cb40f2dfa1b"
+      },
+      {
+        "path": "webview2/EBWebView/Default/shared_proto_db/metadata/CURRENT",
+        "bytes": 16,
+        "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+      },
+      {
+        "path": "webview2/EBWebView/Default/shared_proto_db/metadata/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/shared_proto_db/metadata/LOG",
+        "bytes": 480,
+        "sha256": "e10cbbd717748abf60dac70275945807cf0416a369ed6cdd4faf0c334eff7ff0"
+      },
+      {
+        "path": "webview2/EBWebView/Default/shared_proto_db/metadata/LOG.old",
+        "bytes": 439,
+        "sha256": "20cd65908557aebf56cf9928f72a4defcf9d2a535a324ea5c12eb28e281b4a09"
+      },
+      {
+        "path": "webview2/EBWebView/Default/shared_proto_db/metadata/MANIFEST-000001",
+        "bytes": 41,
+        "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Site Characteristics Database/000003.log",
+        "bytes": 40,
+        "sha256": "f096bc366a931fba656bdcd77b24af15a5f29fc53281a727c79f82c608ecfab8"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Site Characteristics Database/CURRENT",
+        "bytes": 16,
+        "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Site Characteristics Database/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Site Characteristics Database/LOG",
+        "bytes": 490,
+        "sha256": "8e84d83d6fef6edc7340eda1482387ff651fef42313bcb31f5ab3cd1cd7bc235"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Site Characteristics Database/LOG.old",
+        "bytes": 449,
+        "sha256": "8cba8ef0f3db4f7be4305cfa152ebbafaf46c8d1f56145d37284c729f85a975c"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Site Characteristics Database/MANIFEST-000001",
+        "bytes": 41,
+        "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Sync Data/LevelDB/000003.log",
+        "bytes": 84,
+        "sha256": "e240fc7e67d612806dc2a25ec291d18463eaad089460bef183a2ba1afa9ca76f"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Sync Data/LevelDB/CURRENT",
+        "bytes": 16,
+        "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Sync Data/LevelDB/LOCK",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Sync Data/LevelDB/LOG",
+        "bytes": 466,
+        "sha256": "ed49913e4f872473201b46ec2836dacd877ccc73064ecb1acea67d7c14a5b9ca"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Sync Data/LevelDB/LOG.old",
+        "bytes": 425,
+        "sha256": "941945483e94a266543b5567c7f89203f9bd6c1c34b9f2928f4c3dcaafe7f4d6"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Sync Data/LevelDB/MANIFEST-000001",
+        "bytes": 41,
+        "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Top Sites",
+        "bytes": 20480,
+        "sha256": "3e61db2369a2522514bd4b51d38c1a663671ee61093f56bd8a288d0112cc102a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Top Sites-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Vpn Tokens",
+        "bytes": 28672,
+        "sha256": "419f07eb62b3a34e7afc9ff6c87f731fa382fc7e1abc6b7d296d4f36e6e1b07a"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Vpn Tokens-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Web Data",
+        "bytes": 227328,
+        "sha256": "45fb01b9b37c7e6255f47e90c0c9e6443a1dc26efd509e236b65c56e097266ae"
+      },
+      {
+        "path": "webview2/EBWebView/Default/Web Data-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "webview2/EBWebView/Default/WebStorage/QuotaManager",
+        "bytes": 40960,
+        "sha256": "d3ae1d294f11a8d15da8e913c22ff8569803870221757d058d80308bd860a286"
+      },
+      {
+        "path": "webview2/EBWebView/Default/WebStorage/QuotaManager-journal",
+        "bytes": 21032,
+        "sha256": "3bf3d466f97cda15be6c16e41fff81281309e397eeaaa3c3b43fbfe520a6d7df"
+      },
+      {
+        "path": "webview2/EBWebView/GPUPersistentCache/DawnGraphiteCache/IJJICRHIKXILGDQE2YZMDJ6ISY4OJJCG/cache.db",
+        "bytes": 4096,
+        "sha256": "89a2318c76452be80e1d743f163f3dd96623b2b05604aa06985c6b5501238362"
+      },
+      {
+        "path": "webview2/EBWebView/GPUPersistentCache/DawnGraphiteCache/IJJICRHIKXILGDQE2YZMDJ6ISY4OJJCG/cache.db-wal",
+        "bytes": 1479112,
+        "sha256": "1f790d68a0996f0158e0903d9f4125bb4cfff13de9839bed86621d47240ea4b1"
+      },
+      {
+        "path": "webview2/EBWebView/Last Version",
+        "bytes": 13,
+        "sha256": "6f9f84d07d066b5b92aa2a01c483a938caf69bfea09d9578fada604bcc956838"
+      },
+      {
+        "path": "webview2/EBWebView/Local State",
+        "bytes": 2715,
+        "sha256": "ca965ee9367e20e3b9157e66005cfb434aca4660cb8517b68fefdfd8e7a83c5b"
+      },
+      {
+        "path": "webview2/EBWebView/ShaderCache/data_0",
+        "bytes": 8192,
+        "sha256": "d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e"
+      },
+      {
+        "path": "webview2/EBWebView/ShaderCache/data_1",
+        "bytes": 270336,
+        "sha256": "902f30c1fb0597d0734bc34b979ec5d131f8f39a4b71b338083821216ec8d61b"
+      },
+      {
+        "path": "webview2/EBWebView/ShaderCache/data_2",
+        "bytes": 8192,
+        "sha256": "ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7"
+      },
+      {
+        "path": "webview2/EBWebView/ShaderCache/data_3",
+        "bytes": 8192,
+        "sha256": "e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c"
+      },
+      {
+        "path": "webview2/EBWebView/ShaderCache/index",
+        "bytes": 262512,
+        "sha256": "3b2a5f7efe167e85222a573b1cbbcbb88be6288cdc1af412c0e32e5c2195e84a"
+      },
+      {
+        "path": "webview2/EBWebView/Variations",
+        "bytes": 86,
+        "sha256": "2741df9ee9e9d9883397078f94480e9bc1d9c76996eec5cfe4e77929337cbe93"
+      },
+      {
+        "path": "webview2/EBWebView/VariationsRuntimeSeedV2",
+        "bytes": 19,
+        "sha256": "1560b22b2264f7cb6b7f6910164813f76c5e8a06fb1acf85b375e687ee49c1ad"
+      },
+      {
+        "path": "webview2/EBWebView/VariationsSafeSeedV2",
+        "bytes": 19,
+        "sha256": "1560b22b2264f7cb6b7f6910164813f76c5e8a06fb1acf85b375e687ee49c1ad"
+      },
+      {
+        "path": "webview2/EBWebView/VariationsSeedV2",
+        "bytes": 11,
+        "sha256": "b4cc4174735c28360b9081be3c3d0552d8a4b3cdb54431ac00ed0d622bab6296"
+      }
+    ],
+    "manifest_sha256": "e5b1158c37107e4d6662e3d0d55c677e393f94f4815ea578e98ff1abcd271426",
+    "method": "SHA-256 of sorted JSON list of relative paths, byte lengths and file SHA-256; no profile content exported"
+  },
+  "final_state": {
+    "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
+    "present": true,
+    "sha256": "5acf3ff77b4420677b5923071f303facaba7a9273a346284a667a275df325146",
+    "bytes": 17,
+    "enabled": false,
+    "keys": [
+      "enabled"
+    ],
+    "selection": null,
+    "custom_content_present": false,
+    "raw_json": {
+      "enabled": false
+    }
+  },
+  "contract_passed": true,
+  "finalized_at": "2026-12-06T17:15:29.770156+00:00",
+  "publication_before_finalization": {
+    "json": "b5e360737eb0effb1a825a8a8c72953c5fd672fd7680e923dcb983271d80035f",
+    "md": "ca88b01d8139eb15fca04c106c1d4bef95e145a8fe4bab2a3a7566b6abe92757"
+  }
+}

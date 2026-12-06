@@ -1,0 +1,13 @@
+{
+  "launcher": "dist/release-5.0.0/package/bin/cathorizon.cmd",
+  "arguments": [
+    "--version"
+  ],
+  "exit_code": 0,
+  "stdout": "cathorizon v5.0.0",
+  "stderr": "",
+  "expected_version": "cathorizon v5.0.0",
+  "passed": true,
+  "profile_isolated": true,
+  "model_request": false
+}

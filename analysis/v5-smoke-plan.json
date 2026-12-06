@@ -1,0 +1,232 @@
+{
+  "task": "Plano de smoke isolado do CLI V5 por revisão estática",
+  "status": "static_review_complete_runtime_not_run",
+  "scope": {
+    "target_executed": false,
+    "recovered_scripts_executed": false,
+    "external_network_calls": false,
+    "delegation": false,
+    "source_modified": false,
+    "recovered_modified": false,
+    "native_modified": false,
+    "outputs": ["analysis/v5-smoke-plan.md", "analysis/v5-smoke-plan.json"],
+    "integration_owner": "agente6"
+  },
+  "origin": {
+    "artifact": "recovered/vault/opencode-cli.exe",
+    "previously_verified_sha256": "e8d90cdf2eaa2a3a8586b7eaaccbcd1b8bbd43484d59a3fa26e3b7c55c2bb503",
+    "evidence_base": "recovered/engine-sources/source-tree/packages",
+    "recovery_index": "analysis/engine-recovery.json"
+  },
+  "conclusion": {
+    "baseline_sufficient_for_v5": false,
+    "plugin_remove_gate_honored": true,
+    "models_fetch_gate_is_global_network_switch": false,
+    "exact_symbol_ensureGambiarraLocalGateway_found_in_recovered_packages": false,
+    "recovered_gateway_equivalent": "GambiarraGatewayLifecycle / syncGateway",
+    "required_additions": [
+      "GAMBIARRA_GATEWAY_ENABLED=0",
+      "LARPCODE_RICH_PRESENCE=0",
+      "-gambiarra.provider.beaverai",
+      "-larpcode.provider.puter",
+      "Staging sem Whisper nos caminhos de descoberta"
+    ]
+  },
+  "findings": [
+    {
+      "id": "bootstrap",
+      "trigger": "CLI entry import",
+      "effects": ["diagnostic file writes", "environment default", "global fetch wrapper registration"],
+      "immediate_external_io_found_in_examined_blocks": false,
+      "controls": ["LARPCODE_FORCE_TOR=0", "LARPCODE_CURL_IMPERSONATE=none", "LARPCODE_FREE_FALLBACK=0", "LARPCODE_REQUIRE_PROXY=0"],
+      "limitation": "curl none não remove o wrapper nem bloqueia fetch nativo",
+      "evidence": [
+        {"path": "cli/src/index.ts", "lines": [7, 45, 54, 112]},
+        {"path": "util/src/larpcode-bootstrap.ts", "lines": [206, 241, 296]},
+        {"path": "util/src/larpcode-impersonate-fetch.ts", "lines": [100, 3404]}
+      ]
+    },
+    {
+      "id": "egress_startup",
+      "plugin_id": "larpcode.spoof.user-agent",
+      "trigger": "plugin effect activation",
+      "effect": "ensureEgress pode conectar WARP ou iniciar Tor",
+      "control": "plugins remove operation by exact ID",
+      "force_tor_zero_selects": "warp",
+      "valid_egress_values": ["warp", "tor"],
+      "module_import_registration_only": "registerSecondaryEgressRotator armazena callback; não chama rotateTor nesse registro",
+      "evidence": [
+        {"path": "core/src/plugin/larpcode-ua-spoof.ts", "lines": [27, 30]},
+        {"path": "core/src/larpcode-egress.ts", "lines": [179, 192, 201]},
+        {"path": "util/src/larpcode-settings.ts", "lines": [233, 305, 313]}
+      ]
+    },
+    {
+      "id": "beaverai_catalog",
+      "plugin_id": "gambiarra.provider.beaverai",
+      "trigger": "activation starts scoped repeated refresh",
+      "requires_credentials_for_discovery": false,
+      "period_ms": 300000,
+      "respects_models_dev_fetch_gate": false,
+      "control": "plugins remove operation by exact ID",
+      "evidence": [{"path": "core/src/plugin/provider/beaverai.ts", "lines": [24, 965, 1779, 1800, 1841]}]
+    },
+    {
+      "id": "puter_catalog",
+      "plugin_id": "larpcode.provider.puter",
+      "trigger": "activation starts scoped repeated refresh",
+      "model_registration_needs_token": true,
+      "catalog_refresh_needs_token": false,
+      "period_ms": 900000,
+      "respects_models_dev_fetch_gate": false,
+      "control": "plugins remove operation by exact ID",
+      "evidence": [{"path": "core/src/plugin/provider/puter.ts", "lines": [18, 93, 119, 237, 250]}]
+    },
+    {
+      "id": "local_gateway",
+      "trigger": "server routes layer acquisition, not raw module import",
+      "default_enabled": true,
+      "bind_host": "127.0.0.1",
+      "default_port": 4199,
+      "independent_of_plugin_remove_list": true,
+      "control": "GAMBIARRA_GATEWAY_ENABLED=0",
+      "control_scope": "syncGateway evita listener; ciclo de vida ainda prepara a bridge",
+      "evidence": [
+        {"path": "util/src/larpcode-settings.ts", "lines": [108, 329]},
+        {"path": "server/src/routes.ts", "lines": [203, 208]},
+        {"path": "server/src/gambiarra-local-gateway.ts", "lines": [422, 435, 444, 476, 660]}
+      ]
+    },
+    {
+      "id": "discord_import_timer",
+      "trigger": "module timer and marketplace layer startup",
+      "timer_ms": 1000,
+      "effect": "local Discord IPC connection when enabled",
+      "control": "LARPCODE_RICH_PRESENCE=0",
+      "evidence": [
+        {"path": "server/src/larpcode-discord-rpc.ts", "lines": [233, 234, 314]},
+        {"path": "server/src/handlers/gambiarra-marketplace.ts", "lines": [219]},
+        {"path": "util/src/larpcode-settings.ts", "lines": [335]}
+      ]
+    },
+    {
+      "id": "stt_warmup",
+      "trigger": "marketplace server layer startup",
+      "plugin_remove_gate_applies": false,
+      "disable_flag_found": false,
+      "effect_when_dependencies_exist": ["whisper-server child", "ephemeral loopback listener", "loopback health polling"],
+      "control": "isolated CLI staging with no discovered whisper-server/model pair",
+      "env_path_is_exclusive_override": false,
+      "candidate_roots": [
+        "GAMBIARRA_WHISPER_DIR",
+        "cwd/installer/deps/whisper",
+        "cwd/deps/whisper",
+        "dirname(execPath)/../../../deps/whisper",
+        "dirname(execPath)/../../deps/whisper",
+        "dirname(execPath)/../deps/whisper",
+        "dirname(execPath)/deps/whisper",
+        "LOCALAPPDATA/Programs/GambiarraCode/deps/whisper",
+        "LOCALAPPDATA/Programs/GambiarraInfinite/deps/whisper",
+        "LOCALAPPDATA/Programs/LarpCode/deps/whisper"
+      ],
+      "recognized_models": ["ggml-small-q5_1.bin", "ggml-base.bin", "ggml-tiny.bin"],
+      "do_not_modify_distribution_dependencies": true,
+      "evidence": [
+        {"path": "server/src/handlers/gambiarra-marketplace.ts", "lines": [220]},
+        {"path": "core/src/gambiarra-stt.ts", "lines": [12, 34, 83, 94, 133, 160]}
+      ]
+    },
+    {
+      "id": "custom_providers_and_image",
+      "immediate_import_probe_found": false,
+      "network_triggers": ["probeModels invocation", "image generate invocation"],
+      "control": "fresh config/profile; no probes or inference in smoke",
+      "evidence": [
+        {"path": "core/src/gambiarra-custom-providers.ts", "lines": [30, 137, 262, 277]},
+        {"path": "core/src/gambiarra-image.ts", "lines": [479]}
+      ]
+    },
+    {
+      "id": "frontend",
+      "trigger": "serve handler installs local asset response transform",
+      "separate_frontend_process_found_in_path": false,
+      "sources": "embedded archive or local app/dist",
+      "control": "fetch HTML as text without browser or script execution",
+      "evidence": [
+        {"path": "cli/src/server-process.ts", "lines": [127]},
+        {"path": "cli/src/services/web-ui.ts", "lines": [21, 44, 48]},
+        {"path": "cli/src/app-assets.ts", "lines": [12, 26]}
+      ]
+    }
+  ],
+  "test_configuration": {
+    "OPENCODE_CONFIG_CONTENT": {
+      "plugins": [
+        "-larpcode.spoof.user-agent",
+        "-opencode.provider.ollama",
+        "-opencode.provider.lmstudio",
+        "-opencode.provider.vllm",
+        "-gambiarra.provider.beaverai",
+        "-larpcode.provider.puter"
+      ]
+    },
+    "optional_request_only_plugin_exclusions": ["-larpcode.provider.keyless", "-larpcode.provider.pollinations"],
+    "retained_prompt_plugin_ids": ["larpcode.prompt.auto-agents", "larpcode.prompt.jb-enforce"],
+    "environment": {
+      "OPENCODE_DISABLE_MODELS_FETCH": "1",
+      "OPENCODE_DISABLE_AUTOUPDATE": "1",
+      "OPENCODE_CONFIG_PROJECT_DISABLE": "1",
+      "OPENCODE_DISABLE_CLAUDE_CODE": "1",
+      "OPENCODE_DISABLE_FILEWATCHER": "1",
+      "OPENCODE_DISABLE_FFF": "1",
+      "LARPCODE_AUTO_ROTATE": "0",
+      "LARPCODE_FREE_FALLBACK": "0",
+      "LARPCODE_FORCE_TOR": "0",
+      "LARPCODE_CURL_IMPERSONATE": "none",
+      "LARPCODE_REQUIRE_PROXY": "0",
+      "GAMBIARRA_GATEWAY_ENABLED": "0",
+      "LARPCODE_RICH_PRESENCE": "0",
+      "NO_PROXY": "127.0.0.1,localhost,::1",
+      "no_proxy": "127.0.0.1,localhost,::1",
+      "DO_NOT_TRACK": "1",
+      "CI": "1"
+    },
+    "fresh_roots": ["XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_STATE_HOME", "OPENCODE_TEST_HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "TEMP", "TMP"],
+    "config_directory_alignment": "OPENCODE_CONFIG_DIR = XDG_CONFIG_HOME/opencode",
+    "no_inherited_credentials_or_proxies_or_otel_endpoints": true,
+    "no_service_registration": true,
+    "no_authentication_exceptions": true,
+    "no_distribution_feature_removal": true
+  },
+  "gate_evidence": [
+    {"path": "core/src/config/plugin/source.ts", "lines": [117, 138, 162]},
+    {"path": "core/src/plugin/supervisor.ts", "lines": [34, 38, 95]},
+    {"path": "core/src/plugin.ts", "lines": [80, 157, 164]},
+    {"path": "core/src/plugin/internal.ts", "lines": [268, 275, 278, 279, 280, 324]},
+    {"path": "core/src/plugin/provider.ts", "lines": [37]},
+    {"path": "core/src/plugin/larpcode-auto-rotate.ts", "lines": [88, 99, 100]},
+    {"path": "cli/src/server-process.ts", "lines": [119, 145, 150, 166]},
+    {"path": "cli/src/services/updater.ts", "lines": [858]},
+    {"path": "core/src/models-dev.ts", "lines": [650, 656, 701]},
+    {"path": "core/src/plugin/provider/opencode.ts", "lines": [225, 227]},
+    {"path": "server/src/larpcode-agent-export.ts", "lines": [270]},
+    {"path": "util/src/observability/otlp.ts", "lines": [63, 74]}
+  ],
+  "runtime_plan_not_executed": [
+    {"step": 1, "action": "Prepare staging and loopback-only external containment; verify every STT candidate"},
+    {"step": 2, "argv": ["--version"], "expected": "normal exit; no network/children"},
+    {"step": 3, "argv": ["--help"], "expected": "normal exit; no network/children"},
+    {"step": 4, "argv": ["serve", "--hostname", "127.0.0.1", "--port", "0"], "expected": "foreground, main listener only; existing internal ephemeral auth retained"},
+    {"step": 5, "action": "GET / on main loopback listener as raw text; no browser; unauthenticated API 401 is acceptable"},
+    {"step": 6, "action": "Observe beyond 1000 ms import timer; require no external connection/DNS attempts, auxiliary listeners or Tor/WARP/curl/Whisper children"},
+    {"step": 7, "action": "Terminate test process and verify port/child cleanup"}
+  ],
+  "gaps": [
+    "Static expectation only; integrated V5 build has not been run or certified by this review.",
+    "No existing application-wide offline switch was found in examined entrypoints.",
+    "STT warmup has no discovered disable flag; dependency discovery must be contained by test staging.",
+    "GAMBIARRA_GATEWAY_ENABLED controls the listener, not marketplace warmup or provider activation.",
+    "App flags and NO_PROXY do not replace external network containment.",
+    "Bounded entrypoint review is not a complete network audit of every dependency."
+  ]
+}

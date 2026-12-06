@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "checks": [
+    {
+      "contract": "complete inventories and exact embedding",
+      "passed": true
+    },
+    {
+      "contract": "artifact tampering rejected",
+      "passed": true
+    },
+    {
+      "contract": "checksum inconsistency rejected",
+      "passed": true
+    },
+    {
+      "contract": "setup without exact payload rejected",
+      "passed": true
+    }
+  ],
+  "product_executed": false,
+  "inputs": "temporary synthetic archives and carrier; no real PE executed",
+  "verifier_sha256": "6b4d02c35abc0c8f3e090bd019bc44930c269c6f584545fc27a8d830b654b8f0"
+}

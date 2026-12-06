@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "source": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.dom.json",
+      "path": "analysis/visual/autojb/01-initial-off.dom.json",
+      "size": 43785,
+      "sha256": "3ab0efc5c449d71963d871d2bc37eac8f50374c444916f286e93fda0253127e5"
+    },
+    {
+      "source": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.png",
+      "path": "analysis/visual/autojb/01-initial-off.png",
+      "size": 117499,
+      "sha256": "b734e637f11e563551b4fde8c37feb8d7ece5adeff2f19d7ab98a7fb29c94f62"
+    },
+    {
+      "source": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.dom.json",
+      "path": "analysis/visual/autojb/02-clicked-on.dom.json",
+      "size": 43785,
+      "sha256": "088b281723b00747d39890b6355615f65db7c0910fcff2c620461b1a9b546f3f"
+    },
+    {
+      "source": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.png",
+      "path": "analysis/visual/autojb/02-clicked-on.png",
+      "size": 270832,
+      "sha256": "4b8a89bee464b3676d7cf60e56b3e1df3874673aa5e9b592808142a3fc577525"
+    },
+    {
+      "source": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.dom.json",
+      "path": "analysis/visual/autojb/03-reloaded-on.dom.json",
+      "size": 43785,
+      "sha256": "d291dfc0741eeef1b293d744a811920c0691cc0c6cdffd500d23a0339989dd9a"
+    },
+    {
+      "source": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.png",
+      "path": "analysis/visual/autojb/03-reloaded-on.png",
+      "size": 269368,
+      "sha256": "0e8f00224478787c3806d0209d2332ca360fb196712f3418580b67e056a56d30"
+    },
+    {
+      "source": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.dom.json",
+      "path": "analysis/visual/autojb/04-clicked-off.dom.json",
+      "size": 43785,
+      "sha256": "d5a7f1ab045195b15a8a9646d8e15e53df2da4dedf7a45cd8cfabebe60c11dde"
+    },
+    {
+      "source": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.png",
+      "path": "analysis/visual/autojb/04-clicked-off.png",
+      "size": 154619,
+      "sha256": "db09d33cd5f850d077ffe2cb548576fe00e2379e60da84378d243ac41766ce2e"
+    }
+  ],
+  "copied_byte_identically": true,
+  "profile_or_logs_copied": false
+}

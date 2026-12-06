@@ -1,0 +1,1644 @@
+{
+  "schema_version": 1,
+  "scope": {
+    "setup": "GambiarraInfinite-V5-Setup.exe",
+    "comparison_tree": "GambiarraInfinite",
+    "source_code_recovered": false,
+    "target_executed": false,
+    "extracted_files": 0,
+    "endpoints_accessed": false,
+    "credential_values_recovered_or_logged": false,
+    "tor_or_warp_operated": false,
+    "writes": [
+      "analysis/setup-payload.json",
+      "analysis/setup-payload.md"
+    ]
+  },
+  "algorithm_provenance": {
+    "module": "tools/vault_analysis.py",
+    "size": 13473,
+    "sha256": "0148985dd0cf4a5a89116d3513a5ab1f5da68869777ddbb2d89b0ef8c67b2ae3",
+    "blake3": "22d1688df121233847d5ad833d08fef6968bd37063ab42456a3737fdd1ebb971",
+    "reused": [
+      "KDF_CONTEXT",
+      "PACKAGE_CONSTANT",
+      "validate_relative",
+      "reject_duplicate_keys",
+      "credential_rules"
+    ],
+    "change": "Streaming implementation; never calls recover(), write_once(), or target functions",
+    "reference": {
+      "path": "recovered/vault/_vault_recovery.json",
+      "size": 3155,
+      "sha256": "aa131fd8aec5339925f120482bedf12089f4b0df86f128181b75e5b859a63acd",
+      "blake3": "7f1965f94742783fd654512772ebb3c0156b454ac2720a9625cf61aff708c4cb"
+    }
+  },
+  "setup": {
+    "version": "5.0.0",
+    "build_id": "0e2b07d4e9ec67ac",
+    "manifest_size": 2454,
+    "manifest_sha256": "011cb63f9e4cffb434efe94c91ff89e48aee00cab894df54dab80fb40fac7fc3",
+    "container_size": 360416559,
+    "container_sha256": "179561ff535a1d94618ae52010ce63d4d993221c8f7501894e627a12befb319c",
+    "entries": [
+      {
+        "path": "GambiarraInfinite.exe",
+        "size": 155397534,
+        "container_data_offset": 2466,
+        "manifest_blake3": "885378e104756be2d5d4f469e43ac73f334b04e9b512fab02b4feeabb7bff420",
+        "blake3": "885378e104756be2d5d4f469e43ac73f334b04e9b512fab02b4feeabb7bff420",
+        "sha256": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/GambiarraInfinite.exe",
+          "status": "identical",
+          "size": 155397534,
+          "sha256": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6",
+          "blake3": "885378e104756be2d5d4f469e43ac73f334b04e9b512fab02b4feeabb7bff420"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [
+            {
+              "CompanyName": "GambiarraInfinite",
+              "FileDescription": "GambiarraInfinite",
+              "FileVersion": "5.0.0.0",
+              "OriginalFilename": "GambiarraInfinite.exe",
+              "ProductName": "GambiarraInfinite",
+              "ProductVersion": "5.0.0"
+            }
+          ],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "resource_declared",
+          "imported_dlls": [
+            "advapi32.dll",
+            "api-ms-win-core-synch-l1-2-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-private-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "bcrypt.dll",
+            "bcryptprimitives.dll",
+            "comctl32.dll",
+            "dwmapi.dll",
+            "gdi32.dll",
+            "KERNEL32.dll",
+            "kernel32.dll",
+            "ntdll.dll",
+            "ole32.dll",
+            "oleaut32.dll",
+            "shell32.dll",
+            "shlwapi.dll",
+            "user32.dll",
+            "ws2_32.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 1546240,
+          "minimum_os_header": [
+            4,
+            0
+          ],
+          "minimum_subsystem_header": [
+            5,
+            2
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/ggml-base.dll",
+        "size": 730112,
+        "container_data_offset": 155400008,
+        "manifest_blake3": "5fe45fe91257141b8925f05259ee52d1773e8f13503333a70967375d324fff3b",
+        "blake3": "5fe45fe91257141b8925f05259ee52d1773e8f13503333a70967375d324fff3b",
+        "sha256": "8d39c07aa87336605b9f635a620dca54717a05ee469a0a8360a98548c13f79f0",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/ggml-base.dll",
+          "status": "identical",
+          "size": 730112,
+          "sha256": "8d39c07aa87336605b9f635a620dca54717a05ee469a0a8360a98548c13f79f0",
+          "blake3": "5fe45fe91257141b8925f05259ee52d1773e8f13503333a70967375d324fff3b"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [
+            {
+              "export": "ggml_version",
+              "value": "1.0.0",
+              "function_rva": 533696,
+              "string_file_offset": 612192
+            }
+          ],
+          "build_const_returns": [
+            {
+              "export": "ggml_commit",
+              "value": "5eaee0c",
+              "function_rva": 468672,
+              "string_file_offset": 612200
+            }
+          ],
+          "component_version_status": "const_return_declared",
+          "imported_dlls": [
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-time-l1-1-0.dll",
+            "api-ms-win-crt-utility-l1-1-0.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCOMP140.DLL",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 730112,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/ggml-cpu-alderlake.dll",
+        "size": 1020928,
+        "container_data_offset": 156130128,
+        "manifest_blake3": "667fae5d29db49774db7341a6f237b287b8733177d165906453df3a1fb422f32",
+        "blake3": "667fae5d29db49774db7341a6f237b287b8733177d165906453df3a1fb422f32",
+        "sha256": "ad8f82b0844638d32ae3430164253c2959c6ced3df91dfe537bf4a4659a78192",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/ggml-cpu-alderlake.dll",
+          "status": "identical",
+          "size": 1020928,
+          "sha256": "ad8f82b0844638d32ae3430164253c2959c6ced3df91dfe537bf4a4659a78192",
+          "blake3": "667fae5d29db49774db7341a6f237b287b8733177d165906453df3a1fb422f32"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "not_declared_in_inspected_metadata",
+          "imported_dlls": [
+            "ADVAPI32.dll",
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "ggml-base.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCOMP140.DLL",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 1020928,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/ggml-cpu-cannonlake.dll",
+        "size": 1064448,
+        "container_data_offset": 157151064,
+        "manifest_blake3": "dc943f269f8330ed1573bdb25cd2846f470ff7c1407494a74559aee012df4fd0",
+        "blake3": "dc943f269f8330ed1573bdb25cd2846f470ff7c1407494a74559aee012df4fd0",
+        "sha256": "ee77279108cabd969f343d59e1b276cd4865e253fd9a95ff2964a3ffc8deb1e1",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/ggml-cpu-cannonlake.dll",
+          "status": "identical",
+          "size": 1064448,
+          "sha256": "ee77279108cabd969f343d59e1b276cd4865e253fd9a95ff2964a3ffc8deb1e1",
+          "blake3": "dc943f269f8330ed1573bdb25cd2846f470ff7c1407494a74559aee012df4fd0"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "not_declared_in_inspected_metadata",
+          "imported_dlls": [
+            "ADVAPI32.dll",
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "ggml-base.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCOMP140.DLL",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 1064448,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/ggml-cpu-cascadelake.dll",
+        "size": 1069056,
+        "container_data_offset": 158215520,
+        "manifest_blake3": "a14bb447db959bac40bd8bfb59c6cd58ba8b0a2c78dcc2c9a51fce2c52431081",
+        "blake3": "a14bb447db959bac40bd8bfb59c6cd58ba8b0a2c78dcc2c9a51fce2c52431081",
+        "sha256": "5fc36128c3fd4bdd9695a15a6fb107f0ddae8dfdfff5ebeb2c164cb86fab6c44",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/ggml-cpu-cascadelake.dll",
+          "status": "identical",
+          "size": 1069056,
+          "sha256": "5fc36128c3fd4bdd9695a15a6fb107f0ddae8dfdfff5ebeb2c164cb86fab6c44",
+          "blake3": "a14bb447db959bac40bd8bfb59c6cd58ba8b0a2c78dcc2c9a51fce2c52431081"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "not_declared_in_inspected_metadata",
+          "imported_dlls": [
+            "ADVAPI32.dll",
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "ggml-base.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCOMP140.DLL",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 1069056,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/ggml-cpu-haswell.dll",
+        "size": 1021952,
+        "container_data_offset": 159284584,
+        "manifest_blake3": "174acdeb2dc56e14330e231f2e5f49495c3583f41aa7b0ab610762abee354d65",
+        "blake3": "174acdeb2dc56e14330e231f2e5f49495c3583f41aa7b0ab610762abee354d65",
+        "sha256": "4f73242546d21ac9d969d7f0b65b59425b6735f200a282217e4bcdb1241b7412",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/ggml-cpu-haswell.dll",
+          "status": "identical",
+          "size": 1021952,
+          "sha256": "4f73242546d21ac9d969d7f0b65b59425b6735f200a282217e4bcdb1241b7412",
+          "blake3": "174acdeb2dc56e14330e231f2e5f49495c3583f41aa7b0ab610762abee354d65"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "not_declared_in_inspected_metadata",
+          "imported_dlls": [
+            "ADVAPI32.dll",
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "ggml-base.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCOMP140.DLL",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 1021952,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/ggml-cpu-icelake.dll",
+        "size": 1069056,
+        "container_data_offset": 160306544,
+        "manifest_blake3": "44191dbb804613f78d78c90823eb16ba9fdf753201d42f10e07512115dd4ca04",
+        "blake3": "44191dbb804613f78d78c90823eb16ba9fdf753201d42f10e07512115dd4ca04",
+        "sha256": "0c81fb0c1eb667d16704db6769746452204765948e0acccf5a4ac0c24d48de87",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/ggml-cpu-icelake.dll",
+          "status": "identical",
+          "size": 1069056,
+          "sha256": "0c81fb0c1eb667d16704db6769746452204765948e0acccf5a4ac0c24d48de87",
+          "blake3": "44191dbb804613f78d78c90823eb16ba9fdf753201d42f10e07512115dd4ca04"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "not_declared_in_inspected_metadata",
+          "imported_dlls": [
+            "ADVAPI32.dll",
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "ggml-base.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCOMP140.DLL",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 1069056,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/ggml-cpu-sandybridge.dll",
+        "size": 1051136,
+        "container_data_offset": 161375608,
+        "manifest_blake3": "9cb89da6039b6a1d298908ac565be5bd8b6c81797ce188e45679200986a130ef",
+        "blake3": "9cb89da6039b6a1d298908ac565be5bd8b6c81797ce188e45679200986a130ef",
+        "sha256": "7359322839c10611644a5f4905ae2bf94727f0d75199f7952c0156bbc07428a4",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/ggml-cpu-sandybridge.dll",
+          "status": "identical",
+          "size": 1051136,
+          "sha256": "7359322839c10611644a5f4905ae2bf94727f0d75199f7952c0156bbc07428a4",
+          "blake3": "9cb89da6039b6a1d298908ac565be5bd8b6c81797ce188e45679200986a130ef"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "not_declared_in_inspected_metadata",
+          "imported_dlls": [
+            "ADVAPI32.dll",
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "ggml-base.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCOMP140.DLL",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 1051136,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/ggml-cpu-skylakex.dll",
+        "size": 1064448,
+        "container_data_offset": 162426752,
+        "manifest_blake3": "5493eb84e40ef3a4a7bbc304e9310ab5e455536f2ee7b1e262b7efe9622ee1e9",
+        "blake3": "5493eb84e40ef3a4a7bbc304e9310ab5e455536f2ee7b1e262b7efe9622ee1e9",
+        "sha256": "1677c24c9dfc47e78af1a23151c39d7275198bc6195c6d3c6b303ab845527d48",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/ggml-cpu-skylakex.dll",
+          "status": "identical",
+          "size": 1064448,
+          "sha256": "1677c24c9dfc47e78af1a23151c39d7275198bc6195c6d3c6b303ab845527d48",
+          "blake3": "5493eb84e40ef3a4a7bbc304e9310ab5e455536f2ee7b1e262b7efe9622ee1e9"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "not_declared_in_inspected_metadata",
+          "imported_dlls": [
+            "ADVAPI32.dll",
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "ggml-base.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCOMP140.DLL",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 1064448,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/ggml-cpu-sse42.dll",
+        "size": 854016,
+        "container_data_offset": 163491208,
+        "manifest_blake3": "fd9a202aa79d3fc41545cd709abcd25b33fa119c7d67eba1b2fbfebf8259f3f2",
+        "blake3": "fd9a202aa79d3fc41545cd709abcd25b33fa119c7d67eba1b2fbfebf8259f3f2",
+        "sha256": "12750ca1f363f89aac65897eec07e263f529fd4935d0ee12922663c7904b95e2",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/ggml-cpu-sse42.dll",
+          "status": "identical",
+          "size": 854016,
+          "sha256": "12750ca1f363f89aac65897eec07e263f529fd4935d0ee12922663c7904b95e2",
+          "blake3": "fd9a202aa79d3fc41545cd709abcd25b33fa119c7d67eba1b2fbfebf8259f3f2"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "not_declared_in_inspected_metadata",
+          "imported_dlls": [
+            "ADVAPI32.dll",
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "ggml-base.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCOMP140.DLL",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 854016,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/ggml-cpu-x64.dll",
+        "size": 859136,
+        "container_data_offset": 164345232,
+        "manifest_blake3": "02f14d98af0e0ab741ab91531caefe623bda0e25819f7a6657c3482d6336167c",
+        "blake3": "02f14d98af0e0ab741ab91531caefe623bda0e25819f7a6657c3482d6336167c",
+        "sha256": "c693e520294a5c4c664676d32a5adbd4dd4afc737abd7f722299833d46807ad1",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/ggml-cpu-x64.dll",
+          "status": "identical",
+          "size": 859136,
+          "sha256": "c693e520294a5c4c664676d32a5adbd4dd4afc737abd7f722299833d46807ad1",
+          "blake3": "02f14d98af0e0ab741ab91531caefe623bda0e25819f7a6657c3482d6336167c"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "not_declared_in_inspected_metadata",
+          "imported_dlls": [
+            "ADVAPI32.dll",
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "ggml-base.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCOMP140.DLL",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 859136,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/ggml-small-q5_1.bin",
+        "size": 190085487,
+        "container_data_offset": 165204376,
+        "manifest_blake3": "793dc4e4ff11a2e821a309583b4f94b7297ffefa65b484332e814d3aa5f87ae2",
+        "blake3": "793dc4e4ff11a2e821a309583b4f94b7297ffefa65b484332e814d3aa5f87ae2",
+        "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/ggml-small-q5_1.bin",
+          "status": "identical",
+          "size": 190085487,
+          "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+          "blake3": "793dc4e4ff11a2e821a309583b4f94b7297ffefa65b484332e814d3aa5f87ae2"
+        },
+        "model_metadata": {
+          "file_offset": 0,
+          "header_bytes": 48,
+          "header_sha256": "0616fba9a79f46b8062144aebb4eb11d47c56dc3ee6e0f60e84ee04dc1dee312",
+          "hyperparameters_le32": {
+            "magic_le32": 1734831468,
+            "n_vocab": 51865,
+            "n_audio_ctx": 1500,
+            "n_audio_state": 768,
+            "n_audio_head": 12,
+            "n_audio_layer": 12,
+            "n_text_ctx": 448,
+            "n_text_state": 768,
+            "n_text_head": 12,
+            "n_text_layer": 12,
+            "n_mels": 80,
+            "ftype": 1009
+          },
+          "family_inference": "small model layout: audio/text width 768, 12 layers, 80 mel bins",
+          "quantization_name_evidence": "Filename declares q5_1; stored ftype is 1009",
+          "upstream_release_or_model_revision": null,
+          "execution_or_transcription_tested": false
+        }
+      },
+      {
+        "path": "deps/whisper/ggml.dll",
+        "size": 62464,
+        "container_data_offset": 355289871,
+        "manifest_blake3": "8ec2e19d59007fb32cd4578de659ce9385c7dfea5566ab8098a91c577204ea28",
+        "blake3": "8ec2e19d59007fb32cd4578de659ce9385c7dfea5566ab8098a91c577204ea28",
+        "sha256": "854b3c776bf7b5dfe12dc64206a81fece241582d49adff87346b934e1f006361",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/ggml.dll",
+          "status": "identical",
+          "size": 62464,
+          "sha256": "854b3c776bf7b5dfe12dc64206a81fece241582d49adff87346b934e1f006361",
+          "blake3": "8ec2e19d59007fb32cd4578de659ce9385c7dfea5566ab8098a91c577204ea28"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "not_declared_in_inspected_metadata",
+          "imported_dlls": [
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "ggml-base.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 62464,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/SDL2.dll",
+        "size": 2500096,
+        "container_data_offset": 355352343,
+        "manifest_blake3": "a800dade5279dabc0d3ef29a78cd3c551dba986a796fd54432e65b91198cf149",
+        "blake3": "a800dade5279dabc0d3ef29a78cd3c551dba986a796fd54432e65b91198cf149",
+        "sha256": "de23db1694a3c7a4a735e7ecd3d214b2023cc2267922c6c35d30c7fc7370d677",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/SDL2.dll",
+          "status": "identical",
+          "size": 2500096,
+          "sha256": "de23db1694a3c7a4a735e7ecd3d214b2023cc2267922c6c35d30c7fc7370d677",
+          "blake3": "a800dade5279dabc0d3ef29a78cd3c551dba986a796fd54432e65b91198cf149"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [
+            {
+              "CompanyName": "",
+              "FileDescription": "SDL",
+              "FileVersion": "2, 28, 5, 0",
+              "OriginalFilename": "SDL2.dll",
+              "ProductName": "Simple DirectMedia Layer",
+              "ProductVersion": "2, 28, 5, 0"
+            }
+          ],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "resource_declared",
+          "imported_dlls": [
+            "ADVAPI32.dll",
+            "GDI32.dll",
+            "IMM32.dll",
+            "KERNEL32.dll",
+            "msvcrt.dll",
+            "ole32.dll",
+            "OLEAUT32.dll",
+            "SETUPAPI.dll",
+            "SHELL32.dll",
+            "USER32.dll",
+            "VERSION.dll",
+            "WINMM.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 2500096,
+          "minimum_os_header": [
+            4,
+            0
+          ],
+          "minimum_subsystem_header": [
+            5,
+            2
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/whisper-cli.exe",
+        "size": 500736,
+        "container_data_offset": 357852447,
+        "manifest_blake3": "a96fe10bd7d2ae61f41ce1ec6a0d2fabdac476d29f3564fa297c289c3420bad7",
+        "blake3": "a96fe10bd7d2ae61f41ce1ec6a0d2fabdac476d29f3564fa297c289c3420bad7",
+        "sha256": "5d6dfed3346283b7deda6059540903c9fcffb438bdb9691dbbef8703215e74ab",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/whisper-cli.exe",
+          "status": "identical",
+          "size": 500736,
+          "sha256": "5d6dfed3346283b7deda6059540903c9fcffb438bdb9691dbbef8703215e74ab",
+          "blake3": "a96fe10bd7d2ae61f41ce1ec6a0d2fabdac476d29f3564fa297c289c3420bad7"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "not_declared_in_inspected_metadata",
+          "imported_dlls": [
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-utility-l1-1-0.dll",
+            "ggml.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "whisper.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 500736,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/whisper-server.exe",
+        "size": 747520,
+        "container_data_offset": 358353191,
+        "manifest_blake3": "336e0288ff96ea741281bc1c64bb83a3b85e56f12e8c7bc6fb0b47fd97d0798b",
+        "blake3": "336e0288ff96ea741281bc1c64bb83a3b85e56f12e8c7bc6fb0b47fd97d0798b",
+        "sha256": "214418f6705775f8a10fa21f9e4c76f1cd64b3446253cb4d6d9ce0d7c54e9292",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/whisper-server.exe",
+          "status": "identical",
+          "size": 747520,
+          "sha256": "214418f6705775f8a10fa21f9e4c76f1cd64b3446253cb4d6d9ce0d7c54e9292",
+          "blake3": "336e0288ff96ea741281bc1c64bb83a3b85e56f12e8c7bc6fb0b47fd97d0798b"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "not_declared_in_inspected_metadata",
+          "imported_dlls": [
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-time-l1-1-0.dll",
+            "api-ms-win-crt-utility-l1-1-0.dll",
+            "ggml.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll",
+            "whisper.dll",
+            "WS2_32.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 747520,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/whisper/whisper.dll",
+        "size": 1315840,
+        "container_data_offset": 359100719,
+        "manifest_blake3": "6d61151aea03ad7f944c7ad8d317ce2b020c2d5ea8e1594ba733954efa3efe9e",
+        "blake3": "6d61151aea03ad7f944c7ad8d317ce2b020c2d5ea8e1594ba733954efa3efe9e",
+        "sha256": "9b97c86cc0980bf630c673916b2ab7a3f8f591bc8ed59361210d21d111b61e79",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "GambiarraInfinite/deps/whisper/whisper.dll",
+          "status": "identical",
+          "size": 1315840,
+          "sha256": "9b97c86cc0980bf630c673916b2ab7a3f8f591bc8ed59361210d21d111b61e79",
+          "blake3": "6d61151aea03ad7f944c7ad8d317ce2b020c2d5ea8e1594ba733954efa3efe9e"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [
+            {
+              "export": "whisper_version",
+              "value": "1.9.6",
+              "function_rva": 364528,
+              "string_file_offset": 406452
+            }
+          ],
+          "build_const_returns": [],
+          "component_version_status": "const_return_declared",
+          "imported_dlls": [
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-utility-l1-1-0.dll",
+            "ggml-base.dll",
+            "ggml.dll",
+            "KERNEL32.dll",
+            "MSVCP140.dll",
+            "VCRUNTIME140.dll",
+            "VCRUNTIME140_1.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 1315840,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      }
+    ],
+    "trailing_container_bytes": 0,
+    "format": "GMBV5VLT",
+    "source_size": 345701668,
+    "source_sha256": "e498513d726806d52ae504926980cc7c925061a83514b64fa48eb3444b15bb6b",
+    "ciphertext_offset": 1489920,
+    "ciphertext_size_including_tag": 344211656,
+    "trailer_offset": 345701576,
+    "trailer_size": 92,
+    "outer_mac": "keyed BLAKE3 verified over nonce || salt || ciphertext_with_tag",
+    "aead": "ChaCha20-Poly1305 tag16 verified twice, nonce12, empty AAD",
+    "compression": "raw DEFLATE, complete and without trailing bytes",
+    "authentication_before_parsing": true,
+    "kdf": "Reused validated BLAKE3 context/package-format constant/salt algorithm; no values logged",
+    "max_io_and_inflation_chunk_bytes": 262144,
+    "extracted_files": 0,
+    "member_contents_logged": false,
+    "source_path": "GambiarraInfinite-V5-Setup.exe",
+    "binary_metadata": {
+      "format": "PE32+",
+      "machine": "0x8664",
+      "version_info": [
+        {
+          "CompanyName": "GambiarraInfinite",
+          "FileDescription": "GambiarraInfinite Setup",
+          "FileVersion": "5.0.0.0",
+          "OriginalFilename": "GambiarraInfinite-V5-Setup.exe",
+          "ProductName": "GambiarraInfinite",
+          "ProductVersion": "5.0.0"
+        }
+      ],
+      "version_const_returns": [],
+      "build_const_returns": [],
+      "component_version_status": "resource_declared",
+      "imported_dlls": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "bcryptprimitives.dll",
+        "comctl32.dll",
+        "dwmapi.dll",
+        "gdi32.dll",
+        "KERNEL32.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ole32.dll",
+        "oleaut32.dll",
+        "shell32.dll",
+        "shlwapi.dll",
+        "user32.dll"
+      ],
+      "authenticode": {
+        "embedded_certificate_table_present": false,
+        "file_offset": 0,
+        "size": 0,
+        "publisher_signature_verified": false,
+        "catalog_or_online_chain_checked": false
+      },
+      "pe_image_raw_end": 1489920,
+      "minimum_os_header": [
+        4,
+        0
+      ],
+      "minimum_subsystem_header": [
+        5,
+        2
+      ]
+    }
+  },
+  "nested_application_vault": {
+    "version": "5.0.0",
+    "build_id": "fe3eaa21e5ea625f",
+    "manifest_size": 850,
+    "manifest_sha256": "39e1a5734ecb4c2827534d0fa1e9b3bc1b5429600edb4c5fdf76591b5cc44439",
+    "container_size": 328267864,
+    "container_sha256": "618f359db039a67eaed08ecac19b993474b3e4bb7f372ab8bbc20620eb0aa59b",
+    "entries": [
+      {
+        "path": "opencode-cli.exe",
+        "size": 287785984,
+        "container_data_offset": 862,
+        "manifest_blake3": "cb4d7768e3d103bf08db1396c21d42dfa9a2d0491a8252b9328e7defd9a687fa",
+        "blake3": "cb4d7768e3d103bf08db1396c21d42dfa9a2d0491a8252b9328e7defd9a687fa",
+        "sha256": "e8d90cdf2eaa2a3a8586b7eaaccbcd1b8bbd43484d59a3fa26e3b7c55c2bb503",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "CatHorizon/recovered/vault/opencode-cli.exe",
+          "status": "identical",
+          "size": 287785984,
+          "sha256": "e8d90cdf2eaa2a3a8586b7eaaccbcd1b8bbd43484d59a3fa26e3b7c55c2bb503",
+          "blake3": "cb4d7768e3d103bf08db1396c21d42dfa9a2d0491a8252b9328e7defd9a687fa"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [
+            {
+              "FileDescription": "GambiarraInfinite V4.3 CLI",
+              "FileVersion": "1.4.5",
+              "OriginalFilename": "",
+              "ProductName": "GambiarraInfinite V4.3",
+              "ProductVersion": "1.4.5",
+              "CompanyName": "GambiarraInfinite"
+            }
+          ],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "resource_declared",
+          "imported_dlls": [
+            "ADVAPI32.dll",
+            "api-ms-win-core-synch-l1-2-0.dll",
+            "bcryptprimitives.dll",
+            "CRYPT32.dll",
+            "dbghelp.dll",
+            "IPHLPAPI.DLL",
+            "KERNEL32.dll",
+            "ntdll.dll",
+            "ole32.dll",
+            "OLEAUT32.dll",
+            "SHELL32.dll",
+            "USER32.dll",
+            "USERENV.dll",
+            "WS2_32.dll",
+            "WSOCK32.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 287785984,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/tor/tor.exe",
+        "size": 10248704,
+        "container_data_offset": 287786854,
+        "manifest_blake3": "5b45c99f5d2811ae2f9b45dd5259cf352bb05554ff0e0ac6e16edae599446c75",
+        "blake3": "5b45c99f5d2811ae2f9b45dd5259cf352bb05554ff0e0ac6e16edae599446c75",
+        "sha256": "da22856f95ee24f8ace4ad1ab04acbd818fd6c3042bc3cf8f1d7cc3fa3edcb2b",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "CatHorizon/recovered/vault/deps/tor/tor.exe",
+          "status": "identical",
+          "size": 10248704,
+          "sha256": "da22856f95ee24f8ace4ad1ab04acbd818fd6c3042bc3cf8f1d7cc3fa3edcb2b",
+          "blake3": "5b45c99f5d2811ae2f9b45dd5259cf352bb05554ff0e0ac6e16edae599446c75"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "not_declared_in_inspected_metadata",
+          "imported_dlls": [
+            "ADVAPI32.dll",
+            "api-ms-win-crt-conio-l1-1-0.dll",
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-private-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-time-l1-1-0.dll",
+            "api-ms-win-crt-utility-l1-1-0.dll",
+            "CRYPT32.dll",
+            "IPHLPAPI.DLL",
+            "KERNEL32.dll",
+            "SHELL32.dll",
+            "SHLWAPI.dll",
+            "USER32.dll",
+            "WS2_32.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 10248704,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ],
+          "version_path_candidates": []
+        }
+      },
+      {
+        "path": "deps/tor/geoip",
+        "size": 9855249,
+        "container_data_offset": 298035566,
+        "manifest_blake3": "7b96efc3a520320ab9bae165271fc421026cd761fcd692f210f988df895d42c5",
+        "blake3": "7b96efc3a520320ab9bae165271fc421026cd761fcd692f210f988df895d42c5",
+        "sha256": "5f0ebc505ad5a5b219f9c053ce6228c837669364349a1a70c236192dd99a1c3d",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "CatHorizon/recovered/vault/deps/tor/geoip",
+          "status": "identical",
+          "size": 9855249,
+          "sha256": "5f0ebc505ad5a5b219f9c053ce6228c837669364349a1a70c236192dd99a1c3d",
+          "blake3": "7b96efc3a520320ab9bae165271fc421026cd761fcd692f210f988df895d42c5"
+        }
+      },
+      {
+        "path": "deps/tor/geoip6",
+        "size": 16075127,
+        "container_data_offset": 307890823,
+        "manifest_blake3": "a4dfc1ade081f76b3980fadd63fc39304ec66687d9b5a2616d40e7e841db0d63",
+        "blake3": "a4dfc1ade081f76b3980fadd63fc39304ec66687d9b5a2616d40e7e841db0d63",
+        "sha256": "d6bc775efb8f970afacbb702ea0c80dbf9e2add32232afcfe3f376a972503b56",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "CatHorizon/recovered/vault/deps/tor/geoip6",
+          "status": "identical",
+          "size": 16075127,
+          "sha256": "d6bc775efb8f970afacbb702ea0c80dbf9e2add32232afcfe3f376a972503b56",
+          "blake3": "a4dfc1ade081f76b3980fadd63fc39304ec66687d9b5a2616d40e7e841db0d63"
+        }
+      },
+      {
+        "path": "deps/impersonate/curl-impersonate.exe",
+        "size": 4300800,
+        "container_data_offset": 323965958,
+        "manifest_blake3": "9e16dfc607c52a71ddbc0bc8c3a001da9e618186e0f583a5603e9310b7b261cf",
+        "blake3": "9e16dfc607c52a71ddbc0bc8c3a001da9e618186e0f583a5603e9310b7b261cf",
+        "sha256": "916551ba56031958049a69a903ee9a058e918b826d4c6667cd953d8dfc96247a",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "CatHorizon/recovered/vault/deps/impersonate/curl-impersonate.exe",
+          "status": "identical",
+          "size": 4300800,
+          "sha256": "916551ba56031958049a69a903ee9a058e918b826d4c6667cd953d8dfc96247a",
+          "blake3": "9e16dfc607c52a71ddbc0bc8c3a001da9e618186e0f583a5603e9310b7b261cf"
+        },
+        "binary_metadata": {
+          "format": "PE32+",
+          "machine": "0x8664",
+          "version_info": [
+            {
+              "CompanyName": "curl, https://curl.se/",
+              "FileDescription": "The curl executable",
+              "FileVersion": "8.23.0-IMPERSONATE",
+              "OriginalFilename": "curl.exe",
+              "ProductName": "The curl executable",
+              "ProductVersion": "8.23.0-IMPERSONATE"
+            }
+          ],
+          "version_const_returns": [],
+          "build_const_returns": [],
+          "component_version_status": "resource_declared",
+          "imported_dlls": [
+            "ADVAPI32.dll",
+            "bcrypt.dll",
+            "CRYPT32.dll",
+            "IPHLPAPI.DLL",
+            "KERNEL32.dll",
+            "Normaliz.dll",
+            "WS2_32.dll"
+          ],
+          "authenticode": {
+            "embedded_certificate_table_present": false,
+            "file_offset": 0,
+            "size": 0,
+            "publisher_signature_verified": false,
+            "catalog_or_online_chain_checked": false
+          },
+          "pe_image_raw_end": 4300800,
+          "minimum_os_header": [
+            6,
+            0
+          ],
+          "minimum_subsystem_header": [
+            6,
+            0
+          ]
+        }
+      },
+      {
+        "path": "deps/impersonate/LICENSE",
+        "size": 1098,
+        "container_data_offset": 328266766,
+        "manifest_blake3": "79b5f28736b009941af1f469a006efc514b9d9fc59b43d346bc5741d9f522801",
+        "blake3": "79b5f28736b009941af1f469a006efc514b9d9fc59b43d346bc5741d9f522801",
+        "sha256": "8084021a5d87f59b8ab4fe9f288c7eccb2d6435521c898ccc34291323b7076f5",
+        "manifest_hash_verified": true,
+        "comparison": {
+          "path": "CatHorizon/recovered/vault/deps/impersonate/LICENSE",
+          "status": "identical",
+          "size": 1098,
+          "sha256": "8084021a5d87f59b8ab4fe9f288c7eccb2d6435521c898ccc34291323b7076f5",
+          "blake3": "79b5f28736b009941af1f469a006efc514b9d9fc59b43d346bc5741d9f522801"
+        }
+      }
+    ],
+    "trailing_container_bytes": 0,
+    "format": "GMBV5VLT",
+    "source_size": 155397534,
+    "source_sha256": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6",
+    "ciphertext_offset": 1546240,
+    "ciphertext_size_including_tag": 153851202,
+    "trailer_offset": 155397442,
+    "trailer_size": 92,
+    "outer_mac": "keyed BLAKE3 verified over nonce || salt || ciphertext_with_tag",
+    "aead": "ChaCha20-Poly1305 tag16 verified twice, nonce12, empty AAD",
+    "compression": "raw DEFLATE, complete and without trailing bytes",
+    "authentication_before_parsing": true,
+    "kdf": "Reused validated BLAKE3 context/package-format constant/salt algorithm; no values logged",
+    "max_io_and_inflation_chunk_bytes": 262144,
+    "extracted_files": 0,
+    "member_contents_logged": false,
+    "source_path": "GambiarraInfinite/GambiarraInfinite.exe"
+  },
+  "comparison": {
+    "setup_vs_supplied_tree": {
+      "root": "GambiarraInfinite",
+      "identical": [
+        "GambiarraInfinite.exe",
+        "deps/whisper/ggml-base.dll",
+        "deps/whisper/ggml-cpu-alderlake.dll",
+        "deps/whisper/ggml-cpu-cannonlake.dll",
+        "deps/whisper/ggml-cpu-cascadelake.dll",
+        "deps/whisper/ggml-cpu-haswell.dll",
+        "deps/whisper/ggml-cpu-icelake.dll",
+        "deps/whisper/ggml-cpu-sandybridge.dll",
+        "deps/whisper/ggml-cpu-skylakex.dll",
+        "deps/whisper/ggml-cpu-sse42.dll",
+        "deps/whisper/ggml-cpu-x64.dll",
+        "deps/whisper/ggml-small-q5_1.bin",
+        "deps/whisper/ggml.dll",
+        "deps/whisper/SDL2.dll",
+        "deps/whisper/whisper-cli.exe",
+        "deps/whisper/whisper-server.exe",
+        "deps/whisper/whisper.dll"
+      ],
+      "missing": [],
+      "different": []
+    },
+    "supplied_tree_files_not_in_payload": [
+      {
+        "path": "gambiarra.cmd",
+        "size": 1157,
+        "sha256": "6434233b984027c2b15d143a0be8c822a5c7d8847da0ae29374712dab4334fb3",
+        "blake3": "bb1dfa31cfb367b76d1e356e9116a9955149a180ee3af95dc4f93428d36f11dd",
+        "interpretation": "Launcher generated by native Setup, not a payload member"
+      }
+    ],
+    "nested_vs_existing_recovery": {
+      "root": "CatHorizon/recovered/vault",
+      "identical": [
+        "opencode-cli.exe",
+        "deps/tor/tor.exe",
+        "deps/tor/geoip",
+        "deps/tor/geoip6",
+        "deps/impersonate/curl-impersonate.exe",
+        "deps/impersonate/LICENSE"
+      ],
+      "missing": [],
+      "different": []
+    },
+    "original_inventory_baseline": {
+      "path": "analysis/original-files.json",
+      "verified": true,
+      "compared_files": 19,
+      "mismatches": []
+    }
+  },
+  "components": {
+    "direct_files": 17,
+    "direct_bytes": 360413965,
+    "whisper_files": 16,
+    "whisper_bytes": 205016431,
+    "nested_files": 6,
+    "classification": "Binary distribution and model data; no claim of source-code or license equivalence"
+  },
+  "signature_summary": {
+    "pe_images_inspected": 20,
+    "embedded_authenticode_present": [],
+    "embedded_authenticode_absent": [
+      "Setup",
+      "GambiarraInfinite.exe",
+      "deps/whisper/ggml-base.dll",
+      "deps/whisper/ggml-cpu-alderlake.dll",
+      "deps/whisper/ggml-cpu-cannonlake.dll",
+      "deps/whisper/ggml-cpu-cascadelake.dll",
+      "deps/whisper/ggml-cpu-haswell.dll",
+      "deps/whisper/ggml-cpu-icelake.dll",
+      "deps/whisper/ggml-cpu-sandybridge.dll",
+      "deps/whisper/ggml-cpu-skylakex.dll",
+      "deps/whisper/ggml-cpu-sse42.dll",
+      "deps/whisper/ggml-cpu-x64.dll",
+      "deps/whisper/ggml.dll",
+      "deps/whisper/SDL2.dll",
+      "deps/whisper/whisper-cli.exe",
+      "deps/whisper/whisper-server.exe",
+      "deps/whisper/whisper.dll",
+      "opencode-cli.exe",
+      "deps/tor/tor.exe",
+      "deps/impersonate/curl-impersonate.exe"
+    ],
+    "publisher_signature_verified": false,
+    "limit": "PE certificate-directory presence checked statically; no catalog, trust-chain, revocation or network checks"
+  },
+  "setup_byte_coverage": {
+    "native_pe_prefix": {
+      "offset": 0,
+      "size": 1489920
+    },
+    "authenticated_ciphertext": {
+      "offset": 1489920,
+      "size": 344211656
+    },
+    "trailer": {
+      "offset": 345701576,
+      "size": 92
+    },
+    "whole_source_sha256_verified": true,
+    "unattributed_source_bytes": 0
+  },
+  "prerequisites": {
+    "webview2": {
+      "external_runtime_required_by_setup_ui": true,
+      "runtime_or_bootstrapper_entry_in_payload": false,
+      "static_evidence": "Setup PE native string at 0xDB490 requests Microsoft Edge WebView2 Runtime; initialization symbol at 0xDA9D2",
+      "host_installation_checked": false,
+      "packager_action": "Detect Runtime before constructing Wry UI; if missing, use official prerequisite flow. Recovered WebView2Loader strings do not mean the browser Runtime is bundled."
+    },
+    "whisper": {
+      "imported_dlls": [
+        "ADVAPI32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "GDI32.dll",
+        "ggml-base.dll",
+        "ggml.dll",
+        "IMM32.dll",
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "msvcrt.dll",
+        "ole32.dll",
+        "OLEAUT32.dll",
+        "SETUPAPI.dll",
+        "SHELL32.dll",
+        "USER32.dll",
+        "VCOMP140.DLL",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "VERSION.dll",
+        "whisper.dll",
+        "WINMM.dll",
+        "WS2_32.dll"
+      ],
+      "external_crt_imports": [
+        {
+          "dll": "MSVCP140.dll",
+          "present_in_setup_payload": false,
+          "required_by": [
+            "deps/whisper/ggml-base.dll",
+            "deps/whisper/ggml-cpu-alderlake.dll",
+            "deps/whisper/ggml-cpu-cannonlake.dll",
+            "deps/whisper/ggml-cpu-cascadelake.dll",
+            "deps/whisper/ggml-cpu-haswell.dll",
+            "deps/whisper/ggml-cpu-icelake.dll",
+            "deps/whisper/ggml-cpu-sandybridge.dll",
+            "deps/whisper/ggml-cpu-skylakex.dll",
+            "deps/whisper/ggml-cpu-sse42.dll",
+            "deps/whisper/ggml-cpu-x64.dll",
+            "deps/whisper/ggml.dll",
+            "deps/whisper/whisper-cli.exe",
+            "deps/whisper/whisper-server.exe",
+            "deps/whisper/whisper.dll"
+          ]
+        },
+        {
+          "dll": "VCOMP140.DLL",
+          "present_in_setup_payload": false,
+          "required_by": [
+            "deps/whisper/ggml-base.dll",
+            "deps/whisper/ggml-cpu-alderlake.dll",
+            "deps/whisper/ggml-cpu-cannonlake.dll",
+            "deps/whisper/ggml-cpu-cascadelake.dll",
+            "deps/whisper/ggml-cpu-haswell.dll",
+            "deps/whisper/ggml-cpu-icelake.dll",
+            "deps/whisper/ggml-cpu-sandybridge.dll",
+            "deps/whisper/ggml-cpu-skylakex.dll",
+            "deps/whisper/ggml-cpu-sse42.dll",
+            "deps/whisper/ggml-cpu-x64.dll"
+          ]
+        },
+        {
+          "dll": "VCRUNTIME140.dll",
+          "present_in_setup_payload": false,
+          "required_by": [
+            "deps/whisper/ggml-base.dll",
+            "deps/whisper/ggml-cpu-alderlake.dll",
+            "deps/whisper/ggml-cpu-cannonlake.dll",
+            "deps/whisper/ggml-cpu-cascadelake.dll",
+            "deps/whisper/ggml-cpu-haswell.dll",
+            "deps/whisper/ggml-cpu-icelake.dll",
+            "deps/whisper/ggml-cpu-sandybridge.dll",
+            "deps/whisper/ggml-cpu-skylakex.dll",
+            "deps/whisper/ggml-cpu-sse42.dll",
+            "deps/whisper/ggml-cpu-x64.dll",
+            "deps/whisper/ggml.dll",
+            "deps/whisper/whisper-cli.exe",
+            "deps/whisper/whisper-server.exe",
+            "deps/whisper/whisper.dll"
+          ]
+        },
+        {
+          "dll": "VCRUNTIME140_1.dll",
+          "present_in_setup_payload": false,
+          "required_by": [
+            "deps/whisper/ggml-base.dll",
+            "deps/whisper/ggml-cpu-alderlake.dll",
+            "deps/whisper/ggml-cpu-cannonlake.dll",
+            "deps/whisper/ggml-cpu-cascadelake.dll",
+            "deps/whisper/ggml-cpu-haswell.dll",
+            "deps/whisper/ggml-cpu-icelake.dll",
+            "deps/whisper/ggml-cpu-sandybridge.dll",
+            "deps/whisper/ggml-cpu-skylakex.dll",
+            "deps/whisper/ggml-cpu-sse42.dll",
+            "deps/whisper/ggml-cpu-x64.dll",
+            "deps/whisper/ggml.dll",
+            "deps/whisper/whisper-cli.exe",
+            "deps/whisper/whisper-server.exe",
+            "deps/whisper/whisper.dll"
+          ]
+        }
+      ],
+      "ucrt_api_sets_imported": true,
+      "cpu_variants": [
+        "deps/whisper/ggml-cpu-alderlake.dll",
+        "deps/whisper/ggml-cpu-cannonlake.dll",
+        "deps/whisper/ggml-cpu-cascadelake.dll",
+        "deps/whisper/ggml-cpu-haswell.dll",
+        "deps/whisper/ggml-cpu-icelake.dll",
+        "deps/whisper/ggml-cpu-sandybridge.dll",
+        "deps/whisper/ggml-cpu-skylakex.dll",
+        "deps/whisper/ggml-cpu-sse42.dll",
+        "deps/whisper/ggml-cpu-x64.dll"
+      ],
+      "cpu_requirement_limit": "Variant filenames identify multiple CPU builds; they do not establish the minimum ISA or guarantee runtime selection on an untested CPU.",
+      "runtime_suitability_tested": false
+    }
+  },
+  "coverage": {
+    "setup_container_entries": "all entries read, size-checked, SHA-256 and BLAKE3 computed",
+    "container_trailing_bytes": 0,
+    "nested_container": "all nested members authenticated, hashed and compared to prior recovery",
+    "pe_metadata": "All identical .exe/.dll members use their existing copy for PE versions/imports/certificate tables; undeclared versions remain unknown",
+    "authenticity_limit": "MAC/AEAD and hashes prove package self-consistency with the reused format algorithm, not publisher identity or a digital signature. Catalog/chain checks and binary execution were not performed.",
+    "source_limit": "The package contains compiled artifacts; the public Inno script is not the source of this Rust V5 Setup."
+  },
+  "packager_differences": [
+    "17 direct members exactly match the supplied tree; no missing or changed payload member",
+    "The extra gambiarra.cmd is installer-generated and must be regenerated for the selected CatHorizon path",
+    "Whisper model, 2 executables and 13 DLLs must stay together; not just whisper-server.exe",
+    "MSVCP140, VCRUNTIME140, VCRUNTIME140_1 and VCOMP140 are imported but absent from direct and nested manifests",
+    "WebView2 Runtime and its bootstrapper are absent from all manifest paths; the UI requires an external Runtime",
+    "Nested engine VERSIONINFO declares 1.4.5 and V4.3 branding despite both package manifests declaring 5.0.0",
+    "The six nested engine/network/license files belong to the embedded application vault, not the direct install file list",
+    "No WARP MSI, VC redistributable EXE or WebView2 runtime member is listed; optional install-time downloads are outside this authenticated payload",
+    "Missing product source for binary helpers is not supplied by their presence in the package or by the older public Inno script"
+  ],
+  "verification": {
+    "cross_library_aead_fixture": "passed",
+    "chunk_boundaries": [
+      1,
+      3,
+      17,
+      262144
+    ],
+    "outer_mac_corruption_rejected": true,
+    "aead_corruption_with_valid_outer_mac_rejected": true
+  },
+  "tool": {
+    "path": "tools/inspect_setup_payload.py",
+    "sha256": "ae83f86b65eefc1afb5e921afd8199596c259e96c5cfd65a43efa0ffd4a18f6f"
+  }
+}

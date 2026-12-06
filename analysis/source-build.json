@@ -1,0 +1,354 @@
+{
+  "status": "source-built-v5",
+  "version": "5.0.0",
+  "variant": "V5",
+  "buildRevision": "20261206-134419-4a095c",
+  "baseSource": {
+    "repository": "https://github.com/ArthurSimin/GambiarraInfinite.git",
+    "commit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+    "license": "MIT"
+  },
+  "referenceArtifact": {
+    "path": "${PROJECT_ROOT}\\recovered\\vault\\opencode-cli.exe",
+    "sha256": "e8d90cdf2eaa2a3a8586b7eaaccbcd1b8bbd43484d59a3fa26e3b7c55c2bb503",
+    "size": 287785984
+  },
+  "reconstruction": "Integrated stored V5 engine sources plus readable reconstructed web deployment assets; original frontend TSX unavailable",
+  "artifacts": [
+    {
+      "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-134419-4a095c\\cli\\cli-windows-x64\\bin\\cathorizon.exe",
+      "sha256": "6E7D725F12B67C9425910B4D7D0FC2835095AB46A22D8A1BC28C4C985CE6C1BE",
+      "bytes": 288553984
+    },
+    {
+      "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-134419-4a095c\\cli\\cli-windows-x64\\bin\\opencode.exe",
+      "sha256": "6E7D725F12B67C9425910B4D7D0FC2835095AB46A22D8A1BC28C4C985CE6C1BE",
+      "bytes": 288553984
+    }
+  ],
+  "buildResult": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-134419-4a095c\\build-result.json",
+  "cli": {
+    "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-134419-4a095c\\cli\\cli-windows-x64\\bin\\cathorizon.exe",
+    "sha256": "6E7D725F12B67C9425910B4D7D0FC2835095AB46A22D8A1BC28C4C985CE6C1BE",
+    "bytes": 288553984,
+    "format": "PE32+",
+    "machine": "AMD64 / 0x8664",
+    "versionExitCode": 0,
+    "versionStdout": "cathorizon v5.0.0",
+    "helpExitCode": 0
+  },
+  "inputs": {
+    "sourceProvenance": "source/packages/v5-recovery/provenance.json",
+    "finalIntegration": "source/packages/v5-recovery/integration.json",
+    "resourceProvenance": "source/packages/v5-recovery/resources.json",
+    "webProvenance": "source/packages/v5-web/provenance.json",
+    "webAssetFiles": 2878,
+    "webAssetBytes": 93747816,
+    "displayLiteralReplacements": 995,
+    "originalFrontendTsxRecovered": false,
+    "originalExecutableIncludedAsSource": false
+  },
+  "integration": {
+    "storedModules": 76,
+    "newModules": 24,
+    "existingModules": 52,
+    "textResourcesVerified": 23,
+    "textResourcesUpdated": 8,
+    "differingSources": 214,
+    "equalAstAfterTrustedTransform": 144,
+    "transformedTsxNotCopied": 136,
+    "transformedTsxWithManualChanges": 14,
+    "generatedBindingsPreserved": [
+      "packages/plugin/src/runtime-modules.ts",
+      "packages/core/src/filesystem/watcher-binding.ts",
+      "packages/core/src/persistent-pty/pty-binding.ts"
+    ],
+    "sourceArchive": {
+      "requiredInputFiles": 3004,
+      "missingOrExcluded": [],
+      "externalRecoveredTreeRequiredForBuild": false
+    }
+  },
+  "securityDelta": {
+    "finding": "FIND-NATIVE-HOST",
+    "path": "packages/server/src/middleware/authorization.ts",
+    "change": "Removed only the environment/Host prefix branch that returned authorized without a credential. Standard Basic, signed session token and cookie verification remain.",
+    "nativeEnvironmentNoLongerAuthenticatesRequests": true,
+    "preservedOriginalRecovery": true,
+    "regressionBefore": ".cathorizon-build/v5-check-2026-12-06T16-43-49-475Z/results.json",
+    "regressionAfter": ".cathorizon-build/v5-check-2026-12-06T16-44-03-578Z/results.json",
+    "hosts": [
+      "localhost",
+      "127.0.0.1",
+      "[::1]",
+      "127.0.0.1.evil"
+    ],
+    "anonymousAndWrongPasswordStatus": 401,
+    "validBasicPairingTokenAndCookieStatus": 200
+  },
+  "toolchain": {
+    "bun": "1.4.4",
+    "referenceBunObserved": "1.4.5",
+    "bun144BuildAndLocalChecksSucceeded": true,
+    "allExternalProviderBehaviorVerified": false,
+    "workspaceManifestVersionsChanged": false,
+    "newWorkspaceDependency": "@opencode/server -> @opencode/ai workspace:*",
+    "dependencyInstall": "bun install --frozen-lockfile --ignore-scripts",
+    "postinstallExecuted": false
+  },
+  "tests": {
+    "pass": 120,
+    "skip": 2,
+    "fail": 0,
+    "suites": [
+      {
+        "suite": "core-v5",
+        "pass": 14,
+        "skip": 0,
+        "result": "${PROJECT_ROOT}\\source\\.cathorizon-build\\v5-check-2026-12-06T16-31-05-219Z\\core-v5\\stderr.log"
+      },
+      {
+        "suite": "server-gateway",
+        "pass": 2,
+        "skip": 0,
+        "result": "${PROJECT_ROOT}\\source\\.cathorizon-build\\v5-check-2026-12-06T16-31-05-219Z\\server-gateway\\stderr.log"
+      },
+      {
+        "suite": "cli",
+        "pass": 21,
+        "skip": 0,
+        "result": "${PROJECT_ROOT}\\source\\.cathorizon-build\\v5-check-2026-12-06T16-31-05-219Z\\cli\\stderr.log"
+      },
+      {
+        "suite": "app",
+        "pass": 38,
+        "skip": 0,
+        "result": "${PROJECT_ROOT}\\source\\.cathorizon-build\\v5-check-2026-12-06T16-31-05-219Z\\app\\stderr.log"
+      },
+      {
+        "suite": "tui",
+        "pass": 39,
+        "skip": 2,
+        "result": "${PROJECT_ROOT}\\source\\.cathorizon-build\\v5-check-2026-12-06T16-34-50-711Z\\tui\\stderr.log"
+      },
+      {
+        "suite": "server-auth",
+        "pass": 6,
+        "skip": 0,
+        "result": "${PROJECT_ROOT}\\source\\.cathorizon-build\\v5-check-2026-12-06T16-44-03-578Z\\server-auth\\stderr.log"
+      }
+    ],
+    "coreProfilesVoiceConfiguration": 14,
+    "localGateway": 2,
+    "cliAcpStats": 21,
+    "tui": 39,
+    "app": 38,
+    "firstResults": "source/.cathorizon-build/v5-check-2026-12-06T16-31-05-219Z/results.json",
+    "correctedTuiResults": "source/.cathorizon-build/v5-check-2026-12-06T16-34-50-711Z/results.json",
+    "externalProviderCalls": false,
+    "modelCalls": false,
+    "vpnOrMsiStarted": false,
+    "whisperStarted": false,
+    "fullServeIntegrationPerformedHere": false
+  },
+  "smoke": {
+    "helper": "source/script/smoke-v5.ps1",
+    "versionAndHelpExecuted": true,
+    "serveRecipeExecutedHere": false,
+    "serveArgs": [
+      "serve",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "0"
+    ],
+    "authUser": "opencode",
+    "authPasswordEnvironment": "OPENCODE_PASSWORD",
+    "nativeRustAuthBypassVariableNotInherited": true,
+    "rpcDisabledBy": "LARPCODE_RICH_PRESENCE=0",
+    "secondaryGatewayDisabledBy": "GAMBIARRA_GATEWAY_ENABLED=0",
+    "startupPluginsExcludedOnlyForSmoke": [
+      "larpcode.spoof.user-agent",
+      "gambiarra.provider.beaverai",
+      "larpcode.provider.puter",
+      "opencode.provider.ollama",
+      "opencode.provider.lmstudio",
+      "opencode.provider.vllm"
+    ],
+    "networkCapturePerformed": false
+  },
+  "evidence": {
+    "moduleDiff": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-134419-4a095c\\v5-source-modules.patch",
+    "moduleDiffSha256": "35f05b275deb2cef3ef7fbc861dc46b69b886163b2552e797eed4f5136661365",
+    "largeSnapshotDiffOmittedButHashedInResourceManifest": true,
+    "recoveredInputsVerifiedUnchanged": 2977
+  },
+  "preservedPreviousBuild": {
+    "buildResult": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-130204-ea2ffd\\build-result.json",
+    "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-130204-ea2ffd\\cli\\cli-windows-x64\\bin\\cathorizon.exe",
+    "sha256": "A580BD14536386F14128828E5CABD1015A9B6B86453FF35D3B8B6D4A7759CDCE",
+    "unchanged": true
+  },
+  "limitations": [
+    "The original frontend TSX and native runtime sources were not recovered.",
+    "Bun 1.4.4 compiled this reconstruction; the reference showed Bun 1.4.5.",
+    "Whisper speech inference needs whisper-cli.exe or whisper-server.exe and a model under deps/whisper; inference was not run.",
+    "External marketplace, model, image and Discord availability were not exercised.",
+    "Host runtime, installer, signing and final release integration belong to the main task.",
+    "Previous Electron bundles contain the public-source build and are not the V5 product output.",
+    "Inherited update feeds and service URLs retain their real upstream addresses."
+  ],
+  "preservedOriginalFindings": [
+    {
+      "id": "FIND-JB-REMOVE",
+      "status": "Original behavior retained",
+      "detail": "Removing an installed profile can leave the raw saved jb:<slug> selection because selection() already falls back to auto; reinstalling the slug can restore it."
+    },
+    {
+      "id": "FIND-JB-EMPTY",
+      "status": "Original behavior retained",
+      "detail": "An empty custom persona still yields the contract in systemParts(), while AutoAgents can return early; gateway and session hook behavior differ for this case."
+    }
+  ],
+  "detailsReport": "analysis/v5-source-build.md",
+  "previousPublicBuild": {
+    "status": "source-built-cli-web-and-electron-bundles",
+    "source": {
+      "repository": "https://github.com/ArthurSimin/GambiarraInfinite.git",
+      "baseCommit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+      "license": "MIT",
+      "localV5SourceEquivalenceEstablished": false
+    },
+    "version": "2.3.0-cathorizon.1",
+    "channel": "local",
+    "toolchain": {
+      "bun": "1.4.4",
+      "dependenciesPreviouslyInstalled": 1667,
+      "dependencyInstallArguments": [
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "postinstallExecutedInThisStage": false
+    },
+    "cli": {
+      "success": true,
+      "buildResult": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-130204-ea2ffd\\build-result.json",
+      "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-130204-ea2ffd\\cli\\cli-windows-x64\\bin\\cathorizon.exe",
+      "internalPath": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-130204-ea2ffd\\cli\\cli-windows-x64\\bin\\opencode.exe",
+      "bytes": 286081536,
+      "sha256": "A580BD14536386F14128828E5CABD1015A9B6B86453FF35D3B8B6D4A7759CDCE",
+      "format": "PE32+",
+      "machine": "AMD64 / 0x8664",
+      "optionalHeaderMagic": "0x020b",
+      "versionExitCode": 0,
+      "versionStdout": "cathorizon v2.3.0-cathorizon.1",
+      "helpExitCode": 0,
+      "downloadedProductBinaryUsed": false
+    },
+    "web": {
+      "success": true,
+      "path": "${PROJECT_ROOT}\\source\\packages\\app\\dist",
+      "embeddedInCli": true,
+      "filesIncludingSourceMaps": 5511,
+      "bytesIncludingSourceMaps": 156528505,
+      "indexSha256": "57a27f4b45728959fee6bbe098dd787f4a297319a5268b010605180e96ec43b8"
+    },
+    "desktop": {
+      "success": true,
+      "buildResult": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-130453-89417e\\build-result.json",
+      "bundlesPath": "${PROJECT_ROOT}\\source\\packages\\desktop\\out",
+      "files": 6002,
+      "bundledCliPath": "${PROJECT_ROOT}\\source\\packages\\desktop\\resources\\opencode-cli.exe",
+      "bundledCliSha256": "A580BD14536386F14128828E5CABD1015A9B6B86453FF35D3B8B6D4A7759CDCE",
+      "mainAndPreloadSyntaxVerified": true,
+      "electronStarted": false,
+      "installerBuilt": false,
+      "signed": false
+    },
+    "preservation": {
+      "protectedFilesCompared": 13,
+      "unchangedAfterOnlyCrlfNormalization": true,
+      "autoJbToggleRestored": true,
+      "autoJbProfilesAndHookPreserved": true,
+      "warpTorAndAutomaticRotationPreserved": true,
+      "newEvasionMechanismsAdded": false,
+      "maximumContentCharacters": 750000,
+      "maximumPresets": 20,
+      "maximumPresetNameCharacters": 80,
+      "technicalLimitsChanged": false
+    },
+    "tests": {
+      "appCoreCliTuiPassed": 103,
+      "desktopConfigPassed": 9,
+      "desktopConfigFailed": 2,
+      "tuiSkipped": 2,
+      "cliHelpFilteredOut": 11,
+      "finalResults": "source/.cathorizon-build/tests-final-20261206-125947/results.json",
+      "earlierAutoJbAndDesktopConfigLogs": "source/.cathorizon-build/tests-20261206-125459",
+      "missingBaseCommitResources": [
+        "packages/desktop/resources/linux/opencode-desktop.desktop",
+        "packages/desktop/resources/windows/installer.nsh"
+      ],
+      "newRedundantSuiteAdded": false
+    },
+    "smoke": {
+      "helper": "${PROJECT_ROOT}\\source\\.cathorizon-build\\smoke-source.ps1",
+      "powershellSyntaxVerified": true,
+      "serveRecipeExecutedHere": false,
+      "serveArguments": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0"
+      ],
+      "basicAuthUsername": "opencode",
+      "passwordVariable": "OPENCODE_PASSWORD",
+      "productLegacyPasswordAlias": "OPENCODE_SERVER_PASSWORD",
+      "helperGeneratesEphemeralPasswordWhenAbsent": true,
+      "environment": {
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": "1",
+        "OPENCODE_DISABLE_CLAUDE_CODE": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_FFF": "1",
+        "LARPCODE_AUTO_ROTATE": "0",
+        "LARPCODE_FREE_FALLBACK": "0",
+        "LARPCODE_FORCE_TOR": "0",
+        "LARPCODE_CURL_IMPERSONATE": "none",
+        "LARPCODE_REQUIRE_PROXY": "0",
+        "DO_NOT_TRACK": "1"
+      },
+      "processOnlyConfiguration": {
+        "plugins": [
+          "-larpcode.spoof.user-agent",
+          "-opencode.provider.ollama",
+          "-opencode.provider.lmstudio",
+          "-opencode.provider.vllm"
+        ]
+      },
+      "autoRotateFalseAlonePreventsStartupWarp": false,
+      "otelEndpointMustNotBeInherited": true,
+      "freshXdgProfileDatabaseTempAndCwd": true,
+      "networkCapturePerformed": false,
+      "modelRequestPerformed": false,
+      "warpTorMsiStarted": false
+    },
+    "evidence": {
+      "diff": "source/.cathorizon-build/20261206-130204-ea2ffd/source-rebranding.patch",
+      "diffSha256": "3ebf7dbc7a033f20f692a2f68c0d86888cc36ce59602f6a10ece947dbf0c8681",
+      "sourceEvidence": "source/.cathorizon-build/20261206-130204-ea2ffd/source-evidence.json",
+      "cliVerification": "source/.cathorizon-build/20261206-130204-ea2ffd/verification.json"
+    },
+    "limitations": [
+      "Public source has not been established as the local V5 source.",
+      "Main integration owns host runtime, installer and signing.",
+      "Two desktop packaging resource tests fail because their input files are absent from the base commit.",
+      "Inherited updater URLs still target Tazmyan/LarpCode; no CatHorizon update feed was invented.",
+      "Channel icons and historical upstream assets remain; visual identity with local V5 is unproven.",
+      "Serve containment recipe is statically reviewed and has not been run here."
+    ]
+  }
+}

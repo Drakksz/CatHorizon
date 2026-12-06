@@ -1,0 +1,46 @@
+{
+  "success": true,
+  "directory": "${PROJECT_ROOT}\\dist\\release-5.0.0",
+  "artifacts": [
+    {
+      "name": "CatHorizon-Payload.zip",
+      "size": 345187533,
+      "sha256": "ae84dfddb34dd7e55ecc9bcec218d67718af6c7e25578be59cc55ad210d92274"
+    },
+    {
+      "name": "CatHorizon-Setup.exe",
+      "size": 346951168,
+      "sha256": "d9055968b7fe5b34ec9c80cd171e51780226778310246a0b5878b0fe7aad92d6"
+    },
+    {
+      "name": "CatHorizon-Source.zip",
+      "size": 76620990,
+      "sha256": "673a7f85402676d9dd8d4cc2b78dd5aaf9992126794f475d5da74cbde9eda664"
+    }
+  ],
+  "payload": {
+    "archive": "CatHorizon-Payload.zip",
+    "files": 37,
+    "expanded_size": 536166392,
+    "inventory_verified": true,
+    "version": "5.0.0",
+    "engine_sha256": "6e7d725f12b67c9425910b4d7d0fc2835095ab46a22d8a1bc28c4c985ce6c1be",
+    "engine_manifest_verified": true
+  },
+  "sources": {
+    "archive": "CatHorizon-Source.zip",
+    "files": 12253,
+    "expanded_size": 213658554,
+    "inventory_verified": true,
+    "required_source_components_verified": true,
+    "v5_inputs_verified": 2998
+  },
+  "embedding": {
+    "payload_size": 345187533,
+    "payload_sha256": "ae84dfddb34dd7e55ecc9bcec218d67718af6c7e25578be59cc55ad210d92274",
+    "setup_file_offset": 991680,
+    "exact_bytes_embedded": true
+  },
+  "product_executed": false,
+  "runtime_parity_verified": false
+}

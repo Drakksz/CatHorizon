@@ -1,0 +1,9 @@
+{
+  "status": "conforme",
+  "manifest": "${PROJECT_ROOT}\\analysis\\original-files.json",
+  "checked_files": 19,
+  "total_bytes": 706116790,
+  "missing": [],
+  "added": [],
+  "changed": []
+}

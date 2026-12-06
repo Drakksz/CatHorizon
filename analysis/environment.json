@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-06",
+  "platform": "Windows",
+  "shell": "PowerShell",
+  "workspace": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)",
+  "collection": {
+    "description": "Inventário confirmado na inspeção anterior, reutilizado sem nova varredura da toolchain.",
+    "discovery": "Get-Command e diretórios padrão específicos; nenhuma varredura de disco inteiro.",
+    "target_executed": false,
+    "software_installed": false,
+    "credential_configuration_read": false
+  },
+  "tools": [
+    {
+      "name": "Node.js",
+      "version": "26.13.1",
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "evidence": "Execução de --version."
+    },
+    {
+      "name": "npm",
+      "version": "11.20.0",
+      "path": "C:\\Program Files\\nodejs\\npm.cmd",
+      "evidence": "Versão no manifesto C:\\Program Files\\nodejs\\node_modules\\npm\\package.json; wrapper encontrado por Get-Command."
+    },
+    {
+      "name": "pnpm",
+      "version": "11.22.0",
+      "path": "C:\\Users\\Drakksz\\AppData\\Roaming\\npm\\pnpm.cmd",
+      "evidence": "Versão no manifesto do pacote global pnpm; wrapper encontrado por Get-Command."
+    },
+    {
+      "name": "Bun",
+      "version": "1.3.14",
+      "path": "C:\\Users\\Drakksz\\.bun\\bin\\bun.exe",
+      "evidence": "Execução de --version."
+    },
+    {
+      "name": "Python",
+      "version": "3.14.6",
+      "path": "C:\\Python314\\python.exe",
+      "evidence": "Execução de -B -I --version; também listado por py -0p.",
+      "packages": {"pip": "26.1.2"},
+      "packages_not_found": ["pytest", "PyInstaller", "Nuitka", "pefile", "playwright"]
+    },
+    {
+      "name": "Python",
+      "version": "3.13.5",
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "evidence": "Execução de -B -I --version; versões dos pacotes via importlib.metadata, sem importá-los.",
+      "packages": {"pip": "26.1.2", "PyInstaller": "6.11.0", "playwright": "1.55.0", "pefile": "2023.2.7"},
+      "packages_not_found": ["pytest", "Nuitka"]
+    },
+    {
+      "name": "Python",
+      "version": "3.12.16",
+      "path": "C:\\Users\\Drakksz\\.local\\bin\\python3.12.exe",
+      "evidence": "Execução de -B -I --version; pacotes desse ambiente não inventariados."
+    },
+    {
+      "name": "Python Launcher",
+      "file_version": "3.14.6150.1013",
+      "path": "C:\\Windows\\py.exe",
+      "evidence": "Metadados do executável e execução de -0p."
+    },
+    {
+      "name": "uv",
+      "version": "0.13.7",
+      "path": "C:\\Users\\Drakksz\\.local\\bin\\uv.exe",
+      "evidence": "Execução de --version."
+    },
+    {
+      "name": ".NET",
+      "path": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "sdk_versions": ["6.0.136", "6.0.428", "10.0.201"],
+      "sdk_directory": "C:\\Program Files\\dotnet\\sdk",
+      "runtimes": {
+        "Microsoft.AspNetCore.App": ["6.0.36", "8.0.25", "10.0.5"],
+        "Microsoft.NETCore.App": ["5.0.17", "6.0.36", "8.0.25", "8.0.34", "10.0.5"],
+        "Microsoft.WindowsDesktop.App": ["5.0.17", "6.0.36", "8.0.25", "8.0.34", "10.0.5"]
+      },
+      "evidence": "Execução de --list-sdks e --list-runtimes; nenhum restore ou build."
+    },
+    {
+      "name": "Java / Javac Temurin",
+      "version": "25.0.3",
+      "runtime_build": "25.0.3+9-LTS",
+      "directory": "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.3.9-hotspot\\bin",
+      "confirmed_executables": ["java.exe", "javac.exe", "jpackage.exe", "jar.exe"],
+      "evidence": "java -version e javac -version; jar e jpackage encontrados por Get-Command."
+    },
+    {
+      "name": "Java legado Oracle",
+      "file_version": "8.0.4610.11",
+      "path": "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path\\java.exe",
+      "evidence": "Metadados retornados por Get-Command; não executado."
+    },
+    {
+      "name": "Ghidra",
+      "version": "12.1.4",
+      "release": "PUBLIC",
+      "directory": "C:\\Users\\Drakksz\\Tools\\rea\\ghidra\\ghidra_12.1.4_PUBLIC",
+      "java_minimum_declared": "21",
+      "confirmed_launchers": ["ghidraRun.bat", "support/analyzeHeadless.bat"],
+      "evidence": "Ghidra/application.properties e existência dos launchers; Ghidra não iniciado."
+    },
+    {
+      "name": "REA CLI",
+      "version": "7.0.0",
+      "path": "C:\\Users\\Drakksz\\AppData\\Roaming\\npm\\rea.cmd",
+      "package_directory": "C:\\Users\\Drakksz\\AppData\\Roaming\\npm\\node_modules\\rea-agents",
+      "declared_node_requirement": "^22.23.4 || ^24.22.1 || >=26.12.1",
+      "runtime_requirement_satisfied": true,
+      "compiled_cli_modules_present": true,
+      "evidence": "Manifesto, wrapper, launcher e módulos compilados conferidos; CLI e doctor não executados."
+    },
+    {
+      "name": "7-Zip",
+      "version": "26.06",
+      "path": "C:\\Program Files\\7-Zip\\7z.exe",
+      "preferred": true,
+      "evidence": "Metadados e execução de i, sem indicar arquivo-alvo."
+    },
+    {
+      "name": "7-Zip legado",
+      "version": "9.10 beta",
+      "path": "C:\\Program Files (x86)\\Lua\\5.1\\7z.exe",
+      "selected_by_current_path": true,
+      "evidence": "Get-Command 7z e metadados do executável.",
+      "limitation": "Usar o caminho completo da versão 26.06 para evitar a versão antiga do PATH."
+    },
+    {
+      "name": "innoextract",
+      "version": "1.9",
+      "path": "C:\\Users\\Drakksz\\Desktop\\innoextract-1.9-windows\\innoextract.exe",
+      "declared_inno_setup_support": "1.2.10 a 6.0.5",
+      "in_path": false,
+      "evidence": "Execução de --version, sem indicar instalador-alvo."
+    },
+    {
+      "name": "MSVC x64",
+      "version": "19.51.36248",
+      "toolset_directory_version": "14.51.36231",
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\cl.exe",
+      "environment_script": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\Common7\\Tools\\VsDevCmd.bat",
+      "linker_present": true,
+      "in_path": false,
+      "evidence": "Banner do compilador sem argumentos; nenhum fonte compilado."
+    },
+    {
+      "name": "MSVC Community adicional",
+      "directory": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC",
+      "toolsets": [
+        {"directory_version": "14.44.35207", "cl_product_version": "14.44.35225.0"},
+        {"directory_version": "14.50.35717", "cl_product_version": "14.50.35728.0"}
+      ],
+      "evidence": "Metadados dos cl.exe em bin/Hostx64/x64; não executados."
+    },
+    {
+      "name": "MSBuild BuildTools",
+      "version": "18.7.8.30822",
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\MSBuild\\Current\\Bin\\MSBuild.exe",
+      "in_path": false,
+      "evidence": "Execução de -version -nologo."
+    },
+    {
+      "name": "MSBuild Community",
+      "product_version": "18.4.0+6e61e96acff3f3bd97740401540053cc2d49b189",
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe",
+      "evidence": "Metadados do executável."
+    },
+    {
+      "name": "CMake",
+      "version": "4.3.1",
+      "path": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+      "evidence": "Execução de --version."
+    },
+    {
+      "name": "Ninja",
+      "version": "1.13.2",
+      "path": "C:\\Users\\Drakksz\\Downloads\\ninja-win\\ninja.exe",
+      "evidence": "Execução de --version."
+    },
+    {
+      "name": "Rust / Cargo",
+      "rustc_version": "1.96.1",
+      "cargo_version": "1.96.1",
+      "directory": "C:\\Users\\Drakksz\\.cargo\\bin",
+      "active_toolchain": "stable-x86_64-pc-windows-msvc",
+      "evidence": "rustc --version, cargo --version e rustup toolchain list."
+    },
+    {
+      "name": "Windows SDK",
+      "directory_version": "10.0.26100.0",
+      "tools_product_version": "10.0.26100.8249",
+      "directory": "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64",
+      "confirmed_executables": ["rc.exe", "signtool.exe", "makeappx.exe"],
+      "evidence": "Existência e metadados dos executáveis; nenhum empacotamento ou assinatura executado."
+    },
+    {
+      "name": "PyInstaller",
+      "version": "6.11.0",
+      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\pyinstaller.exe",
+      "evidence": "Get-Command e importlib.metadata do Python 3.13.5; empacotador não executado."
+    },
+    {
+      "name": "Git",
+      "file_version": "2.56.1.2",
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "evidence": "Metadados retornados por Get-Command."
+    }
+  ],
+  "process_environment": {
+    "GHIDRA_INSTALL_DIR": null,
+    "GHIDRA_HOME": null,
+    "JAVA_HOME": null,
+    "JDK_HOME": null,
+    "description": "Somente estas variáveis de localização de ferramentas foram consultadas; configurações globais persistidas não foram lidas."
+  },
+  "not_found_in_checked_locations": [
+    "GCC/G++", "Clang", "Go", "Inno Setup ISCC", "NSIS", "WiX", "innounp",
+    "Electron global", "electron-builder global", "Nuitka nos ambientes Python 3.13/3.14", "pytest nos ambientes Python 3.13/3.14"
+  ],
+  "initial_code_search": {
+    "roots": ["C:\\Users\\Drakksz\\Desktop", "C:\\Users\\Drakksz\\source\\repos"],
+    "traversal_depth": 2,
+    "visited_directories": 563,
+    "observed_entries": 9153,
+    "per_directory_entry_limit": 250,
+    "truncated_directories": 1,
+    "remaining_queued_directories": 0,
+    "searched": "Nomes contendo CatHorizon e referências em package.json; diretórios de dependências/build e GambiarraInfinite excluídos da travessia.",
+    "matches": [],
+    "description": "Resultado histórico da inspeção inicial; CatHorizon já existia quando os artefatos desta tarefa foram criados."
+  },
+  "limitations": [
+    "Versões obtidas de manifestos ou metadados não comprovam execução bem-sucedida da ferramenta; a evidência de cada entrada distingue os casos.",
+    "Ghidra e integração REA não foram iniciados; não foi feita análise de executáveis nem leitura de configurações globais de credenciais.",
+    "A ausência de uma ferramenta se restringe ao PATH e aos diretórios específicos consultados; não prova ausência em todo o computador.",
+    "Pacotes locais de outros projetos e caches de navegadores do Playwright não foram validados.",
+    "O SDK .NET 8 não apareceu na lista de SDKs; runtimes .NET 8 estão presentes. A compatibilidade do projeto depende do seu manifesto.",
+    "O suporte declarado pelo innoextract 1.9 termina no Inno Setup 6.0.5; compatibilidade com instaladores posteriores não foi comprovada.",
+    "Nenhum build ou teste do produto foi executado durante o inventário. A busca inicial não localizou código CatHorizon no perímetro delimitado.",
+    "O manifesto original-files.json cobre arquivos regulares, seus bytes e SHA-256 do fluxo principal. Não cobre diretórios vazios, ADS, ACLs ou outros metadados.",
+    "verify_originals.py recusa links e pontos de nova análise; os originais devem permanecer estáveis durante a leitura.",
+    "Um manifesto local sem assinatura é uma referência de integridade, não uma prova de autenticidade ou procedência."
+  ],
+  "build_test_plan": [
+    "Identificar manifesto, lockfile e versões exigidas do projeto reconstruído antes de escolher o runtime.",
+    "Executar os scripts de teste e build declarados; não baixar dependências automaticamente durante uma verificação somente leitura.",
+    "Para .NET com dependências já restauradas: dotnet build -c Release --no-restore e dotnet test --no-restore.",
+    "Para C/C++, carregar o VsDevCmd.bat confirmado; para Python, selecionar explicitamente o ambiente com as dependências necessárias.",
+    "Validar somente o artefato reconstruído com dados sintéticos, sem iniciar GambiarraInfinite ou seu instalador.",
+    "Verificar os originais com Python em modo -B e tools/verify_originals.py verify antes e depois de atividades autorizadas."
+  ]
+}

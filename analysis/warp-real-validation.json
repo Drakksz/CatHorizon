@@ -1,0 +1,50 @@
+{
+  "component": "Cloudflare WARP",
+  "cli_sha256": "4f07d406b55ab05347f40fb7b78bd8896955b03d93a6eb0a7765918067fb506b",
+  "existing_installation_reused": true,
+  "installer_executed": false,
+  "registration_replaced": false,
+  "steps": [
+    {
+      "arguments": [
+        "mode",
+        "proxy"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "proxy",
+        "port",
+        "40000"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "connect"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "success": true,
+  "before": {
+    "status": "Disconnected",
+    "mode": "Warp"
+  },
+  "existing_registration_confirmed": true,
+  "status_connected": true,
+  "proxy_listening": true,
+  "official_trace": {
+    "host": "www.cloudflare.com",
+    "http_status": 200,
+    "warp": "on",
+    "curl_exit_code": 0,
+    "ip_logged": false
+  },
+  "after": {
+    "mode": "proxy",
+    "status": "Connected",
+    "proxy": "127.0.0.1:40000"
+  }
+}

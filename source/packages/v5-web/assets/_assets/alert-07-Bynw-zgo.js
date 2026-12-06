@@ -1,0 +1,2 @@
+var e = `/_assets/alert-07-0r0kiLGz.aac`;
+export { e as default };

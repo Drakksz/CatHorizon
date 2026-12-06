@@ -1,0 +1,270 @@
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+[Console]::OutputEncoding = New-Object Text.UTF8Encoding($false)
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+function Assert-CloudflareSignature([string] $Path) {
+    $signature = Microsoft.PowerShell.Security\Get-AuthenticodeSignature -LiteralPath $Path
+    if ($signature.Status -ne 'Valid' -or $null -eq $signature.SignerCertificate) {
+        throw 'Assinatura Authenticode ausente ou inválida. O componente Cloudflare não será executado.'
+    }
+    $name = $signature.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName, $false)
+    if ($name -notmatch '^Cloudflare(?:,? Inc\.?)?$') {
+        throw "Publicador inesperado: $name. Esperado: Cloudflare."
+    }
+}
+
+function Assert-OfficialUri([Uri] $Uri) {
+    $hostName = $Uri.DnsSafeHost.ToLowerInvariant()
+    if ($Uri.Scheme -ne 'https' -or -not $Uri.IsDefaultPort -or $Uri.UserInfo -or
+        -not ($hostName -eq 'downloads.cloudflareclient.com' -or $hostName.EndsWith('.cloudflareclient.com') -or
+              $hostName -eq 'cloudflare.com' -or $hostName.EndsWith('.cloudflare.com'))) {
+        throw 'Download ou redirecionamento fora dos domínios HTTPS oficiais permitidos da Cloudflare.'
+    }
+}
+
+function Get-WarpService {
+    Get-CimInstance -ClassName Win32_Service -Filter "Name='CloudflareWARP'" -Property Name,PathName,State -ErrorAction Stop
+}
+
+function Get-WarpInstallation {
+    $programFiles = $env:ProgramW6432
+    if (-not $programFiles) { $programFiles = $env:ProgramFiles }
+    $directory = Join-Path $programFiles 'Cloudflare\Cloudflare WARP'
+    $cli = Join-Path $directory 'warp-cli.exe'
+    $serviceExe = Join-Path $directory 'warp-svc.exe'
+    $service = Get-WarpService
+    $cliExists = Test-Path -LiteralPath $cli -PathType Leaf
+    $serviceExists = Test-Path -LiteralPath $serviceExe -PathType Leaf
+    if (-not $cliExists -and -not $serviceExists -and $null -eq $service) { return $null }
+    if (-not $cliExists -or -not $serviceExists -or $null -eq $service) {
+        throw 'WARP existente incompleto: CLI/serviço ausente. Repare a instalação Cloudflare; não será reinstalada automaticamente.'
+    }
+    $servicePath = [string]$service.PathName
+    if ($servicePath -notmatch '^\s*(?:"([^"]+\.exe)"|(.+?\.exe))(?:\s|$)') { throw 'Caminho do serviço WARP inválido.' }
+    $configured = if ($matches[1]) { $matches[1] } else { $matches[2] }
+    if (-not [IO.Path]::GetFullPath($configured).Equals([IO.Path]::GetFullPath($serviceExe), [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Serviço CloudflareWARP aponta para outro executável. Configuração preservada; instalação bloqueada.'
+    }
+    foreach ($file in @($cli, $serviceExe)) {
+        $cursor = $file
+        while ($cursor) {
+            if (((Get-Item -LiteralPath $cursor -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Link/junction recusado no WARP instalado.' }
+            $cursor = [IO.Path]::GetDirectoryName($cursor)
+        }
+        $locked = [IO.File]::Open($file, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
+        try { Assert-CloudflareSignature $file } finally { $locked.Dispose() }
+    }
+    [pscustomobject]@{ cli = $cli; service_exe = $serviceExe; service_state = [string]$service.State }
+}
+
+function Save-WarpMsi([string] $Msi) {
+    Add-Type -AssemblyName System.Net.Http
+    $handler = New-Object Net.Http.HttpClientHandler
+    $handler.AllowAutoRedirect = $false
+    $client = New-Object Net.Http.HttpClient($handler)
+    $client.Timeout = [TimeSpan]::FromMinutes(10)
+    $uri = [Uri]'https://downloads.cloudflareclient.com/v1/download/windows/ga'
+    $response = $null
+    try {
+        for ($redirect = 0; $redirect -le 8; $redirect++) {
+            Assert-OfficialUri $uri
+            $response = $client.GetAsync($uri, [Net.Http.HttpCompletionOption]::ResponseHeadersRead).GetAwaiter().GetResult()
+            if ([int]$response.StatusCode -in @(301,302,303,307,308)) {
+                if ($null -eq $response.Headers.Location) { throw 'Redirecionamento Cloudflare sem destino.' }
+                $uri = New-Object Uri($uri, $response.Headers.Location)
+                $response.Dispose()
+                $response = $null
+                continue
+            }
+            $null = $response.EnsureSuccessStatusCode()
+            break
+        }
+        if ($null -eq $response -or -not $response.IsSuccessStatusCode) { throw 'Redirecionamentos Cloudflare demais.' }
+        if ($response.Content.Headers.ContentLength -gt 536870912) { throw 'MSI maior que 512 MiB.' }
+        $source = $response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
+        $target = [IO.File]::Open($Msi, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
+        try {
+            $buffer = New-Object byte[] 65536
+            [long]$size = 0
+            while (($count = $source.Read($buffer, 0, $buffer.Length)) -gt 0) {
+                $size += $count
+                if ($size -gt 536870912) { throw 'MSI maior que 512 MiB.' }
+                $target.Write($buffer, 0, $count)
+            }
+            if ($size -lt 1000000) { throw 'Download MSI incompleto.' }
+        } finally { $target.Dispose(); $source.Dispose() }
+    } finally {
+        if ($null -ne $response) { $response.Dispose() }
+        $client.Dispose()
+        $handler.Dispose()
+    }
+}
+
+function Invoke-WarpMsi([string] $Msi) {
+    # Este handle impede alteração/exclusão entre Authenticode e msiexec.
+    $locked = [IO.File]::Open($Msi, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
+    try {
+        $magic = New-Object byte[] 8
+        if ($locked.Read($magic, 0, 8) -ne 8 -or [BitConverter]::ToString($magic) -ne 'D0-CF-11-E0-A1-B1-1A-E1') { throw 'Download oficial não contém um MSI Compound File válido.' }
+        Assert-CloudflareSignature $Msi
+        $msiexec = Join-Path $env:SystemRoot 'System32\msiexec.exe'
+        # A opção do wizard autoriza instalação automática; a elevação UAC permanece normal.
+        $arguments = '/i "' + $Msi + '" /passive /norestart'
+        $process = Start-Process -FilePath $msiexec -ArgumentList $arguments -Verb RunAs -Wait -PassThru
+        try { return [int]$process.ExitCode } finally { $process.Dispose() }
+    } finally { $locked.Dispose() }
+}
+
+function Install-Warp {
+    $existing = Get-WarpInstallation
+    if ($null -ne $existing) {
+        return [pscustomobject]@{ installed = $true; reused = $true; reboot_required = $false; msi_exit_code = $null }
+    }
+    $msi = Join-Path $env:CATHORIZON_WORK_DIR 'Cloudflare-WARP.msi'
+    try {
+        Save-WarpMsi $msi
+        $code = Invoke-WarpMsi $msi
+        if ($code -eq 3010) {
+            return [pscustomobject]@{ installed = $true; reused = $false; reboot_required = $true; msi_exit_code = 3010 }
+        }
+        if ($code -notin @(0, 1638)) { throw "Instalação WARP cancelada ou falhou. MSI exit=$code." }
+        # 1638 não é sucesso sem um CLI e serviço Cloudflare verificáveis após o MSI.
+        $verified = Get-WarpInstallation
+        if ($null -eq $verified) { throw "MSI exit=$code, mas CLI/serviço assinado não foi encontrado. Nenhum sucesso será informado." }
+        [pscustomobject]@{ installed = $true; reused = ($code -eq 1638); reboot_required = $false; msi_exit_code = $code }
+    } finally {
+        if (Test-Path -LiteralPath $msi) { Remove-Item -LiteralPath $msi -Force }
+    }
+}
+
+function Invoke-Warp([string] $Cli, [string[]] $Arguments) {
+    $process = New-Object Diagnostics.Process
+    $process.StartInfo.FileName = $Cli
+    $process.StartInfo.Arguments = '--accept-tos ' + ($Arguments -join ' ')
+    $process.StartInfo.UseShellExecute = $false
+    $process.StartInfo.CreateNoWindow = $true
+    $process.StartInfo.RedirectStandardOutput = $true
+    $process.StartInfo.RedirectStandardError = $true
+    try {
+        if (-not $process.Start()) { throw 'Não foi possível iniciar warp-cli.' }
+        $stdout = $process.StandardOutput.ReadToEndAsync()
+        $stderr = $process.StandardError.ReadToEndAsync()
+        if (-not $process.WaitForExit(60000)) {
+            $process.Kill()
+            $process.WaitForExit()
+            throw 'warp-cli excedeu 60 segundos. Somente o processo iniciado foi encerrado.'
+        }
+        return [pscustomobject]@{ ExitCode = $process.ExitCode; Text = ($stdout.GetAwaiter().GetResult() + $stderr.GetAwaiter().GetResult()) }
+    } finally { $process.Dispose() }
+}
+
+function Test-WarpProxySettings([string] $Text) {
+    # warp-cli inclui a origem da preferência, como "(user set)", antes do campo.
+    $Text = $Text -replace '(?m)^\s*\([^\r\n)]*\)[\t ]*', ''
+    $inline = $Text -match '(?im)^\s*(?:Service\s+mode|Mode):\s*WarpProxy\s+on\s+port\s+40000\s*$'
+    $separate = $Text -match '(?im)^\s*(?:Service\s+mode|Mode):\s*(?:WarpProxy|Proxy)\s*$' -and $Text -match '(?im)^\s*Proxy\s+port:\s*40000\s*$'
+    return ($inline -or $separate)
+}
+
+function Test-WarpProxy {
+    # Somente loopback. O cumprimento SOCKS não abre conexão a um destino externo.
+    $client = New-Object Net.Sockets.TcpClient
+    try {
+        $pending = $client.ConnectAsync('127.0.0.1', 40000)
+        if (-not $pending.Wait(1000)) { throw 'Proxy WARP TCP 40000 indisponível.' }
+        $pending.GetAwaiter().GetResult()
+        $stream = $client.GetStream()
+        $stream.ReadTimeout = 1000
+        $stream.WriteTimeout = 1000
+        $hello = [byte[]]@(5, 1, 0)
+        $stream.Write($hello, 0, $hello.Length)
+        $first = $stream.ReadByte()
+        $second = $stream.ReadByte()
+        if ($first -ne 5 -or $second -ne 0) { throw 'Porta 40000 não confirmou proxy SOCKS5 sem autenticação.' }
+        [pscustomobject]@{ ready = $true; protocol = 'socks5'; address = '127.0.0.1:40000' }
+    } finally { $client.Dispose() }
+}
+
+function Connect-Warp {
+    $installed = Get-WarpInstallation
+    if ($null -eq $installed) { throw 'warp-cli.exe/serviço assinado ausente. Selecione instalar WARP.' }
+    if ($installed.service_state -ne 'Running') {
+        $sc = Join-Path $env:SystemRoot 'System32\sc.exe'
+        $started = Start-Process -FilePath $sc -ArgumentList 'start CloudflareWARP' -Verb RunAs -Wait -PassThru
+        try { if ($started.ExitCode -notin @(0, 1056)) { throw "Serviço WARP não iniciou (exit=$($started.ExitCode))." } } finally { $started.Dispose() }
+        $service = Get-WarpService
+        if ($null -eq $service -or $service.State -ne 'Running') { throw 'Serviço WARP ainda não está Running.' }
+    }
+    $cli = $installed.cli
+    $lock = [IO.File]::Open($cli, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
+    try {
+        Assert-CloudflareSignature $cli
+        # O checkbox do wizard seleciona essas operações; registro existente nunca é apagado.
+        $version = Invoke-Warp $cli @('--version')
+        if ($version.ExitCode -ne 0 -or $version.Text -notmatch '\d+\.\d+\.\d+') { throw 'warp-cli instalado incompatível: versão não pôde ser confirmada.' }
+        $registration = Invoke-Warp $cli @('registration', 'show')
+        $created = $false
+        if ($registration.ExitCode -ne 0) {
+            if ($registration.Text -notmatch '(?i)missing registration|not registered|no (?:existing )?registration|registration (?:is )?(?:missing|not found|does not exist)') {
+                throw "Consulta de registro WARP falhou (exit=$($registration.ExitCode)); registro existente preservado."
+            }
+            $new = Invoke-Warp $cli @('registration', 'new')
+            if ($new.ExitCode -ne 0) { throw "Não foi possível registrar WARP (exit=$($new.ExitCode))." }
+            $registration = Invoke-Warp $cli @('registration', 'show')
+            if ($registration.ExitCode -ne 0) { throw 'WARP não confirmou o registro criado.' }
+            $created = $true
+        }
+        $settings = Invoke-Warp $cli @('settings')
+        if ($settings.ExitCode -ne 0) { throw 'warp-cli settings indisponível; não é possível confirmar compatibilidade do modo proxy.' }
+        if (-not (Test-WarpProxySettings $settings.Text)) {
+            foreach ($arguments in @(@('mode','proxy'), @('proxy','port','40000'))) {
+                $result = Invoke-Warp $cli $arguments
+                if ($result.ExitCode -ne 0) { throw "warp-cli $($arguments -join ' ') falhou (exit=$($result.ExitCode)); registro preservado." }
+            }
+            $settings = Invoke-Warp $cli @('settings')
+            if ($settings.ExitCode -ne 0 -or -not (Test-WarpProxySettings $settings.Text)) { throw 'WARP não confirmou WarpProxy na porta 40000; política existente preservada.' }
+        }
+        $status = Invoke-Warp $cli @('status')
+        if ($status.ExitCode -ne 0) { throw "warp-cli status falhou (exit=$($status.ExitCode))." }
+        if ($status.Text -notmatch '(?im)^\s*(?:Status update:\s*)?Connected\s*$') {
+            $result = Invoke-Warp $cli @('connect')
+            if ($result.ExitCode -ne 0) { throw "warp-cli connect falhou (exit=$($result.ExitCode))." }
+        }
+        $lastProxyError = 'Status ainda não é Connected.'
+        for ($attempt = 0; $attempt -lt 30; $attempt++) {
+            $status = Invoke-Warp $cli @('status')
+            if ($status.ExitCode -ne 0) { throw "warp-cli status falhou (exit=$($status.ExitCode))." }
+            if ($status.ExitCode -eq 0 -and $status.Text -match '(?im)^\s*(?:Status update:\s*)?Connected\s*$') {
+                try {
+                    $proxy = Test-WarpProxy
+                    if ($proxy.ready -ne $true -or $proxy.protocol -ne 'socks5') { throw 'Proxy não confirmou SOCKS5.' }
+                    return [pscustomobject]@{ connected = $true; mode_verified = $true; proxy_ready = $true; proxy = '127.0.0.1:40000'; proxy_protocol = 'socks5'; registration_created = $created }
+                } catch { $lastProxyError = $_.Exception.Message }
+            }
+            Start-Sleep -Seconds 1
+        }
+        throw "WARP não confirmou Connected e proxy SOCKS5 40000 após 30 verificações. $lastProxyError Nenhum sucesso será informado."
+    } finally { $lock.Dispose() }
+}
+
+function Invoke-WarpSetup([bool] $Install, [bool] $Connect) {
+    $installation = $null
+    $connection = $null
+    if ($Install) {
+        $installation = Install-Warp
+        if ($installation.reboot_required) { return [pscustomobject]@{ installation = $installation; connection = $null; reboot_required = $true } }
+    }
+    if ($Connect) { $connection = Connect-Warp }
+    [pscustomobject]@{ installation = $installation; connection = $connection; reboot_required = $false }
+}
+
+try {
+    switch ($env:CATHORIZON_NETWORK_OPERATION) {
+        'setup-warp' { Invoke-WarpSetup ($env:CATHORIZON_INSTALL_WARP -eq '1') ($env:CATHORIZON_CONNECT_WARP -eq '1') | ConvertTo-Json -Depth 4 -Compress }
+        default { throw 'Operação de rede inválida.' }
+    }
+} catch {
+    [Console]::Error.WriteLine($_.Exception.Message)
+    exit 1
+}

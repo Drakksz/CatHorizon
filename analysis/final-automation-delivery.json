@@ -1,0 +1,20 @@
+{
+  "name": "CatHorizon",
+  "version": "5.0.0",
+  "directory": "dist/release-5.0.0-auto",
+  "integrity_verified": true,
+  "installer_sha256": "331efa8f2459da9fcb85f378755aff3d033ff453cfe2c91d94834b63fb1df031",
+  "same_installer_as_real_ui_test": true,
+  "source_files": 12292,
+  "required_v5_inputs_verified": 3004,
+  "evidence_files": 40,
+  "screenshots": 10,
+  "fresh_profile_autojb": "enabled=true; profile=auto; exclusive initialization tested",
+  "existing_autojb_state": "preserved including OFF/custom",
+  "warp_automatic_flow": "reuse signed existing installation or install signed official MSI; connect and verify status/proxy",
+  "warp_live_result": "Connected; network healthy; official trace warp=on over HTTP CONNECT and SOCKS5h",
+  "fresh_warp_msi_executed": false,
+  "full_original_parity_verified": false,
+  "evidence": "evidence/README.md",
+  "source_license_notices": "notices/RECOVERED-SOURCE.md and notices/ASSETS.md inside source archive"
+}

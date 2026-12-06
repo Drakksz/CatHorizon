@@ -1,0 +1,135 @@
+{
+  "source": "assets/cathorizon-cat.svg",
+  "license": "MIT",
+  "renderer": "@resvg/resvg-js@2.6.2",
+  "outputs": [
+    {
+      "path": "assets/cathorizon-cat-active.png",
+      "size": 74080,
+      "sha256": "d801e5b87ee8708c5c53d5ae6163e1fa35ead394f87c9b35592a091b6579d82e"
+    },
+    {
+      "path": "assets/cathorizon-cat-active.svg",
+      "size": 2277,
+      "sha256": "d285a2d67a51793eab828d952f91c8b82ca3ff50fe4c751da5ce44f01c56b0be"
+    },
+    {
+      "path": "assets/cathorizon-cat.png",
+      "size": 74878,
+      "sha256": "eb008bb1d579c104d7908544089c12c3d70df55bbc845ec57a05307bbddfeacf"
+    },
+    {
+      "path": "assets/cathorizon-cat.svg",
+      "size": 2277,
+      "sha256": "2af6e403ec7c30bb5623568d5f67af36ad3c41f520b953021d9a1d0e0da3d258"
+    },
+    {
+      "path": "assets/cathorizon.ico",
+      "size": 59065,
+      "sha256": "77d7366679e7dda43cd0179a043894776e8a79f492d460e876b5d2f6ac5e2f61"
+    },
+    {
+      "path": "assets/icon-128.png",
+      "size": 13155,
+      "sha256": "18ce92bb734106487d2eb69e7970d9a88c7655feee6244f705c8a28b5161b364"
+    },
+    {
+      "path": "assets/icon-16.png",
+      "size": 743,
+      "sha256": "afa4a7be6a2d1c8b828a1d4f0fe94837a995e133d31840c451e68fef4a2b35c7"
+    },
+    {
+      "path": "assets/icon-24.png",
+      "size": 1387,
+      "sha256": "96143536f179b8633b66f95bf2b12a8bfb2ec7fab0a8a89cf2560be1eacf9948"
+    },
+    {
+      "path": "assets/icon-256.png",
+      "size": 33117,
+      "sha256": "ea6d2292e45d3564aec036eabe684a63dc91805b1ff9fb6cde2c768a6e4f9d43"
+    },
+    {
+      "path": "assets/icon-32.png",
+      "size": 1979,
+      "sha256": "edbeb6f03308cb1f6eaf703ff5a2da4126eb9cb2a812341ed7774221dff1cf91"
+    },
+    {
+      "path": "assets/icon-48.png",
+      "size": 3492,
+      "sha256": "0985db9876805bfec3d71a8f36b8900acdd65948fff30a3364f25f7b8ed543c7"
+    },
+    {
+      "path": "assets/icon-64.png",
+      "size": 5074,
+      "sha256": "3c02c23cacd037f37017ba97f7f655ead51913f5edcaf25688a9566790d3d30c"
+    }
+  ],
+  "web_replacements": [
+    {
+      "path": "apple-touch-icon-v3.png",
+      "before_sha256": "e415efb73df0cc2deb09c353614b19865012882bbf13915a1eae8b26ce18afc0",
+      "sha256": "96a637790fce89b683e7807dee6644799ededb8a82c4a93cda030cdd1e3c1702"
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "before_sha256": "e415efb73df0cc2deb09c353614b19865012882bbf13915a1eae8b26ce18afc0",
+      "sha256": "96a637790fce89b683e7807dee6644799ededb8a82c4a93cda030cdd1e3c1702"
+    },
+    {
+      "path": "favicon-96x96-v3.png",
+      "before_sha256": "67c25ae8d2395068ce3304cf1aa36b493993ee9975bd5fd55d4369dd7444cead",
+      "sha256": "f850b62602139358475b9d018a6cf8a0b3205bbdb005f97e754a9061c6f728b1"
+    },
+    {
+      "path": "favicon-96x96.png",
+      "before_sha256": "67c25ae8d2395068ce3304cf1aa36b493993ee9975bd5fd55d4369dd7444cead",
+      "sha256": "f850b62602139358475b9d018a6cf8a0b3205bbdb005f97e754a9061c6f728b1"
+    },
+    {
+      "path": "favicon-v3.ico",
+      "before_sha256": "ea3af118660bb9193472ee18f51d8b25ac2ed7b0263d1f4684641320173f482d",
+      "sha256": "77d7366679e7dda43cd0179a043894776e8a79f492d460e876b5d2f6ac5e2f61"
+    },
+    {
+      "path": "favicon-v3.svg",
+      "before_sha256": "b4771b4382e9caf48451ae1d5363733a299741eb9bffa6ccf7bcd5481167be07",
+      "sha256": "2af6e403ec7c30bb5623568d5f67af36ad3c41f520b953021d9a1d0e0da3d258"
+    },
+    {
+      "path": "favicon.ico",
+      "before_sha256": "ea3af118660bb9193472ee18f51d8b25ac2ed7b0263d1f4684641320173f482d",
+      "sha256": "77d7366679e7dda43cd0179a043894776e8a79f492d460e876b5d2f6ac5e2f61"
+    },
+    {
+      "path": "favicon.svg",
+      "before_sha256": "f6798f27a33846f3accaf9126403651707b8cfb6f89c6a88a19ce2feeb9ff1fa",
+      "sha256": "2af6e403ec7c30bb5623568d5f67af36ad3c41f520b953021d9a1d0e0da3d258"
+    },
+    {
+      "path": "gambiarra-logo.png",
+      "before_sha256": "ce35477327b84f564523d83ea25a39a03a9feb7c1ff4b52da4d6b7b077c37fc5",
+      "sha256": "eb008bb1d579c104d7908544089c12c3d70df55bbc845ec57a05307bbddfeacf"
+    },
+    {
+      "path": "_assets/gambiarra-logo-devil-BxHGxnbw.png",
+      "before_sha256": "a5ccc3c4b5423bd387c47a25460f46cc40f8d6a036478ec1acbb1f768b769e78",
+      "sha256": "d801e5b87ee8708c5c53d5ae6163e1fa35ead394f87c9b35592a091b6579d82e"
+    },
+    {
+      "path": "_assets/gambiarra-logo-DUqw1dSh.png",
+      "before_sha256": "ce35477327b84f564523d83ea25a39a03a9feb7c1ff4b52da4d6b7b077c37fc5",
+      "sha256": "eb008bb1d579c104d7908544089c12c3d70df55bbc845ec57a05307bbddfeacf"
+    },
+    {
+      "path": "icons/dev/apple-touch-icon.png",
+      "before_sha256": "39c111fdd527ceaa43f2d663fb79fef843a5e9d8dda05a40bb6afc79523a5c90",
+      "sha256": "96a637790fce89b683e7807dee6644799ededb8a82c4a93cda030cdd1e3c1702"
+    },
+    {
+      "path": "icons/dev/favicon.ico",
+      "before_sha256": "2ba00d40258801368f7cbcb34cc627c0941b86c3d461b52ae1f82d141698f482",
+      "sha256": "77d7366679e7dda43cd0179a043894776e8a79f492d460e876b5d2f6ac5e2f61"
+    }
+  ],
+  "recovered_files_modified": false
+}
