@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/Drakksz/CatHorizon",
+  "release": "https://github.com/Drakksz/CatHorizon/releases/tag/v5.0.0",
+  "tag": "v5.0.0",
+  "source_commit": "42bae571e0d83abaaad2434136e82730929fa6bc",
+  "published": true,
+  "github_asset_hashes_verified": 6,
+  "installer": "https://github.com/Drakksz/CatHorizon/releases/download/v5.0.0/CatHorizon-Setup.exe",
+  "local_project": "${PROJECT_ROOT}\\github",
+  "installed_app": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\CatHorizon\\CatHorizon.exe",
+  "real_install_and_reinstall_passed": true,
+  "new_cat_icon": true
+}

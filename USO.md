@@ -1,7 +1,7 @@
-# Usar CatHorizon 5.0.0
+# Usar CatHorizon 0.1.0
 
-A revisão atual tem o novo ícone de gato. A instalação e reinstalação reais
-foram executadas e conferidas em `analysis/cat-installation-validation.md`.
+A revisão atual usa o ícone de gato e a versão própria `0.1.0`. Os resultados
+de instalação, reinstalação e abertura estão em `analysis/version-0.1.0-validation.md`.
 
 ## Instalar
 
@@ -19,6 +19,12 @@ O wizard conserva as três opções do original:
   de aplicativo e terminal também ficam no Menu Iniciar.
 - **Comando no Terminal:** acrescenta `bin` da instalação ao PATH do usuário.
   Abra outro terminal depois da instalação para usar `cathorizon`.
+
+Para reinstalar, feche o CatHorizon antes de executar o setup. Terminais e
+watchers que mantêm somente a pasta aberta podem continuar em execução. O
+instalador preserva as entradas substituídas em uma pasta `.cathorizon-backup-*`
+ao lado da instalação e tenta restaurá-las se a publicação dos arquivos falhar.
+Preferências em `%LOCALAPPDATA%\CatHorizon` são preservadas.
 
 O Windows precisa do Microsoft Edge WebView2 Runtime. Os componentes de voz
 também dependem das bibliotecas Visual C++ x64, incluindo OpenMP. O instalador

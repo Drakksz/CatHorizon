@@ -1,6 +1,7 @@
 {
   "product": "CatHorizon V5",
-  "productVersion": "5.0.0",
+  "productVersion": "0.1.0",
+  "upstreamVersion": "5.0.0",
   "baseCommit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
   "artifact": {
     "path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\CatHorizon\\recovered\\vault\\opencode-cli.exe",

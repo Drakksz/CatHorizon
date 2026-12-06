@@ -134,7 +134,7 @@ def source_files() -> list[tuple[str, Path]]:
         path = ROOT / name
         checked_file(path)
         selected[name] = path
-    for name in ("USO.md", "ENTREGA.md"):
+    for name in ("USO.md", "ENTREGA.md", "AGENTS.md"):
         document = ROOT / name
         if document.exists():
             checked_file(document)

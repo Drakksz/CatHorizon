@@ -1,0 +1,12 @@
+{
+    "version":  "0.1.0",
+    "rust_tests_passed":  11,
+    "rust_tests_failed":  0,
+    "fmt_check_passed":  true,
+    "clippy_all_targets_warnings_denied":  true,
+    "real_windows_handle_regressions":  [
+                                            "reinstall_with_open_directory_preserves_user_files_and_previous_bytes",
+                                            "locked_file_during_directory_update_restores_previous_entries"
+                                        ],
+    "setup_sha256":  "755f2b971a41b9fb0c060fab5490a57922ce5f02317d8bb17803013669b057ea"
+}

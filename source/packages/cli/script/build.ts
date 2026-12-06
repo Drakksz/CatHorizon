@@ -213,7 +213,13 @@ export default { path: file, version: ${JSON.stringify(opencodePty.version)}, sh
         "--no-warnings",
         "--",
       ],
-      windows: {},
+      windows: {
+        icon: path.resolve(import.meta.dirname, "../../../../assets/cathorizon.ico"),
+        title: "CatHorizon CLI",
+        publisher: "CatHorizon",
+        version: Script.version.replace(/[-+].*$/, ""),
+        description: "CatHorizon command-line engine",
+      },
     },
     define: {
       OPENCODE_VERSION: `'${Script.version}'`,

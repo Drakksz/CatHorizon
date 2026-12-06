@@ -9,7 +9,7 @@ const project = path.dirname(root)
 const resultFile = path.resolve(process.argv[2] ?? "")
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, ""))
 const build = read(resultFile)
-if (build.success !== true || build.version !== "5.0.0" || build.variant !== "V5") throw new Error("Expected a successful CatHorizon V5 5.0.0 source build")
+if (build.success !== true || build.version !== fs.readFileSync(path.join(root, "VERSION"), "utf8").trim() || build.variant !== "V5") throw new Error("Expected a successful CatHorizon source build matching VERSION")
 const provenance = read(path.join(root, "packages/v5-recovery/provenance.json"))
 const web = read(path.join(root, "packages/v5-web/provenance.json"))
 const resources = read(path.join(root, "packages/v5-recovery/resources.json"))
@@ -25,7 +25,7 @@ const git = (...args) => execFileSync("git", ["-c", "core.safecrlf=false", ...ar
 const cli = build.artifacts.find((item) => item.path.endsWith("\\cathorizon.exe"))
 if (!cli || (await fileHash(cli.path)).toUpperCase() !== cli.sha256 || fs.statSync(cli.path).size !== cli.bytes) throw new Error("Compiled CLI does not match its build result")
 const smoke = read(path.join(path.dirname(resultFile), "cli-smoke.json"))
-if (smoke.length !== 2 || smoke.some((item) => item.exitCode !== 0 || item.stderr) || smoke.find((item) => item.mode === "Version")?.stdout[0] !== "cathorizon v5.0.0") throw new Error("Final CLI version/help smoke evidence is missing or failed")
+if (smoke.length !== 2 || smoke.some((item) => item.exitCode !== 0 || item.stderr) || smoke.find((item) => item.mode === "Version")?.stdout[0] !== `cathorizon v${build.version}`) throw new Error("Final CLI version/help smoke evidence is missing or failed")
 const fd = fs.openSync(cli.path, "r")
 const dos = Buffer.alloc(64)
 fs.readSync(fd, dos, 0, dos.length, 0)
@@ -54,7 +54,7 @@ for (const item of resources.resources) {
 const bindings = ["packages/plugin/src/runtime-modules.ts", "packages/core/src/filesystem/watcher-binding.ts", "packages/core/src/persistent-pty/pty-binding.ts"]
 if (git("diff", "--name-only", "--", "LICENSE", ...bindings).length) throw new Error("The public license or generated binding source was unexpectedly modified")
 const integration = {
-  version: "5.0.0", buildRevision: path.basename(path.dirname(resultFile)),
+  version: build.version, upstreamVersion: provenance.upstreamVersion ?? "5.0.0", buildRevision: path.basename(path.dirname(resultFile)),
   sourceModules: provenance.changes.map((item) => ({ ...item, finalSha256: sha(fs.readFileSync(path.join(root, item.path))) })),
   manualAdaptations: manual.map((file) => {
     const origin = sourceOrigins.get(file)
@@ -107,10 +107,10 @@ const checks = successfulChecks.map((item) => {
   return { suite: item.suite, pass: passed, skip: Number(text.match(/^\s*(\d+) skip\s*$/m)?.[1] ?? 0), result: item.stderr }
 })
 const report = {
-  status: "source-built-v5", version: "5.0.0", variant: "V5", buildRevision: integration.buildRevision,
+  status: "source-built-v5", version: build.version, variant: "V5", buildRevision: integration.buildRevision,
   baseSource: { repository: recovery.public_comparison.remote, commit: recovery.public_comparison.commit, license: "MIT" },
   referenceArtifact: recovery.artifact, reconstruction: "Integrated stored V5 engine sources plus readable reconstructed web deployment assets; original frontend TSX unavailable",
-  artifacts: build.artifacts, buildResult: resultFile, cli: { ...cli, format: "PE32+", machine: "AMD64 / 0x8664", versionExitCode: 0, versionStdout: "cathorizon v5.0.0", helpExitCode: 0 },
+  artifacts: build.artifacts, buildResult: resultFile, cli: { ...cli, format: "PE32+", machine: "AMD64 / 0x8664", versionExitCode: 0, versionStdout: `cathorizon v${build.version}`, helpExitCode: 0 },
   inputs: { sourceProvenance: "source/packages/v5-recovery/provenance.json", finalIntegration: "source/packages/v5-recovery/integration.json", resourceProvenance: "source/packages/v5-recovery/resources.json", webProvenance: "source/packages/v5-web/provenance.json", webAssetFiles: web.files.length, webAssetBytes: web.files.reduce((sum, item) => sum + item.bytes, 0), displayLiteralReplacements: web.files.reduce((sum, item) => sum + item.displayReplacements, 0), originalFrontendTsxRecovered: false, originalExecutableIncludedAsSource: false },
   integration: { storedModules: 76, newModules: 24, existingModules: 52, textResourcesVerified: resources.resources.length, textResourcesUpdated: resources.resources.filter((item) => item.action.startsWith("integrated")).length, ...integration.comparison, sourceArchive: integration.sourceArchive },
   securityDelta: integration.securityDelta,

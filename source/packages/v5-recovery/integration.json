@@ -1,6 +1,7 @@
 {
-  "version": "5.0.0",
-  "buildRevision": "20261206-134419-4a095c",
+  "version": "0.1.0",
+  "upstreamVersion": "5.0.0",
+  "buildRevision": "20261206-161757-52431a",
   "sourceModules": [
     {
       "path": "packages/util/src/larpcode-settings.ts",
@@ -4902,7 +4903,7 @@
     },
     {
       "path": "packages/cli/script/build.ts",
-      "sha256": "5df2ac7883c681e362927e2fc3f6b638995651b4ed5fe5b777084407f1a204ba",
+      "sha256": "2c5cfc4ef7148aba7e4ad0153f8f66688e515a807abb9d64b7c35d78e1b2fdf7",
       "reason": "Build, branding, workspace dependency or original-source layout adaptation"
     },
     {
@@ -4912,7 +4913,7 @@
     },
     {
       "path": "packages/cli/script/v5-web-assets.ts",
-      "sha256": "ebb9dd2d6fdfd17cd22612a2f010ab0b2e19d18b896db3c324f87a0cd4304826",
+      "sha256": "06b0f5f465ae91ae8fbb5bceaeda20840e270fed6a86a3d12d6412d69cc05580",
       "reason": "Build, branding, workspace dependency or original-source layout adaptation"
     }
   ],

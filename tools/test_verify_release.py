@@ -166,8 +166,8 @@ def inspect_real_release(directory: Path) -> dict:
         asset = smoke["checks"][2]["assets"][0]
         asset_path = "source/packages/v5-web/assets/" + asset["path"].lstrip("/")
         note(asset_path in source_index and same_facts(source_index[asset_path], asset), "Asset do smoke V5 diverge do snapshot de fontes", asset_path)
-        version5 = release["version"] == payload["version"] == integration["version"] == web["version"] == provenance["productVersion"] == "5.0.0"
-        note(version5, "Versão V5 diverge entre as procedências")
+        versions_match = release["version"] == payload["version"] == integration["version"] == web["version"] == provenance["productVersion"]
+        note(versions_match, "Versão do produto diverge entre as procedências")
         note(release["runtimeParityVerified"] is False and release["payload"]["parity_verified"] is False and integrity["runtime_parity_verified"] is False, "Paridade foi declarada sem comprovação")
         reference_origins = {
             "stored_source_fidelity": provenance["sourceMapFidelity"], "recovered_license_scope": provenance["licenses"],
@@ -224,7 +224,7 @@ class ReleaseCounterexamples(unittest.TestCase):
             "recovered/installer/fixture.txt": b"Recurso sintetico do instalador.\n",
         }
         for name in (
-            "source/package.json", "source/bun.lock", "source/packages/cli/script/build.ts",
+            "AGENTS.md", "source/package.json", "source/bun.lock", "source/packages/cli/script/build.ts",
             "source/script/smoke-v5.ps1", "source/script/check-v5.mjs",
             "native/desktop/Cargo.toml", "native/desktop/Cargo.lock", "native/desktop/build.rs",
             "native/desktop/ui/splash.html", "native/desktop/ui/window-icon.rgba",
@@ -240,15 +240,15 @@ class ReleaseCounterexamples(unittest.TestCase):
         asset = b"export const fixture = true;\n"
         self.sources["source/packages/v5-web/assets/_assets/entry.js"] = asset
         self.sources["source/packages/v5-recovery/provenance.json"] = encoded({
-            "productVersion": "5.0.0", "changes": [{"path": source_name}],
+            "productVersion": "0.1.0", "changes": [{"path": source_name}],
         })
         self.sources["source/packages/v5-recovery/integration.json"] = encoded({
-            "version": "5.0.0", "sourceModules": [{"path": source_name, "finalSha256": source_hash}],
+            "version": "0.1.0", "sourceModules": [{"path": source_name, "finalSha256": source_hash}],
             "manualAdaptations": [], "sourceArchive": {"requiredInputFiles": 8},
         })
         self.sources["source/packages/v5-recovery/resources.json"] = encoded({"resources": []})
         self.sources["source/packages/v5-web/provenance.json"] = encoded({
-            "version": "5.0.0", "files": [{"path": "_assets/entry.js", "bytes": len(asset), "sha256": sha256(asset)}],
+            "version": "0.1.0", "files": [{"path": "_assets/entry.js", "bytes": len(asset), "sha256": sha256(asset)}],
         })
         self.publish_fixture()
         initial = VERIFIER.verify(self.directory)
@@ -261,7 +261,7 @@ class ReleaseCounterexamples(unittest.TestCase):
             "files": [record(name, data) for name, data in sorted(files.items())],
         }
         if payload:
-            manifest.update({"version": "5.0.0", "architecture": "x86_64", "engine_origin": "caller-supplied", "engine_source_rebuild_verified": False})
+            manifest.update({"version": "0.1.0", "architecture": "x86_64", "engine_origin": "caller-supplied", "engine_source_rebuild_verified": False})
         else:
             manifest.update({"upstream": "https://github.com/ArthurSimin/GambiarraInfinite", "upstream_commit": "0" * 40, "modified_working_tree": True})
         with zipfile.ZipFile(self.directory / filename, "w", compression=zipfile.ZIP_DEFLATED) as archive:
@@ -279,7 +279,7 @@ class ReleaseCounterexamples(unittest.TestCase):
         for name in ("CatHorizon-Payload.zip", "CatHorizon-Setup.exe", "CatHorizon-Source.zip"):
             data = (self.directory / name).read_bytes()
             artifacts.append({"path": str(self.directory / name), "size": len(data), "sha256": sha256(data)})
-        release = {"name": "CatHorizon", "version": "5.0.0", "runtimeParityVerified": False, "artifacts": artifacts}
+        release = {"name": "CatHorizon", "version": "0.1.0", "runtimeParityVerified": False, "artifacts": artifacts}
         (self.directory / "release.json").write_bytes(encoded(release))
         (self.directory / "SHA256SUMS").write_text("".join(item["sha256"] + "  " + Path(item["path"]).name + "\n" for item in artifacts), encoding="ascii")
 
@@ -296,6 +296,17 @@ class ReleaseCounterexamples(unittest.TestCase):
         self.payload["engine/manifest.json"] = encoded(inner)
         self.publish_fixture()
         self.assert_invalid_delivery_rejected("success=True apesar de engine/manifest.json conter hash diferente dos bytes reais de opencode-cli.exe.")
+
+    def test_fontes_de_outra_versao_nao_aprovam(self) -> None:
+        for name, key in (("v5-recovery/provenance.json", "productVersion"),
+                          ("v5-recovery/integration.json", "version"),
+                          ("v5-web/provenance.json", "version")):
+            filename = "source/packages/" + name
+            value = json.loads(self.sources[filename])
+            value[key] = "5.0.0"
+            self.sources[filename] = encoded(value)
+        self.publish_fixture()
+        self.assert_invalid_delivery_rejected("Os fontes 5.0.0 não podem validar o payload 0.1.0.")
 
     def test_payload_sem_desktop_nao_aprova(self) -> None:
         del self.payload["CatHorizon.exe"]

@@ -1,0 +1,56 @@
+{
+  "engine_sha256": "77dc6ca8ef00b4630dacf4406ea175b5fad4d003faebf91c5ddf6ae33d608121",
+  "plan_sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427",
+  "origin": "http://127.0.0.1:50221",
+  "profile": "${PROJECT_ROOT}\\analysis\\version-0.1.0-engine-smoke\\profile",
+  "model_request": false,
+  "vpn_install_or_connect_requested": false,
+  "configuration_applies_only_to_smoke": true,
+  "checks": [
+    {
+      "contract": "authenticated-readiness-own-pid",
+      "passed": true
+    },
+    {
+      "contract": "anonymous-api-rejected",
+      "passed": true
+    },
+    {
+      "contract": "compiled-html-and-entry-modules",
+      "passed": true,
+      "assets": [
+        {
+          "path": "/_assets/index-DQ8o4doe.js",
+          "size": 1407835,
+          "sha256": "53c86ac88628f497be5559a3cc053af8ceaaa93cbbbee48144603ff17d0268f6"
+        }
+      ]
+    },
+    {
+      "contract": "pairing-cookie-authorizes-session",
+      "passed": true
+    }
+  ],
+  "success": true,
+  "version": "0.1.0",
+  "cleanup": {
+    "tree_termination_confirmed": true
+  },
+  "owned_process_stopped": true,
+  "cli_checks": [
+    {
+      "mode": "Version",
+      "exit_code": 0,
+      "stdout_first_line": "cathorizon v0.1.0",
+      "stderr_empty": true
+    },
+    {
+      "mode": "Help",
+      "exit_code": 0,
+      "stdout_first_line": "DESCRIPTION",
+      "stderr_empty": true
+    }
+  ],
+  "source_build_report": "source/.cathorizon-build/20261206-161757-52431a/build-result.json",
+  "source_build_report_sha256": "62b2d045a5bd489bbd0948ef400c06ed7fa8987910bd80b767c3983b89b3e2eb"
+}

@@ -362,7 +362,7 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--notices", type=Path, help="Pasta com avisos e licenças de dependências")
     result.add_argument("--stage", type=Path, help="Diretório novo para o payload descompactado")
     result.add_argument("--output", type=Path, default=ROOT / "dist" / "CatHorizon-Windows-x64.zip")
-    result.add_argument("--version", default="5.0.0")
+    result.add_argument("--version", default="0.1.0")
     return result
 
 

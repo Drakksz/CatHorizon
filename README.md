@@ -1,4 +1,4 @@
-# CatHorizon
+# CatHorizon 0.1.0
 
 <p align="center"><img src="assets/cathorizon-cat.png" width="220" alt="Gato CatHorizon com óculos pixelados" /></p>
 
@@ -14,8 +14,9 @@ implementações independentes. A equivalência integral de comportamento com
 o V5 original ainda não foi demonstrada.
 
 Uso do instalador, pacote sem instalação e opções de rede: `USO.md`.
+Orientações para agentes e uso de skills: `AGENTS.md`.
 
-Entrega com a nova marca de gato: `dist/release-5.0.0-cat`. Inclui o wizard
+Entrega com a nova marca de gato: `dist/release-0.1.0`. Inclui o wizard
 corrigido e o fluxo automático WARP/Auto JB, descritos em `ENTREGA.md`.
 
 ## Instalar e testar
@@ -37,8 +38,9 @@ abra `CatHorizon.exe` mantendo a pasta `engine` ao lado.
 ## Diretórios
 
 - `source/` — base pública ArthurSimin/GambiarraInfinite, MIT; commit
-  `8a6028339bb8fe66312945ca4d6727fccd39cbc1`, versão `1.0.2` no arquivo
-  `VERSION`. As diferenças V5 integradas têm procedência própria; esse commit
+  `8a6028339bb8fe66312945ca4d6727fccd39cbc1`, cujo arquivo `VERSION` original
+  declara `1.0.2`; o fork CatHorizon inicia em `0.1.0`. As diferenças V5
+  integradas têm procedência própria; esse commit
   isolado não corresponde à revisão-fonte completa do binário local.
 - `native/` — aplicativo Windows e instalador em reconstrução independente.
 - `assets/` — nova arte vetorial de gato, PNGs e ícones Windows sob MIT.

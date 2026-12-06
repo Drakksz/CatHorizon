@@ -1,6 +1,7 @@
 {
   "product": "CatHorizon V5",
-  "version": "5.0.0",
+  "version": "0.1.0",
+  "upstreamVersion": "5.0.0",
   "representation": "Reconstructed deployment assets with readable generated JavaScript; original frontend TSX and sourcemaps unavailable",
   "artifact": {
     "path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\CatHorizon\\recovered\\vault\\opencode-cli.exe",
@@ -7013,7 +7014,7 @@
       "sourceSha256": "70e56ee7b20cdcc6681f0f5e9a63c8cde0c7508d2fe8d3e45b004b0aa19b01b2",
       "compressedSourceSha256": "494c906e638bf25999c49286385b8082cb099a24df6dcc51418bb91a6238fed9",
       "compressedOffset": 8458416,
-      "sha256": "d3c62d4af7ff9a1297fb0ebc50803a1b658a0b3df6549dc3fd96d5f582b325e6",
+      "sha256": "a3ba36691aea0921d8eee4ae0abb46685f72d7dbcc5491ad68b272915bc02f7c",
       "bytes": 1250365,
       "transformation": "Readable generated JavaScript; display literals renamed; no original TSX recovered",
       "displayReplacements": 0
@@ -17179,9 +17180,9 @@
       "sourceSha256": "b0d401d22f79a41a85664d38d34cbac16814bb0fb024c2a69aad39b7edc10028",
       "compressedSourceSha256": "1c560b7262767d6dcf10a39da8e4dbb1dc281e50f92fe677492a49d6914e2fdd",
       "compressedOffset": 16629409,
-      "sha256": "80d2e77a96f1e93a803fe0fbae217843f3d872d50bf3e27dd4dd482eaff8f98d",
-      "bytes": 1410239,
-      "transformation": "Readable generated JavaScript; display literals renamed; no original TSX recovered",
+      "sha256": "53c86ac88628f497be5559a3cc053af8ceaaa93cbbbee48144603ff17d0268f6",
+      "bytes": 1407835,
+      "transformation": "Readable generated JavaScript; display literals renamed; CatHorizon version set to 0.1.0; Discord and GambiarraAPI footer buttons and handlers removed; no original TSX recovered",
       "displayReplacements": 36
     },
     {

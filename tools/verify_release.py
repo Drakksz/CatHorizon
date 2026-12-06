@@ -23,7 +23,7 @@ PAYLOAD_REQUIRED = {
     "engine/opencode-cli.exe", "engine/manifest.json",
 }
 SOURCE_REQUIRED = {
-    "LICENSE", "README.md", "source/LICENSE", "source/package.json", "source/bun.lock",
+    "LICENSE", "README.md", "AGENTS.md", "source/LICENSE", "source/package.json", "source/bun.lock",
     "source/packages/cli/src/index.ts", "source/packages/cli/script/build.ts",
     "source/packages/v5-recovery/provenance.json", "source/packages/v5-recovery/integration.json",
     "source/packages/v5-recovery/resources.json", "source/packages/v5-web/provenance.json",
@@ -79,7 +79,8 @@ def verify_source_inputs(archive: zipfile.ZipFile, index: dict) -> int:
     integration = read_json_entry(archive, "source/packages/v5-recovery/integration.json")
     resources = read_json_entry(archive, "source/packages/v5-recovery/resources.json")
     web = read_json_entry(archive, "source/packages/v5-web/provenance.json")
-    if provenance.get("productVersion") != "5.0.0" or integration.get("version") != "5.0.0" or web.get("version") != "5.0.0":
+    version = provenance.get("productVersion")
+    if not isinstance(version, str) or not version or integration.get("version") != version or web.get("version") != version:
         raise ValueError("Versões da procedência V5 são incompatíveis.")
     changes = provenance.get("changes")
     modules = integration.get("sourceModules")
@@ -167,6 +168,7 @@ def verify_archive(path: Path, manifest_name: str) -> dict:
         elif manifest_name == "source-manifest.json":
             result["required_source_components_verified"] = True
             result["v5_inputs_verified"] = verify_source_inputs(archive, index)
+            result["version"] = read_json_entry(archive, "source/packages/v5-recovery/provenance.json")["productVersion"]
         return result
 
 
@@ -217,6 +219,8 @@ def verify(directory: Path) -> dict:
     embedding = verify_embedded_payload(directory / "CatHorizon-Setup.exe", directory / "CatHorizon-Payload.zip")
     if payload["version"] != release.get("version"):
         raise ValueError("Versão do payload diverge de release.json.")
+    if sources["version"] != release.get("version"):
+        raise ValueError("Versão dos fontes diverge de release.json.")
     return {"success": True, "directory": str(directory), "artifacts": verified, "payload": payload, "sources": sources, "embedding": embedding, "product_executed": False, "runtime_parity_verified": False}
 
 

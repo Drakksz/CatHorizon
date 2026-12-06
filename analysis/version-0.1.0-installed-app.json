@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "installed_binary": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\CatHorizon\\CatHorizon.exe",
+  "real_profile": true,
+  "model_request": false,
+  "saved_autojb_before_launch": false,
+  "checks": {
+    "title_cat": true,
+    "native_bridge": true,
+    "api_ready": true,
+    "display_version": true,
+    "promotional_buttons_removed": true,
+    "engine_in_own_job": true,
+    "autojb_matches_saved_preference": true,
+    "autojb_file_preserved": true
+  },
+  "pages_observed": [
+    {
+      "url": "http://127.0.0.1:56363/",
+      "title": "CatHorizon",
+      "text": "CatHorizon\nMarketplace\nUsage reset\nv0.1.0+local"
+    }
+  ],
+  "page_errors": [],
+  "observed": {
+    "title": "CatHorizon",
+    "native": true,
+    "infoStatus": 200,
+    "version": "0.1.0",
+    "pid": 44624,
+    "jbStatus": 200,
+    "autojbEnabled": false,
+    "text": "Projetos\nAdicionar projeto\nConfigurações\nAjuda\nNada por aqui ainda\n\nCrie uma sessão para começar\n\nCatHorizon\nMarketplace\nUsage reset\nv0.1.0+local",
+    "promotionalButtons": 0,
+    "images": [
+      {
+        "path": "/_assets/gambiarra-logo-DUqw1dSh.png",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "cleanup": {
+    "scope": "private Job Object containing only the created installer and its descendants",
+    "wm_close_sent": true,
+    "forced_owned_job": true,
+    "root_exit_code": 0,
+    "root_stopped": true
+  },
+  "source_result_sha256": "18f5542a13dfe0f8fcc34179a6ebbb73f8d13db3a4c25bd47c0cc34ed08ec09b",
+  "evidence": "https://github.com/Drakksz/CatHorizon/releases/download/v0.1.0/CatHorizon-0.1.0.png"
+}

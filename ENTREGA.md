@@ -1,8 +1,12 @@
-# CatHorizon 5.0.0 — entrega
+# CatHorizon 0.1.0 — entrega
 
 O aplicativo e o instalador Windows x64 foram compilados. A entrega fica em
-`dist/release-5.0.0-cat` e usa o motor V5 reconstruído, não o executável original
+`dist/release-0.1.0` e usa o motor V5 reconstruído, não o executável original
 extraído. Os arquivos originais permanecem como referências de análise.
+
+`0.1.0` inicia a numeração própria do CatHorizon. `5.0.0` permanece como versão
+da referência de origem e nos relatórios históricos; as licenças e atribuições
+existentes continuam preservadas.
 
 A marca atual usa um gato próprio de óculos pixelados, preservando a composição
 monocromática e o losango. A troca cobre ícones PE/Tao, splash, wizard, logos,
@@ -33,7 +37,7 @@ O fluxo é automático após clicar Instalar, mantendo o UAC normal do Windows.
 
 ## Reconstrução e recursos
 
-O motor 5.0.0 integra 76 módulos e 2.878 assets da interface V5. Auto JB,
+O motor CatHorizon 0.1.0 integra 76 módulos e 2.878 assets da interface V5. Auto JB,
 perfis, presets, Auto WARP/Tor, imagem, Whisper, marketplace, gateway local,
 exportação, extensões e os demais módulos recuperados foram preservados.
 O inventário em `analysis/v5-features.json` vincula cada família às fontes e
@@ -43,7 +47,7 @@ todos os caminhos ou de serviços externos.
 O splash e a interface do instalador derivam dos templates recuperados,
 preservando layout, estilos, animações e ícones. A janela do instalador usa
 880 × 610 unidades lógicas. Os hosts Windows são implementações independentes
-em Rust/Tao/Wry/WebView2. Seus metadados identificam CatHorizon 5.0.0.
+em Rust/Tao/Wry/WebView2. Seus metadados identificam CatHorizon 0.1.0.
 
 A base pública isolada não correspondia ao V5: faltavam módulos de voz local,
 imagem, Auto JB e outras integrações. A versão final usa as diferenças
@@ -53,13 +57,20 @@ foi preservado em formato legível e integrado ao build reproduzível.
 
 ## Verificações concluídas
 
+Os resultados atuais da versão `0.1.0` estão em
+`analysis/version-0.1.0-validation.md`. Incluem a versão da CLI e da API, remoção
+dos dois botões do rodapé, instalação e abertura reais. O instalador tem 11
+regressões aprovadas e clippy sem avisos, incluindo pasta aberta e restauração
+após falha por arquivo bloqueado. O `AGENTS.md` acompanha o repositório e o ZIP
+de fontes. Os resultados V5 abaixo são históricos e mantêm suas revisões.
+
 - Motor integrado: 120 testes aprovados e dois ignorados nas suítes
   selecionadas; CLI final com `--version` e `--help` aprovados.
 - API do motor final: PID/versão corretos, autenticação, recusa anônima,
   módulos JavaScript e pareamento com cookie novo aprovados em processo
   isolado; árvore de processo encerrada.
 - Pacote real: 37 arquivos declarados; host verificou os 23 arquivos do
-  motor e o launcher `cathorizon` retornou `v5.0.0`.
+  motor e o launcher `cathorizon` retornou `v5.0.0` na revisão anterior.
 - Integridade: hashes dos três artefatos, inventários dos ZIPs e bytes exatos
   do payload embutidos no setup conferidos.
 - Whisper: transcrição de fala SAPI sintética em português aprovada, em

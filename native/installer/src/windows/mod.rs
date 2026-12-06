@@ -133,6 +133,93 @@ impl Drop for OwnedDirectory {
     }
 }
 
+pub(crate) fn publish_staged(stage: &Path, destination: &Path) -> Result<Option<PathBuf>, String> {
+    if !destination.exists() {
+        fs::rename(stage, destination).map_err(|e| error("Publicar instalação", e))?;
+        return Ok(None);
+    }
+    let backup = fresh_directory(
+        destination.parent().ok_or("Destino sem pasta pai")?,
+        "backup",
+    )?;
+    fs::remove_dir(&backup).map_err(|e| e.to_string())?;
+    match fs::rename(destination, &backup) {
+        Ok(()) => {
+            if let Err(failure) = fs::rename(stage, destination) {
+                let rollback = fs::rename(&backup, destination);
+                return Err(format!(
+                    "Publicar instalação: {failure}. Restauração anterior: {rollback:?}. Backup: {}",
+                    backup.display()
+                ));
+            }
+        }
+        Err(failure) if failure.raw_os_error() == Some(32) => {
+            // Um terminal ou watcher pode manter somente a pasta aberta, sem
+            // bloquear os arquivos. Mantemos a raiz e publicamos seus filhos,
+            // preservando cada entrada anterior antes de instalar a nova.
+            fs::create_dir(&backup).map_err(|e| error("Criar backup da reinstalação", e))?;
+            let mut entries = fs::read_dir(stage)
+                .map_err(|e| error("Ler instalação preparada", e))?
+                .collect::<Result<Vec<_>, _>>()
+                .map_err(|e| error("Ler arquivos preparados", e))?;
+            entries.sort_by_key(|entry| entry.file_name());
+            let mut journal = Vec::new();
+            let publication = (|| {
+                for entry in entries {
+                    let name = entry.file_name();
+                    let target = destination.join(&name);
+                    let previous = backup.join(&name);
+                    let had_previous = match fs::symlink_metadata(&target) {
+                        Ok(_) => {
+                            fs::rename(&target, &previous)
+                                .map_err(|e| error("Preservar arquivo anterior; feche o CatHorizon se estiver aberto", e))?;
+                            true
+                        }
+                        Err(e) if e.kind() == std::io::ErrorKind::NotFound => false,
+                        Err(e) => return Err(error("Verificar arquivo anterior", e)),
+                    };
+                    journal.push((name, had_previous, false));
+                    fs::rename(entry.path(), &target)
+                        .map_err(|e| error("Publicar arquivo preparado", e))?;
+                    journal.last_mut().expect("Entrada registrada").2 = true;
+                }
+                Ok::<(), String>(())
+            })();
+            if let Err(failure) = publication {
+                let mut rollback_errors = Vec::new();
+                for (name, had_previous, published) in journal.into_iter().rev() {
+                    let target = destination.join(&name);
+                    if published {
+                        if let Err(e) = fs::rename(&target, stage.join(&name)) {
+                            rollback_errors.push(error("Recolher arquivo novo", e));
+                            // O backup nunca sobrescreve uma publicação que não
+                            // pudemos recolher; seus bytes permanecem preservados.
+                            continue;
+                        }
+                    }
+                    if had_previous {
+                        if let Err(e) = fs::rename(backup.join(&name), &target) {
+                            rollback_errors.push(error("Restaurar arquivo anterior", e));
+                        }
+                    }
+                }
+                return Err(format!(
+                    "{failure}. Erros de restauração: {rollback_errors:?}. Backup preservado em {}",
+                    backup.display()
+                ));
+            }
+            let _ = fs::remove_dir(stage);
+        }
+        Err(failure) => {
+            return Err(error(
+                "Não foi possível preservar a instalação anterior",
+                failure,
+            ));
+        }
+    }
+    Ok(Some(backup))
+}
+
 pub fn validate_destination(destination: &Path) -> Result<(), String> {
     let text = destination.to_str().ok_or("Destino não UTF-8.")?;
     if !destination.is_absolute()
@@ -647,21 +734,7 @@ pub fn install(
         return Err(e);
     }
     // Renomeação preserva toda a instalação anterior. Não encerra processos por nome.
-    let backup = if request.install_dir.exists() {
-        let placeholder = fresh_directory(parent, "backup")?;
-        fs::remove_dir(&placeholder).map_err(|e| e.to_string())?;
-        fs::rename(&request.install_dir, &placeholder).map_err(|e| error("Não foi possível mover a instalação anterior. Feche somente os processos CatHorizon e tente novamente", e))?;
-        Some(placeholder)
-    } else {
-        None
-    };
-    if let Err(e) = fs::rename(&stage, &request.install_dir) {
-        if let Some(old) = &backup {
-            let _ = fs::rename(old, &request.install_dir);
-        }
-        let _ = fs::remove_dir_all(&stage);
-        return Err(error("Publicar instalação", e));
-    }
+    let backup = publish_staged(&stage, &request.install_dir)?;
     progress(90, "Registrando atalhos e preferências locais…");
     let integrations = (|| {
         persist_network_preferences(&request)?;

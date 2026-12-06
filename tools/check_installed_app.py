@@ -20,6 +20,7 @@ def main():
     from playwright.sync_api import sync_playwright
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host-sha256',required=True)
+    parser.add_argument('--version',default='0.1.0')
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
     output=args.output.absolute()
@@ -88,13 +89,17 @@ def main():
                   const jb=await jbResponse.json();
                   return {title:document.title,native:!!window.__GAMBIARRA_RUST__,infoStatus:infoResponse.status,
                     version:info.version,pid:info.pid,jbStatus:jbResponse.status,autojbEnabled:jb.enabled,
-                    images:[...document.images].filter(e=>e.naturalWidth>0).map(e=>({path:new URL(e.src,location.href).pathname,width:e.naturalWidth,height:e.naturalHeight}))};
+                     text:document.body.innerText,
+                     promotionalButtons:document.querySelectorAll('[data-slot="gambiarra-discord-pill"], [data-slot="larpcode-website-pill"]').length,
+                     images:[...document.images].filter(e=>e.naturalWidth>0).map(e=>({path:new URL(e.src,location.href).pathname,width:e.naturalWidth,height:e.naturalHeight}))};
                 }''')
                 report['observed']=observed
                 report['checks']={
                     'title_cat':observed['title']=='CatHorizon',
                     'native_bridge':observed['native'],
-                    'api_ready':observed['infoStatus']==200 and observed['version']=='5.0.0',
+                    'api_ready':observed['infoStatus']==200 and observed['version']==args.version,
+                    'display_version':f'v{args.version}' in observed['text'],
+                    'promotional_buttons_removed':observed['promotionalButtons']==0,
                     'engine_in_own_job':observed['pid'] in owned.pids(),
                     'autojb_matches_saved_preference':observed['jbStatus']==200 and observed['autojbEnabled'] is expected_enabled,
                 }

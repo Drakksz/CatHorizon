@@ -28,7 +28,11 @@ fn embed_product_resources(out: &Path, version: &str) {
     let numeric = numeric.map(|number| number.to_string()).join(",");
     let icon = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").expect("Crate ausente"))
         .join("../../assets/cathorizon.ico");
-    assert!(icon.is_file(), "Ícone CatHorizon ausente: {}", icon.display());
+    assert!(
+        icon.is_file(),
+        "Ícone CatHorizon ausente: {}",
+        icon.display()
+    );
     let icon = rc_quote(icon.to_str().expect("Caminho ICO não UTF-8"));
     let version = rc_quote(version);
     // Metadados CatHorizon são novos; os sete PNGs do ICO recuperado permanecem intactos.

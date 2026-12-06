@@ -100,6 +100,107 @@ impl Drop for TestDirectory {
     }
 }
 
+#[cfg(windows)]
+fn lock_directory(path: &std::path::Path) -> fs::File {
+    use std::os::windows::fs::OpenOptionsExt;
+    fs::OpenOptions::new()
+        .read(true)
+        .share_mode(3)
+        .custom_flags(0x02000000)
+        .open(path)
+        .unwrap()
+}
+
+#[cfg(windows)]
+#[test]
+fn reinstall_with_open_directory_preserves_user_files_and_previous_bytes() {
+    let temporary = TestDirectory::new();
+    let destination = temporary.0.join("installed");
+    let stage = temporary.0.join("stage");
+    fs::create_dir_all(destination.join("engine")).unwrap();
+    fs::create_dir_all(stage.join("engine")).unwrap();
+    fs::write(destination.join("CatHorizon.exe"), b"old host").unwrap();
+    fs::write(destination.join("engine/cli.exe"), b"old engine").unwrap();
+    fs::write(destination.join("engine/user-plugin.txt"), b"user plugin").unwrap();
+    fs::write(destination.join("user-notes.txt"), b"user notes").unwrap();
+    fs::write(stage.join("CatHorizon.exe"), b"new host").unwrap();
+    fs::write(stage.join("engine/cli.exe"), b"new engine").unwrap();
+    let _directory_lock = lock_directory(&destination);
+    assert_eq!(
+        fs::rename(&destination, temporary.0.join("old-strategy"))
+            .unwrap_err()
+            .raw_os_error(),
+        Some(32)
+    );
+    let backup = crate::windows::publish_staged(&stage, &destination)
+        .unwrap()
+        .unwrap();
+    assert_eq!(
+        fs::read(destination.join("CatHorizon.exe")).unwrap(),
+        b"new host"
+    );
+    assert_eq!(
+        fs::read(destination.join("engine/cli.exe")).unwrap(),
+        b"new engine"
+    );
+    assert_eq!(
+        fs::read(destination.join("user-notes.txt")).unwrap(),
+        b"user notes"
+    );
+    assert_eq!(
+        fs::read(backup.join("CatHorizon.exe")).unwrap(),
+        b"old host"
+    );
+    assert_eq!(
+        fs::read(backup.join("engine/cli.exe")).unwrap(),
+        b"old engine"
+    );
+    assert_eq!(
+        fs::read(backup.join("engine/user-plugin.txt")).unwrap(),
+        b"user plugin"
+    );
+    assert!(!stage.exists());
+}
+
+#[cfg(windows)]
+#[test]
+fn locked_file_during_directory_update_restores_previous_entries() {
+    use std::os::windows::fs::OpenOptionsExt;
+    let temporary = TestDirectory::new();
+    let destination = temporary.0.join("installed");
+    let stage = temporary.0.join("stage");
+    fs::create_dir(&destination).unwrap();
+    fs::create_dir(&stage).unwrap();
+    fs::write(destination.join("a-host.exe"), b"old host").unwrap();
+    fs::write(destination.join("z-locked.dll"), b"old library").unwrap();
+    fs::write(stage.join("a-host.exe"), b"new host").unwrap();
+    fs::write(stage.join("b-new.txt"), b"new file").unwrap();
+    fs::write(stage.join("z-locked.dll"), b"new library").unwrap();
+    let _directory_lock = lock_directory(&destination);
+    let _file_lock = fs::OpenOptions::new()
+        .read(true)
+        .share_mode(1)
+        .open(destination.join("z-locked.dll"))
+        .unwrap();
+    let result = crate::windows::publish_staged(&stage, &destination);
+    assert!(result.is_err());
+    assert_eq!(
+        fs::read(destination.join("a-host.exe")).unwrap(),
+        b"old host"
+    );
+    assert_eq!(
+        fs::read(destination.join("z-locked.dll")).unwrap(),
+        b"old library"
+    );
+    assert!(!destination.join("b-new.txt").exists());
+    assert_eq!(fs::read(stage.join("a-host.exe")).unwrap(), b"new host");
+    assert_eq!(fs::read(stage.join("b-new.txt")).unwrap(), b"new file");
+    assert_eq!(
+        fs::read(stage.join("z-locked.dll")).unwrap(),
+        b"new library"
+    );
+}
+
 #[test]
 fn validates_store_and_deflate_with_real_manifest_contract() {
     for compression in [

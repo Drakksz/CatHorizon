@@ -1,0 +1,78 @@
+{
+  "setup": "${PROJECT_ROOT}\\dist\\release-0.1.0\\CatHorizon-Setup.exe",
+  "destination": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\CatHorizon",
+  "state_preexisting": true,
+  "runs": [
+    {
+      "phase": "01-install",
+      "real_installation": true,
+      "success": true,
+      "setup_sha256": "755f2b971a41b9fb0c060fab5490a57922ce5f02317d8bb17803013669b057ea",
+      "options": {
+        "destination": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\CatHorizon",
+        "network": true,
+        "desktop": true,
+        "path": true
+      },
+      "progress": "100%",
+      "message": "Instalação concluída. Opções selecionadas foram verificadas.",
+      "cleanup": {
+        "scope": "private Job Object containing only the created installer and its descendants",
+        "wm_close_sent": false,
+        "forced_owned_job": false,
+        "root_exit_code": 0,
+        "root_stopped": true
+      }
+    },
+    {
+      "phase": "02-reinstall",
+      "real_installation": true,
+      "success": true,
+      "setup_sha256": "755f2b971a41b9fb0c060fab5490a57922ce5f02317d8bb17803013669b057ea",
+      "options": {
+        "destination": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\CatHorizon",
+        "network": true,
+        "desktop": true,
+        "path": true
+      },
+      "progress": "100%",
+      "message": "Instalação concluída. Opções selecionadas foram verificadas.",
+      "cleanup": {
+        "scope": "private Job Object containing only the created installer and its descendants",
+        "wm_close_sent": false,
+        "forced_owned_job": false,
+        "root_exit_code": 0,
+        "root_stopped": true
+      }
+    }
+  ],
+  "success": true,
+  "model_request": false,
+  "first_validation": {
+    "verified_files": 37,
+    "uninstall_registry_verified": true,
+    "user_path_verified": true,
+    "start_menu_shortcuts_verified": true
+  },
+  "autojb_first_install": "existing bytes preserved",
+  "reinstall_validation": {
+    "verified_files": 37,
+    "uninstall_registry_verified": true,
+    "user_path_verified": true,
+    "start_menu_shortcuts_verified": true
+  },
+  "autojb_reinstall_preserved": true,
+  "version": "0.1.0",
+  "source_result_sha256": "bee5c885d8af458322a8fe30ffb199f7dee37434c0ba56a775e47095a185e87d",
+  "directory_lock_fix": "Root retained while previous child entries are preserved in a backup; publication rolls back on failure.",
+  "previous_attempts": [
+    {
+      "output": "real-install-0.1.0",
+      "result": "directory sharing violation before fix"
+    },
+    {
+      "output": "real-install-0.1.0-02",
+      "result": "directory remained open in OpenCode and ai-memory; no running CatHorizon remained"
+    }
+  ]
+}

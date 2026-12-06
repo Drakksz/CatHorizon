@@ -8,7 +8,7 @@ param(
     [string]$SourceBuildReport,
     [string]$InstallerPath,
     [string]$InstallerSha256,
-    [string]$Version = '5.0.0',
+    [string]$Version = '0.1.0',
     [string]$OutputDirectory
 )
 

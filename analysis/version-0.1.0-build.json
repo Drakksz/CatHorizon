@@ -1,0 +1,44 @@
+{
+  "version": "0.1.0",
+  "build_revision": "20261206-161757-52431a",
+  "windows_versions_verified": true,
+  "artifacts": [
+    {
+      "path": "dist\\native\\CatHorizon.exe",
+      "product_version": "0.1.0",
+      "file_version": "0.1.0.0",
+      "product_name": "CatHorizon",
+      "bytes": 1995264,
+      "sha256": "e8864268b0c3f6ac267c9e69941e89c8577348238212ec74e95bf0afaf738d72"
+    },
+    {
+      "path": "source\\.cathorizon-build\\20261206-161757-52431a\\cli\\cli-windows-x64\\bin\\cathorizon.exe",
+      "product_version": "0.1.0.0",
+      "file_version": "0.1.0.0",
+      "product_name": "CatHorizon CLI",
+      "bytes": 288251392,
+      "sha256": "77dc6ca8ef00b4630dacf4406ea175b5fad4d003faebf91c5ddf6ae33d608121"
+    },
+    {
+      "path": "dist\\release-0.1.0\\CatHorizon-Setup.exe",
+      "product_version": "0.1.0",
+      "file_version": "0.1.0",
+      "product_name": "CatHorizon",
+      "bytes": 346897408,
+      "sha256": "755f2b971a41b9fb0c060fab5490a57922ce5f02317d8bb17803013669b057ea"
+    }
+  ],
+  "native_bridge_tests_passed": 5,
+  "native_rust_tests_passed": 16,
+  "release_verifier_tests_passed": 6,
+  "verified_source_inputs": 2999,
+  "web_assets": 2878,
+  "promotional_footer_buttons_removed": [
+    "Discord",
+    "GambiarraAPI"
+  ],
+  "agent_instructions": "AGENTS.md",
+  "installer_rust_tests_passed": 11,
+  "installer_clippy_all_targets_passed": true,
+  "installer_regression_report": "analysis/version-0.1.0-installer-regressions.json"
+}

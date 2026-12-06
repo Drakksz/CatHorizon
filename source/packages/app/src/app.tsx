@@ -24,7 +24,7 @@ import { TabsProvider } from "@/shell/tabs/tabs"
 import { ErrorPage } from "@/shell/errors/error"
 import { AppRoutes, File, preloadRoute } from "@/shell/routes/routes"
 import { PluginRoot } from "@/runtime/plugin/root"
-import { LarpcodeResetFab, LarpcodeWebsiteFab } from "@/larpcode-reset-fab"
+import { LarpcodeResetFab } from "@/larpcode-reset-fab"
 import { LarpcodeFreeRoutePill } from "@/larpcode-free-route"
 import { LarpcodeUpdateFab } from "@/larpcode-update-fab"
 import { LarpcodeVersionBadge } from "@/larpcode-version-badge"
@@ -116,7 +116,6 @@ export function AppInterface(props: {
               <LarpcodeToolbar>
                 <LarpcodeResetFab />
                 <LarpcodeFreeRoutePill />
-                <LarpcodeWebsiteFab />
                 <LarpcodeThemeFab />
                 <LarpcodeUpdateFab />
               </LarpcodeToolbar>

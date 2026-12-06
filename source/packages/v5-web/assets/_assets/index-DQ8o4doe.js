@@ -41004,9 +41004,7 @@ function jY(e) {
     }
   });
 }
-var MY = M(`<button type=button data-slot=gambiarra-discord-pill aria-label=Discord title=discord.gg/gambiarra class="group inline-flex h-8 cursor-pointer appearance-none items-center gap-1.5 rounded-full border border-v2-border-border-muted bg-v2-background-bg-layer-02 px-3 text-[11px] leading-4 font-[530] text-v2-text-text-muted no-underline shadow-sm transition-[background-color,border-color,color] duration-150 ease-out hover:border-v2-border-border-base hover:bg-v2-background-bg-layer-03 hover:text-v2-text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-v2-border-border-focus motion-reduce:transition-none [app-region:no-drag]"><span class=whitespace-nowrap>Discord`),
-  NY = M(`<button type=button data-slot=larpcode-website-pill aria-label="Open GambiarraAPI"title="Visitar GambiarraAPI"class="group fixed bottom-4 left-[9.5rem] z-[9999] inline-flex h-8 cursor-pointer appearance-none items-center gap-1.5 rounded-full border border-v2-border-border-muted bg-v2-background-bg-layer-02 px-3 text-[11px] leading-4 font-[530] text-v2-text-text-muted no-underline shadow-sm transition-[background-color,border-color,color] duration-150 ease-out hover:border-v2-border-border-base hover:bg-v2-background-bg-layer-03 hover:text-v2-text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-v2-border-border-focus motion-reduce:transition-none [app-region:no-drag]"><span class="flex h-4 w-4 shrink-0 items-center justify-center"><svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 16 16"fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round stroke-linejoin=round class="h-3.5 w-3.5"aria-hidden=true><circle cx=8 cy=8 r=6.5></circle><path d="M1.5 8h13"></path><path d="M8 1.5c1.8 2 2.75 4.1 2.75 6.5S9.8 12.5 8 14.5"></path><path d="M8 1.5c-1.8 2-2.75 4.1-2.75 6.5S6.2 12.5 8 14.5"></path></svg></span><span class=whitespace-nowrap>GambiarraAPI`),
-  PY = M(`<svg><path d="M3 8.5l3 3 7-7"></svg>`, !1, !0, !1),
+var PY = M(`<svg><path d="M3 8.5l3 3 7-7"></svg>`, !1, !0, !1),
   FY = M(`<svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 16 16"fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round stroke-linejoin=round class="h-3.5 w-3.5"aria-hidden=true>`),
   IY = M(`<button data-slot=larpcode-reset-pill type=button aria-label="Reset usage and restart with a fresh client identity"class="group fixed bottom-4 left-4 z-[9999] inline-flex h-8 w-[8rem] items-center gap-1.5 rounded-full border border-v2-border-border-muted bg-v2-background-bg-layer-02 px-3 text-[11px] leading-4 font-[530] text-v2-text-text-muted shadow-sm transition-[background-color,border-color,color] duration-150 ease-out hover:border-v2-border-border-base hover:bg-v2-background-bg-layer-03 hover:text-v2-text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-v2-border-border-focus disabled:cursor-wait disabled:opacity-70 motion-reduce:transition-none [app-region:no-drag]"><span class="flex h-4 w-4 shrink-0 items-center justify-center"></span><span class=whitespace-nowrap>`),
   LY = M(`<span aria-hidden=true class="h-3 w-3 animate-spin rounded-full border-[1.5px] border-current border-t-transparent opacity-80">`),
@@ -41014,27 +41012,6 @@ var MY = M(`<button type=button data-slot=gambiarra-discord-pill aria-label=Disc
   zY = M(`<svg><circle cx=8 cy=11.5 r=0.75 fill=currentColor></svg>`, !1, !0, !1),
   BY = M(`<svg><path d="M13.5 8a5.5 5.5 0 1 1-1.61-3.89"></svg>`, !1, !0, !1),
   VY = M(`<svg><path d="M13.5 3v3h-3"></svg>`, !1, !0, !1);
-function HY() {
-  let e = zr();
-  return (() => {
-    var t = MY(),
-      n = t.firstChild;
-    return t.$$click = () => e.openExternal(`https://discord.gg/gambiarra`), N(t, S(U, {
-      name: `discord`,
-      size: `small`,
-      class: `h-3.5 w-3.5 shrink-0`
-    }), n), t;
-  })();
-}
-function UY() {
-  typeof window > `u` || window.electron?.larpcode?.openWebsite?.();
-}
-function WY() {
-  return (() => {
-    var e = NY();
-    return e.$$click = UY, e;
-  })();
-}
 function GY() {
   let e = ai(),
     [t, n] = Ht({
@@ -41532,7 +41509,7 @@ function cX(e) {
                     get children() {
                       return [V(() => e.children), V(() => t.children), S(Ec, {}), S(Es, {
                         get children() {
-                          return [S(GY, {}), S(HY, {}), S(WY, {}), S(tX, {})];
+                          return [S(GY, {}), S(tX, {})];
                         }
                       }), S(iX, {}), S(JY, {})];
                     }
@@ -42522,7 +42499,7 @@ var kX = () => {
     let e = new URLSearchParams(location.search);
     e.has(`auth_token`) && (e.delete(`auth_token`), history.replaceState(null, ``, location.pathname + (e.size ? `?${e}` : ``) + location.hash));
   },
-  AX = uX(`5.0.0`);
+  AX = uX(`0.1.0`);
 DX(), `serviceWorker` in navigator && window.addEventListener(`load`, () => {
   navigator.serviceWorker.getRegistrations().then(e => Promise.all(e.map(e => e.unregister()))).catch(() => {}), `caches` in window && caches.keys().then(e => Promise.all(e.map(e => caches.delete(e)))).catch(() => {});
 }, {

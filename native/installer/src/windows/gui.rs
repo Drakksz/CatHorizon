@@ -29,25 +29,6 @@ fn local_favicon(url: &str) -> bool {
         || url == "http://cathorizon-installer.localhost/favicon.ico"
 }
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn document_navigation_accepts_only_the_exact_internal_document() {
-        assert!(super::local_document(super::DOCUMENT_URL));
-        assert!(super::local_document(super::WINDOWS_DOCUMENT_URL));
-        for url in [
-            "about:blank",
-            "data:text/html,external",
-            "https://example.invalid/",
-            "http://cathorizon-installer.localhost/index.html?other",
-            "http://cathorizon-installer.localhost.evil/index.html",
-            "http://cathorizon-installer.localhost/favicon.ico",
-        ] {
-            assert!(!super::local_document(url), "{url}");
-        }
-    }
-}
-
 fn trace_navigation(path: &Path, event: &str, url: &str, allowed: bool) {
     // Só registra URLs fixas conhecidas; URLs externas podem conter dados pessoais.
     let safe_url = if local_document(url) || local_favicon(url) || url == "about:blank" {
@@ -205,4 +186,23 @@ pub fn run(payload: &'static [u8], digest: &str) -> Result<(), String> {
             _ => {}
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn document_navigation_accepts_only_the_exact_internal_document() {
+        assert!(super::local_document(super::DOCUMENT_URL));
+        assert!(super::local_document(super::WINDOWS_DOCUMENT_URL));
+        for url in [
+            "about:blank",
+            "data:text/html,external",
+            "https://example.invalid/",
+            "http://cathorizon-installer.localhost/index.html?other",
+            "http://cathorizon-installer.localhost.evil/index.html",
+            "http://cathorizon-installer.localhost/favicon.ico",
+        ] {
+            assert!(!super::local_document(url), "{url}");
+        }
+    }
 }
