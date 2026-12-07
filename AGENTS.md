@@ -208,8 +208,10 @@ não os renomeie nem os atribua à `0.1.3`. O limite histórico de GPT/DeepSeek
 do AgentRouter é `400 content-blocked` upstream.
 A release `v0.1.3` usa os artefatos de `dist/release-0.1.3`, com hashes em
 `release.json` e `SHA256SUMS`; o destino de entrega é
-`%USERPROFILE%\Desktop\CatHorizon-0.1.3`.
-Não declare upload concluído antes de conferi-lo.
+`%USERPROFILE%\Desktop\CatHorizon-0.1.3`. A publicação foi conferida em
+`https://github.com/Drakksz/CatHorizon/releases/tag/v0.1.3`, com 14 assets,
+commit `4fa4ff05b43acef8dca1dd14accedd044637459e` e cópia Desktop com hashes
+conferidos. Em entregas futuras, não declare upload concluído antes de conferi-lo.
 Mantenha a mesma equipe de cinco auxiliares.
 
 A versão de compatibilidade enviada no protocolo é distinta da versão comercial.
@@ -262,9 +264,12 @@ edição não solicitou alterar. Não force todos os modelos pelo mesmo endpoint
 Chamadas de chat e chamadas avulsas, incluindo geração de texto, devem usar os
 cabeçalhos canônicos correspondentes.
 
-A validação inclui latência de Xingchi, FreeGG e AgentRouter/Gemini: tempo até
-o primeiro texto e tempo total, comparando os dois clientes com o mesmo modelo,
-prompt e opções. Preserve protocolo e streaming; não force Infinite, fallback
+A validação de desempenho final disponível nesta revisão mede Xingchi: tempo até
+o primeiro delta observado no proxy local e tempo total, comparando os dois
+clientes com o mesmo modelo, prompt e opções. FreeGG e Gemini Carbon têm provas
+de inferência HTTP 200, mas não têm medição final equivalente de TTFT/tempo total
+nesta revisão. Não há inferência final equivalente documentada para AgentRouter
+não-Gemini. Preserve protocolo e streaming; não force Infinite, fallback
 privado, retentativas extras ou otimização/compactação Infinite nesses provedores. Não
 reduza reasoning/effort para aparentar velocidade. Registre o resultado final
 e seus limites; uma amostra não garante equivalência de desempenho.
@@ -496,3 +501,330 @@ A ferramenta arquiva documentos pequenos de topo dos diretórios removidos em
 evidências necessárias antes da exclusão. Caches Cargo só entram com
 `--include-rust-targets`, após concluir todos os builds. Não substitua a seleção
 por manifestos por exclusões recursivas genéricas de pastas do projeto.
+
+## Dossiê completo da execução do projeto
+
+Esta seção registra, em ordem, o que foi solicitado, decidido, implementado,
+testado, publicado e preservado desde o início da reconstrução. É a memória
+operacional do projeto para os próximos agentes. Os relatórios em `analysis/`
+continuam sendo a fonte primária de cada resultado.
+
+O registro é completo quanto ao trabalho técnico e às decisões. Valores de
+credenciais, tokens, chaves privadas, cookies, perfis privados e corpos de
+respostas não são copiados para este arquivo por segurança; seus nomes,
+hashes sanitizados, caminhos de evidência e resultados são registrados.
+
+### 1. Pedidos que originaram o trabalho
+
+O trabalho começou como uma reconstrução aberta do programa localizado na pasta
+de referência do operador. Os pedidos acumulados foram:
+
+1. Recriar o programa e o instalador Windows x64 com a funcionalidade observada
+   na referência GambiarraInfinite/V5, mas com nome, marca e ícone CatHorizon.
+2. Preservar Auto JB, Auto WARP/Tor, sessões, agentes, Marketplace, extensões,
+   imagem, Whisper, CLI, protocolos, streaming, reasoning, effort, preferências
+   e demais recursos existentes.
+3. Garantir Auto JB automático, geração local de perfis, acesso aos JBs públicos
+   do Marketplace e capacidade de a IA criar, salvar e ativar perfis próprios.
+4. Remover Discord do Sobre e preservar exatamente “Aqui é o Brasil caralho”.
+5. Ler o JSONC original do OpenCode em modo somente leitura e usar o proxy
+   Xingchi local sem alterar os arquivos originais.
+6. Permitir adicionar e trocar chaves, endpoints e modelos de Xingchi, FreeGG e
+   AgentRouter pela interface, sem perder contas anteriores ou referências de
+   ambiente/arquivo.
+7. Fazer Xingchi, FreeGG e AgentRouter/Gemini funcionarem no produto instalado,
+   preservando os protocolos específicos de cada provedor.
+8. Criar um servidor de APIs próprio, separado de Xingchi, FreeGG e AgentRouter,
+   com catálogo e chave próprios.
+9. Manter Infinite apenas nos provedores originais pré-definidos, sem aplicar o
+   comportamento Infinite aos provedores privados ou personalizados.
+10. Fazer WARP abrir quando fechado e instalar o WARP oficial quando ausente,
+    mantendo UAC, assinatura Authenticode e opções do instalador.
+11. Publicar todos os updates no GitHub e em releases, entregar o pacote na
+    Área de Trabalho e atualizar a versão e este `AGENTS.md` a cada entrega.
+12. Remover builds, caches e cópias desnecessárias que ocupavam mais de 20 GB,
+    sem apagar fontes, originais, perfis, releases ou evidências únicas.
+13. Investigar comportamento malicioso, bugs, lentidão na abertura e o CMD
+    percebido ao abrir o aplicativo.
+14. Investigar a diferença de latência observada no proxy Xingchi, comparando
+    cliente original e CatHorizon sem reduzir reasoning/effort ou remover
+    recursos para aparentar velocidade.
+
+### 2. Decisões de arquitetura e procedência
+
+#### 2.1 Reconstrução
+
+CatHorizon não é declarado como o binário original nem como equivalência integral
+ao V5. O projeto combina:
+
+- base pública comparada em `ArthurSimin/GambiarraInfinite`, commit
+  `8a6028339bb8fe66312945ca4d6727fccd39cbc1`;
+- textos de sourcemaps e módulos legíveis recuperados estaticamente;
+- assets web recuperados e transformados com procedência registrada;
+- adaptações CatHorizon próprias no motor, host, instalador e interface;
+- hosts Windows independentes, escritos para reproduzir os contratos observados.
+
+`analysis/engine-recovery.md` registra 3.860 textos de sourcemap, 660 módulos
+JavaScript gerados, 50 recursos, 2.878 assets web e 1.262 arquivos idênticos ao
+commit público comparado. Também registra as lacunas: transformações JSX, módulos
+virtuais, substituições de plugins, dependências distribuídas, fontes nativos
+não recuperados e ausência de equivalência semântica integral.
+
+O artefato de referência recuperado foi
+`recovered/vault/opencode-cli.exe`, 287.785.984 bytes, SHA-256
+`e8d90cdf2eaa2a3a8586b7eaaccbcd1b8bbd43484d59a3fa26e3b7c55c2bb503`. Ele foi
+inspecionado e extraído sem execução. `recovered/` e `GambiarraInfinite/` são
+referências preservadas, não conteúdo publicável do produto.
+
+#### 2.2 Configuração e credenciais
+
+O JSONC original é importado byte a byte, com comentários e referências
+relativas intactos. Overrides, credenciais, sessões e preferências ficam no
+perfil CatHorizon. O editor usa credenciais próprias para chaves literais e
+restaura somente a credencial que pertence ao editor.
+
+Provedores e protocolos não são homogeneizados:
+
+- Xingchi/FreeGG usam Responses quando essa é a configuração do modelo;
+- AgentRouter usa OpenAI-compatible/Chat Completions quando configurado;
+- AgentRouter-Gemini usa o protocolo Gemini correspondente;
+- timeout, headers, streaming, reasoning, effort, permissões e quotas são
+  preservados por conexão/modelo.
+
+#### 2.3 Gateway próprio
+
+O servidor CatHorizon é independente:
+
+- base: `http://127.0.0.1:4199/v1`;
+- chave própria: `localGatewayApiKey`, prefixo `cathorizon-`;
+- modelo próprio: `localGatewayModel`;
+- catálogo próprio, sem os provedores privados, aliases de `8787` ou autorreferência;
+- `GET /v1/models` e `POST /v1/chat/completions` autenticados;
+- JSON, SSE e ferramentas suportados;
+- `/health` público;
+- `/v1/responses` não é entrada nesta revisão e retorna 404;
+- modelo excluído/desconhecido retorna 404 antes de SSE, inclusive com `stream:true`;
+- acesso sem chave retorna 401.
+
+O gateway não concede badge nem otimização Infinite ao modelo escolhido. A
+validação final confirmou catálogo HTTP 200, anonimato 401 e inferência OVH
+`ovhcloud/DeepSeek-V4.1-Flash-1017` HTTP 200 com resposta não vazia. A GUI
+isolada passou 23 verificações, com duas rotações locais de chave e nenhuma
+chamada de modelo remoto.
+
+#### 2.4 Infinite
+
+Infinite aplica-se somente a:
+
+`opencode`, `pollinations`, `beaverai`, `ovhcloud`, `kilo-free`, `vireonix`,
+`jarvisclaw`, `apisfreellm`, `miklium`.
+
+O badge exige custo zero ou ausente (`!model.cost || model.cost.input === 0`).
+Custo positivo, Ollama, customizados, novos provedores, Xingchi, FreeGG,
+AgentRouter e AgentRouter-Gemini ficam fora. Infinite não promete quota remota
+ilimitada, disponibilidade universal ou eficácia garantida. Provedores privados
+mantêm histórico, compactação e autocompactação normais.
+
+### 3. Histórico por versão
+
+#### 3.1 Versão 0.1.0
+
+Foi o início da numeração própria CatHorizon. A entrega estabeleceu a marca de
+gato, o host Windows, o instalador e os primeiros contratos do motor.
+
+Resultados registrados:
+
+- instalação e reinstalação reais em 100%;
+- 37 arquivos do payload conferidos;
+- registro, PATH, atalhos e Menu Iniciar conferidos;
+- preferências Auto JB preservadas byte a byte;
+- WebView2 real com API HTTP 200 e `v0.1.0+local`;
+- oito verificações do app aprovadas;
+- quatro contratos HTTP, 11 regressões Rust/formatação e seis contraexemplos
+  de integridade aprovados;
+- marca de gato presente e botões Discord/GambiarraAPI ausentes.
+
+As duas primeiras tentativas de reinstalação encontraram `os error 32` porque
+processos externos mantinham handles. O instalador foi corrigido para preservar
+a raiz, publicar filhos, criar backup e reverter em caso de falha, sem encerrar
+processos alheios. Evidência: `analysis/version-0.1.0-validation.md`.
+
+#### 3.2 Versão 0.1.1
+
+A `0.1.1` adicionou e consolidou:
+
+- editor de provedores e sincronização canônica de credenciais;
+- overrides de Xingchi, FreeGG e AgentRouter no perfil CatHorizon;
+- Responses, Chat Completions e Gemini por modelo;
+- Auto JB local e `autojb create`;
+- Marketplace público e instalação de perfis;
+- WARP, proxy, importação JSONC e preservação de quatro contas;
+- classificação de `content-blocked` sem esconder recusas upstream;
+- marca e Sobre sem botões promocionais.
+
+Resultados registrados em `analysis/version-0.1.1-validation.md`:
+
+- instalação/reinstalação em 100%, 38 arquivos, PATH, registro e atalhos;
+- app com 17 verificações;
+- Xingchi, FreeGG e Gemini Carbon com HTTP 200;
+- sessões reais retornando `OK` nos três modelos;
+- sete contratos gerais e 56 contratos HTTP do editor;
+- seis trocas de chave/modelo e seis gerações `autojb create` por fixture;
+- 3.006 entradas e 3.011 inputs requeridos sem divergência;
+- 22 testes de transporte, 49 de `content-blocked`, 53 de rede offline;
+- limpeza validada de 17 diretórios antigos, liberando 15.246.882.418 bytes.
+
+AgentRouter GPT/DeepSeek recebeu `400 content-blocked` no upstream também no
+cliente original. A falha foi mantida como limite, não como sucesso.
+
+#### 3.3 Versão 0.1.2
+
+A `0.1.2` foi a primeira release pública com o conjunto consolidado de gateway,
+Infinite restrito e provedores privados. Escopo:
+
+- editor de chaves, endpoints, modelos e contas;
+- gateway separado em `127.0.0.1:4199/v1`;
+- catálogo e chave próprios;
+- Infinite restrito aos nove provedores originais;
+- Auto JB/Marketplace públicos e criação local;
+- WARP abrindo a GUI quando fechada;
+- Sobre “Aqui é o Brasil caralho” sem Discord;
+- benchmark original/CatHorizon e limpeza de outputs.
+
+Identidade histórica: revisão `20261206-211549-0e54ea`, engine
+`21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0`, host
+`df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39`, commit
+`542f550015751647bcc90529785b8b5dc74b1834` e release
+`https://github.com/Drakksz/CatHorizon/releases/tag/v0.1.2`.
+
+Resultados: app 18 verificações, instalação/reinstalação, gateway, WARP,
+Marketplace e provedores aprovados nos escopos próprios. Guards Infinite:
+18 testes e 133 asserções. API geral 7, sessão Auto JB 6, gateway 56, GUI 23,
+editor 6. Benchmark n=1, com startup, sem TTFT upstream ou paridade comprovada.
+
+#### 3.4 Versão 0.1.3
+
+A `0.1.3` é correção compatível posterior à `0.1.2`. Corrigiu launcher gráfico,
+Tor/WARP, startup, logs, remoção de skills, limite DEFAULT, procedência e
+documentação.
+
+Identidade final:
+
+- revisão: `20261207-072223-8bf0ed`;
+- engine: 288.380.416 bytes,
+  `02113937eb7b5033782a27354ae8a4807504c535d8e64a5d7b515800cb625cbc`;
+- host: 2.058.752 bytes,
+  `073639b7bfae9538598187e21cf54503a967cb34e8a04bb1647095e1fcfa9ffb`;
+- payload: 345.205.060 bytes,
+  `8863d93f88c0373fe6f2b1fe7c92ebb1610fea8d6d15c548546e5d6773e4a2a8`;
+- setup: 347.003.392 bytes,
+  `e61baff583818e9aa35910c815bac76f4218981b048b6d9297ecfd27227222b3`;
+- Source ZIP: 77.033.519 bytes,
+  `a0309ade82fda3596ccbef29f8c28cad401ce2f3ff65650ad38f411d114a07ab`;
+- procedência: 3.009 entradas e 3.014 inputs sem divergência.
+
+### 4. Matriz de evidências 0.1.3
+
+| Evidência | Resultado | Escopo/limite |
+| --- | --- | --- |
+| `release-0.1.3-build.json` | build final, hashes, 38 files | build não prova instalação |
+| `release-0.1.3-provenance.json` | 3.009/3.014 sem mismatch | procedência, não comportamento remoto |
+| `release-0.1.3-native-validation.json` | 8 unitários, 14 integração, bridge/self-test | host, não paridade completa de startup |
+| `release-0.1.3-installation.json` | 2 instalações reais, 100%, 38 arquivos | sem inferência de modelo |
+| `release-0.1.3-app.json` | 18/18, `page_errors:[]` | GUI real, chamadas registradas no relatório |
+| `release-0.1.3-contracts.json` | 5 contratos API | fixtures locais |
+| `release-0.1.3-gateway.json` | 56 contratos | fixtures locais |
+| `release-0.1.3-editor-contracts.json` | 56 contratos, 6 rodadas | fixtures locais, sem provedor externo |
+| `release-0.1.3-gateway-ui.json` | 23/23 | perfil/fixture local, sem modelo remoto |
+| `release-0.1.3-effort-and-infinite-tests.json` | 21 testes/150 asserções | perfil isolado, sem modelo real |
+| `release-0.1.3-infinite-final-tests.json` | 18 testes/133 asserções | incluídos na suíte de 21 |
+| `release-0.1.3-security-source-tests.json` | curl 9/203 + skills 16/138 | fixtures, zero rede/perfil real |
+| `release-0.1.3-transport-source-tests.json` | 35 logs + 34 Tor + 22 launcher | mock-only |
+| `release-0.1.3-network-offline.json` | 58/58 | não é WARP MSI/UAC real |
+| `release-0.1.3-startup-comparison.json` | startup direto/wrapper | n=1, cache quente |
+| `release-0.1.3-xingchi-postfix.json` | Xingchi final n=1/cliente | proxy delta, não TTFT upstream |
+| `release-0.1.3-antivirus-final.json` | Kaspersky 86/86 OK | cache, sem abrir ZIPs, não certifica malware zero |
+| `release-0.1.3-visual-review.json` | 6 PNGs, 0 P1/P2 | pixels fornecidos, não todas as telas |
+| `release-0.1.3-artifact-review.json` | PE/payload/38 registros | leitura estática, sem executar artefatos |
+| `release-0.1.3-acceptance.json` | `product_validation_passed` | publicação não é declarada por esse relatório |
+
+### 5. Publicação final e entrega
+
+Publicação confirmada separadamente após o aceite:
+
+- GitHub: `https://github.com/Drakksz/CatHorizon`;
+- commit: `4fa4ff05b43acef8dca1dd14accedd044637459e`;
+- release latest: `https://github.com/Drakksz/CatHorizon/releases/tag/v0.1.3`;
+- assets: 14, com tamanho/digest remoto conferidos;
+- snapshot: 12.506 arquivos, sem credenciais, perfis/runtime logs ou assets
+  de referência originais;
+- Desktop: `%USERPROFILE%\Desktop\CatHorizon-0.1.3`, 16 arquivos, hashes conferidos;
+- GitHub `main`: limpo após push.
+
+O `release.json` mantém `runtimeParityVerified:false`; isso é intencional. Não
+declarar paridade integral do runtime, compatibilidade universal ou ausência de
+malware. O build inicial registrava `source_archive_not_finalized:true` e
+`installation_not_proven_by_build:true`; depois o Source ZIP foi gerado e a
+instalação foi comprovada pelos relatórios próprios. Não misture esses estados.
+
+### 6. Limpeza de armazenamento
+
+Limpeza histórica anterior: 15,89 GiB para 3,50 GiB, removendo 12,38 GiB
+lógicos de builds, caches, snapshots e dependências, preservando fontes,
+originais, releases, instalação e Desktop.
+
+Limpeza da rodada `0.1.3`:
+
+- plano: 36 candidatos gerados identificados;
+- removido nessa rodada: 3.143.955.950 bytes lógicos;
+- acumulado registrado: 8.058.725.900 bytes lógicos, 7,51 GiB;
+- workspace final: 4.597.808.970 bytes, 4,28 GiB;
+- 46.866 arquivos protegidos conferidos;
+- diferenças protegidas: zero;
+- Git: inalterado;
+- build final preservado: `20261207-072223-8bf0ed`;
+- releases `0.1.2` e `0.1.3` preservadas;
+- originais, JSONC, instalação e Desktop preservados.
+
+O valor é tamanho lógico, não espaço físico alocado. Dependências podem ser
+recriadas com `bun install --cwd source --frozen-lockfile --ignore-scripts`.
+
+### 7. Regras de documentação e relatório
+
+Todo relatório novo deve conter:
+
+1. escopo e responsável;
+2. arquivos alterados;
+3. os cinco auxiliares e resultados reais;
+4. comandos executados;
+5. hashes e identidade do artefato;
+6. evidência primária;
+7. resultado positivo e falhas;
+8. limites exatos;
+9. estado de publicação;
+10. pendências reais, sem frases operacionais obsoletas.
+
+Diferencie sempre:
+
+- fonte de binário;
+- fixture de inferência real;
+- health/listagem de resposta de modelo;
+- instalação de build;
+- baseline histórico de validação nova;
+- delta local de proxy de TTFT remoto;
+- tamanho lógico removido de uso físico de disco;
+- scan `Report only` de certificação de ausência de malware.
+
+### 8. Changelog deste `AGENTS.md`
+
+- **0.1.0 — 2026-12-06:** criado o guia do projeto, marca CatHorizon, processo
+  de cinco auxiliares, preservação de versões e escopo de build/publicação.
+- **0.1.1 — 2026-12-06:** documentados editor de provedores, Marketplace,
+  Auto JB, WARP, JSONC, credenciais próprias e primeiros contratos.
+- **0.1.2 — 2026-12-06/07:** documentados gateway separado, Infinite restrito,
+  provedores privados, benchmark, instalação, publicação e limpeza histórica.
+- **0.1.3 — 2026-12-07:** documentados launcher VBS, correções de startup/WARP,
+  privacidade Tor/logs/skills, DEFAULT, hashes finais, instalação, auditoria,
+  publicação, entrega Desktop e limpeza final.
+- **Estado atual:** documento consolidado após a publicação `v0.1.3`; alterações
+  futuras devem criar nova versão conforme o escopo e atualizar este changelog.
