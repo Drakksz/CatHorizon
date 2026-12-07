@@ -4,12 +4,15 @@ import fs from "node:fs"
 import path from "node:path"
 import { applyEdits, modify, parse, type ParseError } from "jsonc-parser"
 import { Global } from "@opencode/util/global"
+import { isInheritedOpenCodeConfig } from "@opencode/util/cathorizon-config"
+import { ConfigNormalize } from "./config/normalize.js"
 
 const CONFIG_NAMES = ["opencode.json", "opencode.jsonc"] as const
 const PROVIDER_ID_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/i
 
 export type CustomProviderModelInput = {
   id: string
+  package?: string | null
   name?: string
   context?: number
   output?: number
@@ -25,6 +28,8 @@ export type CustomProviderRecord = {
   package: string
   headers?: Record<string, string>
   models: CustomProviderModelInput[]
+  imported?: boolean
+  overridden?: boolean
 }
 
 export function configFilePath(): string {
@@ -58,6 +63,35 @@ function writeRawConfig(filepath: string, text: string) {
   const tmp = `${filepath}.${process.pid}.tmp`
   fs.writeFileSync(tmp, final, "utf8")
   fs.renameSync(tmp, filepath)
+}
+
+function object(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {}
+}
+
+function merge(base: Record<string, unknown>, overlay: Record<string, unknown>): Record<string, unknown> {
+  const result: Record<string, unknown> = Object.assign(Object.create(null), base)
+  for (const [key, value] of Object.entries(overlay)) {
+    result[key] = value && typeof value === "object" && !Array.isArray(value)
+      ? merge(object(result[key]), object(value)) : value
+  }
+  return result
+}
+
+function providerEntries(data: Record<string, unknown>) {
+  const normalized = ConfigNormalize.normalize(data)
+  if (normalized.type === "rejected") throw new Error("Provider configuration is invalid; the file was preserved.")
+  return object(object(normalized.encoded).providers)
+}
+
+function configurations() {
+  const filepath = configFilePath()
+  const importedPath = process.env.OPENCODE_CONFIG
+  const inherited = isInheritedOpenCodeConfig(importedPath) && path.resolve(importedPath!) !== path.resolve(filepath)
+    ? providerEntries(readRawConfig(importedPath!).data) : {}
+  const local = readRawConfig(filepath)
+  const localProviders = providerEntries(local.data)
+  return { filepath, local, localProviders, inherited, providers: merge(inherited, localProviders) }
 }
 
 function parseProviderEntry(id: string, raw: unknown): CustomProviderRecord | undefined {
@@ -107,6 +141,7 @@ function parseProviderEntry(id: string, raw: unknown): CustomProviderRecord | un
       modelVal && typeof modelVal === "object" && !Array.isArray(modelVal)
         ? (modelVal as Record<string, unknown>)
         : {}
+    if (m.disabled === true) continue
     const limit =
       m.limit && typeof m.limit === "object" && !Array.isArray(m.limit) ? (m.limit as Record<string, unknown>) : {}
     const caps =
@@ -116,6 +151,7 @@ function parseProviderEntry(id: string, raw: unknown): CustomProviderRecord | un
     const inputCaps = Array.isArray(caps.input) ? caps.input : []
     models.push({
       id: modelKey,
+      package: typeof m.package === "string" ? m.package : undefined,
       name: typeof m.name === "string" ? m.name : modelKey,
       context: typeof limit.context === "number" ? limit.context : undefined,
       output: typeof limit.output === "number" ? limit.output : undefined,
@@ -135,17 +171,12 @@ function parseProviderEntry(id: string, raw: unknown): CustomProviderRecord | un
 }
 
 export function list(): { configPath: string; providers: CustomProviderRecord[] } {
-  const filepath = configFilePath()
-  const { data } = readRawConfig(filepath)
+  const { filepath, localProviders, inherited, providers } = configurations()
   const out = new Map<string, CustomProviderRecord>()
 
-  for (const key of ["provider", "providers"] as const) {
-    const map = data[key]
-    if (!map || typeof map !== "object" || Array.isArray(map)) continue
-    for (const [id, raw] of Object.entries(map as Record<string, unknown>)) {
-      const parsed = parseProviderEntry(id, raw)
-      if (parsed) out.set(id, parsed)
-    }
+  for (const [id, raw] of Object.entries(providers)) {
+    const parsed = parseProviderEntry(id, raw)
+    if (parsed) out.set(id, { ...parsed, imported: Object.hasOwn(inherited, id), overridden: Object.hasOwn(localProviders, id) })
   }
 
   return { configPath: filepath, providers: Array.from(out.values()) }
@@ -158,29 +189,49 @@ export function upsert(input: CustomProviderRecord): { configPath: string; provi
   }
   const name = input.name.trim() || id
   const baseURL = input.baseURL.trim().replace(/\/+$/, "")
-  if (!baseURL || !URL.canParse(baseURL)) {
+  const reference = /\{(?:env|file):[^{}\r\n]+\}/.test(baseURL) && !/[\r\n]/.test(baseURL)
+  if (!baseURL || !reference && !URL.canParse(baseURL)) {
     throw new Error("A valid http(s) Base URL is required.")
   }
-  const parsedUrl = new URL(baseURL)
-  if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
+  if (!reference && !["http:", "https:"].includes(new URL(baseURL).protocol)) {
     throw new Error("Base URL must start with http:// or https://.")
   }
 
-  const pkg = input.package.trim() || "@opencode/ai/providers/openai-compatible"
-  const modelsRecord: Record<string, Record<string, unknown>> = {}
+  const { filepath, local, localProviders, inherited, providers } = configurations()
+  const previous = object(providers[id])
+  const localEntry = object(localProviders[id])
+  const pkg = input.package.trim() || String(previous.package ?? "@opencode/ai/providers/openai-compatible")
+  const modelsRecord: Record<string, Record<string, unknown>> = Object.create(null)
   const cleanedModels: CustomProviderModelInput[] = []
   for (const rawModel of input.models ?? []) {
     const modelId = rawModel.id.trim()
     if (!modelId) continue
+    const previousModel = object(object(previous.models)[modelId])
+    const previousCapabilities = object(previousModel.capabilities)
+    const previousInput = Array.isArray(previousCapabilities.input) ? previousCapabilities.input : []
     const entry: Record<string, unknown> = {
+      ...object(object(localEntry.models)[modelId]),
       name: rawModel.name?.trim() || modelId,
+      disabled: false,
       capabilities: {
+        ...object(object(object(localEntry.models)[modelId]).capabilities),
         tools: rawModel.tools !== false,
-        input: rawModel.vision ? ["text", "image"] : ["text"],
-        output: ["text"],
+        input: ["text", ...previousInput.filter((type) => type !== "text" && type !== "image"), ...(rawModel.vision ? ["image"] : [])],
+        ...(previousCapabilities.output === undefined ? { output: ["text"] } : {}),
       },
     }
-    const limit: Record<string, number> = {}
+    if (rawModel.package === null) {
+      if (object(object(object(inherited[id]).models)[modelId]).package) entry.package = pkg
+      else delete entry.package
+    } else if (rawModel.package?.trim()) entry.package = rawModel.package.trim()
+    else if (previousModel.package) entry.package = previousModel.package
+    if (Object.hasOwn(inherited, id)) {
+      const localModel = object(object(localEntry.models)[modelId])
+      if (rawModel.package !== null && entry.package === previousModel.package && !Object.hasOwn(localModel, "package"))
+        delete entry.package
+      if (entry.name === previousModel.name && !Object.hasOwn(localModel, "name")) delete entry.name
+    }
+    const limit: Record<string, unknown> = { ...object(object(object(localEntry.models)[modelId]).limit) }
     if (typeof rawModel.context === "number" && Number.isFinite(rawModel.context) && rawModel.context > 0) {
       limit.context = Math.floor(rawModel.context)
     }
@@ -191,31 +242,52 @@ export function upsert(input: CustomProviderRecord): { configPath: string; provi
     modelsRecord[modelId] = entry
     cleanedModels.push({
       id: modelId,
+      package: typeof entry.package === "string" ? entry.package : undefined,
       name: rawModel.name?.trim() || modelId,
-      context: limit.context,
-      output: limit.output,
+      context: typeof limit.context === "number" ? limit.context : undefined,
+      output: typeof limit.output === "number" ? limit.output : undefined,
       tools: rawModel.tools !== false,
       vision: Boolean(rawModel.vision),
     })
   }
 
+  for (const modelId of Object.keys(object(previous.models))) {
+    if (!Object.hasOwn(modelsRecord, modelId)) modelsRecord[modelId] = {
+      ...object(object(localEntry.models)[modelId]), disabled: true,
+    }
+  }
+
   const settings: Record<string, unknown> = {
+    ...object(localEntry.settings),
     baseURL,
     apiKey: input.apiKey ?? "",
   }
+  // Unchanged inherited references must keep resolving beside their original file.
+  const previousRecord = parseProviderEntry(id, previous)
+  if (Object.hasOwn(inherited, id)) {
+    if (previousRecord?.apiKey === input.apiKey && !("apiKey" in object(localEntry.settings))) delete settings.apiKey
+    if (previousRecord?.baseURL.replace(/\/+$/, "") === baseURL && !("baseURL" in object(localEntry.settings))) delete settings.baseURL
+  }
 
   const configEntry: Record<string, unknown> = {
+    ...localEntry,
     name,
     package: pkg,
     settings,
     models: modelsRecord,
   }
+  if (Object.hasOwn(inherited, id)) {
+    if (pkg === previous.package && !Object.hasOwn(localEntry, "package")) delete configEntry.package
+    if (name === previous.name && !Object.hasOwn(localEntry, "name")) delete configEntry.name
+  }
   if (input.headers && Object.keys(input.headers).length > 0) {
     configEntry.headers = input.headers
   }
 
-  const filepath = configFilePath()
-  const { text } = readRawConfig(filepath)
+  const { text } = local
+  const parseErrors: ParseError[] = []
+  parse(text, parseErrors, { allowTrailingComma: true })
+  if (parseErrors.length) throw new Error("The local JSONC is invalid; the file was preserved.")
   const edits = modify(text, ["providers", id], configEntry, {
     formattingOptions: { tabSize: 2, insertSpaces: true },
   })
@@ -232,6 +304,8 @@ export function upsert(input: CustomProviderRecord): { configPath: string; provi
       package: pkg,
       headers: input.headers,
       models: cleanedModels,
+      imported: Object.hasOwn(inherited, id),
+      overridden: true,
     },
   }
 }

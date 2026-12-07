@@ -5,6 +5,7 @@
 // Lives in @opencode/util (which the CLI already depends on) and is
 // self-contained (no @opencode/core import) so the bundle resolves clean.
 import "@opencode/util/larpcode-bootstrap"
+import "@opencode/util/cathorizon-config"
 import { ensurePluginRuntime } from "@opencode/plugin/runtime"
 import { NodeRuntime, NodeServices } from "@effect/platform-node"
 import { Cause, Effect } from "effect"

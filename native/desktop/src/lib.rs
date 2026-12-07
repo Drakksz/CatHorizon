@@ -3,6 +3,8 @@ pub mod desktop;
 pub mod file_dialog;
 pub mod ipc;
 pub mod manifest;
+#[cfg(windows)]
+pub mod network;
 pub mod paths;
 #[cfg(windows)]
 pub mod platform;

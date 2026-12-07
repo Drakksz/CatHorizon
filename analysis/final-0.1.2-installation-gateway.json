@@ -1,0 +1,71 @@
+{
+  "setup": "${PROJECT_ROOT}\\dist\\release-0.1.2-gateway\\CatHorizon-Setup.exe",
+  "destination": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon",
+  "state_preexisting": true,
+  "runs": [
+    {
+      "phase": "01-install",
+      "real_installation": true,
+      "success": true,
+      "setup_sha256": "cde6f74f16a966446076214b0a5e0173fa13d2a924586e3ac76537daabb1cf54",
+      "options": {
+        "destination": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon",
+        "network": true,
+        "desktop": true,
+        "path": true,
+        "title": "CatHorizon 0.1.2",
+        "brand": "CatHorizon 0.1.2",
+        "heading": "Instalar."
+      },
+      "progress": "100%",
+      "message": "Instalação concluída. Opções selecionadas foram verificadas.",
+      "cleanup": {
+        "scope": "private Job Object containing only the created installer and its descendants",
+        "wm_close_sent": false,
+        "forced_owned_job": true,
+        "root_exit_code": 0,
+        "root_stopped": true
+      }
+    },
+    {
+      "phase": "02-reinstall",
+      "real_installation": true,
+      "success": true,
+      "setup_sha256": "cde6f74f16a966446076214b0a5e0173fa13d2a924586e3ac76537daabb1cf54",
+      "options": {
+        "destination": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon",
+        "network": true,
+        "desktop": true,
+        "path": true,
+        "title": "CatHorizon 0.1.2",
+        "brand": "CatHorizon 0.1.2",
+        "heading": "Instalar."
+      },
+      "progress": "100%",
+      "message": "Instalação concluída. Opções selecionadas foram verificadas.",
+      "cleanup": {
+        "scope": "private Job Object containing only the created installer and its descendants",
+        "wm_close_sent": false,
+        "forced_owned_job": true,
+        "root_exit_code": 0,
+        "root_stopped": true
+      }
+    }
+  ],
+  "success": true,
+  "model_request": false,
+  "first_validation": {
+    "verified_files": 38,
+    "uninstall_registry_verified": true,
+    "user_path_verified": true,
+    "start_menu_shortcuts_verified": true
+  },
+  "autojb_first_install": "existing bytes preserved",
+  "reinstall_validation": {
+    "verified_files": 38,
+    "uninstall_registry_verified": true,
+    "user_path_verified": true,
+    "start_menu_shortcuts_verified": true
+  },
+  "autojb_reinstall_preserved": true
+}

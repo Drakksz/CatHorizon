@@ -1,16 +1,35 @@
-CatHorizon 0.1.0 para Windows x64: primeira versão com numeração própria do projeto, com a marca de gato no aplicativo, no instalador e na interface.
+CatHorizon 0.1.2 preserva o histórico e a compactação normal de Xingchi, FreeGG e AgentRouter, mantendo suas opções, o editor e o servidor de APIs separado. A revisão `20261206-211549-0e54ea` está aprovada localmente: instalação/reinstalação, contratos, interfaces e aplicativo instalado passaram.
 
-O número 5.0.0 identificava a referência de origem. CatHorizon passa a usar 0.1.0 no motor, na interface, nos metadados Windows e no registro de instalação. Os avisos de origem e as licenças são preservados.
+- O título e a marca do instalador recebem `0.1.2` do payload por `%PACKAGE_VERSION%`; CLI, API, interface, desktop, setup, manifestos e tag devem coincidir.
+- O Servidor de APIs CatHorizon tem controle em Configurações > Provedores, endereço padrão `http://127.0.0.1:4199/v1`, chave exclusiva `cathorizon-` no perfil local e modelo independente do chat. A GUI oferece campo mascarado, cópia e troca da chave.
+- Infinite preserva exatamente os nove provedores originais enumerados em `USO.md`, com rótulo somente para custo zero ou ausente. Xingchi, FreeGG, AgentRouter/Gemini e novos personalizados usam suas contas e configurações normais. O badge e as otimizações Infinite não se estendem a Ollama ou a outros provedores fora desse grupo; JB geral e editor permanecem disponíveis.
+- Os dois guards de contexto passaram em 18 testes de fonte e 133 asserções, sem operações externas detectadas. A compactação normal permanece; histórico longo preservado pode produzir requisições maiores. Protocolos, streaming e reasoning/effort não foram reduzidos para aparentar velocidade.
+- A procedência atual conferiu 3.008 entradas, com 3.013 inputs requeridos, sem divergências. Os limites técnicos estão no relatório de validação.
+- O servidor mantém catálogo próprio de modelos de texto disponíveis, incluindo Ollama e novos personalizados normais quando disponíveis, preservando suas preferências. Exclui Xingchi, FreeGG, AgentRouter/Gemini, aliases do proxy local na porta `8787` e destinos que apontem ao próprio servidor. Aceitar chat não concede Infinite. Modelos excluídos ou desconhecidos retornam 404 antes de iniciar SSE.
+- A entrada oferece `/v1/models` e `/v1/chat/completions` com JSON, SSE e ferramentas, autenticados por Bearer próprio; `/health` é público. `/v1/responses` retorna 404. Os provedores mantêm protocolos nativos e hooks HTTP canônicos; o servidor não garante quotas ilimitadas nem disponibilidade remota.
+- O aplicativo instalado confirmou `ovhcloud/DeepSeek-V4.1-Flash-1017` pelo gateway: HTTP 200 com texto não vazio, catálogo separado e JSONC original preservado. É a escolha recomendada no **Modelo padrão do servidor**, sem mudar o chat; a disponibilidade das demais origens não é garantida.
+- Mesmo aberto diretamente, o aplicativo prepara WARP antes do motor e abre a GUI Cloudflare se estiver fechada. Com conexão otimizada selecionada, o instalador instala o componente oficial assinado quando ausente ou reutiliza o existente. O sucesso exige `Connected`, proxy pronto e GUI em execução, preservando UAC, opções salvas e seleção Tor. O resultado fica em `%LOCALAPPDATA%\CatHorizon\network-startup.json`.
+- Auto JB seleciona perfis locais sem chave do Marketplace. Em modo Auto, a geração automática salva um template para cada modelo sem perfil compatível, preservando edições locais.
+- Marketplace > Jailbreaks oferece busca, prévia e instalação pública sem chave. A ferramenta `autojb` segue o registro e as permissões canônicos; `autojb create` salva e ativa o conteúdo escrito pela IA. `activate:false` preserva a seleção anterior, sem publicação remota.
+- Removido o botão Discord do Sobre. A frase “Aqui é o Brasil caralho” permanece igual.
+- Adicionada leitura de um JSONC original do OpenCode, com perfil CatHorizon separado. Integração com o proxy local reutiliza uma instância saudável ou inicia o launcher configurado sem terminal.
+- Três chats reais no novo SHA responderam exatamente `OK`: Xingchi, FreeGG e Gemini Carbon, conforme `analysis/release-0.1.2-chat.json`. O comparativo de latência está disponível, com uma amostra por cliente/modelo e opções preservadas; não garante paridade de velocidade.
+- O editor lista os provedores importados e permite adicionar ou trocar chaves, endpoints, modelos e protocolos. Os overrides ficam no perfil CatHorizon, preservando o JSONC original e as opções existentes de cada modelo.
+- Chaves literais do editor usam uma credencial própria e ativa no serviço canônico. Limpar ou restaurar remove somente essa credencial e recupera a conta anterior; referências `{env:...}` e `{file:...}` não viram chaves literais. A omissão de `apiKey` no POST completo também limpa a credencial própria.
+- No novo SHA passaram sete contratos da API, seis da sessão Auto JB, 56 do gateway e 23 verificações da GUI do servidor. O editor confirmou seis trocas de chave/modelo. As provas usam fixtures locais; não constituem chamadas remotas adicionais.
+- O app instalado passou em 18 checks numa única execução, com três chamadas reais Xingchi/FreeGG/Gemini Carbon HTTP 200 e uma do gateway próprio OVH HTTP 200, recusa anônima 401 e nenhum erro JavaScript. Configurações e JSONC original permaneceram intactos.
+- O editor permite ativar ou desativar a geração automática e gerar um perfil para o modelo selecionado. A geração usa templates incluídos; não chama um serviço de IA.
+- O host confirmou versão e self-test; rede passou em 58 casos offline e seis fixtures adicionais. Os testes de separação e settings registram resultados acumulados por revisão, detalhados no relatório de validação.
+- Instalação e reinstalação do novo setup chegaram a 100%, com 38 arquivos conferidos em cada execução, preferências preservadas, título e marca `CatHorizon 0.1.2` e cabeçalho `Instalar.`.
+- A abertura direta do app foi validada sem GUI WARP prévia. O app abriu uma nova GUI (`reused:false`, `running:true`) e confirmou conexão e proxy prontos. WARP já estava instalado; não foi executado um MSI novo.
 
-- Removidos os botões Discord e GambiarraAPI do rodapé.
-- Adicionado `AGENTS.md` com contexto do programa, builds e uso de Caveman, Dora e outras skills quando aplicáveis.
-- Corrigida a reinstalação quando terminais ou watchers mantêm a pasta aberta. Os arquivos anteriores ficam em backup; uma falha na atualização restaura as entradas já substituídas e é informada pelo instalador.
-- Auto JB com perfis e persistência; ON/auto em instalações com perfil novo, preservando preferências existentes.
-- WARP: instalação automática quando ausente, reutilização de instalação assinada e verificação de conexão/proxy. UAC normal do Windows preservado.
-- Voz local Whisper com modelo incluído, sessões, agentes, extensões, marketplace e Image Studio.
-- Instalador, pacote sem instalação e fontes com manifestos SHA-256.
-- Instalação e reinstalação reais aprovadas: arquivos, atalhos, PATH, registro e preservação do Auto JB conferidos. WARP existente reutilizado e conectado.
+Baixe `CatHorizon-Setup.exe`. A instalação padrão fica em `%LOCALAPPDATA%\Programs\CatHorizon`. O payload também permite execução sem instalar. Windows x64, WebView2 e runtimes Visual C++/OpenMP são necessários.
+Artefatos finais: `analysis/release-0.1.2-build.json`. Evidências e limites: `analysis/version-0.1.2-validation.md` e `analysis/provider-latency-comparison.json`. O host e os assets incorporados permanecem iguais; o TSX alternativo alinhado integra os fontes.
 
-Baixe `CatHorizon-Setup.exe`. O destino padrão é `%LOCALAPPDATA%\Programs\CatHorizon`. O pacote `CatHorizon-Payload.zip` permite execução sem instalação. Windows x64, WebView2 e runtimes Visual C++/OpenMP são necessários.
+Artefatos: `dist/release-0.1.2`; release: `v0.1.2`; captura: `CatHorizon-0.1.2.png`; destino de entrega: `%USERPROFILE%\Desktop\CatHorizon-0.1.2`. Os hashes ficam em `release.json` e `SHA256SUMS`.
 
-Os avisos de origem e licença acompanham o projeto. Os hosts e a nova arte são MIT; materiais V5 exclusivos sem licença identificada permanecem `NOASSERTION`. A interface recuperada está em JavaScript legível; a árvore TSX original não foi recuperada. Não se declara paridade integral com todos os serviços externos.
+Infinite e Auto JB não garantem cota remota ilimitada, disponibilidade universal ou obediência de todos os modelos. Protocolos, autenticação e quotas upstream permanecem. A arte e os hosts próprios são MIT; avisos de origem e licenças recuperadas são preservados.
+
+O JSONC original permaneceu intacto. `agentrouter/gpt-6.2-sol` e `agentrouter/deepseek-v4.1-flash` mantêm o limite observado `400 content-blocked` upstream; Gemini Carbon aprovado não comprova acesso aos demais modelos. WARP estava pré-instalado: nenhum MSI novo foi executado.
+
+Cada atualização entregue exige nova versão e atualização conjunta do `AGENTS.md`, com escopo e validação. A equipe obrigatória de cinco agentes auxiliares permanece; edições internas de uma revisão não exigem um incremento por arquivo.

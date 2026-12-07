@@ -7,7 +7,7 @@
   "github_asset_hashes_verified": 6,
   "installer": "https://github.com/Drakksz/CatHorizon/releases/download/v5.0.0/CatHorizon-Setup.exe",
   "local_project": "${PROJECT_ROOT}\\github",
-  "installed_app": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\CatHorizon\\CatHorizon.exe",
+  "installed_app": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon\\CatHorizon.exe",
   "real_install_and_reinstall_passed": true,
   "new_cat_icon": true
 }

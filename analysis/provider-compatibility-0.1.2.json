@@ -1,0 +1,62 @@
+{
+  "version": "0.1.2",
+  "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+  "original_jsonc_preserved": true,
+  "universal_model_compatibility_verified": false,
+  "xingchi": {
+    "model": "xingchi/gpt-6.1-sol",
+    "chat_passed": true,
+    "installed_inference_passed": true,
+    "installed_http": 200
+  },
+  "freegg": {
+    "model": "freegg/gpt-6.1-sol",
+    "chat_passed": true,
+    "installed_inference_passed": true,
+    "installed_http": 200
+  },
+  "agentrouter": {
+    "model": "agentrouter-gemini/gemini-4-carbon",
+    "chat_passed": true,
+    "installed_inference_passed": true,
+    "installed_http": 200,
+    "other_models": [
+      {
+        "model": "agentrouter/gpt-6.2-sol",
+        "passed": false,
+        "upstream_http": 400,
+        "error_code": "content-blocked",
+        "source_report": "analysis/agent-agentrouter-live.json"
+      },
+      {
+        "model": "agentrouter/deepseek-v4.1-flash",
+        "passed": false,
+        "upstream_http": 400,
+        "error_code": "content-blocked",
+        "source_report": "analysis/agent-agentrouter-live.json"
+      }
+    ]
+  },
+  "separate_gateway": {
+    "running": true,
+    "model_available": true,
+    "baseURL": "http://127.0.0.1:4199/v1",
+    "model": "ovhcloud/DeepSeek-V4.1-Flash-1017",
+    "configured_default_model": false,
+    "defaultModel": "ovhcloud/DeepSeek-V4.1-Flash-1017",
+    "own_key_configured": true,
+    "anonymous_http": 401,
+    "catalog_http": 200,
+    "separate_catalog": true,
+    "http": 200,
+    "response_nonempty": true,
+    "upstream_status": null,
+    "error_codes": [],
+    "error_first_line": "",
+    "error_type": null
+  },
+  "evidence": [
+    "analysis/release-0.1.2-chat.json",
+    "analysis/release-0.1.2-app.json"
+  ]
+}

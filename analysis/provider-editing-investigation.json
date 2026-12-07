@@ -1,0 +1,129 @@
+{
+  "status": "ui-implemented-and-dom-fixture-passed",
+  "scope": "Embedded V5 custom provider editor; backend, core, helpers and manifests belong to the principal agent.",
+  "product_files_changed": [
+    {
+      "path": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js",
+      "sha256": "a7c4e3e69956a72c57812bd1121b107b13bf4de30b8f2e640ba1a678a30cdfe8",
+      "bytes": 450340,
+      "entry_lines": { "protocols": 2541, "presets": 2557, "editor": 2603, "catalog": 2959 }
+    }
+  ],
+  "report_files_created": ["analysis/provider-editing-investigation.json"],
+  "temporary_fixture": "${USER_HOME}/AppData/Local/Temp/opencode/cathorizon-provider-editor-fixture.mjs",
+  "source_tsx": "No equivalent custom provider editor exists under source/packages/app/src; its ordinary SettingsProviders component does not contain the embedded custom editor. No TSX was modified.",
+  "implemented": [
+    "Reused the existing custom providers section and dialog without adding a tab.",
+    "Added canonical OpenAI Responses and Gemini to the provider and per-model package selectors. The provider choices use a reactive getter over x(), avoiding the DOM variable e that shadows dialog props. Existing unknown provider and model package values, including normalized @opencode/ai/providers/openai, remain selectable and survive an unchanged save.",
+    "Added Xingchi, FreeGG and AgentRouter presets. They fill only name, ID, endpoint and canonical Responses protocol, clear the unsaved key, and send no request. Presets are hidden while editing an existing provider.",
+    "Kept the API key as an editable password input with autocomplete=new-password.",
+    "Retained the model ID list and added an explicit new-model ID field with an add button. Model details expose name, context, maximum output, tools, images, protocol and removal. Existing row IDs are read-only; the ID list or add/remove controls change the selected IDs.",
+    "Model details survive list changes by ID. Saves forward displayed values and a per-model package when supplied; unedited raw settings, headers, reasoning options and timeout remain the backend merge's responsibility.",
+    "Imported-only providers show no remove button. Imported providers with local overrides show Restaurar configuração importada; local-only providers retain removal.",
+    "Catalog loading state is observable as loading, ready, error or unavailable. Failed saves keep the dialog open and show the error. Successful saves require HTTP success and body.ok/provider before closing."
+  ],
+  "presets": [
+    { "id": "xingchi", "name": "Xingchi", "baseURL": "http://127.0.0.1:8787/v1", "package": "@opencode/ai/providers/openai/responses" },
+    { "id": "freegg", "name": "FreeGG", "baseURL": "http://127.0.0.1:8787/freegg/v1", "package": "@opencode/ai/providers/openai/responses" },
+    { "id": "agentrouter", "name": "AgentRouter", "baseURL": "http://127.0.0.1:8787/agentrouter/v1", "package": "@opencode/ai/providers/openai/responses" }
+  ],
+  "selectors": {
+    "settings_entry": "/settings?tab=providers",
+    "section": "[data-component=\"custom-providers-section\"]",
+    "loaded": "[data-component=\"custom-providers-section\"][data-cathorizon-providers-state=\"ready\"]",
+    "add_provider": "[data-cathorizon-provider-action=\"add\"]",
+    "edit_provider_by_id": "[data-cathorizon-provider-row=\"<providerID>\"] [data-cathorizon-provider-action=\"edit\"]",
+    "form": "[data-cathorizon-provider-form=\"true\"]",
+    "preset": "[data-cathorizon-provider-preset=\"xingchi|freegg|agentrouter\"] (replace the value with one ID)",
+    "provider_id": "[data-cathorizon-provider-field=\"id\"]",
+    "provider_name": "[data-cathorizon-provider-field=\"name\"]",
+    "api_key": "[data-cathorizon-provider-field=\"apiKey\"]",
+    "endpoint": "[data-cathorizon-provider-field=\"baseURL\"]",
+    "provider_protocol": "[data-cathorizon-provider-field=\"package\"]",
+    "model_ids_textarea": "[data-cathorizon-provider-field=\"models\"]",
+    "new_model_id": "[data-cathorizon-provider-field=\"new-model-id\"]",
+    "add_model": "[data-cathorizon-provider-action=\"add-model\"]",
+    "expand_model_details": "[data-cathorizon-model-details] > summary",
+    "model_row": "[data-cathorizon-model=\"<modelID>\"]",
+    "model_id_readonly": "[data-cathorizon-model=\"<modelID>\"] [data-cathorizon-model-field=\"id\"]",
+    "model_name": "[data-cathorizon-model=\"<modelID>\"] [data-cathorizon-model-field=\"name\"]",
+    "model_context": "[data-cathorizon-model=\"<modelID>\"] [data-cathorizon-model-field=\"context\"]",
+    "model_output": "[data-cathorizon-model=\"<modelID>\"] [data-cathorizon-model-field=\"output\"]",
+    "model_tools": "[data-cathorizon-model=\"<modelID>\"] [data-cathorizon-model-field=\"tools\"]",
+    "model_images": "[data-cathorizon-model=\"<modelID>\"] [data-cathorizon-model-field=\"vision\"]",
+    "model_protocol": "[data-cathorizon-model=\"<modelID>\"] [data-cathorizon-model-field=\"package\"]",
+    "remove_model": "[data-cathorizon-model=\"<modelID>\"] [data-cathorizon-model-action=\"remove\"]",
+    "save": "[data-cathorizon-provider-action=\"save\"]",
+    "probe": "[data-cathorizon-provider-action=\"probe\"]",
+    "restore_imported": "[data-cathorizon-provider-row=\"<providerID>\"] [data-cathorizon-provider-action=\"restore\"]",
+    "remove_local": "[data-cathorizon-provider-row=\"<providerID>\"] [data-cathorizon-provider-action=\"remove\"]",
+    "import_notice": "[data-cathorizon-provider-import-note]"
+  },
+  "gui_validation_contract": {
+    "open": "Navigate to the existing providers settings tab. Wait for the loaded selector, then click add or edit by provider ID.",
+    "models": "Fill new_model_id and click add_model. Click expand_model_details once to expose row inputs and remove buttons; the details element is collapsed initially. The existing model_ids_textarea also accepts one ID per line or comma-separated IDs.",
+    "confirmed_save": "Wait for POST /_larpcode/custom-providers with HTTP 200 and JSON ok:true/provider, then for the form to disappear and the catalog loaded selector to return. Reopen by ID and inspect field values; no automatic model inference is sent.",
+    "select_values": {
+      "responses": "@opencode/ai/providers/openai/responses",
+      "chat": "@opencode/ai/providers/openai-compatible",
+      "gemini": "@opencode/ai/providers/google",
+      "model_uses_current_provider_protocol": ""
+    },
+    "fixture_data": "Use synthetic keys and caller-owned local endpoints. This report contains no real keys or response logs."
+  },
+  "backend_coordination": {
+    "list": "GET /_larpcode/custom-providers returns the combined imported/local list with optional imported/overridden booleans. Implemented by the principal.",
+    "upsert": "POST /_larpcode/custom-providers receives id, name, baseURL, apiKey, package and models[]. Existing opaque fields must stay in the canonical backend merge; the UI does not send a replacement raw configuration.",
+    "model_package": "models[].package is a string for an explicit protocol. null selects the provider's current protocol: the backend copies its current package over an imported model package, or removes the local override when no imported model package exists. This choice does not promise inheritance of future provider changes. Omission preserves the existing choice and source references.",
+    "persistence": "%LOCALAPPDATA%/CatHorizon/config/opencode/opencode.json[c] is the local write target. The imported original remains read-only.",
+    "precedence": "The principal added CATHORIZON_INHERITED_CONFIG and moved only that source below CatHorizon global documents in core/src/config.ts:372. Explicit non-imported OPENCODE_CONFIG retains its ordinary precedence.",
+    "reload": "ConfigWatch and config.updated drive ConfigProviderPlugin's integration/provider reload. The existing UI onChanged calls catalog refresh; readiness can settle after the write response."
+  },
+  "route_map": [
+    { "path": "GET/POST /_larpcode/custom-providers", "source": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "line": 558 },
+    { "path": "POST /_larpcode/custom-providers/remove", "source": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "line": 623 },
+    { "path": "POST /_larpcode/custom-providers/probe", "source": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "line": 642 },
+    { "path": "POST /api/integration/:integrationID/connect/key", "source": "source/packages/protocol/src/groups/integration.ts", "line": 62 },
+    { "path": "GET /api/config", "source": "source/packages/protocol/src/groups/config.ts", "line": 9 },
+    { "path": "PATCH /api/experimental/config", "source": "source/packages/protocol/src/groups/config.ts", "line": 35, "note": "Patch supports shell only; it is not the provider editor persistence endpoint." },
+    { "path": "GET /api/model", "source": "source/packages/server/src/handlers/model.ts", "line": 11 }
+  ],
+  "startup_catalog_finding": {
+    "status": "static-cause-found-no-runtime-retest",
+    "problem": "ModelHandler returns Model.available without awaiting Plugin.awaitActivation. PluginSupervisor starts activation in a scoped fiber. A request can observe an incomplete initial provider catalog.",
+    "sources": [
+      { "path": "source/packages/server/src/handlers/model.ts", "line": 14 },
+      { "path": "source/packages/core/src/plugin/supervisor.ts", "line": 221 },
+      { "path": "source/packages/server/src/location.ts", "line": 39, "note": "A bounded awaitPlugins helper exists but had no call sites in the inspected server snapshot." }
+    ],
+    "principal_action": "Bounded GUI retry is owned by the principal. No backend modification was made by this agent."
+  },
+  "validation": {
+    "syntax": { "command": "node --check source/packages/v5-web/assets/_assets/shell-CmccDd-N.js", "passed": true },
+    "dom_fixture": {
+      "runtime": "Existing happy-dom dependency plus the actual bundled Solid, DOM helpers and Button component. The editor/catalog code is extracted unchanged from the modified asset. Dialog context and network are synthetic.",
+      "passed": true,
+      "cases": 6,
+      "checks": [
+        "Imported provider/model packages, including normalized @opencode/ai/providers/openai, display names, limits and tools/images survive opening and saving.",
+        "Adding a model can select Gemini independently; choosing Usar protocolo atual do provider sends package:null, selecting the current provider package without promising future inheritance.",
+        "Add/remove changes stay local and invalid token limits prevent requests.",
+        "Three presets fill the expected URL and canonical Responses protocol without requests.",
+        "A failed save leaves the editor open with an error.",
+        "Imported-only removal is hidden, override restoration is available, and catalog ready state is observable."
+      ],
+      "external_requests": 0,
+      "product_processes_started": 0,
+      "original_configuration_accessed": false
+    },
+    "browser": "Not run, as requested. The principal owns isolated GUI tests and screenshots after the build.",
+    "previous_generation_tests_repeated": false,
+    "provider_called_again": false,
+    "freegg_evidence_preserved": "analysis/agent-freegg-live.json remains intact, including the passed real session and historical review."
+  },
+  "limitations": [
+    "The principal must update the embedded asset SHA256/size in provenance before the release; this agent did not edit manifests.",
+    "The standalone provider detection probe still uses the existing /models endpoint behavior; Gemini model IDs can be entered manually.",
+    "Preset proxy paths match the explicit requested defaults. No original private configuration was opened and no proxy or external provider was contacted."
+  ]
+}

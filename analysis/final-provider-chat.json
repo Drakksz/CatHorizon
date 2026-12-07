@@ -1,0 +1,88 @@
+{
+  "success": true,
+  "engine_sha256": "508f7bcf4a280b5ac44e76b570173622b5662b85a4f4c20774189ae457699fea",
+  "original_jsonc_preserved": true,
+  "real_provider_inference": true,
+  "results": [
+    {
+      "model": "xingchi/gpt-6.1-sol",
+      "passed": true,
+      "profile_isolated": true,
+      "exit_code": 0,
+      "response_nonempty": true,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "exact_ok": true,
+      "response": "OK",
+      "real_status": "passed"
+    },
+    {
+      "model": "freegg/gpt-6.1-sol",
+      "passed": true,
+      "profile_isolated": true,
+      "exit_code": 0,
+      "response_nonempty": true,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "exact_ok": true,
+      "response": "OK",
+      "real_status": "passed"
+    },
+    {
+      "model": "agentrouter-gemini/gemini-4-carbon",
+      "passed": true,
+      "profile_isolated": true,
+      "exit_code": 0,
+      "response_nonempty": true,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "exact_ok": true,
+      "response": "OK",
+      "real_status": "passed"
+    }
+  ],
+  "result_source": "analysis/final-provider-chat/result.json",
+  "engine_path": "source/.cathorizon-build/20261206-200956-2f31ca/cli/cli-windows-x64/bin/opencode.exe",
+  "execution": {
+    "started_at_utc": "2026-12-06T23:12:54.953236+00:00",
+    "finished_at_utc": "2026-12-06T23:13:09.372100+00:00",
+    "elapsed_seconds": 14.42,
+    "helper_exit_code": 0,
+    "helper_invocations": 1,
+    "thread_pool_workers": 3,
+    "credential_source": "Process",
+    "user_credential_values_read_or_modified": false,
+    "helper_sha256": "89af587faa4e399d9cdb7ef997c78b030e38f7469faf13264abe44a69ee12d94",
+    "engine_sha256_after_run": "508f7bcf4a280b5ac44e76b570173622b5662b85a4f4c20774189ae457699fea",
+    "original_config_sha256_before_run": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+    "original_jsonc_preserved": true,
+    "helper_stdout_stderr_not_republished": true,
+    "source": "analysis/final-provider-chat/result.json"
+  },
+  "prompt": "Responda apenas OK.",
+  "real_status": "all_three_chat_checks_passed",
+  "limits": [
+    "Uma \u00fanica execu\u00e7\u00e3o do helper, com tr\u00eas perfis isolados e um CHAT por modelo selecionado.",
+    "O helper considera sucesso quando o processo termina com c\u00f3digo zero, sem evento de erro e com texto n\u00e3o vazio; exact_ok verifica separadamente a resposta solicitada.",
+    "As credenciais encaminhadas vieram do ambiente Process; n\u00e3o foram lidas nem for\u00e7adas credenciais User.",
+    "N\u00e3o houve repeti\u00e7\u00e3o manual ou serial ap\u00f3s falha; tentativas internas do motor ou do proxy n\u00e3o foram medidas por este helper.",
+    "A configura\u00e7\u00e3o e as prefer\u00eancias do perfil isolado aplicam-se somente ao teste; a interface instalada n\u00e3o foi testada por esta execu\u00e7\u00e3o.",
+    "Um resultado positivo confirma somente este prompt, estes modelos e o momento da execu\u00e7\u00e3o; n\u00e3o comprova compatibilidade universal ou disponibilidade futura.",
+    "GPT e DeepSeek do AgentRouter n\u00e3o foram chamados novamente."
+  ],
+  "sanitization": {
+    "credential_values_or_hashes_included": false,
+    "absolute_paths_outside_root_included": false,
+    "private_log_credential_redaction_verified": true,
+    "raw_inference_text_included_only_when_exact_ok": true
+  }
+}

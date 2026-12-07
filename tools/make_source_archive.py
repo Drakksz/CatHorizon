@@ -27,6 +27,20 @@ EXCLUDED_DIRECTORIES = {".git", "node_modules", "target", "dist", "out", "__pyca
 REPARSE_POINT = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
 
 
+def public_report_content(name: str, content: bytes) -> bytes:
+    """Preserva os relatórios locais e anonimiza seus caminhos nos dois exportadores."""
+    if not name.startswith("analysis/") or Path(name).suffix.lower() not in {".json", ".md"}:
+        return content
+    text = content.decode("utf-8-sig")
+    for base, label in ((ROOT, "${PROJECT_ROOT}"), (Path.home(), "${USER_HOME}")):
+        components = re.split(r"[\\/]+", str(base))
+        pattern = r"[\\/]+".join(re.escape(component) for component in components)
+        text = re.sub(pattern + r"(?=$|[\\/\s\"'])", lambda _: label, text, flags=re.IGNORECASE)
+    if Path(name).suffix.lower() == ".json":
+        json.loads(text)
+    return content if text == content.decode("utf-8-sig") else text.encode("utf-8")
+
+
 def checked_file(path: Path) -> None:
     for item in [*reversed(path.parents), path]:
         metadata = item.lstat()
@@ -176,14 +190,23 @@ def archive(output: Path) -> dict:
                 item.compress_type = zipfile.ZIP_DEFLATED
                 item.external_attr = 0o100644 << 16
                 with path.open("rb") as incoming, container.open(item, "w") as outgoing:
-                    while block := incoming.read(BLOCK_SIZE):
-                        outgoing.write(block)
-                        digest.update(block)
-                        count += len(block)
+                    if name.startswith("analysis/"):
+                        original = incoming.read()
+                        count = len(original)
+                        exported = public_report_content(name, original)
+                        outgoing.write(exported)
+                        digest.update(exported)
+                        exported_size = len(exported)
+                    else:
+                        while block := incoming.read(BLOCK_SIZE):
+                            outgoing.write(block)
+                            digest.update(block)
+                            count += len(block)
+                        exported_size = count
                 current = path.stat()
                 if (initial.st_size, initial.st_mtime_ns) != (current.st_size, current.st_mtime_ns) or count != current.st_size:
                     raise ValueError(f"Arquivo mudou durante a leitura: {name}.")
-                records.append({"path": name, "size": count, "sha256": digest.hexdigest()})
+                records.append({"path": name, "size": exported_size, "sha256": digest.hexdigest()})
                 observed[name] = (current.st_dev, current.st_ino, current.st_size, current.st_mtime_ns)
             if git("status", "--porcelain=v1", "-z").decode("utf-8") != status:
                 raise ValueError("A árvore de fontes mudou durante o arquivamento; conclua o build antes de arquivar.")

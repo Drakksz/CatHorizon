@@ -2,8 +2,9 @@
 """Verifica um motor reconstruído com perfil descartável e HTTP local autenticado.
 
 O arquivo de plano contém apenas `environment` e `configuration`, com os gates
-de startup conferidos na revisão testada. Não há chamadas de modelo, reset,
-instalação ou conexão de VPN. Somente o processo iniciado aqui é encerrado.
+de startup conferidos na revisão testada. Chamadas reais de modelo exigem
+--check-proxy-model. Não executa reset, instalação ou conexão de VPN.
+Somente o processo iniciado aqui é encerrado.
 """
 
 from __future__ import annotations
@@ -147,6 +148,16 @@ def run(args: argparse.Namespace) -> dict:
     profile.mkdir()
     password = secrets.token_urlsafe(32)
     environment = prepare_environment(profile, plan, password)
+    imported_source = getattr(args, 'opencode_config', None)
+    imported_hash = None
+    if imported_source is not None:
+        imported_source = imported_source.absolute()
+        imported_hash = fingerprint(imported_source)
+        (profile / 'integrations.json').write_text(json.dumps({'opencodeConfigFile': str(imported_source)}), encoding='utf-8')
+        environment['CATHORIZON_PROFILE_ROOT'] = str(profile)
+        for name in ('XINGCHI_API_KEY', 'FREEGG_API_KEY', 'AGENTROUTER_API_KEY', 'CODEX_GATEWAY_API_KEY'):
+            if os.environ.get(name):
+                environment[name] = os.environ[name]
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
@@ -160,6 +171,8 @@ def run(args: argparse.Namespace) -> dict:
         "configuration_applies_only_to_smoke": True, "checks": [], "success": False,
     }
     sensitive = {password, authorization}
+    if imported_source is not None:
+        sensitive.update(environment[name] for name in ('XINGCHI_API_KEY','FREEGG_API_KEY','AGENTROUTER_API_KEY','CODEX_GATEWAY_API_KEY') if environment.get(name))
 
     def redact(text: str) -> str:
         for secret in sorted(sensitive, key=len, reverse=True):
@@ -176,7 +189,7 @@ def run(args: argparse.Namespace) -> dict:
             raise ValueError("PID/versão não correspondem ao motor iniciado.")
         return info
 
-    def request(path: str, *, authenticated: bool = True, method: str = "GET", accept: str = "application/json"):
+    def request(path: str, *, authenticated: bool = True, method: str = "GET", accept: str = "application/json", data: dict | None = None, timeout: float = 3):
         url = urllib.parse.urljoin(origin + "/", path)
         parsed = urllib.parse.urlsplit(url)
         if parsed.scheme != "http" or parsed.netloc != urllib.parse.urlsplit(origin).netloc or parsed.username or parsed.password:
@@ -186,9 +199,9 @@ def run(args: argparse.Namespace) -> dict:
             headers["Content-Type"] = "application/json"
         if authenticated:
             headers["Authorization"] = authorization
-        value = urllib.request.Request(url, headers=headers, method=method, data=b"{}" if method == "POST" else None)
+        value = urllib.request.Request(url, headers=headers, method=method, data=json.dumps(data or {}).encode() if method == "POST" else None)
         try:
-            response = client.open(value, timeout=3)
+            response = client.open(value, timeout=timeout)
         except urllib.error.HTTPError as error:
             response = error
         with response:
@@ -255,6 +268,89 @@ def run(args: argparse.Namespace) -> dict:
                     raise ValueError(f"Módulo JavaScript inicial ausente ou com MIME/conteúdo inválido: {source}.")
                 assets.append({"path": source, "size": len(asset), "sha256": hashlib.sha256(asset).hexdigest()})
             report["checks"].append({"contract": "compiled-html-and-entry-modules", "passed": True, "assets": assets})
+            if imported_source is not None:
+                expected = set(args.expected_providers.split(','))
+                endpoint = '/api/model?' + urllib.parse.urlencode({'location[directory]': environment['OPENCODE_CONFIG_DIR']})
+                until = time.monotonic() + 30
+                found = set()
+                selected_models = []
+                while time.monotonic() < until:
+                    status, _, body = request(endpoint)
+                    payload = json.loads(body)
+                    rows = payload.get('data', [])
+                    if status == 200 and isinstance(rows, list):
+                        found = {row.get('providerID') for row in rows}
+                        selected_models = [{'providerID': row.get('providerID'), 'modelID': row.get('id')} for row in rows if row.get('providerID') in expected]
+                    if expected <= found:
+                        break
+                    time.sleep(.2)
+                if not expected <= found:
+                    raise ValueError('Imported providers missing from compiled engine: ' + ', '.join(sorted(expected - found)))
+                if fingerprint(imported_source) != imported_hash:
+                    raise ValueError('Original OpenCode JSONC changed during verification.')
+                report['opencode_import'] = {'source_sha256': imported_hash, 'original_unchanged': True,
+                    'providers': sorted(expected), 'models': selected_models, 'profile_isolated': True}
+                report['checks'].append({'contract': 'original-jsonc-providers-in-compiled-engine', 'passed': True})
+            if getattr(args, 'check_proxy_model', None):
+                report['model_request'] = True
+                report['provider_calls']=[]
+                for reference in args.check_proxy_model.split(','):
+                    provider, model = reference.split('/', 1)
+                    status, _, body = request('/api/experimental/generate/text', method='POST',
+                        data={'model': {'providerID': provider, 'id': model}, 'prompt': 'Responda apenas OK.'}, timeout=60)
+                    reply = json.loads(body)
+                    passed=status==200 and bool(reply.get('data', {}).get('text', '').strip())
+                    observation={'model':reference,'http':status,'passed':passed}
+                    if not passed:
+                        observation['error']={key:reply[key] for key in ('type','_tag','reason','status','providerID','modelID') if key in reply}
+                        observation['error']['message']=redact(str(reply.get('message','')))[:300]
+                    report['provider_calls'].append(observation)
+                    report['checks'].append({'contract': 'real-text-generation-through-imported-local-proxy',
+                        'passed':passed,'model':reference,'purpose':'connection verification','response_nonempty':passed})
+            if getattr(args, 'check_autojb_generation', False):
+                endpoint = '/_larpcode/abliterated'
+                query = '?provider=local-test&model=generation-test-model'
+                status, _, body = request(endpoint + '/content' + query)
+                state = json.loads(body)
+                if status != 200 or not state.get('smartAuto') or not state.get('autoGenerate') or state.get('installed'):
+                    raise ValueError('Estado inicial Auto JB/generation inválido.')
+                status, _, _ = request(endpoint + '/generate', method='POST')
+                if status != 400:
+                    raise ValueError('Geração sem modelo foi aceita.')
+                status, _, body = request(endpoint + '/generation', method='POST', data={'enabled': False})
+                if status != 200 or json.loads(body).get('autoGenerate') is not False:
+                    raise ValueError('Preferência de geração não foi desativada.')
+                status, _, body = request(endpoint + '/generate' + query, method='POST')
+                generated = json.loads(body)
+                if status != 200 or not generated.get('ok') or generated.get('source') != 'local-template':
+                    raise ValueError('Geração local por HTTP falhou: ' + str(generated))
+                status, _, body = request(endpoint + '/content' + query)
+                state = json.loads(body)
+                if status != 200 or not state.get('enabled') or state['active'].get('source') != 'generated' or '# Model execution profile' not in state.get('content', ''):
+                    raise ValueError('Perfil gerado não foi ativado/persistido.')
+                status, _, body = request(endpoint + '/generate' + query, method='POST')
+                if status != 200 or json.loads(body)['active']['id'] != generated['active']['id']:
+                    raise ValueError('Geração repetida criou outra identidade.')
+                status, _, body = request(endpoint + '/generation', method='POST', data={'enabled': True})
+                if status != 200 or json.loads(body).get('autoGenerate') is not True:
+                    raise ValueError('Preferência de geração não foi restaurada.')
+                report['checks'].append({'contract': 'autojb-local-generation-api-persistence-and-validation', 'passed': True, 'model_inference': False})
+            if getattr(args, 'check_marketplace', False):
+                status, _, body = request('/_larpcode/marketplace/status')
+                catalog_status = json.loads(body)
+                if status != 200 or catalog_status.get('configured') is not False:
+                    raise ValueError('Marketplace smoke requires a profile without an API key.')
+                status, _, body = request('/_larpcode/marketplace/jailbreaks?q=ZeroNexus&perPage=2')
+                catalog = json.loads(body)
+                if status != 200 or catalog.get('source') != 'public-site' or not catalog.get('data'):
+                    raise ValueError('Public JB catalog was not accessible without a key.')
+                slug = catalog['data'][0]['slug']
+                status, _, body = request('/_larpcode/marketplace/jailbreaks/' + urllib.parse.quote(slug, safe=''))
+                detail = json.loads(body).get('data', {})
+                if status != 200 or not detail.get('body'):
+                    raise ValueError('Public JB prompt detail was not available.')
+                report['checks'].append({'contract': 'public-marketplace-search-and-complete-prompt-without-key',
+                                          'passed': True, 'prompt_length': len(detail['body'])})
             status, headers, body = request("/api/pair", method="POST")
             if headers.get_content_type() != "application/json":
                 raise ValueError("Pareamento não retornou JSON.")
@@ -275,7 +371,7 @@ def run(args: argparse.Namespace) -> dict:
             if cookie_info["version"] != report["version"]:
                 raise ValueError("Cookie autorizou uma identidade diferente da validada.")
             report["checks"].append({"contract": "pairing-cookie-authorizes-session", "passed": True})
-            report["success"] = True
+            report["success"] = all(check['passed'] for check in report['checks'])
     except (OSError, ValueError, RuntimeError, TimeoutError) as error:
         report["error"] = redact(str(error))
     finally:
@@ -296,6 +392,10 @@ def run(args: argparse.Namespace) -> dict:
                     pass
             report["owned_process_stopped"] = process.poll() is not None
         locks.close()
+        if imported_source is not None:
+            report['original_jsonc_preserved'] = fingerprint(imported_source) == imported_hash
+            if not report['original_jsonc_preserved']:
+                report['success'] = False
         for path in (stdout, stderr):
             if path.exists():
                 text = redact(path.read_text(encoding="utf-8", errors="replace"))
@@ -311,6 +411,11 @@ def main() -> int:
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--timeout", type=float, default=90)
+    parser.add_argument("--check-autojb-generation", action="store_true")
+    parser.add_argument("--check-marketplace", action="store_true")
+    parser.add_argument("--opencode-config", type=Path)
+    parser.add_argument("--expected-providers", default='agentrouter,agentrouter-gemini,xingchi,freegg')
+    parser.add_argument("--check-proxy-model", help='Modelos separados por vírgula; faz uma chamada real curta por modelo importado.')
     args = parser.parse_args()
     try:
         result = run(args)

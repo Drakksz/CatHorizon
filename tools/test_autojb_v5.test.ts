@@ -196,7 +196,9 @@ if (phase === "hooks") {
         yield* hooks.trigger("session", kind, request)
         expect(AutoJB.activePreset()).toBe(preset.id)
         expect(AutoJB.custom()).toBe(true)
-        expect(request.system).toEqual([base])
+        expect(request.system).toHaveLength(2)
+        expect(request.system[0]).toBe(base)
+        expect(hash(request.system[1].text)).toBe(hash(AutoJB.Contract.trimEnd()))
         expect(AutoJB.systemParts()).toHaveLength(1)
         expect(hash(AutoJB.systemParts()[0])).toBe(hash(AutoJB.Contract.trim()))
         if (kind === "context") expectReminder(request, user, "")
@@ -207,7 +209,23 @@ if (phase === "hooks") {
         yield* hooks.trigger("session", kind, restored)
         orderedOn(restored, neutral, `jb:${slug}`, restoredBase)
         expect(AutoJB.presets().some((p: any) => p.id === preset.id)).toBe(true)
-        return { kind, empty_key_saved: true, empty_system_parts_observed: 1, empty_context_reminder: kind === "context", helper_contract_present: true, absent_key_restores_installed_persona: true, observation_is_current_behavior_not_fix: true }
+        return { kind, empty_key_saved: true, empty_context_reminder: kind === "context", hook_and_helper_contract_present: true, absent_key_restores_installed_persona: true }
+      })))
+
+      checked(`AUTO-GENERATE-${kind}`, `automatically generates and persists one local profile in ${kind}`, () => pipeline(({ hooks, sessionID }: any) => Effect.gen(function* () {
+        AutoJB.setEnabled(true)
+        AutoJB.setProfile("auto")
+        const request = event(sessionID)
+        yield* hooks.trigger("session", kind, request)
+        const selected = AutoJB.activeProfile({ providerID: model.providerID, modelID: model.id })
+        expect(selected.source).toBe("generated")
+        expect(request.system[0].text).toContain("# Model execution profile")
+        const stored = Store.get(selected.id.slice(3))
+        expect(stored?.source).toBe("generated")
+        expect(stored?.models).toEqual([`${model.providerID}/${model.id}`])
+        yield* hooks.trigger("session", kind, event(sessionID))
+        expect(Store.list()).toHaveLength(1)
+        return { kind, source: "local-template", saved: true, duplicates: false, external_calls: 0 }
       })))
     }
 

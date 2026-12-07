@@ -1,0 +1,127 @@
+{
+  "success": true,
+  "engine_sha256": "2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb",
+  "original_jsonc_preserved": true,
+  "real_provider_inference": true,
+  "results": [
+    {
+      "model": "xingchi/gpt-6.1-sol",
+      "passed": true,
+      "profile_isolated": true,
+      "exit_code": 0,
+      "response_nonempty": true,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "exact_ok": true,
+      "response": "OK",
+      "real_status": "passed"
+    },
+    {
+      "model": "freegg/gpt-6.1-sol",
+      "passed": true,
+      "profile_isolated": true,
+      "exit_code": 0,
+      "response_nonempty": true,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "exact_ok": true,
+      "response": "OK",
+      "real_status": "passed"
+    },
+    {
+      "model": "agentrouter-gemini/gemini-4-carbon",
+      "passed": true,
+      "profile_isolated": true,
+      "exit_code": 0,
+      "response_nonempty": true,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "exact_ok": true,
+      "response": "OK",
+      "real_status": "passed"
+    }
+  ],
+  "product_version": "0.1.2",
+  "engine_path": "source/.cathorizon-build/20261206-205141-6a5793/cli/cli-windows-x64/bin/opencode.exe",
+  "result_source": "analysis/final-0.1.2-chat-gateway/result.json",
+  "source_result_sha256": "037f450c84a8c3d5945fcfd92bb57bedc0d84fd2715e551124736b862c89e59a",
+  "execution": {
+    "kind": "chat",
+    "helper_invocations": 1,
+    "helper_exit_code": 0,
+    "result_file_created": true,
+    "started_at_utc": "2026-12-06T23:54:49.688207+00:00",
+    "finished_at_utc": "2026-12-06T23:55:22.449164+00:00",
+    "elapsed_seconds": 32.76,
+    "engine_sha256": "2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb",
+    "credential_source": "Process",
+    "user_credential_values_read_or_modified": false,
+    "helpers_and_plan_hashes_before": {
+      "tools/check_provider_sessions.py": "89af587faa4e399d9cdb7ef997c78b030e38f7469faf13264abe44a69ee12d94",
+      "tools/smoke_engine.py": "480a463a944203f83093ce695405cedec30e513cec1824a77c641a6bb9b0b02c",
+      "analysis/v5-smoke-execution-plan.json": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427"
+    },
+    "original_config_sha256_before": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+    "helper_stdout_and_stderr_not_republished": true,
+    "source": "analysis/final-0.1.2-chat-gateway/result.json",
+    "thread_pool_workers": 3,
+    "success": true,
+    "models": [
+      {
+        "model": "xingchi/gpt-6.1-sol",
+        "passed": true,
+        "has_error": false
+      },
+      {
+        "model": "freegg/gpt-6.1-sol",
+        "passed": true,
+        "has_error": false
+      },
+      {
+        "model": "agentrouter-gemini/gemini-4-carbon",
+        "passed": true,
+        "has_error": false
+      }
+    ],
+    "engine_sha256_after": "2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb",
+    "original_jsonc_preserved": true,
+    "helpers_and_plan_preserved": true
+  },
+  "summary_generated_at_utc": "2026-12-06T23:56:06.851306+00:00",
+  "real_status": "all_three_chat_checks_passed",
+  "validation": {
+    "models_tested": 3,
+    "passed": 3,
+    "failed": 0,
+    "exact_ok": 3,
+    "helper_invocations": 1,
+    "thread_pool_workers": 3,
+    "prompt": "Responda apenas OK.",
+    "manual_retries": 0,
+    "credential_source": "Process"
+  },
+  "limits": [
+    "Um ?nico CHAT por cada um dos tr?s modelos selecionados; tentativas internas do motor ou proxy n?o foram medidas.",
+    "O helper exige sa?da n?o vazia, c?digo zero e aus?ncia de eventos de erro; exact_ok confere separadamente a resposta solicitada.",
+    "Os perfis e bancos foram isolados. As chaves vieram do ambiente Process; nenhum valor User foi lido ou for?ado.",
+    "GPT e DeepSeek do AgentRouter n?o foram chamados novamente.",
+    "GAMBIARRA_GATEWAY_ENABLED=0 do plano foi preservado; estes CHATs verificam provedores no motor final, n?o infer?ncia pela API pr?pria 4199.",
+    "A GUI instalada e o novo setup n?o foram executados nesta valida??o. Sucesso se limita ao prompt, modelos, hash e momento indicados."
+  ],
+  "sanitization": {
+    "credential_values_or_credential_hashes_included": false,
+    "absolute_external_paths_included": false,
+    "private_logs_checked_for_process_credentials": 12,
+    "additional_log_redactions": 0,
+    "raw_model_output_included_only_when_exact_ok": true
+  }
+}

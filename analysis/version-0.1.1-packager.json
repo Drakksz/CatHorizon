@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "subject": "tools/package_release.py",
+  "subject_sha256_before": "0f0a07c32a8156bb4e61993e9caff17e407e549bde93fa815b9987150f7ef4cf",
+  "subject_sha256_after": "0f0a07c32a8156bb4e61993e9caff17e407e549bde93fa815b9987150f7ef4cf",
+  "subject_unchanged": true,
+  "python": "3.14.6",
+  "command": "python -B -I tools/test_package_release.py --report-json analysis/package-validation.json --report-md analysis/package-validation.md",
+  "tests_run": 25,
+  "failures": 0,
+  "errors": 9,
+  "skipped": 0,
+  "successful": false,
+  "findings": [],
+  "tests": [
+    {
+      "test": "test_arquivos_obrigatorios_ausentes_recusados",
+      "status": "passed"
+    },
+    {
+      "test": "test_caminhos_relativos_inseguros_recusados",
+      "status": "passed"
+    },
+    {
+      "test": "test_colisao_de_maiusculas_recusada",
+      "status": "passed"
+    },
+    {
+      "test": "test_colisao_entre_whisper_e_dependencias_recusada",
+      "status": "passed"
+    },
+    {
+      "test": "test_diretorios_opcionais_ausentes_recusados",
+      "status": "passed"
+    },
+    {
+      "test": "test_dll_e_arquitetura_incorreta_recusadas",
+      "status": "passed"
+    },
+    {
+      "test": "test_engine_referencia_com_overlay_nao_rotulado_rebuild",
+      "status": "error",
+      "detail": "Traceback (most recent call last):\n  File \"${PROJECT_ROOT}\\tools\\test_package_release.py\", line 359, in test_engine_referencia_com_overlay_nao_rotulado_rebuild\n    SUBJECT.package(self.arguments())\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"${PROJECT_ROOT}\\tools\\package_release.py\", line 294, in package\n    checked_file(network_source)\n    ^^^^^^^^^^^^\nNameError: name 'checked_file' is not defined\n"
+    },
+    {
+      "test": "test_engine_referencia_exato_recusado",
+      "status": "passed"
+    },
+    {
+      "test": "test_help_sem_binarios_e_sem_saida",
+      "status": "passed"
+    },
+    {
+      "test": "test_launchers_compartilham_perfil_e_avisos_entram_no_manifesto",
+      "status": "error",
+      "detail": "Traceback (most recent call last):\n  File \"${PROJECT_ROOT}\\tools\\test_package_release.py\", line 186, in test_launchers_compartilham_perfil_e_avisos_entram_no_manifesto\n    SUBJECT.package(self.arguments(notices=notices, engine_deps=deps))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"${PROJECT_ROOT}\\tools\\package_release.py\", line 294, in package\n    checked_file(network_source)\n    ^^^^^^^^^^^^\nNameError: name 'checked_file' is not defined\n"
+    },
+    {
+      "test": "test_link_aninhado_em_dependencias_recusado",
+      "status": "passed"
+    },
+    {
+      "test": "test_link_na_raiz_de_dependencias_recusado",
+      "status": "passed"
+    },
+    {
+      "test": "test_links_nas_entradas_explicitas_recusados",
+      "status": "passed"
+    },
+    {
+      "test": "test_magic_pe32_incompativel_com_amd64_recusada",
+      "status": "passed"
+    },
+    {
+      "test": "test_manifesto_de_dependencia_nao_colide_com_manifesto_gerado",
+      "status": "error",
+      "detail": "Traceback (most recent call last):\n  File \"${PROJECT_ROOT}\\tools\\test_package_release.py\", line 289, in test_manifesto_de_dependencia_nao_colide_com_manifesto_gerado\n    SUBJECT.package(self.arguments(engine_deps=deps))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"${PROJECT_ROOT}\\tools\\package_release.py\", line 294, in package\n    checked_file(network_source)\n    ^^^^^^^^^^^^\nNameError: name 'checked_file' is not defined\n"
+    },
+    {
+      "test": "test_pe_truncado_recusado",
+      "status": "passed"
+    },
+    {
+      "test": "test_pycompile_somente_em_diretorio_temporario",
+      "status": "passed"
+    },
+    {
+      "test": "test_saida_criada_antes_da_publicacao_nao_sobrescrita",
+      "status": "error",
+      "detail": "Traceback (most recent call last):\n  File \"${PROJECT_ROOT}\\tools\\test_package_release.py\", line 331, in test_saida_criada_antes_da_publicacao_nao_sobrescrita\n    SUBJECT.package(self.arguments())\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"${PROJECT_ROOT}\\tools\\package_release.py\", line 294, in package\n    checked_file(network_source)\n    ^^^^^^^^^^^^\nNameError: name 'checked_file' is not defined\n"
+    },
+    {
+      "test": "test_saida_existente_preservada",
+      "status": "passed"
+    },
+    {
+      "test": "test_stage_corresponde_ao_zip",
+      "status": "error",
+      "detail": "Traceback (most recent call last):\n  File \"${PROJECT_ROOT}\\tools\\test_package_release.py\", line 205, in test_stage_corresponde_ao_zip\n    SUBJECT.package(self.arguments(stage=stage))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"${PROJECT_ROOT}\\tools\\package_release.py\", line 294, in package\n    checked_file(network_source)\n    ^^^^^^^^^^^^\nNameError: name 'checked_file' is not defined\n"
+    },
+    {
+      "test": "test_stage_existente_preservado",
+      "status": "passed"
+    },
+    {
+      "test": "test_temporario_preexistente_nao_removido",
+      "status": "error",
+      "detail": "Traceback (most recent call last):\n  File \"${PROJECT_ROOT}\\tools\\test_package_release.py\", line 344, in test_temporario_preexistente_nao_removido\n    SUBJECT.package(self.arguments())\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"${PROJECT_ROOT}\\tools\\package_release.py\", line 294, in package\n    checked_file(network_source)\n    ^^^^^^^^^^^^\nNameError: name 'checked_file' is not defined\n"
+    },
+    {
+      "test": "test_zip_deterministico",
+      "status": "error",
+      "detail": "Traceback (most recent call last):\n  File \"${PROJECT_ROOT}\\tools\\test_package_release.py\", line 171, in test_zip_deterministico\n    SUBJECT.package(self.arguments())\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"${PROJECT_ROOT}\\tools\\package_release.py\", line 294, in package\n    checked_file(network_source)\n    ^^^^^^^^^^^^\nNameError: name 'checked_file' is not defined\n"
+    },
+    {
+      "test": "test_zip_e_manifestos_conferem_tamanho_hash_e_conteudo",
+      "status": "error",
+      "detail": "Traceback (most recent call last):\n  File \"${PROJECT_ROOT}\\tools\\test_package_release.py\", line 146, in test_zip_e_manifestos_conferem_tamanho_hash_e_conteudo\n    result = SUBJECT.package(self.arguments(engine_deps=deps, whisper=whisper))\n  File \"${PROJECT_ROOT}\\tools\\package_release.py\", line 294, in package\n    checked_file(network_source)\n    ^^^^^^^^^^^^\nNameError: name 'checked_file' is not defined\n"
+    }
+  ],
+  "limitations": [
+    "Foram usados apenas PEs e dependências sintéticos temporários; nenhum executável de produto foi iniciado.",
+    "O teste de referência substitui somente a constante de hash em memória; não usa nem altera o motor original.",
+    "A disputa de publicação é reproduzida por um hook em write_zip; não depende de temporização probabilística.",
+    "Colisões com manifestos gerados são injetadas na fronteira build_mapping/stage.",
+    "A compilação Python grava o .pyc somente no diretório temporário; não foram repetidos testes do manifesto dos originais."
+  ]
+}

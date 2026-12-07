@@ -1,0 +1,40 @@
+{
+  "client": "OpenCode 2.4.5",
+  "results": [
+    {
+      "model": "xingchi/gpt-6.1-sol",
+      "exit_code": 0,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "has_text": true,
+      "client_not_allowed": false,
+      "log_directory": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-original-client-w4dutu77\\xingchi"
+    },
+    {
+      "model": "freegg/gpt-6.1-sol",
+      "exit_code": 0,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ],
+      "has_text": true,
+      "client_not_allowed": false,
+      "log_directory": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-original-client-w4dutu77\\freegg"
+    },
+    {
+      "model": "agentrouter/gpt-6.2-sol",
+      "exit_code": 1,
+      "event_types": [
+        "step_start",
+        "error"
+      ],
+      "has_text": false,
+      "client_not_allowed": false,
+      "log_directory": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-original-client-w4dutu77\\agentrouter"
+    }
+  ]
+}

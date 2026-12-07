@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "version": "0.1.2",
+  "engine": "source/.cathorizon-build/20261206-202157-536d38/cli/cli-windows-x64/bin/opencode.exe",
+  "engine_sha256": "4578aa9d13b59e857a878a4f3f22af4d536c0949a8f2cecc96448d6aac8518b2",
+  "plan": "analysis/v5-smoke-execution-plan.json",
+  "plan_sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427",
+  "checks_passed": 7,
+  "checks_failed": 0,
+  "executions": 1,
+  "checks": [
+    { "contract": "authenticated-readiness-own-pid", "passed": true },
+    { "contract": "anonymous-api-rejected", "passed": true },
+    { "contract": "compiled-html-and-entry-modules", "passed": true },
+    { "contract": "original-jsonc-providers-in-compiled-engine", "passed": true },
+    { "contract": "autojb-local-generation-api-persistence-and-validation", "passed": true, "model_inference": false },
+    { "contract": "public-marketplace-search-and-complete-prompt-without-key", "passed": true, "prompt_length": 3714 },
+    { "contract": "pairing-cookie-authorizes-session", "passed": true }
+  ],
+  "import": {
+    "source": "${USER_HOME}/.config/opencode/opencode.jsonc",
+    "original_jsonc_preserved": true,
+    "providers": ["agentrouter", "agentrouter-gemini", "freegg", "xingchi"],
+    "available_models": 6,
+    "profile_isolated": true
+  },
+  "served_entry_asset": {
+    "path": "/_assets/index-DQ8o4doe.js",
+    "bytes": 1407835,
+    "sha256": "dd4c6e3d2687359272e557d1d7f41c15f5ced272063a9523105c5ccc7b6862ad"
+  },
+  "isolation": {
+    "model_inference_requested": false,
+    "vpn_install_or_connect_requested": false,
+    "configuration_applies_only_to_smoke": true,
+    "owned_process_stopped": true,
+    "owned_process_tree_termination_confirmed": true
+  },
+  "evidence": {
+    "result": "analysis/final-0.1.2-contracts/result.json",
+    "result_sha256": "57c0a24891173562de34012dc8b670b13f5d7e2b77056efae5d4fa6b3c0032ff",
+    "private_logs": [
+      "analysis/final-0.1.2-contracts/stdout.private.log",
+      "analysis/final-0.1.2-contracts/stderr.private.log"
+    ],
+    "disposable_profile": "analysis/final-0.1.2-contracts/profile"
+  },
+  "scope": "Requested general API smoke, read-only original config import, local Auto JB generation and public Marketplace retrieval. No remote model inference, additional source edits or builds. Previous 0.1.1 evidence was preserved."
+}

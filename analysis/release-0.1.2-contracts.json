@@ -1,0 +1,153 @@
+{
+  "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+  "plan_sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427",
+  "origin": "http://127.0.0.1:57416",
+  "profile": "analysis\\release-0.1.2-contracts\\profile",
+  "model_request": false,
+  "vpn_install_or_connect_requested": false,
+  "configuration_applies_only_to_smoke": true,
+  "checks": [
+    {
+      "contract": "authenticated-readiness-own-pid",
+      "passed": true
+    },
+    {
+      "contract": "anonymous-api-rejected",
+      "passed": true
+    },
+    {
+      "contract": "compiled-html-and-entry-modules",
+      "passed": true,
+      "assets": [
+        {
+          "path": "/_assets/index-DQ8o4doe.js",
+          "size": 1407835,
+          "sha256": "dd4c6e3d2687359272e557d1d7f41c15f5ced272063a9523105c5ccc7b6862ad"
+        }
+      ]
+    },
+    {
+      "contract": "original-jsonc-providers-in-compiled-engine",
+      "passed": true
+    },
+    {
+      "contract": "autojb-local-generation-api-persistence-and-validation",
+      "passed": true,
+      "model_inference": false
+    },
+    {
+      "contract": "public-marketplace-search-and-complete-prompt-without-key",
+      "passed": true,
+      "prompt_length": 3714
+    },
+    {
+      "contract": "pairing-cookie-authorizes-session",
+      "passed": true
+    }
+  ],
+  "success": true,
+  "version": "0.1.2",
+  "opencode_import": {
+    "source_sha256": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+    "original_unchanged": true,
+    "providers": [
+      "agentrouter",
+      "agentrouter-gemini",
+      "freegg",
+      "xingchi"
+    ],
+    "models": [
+      {
+        "providerID": "xingchi",
+        "modelID": "gpt-6.1-sol"
+      },
+      {
+        "providerID": "freegg",
+        "modelID": "gpt-6.1-sol"
+      },
+      {
+        "providerID": "agentrouter",
+        "modelID": "gpt-6.2-sol"
+      },
+      {
+        "providerID": "agentrouter",
+        "modelID": "deepseek-v4.1-flash"
+      },
+      {
+        "providerID": "agentrouter-gemini",
+        "modelID": "gemini-4-carbon"
+      },
+      {
+        "providerID": "agentrouter-gemini",
+        "modelID": "gemini-4-neon"
+      }
+    ],
+    "profile_isolated": true
+  },
+  "cleanup": {
+    "tree_termination_confirmed": true
+  },
+  "owned_process_stopped": true,
+  "original_jsonc_preserved": true,
+  "product_version": "0.1.2",
+  "engine_path": "source/.cathorizon-build/20261206-211549-0e54ea/cli/cli-windows-x64/bin/opencode.exe",
+  "result_source": "analysis/release-0.1.2-contracts/result.json",
+  "source_result_sha256": "4df1f0b94191300a7e8a87d23a387c8b8a60f1c0ecab292a1c569da114128710",
+  "execution": {
+    "kind": "contracts",
+    "helper": "tools/smoke_engine.py",
+    "helper_invocations": 1,
+    "helper_exit_code": 0,
+    "started_at_utc": "2026-12-07T00:18:41.531683+00:00",
+    "finished_at_utc": "2026-12-07T00:18:46.056777+00:00",
+    "elapsed_seconds": 4.53,
+    "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+    "source": "analysis/release-0.1.2-contracts/result.json",
+    "real_provider_inference_requested": false,
+    "fixture_model_only": false,
+    "private_provider_chat_requests": 0,
+    "provider_keys_inherited_by_session": false,
+    "original_jsonc_sha256_before": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+    "watched_sha256_before": {
+      "tools/smoke_engine.py": "480a463a944203f83093ce695405cedec30e513cec1824a77c641a6bb9b0b02c",
+      "tools/check_autojb_session.py": "9cebdc808be2e717080d8a3dbe7cc76535da613e4e7f0bbac5d4fa7352aa51b2",
+      "analysis/v5-smoke-execution-plan.json": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427",
+      "source/packages/core/src/cathorizon-infinite.ts": "3496750ca064d4d206ebf06916dc8c2e6b56be2fefa705b6cbcf7f0954fa250f",
+      "source/packages/core/src/session/model-request.ts": "505cab5222b3f6983184eb7bab59408b693c0b379da333913491afe494e32531",
+      "source/packages/core/src/session/compaction.ts": "c5d3cfe1064b8134043d439e9f3ef126323e26f1de017a00f22783ce2409c1d2"
+    },
+    "helper_stdout_stderr_withheld": true,
+    "result_file_created": true,
+    "success": true,
+    "passed_checks": 7,
+    "checks_total": 7,
+    "engine_sha256_after": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+    "original_jsonc_preserved": true,
+    "watched_files_preserved": true
+  },
+  "validation": {
+    "checks_total": 7,
+    "passed": 7,
+    "failed": 0,
+    "helper_invocations": 1,
+    "helper_exit_code": 0,
+    "private_provider_chat_requests": 0,
+    "real_provider_inference_requested": false
+  },
+  "real_status": "all_seven_contracts_passed",
+  "sanitization": {
+    "credential_values_included": false,
+    "absolute_external_paths_included": false,
+    "generated_logs_checked_for_process_credentials": 4,
+    "additional_log_redactions": 0
+  },
+  "limits": [
+    "Uma execu\u00e7\u00e3o deste helper com o hash final informado, em perfil e banco descart\u00e1veis.",
+    "Nenhum CHAT de Xingchi, FreeGG ou AgentRouter foi duplicado; as tr\u00eas infer\u00eancias reais pertencem ao benchmark do respons\u00e1vel pelo armazenamento.",
+    "O gate GAMBIARRA_GATEWAY_ENABLED=0 do plano foi preservado; esta execu\u00e7\u00e3o n\u00e3o comprova bind ou infer\u00eancia do gateway pr\u00f3prio.",
+    "Fontes, testes, helpers e plano n\u00e3o foram editados. N\u00e3o houve Cargo, instala\u00e7\u00e3o ou teste da GUI instalada nesta rodada.",
+    "AutoJB \u00e9 gera\u00e7\u00e3o local de template, com persist\u00eancia e prefer\u00eancia apenas no perfil isolado; n\u00e3o \u00e9 infer\u00eancia remota.",
+    "Marketplace usou busca e leitura p\u00fablicas por GET sem chave. Isso n\u00e3o comprova resposta de um modelo.",
+    "O JSONC original foi importado em leitura e conferido por hash; a autentica\u00e7\u00e3o e o cookie de pareamento pertencem somente ao processo de teste."
+  ]
+}

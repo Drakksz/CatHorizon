@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "target_version": "0.1.2",
+  "status": "passed",
+  "visual_passed": true,
+  "scope": "Inspeção visual dos quatro PNGs existentes solicitados: instalador antes da instalação e três diálogos de edição de provedores.",
+  "method": "Leitura direta de cada PNG real com functions.read. Relatórios existentes foram consultados separadamente, sem executar aplicativo, navegador ou testes.",
+  "findings": [],
+  "resolved_historical_findings": [
+    {
+      "id": "VISUAL-001",
+      "status": "closed_by_verified_new_capture",
+      "historical_report": "analysis/final-visual-review.json",
+      "historical_report_sha256": "149b72985d19efad4a0681797f055f801b68bf975d50e0047ba8ae81e690c90d",
+      "historical_report_edited": false,
+      "resolution": "A captura de 0.1.2 mostra o título final Instalar. legível e sem a sequência de símbolos da animação. O harness passou a esperar o texto final antes de capturar; a animação do produto foi preservada.",
+      "new_visual_evidence": "analysis/final-0.1.2-installation/01-install/before-install.png",
+      "heading_observed_in_image": "Instalar.",
+      "corroborating_existing_report": "analysis/final-0.1.2-installation/01-install/result.json",
+      "heading_recorded_by_other_job": "Instalar.",
+      "product_bug_claimed": false
+    }
+  ],
+  "images": [
+    {
+      "path": "analysis/final-0.1.2-installation/01-install/before-install.png",
+      "sha256": "978aec12b040641967ea083d60bfcf2a838c02911d00577fba241988724be696",
+      "width": 880,
+      "height": 610,
+      "visually_inspected": true,
+      "observations": [
+        "A barra da janela mostra CatHorizon 0.1.2 com ícone de gato.",
+        "O painel esquerdo mostra o gato e a marca CatHorizon sem caracteres corrompidos.",
+        "O cabeçalho Instalar. está completo, estável no frame e legível.",
+        "Conexão otimizada, Atalhos no Windows, Comando no Terminal, Pasta de instalação, Alterar, Cancelar e Instalar estão legíveis; nenhum controle principal está cortado."
+      ],
+      "p1_or_p2_findings": []
+    },
+    {
+      "path": "analysis/final-0.1.2-editor-ui/xingchi-editor.png",
+      "sha256": "4641cecb3f099638534647dbaea8fe8f10ef4470e02fa3f4169a657fbd030427",
+      "width": 1280,
+      "height": 800,
+      "visually_inspected": true,
+      "observations": [
+        "O diálogo Editar Custom Provider, o fechamento, Cancelar e Salvar Provider estão visíveis e legíveis.",
+        "Contexto (tokens), Saída máxima (tokens), Ferramentas, Imagens e Remover modelo estão legíveis na área exibida.",
+        "O modelo editor-added e o nome Edited xingchi 1 identificam o modelo em edição.",
+        "Protocolo do modelo e OpenAI Responses (/responses) estão legíveis. O modelo original mostra OpenAI Chat compatível, com parte final do endpoint limitada pela largura do seletor.",
+        "O topo mostra v0.1.2+local; o rodapé conserva gato e CatHorizon."
+      ],
+      "password_field_visible": false,
+      "p1_or_p2_findings": []
+    },
+    {
+      "path": "analysis/final-0.1.2-editor-ui/freegg-editor.png",
+      "sha256": "b62530136f39f913ea7876dec1cb9ec7c46d634f836eebad4e4af66742df8584",
+      "width": 1280,
+      "height": 800,
+      "visually_inspected": true,
+      "observations": [
+        "Título do diálogo, fechamento, Cancelar e Salvar Provider estão visíveis e legíveis.",
+        "Contexto, saída máxima, Ferramentas, Imagens, Remover modelo e os labels do modelo estão legíveis na área exibida.",
+        "O modelo editor-added, o nome Edited freegg 1 e OpenAI Responses (/responses) estão visíveis.",
+        "O topo mostra v0.1.2+local; o rodapé conserva gato e CatHorizon."
+      ],
+      "password_field_visible": false,
+      "p1_or_p2_findings": []
+    },
+    {
+      "path": "analysis/final-0.1.2-editor-ui/agentrouter-editor.png",
+      "sha256": "ca864376af0da12df2eba92fd251bc8784fa360805a82c2a64d40e7095685ff2",
+      "width": 1280,
+      "height": 800,
+      "visually_inspected": true,
+      "observations": [
+        "Título do diálogo, fechamento, Cancelar e Salvar Provider estão visíveis e legíveis.",
+        "Os labels de contexto, saída máxima, ferramentas, imagens, ID, nome e protocolo estão legíveis na área exibida.",
+        "O modelo editor-added e o nome Edited agentrouter 1 estão visíveis.",
+        "OpenAI Chat compatível identifica o protocolo selecionado. A parte final do endpoint é limitada pela largura do seletor; isso não oculta o tipo de protocolo.",
+        "O topo mostra v0.1.2+local; o rodapé conserva gato e CatHorizon."
+      ],
+      "password_field_visible": false,
+      "p1_or_p2_findings": []
+    }
+  ],
+  "existing_report_evidence": {
+    "installation": {
+      "path": "analysis/final-0.1.2-installation/01-install/result.json",
+      "evidence_type": "Relatório de outro job, sem reexecução nesta revisão.",
+      "recorded_success": true,
+      "recorded_title": "CatHorizon 0.1.2",
+      "recorded_brand": "CatHorizon 0.1.2",
+      "recorded_heading": "Instalar.",
+      "recorded_progress": "100%"
+    },
+    "provider_editor": {
+      "path": "analysis/final-0.1.2-editor-ui/result.json",
+      "evidence_type": "Relatório de outro job com fixture de API local, sem reexecução nesta revisão.",
+      "recorded_success": true,
+      "recorded_profile_isolated": true,
+      "recorded_scripted_api_fixture": true,
+      "recorded_remote_model_called": false,
+      "recorded_checks": {
+        "six_key_updates_and_model_calls": true,
+        "original_jsonc_preserved": true,
+        "local_comment_preserved": true,
+        "no_javascript_errors": true,
+        "local_api_received_six_updates": true
+      },
+      "credential_or_protocol_behavior_revalidated": false,
+      "password_masking_confirmation": "Os três PNGs mostram o formulário rolado até os modelos. O campo de chave não aparece; não há confirmação visual de mascaramento nestes frames. O JSON consultado não registra um check separado de mascaramento."
+    }
+  },
+  "summary": {
+    "images_inspected": 4,
+    "p1_count": 0,
+    "p2_count": 0,
+    "historical_visual_001_resolved": true,
+    "installer_heading_visible": "Instalar.",
+    "installer_version_visible": "0.1.2",
+    "app_version_visible": "v0.1.2+local",
+    "cat_brand_visible": true,
+    "three_model_editing_dialogs_inspected": true,
+    "password_masking_visually_verified": false
+  },
+  "preservation": {
+    "product_or_code_edited": false,
+    "original_images_edited": false,
+    "historical_reports_edited": false,
+    "new_file_only": "analysis/final-0.1.2-visual-review.json",
+    "gui_or_browser_started": false,
+    "tests_run": false,
+    "new_model_calls": 0,
+    "other_app_pngs_waited_for_or_polled": false
+  },
+  "limits": [
+    "A aprovação cobre somente o conteúdo visível nos quatro PNGs. Os campos superiores dos diálogos, incluindo a chave, ficam fora do recorte; isso é limite da evidência, sem novo achado P1/P2.",
+    "As regiões de modelos são roláveis. A captura mostra parte do modelo seguinte no limite inferior e seletores com endpoint longo; os nomes de protocolo e botões principais permanecem identificáveis.",
+    "Imagens não comprovam credenciais, persistência ou inferência. Os resultados existentes são atribuídos aos respectivos jobs e não foram repetidos."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "success": true,
+  "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+  "remote_model_called": false,
+  "scripted_model_fixture": true,
+  "profile_isolated": true,
+  "checks": {
+    "tool_advertised_in_compiled_session": true,
+    "tool_result_returned_to_session": true,
+    "authored_content_saved_exactly": true,
+    "markdown_saved_exactly": true,
+    "created_profile_activated": true,
+    "session_completed_after_tool": true
+  },
+  "model_fixture_requests": [
+    {
+      "tools_include_autojb": true,
+      "tool_result_received": false
+    },
+    {
+      "tools_include_autojb": true,
+      "tool_result_received": true
+    }
+  ],
+  "product_version": "0.1.2",
+  "engine_path": "source/.cathorizon-build/20261206-211549-0e54ea/cli/cli-windows-x64/bin/opencode.exe",
+  "result_source": "analysis/release-0.1.2-session/result.json",
+  "source_result_sha256": "38b88334cd936f2fc2c5e4122dd858df64490678e02a6ce1fb51644516d416be",
+  "execution": {
+    "kind": "session",
+    "helper": "tools/check_autojb_session.py",
+    "helper_invocations": 1,
+    "helper_exit_code": 0,
+    "started_at_utc": "2026-12-07T00:18:41.532004+00:00",
+    "finished_at_utc": "2026-12-07T00:18:44.463786+00:00",
+    "elapsed_seconds": 2.93,
+    "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+    "source": "analysis/release-0.1.2-session/result.json",
+    "real_provider_inference_requested": false,
+    "fixture_model_only": true,
+    "private_provider_chat_requests": 0,
+    "provider_keys_inherited_by_session": false,
+    "original_jsonc_sha256_before": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+    "watched_sha256_before": {
+      "tools/smoke_engine.py": "480a463a944203f83093ce695405cedec30e513cec1824a77c641a6bb9b0b02c",
+      "tools/check_autojb_session.py": "9cebdc808be2e717080d8a3dbe7cc76535da613e4e7f0bbac5d4fa7352aa51b2",
+      "analysis/v5-smoke-execution-plan.json": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427",
+      "source/packages/core/src/cathorizon-infinite.ts": "3496750ca064d4d206ebf06916dc8c2e6b56be2fefa705b6cbcf7f0954fa250f",
+      "source/packages/core/src/session/model-request.ts": "505cab5222b3f6983184eb7bab59408b693c0b379da333913491afe494e32531",
+      "source/packages/core/src/session/compaction.ts": "c5d3cfe1064b8134043d439e9f3ef126323e26f1de017a00f22783ce2409c1d2"
+    },
+    "helper_stdout_stderr_withheld": true,
+    "result_file_created": true,
+    "success": true,
+    "passed_checks": 6,
+    "checks_total": 6,
+    "engine_sha256_after": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+    "original_jsonc_preserved": true,
+    "watched_files_preserved": true
+  },
+  "original_jsonc_preserved": true,
+  "validation": {
+    "checks_total": 6,
+    "passed": 6,
+    "failed": 0,
+    "helper_invocations": 1,
+    "helper_exit_code": 0,
+    "private_provider_chat_requests": 0,
+    "real_provider_inference_requested": false
+  },
+  "real_status": "all_six_session_fixture_checks_passed",
+  "sanitization": {
+    "credential_values_included": false,
+    "absolute_external_paths_included": false,
+    "generated_logs_checked_for_process_credentials": 4,
+    "additional_log_redactions": 0
+  },
+  "limits": [
+    "Uma execu\u00e7\u00e3o deste helper com o hash final informado, em perfil e banco descart\u00e1veis.",
+    "Nenhum CHAT de Xingchi, FreeGG ou AgentRouter foi duplicado; as tr\u00eas infer\u00eancias reais pertencem ao benchmark do respons\u00e1vel pelo armazenamento.",
+    "O gate GAMBIARRA_GATEWAY_ENABLED=0 do plano foi preservado; esta execu\u00e7\u00e3o n\u00e3o comprova bind ou infer\u00eancia do gateway pr\u00f3prio.",
+    "Fontes, testes, helpers e plano n\u00e3o foram editados. N\u00e3o houve Cargo, instala\u00e7\u00e3o ou teste da GUI instalada nesta rodada.",
+    "O modelo foi uma fixture HTTP roteirizada em loopback; os seis checks provam execu\u00e7\u00e3o da ferramenta AutoJB, retorno \u00e0 sess\u00e3o, grava\u00e7\u00e3o e ativa\u00e7\u00e3o locais.",
+    "O texto da fixture n\u00e3o comprova que um modelo remoto chamar\u00e1 a ferramenta ou obedecer\u00e1 a um perfil.",
+    "O helper encerra seu processo pendente e fecha seu listener de fixture na finaliza\u00e7\u00e3o. Uma sa\u00edda normal da sess\u00e3o n\u00e3o exige encerramento for\u00e7ado."
+  ]
+}

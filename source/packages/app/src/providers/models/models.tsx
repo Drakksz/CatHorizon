@@ -16,8 +16,21 @@ function modelKey(model: ModelKey) {
   return `${model.providerID}:${model.modelID}`
 }
 
+// Keep the original Infinite group separate from private and custom providers.
+const infiniteProviders = new Set([
+  "opencode",
+  "pollinations",
+  "beaverai",
+  "ovhcloud",
+  "kilo-free",
+  "vireonix",
+  "jarvisclaw",
+  "apisfreellm",
+  "miklium",
+])
+
 export const isFreeModel = (model: { provider: { id: string }; cost?: { input: number } }) =>
-  model.provider.id === "opencode" && (!model.cost || model.cost.input === 0)
+  infiniteProviders.has(model.provider.id) && (!model.cost || model.cost.input === 0)
 
 // The newest release of each family per provider. A free model shares its family and release date with its paid twin,
 // so the two are grouped apart. A tie keeps the first model listed.

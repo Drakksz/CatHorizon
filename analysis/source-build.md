@@ -19,7 +19,7 @@ CLI Windows x64, aplicativo web e bundles Electron compilaram com sucesso. A CLI
 
 ## Artefatos para integração
 
-Todos os caminhos abaixo são relativos a `${PROJECT_ROOT}`.
+Todos os caminhos abaixo são relativos a `${USER_HOME}\Desktop\Nova pasta (6)\CatHorizon`.
 
 | Artefato | Caminho |
 | --- | --- |
@@ -62,7 +62,7 @@ Execute o wrapper em um **processo PowerShell separado**: ele prepara variáveis
 
 ```powershell
 $project = '${PROJECT_ROOT}'
-$bun = 'C:\Users\Drakksz\AppData\Local\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe'
+$bun = '${USER_HOME}\AppData\Local\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe'
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$project\tools\build_source.ps1" -Target Cli -BunPath $bun
 ```
 

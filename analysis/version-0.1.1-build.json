@@ -1,0 +1,29 @@
+{
+  "version": "0.1.1",
+  "build_revision": "20261206-180027-14a0ed",
+  "artifacts": [
+    {
+      "path": "dist/native/CatHorizon.exe",
+      "bytes": 2044416,
+      "sha256": "5985269cfd96edf7e95a7758aa4244ec1f52e680cae9d7f74501e04e85fbe12e"
+    },
+    {
+      "path": "source/.cathorizon-build/20261206-180027-14a0ed/cli/cli-windows-x64/bin/cathorizon.exe",
+      "bytes": 288268288,
+      "sha256": "f19e71fc7cba79e106516a858e86a41dd594914e6bd2a6c90c8f7d32d16fbaa4"
+    },
+    {
+      "path": "dist/release-0.1.1/CatHorizon-Setup.exe",
+      "bytes": 346936832,
+      "sha256": "682fdaa53810870d16e8fbe421fc4f1a73d0fbb755b2e4d328d768dfbdc4b767"
+    }
+  ],
+  "verified_source_inputs": 2999,
+  "web_assets": 2878,
+  "native_bridge_tests_passed": 5,
+  "native_rust_tests_passed": 16,
+  "network_offline_tests_passed": 53,
+  "autojb_local_tests_passed": 39,
+  "packager_tests_passed": 25,
+  "real_model_calls": false
+}

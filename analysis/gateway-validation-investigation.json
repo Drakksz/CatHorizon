@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "target_version": "0.1.2",
+  "status": "compiled_final_gateway_contracts_passed",
+  "runtime_validation": {
+    "success": true,
+    "final_build": true,
+    "engine": "source/.cathorizon-build/20261206-205141-6a5793/cli/cli-windows-x64/bin/opencode.exe",
+    "engine_sha256": "2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb",
+    "final_hash_executions": 1,
+    "checks_passed": 56,
+    "checks_count": 56,
+    "duration_seconds": 5.144,
+    "fixture_calls": 10,
+    "unexpected_fixture_routes": 0,
+    "remote_model_called": false,
+    "real_credentials_used": false,
+    "key_reset_while_running_passed": true,
+    "new_key_persistence_verified": true,
+    "cleanup_confirmed": true,
+    "summary": "analysis/final-0.1.2-gateway.json",
+    "original_result": "analysis/final-0.1.2-gateway/result.json",
+    "original_result_sha256": "e8389bbec1d71802b6e67d0f300d81782b3b801ee49306b314b3f0b6878fa184",
+    "prior_candidate_summary": "analysis/gateway-contracts-candidate.json",
+    "prior_candidate_hash": "32e27eeefa1874b4eb46917164d4e521100e4fefd06c3bb33ab653a258f64485",
+    "prior_candidate_executions": 3,
+    "prior_candidate_final_pass_count": 56,
+    "harness_fixes": [
+      "Consultar a sentinela global por /api/model na Location OPENCODE_CONFIG_DIR e esperar sua ativação; a consulta imediata em outra Location falhou antes de inferência.",
+      "Aceitar o resultado canônico da ferramenta como string JSON decodificada, exigindo ainda o mesmo valor fixture-result e call ID. O recibo da execução final confirmou essa serialização."
+    ],
+    "product_findings_in_covered_contracts": [],
+    "scope_limit": "Os 56 checks exercitam aliases localhost/127.0.0.1, reset e autenticação; não acrescentam variantes IPv6 ou de espaços na chave. Nenhum produto ou helper compartilhado foi editado."
+  },
+  "helper_preparation": {
+    "path": "tools/check_gateway.py",
+    "sha256": "b1d1351c0ea28e49c29fb08d39fda4c0e4f7e685c18008017f4965015ceb1ea8",
+    "lines": 332,
+    "arguments": ["--engine", "--engine-sha256", "--output"],
+    "live_model_option_added": false,
+    "reused_code": [
+      "check_provider_editor_contracts.Client: autenticação da API de controle, timeout, origem restrita e espera de ativação.",
+      "check_provider_editor_contracts.FixtureHandler: fixtures upstream Chat/Responses e recibos sem valores de chave.",
+      "smoke_engine.prepare_environment, lock_image, fingerprint e stop_owned_process.",
+      "smoke_installer_ui.Windows.listeners: conferência do PID e bind loopback no Windows."
+    ],
+    "fixture_providers": "cathorizon-fixture com fixtureA (Chat), fixtureB (Responses) e fixtureTools (Chat com chamada e retorno de ferramenta).",
+    "global_default": "xingchi/private-model, fictício e disponível na API principal, para detectar fallback indevido.",
+    "gateway_default": "cathorizon-fixture/fixtureA; depois fixtureB; também remove a seleção para conferir o primeiro modelo do pool próprio.",
+    "negative_catalog_entries": ["xingchi", "freegg", "agentrouter", "agentrouter-gemini", "cathorizon-local", "alias-private", "alias-self"],
+    "private_alias": "Base URL localhost:8787 consta somente da configuração sentinela; o cliente do helper envia HTTP exclusivamente às duas portas próprias. O teste exige rejeição de sua seleção antes de geração.",
+    "settings_path": "profile/xdg_data_home/opencode/larpcode-settings.json: corresponde a roots('opencode').data usado pelo produto.",
+    "environment": "Remove GAMBIARRA_GATEWAY_ENABLED e GAMBIARRA_GATEWAY_PORT somente da cópia do plano; seed enabled:false, porta privada, chave fictícia exclusiva e modelo próprio. O ambiente é gerado por allowlist sem credenciais reais, com importação e proxy autostart desligados.",
+    "coverage_prepared": [
+      "Hash e lock do motor antes de iniciar o processo; readiness com PID próprio.",
+      "GET/POST de controle anônimos exigem 401; health público após bridge pronta.",
+      "Modelos/dados sem chave ou com chave fictícia de provedor exigem 401; chave própria funciona por Bearer e x-api-key.",
+      "Catálogo exato do pool fictício; quatro provedores privados, cathorizon-local, alias 8787 e autorreferência excluídos.",
+      "Modelos privados/desconhecidos com stream:false/true exigem 404 JSON antes de SSE e sem aumento de chamadas à fixture.",
+      "JSON com OK e modelo exato, mais SSE completo com chunks, deltas OK, finish_reason e um [DONE] para upstream Chat e Responses.",
+      "Tool call fixture_echo e retorno do resultado ao upstream, sem executar ferramenta externa.",
+      "Chave do cliente separada da chave upstream, rotação, chave antiga 401, nova 200 e persistência privada.",
+      "Um caso adicional de reset: POST apiKey vazio com listener ativo deve regenerar chave não vazia e diferente, persistir no settings local, rejeitar chave anterior e aceitar a nova. Os passos de reinício posteriores usam a chave regenerada.",
+      "Modelo selecionado muda para fixtureB; auto/ausente não usa o padrão global Xingchi; pool sem seleção usa fixtureA.",
+      "Disable fecha porta, reenable retorna à porta própria, conflito retorna 409 gateway_start_failed e recuperação posterior.",
+      "Listener Windows pertence ao PID próprio e somente a 127.0.0.1; encerra somente o processo/árvore próprios e a fixture.",
+      "Configuração global fictícia e bytes do motor preservados; nenhuma credencial cadastrada."
+    ],
+    "reporting": "result.json contém booleans, labels de contrato, modelo/hash e recibos de fixture. Não copia status.apiKey, headers, settings ou mensagens de erro do produto; logs privados recebem redação das chaves conhecidas.",
+    "code_checks": {
+      "phase": "preparation_before_execution",
+      "python_compile": "passed",
+      "method": "compile(source_bytes, filename, 'exec', dont_inherit=True)",
+      "help_exit_code": 0,
+      "help_required_arguments_verified": true,
+      "reused_python_helpers_compiled_without_import": true,
+      "one_empty_key_reset_post_verified_by_ast": true,
+      "pycache_written": false,
+      "engine_started": false,
+      "fixture_started": false,
+      "gui_started": false,
+      "remote_requests": 0
+    },
+    "runtime_verdict": "passed_final_engine_56_of_56",
+    "runtime_reason": "Após autorização explícita, o candidato passou com duas correções do próprio helper. O motor final 20261206-205141-6a5793 passou uma vez com o mesmo helper corrigido e hash aprovado.",
+    "key_reset_case": {
+      "contract": "reset-own-key-while-running",
+      "post_count": 1,
+      "post_line": 252,
+      "requested_patch": {"apiKey": ""},
+      "result_fields_are_booleans_only": true,
+      "result_fields": ["requested_empty_key", "listener_was_active", "listener_still_active", "new_key_nonempty", "new_key_differs_from_previous", "local_value_nonempty", "local_value_matches_new_key", "previous_key_rejected", "new_key_accepted"],
+      "expects": "Listener conserva a porta, chave nova tem ao menos 16 caracteres e difere das anteriores, JSON local contém a chave nova, anterior recebe 401 e nova recebe 200.",
+      "runtime_status": "passed_candidate_and_final_engine",
+      "verified_product_fix": "O reset com listener ativo produziu chave nova não vazia persistida no JSON local; a anterior recebeu 401 e a nova 200, mantendo o listener ativo.",
+      "new_key_value_recorded_in_report": false
+    },
+    "run_when_authorized_with_new_engine": "python -B tools/check_gateway.py --engine NOVO_MOTOR --engine-sha256 SHA256 --output NOVA_SAIDA",
+    "limits": [
+      "O resultado E2E está vinculado ao hash do motor final em runtime_validation; compile() e --help são verificações separadas da preparação.",
+      "A chave inicial é semeada como placeholder privado. Não há caso separado para primeira geração no perfil vazio; a regeneração e persistência com listener ativo passaram no caso de reset.",
+      "A fixture contém somente endpoints locais e as políticas permitem apenas provedores fictícios. A contenção por proxy não equivale a firewall ou captura de pacotes.",
+      "Entrada /v1/responses não faz parte do aceite atual; Responses é exercitado como adaptador upstream a partir de Chat Completions."
+    ]
+  },
+  "concurrent_edits": {
+    "observed": true,
+    "note": "O responsável alterou gateway, settings e rota de controle durante a investigação inicial. As referências de linhas e snapshots abaixo documentam aquela fase. runtime_validation registra a prova posterior no motor final compilado por hash, sem atribuir seu resultado a alterações fonte posteriores.",
+    "initial_gaps": "A primeira leitura não tinha chave própria nem exclusão de provedores. A leitura posterior encontrou implementação desses dois contratos; não são apresentados como lacunas ainda ausentes.",
+    "initial_gateway_sha256": "88e0b26de93ed49c38ec4c44b84065129dd6409a1824771f2e082bba849c1995",
+    "initial_settings_sha256": "ab43f37b8322d43839e18ce7efdd5c486042360f8c709e458fa901b85a4fe595"
+  },
+  "scope": "Contratos e testes do gateway próprio do aplicativo, identificado no pedido como APIs infinite, separado dos provedores Xingchi, FreeGG e AgentRouter.",
+  "execution": {
+    "product_or_shared_helpers_edited": false,
+    "new_gateway_helper_created": true,
+    "tests_run": true,
+    "gateway_started": true,
+    "ports_bound": true,
+    "port_8787_contacted": false,
+    "remote_requests": 0,
+    "real_credentials_read": false,
+    "new_agents_created": 0,
+    "authored_files": ["tools/check_gateway.py", "analysis/gateway-validation-investigation.json", "analysis/gateway-contracts-candidate.json", "analysis/final-0.1.2-gateway.json"],
+    "generated_disposable_directories": ["analysis/gateway-contracts-candidate", "analysis/gateway-contracts-candidate-retry-1", "analysis/gateway-contracts-candidate-retry-2", "analysis/final-0.1.2-gateway"],
+    "ui_selectors_used": false
+  },
+  "current_contract": {
+    "service_name": "CatHorizon Local OpenAI Gateway",
+    "default_listener": "127.0.0.1:4199",
+    "default_enabled": true,
+    "control_route": "GET/POST /_larpcode/gateway no servidor principal",
+    "control_body": "enabled:boolean, port:number, apiKey:string e model:string. Porta entre 1024 e 65535; chave vazia ou 16 a 256 caracteres sem CR/LF/NUL; modelo deve pertencer ao catálogo do gateway.",
+    "data_routes": ["GET /", "GET /health", "GET /v1/models", "GET /models", "POST /v1/chat/completions", "POST /chat/completions", "OPTIONS"],
+    "gateway_consumer_auth": "Chave exclusiva localGatewayApiKey por Bearer ou x-api-key. Autenticação, rotação e reset com persistência passaram no motor final; health público passou. OPTIONS e a geração inicial de chave continuam observações de fonte, sem caso E2E separado.",
+    "control_auth": "O processo principal exige autenticação antes do despacho; GET/POST anônimos de controle receberam 401 no E2E. A senha Basic de controle é distinta da chave de cliente do listener de dados.",
+    "upstream_runtime_keys": "O gateway usa ModelResolver da Location global.config. O resolver busca a conexão ativa da integração e suas credenciais e combina settings do provedor/modelo. A chave apresentada pelo cliente do gateway não é encaminhada como chave upstream pelo RuntimeBridge.",
+    "dedicated_gateway_client_key_setting_found": true,
+    "dedicated_upstream_infinite_key_store_found": false,
+    "client_key_storage": "localGatewayApiKey fica no larpcode-settings.json da raiz de dados do perfil. Essa chave autentica o cliente local; credenciais upstream continuam no resolver canônico.",
+    "catalog_scope": "A leitura posterior encontrou filtro para xingchi, freegg, agentrouter, agentrouter-gemini e cathorizon-local, além de URLs loopback na porta do gateway ou 8787. O catálogo continua limitado a chat. A mesma política é conferida antes da geração e depois de resolver o endpoint.",
+    "default_model": "localGatewayModel fixa um modelo próprio. A entrada resolve o nome pedido no catálogo permitido antes de começar o stream; nome ausente ou auto usa o modelo configurado ou o primeiro permitido.",
+    "responses_ingress_supported": false,
+    "responses_upstream_distinction": "Receber /v1/responses no gateway é diferente de receber Chat Completions e usar um modelo com adaptador upstream Responses. O segundo caminho pode usar o resolver canônico; o primeiro não está implementado no arquivo inspecionado.",
+    "module_state": "server, activePort, running, lastError e activeBridge são variáveis do módulo. Scope libera a ponte e o listener; isso não cria instâncias independentes para múltiplos servidores no mesmo processo.",
+    "refs": [
+      {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 85},
+      {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 91},
+      {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 107},
+      {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 187},
+      {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 310},
+      {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 477},
+      {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 547},
+      {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 583},
+      {"path": "source/packages/core/src/model-resolver.ts", "line": 498},
+      {"path": "source/packages/server/src/process.ts", "line": 201},
+      {"path": "source/packages/util/src/larpcode-settings.ts", "line": 112},
+      {"path": "source/packages/util/src/larpcode-settings.ts", "line": 351}
+    ]
+  },
+  "existing_tests": [
+    {
+      "path": "source/packages/server/test/v5-local-gateway.test.ts",
+      "line": 10,
+      "name": "the disabled gateway stays stopped without creating a model runtime",
+      "covers": "GAMBIARRA_GATEWAY_ENABLED=0, syncGateway e estado stopped.",
+      "does_not_cover": "Ponte pronta, modelos, autenticação upstream ou geração. O teste altera process.env e deve rodar em processo de teste exclusivo."
+    },
+    {
+      "path": "source/packages/server/test/v5-local-gateway.test.ts",
+      "line": 16,
+      "name": "the loopback listener rejects requests until the real runtime bridge is ready",
+      "covers": "Porta loopback escolhida pelo SO, startGateway, /health com 503 service_unavailable sem ponte e stopGateway.",
+      "does_not_cover": "Health com ponte pronta, Chat Completions JSON/SSE, Responses, chaves ou separação de provedores."
+    },
+    {
+      "path": "source/packages/server/test/auth.test.ts",
+      "line": 31,
+      "name": "native desktop requests still require credentials with Host %s",
+      "covers": "401 sem credenciais ou senha incorreta; Basic/cookie válidos no protocolo do servidor principal.",
+      "does_not_cover": "A chave do consumidor no listener separado do gateway."
+    },
+    {
+      "path": "source/packages/core/test/model-resolver.test.ts",
+      "line": 688,
+      "name": "uses resolved credentials for bearer auth",
+      "covers": "Credencial resolvida produz Bearer upstream; não executa o gateway."
+    },
+    {
+      "path": "source/packages/core/test/model-resolver.test.ts",
+      "line": 711,
+      "name": "prefers stored credentials over configured auth",
+      "covers": "Precedência da credencial resolvida sobre apiKey nos settings."
+    },
+    {
+      "path": "source/packages/core/test/model-resolver.test.ts",
+      "line": 304,
+      "name": "treats an empty configured API key as omitted",
+      "covers": "Fallback canônico para chave de ambiente quando a chave configurada está vazia."
+    },
+    {
+      "path": "source/packages/core/test/cathorizon-provider-credentials.test.ts",
+      "line": 50,
+      "name": "uses the ${id} editor key instead of an environment key and restores the environment",
+      "covers": "Rotação de chave do editor e restauração do ambiente; útil para demonstrar que o novo gateway não altera as integrações externas."
+    },
+    {
+      "path": "source/packages/core/test/generate.test.ts",
+      "line": 227,
+      "name": "attributes each stateless completion without creating a stored session",
+      "covers": "Fixture HTTP em memória, parser nativo de SSE, resultado OK e IDs de requisição distintos sem sessão persistida. O caminho é Generate, não o gateway."
+    },
+    {
+      "path": "source/packages/server/test/generate.test.ts",
+      "line": 35,
+      "name": "uses base configuration without depending on process.cwd()",
+      "covers": "ServerFetch com config isolada, banco :memory:, catálogo remoto e watcher desligados; exemplo de integração do servidor."
+    },
+    {
+      "path": "source/packages/server/test/sse-failure.test.ts",
+      "line": 42,
+      "name": "encodes a mid-stream session log failure as the reserved SSE failure event",
+      "covers": "Falha após início de SSE no log de sessão. O enquadramento effect/http-api/stream/failure deste teste não é o enquadramento data:{error} do gateway."
+    }
+  ],
+  "required_contracts": [
+    {
+      "id": "GW-C01",
+      "name": "Ciclo de vida próprio e controle",
+      "checks": [
+        "Iniciar o motor de teste com gateway desligado no arquivo local, habilitar por POST /_larpcode/gateway e conferir running, porta e baseURL.",
+        "Confirmar bind somente em loopback, porta exclusiva distinta de 8787, stop por enabled:false e fim do listener ao encerrar o processo próprio.",
+        "Verificar 401 no controle sem autenticação do servidor principal e sucesso com a senha fictícia desse processo."
+      ],
+      "pitfall": "GAMBIARRA_GATEWAY_ENABLED=0 do plano de smoke tem precedência sobre settings; precisa ser removido somente da cópia em memória do ambiente/plan da fixture para o POST enabled:true surtir efeito. Não alterar o plano compartilhado. O controle posterior também retorna 409 se enabled:true não consegue iniciar o listener.",
+      "refs": [
+        {"path": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "line": 687},
+        {"path": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "line": 700},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 467},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 492},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 536},
+        {"path": "source/packages/util/src/larpcode-settings.ts", "line": 345}
+      ]
+    },
+    {
+      "id": "GW-C02",
+      "name": "Catálogo e roteamento separados dos provedores externos",
+      "checks": [
+        "Configurar um provedor próprio fictício permitido e sentinelas fictícias xingchi, freegg, agentrouter e agentrouter-gemini, com todos os endpoints em loopback.",
+        "Listar somente os modelos permitidos do gateway em /v1/models, sem imagens nem os quatro IDs externos.",
+        "Pedir explicitamente cada modelo excluído e comprovar rejeição sem nenhuma chamada à sentinela, inclusive nome qualificado provider/model. O filtro precisa atuar antes de resolver o modelo, além de filtrar a listagem.",
+        "Conferir que /api/model e os dados/configurações das integrações externas continuam disponíveis no motor, sem desabilitar provedores globalmente."
+      ],
+      "current_gap": "Nenhuma lacuna nos casos exercitados: o E2E final aprovou exclusão de catálogo e rejeição antes de SSE dos IDs privados e aliases localhost:8787/self, sem requisições às sentinelas. Variantes IPv6 não foram acrescentadas ao helper.",
+      "target_provider_ids": ["xingchi", "freegg", "agentrouter", "agentrouter-gemini"],
+      "refs": [
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 94},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 547},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 583},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 593},
+        {"path": "source/packages/server/test/provider.test.ts", "line": 11}
+      ]
+    },
+    {
+      "id": "GW-C03",
+      "name": "Chave do cliente versus autenticação upstream em runtime",
+      "checks": [
+        "Verificar 401 sem chave, com chave incorreta e com chave de um provedor externo. Aceitar a chave própria do gateway por Bearer e x-api-key. Health e OPTIONS têm contrato separado; a senha Basic do controle não é a chave de dados.",
+        "Usar chave fictícia de runtime apenas para o provedor próprio e validar no recibo da fixture que ela chega ao upstream correto, sem reutilizar a chave enviada ao gateway pelo cliente.",
+        "Rotacionar a chave própria via POST /_larpcode/gateway e verificar rejeição da anterior sem mudar as chaves upstream. Exercitar a credencial fictícia upstream separadamente, com recibo de nova chave e zero chamadas às sentinelas; preservar credenciais e variáveis das outras integrações.",
+        "Não registrar valores de chave em relatório; armazenar somente chaves-corretas:true/false, modelos, contagens e hashes."
+      ],
+      "current_gap": "O E2E final aprovou a chave própria por Bearer/x-api-key, rotação e reset, mantendo chave upstream fictícia distinta e aceita na fixture. Não houve caso adicional de rotação da credencial upstream.",
+      "refs": [
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 107},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 477},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 585},
+        {"path": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "line": 708},
+        {"path": "source/packages/util/src/larpcode-settings.ts", "line": 450},
+        {"path": "source/packages/core/src/model-resolver.ts", "line": 498},
+        {"path": "source/packages/core/test/model-resolver.test.ts", "line": 711}
+      ]
+    },
+    {
+      "id": "GW-C04",
+      "name": "Chat Completions JSON e stream SSE completos",
+      "checks": [
+        "POST /v1/chat/completions com stream:false deve retornar choices[0].message.content=OK e modelo permitido exato, apoiado em recibo do upstream.",
+        "Com stream:true, verificar content-type text/event-stream, chunks chat.completion.chunk, concatenação exata de deltas OK, finish_reason e um terminador [DONE].",
+        "Executar o caminho real RuntimeBridge, ModelResolver e LLMClient com modelos fictícios de adaptadores upstream Chat e Responses, reutilizando os formatos de fixture existentes.",
+        "Comprovar que erro da fixture não passa como sucesso só porque o stream começou com HTTP 200: o gateway emite data com error e depois [DONE]."
+      ],
+      "existing_coverage": "Os dois testes legados não alcançam streamChat pronto. O novo helper aprovado no motor final cobre JSON/SSE e tool call/result pelo runtime real com fixture local.",
+      "refs": [
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 341},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 393},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 402},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 415},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 642},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 664}
+      ]
+    },
+    {
+      "id": "GW-C05",
+      "name": "Seleção de modelo próprio sem fallback global",
+      "checks": [
+        "Manter globalConfig.model=xingchi/private-model fictício, com o modelo privado disponível somente no motor principal.",
+        "Com model ausente ou auto, confirmar gateway defaultModel próprio e recibo da fixture correta. Mudar defaultModel pelo controle e confirmar o modelo novo.",
+        "Remover a seleção local e confirmar o primeiro modelo do catálogo permitido, sem usar o padrão global Xingchi.",
+        "Nome explícito desconhecido ou excluído deve falhar antes de enviar headers SSE, sem fallback para outro provedor."
+      ],
+      "current_gap": "O E2E final aprovou o padrão próprio, sua mudança e o primeiro modelo do pool sem fallback para Xingchi. Entrada Responses não é requisito desta fase.",
+      "refs": [
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 310},
+        {"path": "source/packages/server/src/gambiarra-local-gateway.ts", "line": 583},
+        {"path": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "line": 709}
+      ]
+    }
+  ],
+  "reusable_components": [
+    {
+      "path": "tools/smoke_engine.py",
+      "lines": [61, 96, 118, 161, 192, 222, 233],
+      "reuse": "Ambiente descartável, hash e lock do motor, snapshot, senha do processo, porta de controle efêmera e encerramento somente do processo próprio.",
+      "limit": "run() não testa geração pelo gateway. Seu request() restringe a origem ao servidor principal; o cliente de dados futuro precisa autorizar explicitamente apenas a segunda origem loopback esperada."
+    },
+    {
+      "path": "tools/check_autojb_session.py",
+      "lines": [41, 73, 94, 97, 105],
+      "reuse": "Padrão existente de ThreadingHTTPServer em 127.0.0.1:0, respostas Chat Completions JSON/SSE e configuração de provedor fictício sem credenciais reais.",
+      "limit": "O Handler é interno a main e não é biblioteca pública. Reutilizar o padrão ou os pequenos corpos de fixture sem executar main/importar uma segunda suíte nem iniciar o próprio teste Auto JB."
+    },
+    {
+      "path": "tools/check_provider_editor.py",
+      "lines": [51, 54, 59, 69, 79],
+      "reuse": "Formatos já usados de SSE Responses e Chat Completions, autenticação por chave fictícia conferida no servidor de fixture e recibos sanitizados.",
+      "limit": "É teste GUI do editor; executar esse helper não valida o gateway e não é necessário para esta atividade. A implementação nova reutiliza diretamente as classes sem GUI de check_provider_editor_contracts.py."
+    },
+    {
+      "path": "source/packages/server/src/fetch.ts",
+      "lines": [43, 45],
+      "reuse": "ServerFetch.make e Scope para futuros contratos do controle em processo isolado; os testes generate.test.ts:47 e provider.test.ts:17 mostram config/banco temporários.",
+      "limit": "A construção das rotas adquire GambiarraGatewayLifecycle (routes.ts:208), e a ponte/listener usam variáveis de módulo. Não abrir duas instâncias simultâneas desse conjunto no processo dos testes compartilhados."
+    },
+    {
+      "path": "tools/autojb-validation/offline-preload.ts",
+      "lines": [33, 53, 66, 68],
+      "reuse": "Referência de bloqueio de rede externa, subprocessos e escrita fora da raiz temporária.",
+      "limit": "Não serve intacto ao E2E com listeners e HTTP reais: bloqueia fetch, net.Server.listen e Bun.serve. Não enfraquecer o preload compartilhado; o novo E2E deverá limitar sua rede às origens locais explicitamente criadas."
+    }
+  ],
+  "proposed_e2e": {
+    "status": "executed_passed_final_engine",
+    "helper": "tools/check_gateway.py",
+    "approach": "Uma execução curta do motor compilado em processo exclusivo com perfil/workspace descartáveis e uma fixture HTTP local. Reusar helpers de smoke e formatos de fixture, sem extrair ou substituir o RuntimeBridge.",
+    "ports": "Três portas distintas escolhidas para fixture, API de controle e gateway; nunca 8787 nem o 4199 compartilhado. Para o gateway escolher uma porta explícita livre >=1024: startGateway(0) não atualiza activePort com a porta efetiva.",
+    "fixture_models": "Modelos fixtureA Chat, fixtureB Responses e fixtureTools Chat, mais sentinelas dos quatro IDs externos, aliases 8787/self e cathorizon-local. Nenhuma configuração original é importada.",
+    "environment": "prepare_environment em raiz exclusiva; não copiar API keys do processo original. Desligar catálogo, autoupdate, WARP/Tor/rotação e autostart do proxy; config sem MCP/plugins externos. Remover GAMBIARRA_GATEWAY_ENABLED apenas da cópia local do ambiente para testar start/stop pelo controle; definir GAMBIARRA_GATEWAY_PORT exclusivo.",
+    "sequence": [
+      "Confirmar SHA-256 do motor, iniciar serve em porta privada e autenticar /api/info com a senha fictícia do processo.",
+      "Executar GW-C01 e obter running:true, /health e /v1/models com bridge pronta; exigir dados exatos do catálogo após a ativação dos plugins.",
+      "Executar GW-C02 e GW-C03 usando recibos de fixture: modelos/chaves corretos e zero encaminhamentos para sentinelas excluídas.",
+      "Executar GW-C04 em JSON e SSE para os dois adaptadores upstream e retorno de ferramenta; GW-C05 confere modelo local selecionado e primeiro modelo próprio sem fallback global.",
+      "Desligar gateway, encerrar somente motor/fixture próprios, conferir hashes originais e ausência de alteração fora do perfil. Salvar apenas checks, hashes, status, contagens e caminhos relativos."
+    ],
+    "acceptance": "PASS exige conteúdo e frames válidos, recibos de modelo/protocolo/chave e exclusão efetiva de provedores. Health, catálogo ou HTTP 200 isolados não comprovam geração nem separação.",
+    "no_global_state_strategy": "Isolamento por processo e raiz de arquivos antes do import/start. O produto atual mantém estado global de módulo; não declarar inexistência desse estado. A instância do usuário e os ambientes User/Machine permanecem fora da execução.",
+    "blocking_gaps_in_exercised_contracts": [],
+    "execution_authorization": "O coordenador autorizou explicitamente candidato e, após sua conclusão, o motor final identificado em runtime_validation."
+  },
+  "initial_investigation_source_snapshots": {
+    "source/packages/server/src/gambiarra-local-gateway.ts": "88e0b26de93ed49c38ec4c44b84065129dd6409a1824771f2e082bba849c1995",
+    "source/packages/server/test/v5-local-gateway.test.ts": "d5f8c5b272a59d68973ec62b1474ace8752877eaff72d9f40ff389ea8f05a25c",
+    "source/packages/server/src/handlers/gambiarra-marketplace.ts": "07884f48a5cee9701a4115fb7a1868dd90fd1e04b69af6be24bbed647f931945",
+    "source/packages/util/src/larpcode-settings.ts": "ab43f37b8322d43839e18ce7efdd5c486042360f8c709e458fa901b85a4fe595",
+    "source/packages/core/src/model-resolver.ts": "42e0ebe27aa35a05ef60c0759318ad3b744b1936bfcb0606c1f4ff3022c30f0c",
+    "tools/smoke_engine.py": "480a463a944203f83093ce695405cedec30e513cec1824a77c641a6bb9b0b02c",
+    "tools/check_autojb_session.py": "9cebdc808be2e717080d8a3dbe7cc76535da613e4e7f0bbac5d4fa7352aa51b2",
+    "tools/check_provider_editor.py": "833b5f7f6200391e89b3d816fd91bd96ef8d68a5008c5fd3f1a3805d02d265b2",
+    "tools/autojb-validation/offline-preload.ts": "a8579efd1977f2289be81c82ce11105986d5ac2d6dd56653be6b3630965e8905"
+  },
+  "limits": [
+    "A investigação inicial foi somente leitura. Depois foram autorizados o helper e as execuções com motor/fixture locais; nenhuma inferência remota, GUI ou instalação foi realizada.",
+    "Os testes unitários localizados não foram repetidos. O PASS de runtime é exclusivamente a execução do novo helper no hash final, conforme recibos e resumo.",
+    "A configuração de runtime é canônica do motor; nenhuma credencial real ou perfil original foi aberto para investigar as chaves.",
+    "Os provedores Vercel AI Gateway e Cloudflare AI Gateway encontrados em outros pacotes são serviços distintos e não validam este listener local.",
+    "A publicação 0.1.2 permanece no escopo do coordenador; esta investigação não publica, recompila nem modifica seus artefatos."
+  ]
+}

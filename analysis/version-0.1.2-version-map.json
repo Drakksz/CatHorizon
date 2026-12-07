@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-06",
+  "success": true,
+  "status": "observed_version_inputs_aligned_with_0_1_2",
+  "expected_product_version": "0.1.2",
+  "scope": "Observação independente e dirigida dos pontos de versão solicitados na árvore principal. Somente este relatório foi criado; código, hashes, manifestos, documentação, helpers e memória não foram alterados.",
+  "observation_mode": "Leituras pontuais durante o trabalho da equipe, sem polling, espera por arquivos, varredura completa dos fontes ou execução de testes. O mapa descreve o estado observado e não bloqueia a recepção de snapshots pelos demais agentes.",
+  "product_version_map": [
+    {
+      "path": "source/VERSION",
+      "field": "product_version",
+      "current_version": "0.1.2",
+      "aligned": true
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/index-DQ8o4doe.js",
+      "field": "embedded_application_version",
+      "current_version": "0.1.2",
+      "occurrences_0_1_2": 1,
+      "occurrences_0_1_1": 0,
+      "aligned": true
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/dist-ChKk3hqX.js",
+      "field": "VITE_OPENCODE_VERSION",
+      "current_version": "0.1.2",
+      "occurrences_0_1_2": 1,
+      "occurrences_0_1_1": 0,
+      "aligned": true
+    },
+    {
+      "path": "source/packages/cli/script/v5-web-assets.ts",
+      "field": "OPENCODE_VERSION fallback",
+      "line": 10,
+      "current_version": "0.1.2",
+      "aligned": true
+    },
+    {
+      "path": "source/packages/v5-web/provenance.json",
+      "field": "version",
+      "current_version": "0.1.2",
+      "aligned": true
+    },
+    {
+      "path": "source/packages/v5-recovery/provenance.json",
+      "field": "productVersion",
+      "current_version": "0.1.2",
+      "aligned": true
+    },
+    {
+      "path": "source/packages/v5-recovery/integration.json",
+      "field": "version",
+      "current_version": "0.1.2",
+      "aligned": true
+    },
+    {
+      "path": "native/desktop/Cargo.toml",
+      "field": "package.version",
+      "package_name": "cathorizon-desktop",
+      "current_version": "0.1.2",
+      "aligned": true,
+      "identity_note": "Versão lida da identidade do pacote desktop, não das dependências."
+    },
+    {
+      "path": "native/installer/Cargo.toml",
+      "field": "package.version",
+      "package_name": "cathorizon-installer",
+      "current_version": "0.1.2",
+      "aligned": true,
+      "identity_note": "Versão lida da identidade do pacote instalador, não das dependências."
+    },
+    {
+      "path": "AGENTS.md",
+      "field": "declared_current_product_version",
+      "line": 104,
+      "current_version": "0.1.2",
+      "aligned": true,
+      "changed_during_individual_read": false
+    },
+    {
+      "path": "README.md",
+      "field": "title_and_current_delivery_version",
+      "line": 1,
+      "current_version": "0.1.2",
+      "aligned": true,
+      "changed_during_individual_read": false
+    },
+    {
+      "path": "USO.md",
+      "field": "title_and_current_delivery_version",
+      "line": 1,
+      "current_version": "0.1.2",
+      "aligned": true,
+      "changed_during_individual_read": false
+    },
+    {
+      "path": "ENTREGA.md",
+      "field": "title_and_current_delivery_version",
+      "line": 1,
+      "current_version": "0.1.2",
+      "aligned": true,
+      "changed_during_individual_read": false
+    }
+  ],
+  "ui_entrypoint": {
+    "path": "source/packages/v5-web/assets/index.html",
+    "field": "title_and_module_references",
+    "current_version": null,
+    "title": "CatHorizon",
+    "classification": "HTML sem literal próprio de versão; aponta para os bundles de produto verificados acima.",
+    "references_confirmed": [
+      "source/packages/v5-web/assets/_assets/index-DQ8o4doe.js",
+      "source/packages/v5-web/assets/_assets/dist-ChKk3hqX.js"
+    ]
+  },
+  "intentionally_distinct_versions": [
+    {
+      "path": "source/packages/core/src/app.ts",
+      "field": "WIRE_VERSION",
+      "current_version": "2.3.0",
+      "classification": "compatibilidade de protocolo, preservada intencionalmente"
+    },
+    {
+      "path": "source/packages/v5-web/provenance.json",
+      "field": "upstreamVersion",
+      "current_version": "5.0.0",
+      "classification": "versão da referência de origem, preservada intencionalmente"
+    },
+    {
+      "path": "source/packages/v5-recovery/provenance.json",
+      "field": "upstreamVersion",
+      "current_version": "5.0.0",
+      "classification": "versão da referência de origem, preservada intencionalmente"
+    },
+    {
+      "path": "source/packages/v5-recovery/integration.json",
+      "field": "upstreamVersion",
+      "current_version": "5.0.0",
+      "classification": "versão da referência de origem, preservada intencionalmente"
+    }
+  ],
+  "agents_delivery_rule": {
+    "path": "AGENTS.md",
+    "line": 115,
+    "requirement_to_update_agents_with_each_delivery_present": true,
+    "rule_note": "O documento determina sua atualização junto com a versão e o escopo da entrega. Sua manutenção permanece com o responsável designado."
+  },
+  "summary": {
+    "requested_product_version_points_checked": 13,
+    "aligned_product_version_points": 13,
+    "active_product_version_mismatches": [],
+    "files_unavailable_or_changed_during_individual_read": [],
+    "agents_or_docs_version_update_pending_when_observed": false,
+    "dependency_versions_licenses_and_historical_test_fixtures_not_classified_as_residue": true,
+    "old_github_snapshot_and_archived_reports_excluded_from_current_version_map": true
+  },
+  "pending_delivery_evidence": {
+    "setup_0_1_2_integrity_and_retest": "Aguardar os hashes e metadados que o principal fornecerá; esta observação não executou a revisão do novo setup.",
+    "desktop_final_copy_and_metadata": "Responsabilidade do principal; não foi criada nem inspecionada a cópia final do Desktop."
+  },
+  "limits": [
+    "O alinhamento dos fontes e documentos não comprova a versão ou integridade de um executável ainda não entregue para revisão.",
+    "A observação não é um snapshot atômico de toda a árvore; outros agentes podem continuar editando depois das leituras.",
+    "Não foram recalculados hashes de assets ou manifestos, nem foram executados build, GUI, instalação ou verificação completa da release."
+  ],
+  "code_or_hashes_modified": false,
+  "helpers_modified": false,
+  "memory_modified": false,
+  "tests_run": false,
+  "build_executed": false,
+  "source_archive_created": false,
+  "snapshot_refreshed": false,
+  "published": false,
+  "cleaned": false
+}

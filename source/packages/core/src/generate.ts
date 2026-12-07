@@ -12,6 +12,7 @@ import { Integration } from "./integration.js"
 import { ModelResolver } from "./model-resolver.js"
 import { Model } from "./model.js"
 import { ModelRetry } from "./model-retry.js"
+import { App } from "./app.js"
 
 export interface TextInput {
   readonly prompt: string
@@ -88,6 +89,7 @@ export const layer = Layer.effect(
     const executor = yield* RequestExecutor.Service
     const images = yield* ImageClient.Service
     const decisionClient = yield* DecisionClient.Service
+    const app = yield* App.Service
 
     const runText = Effect.fn("Generate.text")(function* (input: TextInput) {
       const resolved = yield* resolver.resolve(input.model).pipe(
@@ -117,7 +119,11 @@ export const layer = Layer.effect(
             model: resolved.model,
             prompt: input.prompt,
             // Gateways require session attribution even for a stateless call; no Session is stored.
-            headers: { "x-opencode-session": SessionID.create() },
+            headers: {
+              "x-opencode-session": SessionID.create(),
+              "User-Agent": App.useragent(app),
+              "x-opencode-client": app.name,
+            },
           }),
         )
         .pipe(
@@ -277,5 +283,5 @@ function failureReason(tag: AIError["reason"]["_tag"], status: number | undefine
 export const node = makeLocationNode({
   service: Service,
   layer,
-  deps: [ModelResolver.node, Model.node, llmClient, requestExecutor],
+  deps: [ModelResolver.node, Model.node, llmClient, requestExecutor, App.node],
 })

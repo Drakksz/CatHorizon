@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "version": "0.1.2",
+  "success": true,
+  "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+  "engine_path": "source/.cathorizon-build/20261206-211549-0e54ea/cli/cli-windows-x64/bin/opencode.exe",
+  "build_revision": "20261206-211549-0e54ea",
+  "pass": 3,
+  "fail": 0,
+  "sample_count": 1,
+  "prompt": "Responda apenas OK.",
+  "original_jsonc_preserved": true,
+  "original_configuration_sha256": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+  "original_options_preserved": true,
+  "options_preserved": true,
+  "provider_options_overridden": false,
+  "default_model_variant_preserved": true,
+  "parent_environment_four_keys_preserved": true,
+  "real_provider_inference": true,
+  "profile_isolated": true,
+  "standalone": true,
+  "shared_or_original_service_used": false,
+  "request_count": 3,
+  "additional_chat_requests_for_this_report": 0,
+  "warmup_requests": 0,
+  "results": [
+    {
+      "model": "xingchi/gpt-6.1-sol",
+      "passed": true,
+      "response_exact_ok": true,
+      "first_step_event_seconds": 3.744644,
+      "first_text_event_seconds": 3.745252,
+      "total_seconds": 4.298391,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "model": "freegg/gpt-6.1-sol",
+      "passed": true,
+      "response_exact_ok": true,
+      "first_step_event_seconds": 5.50167,
+      "first_text_event_seconds": 5.793722,
+      "total_seconds": 6.278643,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "model": "agentrouter-gemini/gemini-4-carbon",
+      "passed": true,
+      "response_exact_ok": true,
+      "first_step_event_seconds": 12.010411,
+      "first_text_event_seconds": 12.215912,
+      "total_seconds": 12.652053,
+      "exit_code": 0,
+      "timed_out": false
+    }
+  ],
+  "evidence": "analysis/provider-latency-baseline.json",
+  "evidence_sha256": "aa596cde5cae9349ae782ff531c12b24740ffb240153fe59a51559cde3e9c538",
+  "comparison": "analysis/provider-latency-comparison.json",
+  "provider_TTFT_measured": false,
+  "provider_first_token_seconds": null,
+  "limits": [
+    "Estes são os mesmos três chats finais usados no benchmark CatHorizon; os JSONs de comparação e de chat foram derivados da evidência sem nova inferência.",
+    "Tempos incluem inicialização do CLI e servidor privado. O primeiro texto é um evento concluído, sem medição do primeiro token do provider.",
+    "Uma amostra por provider não garante latência futura nem compatibilidade universal."
+  ],
+  "product_configuration_or_manifests_modified": false
+}

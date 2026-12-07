@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "installed_binary": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\CatHorizon\\CatHorizon.exe",
+  "installed_binary": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon\\CatHorizon.exe",
   "real_profile": true,
   "model_request": false,
   "saved_autojb_before_launch": false,

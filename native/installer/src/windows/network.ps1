@@ -259,9 +259,122 @@ function Invoke-WarpSetup([bool] $Install, [bool] $Connect) {
     [pscustomobject]@{ installation = $installation; connection = $connection; reboot_required = $false }
 }
 
+function Start-WarpGui([string] $Cli) {
+    $gui = Join-Path (Split-Path -Parent $Cli) 'Cloudflare WARP.exe'
+    if (-not (Test-Path -LiteralPath $gui -PathType Leaf)) { throw 'Interface Cloudflare WARP ausente. Repare a instalação Cloudflare.' }
+    if (((Get-Item -LiteralPath $gui -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Link recusado na interface WARP.' }
+    $locked = [IO.File]::Open($gui, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
+    try {
+        Assert-CloudflareSignature $gui
+        $session = [Diagnostics.Process]::GetCurrentProcess().SessionId
+        $existing = @(Get-Process -Name 'Cloudflare WARP' -ErrorAction SilentlyContinue | Where-Object {
+            $_.SessionId -eq $session -and $_.Path -eq $gui
+        })
+        if ($existing.Count -gt 0) { return [pscustomobject]@{ running = $true; reused = $true; pid = $existing[0].Id } }
+        $process = Start-Process -FilePath $gui -WorkingDirectory (Split-Path -Parent $gui) -PassThru
+        try {
+            # O cliente pode transferir a janela à sua instância única e sair.
+            Start-Sleep -Seconds 1
+            $running = @(Get-Process -Name 'Cloudflare WARP' -ErrorAction SilentlyContinue | Where-Object {
+                $_.SessionId -eq $session -and $_.Path -eq $gui
+            })
+            if ($running.Count -eq 0) { throw 'A interface WARP encerrou durante a inicialização.' }
+            [pscustomobject]@{ running = $true; reused = $false; pid = $running[0].Id }
+        } finally { $process.Dispose() }
+    } finally { $locked.Dispose() }
+}
+
+function Get-LocalProxyHealth([Uri] $Uri) {
+    $request = [Net.HttpWebRequest]::Create($Uri)
+    $request.Proxy = $null
+    $request.AllowAutoRedirect = $false
+    $request.Timeout = 1500
+    $response = $null
+    try {
+        $response = $request.GetResponse()
+        if ([int]$response.StatusCode -ne 200) { return $false }
+        $reader = New-Object IO.StreamReader($response.GetResponseStream())
+        try { $data = $reader.ReadToEnd() | ConvertFrom-Json } finally { $reader.Dispose() }
+        return $data.ok -eq $true -and $data.service -eq 'xingchi-local-proxy'
+    } catch { return $false }
+    finally { if ($null -ne $response) { $response.Dispose() } }
+}
+
+function Start-LocalProxyLauncher([string] $Launcher, [int] $Port) {
+    $wscript = Join-Path $env:SystemRoot 'System32\wscript.exe'
+    $previousPort = $env:PORT
+    try {
+        $env:PORT = [string]$Port
+        # Reutiliza o launcher zero-window do repositório informado pelo usuário.
+        $process = Start-Process -FilePath $wscript -ArgumentList ('//B //NoLogo "' + $Launcher + '"') -WorkingDirectory (Split-Path -Parent $Launcher) -Wait -PassThru
+        try { if ($process.ExitCode -ne 0) { throw 'O launcher do proxy local informou falha.' } }
+        finally { $process.Dispose() }
+    } finally { $env:PORT = $previousPort }
+}
+
+function Invoke-LocalProxyStartup {
+    $file = Join-Path $env:CATHORIZON_PROFILE_ROOT 'integrations.json'
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { return [pscustomobject]@{ skipped = $true } }
+    $config = Get-Content -LiteralPath $file -Raw -Encoding UTF8 | ConvertFrom-Json
+    if (-not $config.localProxyDirectory -or $env:CATHORIZON_LOCAL_PROXY_AUTOSTART -eq '0') {
+        return [pscustomobject]@{ skipped = $true }
+    }
+    $uri = [Uri]$config.localProxyHealthUrl
+    if ($uri.Scheme -ne 'http' -or $uri.Host -ne '127.0.0.1' -or $uri.AbsolutePath -ne '/health' -or $uri.UserInfo -or $uri.Query -or $uri.Fragment) {
+        throw 'O health check do proxy deve usar http://127.0.0.1:PORT/health.'
+    }
+    $reused = Get-LocalProxyHealth $uri
+    if (-not $reused) {
+        $directory = [IO.Path]::GetFullPath([string]$config.localProxyDirectory)
+        $launcher = Join-Path $directory 'launch-proxy.js'
+        foreach ($path in @($directory, $launcher, (Join-Path $directory 'start-proxy.ps1'), (Join-Path $directory 'proxy.mjs'))) {
+            if (-not (Test-Path -LiteralPath $path)) { throw 'Arquivos do proxy local configurado estão ausentes.' }
+            if (((Get-Item -LiteralPath $path -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Link recusado no proxy local configurado.' }
+        }
+        Start-LocalProxyLauncher $launcher $uri.Port
+        for ($attempt = 0; $attempt -lt 20; $attempt++) {
+            if (Get-LocalProxyHealth $uri) { break }
+            if ($attempt -eq 19) { throw 'O proxy local não confirmou health saudável após a inicialização.' }
+            Start-Sleep -Milliseconds 200
+        }
+    }
+    [pscustomobject]@{ skipped = $false; healthy = $true; reused = [bool]$reused; address = $uri.GetLeftPart([UriPartial]::Authority) }
+}
+
+function Invoke-WarpStartup {
+    $localProxy = Invoke-LocalProxyStartup
+    if ($env:CATHORIZON_WARP_AUTOSTART -eq '0') { return [pscustomobject]@{ skipped = $true; reason = 'autostart disabled'; local_proxy = $localProxy } }
+    $settings = $null
+    $settingsPath = Join-Path $env:CATHORIZON_PROFILE_ROOT 'data\opencode\larpcode-settings.json'
+    if (Test-Path -LiteralPath $settingsPath -PathType Leaf) {
+        $settings = Get-Content -LiteralPath $settingsPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    }
+    $tor = if ($env:LARPCODE_EGRESS) { $env:LARPCODE_EGRESS -eq 'tor' }
+        elseif ($env:LARPCODE_FORCE_TOR -in @('1','true')) { $true }
+        elseif ($env:LARPCODE_FORCE_TOR -in @('0','false')) { $false }
+        elseif ($settings.egress) { $settings.egress -eq 'tor' }
+        else { $settings.forceTor -eq $true }
+    if ($tor) { return [pscustomobject]@{ skipped = $true; reason = 'Tor selected'; local_proxy = $localProxy } }
+    $configured = $false
+    if ($env:CATHORIZON_NETWORK_CONFIG -and (Test-Path -LiteralPath $env:CATHORIZON_NETWORK_CONFIG -PathType Leaf)) {
+        $config = Get-Content -LiteralPath $env:CATHORIZON_NETWORK_CONFIG -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($config.connect_warp -ne $true) { return [pscustomobject]@{ skipped = $true; reason = 'optimized connection disabled'; local_proxy = $localProxy } }
+        $configured = $true
+    }
+    $installed = Get-WarpInstallation
+    if ($null -eq $installed) {
+        if ($configured) { throw 'WARP configurado, mas ausente. Execute o instalador com Conexão otimizada.' }
+        return [pscustomobject]@{ skipped = $true; reason = 'WARP not installed'; local_proxy = $localProxy }
+    }
+    $connection = Connect-Warp
+    $gui = Start-WarpGui $installed.cli
+    [pscustomobject]@{ skipped = $false; connection = $connection; gui = $gui; local_proxy = $localProxy }
+}
+
 try {
     switch ($env:CATHORIZON_NETWORK_OPERATION) {
         'setup-warp' { Invoke-WarpSetup ($env:CATHORIZON_INSTALL_WARP -eq '1') ($env:CATHORIZON_CONNECT_WARP -eq '1') | ConvertTo-Json -Depth 4 -Compress }
+        'startup-warp' { Invoke-WarpStartup | ConvertTo-Json -Depth 4 -Compress }
         default { throw 'Operação de rede inválida.' }
     }
 } catch {

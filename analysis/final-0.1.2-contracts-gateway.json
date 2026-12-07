@@ -1,0 +1,176 @@
+{
+  "engine_sha256": "2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb",
+  "plan_sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427",
+  "origin": "http://127.0.0.1:60797",
+  "profile": "analysis\\final-0.1.2-contracts-gateway\\profile",
+  "model_request": false,
+  "vpn_install_or_connect_requested": false,
+  "configuration_applies_only_to_smoke": true,
+  "checks": [
+    {
+      "contract": "authenticated-readiness-own-pid",
+      "passed": true
+    },
+    {
+      "contract": "anonymous-api-rejected",
+      "passed": true
+    },
+    {
+      "contract": "compiled-html-and-entry-modules",
+      "passed": true,
+      "assets": [
+        {
+          "path": "/_assets/index-DQ8o4doe.js",
+          "size": 1407835,
+          "sha256": "dd4c6e3d2687359272e557d1d7f41c15f5ced272063a9523105c5ccc7b6862ad"
+        }
+      ]
+    },
+    {
+      "contract": "original-jsonc-providers-in-compiled-engine",
+      "passed": true
+    },
+    {
+      "contract": "autojb-local-generation-api-persistence-and-validation",
+      "passed": true,
+      "model_inference": false
+    },
+    {
+      "contract": "public-marketplace-search-and-complete-prompt-without-key",
+      "passed": true,
+      "prompt_length": 3714
+    },
+    {
+      "contract": "pairing-cookie-authorizes-session",
+      "passed": true
+    }
+  ],
+  "success": true,
+  "version": "0.1.2",
+  "opencode_import": {
+    "source_sha256": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+    "original_unchanged": true,
+    "providers": [
+      "agentrouter",
+      "agentrouter-gemini",
+      "freegg",
+      "xingchi"
+    ],
+    "models": [
+      {
+        "providerID": "xingchi",
+        "modelID": "gpt-6.1-sol"
+      },
+      {
+        "providerID": "freegg",
+        "modelID": "gpt-6.1-sol"
+      },
+      {
+        "providerID": "agentrouter",
+        "modelID": "gpt-6.2-sol"
+      },
+      {
+        "providerID": "agentrouter",
+        "modelID": "deepseek-v4.1-flash"
+      },
+      {
+        "providerID": "agentrouter-gemini",
+        "modelID": "gemini-4-carbon"
+      },
+      {
+        "providerID": "agentrouter-gemini",
+        "modelID": "gemini-4-neon"
+      }
+    ],
+    "profile_isolated": true
+  },
+  "cleanup": {
+    "tree_termination_confirmed": true
+  },
+  "owned_process_stopped": true,
+  "original_jsonc_preserved": true,
+  "product_version": "0.1.2",
+  "engine_path": "source/.cathorizon-build/20261206-205141-6a5793/cli/cli-windows-x64/bin/opencode.exe",
+  "result_source": "analysis/final-0.1.2-contracts-gateway/result.json",
+  "source_result_sha256": "5d182962858cd02ce95b324298a83fac544c5737e8d5c9f662ad8c5b46ad4d50",
+  "execution": {
+    "kind": "contracts",
+    "helper_invocations": 1,
+    "helper_exit_code": 0,
+    "result_file_created": true,
+    "started_at_utc": "2026-12-06T23:54:49.688460+00:00",
+    "finished_at_utc": "2026-12-06T23:54:59.250957+00:00",
+    "elapsed_seconds": 9.56,
+    "engine_sha256": "2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb",
+    "credential_source": "Process",
+    "user_credential_values_read_or_modified": false,
+    "helpers_and_plan_hashes_before": {
+      "tools/check_provider_sessions.py": "89af587faa4e399d9cdb7ef997c78b030e38f7469faf13264abe44a69ee12d94",
+      "tools/smoke_engine.py": "480a463a944203f83093ce695405cedec30e513cec1824a77c641a6bb9b0b02c",
+      "analysis/v5-smoke-execution-plan.json": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427"
+    },
+    "original_config_sha256_before": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+    "helper_stdout_and_stderr_not_republished": true,
+    "source": "analysis/final-0.1.2-contracts-gateway/result.json",
+    "model_inference_requested": false,
+    "success": true,
+    "contracts": [
+      {
+        "contract": "authenticated-readiness-own-pid",
+        "passed": true
+      },
+      {
+        "contract": "anonymous-api-rejected",
+        "passed": true
+      },
+      {
+        "contract": "compiled-html-and-entry-modules",
+        "passed": true
+      },
+      {
+        "contract": "original-jsonc-providers-in-compiled-engine",
+        "passed": true
+      },
+      {
+        "contract": "autojb-local-generation-api-persistence-and-validation",
+        "passed": true
+      },
+      {
+        "contract": "public-marketplace-search-and-complete-prompt-without-key",
+        "passed": true
+      },
+      {
+        "contract": "pairing-cookie-authorizes-session",
+        "passed": true
+      }
+    ],
+    "engine_sha256_after": "2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb",
+    "original_jsonc_preserved": true,
+    "helpers_and_plan_preserved": true
+  },
+  "summary_generated_at_utc": "2026-12-06T23:56:06.861092+00:00",
+  "real_status": "all_seven_contracts_passed",
+  "validation": {
+    "contracts_total": 7,
+    "passed": 7,
+    "failed": 0,
+    "helper_invocations": 1,
+    "model_inference_requested": false,
+    "owned_process_stopped": true,
+    "public_marketplace_gets_requested": true
+  },
+  "limits": [
+    "AutoJB foi validado como gera??o local de template, com persist?ncia e prefer?ncia apenas no perfil descart?vel. Isso n?o ? infer?ncia remota.",
+    "Marketplace foi consultado por GET p?blico sem chave para busca e leitura; nenhum conte?do do perfil foi publicado neste resumo.",
+    "A importa??o JSONC foi verificada em leitura, com os quatro provedores e seis modelos configurados; somente os tr?s CHATs do resumo separado fizeram infer?ncia.",
+    "O plano preserva GAMBIARRA_GATEWAY_ENABLED=0. Os sete contratos n?o validam bind, chave ou infer?ncia do gateway pr?prio.",
+    "Esta execu??o n?o instalou setup, n?o abriu GUI nativa e n?o repetiu outra fixture AutoJB."
+  ],
+  "sanitization": {
+    "credential_values_or_credential_hashes_included": false,
+    "absolute_external_paths_included": false,
+    "private_logs_checked_for_process_credentials": 4,
+    "additional_log_redactions": 0,
+    "raw_model_output_included_only_when_exact_ok": true
+  }
+}

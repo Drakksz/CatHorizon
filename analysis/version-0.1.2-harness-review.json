@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "target_version": "0.1.2",
+  "status": "code_checks_passed_runtime_not_run",
+  "scope": "Versão padrão da verificação instalada e captura estável da etapa inicial do instalador. Edições limitadas aos dois helpers autorizados e a este relatório.",
+  "files_changed": [
+    {
+      "path": "tools/check_installed_app.py",
+      "sha256_before": "f701c843a1a12e7e8d9e6f9a3fdc1d4c5cf403e31a15e25f27987112f5c8ea02",
+      "sha256_after": "998090993efe1d4b5a42ebdc758f1161b7dbe39f23796ffaf68090f19c827586",
+      "change": "O padrão de --version lê ROOT/source/VERSION em UTF-8 e remove espaços externos. A versão fixa 0.1.1 foi retirada somente desse argumento. Um --version explícito conserva precedência.",
+      "line": 29
+    },
+    {
+      "path": "tools/install_real_test.py",
+      "sha256_before": "327e3b15ad95c6e5919ef1a33e77f87289bf963a88b04820fe155d21f5dd48c3",
+      "sha256_after": "ffdf8e035296efc253dcc340eb05d03e624f9be9f8afcc036af4945289f4986d",
+      "change": "Antes de before-install.png e do clique em Instalar, aguarda #mainHead.innerText igual a Instalar., com timeout de 10000 ms. Registra options.heading e exige o título esperado. O default de versão deste helper já vinha de source/VERSION.",
+      "wait_line": 79,
+      "heading_record_line": 80,
+      "capture_line": 82,
+      "install_click_line": 85
+    }
+  ],
+  "version_source": {
+    "path": "source/VERSION",
+    "observed_before_coordination_update": "0.1.1",
+    "observed_at_validation": "0.1.2",
+    "edited_by_this_agent": false,
+    "default_expression": "(ROOT / 'source/VERSION').read_text(encoding='utf-8').strip()",
+    "explicit_version_argument_preserved": true,
+    "historical_fixture_versions_changed": false
+  },
+  "findings": [],
+  "resolved_harness_findings": [
+    {
+      "id": "HARNESS-012-001",
+      "status": "fixed_and_code_checked",
+      "problem": "check_installed_app.py mantinha 0.1.1 como padrão mesmo após mudança da versão de entrega.",
+      "resolution": "Derivar o padrão da mesma fonte source/VERSION já usada pelo helper de instalação.",
+      "verification": "A expressão real do argumento foi extraída com AST e avaliada com uma fonte em memória contendo 0.1.2. O padrão resultou em 0.1.2 e --version 0.1.1 explícito continuou válido. A fonte real já continha 0.1.2 na validação final."
+    },
+    {
+      "id": "HARNESS-012-002",
+      "status": "fixed_and_code_checked_runtime_pending",
+      "related_visual_finding": "VISUAL-001",
+      "problem": "before-install.png podia ser capturado durante a animação de caracteres do cabeçalho.",
+      "animation_evidence": {
+        "path": "native/installer/ui/index.html",
+        "scramble_function_line": 439,
+        "target_call_line": 448,
+        "target_text": "Instalar.",
+        "interval_ms": 26,
+        "steps": 14,
+        "nominal_duration_ms": 364,
+        "final_step_clears_interval_and_sets_exact_target": true,
+        "note": "364 ms é a duração nominal. O helper espera o estado do DOM para não depender da precisão dos timers."
+      },
+      "resolution": "Esperar o cabeçalho final, registrar seu texto e só então capturar e continuar para o clique real.",
+      "wait_condition": "document.getElementById(\"mainHead\")?.innerText === \"Instalar.\"",
+      "timeout_ms": 10000,
+      "consent_sequence": "Verificar versão, destino e opções; esperar e conferir o título final; capturar before-install.png; clicar em Instalar.",
+      "animation_preserved": true,
+      "historical_visual_report_overwritten": false,
+      "new_0_1_2_png_captured": false,
+      "limit": "A causa da captura antiga está apoiada no código da animação e na posição anterior do screenshot. A revisão visual histórica permanece intacta até a nova captura da versão 0.1.2."
+    }
+  ],
+  "code_checks": {
+    "passed": true,
+    "command_kind": "python -B com leitura, compile() e verificações AST em memória; sem importação dos helpers.",
+    "compile_method": "compile(path.read_bytes(), str(path), 'exec', dont_inherit=True)",
+    "compile_passed": [
+      "tools/check_installed_app.py",
+      "tools/install_real_test.py"
+    ],
+    "pycache_written": false,
+    "helper_modules_imported": false,
+    "version_default_code_checks": {
+      "both_helpers_use_source_VERSION": true,
+      "in_memory_source_value": "0.1.2\n",
+      "default_value": "0.1.2",
+      "explicit_historical_override": "0.1.1",
+      "explicit_historical_override_preserved": true
+    },
+    "capture_order_code_check": {
+      "wait_line": 79,
+      "heading_record_line": 80,
+      "capture_line": 82,
+      "install_click_line": 85,
+      "order_verified": true,
+      "timeout_ms": 10000
+    }
+  },
+  "preservation": {
+    "product_ui_backend_manifest_edited": false,
+    "permissions_or_execution_flags_changed": false,
+    "installation_execute_gate_changed": false,
+    "new_consent_or_permission_requested": false,
+    "check_provider_editor_edited": false,
+    "check_provider_editor_sha256_unchanged": "833b5f7f6200391e89b3d816fd91bd96ef8d68a5008c5fd3f1a3805d02d265b2",
+    "installer_ui_sha256_unchanged": "7690b7b779fed5f52e263a15dde371b5ef1810a132410b36974c2f3529c45240",
+    "historical_visual_report_sha256_unchanged": "149b72985d19efad4a0681797f055f801b68bf975d50e0047ba8ae81e690c90d",
+    "historical_reports_edited": false,
+    "original_pngs_edited": false
+  },
+  "execution_limits": {
+    "gui_launched": false,
+    "installed_app_launched": false,
+    "installer_launched": false,
+    "model_calls": 0,
+    "build_started": false,
+    "cargo_started": false,
+    "test_suites_run": false
+  },
+  "limitations": [
+    "As alterações foram verificadas por compilação Python e inspeção do fluxo; nenhuma instalação, aplicação instalada ou GUI foi executada nesta fase.",
+    "O próximo job autorizado de instalação deve produzir a nova captura de 0.1.2 para confirmar visualmente o título estabilizado."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "version": "0.1.2",
+  "success": true,
+  "build_revision": "20261206-211549-0e54ea",
+  "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+  "inventory_inputs_verified": 3008,
+  "required_input_files": 3013,
+  "mismatches": []
+}

@@ -1,0 +1,47 @@
+{
+  "success": true,
+  "release": "0.1.2",
+  "profile_isolated": true,
+  "remote_model_called": false,
+  "scripted_api_fixture": true,
+  "host_sha256": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+  "engine_sha256": "2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb",
+  "checks": {
+    "six_key_updates_and_model_calls": true,
+    "original_jsonc_preserved": true,
+    "local_comment_preserved": true,
+    "no_javascript_errors": true,
+    "local_api_received_six_updates": true
+  },
+  "checks_passed": 5,
+  "providers": [
+    {"provider": "xingchi", "round": 1, "new_key_used": true, "edited_model_used": true, "protocol": "@opencode/ai/providers/openai/responses", "http": 200},
+    {"provider": "xingchi", "round": 2, "new_key_used": true, "edited_model_used": true, "protocol": "@opencode/ai/providers/openai/responses", "http": 200},
+    {"provider": "freegg", "round": 1, "new_key_used": true, "edited_model_used": true, "protocol": "@opencode/ai/providers/openai/responses", "http": 200},
+    {"provider": "freegg", "round": 2, "new_key_used": true, "edited_model_used": true, "protocol": "@opencode/ai/providers/openai/responses", "http": 200},
+    {"provider": "agentrouter", "round": 1, "new_key_used": true, "edited_model_used": true, "protocol": "@opencode/ai/providers/openai-compatible", "http": 200},
+    {"provider": "agentrouter", "round": 2, "new_key_used": true, "edited_model_used": true, "protocol": "@opencode/ai/providers/openai-compatible", "http": 200}
+  ],
+  "stage": "agentrouter-generate-2",
+  "page_errors": [],
+  "cleanup": {
+    "scope": "private Job Object containing only the created installer and its descendants",
+    "wm_close_sent": true,
+    "forced_owned_job": true,
+    "root_exit_code": 1,
+    "root_stopped": true
+  },
+  "evidence": {
+    "result": "analysis/final-0.1.2-editor-gateway/result.json",
+    "result_sha256": "24abac2c3b68c35c5270dfca531432f1dd2f58d7828c427507ac3fa79d4857da",
+    "screenshots": [
+      "analysis/final-0.1.2-editor-gateway/xingchi-editor.png",
+      "analysis/final-0.1.2-editor-gateway/xingchi-settings.png",
+      "analysis/final-0.1.2-editor-gateway/freegg-editor.png",
+      "analysis/final-0.1.2-editor-gateway/freegg-settings.png",
+      "analysis/final-0.1.2-editor-gateway/agentrouter-editor.png",
+      "analysis/final-0.1.2-editor-gateway/agentrouter-settings.png"
+    ]
+  },
+  "scope": "Native provider editor with six key/model changes and local fixture generation. Existing editor helper unchanged; no remote model calls or real credentials."
+}

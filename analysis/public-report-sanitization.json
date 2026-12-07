@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "shared_export_function": "tools/make_source_archive.py:public_report_content",
+  "consumers": ["tools/prepare_github.py", "tools/make_source_archive.py"],
+  "archive_regression_tests_passed": 17,
+  "additional_path_anonymization_test_passed": true,
+  "additional_test": "tools.test_delivery.SourceArchiveTests.test_relatorios_publicos_anonimizam_caminhos_inclusive_json_aninhado",
+  "public_reports_checked": 146,
+  "reports_with_anonymized_paths": 53,
+  "remaining_current_home_paths": 0,
+  "all_exports_idempotent": true,
+  "original_local_reports_modified": false,
+  "nested_json_strings_verified": true,
+  "exported_size_and_sha256_verified": true,
+  "limitation": "The report count describes the files present during this check; final publication performs another scan. Path anonymization does not replace credential scanning."
+}

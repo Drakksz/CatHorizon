@@ -171,6 +171,40 @@ describe("provider error classification", () => {
     ).toEqual(["ContentPolicy", "ContentPolicy"])
   })
 
+  test("classifies AgentRouter content-blocked messages without retrying", () => {
+    for (const message of ["content-blocked", "content-blocked (request id: fixture-request)"]) {
+      const failure = classifyProviderFailure({ message, status: 400 })
+      const error = new AIError({ reason: failure })
+
+      expect(failure._tag).toBe("ContentPolicy")
+      expect(error.isRetryable).toBe(false)
+      expect(isRetryable(error)).toBe(false)
+    }
+  })
+
+  test("classifies AgentRouter content-blocked codes without retrying", () => {
+    for (const code of ["content-blocked", "CONTENT-BLOCKED"]) {
+      const message = "Request rejected"
+      const failure = classifyProviderFailure({
+        message,
+        status: 400,
+        rawBody: JSON.stringify({ error: { code, type: "invalid_request_error", message } }),
+      })
+      const error = new AIError({ reason: failure })
+
+      expect(failure._tag).toBe("ContentPolicy")
+      expect(error.isRetryable).toBe(false)
+      expect(isRetryable(error)).toBe(false)
+    }
+  })
+
+  test("keeps content-blocked text on server errors retryable without a policy code", () => {
+    const failure = classifyProviderFailure({ message: "content-blocked", status: 503 })
+
+    expect(failure._tag).toBe("ProviderInternal")
+    expect(isRetryable(new AIError({ reason: failure }))).toBe(true)
+  })
+
   test("classifies OpenRouter typed policy errors across its API skins", () => {
     const chat = {
       id: "gen-abc123",

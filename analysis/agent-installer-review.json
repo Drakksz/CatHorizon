@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "review": "installer-version-and-0.1.1-contracts",
+  "product_version": "0.1.1",
+  "status": "passed_static_review_runtime_revalidation_pending",
+  "sanitized": true,
+  "summary": "Nenhuma regressão confirmada nos contratos examinados. As 16 verificações estáticas executadas passaram. O setup final recompilado ainda deve receber sua própria validação.",
+  "authorization": {
+    "product_review": "somente leitura",
+    "permitted_writes": [
+      "AGENTS.md",
+      "analysis/agent-installer-review.json"
+    ],
+    "subagents_created": 0,
+    "build_executed": false,
+    "cargo_executed": false,
+    "installation_executed": false,
+    "publication_executed": false,
+    "cleanup_executed": false,
+    "ai_memory_pages_written": false
+  },
+  "findings": [],
+  "checks": [
+    {
+      "contract": "visible-installer-version",
+      "status": "passed_static",
+      "evidence": [
+        {"path": "native/installer/ui/index.html", "line": 6},
+        {"path": "native/installer/ui/index.html", "line": 232},
+        {"path": "native/installer/src/protocol.rs", "line": 45},
+        {"path": "native/installer/build.rs", "line": 145}
+      ],
+      "result": "Existem exatamente dois tokens %PACKAGE_VERSION%, no title e na marca. render_html substitui ambos com escape_html. O build define CATHORIZON_PACKAGE_VERSION a partir do manifesto do payload validado; a biblioteca sem bundled usa CARGO_PKG_VERSION como fallback."
+    },
+    {
+      "contract": "version-metadata",
+      "status": "passed_static",
+      "evidence": [
+        {"path": "source/VERSION", "line": 1},
+        {"path": "native/installer/Cargo.toml", "line": 3},
+        {"path": "native/desktop/Cargo.toml", "line": 3},
+        {"path": "native/installer/build.rs", "line": 11},
+        {"path": "native/installer/build.rs", "line": 172},
+        {"path": "native/installer/src/windows/mod.rs", "line": 767},
+        {"path": "source/packages/core/src/app.ts", "line": 27}
+      ],
+      "result": "source/VERSION e os dois manifests Cargo declaram 0.1.1. FileVersion/ProductVersion e DisplayVersion usam manifest.version; os componentes numéricos de VERSIONINFO resultam em 0,1,1,0. O wire version 2.3.0 é separado da versão de produto. Os recursos PE compilados não foram inspecionados nesta revisão."
+    },
+    {
+      "contract": "html-path-and-ipc",
+      "status": "passed_static",
+      "evidence": [
+        {"path": "native/installer/src/protocol.rs", "line": 37},
+        {"path": "native/installer/ui/index.html", "line": 308},
+        {"path": "native/installer/ui/index.html", "line": 470},
+        {"path": "native/installer/src/tests/mod.rs", "line": 321}
+      ],
+      "result": "O inicializador de destino aparece uma vez; existem três tokens de destino. O caminho no script passa por serialização JSON e escaping de <, > e &; os tokens HTML recebem escape_html. Os sete campos enviados por startInstall coincidem com InstallRequest. Callbacks escrevem mensagens e destinos com textContent/title. Testes Rust existentes foram lidos, sem nova execução."
+    },
+    {
+      "contract": "real-installer-validation-harness",
+      "status": "passed_static",
+      "evidence": [
+        {"path": "tools/install_real_test.py", "line": 52},
+        {"path": "tools/install_real_test.py", "line": 73},
+        {"path": "tools/install_real_test.py", "line": 115},
+        {"path": "tools/install_real_test.py", "line": 139},
+        {"path": "tools/install_real_test.py", "line": 150}
+      ],
+      "result": "AST Python válido. O harness confere title e .tb-brand span contra --version, com padrão source/VERSION; mantém hash do setup e clique real, valida arquivos/registro/PATH/atalhos e compara bytes das preferências na instalação e reinstalação. O harness não foi executado."
+    },
+    {
+      "contract": "direct-host-warp-startup",
+      "status": "passed_static",
+      "evidence": [
+        {"path": "native/desktop/src/desktop.rs", "line": 109},
+        {"path": "native/desktop/src/network.rs", "line": 12},
+        {"path": "native/desktop/src/network.rs", "line": 44},
+        {"path": "native/desktop/src/network.rs", "line": 66},
+        {"path": "native/installer/src/windows/network.ps1", "line": 6},
+        {"path": "native/installer/src/windows/network.ps1", "line": 114},
+        {"path": "native/installer/src/windows/network.ps1", "line": 344}
+      ],
+      "result": "O host chama network::prepare antes de Sidecar::spawn. Usa o mesmo script do instalador, informa perfil/configuração e exige sucesso de processo mais skipped explícito ou conexão/proxy/GUI confirmados. O script conserva Authenticode, UAC por RunAs, seleção Tor/opt-out e reutilização do proxy saudável. Conexão e elevação não foram repetidas nesta revisão."
+    },
+    {
+      "contract": "original-jsonc-read-only-import",
+      "status": "passed_static",
+      "evidence": [
+        {"path": "source/packages/util/src/cathorizon-config.ts", "line": 5},
+        {"path": "source/packages/cli/src/index.ts", "line": 8},
+        {"path": "source/packages/cli/src/server-process.ts", "line": 160},
+        {"path": "source/packages/core/src/config.ts", "line": 173},
+        {"path": "source/packages/core/src/config.ts", "line": 469},
+        {"path": "source/packages/core/src/config/variable.ts", "line": 42},
+        {"path": "native/desktop/src/sidecar.rs", "line": 75},
+        {"path": "source/packages/util/test/cathorizon-config.test.ts", "line": 21}
+      ],
+      "result": "O helper respeita opt-out e configuração explícita, seleciona fonte absoluta JSON/JSONC existente e não contém chamadas de escrita de filesystem. A CLI passa OPENCODE_CONFIG ao loader canônico, que conserva o caminho de origem para referências relativas. Config.update escreve no global CatHorizon; o host isola os diretórios XDG. Testes existentes de preservação foram lidos, sem tocar o JSONC ou o perfil real."
+    },
+    {
+      "contract": "import-adaptation-provenance",
+      "status": "passed_static",
+      "evidence": [
+        {"path": "source/packages/v5-recovery/integration.json", "line": 4747},
+        {"path": "source/packages/v5-recovery/provenance.json", "line": 3}
+      ],
+      "result": "O SHA-256 atual de cathorizon-config.ts coincide com a adaptação inventariada: f1de27f19ac7292c271480290f1d193b4729e777563e00243b9fe263278507e2. A procedência distingue productVersion 0.1.1 de upstreamVersion 5.0.0. A revisão não afirma auditoria integral de todos os módulos ou assets."
+    }
+  ],
+  "executed_static_verification": {
+    "method": "Python -B com leituras de fonte, ast.parse, tomllib, comparação de campos e SHA-256; sem importar os harnesses nem executar produto",
+    "passed": 16,
+    "failed": [],
+    "checks": [
+      "python_script_ast_valid",
+      "html_package_version_tokens_exactly_two",
+      "html_title_uses_package_version",
+      "html_brand_uses_package_version",
+      "html_install_dir_tokens_exactly_three",
+      "initializer_exactly_once",
+      "ipc_ui_and_rust_fields_match",
+      "rust_package_versions_match_source_version",
+      "cathorizon_config_integration_sha256_matches",
+      "config_helper_has_no_filesystem_write_calls",
+      "real_install_checks_title_and_brand",
+      "real_install_version_option_exists",
+      "build_has_version_token_contract",
+      "build_sets_package_version_from_validated_manifest",
+      "versioninfo_uses_manifest_version",
+      "wire_version_is_separate"
+    ]
+  },
+  "source_fingerprints": [
+    {"path": "native/installer/ui/index.html", "sha256": "7690b7b779fed5f52e263a15dde371b5ef1810a132410b36974c2f3529c45240"},
+    {"path": "native/installer/src/protocol.rs", "sha256": "e719e580618ae99696cc6e36d86fef1ff5ce2bca6cd8ea5ec20ee927f6aca25c"},
+    {"path": "native/installer/build.rs", "sha256": "612d8ca59083969facaef698ff3102473d75be65d67e7c7fe0af6082246e8c99"},
+    {"path": "native/desktop/src/network.rs", "sha256": "fd0e6b0c87e8cae859b84e55b97fe5858f185949c0aaf461de1c8a9ee2a507df"},
+    {"path": "source/packages/util/src/cathorizon-config.ts", "sha256": "f1de27f19ac7292c271480290f1d193b4729e777563e00243b9fe263278507e2"},
+    {"path": "tools/install_real_test.py", "sha256": "327e3b15ad95c6e5919ef1a33e77f87289bf963a88b04820fe155d21f5dd48c3"}
+  ],
+  "prior_evidence_read": [
+    {
+      "path": "analysis/final-0.1.1-installer-checks.json",
+      "recorded_version": "0.1.1",
+      "recorded_rust_tests_passed": 11,
+      "recorded_clippy_all_targets_passed": true,
+      "recorded_setup_sha256": "757ef9471fc254a47f0418f04c83cda9c78640be44b9896449438abc6646ac38",
+      "rerun_by_reviewer": false,
+      "limit": "Relatório anterior consultado; não é comprovação do setup que o coordenador ainda reconstruirá."
+    },
+    {
+      "path": "analysis/final-0.1.1-app-04/result.json",
+      "recorded_status": "passed",
+      "recorded_checks": [
+        "display_version",
+        "autojb_file_preserved",
+        "warp_connected_and_gui_started",
+        "original_jsonc_providers_available",
+        "configured_local_proxy_healthy",
+        "public_marketplace_browse_preview_install",
+        "about_original_text_without_discord",
+        "original_jsonc_file_preserved"
+      ],
+      "recorded_model_request": false,
+      "recorded_about_text": "Aqui é o Brasil caralho",
+      "rerun_by_reviewer": false,
+      "limit": "Evidência GUI anterior; não demonstra inferência nem a instalação do novo setup. Dados privados e conteúdo de perfis não foram reproduzidos neste relatório."
+    }
+  ],
+  "additional_authorized_change": {
+    "path": "AGENTS.md",
+    "result": "Guia raiz ampliado com coordenador e cinco auxiliares obrigatórios, divisão de responsabilidades, ausência de subdelegação recursiva, preservação de requisitos, protocolos de produto/provedores/rede, validação, publicação e limpeza por manifestos.",
+    "github_snapshot_edited": false,
+    "snapshot_refresh_owner": "coordenador",
+    "verification": {
+      "guide_lines": 296,
+      "markdown_code_fences_balanced": true,
+      "referenced_command_files_exist": true,
+      "review_json_valid": true,
+      "review_source_fingerprints_unchanged": true,
+      "review_evidence_references_checked": 37
+    }
+  },
+  "remaining_validation": [
+    "Reconstruir o setup após concluir o motor, sob responsabilidade do coordenador.",
+    "Conferir hashes e metadados do artefato final; validar title e marca 0.1.1 no instalador WebView2 real.",
+    "Validar instalação e reinstalação do setup final e preservação das preferências; atualizar evidências com os hashes finais.",
+    "O coordenador deve atualizar o snapshot github após receber o AGENTS.md raiz, revisar o conteúdo publicável e concluir a publicação solicitada."
+  ],
+  "limitations": [
+    "Revisão direcionada dos arquivos e consumidores citados, sem base Git disponível na raiz para comparação de diff.",
+    "Nenhum cargo, build, instalação, teste GUI, chamada de modelo, refresh de snapshot, publicação ou limpeza foi executado pelo revisor.",
+    "A ausência de achados estáticos não demonstra paridade completa do produto nem disponibilidade dos provedores upstream."
+  ]
+}

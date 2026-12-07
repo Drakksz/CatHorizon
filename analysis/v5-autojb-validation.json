@@ -35,7 +35,7 @@
     "counted_as_autojb_tests": false
   },
   "bun": {
-    "path": "C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+    "path": "${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
     "version": "1.4.4",
     "sha256": "cb1d8e6564e655e49d30cead359750a1cbbd12f42651caa4b62244d7bd93c244"
   },
@@ -1982,7 +1982,7 @@
       "finished": "2026-12-06T17:01:10.352344+00:00",
       "elapsed_seconds": 1.691,
       "command_argv": [
-        "C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+        "${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
         "test",
         "--no-env-file",
         "--no-install",
@@ -1998,9 +1998,9 @@
         "fail": 0,
         "skip": null
       },
-      "stdout_path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\hooks-stdout.log",
+      "stdout_path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\hooks-stdout.log",
       "stdout_sha256": "5f4c5b3c550b62baa9929590be97746e5075c2b7f01c1792e8dfa5ef3b223e35",
-      "stderr_path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\hooks-stderr.log",
+      "stderr_path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\hooks-stderr.log",
       "stderr_sha256": "4118cb6f9e88390793af2c2a14d3d296949f52532ad489c9b3fbe60843f3189b",
       "observations": {
         "phase": "hooks",
@@ -3468,7 +3468,7 @@
       "finished": "2026-12-06T17:01:10.881124+00:00",
       "elapsed_seconds": 0.529,
       "command_argv": [
-        "C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+        "${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
         "test",
         "--no-env-file",
         "--no-install",
@@ -3484,9 +3484,9 @@
         "fail": 0,
         "skip": null
       },
-      "stdout_path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\reload-stdout.log",
+      "stdout_path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\reload-stdout.log",
       "stdout_sha256": "f3aec6c85c0c079aba2762438abd0a14f6317ac5bc50e72953751873cf7a4205",
-      "stderr_path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\reload-stderr.log",
+      "stderr_path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\reload-stderr.log",
       "stderr_sha256": "3c8394298674b3150a56da05432f87bba6763873ae0f576e8150caf87071911d",
       "observations": {
         "phase": "reload",
@@ -4605,22 +4605,22 @@
     "SYSTEMDRIVE": "C:",
     "SYSTEMROOT": "C:\\Windows",
     "WINDIR": "C:\\Windows",
-    "HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home",
-    "USERPROFILE": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home",
-    "OPENCODE_TEST_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home",
-    "APPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\AppData\\Roaming",
-    "LOCALAPPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\AppData\\Local",
-    "XDG_CONFIG_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\.config",
-    "XDG_DATA_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\.local\\share",
-    "XDG_CACHE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\.cache",
-    "XDG_STATE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\.local\\state",
-    "OPENCODE_CONFIG_DIR": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\.config\\opencode",
-    "TMPDIR": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\tmp",
-    "TEMP": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\tmp",
-    "TMP": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\tmp",
-    "BUN_RUNTIME_TRANSPILER_CACHE_PATH": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\transpiler",
-    "BUN_INSTALL_CACHE_DIR": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\install-cache",
-    "AUTOJB_VALIDATION_ROOT": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2",
+    "HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home",
+    "USERPROFILE": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home",
+    "OPENCODE_TEST_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home",
+    "APPDATA": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\AppData\\Roaming",
+    "LOCALAPPDATA": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\AppData\\Local",
+    "XDG_CONFIG_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\.config",
+    "XDG_DATA_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\.local\\share",
+    "XDG_CACHE_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\.cache",
+    "XDG_STATE_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\.local\\state",
+    "OPENCODE_CONFIG_DIR": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\home\\.config\\opencode",
+    "TMPDIR": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\tmp",
+    "TEMP": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\tmp",
+    "TMP": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\tmp",
+    "BUN_RUNTIME_TRANSPILER_CACHE_PATH": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\transpiler",
+    "BUN_INSTALL_CACHE_DIR": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\install-cache",
+    "AUTOJB_VALIDATION_ROOT": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2",
     "OPENCODE_DB": ":memory:",
     "CI": "1",
     "DO_NOT_TRACK": "1",
@@ -4642,13 +4642,13 @@
     "test_autojb_v5.report.py": "f5203044cbcc31262703e83eb30bae2983fc793cf7f58ca5a2110f25945f0b5f"
   },
   "raw_evidence": {
-    "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\evidence.json",
+    "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-xtmu1ph2\\evidence.json",
     "sha256": "113850404f35de9f53e291724806557015d540d3df72459d346a52511810161c",
     "retention_note": "Temporário local; este JSON incorpora casos, hashes dos módulos e observações necessários à revisão mesmo se o temporário for removido."
   },
   "earlier_harness_attempts": [
     {
-      "evidence": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-bjuzvq6l\\evidence.json",
+      "evidence": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-bjuzvq6l\\evidence.json",
       "sha256": "d3ef4d0b6178dc4b4023b61df1b89426dfc6cb20238567c403e7b89834ee7c88",
       "status": "failed_or_incomplete",
       "summary": {
@@ -4660,7 +4660,7 @@
       "explanation": "Erro de inicialização do novo harness: callback Bun onLoad abrangente retornava undefined. Nenhum teste de módulo foi concluído. Corrigido somente no novo preload."
     },
     {
-      "evidence": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-2qjxr776\\evidence.json",
+      "evidence": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\v5-autojb-hooks-2qjxr776\\evidence.json",
       "sha256": "ca2d4610b79e4c9961fff62823e507a8d70306bf17b3d252e70a7a2f450b9665",
       "status": "failed_or_incomplete",
       "summary": {

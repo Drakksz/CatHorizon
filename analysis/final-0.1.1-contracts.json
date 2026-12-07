@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "success": true,
+  "sanitized": true,
+  "version": "0.1.1",
+  "runtime_executed": true,
+  "helper_exit_code": 0,
+  "engine": "source/.cathorizon-build/20261206-200956-2f31ca/cli/cli-windows-x64/bin/opencode.exe",
+  "engine_sha256": "508f7bcf4a280b5ac44e76b570173622b5662b85a4f4c20774189ae457699fea",
+  "plan": "analysis/v5-smoke-execution-plan.json",
+  "plan_sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427",
+  "source_result": "analysis/final-0.1.1-contracts-editor/result.json",
+  "source_result_sha256": "f29abf18ce5ae01861b41050b7d40bd3a5e582a9ab5d3b2862f7196af1ee1c04",
+  "checks_passed": 7,
+  "checks_failed": 0,
+  "checks": [
+    {"contract": "authenticated-readiness-own-pid", "passed": true},
+    {"contract": "anonymous-api-rejected", "passed": true},
+    {
+      "contract": "compiled-html-and-entry-modules",
+      "passed": true,
+      "assets": [
+        {
+          "path": "/_assets/index-DQ8o4doe.js",
+          "size": 1407835,
+          "sha256": "3df0dcd10bf75c36a73ef3c14405c3e401a4c8d5c54c43c50b9428d0fcbed392"
+        }
+      ]
+    },
+    {"contract": "original-jsonc-providers-in-compiled-engine", "passed": true},
+    {"contract": "autojb-local-generation-api-persistence-and-validation", "passed": true, "model_inference": false},
+    {"contract": "public-marketplace-search-and-complete-prompt-without-key", "passed": true, "prompt_length": 3714},
+    {"contract": "pairing-cookie-authorizes-session", "passed": true}
+  ],
+  "opencode_import": {
+    "providers": ["agentrouter", "agentrouter-gemini", "freegg", "xingchi"],
+    "available_imported_models": 6,
+    "profile_isolated": true,
+    "original_unchanged": true
+  },
+  "original_jsonc_preserved": true,
+  "original_jsonc_sha256_before": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+  "original_jsonc_sha256_after": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+  "marketplace": {
+    "public_without_key": true,
+    "search_and_prompt_read": true,
+    "request_method": "GET",
+    "prompt_content_copied_to_summary": false,
+    "model_inference": false
+  },
+  "model_request": false,
+  "remote_inference": false,
+  "vpn_install_or_connect_requested": false,
+  "configuration_applies_only_to_smoke": true,
+  "cleanup": {
+    "owned_process_stopped": true,
+    "tree_termination_confirmed": true,
+    "scope": "Somente o processo criado pelo helper e sua árvore."
+  },
+  "limits": [
+    "O teste comprova os sete contratos registrados no motor identificado pelo SHA-256; não comprova inferência remota nem o fluxo GUI do editor.",
+    "A geração Auto JB exercitada usa templates locais no perfil isolado. O Marketplace foi consultado por GET público sem chave.",
+    "O teste não valida o setup em construção pelo coordenador. Nenhum arquivo de produto, manifesto, interface ou helper foi editado nesta execução.",
+    "Caminhos privados, credenciais, cookies, conteúdo de perfis e texto do prompt baixado não foram copiados para este resumo."
+  ]
+}

@@ -148,6 +148,7 @@ fn main() {
     let html = fs::read_to_string("ui/index.html").expect("HTML fiel ausente");
     for token in [
         "%INSTALL_DIR%",
+        "%PACKAGE_VERSION%",
         "install_warp",
         "connect_warp",
         "enable_tor_auto",

@@ -106,6 +106,11 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
     let worker = thread::spawn(move || {
         let start = (|| -> Result<Sidecar> {
             let engine = crate::manifest::locate(&worker_paths.engine, &adjacent_engine)?;
+            crate::network::prepare(
+                &worker_paths,
+                adjacent_engine.parent().context("Package has no parent")?,
+                &worker_stop,
+            )?;
             Sidecar::spawn(&engine, &worker_paths, &connection)
         })();
         match start {

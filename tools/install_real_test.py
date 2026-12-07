@@ -30,7 +30,7 @@ def sha256(path):
     return value.hexdigest()
 
 
-def install(exe, expected, output, label):
+def install(exe, expected, output, label, version):
     from playwright.sync_api import sync_playwright
     run_output = output / label
     run_output.mkdir()
@@ -70,8 +70,15 @@ def install(exe, expected, output, label):
                 GUI.require(page is not None,'Wizard real não carregou.')
                 expected_destination = str(Path(os.environ['LOCALAPPDATA'])/'Programs/CatHorizon')
                 observed = page.evaluate('({destination:document.getElementById("destPath").textContent, network:document.getElementById("optNet").checked, desktop:document.getElementById("optDesktop").checked, path:document.getElementById("optPath").checked})')
+                observed['title']=page.title()
+                observed['brand']=page.locator('.tb-brand span').inner_text()
+                GUI.require(observed['title']==f'CatHorizon {version}' and observed['brand']==f'CatHorizon {version}','Versão visível do instalador diverge da versão esperada.')
                 GUI.require(observed['destination']==expected_destination,'Destino real do wizard inesperado.')
                 GUI.require(all(observed[key] for key in ('network','desktop','path')),'As opções padrão não estão selecionadas.')
+                # Espere o fim da animação antes de registrar as opções e clicar em Instalar.
+                page.wait_for_function('document.getElementById("mainHead")?.innerText === "Instalar."',timeout=10000)
+                observed['heading']=page.locator('#mainHead').inner_text()
+                GUI.require(observed['heading']=='Instalar.','Título do instalador não estabilizou antes da captura.')
                 page.screenshot(path=str(run_output/'before-install.png'))
                 report['options']=observed
                 # Clique real: sem interceptar IPC ou substituir o backend.
@@ -133,6 +140,7 @@ def main():
     parser.add_argument('--sha256',required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--execute',action='store_true',required=True)
+    parser.add_argument('--version',default=(ROOT/'source/VERSION').read_text(encoding='utf-8').strip())
     args=parser.parse_args()
     exe=args.exe.absolute()
     GUI.require(sha256(exe)==args.sha256.lower(),'Hash esperado do setup não confere.')
@@ -143,7 +151,7 @@ def main():
     state_before=state.read_bytes() if state.is_file() else None
     report={'setup':str(exe),'destination':str(destination),'state_preexisting':state_before is not None,'runs':[],'success':False,'model_request':False}
     try:
-        first=install(exe,args.sha256.lower(),output,'01-install')
+        first=install(exe,args.sha256.lower(),output,'01-install',args.version)
         report['runs'].append(first)
         GUI.require(first['success'],'Primeira instalação falhou: '+first.get('error',''))
         manifest=json.loads((destination/'package-manifest.json').read_text(encoding='utf-8'))
@@ -155,7 +163,7 @@ def main():
         else:
             GUI.require(state_first==state_before,'Preferências anteriores alteradas.')
         report['autojb_first_install']='fresh ON/auto' if state_before is None else 'existing bytes preserved'
-        second=install(exe,args.sha256.lower(),output,'02-reinstall')
+        second=install(exe,args.sha256.lower(),output,'02-reinstall',args.version)
         report['runs'].append(second)
         GUI.require(second['success'],'Reinstalação falhou: '+second.get('error',''))
         report['reinstall_validation']=validate_installed(destination,manifest)

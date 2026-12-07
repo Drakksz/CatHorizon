@@ -1,0 +1,7 @@
+{
+  "success": true,
+  "command": "python -B tools/verify_originals.py verify",
+  "exit_code": 0,
+  "private_log": "analysis/originals-final-0.1.2.private.log",
+  "original_files_modified": false
+}

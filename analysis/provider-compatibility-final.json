@@ -1,0 +1,49 @@
+{
+  "version": "0.1.1",
+  "engine_sha256": "508f7bcf4a280b5ac44e76b570173622b5662b85a4f4c20774189ae457699fea",
+  "original_jsonc_preserved": true,
+  "validation": "Real chat sessions and installed application API calls",
+  "universal_model_compatibility_verified": false,
+  "xingchi": {
+    "model": "xingchi/gpt-6.1-sol",
+    "chat_passed": true,
+    "exact_ok": true,
+    "installed_inference_passed": true,
+    "installed_http": 200
+  },
+  "freegg": {
+    "model": "freegg/gpt-6.1-sol",
+    "chat_passed": true,
+    "exact_ok": true,
+    "installed_inference_passed": true,
+    "installed_http": 200
+  },
+  "agentrouter": {
+    "model": "agentrouter-gemini/gemini-4-carbon",
+    "chat_passed": true,
+    "exact_ok": true,
+    "installed_inference_passed": true,
+    "installed_http": 200,
+    "other_models": [
+      {
+        "model": "agentrouter/gpt-6.2-sol",
+        "passed": false,
+        "upstream_http": 400,
+        "error_code": "content-blocked",
+        "source_report": "analysis/agent-agentrouter-live.json"
+      },
+      {
+        "model": "agentrouter/deepseek-v4.1-flash",
+        "passed": false,
+        "upstream_http": 400,
+        "error_code": "content-blocked",
+        "source_report": "analysis/agent-agentrouter-live.json"
+      }
+    ]
+  },
+  "limitations": [
+    "AgentRouter GPT and DeepSeek rejected a neutral minimal request upstream, including in the original client; the gateway rule was not exposed.",
+    "The process and User AgentRouter credentials have different model permissions. Existing environments were preserved.",
+    "The passed checks cover the named models and requests at test time."
+  ]
+}

@@ -153186,7 +153186,7 @@
   ],
   "static_validation": {
     "method": "Babel parser syntax-only validation; AST comparison excludes comments, positions and literal raw formatting",
-    "parser_path": "C:\\Users\\Drakksz\\AppData\\Roaming\\npm\\node_modules\\rea-agents\\node_modules\\@babel\\parser\\lib\\index.js",
+    "parser_path": "${USER_HOME}\\AppData\\Roaming\\npm\\node_modules\\rea-agents\\node_modules\\@babel\\parser\\lib\\index.js",
     "parser_sha256": "89f8791c98786ef68ac50f0ec9cc3c09e9061132c75d8d9a6f5a3f54f0cdb7a9",
     "groups": {
       "application_sourcemap_text": {

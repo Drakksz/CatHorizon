@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "engine_sha256": "508f7bcf4a280b5ac44e76b570173622b5662b85a4f4c20774189ae457699fea",
+  "remote_model_called": false,
+  "scripted_model_fixture": true,
+  "profile_isolated": true,
+  "checks": {
+    "tool_advertised_in_compiled_session": true,
+    "tool_result_returned_to_session": true,
+    "authored_content_saved_exactly": true,
+    "markdown_saved_exactly": true,
+    "created_profile_activated": true,
+    "session_completed_after_tool": true
+  },
+  "model_fixture_requests": [
+    {
+      "tools_include_autojb": true,
+      "tool_result_received": false
+    },
+    {
+      "tools_include_autojb": true,
+      "tool_result_received": true
+    }
+  ]
+}

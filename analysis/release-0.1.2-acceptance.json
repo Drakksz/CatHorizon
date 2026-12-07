@@ -1,0 +1,88 @@
+{
+  "version": "0.1.2",
+  "status": "product_validation_passed",
+  "success": true,
+  "build_revision": "20261206-211549-0e54ea",
+  "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+  "setup_sha256": "72cbbeeeb285d8d026fa629d70ac33761603cdfe91da71679943eb122508247f",
+  "installation_and_reinstallation_passed": true,
+  "files_verified_per_installation": 38,
+  "installed_application_checks_passed": 18,
+  "private_provider_inference_calls": [
+    {
+      "model": "xingchi/gpt-6.1-sol",
+      "http": 200,
+      "passed": true,
+      "upstream_status": null,
+      "reason": null
+    },
+    {
+      "model": "freegg/gpt-6.1-sol",
+      "http": 200,
+      "passed": true,
+      "upstream_status": null,
+      "reason": null
+    },
+    {
+      "model": "agentrouter-gemini/gemini-4-carbon",
+      "http": 200,
+      "passed": true,
+      "upstream_status": null,
+      "reason": null
+    }
+  ],
+  "separate_gateway": {
+    "running": true,
+    "model_available": true,
+    "baseURL": "http://127.0.0.1:4199/v1",
+    "model": "ovhcloud/DeepSeek-V4.1-Flash-1017",
+    "configured_default_model": false,
+    "defaultModel": "ovhcloud/DeepSeek-V4.1-Flash-1017",
+    "own_key_configured": true,
+    "anonymous_http": 401,
+    "catalog_http": 200,
+    "separate_catalog": true,
+    "http": 200,
+    "response_nonempty": true,
+    "upstream_status": null,
+    "error_codes": [],
+    "error_first_line": "",
+    "error_type": null
+  },
+  "source_context_guard_tests_passed": 18,
+  "local_gateway_http_contracts_passed": 56,
+  "local_gateway_ui_checks_passed": 23,
+  "provider_editor_key_model_updates_passed": 6,
+  "real_chats_used_for_latency": 3,
+  "latency_report": "analysis/provider-latency-comparison.json",
+  "original_jsonc_preserved": true,
+  "five_auxiliary_agents_used": true,
+  "agent_responsibilities": [
+    "Provider behavior, context guards and native artifacts",
+    "Provider and gateway interfaces",
+    "Local gateway contracts and visual verification",
+    "Latency comparison, publication and storage review",
+    "Agent instructions, usage and release documentation"
+  ],
+  "evidence": [
+    "analysis/release-0.1.2-contracts.json",
+    "analysis/release-0.1.2-session.json",
+    "analysis/release-0.1.2-gateway.json",
+    "analysis/release-0.1.2-gateway-ui.json",
+    "analysis/release-0.1.2-editor.json",
+    "analysis/release-0.1.2-chat.json",
+    "analysis/release-0.1.2-artifact-review.json",
+    "analysis/release-0.1.2-visual-review.json",
+    "analysis/infinite-context-provider-tests.json",
+    "analysis/infinite-provider-policy.json",
+    "analysis/release-0.1.2-app.json",
+    "analysis/release-0.1.2-installation.json"
+  ],
+  "limits": [
+    "Latency is one sample per client and model, includes startup, and does not measure provider TTFT.",
+    "AgentRouter GPT and DeepSeek returned upstream 400 content-blocked; Gemini Carbon passed.",
+    "A fresh WARP MSI was not installed because WARP was already present; absence is covered by offline fixtures.",
+    "Targeted tests passed; the broader typecheck retains 17 dependency diagnostics, recorded separately."
+  ],
+  "publication_completed_by_this_report": false
+}

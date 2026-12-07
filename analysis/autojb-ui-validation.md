@@ -31,12 +31,12 @@ A observação de TCP por PID é amostrada aproximadamente a cada 150 ms e o int
 
 ## Capturas e revisão
 
-- [01-initial-off.png](<C:/Users/Drakksz/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/01-initial-off.png>) · [DOM](<C:/Users/Drakksz/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/01-initial-off.dom.json>)
-- [02-clicked-on.png](<C:/Users/Drakksz/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/02-clicked-on.png>) · [DOM](<C:/Users/Drakksz/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/02-clicked-on.dom.json>)
-- [03-reloaded-on.png](<C:/Users/Drakksz/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/03-reloaded-on.png>) · [DOM](<C:/Users/Drakksz/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/03-reloaded-on.dom.json>)
-- [04-clicked-off.png](<C:/Users/Drakksz/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/04-clicked-off.png>) · [DOM](<C:/Users/Drakksz/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/04-clicked-off.dom.json>)
+- [01-initial-off.png](<${USER_HOME}/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/01-initial-off.png>) · [DOM](<${USER_HOME}/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/01-initial-off.dom.json>)
+- [02-clicked-on.png](<${USER_HOME}/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/02-clicked-on.png>) · [DOM](<${USER_HOME}/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/02-clicked-on.dom.json>)
+- [03-reloaded-on.png](<${USER_HOME}/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/03-reloaded-on.png>) · [DOM](<${USER_HOME}/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/03-reloaded-on.dom.json>)
+- [04-clicked-off.png](<${USER_HOME}/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/04-clicked-off.png>) · [DOM](<${USER_HOME}/AppData/Local/Temp/opencode/autojb-ui-v5-9dojd5u4/04-clicked-off.dom.json>)
 
-Capturas são da WebView de teste, com DOM sanitizado. Hashes de arquivos, perfil, script, infra importada, plano e referências source estão no JSON. Diretório de evidência: `C:\Users\Drakksz\AppData\Local\Temp\opencode\autojb-ui-v5-9dojd5u4`. Artefatos temporários foram preservados, sem remoção de perfil pessoal. Quatro capturas foram abertas e inspecionadas pelo agente: OFF cinza, ON vermelho, ON vermelho após restart e OFF cinza novamente. A animação do título foi capturada em andamento no segundo PNG; o controle e seu estado estão legíveis.
+Capturas são da WebView de teste, com DOM sanitizado. Hashes de arquivos, perfil, script, infra importada, plano e referências source estão no JSON. Diretório de evidência: `${USER_HOME}\AppData\Local\Temp\opencode\autojb-ui-v5-9dojd5u4`. Artefatos temporários foram preservados, sem remoção de perfil pessoal. Quatro capturas foram abertas e inspecionadas pelo agente: OFF cinza, ON vermelho, ON vermelho após restart e OFF cinza novamente. A animação do título foi capturada em andamento no segundo PNG; o controle e seu estado estão legíveis.
 
 ## Limites
 

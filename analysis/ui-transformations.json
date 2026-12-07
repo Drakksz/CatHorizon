@@ -8,7 +8,7 @@
     "execution": "Python script itself only; target and extracted HTML/JavaScript were not executed."
   },
   "source": {
-    "file": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\GambiarraInfinite.exe",
+    "file": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\GambiarraInfinite.exe",
     "length": 155397534,
     "sha256": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6",
     "original_file_modified": false

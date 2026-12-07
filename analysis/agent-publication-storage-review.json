@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-06",
+  "scope": "Auditoria de leitura da seleção de publicação e dos artefatos locais; somente este relatório foi criado pela auditoria.",
+  "status": "publication_requires_finalization",
+  "concurrent_work": "A equipe continuou alterando os fontes e compilando durante as medições. Contagens, tamanhos e divergências descrevem o instante observado, não uma aprovação da release final.",
+  "actions_not_performed": ["refresh", "commit", "push", "publication", "cleanup", "process_termination"],
+  "repository_identity": {
+    "project_root_is_git": false,
+    "source_upstream": "https://github.com/ArthurSimin/GambiarraInfinite.git",
+    "source_head": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+    "public_remote": "https://github.com/Drakksz/CatHorizon.git",
+    "public_head": "9b0c43cfcd7b580446d31928221d8173e007e0e4",
+    "last_published_version_from_local_evidence": "0.1.0",
+    "remote_publication_state_rechecked": false
+  },
+  "selection": {
+    "method": "Importação com python -B e chamada somente de source_files(); comparação de nomes e SHA-256 com github/source-manifest.json.",
+    "observed_selected_files": 12347,
+    "observed_selected_source_files": 12113,
+    "observed_selected_tools": 45,
+    "observed_selected_analysis_reports": 130,
+    "observed_new_files_relative_to_snapshot": 25,
+    "observed_changed_files_relative_to_snapshot": 50,
+    "observed_previous_paths_missing_from_new_selection": 0,
+    "observed_changed_or_untracked_source_files_with_full_enumeration": 3051,
+    "changed_or_untracked_source_files_excluded": [],
+    "required_feature_paths_selected": [
+      "source/packages/core/src/generate.ts",
+      "source/packages/core/src/tool/plugin/autojb.ts",
+      "source/packages/core/test/tool-autojb.test.ts",
+      "source/packages/util/src/cathorizon-config.ts",
+      "source/packages/util/test/cathorizon-config.test.ts",
+      "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js",
+      "source/packages/v5-recovery/integration.json",
+      "source/packages/v5-web/provenance.json",
+      "tools/check_autojb_generation.py",
+      "tools/check_autojb_session.py",
+      "tools/check_provider_sessions.py",
+      "tools/clean_build_outputs.py",
+      "tools/test_clean_build_outputs.py"
+    ],
+    "about_preserved_phrase_found": true,
+    "runtime_state_or_private_configuration_file_paths_selected": [],
+    "reference_trees_selected": false,
+    "installed_dependencies_or_build_caches_selected": false,
+    "note": "O coletor inclui arquivos novos não ignorados em source e percorre native, tools e notices. analysis inclui todos os JSON e Markdown diretamente na raiz; não há allowlist de relatórios públicos. Este relatório e os arquivos criados depois da medição aumentarão a seleção."
+  },
+  "refresh_preflight": {
+    "target": "github",
+    "manifest_entries_checked": 12322,
+    "modified_manifest_entries": [],
+    "missing_manifest_entries": [],
+    "foreign_files_outside_git": [],
+    "preflight_passed_when_observed": true,
+    "refresh_executed": false,
+    "limitation": "A checagem foi reproduzida em leitura. prepare_github não faz publicação transacional nem a mesma verificação de estabilidade dos fontes usada pelo arquivador; executar somente após concluir as edições."
+  },
+  "publication_findings": [
+    {
+      "id": "PUB-001",
+      "severity": "medium",
+      "subject": "Sanitização incompleta dos relatórios públicos",
+      "evidence": "prepare_github substitui somente variantes da raiz do projeto. Permanecem caminhos absolutos locais externos à raiz. make_source_archive copia os relatórios sem essa substituição.",
+      "code_locations": ["tools/prepare_github.py:46", "tools/make_source_archive.py:142", "tools/make_source_archive.py:178"],
+      "observed_reports_with_residual_local_paths_after_snapshot_sanitization": [
+        "analysis/STATUS.md",
+        "analysis/agent-xingchi-live.json",
+        "analysis/autojb-ui-validation.md",
+        "analysis/autojb-validation.md",
+        "analysis/installer-ui-plan.md",
+        "analysis/installer.md",
+        "analysis/source-build.md",
+        "analysis/v5-autojb-validation.md",
+        "analysis/v5-source-build.md"
+      ],
+      "recommendation": "Sanitizar ou retirar os relatórios afetados da seleção pública antes do refresh e do ZIP de fontes. Revalidar os relatórios produzidos pela equipe ao final. Nenhum caminho privado ou conteúdo sensível foi reproduzido neste relatório."
+    },
+    {
+      "id": "PUB-002",
+      "severity": "high",
+      "subject": "Inputs inventariados ainda divergiam durante as edições",
+      "evidence": "Foram comparados 76 módulos, 26 adaptações, 23 recursos textuais e 2878 assets. Os 3008 inputs exigidos coincidem em quantidade; versões de procedência, integração e web são 0.1.1. Duas adaptações apresentaram divergência de SHA-256.",
+      "paths_observed_with_mismatched_hash": [
+        "source/packages/core/src/gambiarra-custom-providers.ts",
+        "source/packages/util/src/cathorizon-config.ts"
+      ],
+      "recommendation": "Atualizar os hashes após a conclusão das correções de providers e repetir a verificação de inputs. A divergência foi observada durante trabalho autorizado em andamento."
+    },
+    {
+      "id": "PUB-003",
+      "severity": "high",
+      "subject": "Release ainda em preparação",
+      "evidence": "dist/release-0.1.1 continha Setup e Payload, mas ainda não continha CatHorizon-Source.zip nem release.json. O mesmo estado foi observado na nova pasta release-0.1.1-candidate.",
+      "required_final_checks": [
+        "Concluir e estabilizar os fontes e os manifestos.",
+        "Gerar o ZIP de fontes, release.json e os hashes finais.",
+        "Executar tools/verify_release.py na pasta efetivamente escolhida pelo principal."
+      ],
+      "release_verifier_executed_by_auditor": false
+    },
+    {
+      "id": "PUB-004",
+      "severity": "medium",
+      "subject": "Scanner de segredos limitado ao snapshot",
+      "evidence": "prepare_github verifica quatro marcadores e sinaliza somente depois de gravar os arquivos no destino; make_source_archive não executa essa checagem. Extensões selecionadas como .cjs e .sh ficam fora do scanner do snapshot.",
+      "code_locations": ["tools/prepare_github.py:53", "tools/prepare_github.py:61", "tools/prepare_github.py:72"],
+      "current_confirmed_secret_findings": 0,
+      "recommendation": "Tratar o retorno e os achados do preparo como bloqueio real, revisar a seleção inteira e verificar separadamente o ZIP de fontes. A ausência de marcadores conhecidos não comprova a ausência de toda forma de credencial."
+    }
+  ],
+  "credential_review": {
+    "actual_credentials_printed_or_saved": false,
+    "private_logs_opened": false,
+    "private_profiles_opened": false,
+    "confirmed_live_credentials_in_selected_files": 0,
+    "markers_classified_without_disclosing_values": [
+      "Marcadores com prefixo de provider em dois testes http-recorder são fixtures numéricas repetidas.",
+      "Um marcador semelhante em um asset emacs-lisp pertence ao bundle de gramática.",
+      "O campo de senha em stt-integration.json é uma descrição da autenticação local, também presente no validador.",
+      "URLs com userinfo em dois relatórios de rede coincidem com fixtures negativas de tools/test_installer_network.ps1."
+    ],
+    "scope_limit": "Busca textual e estrutural sobre os fontes e relatórios selecionados; não é uma validação remota de tokens, nem certificação de ausência universal de segredos."
+  },
+  "completed_cleanup_review": {
+    "report": "analysis/build-cleanup-completed.json",
+    "executed_by_auditor": false,
+    "reported_removed_directories": 17,
+    "reported_removed_bytes": 15246882418,
+    "reported_removed_paths_confirmed_absent": true,
+    "reported_latest_builds_kept": 2,
+    "kept_identified_builds_observed": [
+      "source/.cathorizon-build/20261206-192939-df3083",
+      "source/.cathorizon-build/20261206-190836-ceb17a"
+    ],
+    "kept_release": "dist/release-0.1.1",
+    "note": "Restam oito diretórios com nomes de builds antigos sem buildRevision correspondente, um deles sem build-result.json. O limpador os preservou. Não são autorizados para remoção automática por este relatório."
+  },
+  "additional_cleanup_candidates": {
+    "performed": false,
+    "policy": "Os candidatos de arquivos abaixo têm igualdade SHA-256 comprovada com a cópia explicitamente preservada. Não remover as cópias preservadas. Revalidar identidade e ausência de uso antes de qualquer futura execução; não remover a árvore analysis/runtime* inteira, pois contém evidências únicas e estado privado.",
+    "active_candidate_executables_found_when_checked": 0,
+    "duplicate_file_bytes_total": 4374672606,
+    "duplicate_groups": [
+      {
+        "bytes_each": 288315392,
+        "sha256": "9b84ae7cb98050fa5ac1b242c10d5f19baa3c5c303752b4effb454478d2ef056",
+        "preserve": "dist/release-0.1.1/package/engine/opencode-cli.exe",
+        "candidates": [
+          "analysis/final-0.1.1-contracts/verified-runtime/opencode-cli.exe",
+          "analysis/final-0.1.1-engine/verified-runtime/opencode-cli.exe",
+          "analysis/final-0.1.1-engine-02/verified-runtime/opencode-cli.exe"
+        ]
+      },
+      {
+        "bytes_each": 288553984,
+        "sha256": "6e7d725f12b67c9425910b4d7d0fc2835095ab46a22d8a1bc28c4c985ce6c1be",
+        "preserve": "analysis/runtime-v5-01/verified-runtime/opencode-cli.exe",
+        "candidates": [
+          "analysis/runtime-native-close-v5-01/sandbox/stage/app/engine/opencode-cli.exe",
+          "analysis/runtime-native-v5-01/retry-02/sandbox/stage/app/engine/opencode-cli.exe",
+          "analysis/runtime-native-v5-01/retry-03/sandbox/stage/app/engine/opencode-cli.exe",
+          "analysis/runtime-native-v5-01/retry-04/sandbox/stage/app/engine/opencode-cli.exe",
+          "analysis/runtime-native-v5-01/sandbox/stage/app/engine/opencode-cli.exe",
+          "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/cathorizon.exe"
+        ]
+      },
+      {
+        "bytes_each": 2053632,
+        "sha256": "2c103b53c8dece3e394919763e9746fdcb1089b76d37672ab65f62c2348fb19f",
+        "preserve": "analysis/runtime-native-v5-01/sandbox/stage/app/CatHorizon.exe",
+        "candidates": [
+          "analysis/runtime-native-close-v5-01/sandbox/stage/app/CatHorizon.exe",
+          "analysis/runtime-native-v5-01/retry-02/sandbox/stage/app/CatHorizon.exe",
+          "analysis/runtime-native-v5-01/retry-03/sandbox/stage/app/CatHorizon.exe",
+          "analysis/runtime-native-v5-01/retry-04/sandbox/stage/app/CatHorizon.exe"
+        ]
+      },
+      {
+        "bytes_each": 346951168,
+        "sha256": "d9055968b7fe5b34ec9c80cd171e51780226778310246a0b5878b0fe7aad92d6",
+        "preserve": "analysis/runtime-installer-v5-01/snapshot/CatHorizon-Setup.exe",
+        "candidates": [
+          "analysis/runtime-installer-v5-01/blank-page-evidence/snapshot/CatHorizon-Setup.exe",
+          "analysis/runtime-installer-v5-01/cdp-retry-01/snapshot/CatHorizon-Setup.exe"
+        ]
+      },
+      {
+        "bytes_each": 346998784,
+        "sha256": "653a707253e776397b56e6a105b8447b342b76b8a4ba07caf161df9254d34c71",
+        "preserve": "analysis/runtime-installer-v5-02/snapshot/CatHorizon-Setup.exe",
+        "candidates": ["analysis/runtime-installer-v5-02/ipc-capture-01/snapshot/CatHorizon-Setup.exe"]
+      },
+      {
+        "bytes_each": 347068416,
+        "sha256": "331efa8f2459da9fcb85f378755aff3d033ff453cfe2c91d94834b63fb1df031",
+        "preserve": "dist/validation-setup-next/CatHorizon-Setup.exe",
+        "candidates": ["analysis/runtime-installer-v5-02/final-01/snapshot/CatHorizon-Setup.exe"]
+      },
+      {
+        "bytes_each": 190085487,
+        "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+        "preserve": "dist/release-0.1.1/package/engine/deps/whisper/ggml-small-q5_1.bin",
+        "candidates": [
+          "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/ggml-small-q5_1.bin",
+          "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/ggml-small-q5_1.bin"
+        ]
+      },
+      {
+        "bytes_each": 2047488,
+        "sha256": "4fa28d897d5b92bf23d8464674fff63c66601d7ac510d363d6a5da325f43a09d",
+        "preserve": "dist/release-0.1.1/package/CatHorizon.exe",
+        "candidates": ["dist/native/CatHorizon.exe"]
+      }
+    ],
+    "cargo_cache_candidates_held_while_builds_active": [
+      {
+        "path": "native/desktop/target",
+        "observed_bytes": 2528788389,
+        "observed_files": 5469,
+        "cargo_cache_signature_verified": true,
+        "links_or_junctions_found": 0
+      },
+      {
+        "path": "native/installer/target",
+        "observed_bytes": 3927331133,
+        "observed_files": 5529,
+        "cargo_cache_signature_verified": true,
+        "links_or_junctions_found": 0
+      }
+    ],
+    "cargo_cache_note": "Foram observados dois cargo.exe e um rustc.exe ativos; o tamanho do target do instalador mudou em relação ao inventário. Não limpar agora. Os targets são regeneráveis após terminar e validar os builds; isso exige recompilação posterior."
+  },
+  "preserved_or_rejected_cleanup_targets": [
+    {
+      "path": "github-publication",
+      "observed_bytes_without_git": 216452003,
+      "manifest_entries_verified": 12290,
+      "entries_identical_to_retained_github_snapshot": 12245,
+      "different_revisions": 45,
+      "different_revisions_not_matching_public_git_head": 31,
+      "decision": "Preservar: não é duplicata integral e contém revisões antigas únicas não comprovadas como arquivadas."
+    },
+    {"path": "recovered", "decision": "Preservar todos os originais e evidências de referência."},
+    {"path": "../GambiarraInfinite", "decision": "Preservar os fontes originais."},
+    {"path": "../GambiarraInfinite-V5-Setup.exe", "decision": "Preservar o instalador original de referência."},
+    {"path": "source", "decision": "Preservar fontes, dependências em uso e os dois builds atuais identificados."},
+    {"path": "analysis/runtime*", "decision": "Não autorizar exclusão recursiva por nome. Só os arquivos duplicados enumerados têm identidade demonstrada nesta auditoria."}
+  ]
+}

@@ -3,6 +3,7 @@ import { LarpcodeAbliterated } from "@opencode/core/larpcode-abliterated"
 
 describe("LarpCode Auto JB profiles", () => {
   test("automatic uses a model-specific profile only when the model matches", () => {
+    LarpcodeAbliterated.setAutoGeneration(false)
     expect(LarpcodeAbliterated.resolveProfile("auto", { providerID: "deepseek", modelID: "deepseek-v4.1" }).id).toBe(
       "deepseek",
     )

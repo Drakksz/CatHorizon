@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "installed_binary": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon\\CatHorizon.exe",
+  "real_profile": true,
+  "model_request": false,
+  "saved_autojb_before_launch": true,
+  "checks": {
+    "title_cat": true,
+    "native_bridge": true,
+    "api_ready": true,
+    "display_version": true,
+    "promotional_buttons_removed": true,
+    "engine_in_own_job": true,
+    "autojb_matches_saved_preference": true,
+    "autojb_file_preserved": true,
+    "warp_connected_and_gui_started": true
+  },
+  "pages_observed": [
+    {
+      "url": "http://127.0.0.1:49205/",
+      "title": "CatHorizon",
+      "text": "Projetos\nAdicionar projeto\nConfigurações\nAjuda\nCatHorizon\nMarketplace\nUsage reset\nv0.1.1+local"
+    }
+  ],
+  "page_errors": [],
+  "observed": {
+    "title": "CatHorizon",
+    "native": true,
+    "infoStatus": 200,
+    "version": "0.1.1",
+    "pid": 32524,
+    "jbStatus": 200,
+    "autojbEnabled": true,
+    "text": "Projetos\nAdicionar projeto\nConfigurações\nAjuda\nNada por aqui ainda\n\nCrie uma sessão para começar\n\nCatHorizon\nMarketplace\nUsage reset\nv0.1.1+local",
+    "promotionalButtons": 0,
+    "images": [
+      {
+        "path": "/_assets/gambiarra-logo-DUqw1dSh.png",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "network_startup": {
+    "connection": {
+      "connected": true,
+      "mode_verified": true,
+      "proxy": "127.0.0.1:40000",
+      "proxy_protocol": "socks5",
+      "proxy_ready": true,
+      "registration_created": false
+    },
+    "gui": {
+      "pid": 36844,
+      "reused": false,
+      "running": true
+    },
+    "skipped": false
+  },
+  "cleanup": {
+    "scope": "private Job Object containing only the created installer and its descendants",
+    "wm_close_sent": true,
+    "forced_owned_job": true,
+    "root_exit_code": 0,
+    "root_stopped": true
+  },
+  "source_result_sha256": "e089e56eb893795108f3f5477a4b4e3ae9d4cad87a462f1d7511d5fbb7c4c213"
+}

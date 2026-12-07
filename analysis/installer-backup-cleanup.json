@@ -1,0 +1,78 @@
+{
+  "success": true,
+  "executed": true,
+  "directories": [
+    {
+      "path_relative_to_programs": ".cathorizon-backup-30344-1796598860567832600-0",
+      "bytes": 535997308,
+      "removed": true
+    },
+    {
+      "path_relative_to_programs": ".cathorizon-backup-51704-1796598844323796300-0",
+      "bytes": 535964028,
+      "removed": true
+    },
+    {
+      "path_relative_to_programs": ".cathorizon-backup-12396-1796596844017740800-0",
+      "bytes": 535964028,
+      "removed": true
+    },
+    {
+      "path_relative_to_programs": ".cathorizon-backup-43248-1796596797821373500-0",
+      "bytes": 535963516,
+      "removed": true
+    },
+    {
+      "path_relative_to_programs": ".cathorizon-backup-21536-1796595335102782900-0",
+      "bytes": 535963516,
+      "removed": true
+    },
+    {
+      "path_relative_to_programs": ".cathorizon-backup-41476-1796595318333804500-0",
+      "bytes": 535953011,
+      "removed": true
+    },
+    {
+      "path_relative_to_programs": ".cathorizon-backup-59124-1796592296385046100-0",
+      "bytes": 535953011,
+      "removed": true
+    },
+    {
+      "path_relative_to_programs": ".cathorizon-backup-55596-1796592282874799200-0",
+      "bytes": 535910003,
+      "removed": true
+    },
+    {
+      "path_relative_to_programs": ".cathorizon-backup-15280-1796591065603703800-0",
+      "bytes": 535910003,
+      "removed": true
+    },
+    {
+      "path_relative_to_programs": ".cathorizon-backup-30236-1796591053806562700-0",
+      "bytes": 535824899,
+      "removed": true
+    },
+    {
+      "path_relative_to_programs": ".cathorizon-backup-32196-1796585491714425800-0",
+      "bytes": 535824899,
+      "removed": true
+    },
+    {
+      "path_relative_to_programs": ".cathorizon-backup-38344-1796585479861770200-0",
+      "bytes": 536037379,
+      "removed": true
+    },
+    {
+      "path_relative_to_programs": ".cathorizon-backup-57548-1796583168768857600-0",
+      "bytes": 536037379,
+      "removed": true
+    }
+  ],
+  "preserved_recorded_rollbacks": [
+    ".cathorizon-backup-36752-1796599738414073500-0",
+    ".cathorizon-backup-37464-1796599724098045700-0"
+  ],
+  "unlisted_new_backups_preserved": true,
+  "source_profile_or_reference_files_removed": false,
+  "removed_bytes": 6967302980
+}

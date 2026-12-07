@@ -2,7 +2,7 @@
 
 Início: 2026-12-06T16:13:26.897653+00:00. Fim: 2026-12-06T16:13:27.679107+00:00.
 
-Resultado: **26 testes passaram, 0 falhas na execução final**: 3 existentes e 23 no harness externo. Bun **1.4.4**, executável `C:\Users\Drakksz\AppData\Local\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe`.
+Resultado: **26 testes passaram, 0 falhas na execução final**: 3 existentes e 23 no harness externo. Bun **1.4.4**, executável `${USER_HOME}\AppData\Local\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe`.
 
 Foi comprovada a inclusão do texto no hook real de transformação do prompt, além de estado/perfis. Nos três hooks, OFF manteve o prompt-base e incluiu o `AGENTS.md` do workspace temporário, sem modificar esse arquivo. A validação não enviou prompts a modelo/provedor e não testou cliques da interface.
 
@@ -33,7 +33,7 @@ O JSON registra também hashes do teste existente e dos três recursos de perfis
 Diretório: `${PROJECT_ROOT}\source\packages\core`.
 
 ```powershell
-& 'C:\Users\Drakksz\AppData\Local\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe' 'test' '--no-env-file' '--no-install' '--timeout=30000' '--preload' '${PROJECT_ROOT}\tools\autojb-validation\offline-preload.ts' './test/larpcode-abliterated.test.ts'
+& '${USER_HOME}\AppData\Local\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe' 'test' '--no-env-file' '--no-install' '--timeout=30000' '--preload' '${PROJECT_ROOT}\tools\autojb-validation\offline-preload.ts' './test/larpcode-abliterated.test.ts'
 ```
 
 Exit code: **0**. Tempo: 0.214 s. Resumo Bun: `{"pass": 3, "fail": 0, "skip": null}`.
@@ -58,7 +58,7 @@ Ran 3 tests across 1 file. [195.00ms]
 Diretório: `${PROJECT_ROOT}\tools\autojb-validation`.
 
 ```powershell
-& 'C:\Users\Drakksz\AppData\Local\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe' 'test' '--no-env-file' '--no-install' '--timeout=30000' '--preload' '${PROJECT_ROOT}\tools\autojb-validation\offline-preload.ts' './real-modules.test.ts'
+& '${USER_HOME}\AppData\Local\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe' 'test' '--no-env-file' '--no-install' '--timeout=30000' '--preload' '${PROJECT_ROOT}\tools\autojb-validation\offline-preload.ts' './real-modules.test.ts'
 ```
 
 Exit code: **0**. Tempo: 0.539 s. Resumo Bun: `{"pass": 23, "fail": 0, "skip": null}`.
@@ -143,7 +143,7 @@ O plugin registra seus callbacks no dispatcher de produção PluginHooks. Um con
 
 ## Isolamento e integridade
 
-Raiz descartável: `C:\Users\Drakksz\AppData\Local\Temp\opencode\autojb-validation-48sinpdd`.
+Raiz descartável: `${USER_HOME}\AppData\Local\Temp\opencode\autojb-validation-48sinpdd`.
 
 XDG, HOME/USERPROFILE, APPDATA/LOCALAPPDATA, OPENCODE_TEST_HOME, OPENCODE_CONFIG_DIR e TMP/TEMP apontam para raízes novas. OPENCODE_DB=:memory:; ambiente por allowlist sem chaves; --no-env-file e --no-install ativos. Foi respeitada a disposição de diretórios do runner/fixture core sem executar um build.
 
@@ -162,7 +162,7 @@ O guard bloqueia fetch, sockets, DNS, listeners, subprocessos e writes fora da r
 
 ## Tentativas anteriores
 
-- `C:\Users\Drakksz\AppData\Local\Temp\opencode\autojb-validation-fagy6i27`: incomplete_or_failed. Testes existentes: {'pass': 3, 'fail': 0, 'skip': None}; harness: {'pass': 7, 'fail': 16, 'skip': None}.
+- `${USER_HOME}\AppData\Local\Temp\opencode\autojb-validation-fagy6i27`: incomplete_or_failed. Testes existentes: {'pass': 3, 'fail': 0, 'skip': None}; harness: {'pass': 7, 'fail': 16, 'skip': None}.
   Diagnóstico: a preparação do harness tentou usar `.layer`, que não existe no provider LayerNode. Os hooks reais não chegaram a executar nessa tentativa. O arquivo de auditoria também não foi emitido pelo callback de saída. Somente o harness externo foi corrigido para usar `LayerNode.compile` e gravar a auditoria de modo síncrono.
   Erro decisivo: `TypeError: undefined is not an object (evaluating 'self.build')`. Não constitui falha comprovada do produto; ocorreu na preparação do harness. Nenhum source foi alterado para corrigir a tentativa.
 

@@ -1,0 +1,76 @@
+{
+  "success": true,
+  "release": "0.1.2",
+  "engine": "source/.cathorizon-build/20261206-202157-536d38/cli/cli-windows-x64/bin/opencode.exe",
+  "engine_sha256": "4578aa9d13b59e857a878a4f3f22af4d536c0949a8f2cecc96448d6aac8518b2",
+  "checks_passed": 56,
+  "checks_failed": 0,
+  "executions": 1,
+  "key_and_model_updates": 6,
+  "local_sse_generation_calls": 6,
+  "providers": [
+    {
+      "id": "xingchi",
+      "passed_rounds": [1, 2],
+      "fixture_path": "/xingchi/v1/responses",
+      "current_key_and_model_used": true,
+      "original_key_and_models_restored": true
+    },
+    {
+      "id": "freegg",
+      "passed_rounds": [1, 2],
+      "fixture_path": "/freegg/v1/responses",
+      "current_key_and_model_used": true,
+      "original_key_and_models_restored": true
+    },
+    {
+      "id": "agentrouter",
+      "passed_rounds": [1, 2],
+      "fixture_path": "/agentrouter/v1/chat/completions",
+      "current_key_and_model_used": true,
+      "original_key_and_models_restored": true
+    }
+  ],
+  "configuration": {
+    "automatic_import_without_manual_OPENCODE_CONFIG": true,
+    "canonical_reload_verified": true,
+    "original_fixture_jsonc_byte_preserved": true,
+    "local_comment_preserved": true,
+    "opaque_settings_headers_and_timeouts_preserved": true,
+    "reasoning_and_per_model_package_preserved": true,
+    "local_overrides_absent_after_restoration": true
+  },
+  "authentication": {
+    "anonymous_routes_checked": 7,
+    "all_returned_401": true
+  },
+  "accounts": {
+    "stale_environment_keys_seeded": true,
+    "stale_active_accounts_seeded": 3,
+    "inactive_account_sentinel_seeded": true,
+    "preexisting_count": 4,
+    "remaining_after_override_restoration": 4,
+    "preexisting_accounts_unchanged": true,
+    "editor_owned_credentials_remaining_after_restoration": 0,
+    "final_fixture_cleanup_requested_ids": 7,
+    "final_fixture_credentials_remaining": 0,
+    "cleanup_passed": true
+  },
+  "isolation": {
+    "profile_isolated": true,
+    "real_credentials_used": false,
+    "external_provider_called": false,
+    "unexpected_fixture_routes": 0,
+    "owned_process_tree_termination_confirmed": true
+  },
+  "evidence": {
+    "result": "analysis/final-0.1.2-editor-contracts/result.json",
+    "result_sha256": "b5616ec4c996523495db991921240c1996b5bc9b645e3d8442f62f2c7e5edb7a",
+    "private_logs": [
+      "analysis/final-0.1.2-editor-contracts/stdout.private.log",
+      "analysis/final-0.1.2-editor-contracts/stderr.private.log"
+    ],
+    "disposable_profile": "analysis/final-0.1.2-editor-contracts/profile"
+  },
+  "scope": "Backend HTTP editor contracts and local SSE fixtures. Native GUI validation belongs to the principal agent. No product, source, build or helper was changed during validation. Previous 0.1.1 evidence was preserved."
+}

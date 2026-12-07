@@ -1,0 +1,26 @@
+{
+  "local_proxy_health_http": 200,
+  "proxy_routes": [
+    "xingchi",
+    "freegg",
+    "agentrouter"
+  ],
+  "jsonc_providers": [
+    "xingchi",
+    "freegg",
+    "agentrouter",
+    "agentrouter-gemini"
+  ],
+  "live_inference": {
+    "provider": "xingchi",
+    "model": "gpt-6.1-sol",
+    "http_status": 403,
+    "error_code": "client_not_allowed",
+    "connected": false,
+    "cause": "The upstream accepts only its supported coding clients; this CatHorizon request was rejected."
+  },
+  "credentials_changed": false,
+  "proxy_source_changed": false,
+  "original_jsonc_changed": false,
+  "other_upstream_inference_tested": false
+}

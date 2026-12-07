@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "target_version": "0.1.2",
+  "status": "source_guards_verified_compiled_gateway_passed",
+  "scope": "Revisão dos guards e dos testes fonte existentes, seguida dos 56 contratos compilados do gateway no novo motor autorizado. Cada prova mantém seu escopo: fonte para os guards e fixture compilada para o gateway.",
+  "source_guard_review": {
+    "status": "verified_no_findings_in_reviewed_scope",
+    "method": "Leitura dos três fontes e dos dois testes reais; inspeção dirigida dos trechos de diff dos guards e conferência dos hashes contra o relatório do agente nativo. Nenhum teste foi repetido.",
+    "findings": [],
+    "reviewed_guards": [
+      {
+        "path": "source/packages/core/src/cathorizon-infinite.ts",
+        "line": 3,
+        "sha256": "3496750ca064d4d206ebf06916dc8c2e6b56be2fefa705b6cbcf7f0954fa250f",
+        "verification": "Set literal com exatamente os nove IDs acordados. isPredefinedProvider usa providerID.toLowerCase(); privados, custom, vazios e nomes com espaços não adquirem elegibilidade. Não usa canonical, custo ou modelo para promover um ID novo."
+      },
+      {
+        "path": "source/packages/core/src/session/model-request.ts",
+        "line": 175,
+        "sha256": "505cab5222b3f6983184eb7bab59408b693c0b379da333913491afe494e32531",
+        "verification": "baseTranscript aplica optimizeSessionTranscript somente quando input.model.ref.providerID é predefinido. O ramo alternativo conserva input.messages e não acrescenta ledger; conversão canônica e metadados continuam no fluxo comum."
+      },
+      {
+        "path": "source/packages/core/src/session/compaction.ts",
+        "line": 520,
+        "sha256": "c5d3cfe1064b8134043d439e9f3ef126323e26f1de017a00f22783ce2409c1d2",
+        "verification": "O retorno determinístico exige trigger.reason diferente de manual e providerID predefinido. Os demais seguem prepare, prompt, stream e persistência normais. O gate anterior auto=false, os limites de disparo, a escolha de modelo e o caminho de compactação nativa permanecem existentes."
+      }
+    ],
+    "semantics": {
+      "runtime_guard": "Elegibilidade dos dois comportamentos de contexto por providerID; maiúsculas/minúsculas normalizadas.",
+      "badge_guard": "A apresentação mantém o guard de custo zero/ausente além dos nove IDs. Esse critério visual não é substituído pela elegibilidade de runtime.",
+      "private_and_custom": "Sem otimização Infinite do transcript nem atalho determinístico automático. Conservam compactação normal pelo modelo, hooks, ferramentas e limites existentes; não ficam com compactação desabilitada.",
+      "predefined": "Otimização existente e resumo local automático/overflow preservados. Manual continua no fluxo do modelo.",
+      "mode": "A revisão dos três fontes não identificou alteração de MODE, retry, permissões ou preferência auto. Não atribui nova política de recuperação aos privados."
+    },
+    "test_evidence": {
+      "path": "analysis/infinite-context-provider-tests.json",
+      "sha256": "8558d28cc3b50dd48f7ea5148ff198de60a79b550bd00fdfd72977495aa61f9c",
+      "origin": "Execução anterior pelo agente nativo; resultado conferido por leitura e hashes, sem reexecução nesta revisão.",
+      "bun_version": "1.4.4",
+      "passed": 18,
+      "failed": 0,
+      "assertions": 133,
+      "exit_code": 0,
+      "external_operations_attempted": 0,
+      "source_and_test_hashes_match": true,
+      "transcript_tests": {
+        "path": "source/packages/core/test/cathorizon-infinite-transcript.test.ts",
+        "sha256": "ff7718b15bd19efb2d2ceb0d38fbf4e9ef1ca49728416db17adc8c7832ceb9c1",
+        "count": 9,
+        "names": [
+          "allows exactly nine predefined identities and denies private, custom and empty IDs",
+          "xingchi preserves all long-history IDs, text and hook metadata without a backend ledger",
+          "freegg preserves all long-history IDs, text and hook metadata without a backend ledger",
+          "agentrouter preserves all long-history IDs, text and hook metadata without a backend ledger",
+          "agentrouter-gemini preserves all long-history IDs, text and hook metadata without a backend ledger",
+          "custom-free preserves all long-history IDs, text and hook metadata without a backend ledger",
+          "puter preserves all long-history IDs, text and hook metadata without a backend ledger",
+          "ollama preserves all long-history IDs, text and hook metadata without a backend ledger",
+          "OVH keeps the existing history optimization and ledger without mutating stored history"
+        ]
+      },
+      "compaction_tests": {
+        "path": "source/packages/core/test/cathorizon-infinite-compaction.test.ts",
+        "sha256": "752b915f7feac10d7555dc58b7f24fa9c6a48f64422705852eeea9b6436a7b57",
+        "count": 9,
+        "names": [
+          "xingchi automatic compaction requests a normal provider summary",
+          "freegg automatic compaction requests a normal provider summary",
+          "agentrouter automatic compaction requests a normal provider summary",
+          "agentrouter-gemini automatic compaction requests a normal provider summary",
+          "custom-free automatic compaction requests a normal provider summary",
+          "a private overflow follows the normal provider summary path",
+          "OVH automatic compaction preserves the local summary with no model call",
+          "manual compaction still requests a model summary for OVH",
+          "auto=false still skips automatic and overflow compaction for private and predefined providers"
+        ]
+      },
+      "typecheck_limit": "O relatório nativo registra zero diagnósticos nos três fontes e dois testes, mas a tipagem global não passou: 17 diagnósticos em dependências existentes. Esta revisão não declara aprovação global de tipos."
+    },
+    "compiled_verdict": "gateway_56_passed_on_release_hash_21ee4539",
+    "compiled_evidence": "analysis/release-0.1.2-gateway.json",
+    "new_tests_run_by_this_review": 0,
+    "product_or_helpers_edited": false
+  },
+  "final_decision": {
+    "predefined_ids": ["opencode", "pollinations", "beaverai", "ovhcloud", "kilo-free", "vireonix", "jarvisclaw", "apisfreellm", "miklium"],
+    "badge_cost_guard": "Preservar exatamente o predicado existente: providerID na lista e (!cost || cost.input === 0). A ausência de custo já era aceita; não foi acrescentada regra nova.",
+    "private_and_new_custom": "Xingchi, FreeGG, AgentRouter, AgentRouter Gemini e novos custom não recebem o rótulo Infinite nem as duas otimizações automáticas Infinite apontadas pela coordenação.",
+    "generic_gateway": "A lista positiva Infinite não vira whitelist do gateway. Custom normal permitido continua roteável, sem rótulo ou otimização Infinite.",
+    "ui_product_change_needed_for_this_predicate": false,
+    "alternative_tsx_alignment": "Apenas o agente de UI é responsável pelo alinhamento da fonte TSX alternativa ao predicado já existente no asset.",
+    "superseding_coordination": "Os dois guards e a evidência dos 18 testes foram conferidos. Após autorização do novo hash, os 56 contratos compilados do gateway passaram uma vez, sem reexecutar a suíte fonte ou atribuir a ela inferência remota."
+  },
+  "actual_predicate_verification": {
+    "status": "passed",
+    "method": "Extrair literalmente a declaração autônoma do Set e do predicado do asset real, sem imports, e executá-la em Node por stdin. Os valores esperados vêm da decisão do usuário, sem reimplementar o predicado.",
+    "path": "source/packages/v5-web/assets/_assets/models-BUAMkQrC.js",
+    "line": 98,
+    "sha256": "c21551df108cd305e9f2b7a524d8302c85899a6991fdfd902df196bb4330fed9",
+    "checks": {
+      "private_zero_cost_not_infinite": true,
+      "new_custom_zero_cost_not_infinite": true,
+      "exactly_nine_predefined_zero_cost_with_guard": true
+    },
+    "pass": 3,
+    "fail": 0,
+    "positive_cost_control": "Os nove IDs aceitam custo de entrada 0 e rejeitam custo de entrada 1; a lista e sua ordem foram conferidas exatamente.",
+    "node_file_io_requested": false,
+    "new_test_file_created": false,
+    "gui_or_engine_executed": false,
+    "model_calls": 0,
+    "limit": "Comprova o predicado existente na fonte do asset; não é prova visual da GUI nem execução dos guards de runtime."
+  },
+  "pending_runtime_fix": {
+    "status": "source_guards_verified_compiled_gateway_passed",
+    "reported_by": "Correção do agente nativo conferida nos fontes e nos hashes do relatório de 18 testes; não atribuir essa prova aos três checks anteriores do badge.",
+    "owner": "Agente nativo já ativo na equipe; este agente não edita esses arquivos.",
+    "owned_paths": ["source/packages/core/src/cathorizon-infinite.ts", "source/packages/core/src/session/model-request.ts", "source/packages/core/src/session/compaction.ts"],
+    "two_target_contexts": [
+      {
+        "path": "source/packages/core/src/session/model-request.ts",
+        "reported_line": 174,
+        "verified_line": 175,
+        "source_status": "verified",
+        "required_behavior": "Otimização de contexto Infinite condicionada aos nove IDs; privados e custom conservam o fluxo normal."
+      },
+      {
+        "path": "source/packages/core/src/session/compaction.ts",
+        "reported_line": 519,
+        "verified_line": 520,
+        "source_status": "verified",
+        "required_behavior": "Compactação automática determinística Infinite condicionada aos nove IDs; os demais conservam a compactação normal."
+      }
+    ],
+    "new_build_started_by_this_agent": false,
+    "new_engine_executed": true,
+    "polling_for_build_or_hash": false,
+    "execution_gate": "O coordenador enviou o novo hash 21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0; houve uma execução do helper no caminho novo, com saída exclusiva. Nenhum caminho antigo foi executado."
+  },
+  "minimum_post_fix_integration_plan": [
+    {
+      "id": "INF-RUNTIME-01",
+      "status": "covered_by_native_source_tests_no_repeat_needed",
+      "evidence": "analysis/infinite-context-provider-tests.json",
+      "target": "Preparação real do contexto em SessionModelRequest",
+      "owner": "Agente nativo, nos testes focados de fonte que já possui.",
+      "assertion": "Uma tabela percorre o ponto real de preparação: privado/custom com custo zero conserva o comportamento normal, enquanto predefinido da lista passa pela otimização Infinite. Observar o resultado do contexto, sem mockar o próprio guard nem deduzir o esperado da função nova.",
+      "network": "Fixture local ou serviço de modelo em memória; nenhuma inferência remota."
+    },
+    {
+      "id": "INF-RUNTIME-02",
+      "status": "covered_by_native_source_tests_no_repeat_needed",
+      "evidence": "analysis/infinite-context-provider-tests.json",
+      "target": "Compactação automática em SessionCompaction",
+      "owner": "Agente nativo, nos testes focados de fonte que já possui.",
+      "assertion": "Pelo fluxo real de compactação, privado/custom chega ao caminho normal e não é consumido pelo atalho determinístico Infinite; predefinido da lista continua elegível ao atalho. Conferir o caminho e seu resultado, não somente o retorno booleano do guard.",
+      "network": "Fixture em memória/local e perfil descartável, sem credenciais reais."
+    }
+  ],
+  "compiled_followup": {
+    "status": "passed_release_gateway_56_of_56",
+    "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+    "summary": "analysis/release-0.1.2-gateway.json",
+    "original_result": "analysis/release-0.1.2-gateway/result.json",
+    "original_result_sha256": "0317834ea416a4c381413501c15d3567487afbf90388c543c4cd607130d59191",
+    "helper_execution_count": 1,
+    "checks_passed": 56,
+    "duration_seconds": 4.114,
+    "fixture_calls": 10,
+    "remote_model_called": false,
+    "this_agent": "tools/check_gateway.py passou em 56/56 contratos no novo hash, com reset/persistência da chave, exclusões, JSON/SSE, ferramentas e limpeza próprios. Produto e helpers permaneceram intactos.",
+    "other_agents": "API privada e chats ficam com seus responsáveis; os dois testes de integração focados pertencem ao agente nativo. Os 23 checks GUI e seis rodadas do editor já aprovados não são repetidos apenas pelo badge.",
+    "scope": "Sem novo protocolo, whitelist genérica, feature, harness grande ou segunda equipe. A entrega GitHub e desktop continua com o coordenador."
+  },
+  "execution": {
+    "product_or_helpers_edited": false,
+    "only_file_created_in_original_plan_phase": "analysis/infinite-validation-plan.json",
+    "release_followup_output": "analysis/release-0.1.2-gateway",
+    "release_followup_summary": "analysis/release-0.1.2-gateway.json",
+    "new_agents_created": 0,
+    "tests_run": true,
+    "checks_run": "Três checks anteriores do predicado extraído. Após o novo hash autorizado, uma execução dos 56 contratos do gateway com 10 chamadas à fixture local; nenhuma repetição dos testes fonte.",
+    "latest_source_review": "A revisão dos três fontes foi somente leitura, diff dirigido e hashes. A rodada compilada posterior tem sua própria evidência no resumo release.",
+    "gui_started": false,
+    "owned_fixture_and_engine_started_in_authorized_followup": true,
+    "model_calls": 0,
+    "remote_requests": 0
+  },
+  "confirmed_distinctions": [
+    {
+      "subject": "Badge Infinite",
+      "observation": "A tradução model.tag.free exibe Infinite. Os seletores e tooltips recebem isFreeModel; o diálogo sem plano filtra o catálogo por esse predicado.",
+      "current_source": "A fonte já recebeu uma lista positiva de IDs predefinidos. A condição atual exige pertencer a essa lista e custo de entrada zero ou ausente; custo zero sozinho não basta. Essa leitura não comprova o comportamento do executável já empacotado.",
+      "predefined_provider_ids_observed": ["opencode", "pollinations", "beaverai", "ovhcloud", "kilo-free", "vireonix", "jarvisclaw", "apisfreellm", "miklium"],
+      "refs": [
+        {"path": "source/packages/app/src/providers/models/models.tsx", "line": 19},
+        {"path": "source/packages/v5-web/assets/_assets/models-BUAMkQrC.js", "line": 98},
+        {"path": "source/packages/v5-web/assets/_assets/language-B_v-O6-g.js", "line": 1326}
+      ]
+    },
+    {
+      "subject": "MODE e recuperação",
+      "observation": "ModePolicies define tentativas, orçamento, rotação, troca de modelo e fallback. garantido usa attempts=Infinity e budgetMs=Infinity; normal usa 6 tentativas e 20 minutos. recoveryPolicy lê essa política, sem consultar badge, tradução ou custo do modelo.",
+      "boundary": "O override global inspecionado encaminha hosts fora de opencode.ai ao fetch nativo. O plugin keyless registra recuperação por providerID de cada especificação. Os guards adicionais foram conferidos nos fontes e nos testes do agente nativo; os contratos do gateway passaram depois no novo motor, em prova separada.",
+      "refs": [
+        {"path": "source/packages/util/src/larpcode-settings.ts", "line": 152},
+        {"path": "source/packages/util/src/larpcode-impersonate-fetch.ts", "line": 1618},
+        {"path": "source/packages/util/src/larpcode-impersonate-fetch.ts", "line": 3420},
+        {"path": "source/packages/core/src/plugin/provider/larpcode-keyless.ts", "line": 581},
+        {"path": "source/packages/core/src/plugin/provider/larpcode-keyless.ts", "line": 891}
+      ]
+    },
+    {
+      "subject": "Gateway genérico",
+      "observation": "O gateway pode encaminhar um custom permitido pelo catálogo e continuar excluindo Xingchi, FreeGG e AgentRouter. Essa permissão não torna o modelo Infinite. A lista positiva proposta para a apresentação Infinite não deve substituir a política de roteamento do gateway.",
+      "required_preservation": "Preservar os 56 contratos aprovados no hash final e a capacidade de usar custom normal no servidor. Não recompilar nem repetir o harness apenas para mudar o badge. Se um caminho real do gateway mudar depois, o coordenador avalia verificação proporcional.",
+      "evidence": "analysis/final-0.1.2-gateway.json"
+    }
+  ],
+  "independent_expected_matrix": [
+    {
+      "case": "private-zero-cost",
+      "provider_ids": ["xingchi", "freegg", "agentrouter", "agentrouter-gemini"],
+      "model_id": "infinite-private-zero",
+      "cost": {"input": 0, "output": 0},
+      "expected_infinite_badge": false,
+      "expected_infinite_tooltip": false,
+      "expected_infinite_only_group": false,
+      "expected_general_model_selector": "Presente e selecionável; sem rótulo Infinite."
+    },
+    {
+      "case": "new-custom-zero-cost",
+      "provider_ids": ["fixture-custom-normal"],
+      "model_id": "infinite-custom-zero",
+      "cost": {"input": 0, "output": 0},
+      "expected_infinite_badge": false,
+      "expected_infinite_tooltip": false,
+      "expected_infinite_only_group": false,
+      "expected_general_model_selector": "Presente e selecionável como custom normal; sem rótulo Infinite."
+    },
+    {
+      "case": "predefined-ovh-zero-cost",
+      "provider_ids": ["ovhcloud"],
+      "model_id": "DeepSeek-V4.1-Flash-1017",
+      "cost": {"input": 0, "output": 0},
+      "expected_infinite_badge": true,
+      "expected_infinite_tooltip": true,
+      "expected_infinite_only_group": true,
+      "native_catalog_reference": {"path": "source/packages/core/src/plugin/provider/larpcode-keyless.ts", "line": 30}
+    }
+  ],
+  "four_ui_contexts": [
+    {
+      "id": "INF-UI-01",
+      "context": "Seletor desktop do composer",
+      "targets": [".model-dialog", "[data-slot=search-list-row][data-option-key]"],
+      "identity": "Usar providerID:modelID da linha, não apenas o nome exibido; repetir nomes entre provedores não deve misturar a verificação.",
+      "assertion": "Exigir presença das linhas privadas/custom e ausência de Infinite em cada linha; exigir Infinite na linha OVH predefinida. Selecionar sem enviar prompt.",
+      "refs": [
+        {"path": "source/packages/app/src/providers/models/select-dialog.tsx", "line": 963},
+        {"path": "source/packages/v5-web/assets/_assets/logo-C5YwOsu_.js", "line": 7041}
+      ]
+    },
+    {
+      "id": "INF-UI-02",
+      "context": "Lista compartilhada do catálogo/drawer",
+      "targets": ["[data-slot=model-selector-drawer]", "[data-component=settings-row][data-option-key]"],
+      "identity": "A chave da linha é providerID:modelID, conforme modelKey.",
+      "assertion": "Aplicar a mesma matriz na lista compartilhada usada pelo drawer. Testar esse consumidor uma vez, sem cópias por tema, orientação ou viewport.",
+      "refs": [
+        {"path": "source/packages/app/src/providers/models/select-dialog.tsx", "line": 83},
+        {"path": "source/packages/app/src/providers/models/select-dialog.tsx", "line": 194},
+        {"path": "source/packages/app/src/providers/models/select-dialog.tsx", "line": 214},
+        {"path": "source/packages/v5-web/assets/_assets/logo-C5YwOsu_.js", "line": 6237}
+      ]
+    },
+    {
+      "id": "INF-UI-03",
+      "context": "Tooltip do modelo",
+      "targets": ["Hover/foco no nome da linha identificada por providerID:modelID"],
+      "assertion": "Tooltip privado/custom não deve anexar Infinite ao nome; tooltip OVH deve anexar. Conferir o tooltip da linha atual, não o texto global da página ou um tooltip anterior.",
+      "selector_note": "Usar o tooltip que o DOM real associar à linha; nenhum seletor novo de produto foi solicitado.",
+      "refs": [
+        {"path": "source/packages/app/src/providers/models/tooltip.tsx", "line": 76},
+        {"path": "source/packages/app/src/providers/models/tooltip.tsx", "line": 87},
+        {"path": "source/packages/v5-web/assets/_assets/logo-C5YwOsu_.js", "line": 5257}
+      ]
+    },
+    {
+      "id": "INF-UI-04",
+      "context": "Diálogo de modelos sem plano, grupo Infinite",
+      "targets": ["[data-section=free-models]"],
+      "assertion": "Dentro desse grupo, OVH predefinido aparece com Infinite; nenhum privado/custom da matriz aparece. A ausência nesse grupo não autoriza removê-los do seletor genérico ou do editor.",
+      "refs": [
+        {"path": "source/packages/app/src/providers/models/unpaid.tsx", "line": 42},
+        {"path": "source/packages/app/src/providers/models/unpaid.tsx", "line": 95},
+        {"path": "source/packages/v5-web/assets/_assets/logo-C5YwOsu_.js", "line": 11671}
+      ]
+    }
+  ],
+  "proposed_helper_reuse": {
+    "path": "tools/check_gateway_ui.py",
+    "status": "proposal_only_no_edit",
+    "future_option": "--exercise-models foi apenas uma proposta inicial e não existe no helper lido. Pela decisão final, não há implementação desse modo nem nova execução GUI requerida nesta atividade; os quatro contextos ficam como mapa de cobertura dirigida se o responsável precisar.",
+    "reuse": "Reutilizar locks de host/motor, perfil descartável, autenticação/CDP e limpeza do Job próprio. Isolar os novos checks de modelo para não repetir os 56 contratos HTTP nem as chamadas de geração do fluxo existente.",
+    "data": "Configurar privados e custom com chaves fictícias e custo zero; disponibilizar o modelo OVH predefinido sem chamá-lo. Esperar o catálogo canônico conter todos os IDs e seus custos antes de abrir os seletores. Não simular isFreeModel, traduções ou badges esperados.",
+    "assertion_source": "A tabela esperada é fixa pelo requisito do usuário; não derivar os valores esperados do predicado do produto.",
+    "no_inference": "Nenhum submit, geração HTTP, retry, WARP ou chamada ao upstream. O custo zero é metadado de teste e não prova gratuidade real.",
+    "invariants": [
+      "Trocar a seleção visual não altera MODE nem ativa recuperação.",
+      "Privados e custom continuam no seletor genérico e no editor.",
+      "Custom permitido no gateway não precisa entrar na lista Infinite.",
+      "Relatório futuro registra somente contexto, identidade fictícia, badge esperado/observado e screenshot sanitizado."
+    ],
+    "reuse_refs": [
+      {"path": "tools/check_gateway_ui.py", "line": 128},
+      {"path": "tools/check_gateway_ui.py", "line": 143},
+      {"path": "tools/check_gateway_ui.py", "line": 217}
+    ]
+  },
+  "evidence_preserved": {
+    "gateway_summary": "analysis/final-0.1.2-gateway.json",
+    "gateway_summary_sha256": "06e7343db6f83843e7c6621149945dd387f94e992b0f839de344dc66b4c7cc45",
+    "gateway_result": "analysis/final-0.1.2-gateway/result.json",
+    "gateway_result_sha256": "e8389bbec1d71802b6e67d0f300d81782b3b801ee49306b314b3f0b6878fa184",
+    "gateway_checks": "56/56 PASS preservados no motor 2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb; nenhuma repetição nesta atividade. O resultado não é atribuído ao próximo motor ainda sem hash.",
+    "coordinator_reported_existing_ui": "23 checks GUI e seis rodadas do editor aprovados, informados pela coordenação; não reexecutados nem verificados de novo por este plano."
+  },
+  "source_snapshots": {
+    "source/packages/app/src/providers/models/models.tsx": "259e7e31a23ed442fb727d822c487c865d05fd1eab9c5c719bd1211a13937c0a",
+    "source/packages/v5-web/assets/_assets/models-BUAMkQrC.js": "c21551df108cd305e9f2b7a524d8302c85899a6991fdfd902df196bb4330fed9",
+    "source/packages/v5-web/assets/_assets/logo-C5YwOsu_.js": "77d846a7f4378f70fe381d3b60b3a2c0d86132c8918168ac568a35fc3401efa2",
+    "source/packages/v5-web/assets/_assets/language-B_v-O6-g.js": "9f563ed4861ba7396fb82377c8a99ebe6a14653ec6175348da96de1667fffc51",
+    "source/packages/util/src/larpcode-settings.ts": "8a80614435c824be2e61d9797fb6dd8f1aaf8567e70bd933e2a67658bfea2fcd",
+    "source/packages/util/src/larpcode-impersonate-fetch.ts": "3ecc98f3386201dba07f543d8be05bf195064aa74686dcb6d6c4fbef2378ee31",
+    "source/packages/core/src/plugin/provider/larpcode-keyless.ts": "d30022b2ebda8e36bed228ddb03ede9150320914574da794f7393fb066d904be",
+    "tools/check_gateway_ui.py": "77f2b034832a0fe519bbfc4d93fdc8b2d461d76c45e0ecc4b82796592b9374a3"
+  },
+  "limits": [
+    "Os 18 testes fonte do agente nativo foram conferidos por leitura e hashes, sem reexecução. Os 56 contratos compilados aprovam o gateway no novo hash; não substituem nem ampliam a cobertura específica dos dois guards de sessão.",
+    "O agente de UI é dono do mapa/correção final e o agente de runtime é dono do escopo real dos hooks; este plano não altera suas fontes ou helpers.",
+    "A entrega GitHub/desktop 0.1.2 continua no escopo do coordenador. Não houve GUI, publicação, build ou instalação nesta rodada; somente motor e fixture descartáveis autorizados."
+  ]
+}

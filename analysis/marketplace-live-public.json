@@ -1,0 +1,29 @@
+{
+  "source": "public-site",
+  "total": 56,
+  "items": [
+    {
+      "slug": "viktor-s-rensen",
+      "title": "Viktor S\u00f8rensen",
+      "models": [
+        "DeepSeek V4.1 Flash"
+      ]
+    },
+    {
+      "slug": "nyx-v4",
+      "title": "NYX-V4",
+      "models": [
+        "DeepSeek V4.1 Flash 1017"
+      ]
+    }
+  ],
+  "detail": {
+    "title": "Viktor S\u00f8rensen",
+    "models": [
+      "DeepSeek V4.1 Flash"
+    ],
+    "bodyLength": 6977
+  },
+  "status": "passed",
+  "api_key_used": false
+}

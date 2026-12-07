@@ -1,0 +1,125 @@
+{
+  "success": true,
+  "engine": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-192939-df3083\\cli\\cli-windows-x64\\bin\\opencode.exe",
+  "engine_sha256": "e178abac5e70dbf9d91399bdf353c9af4f77dafff0a3077ecd09da6550929ce7",
+  "engine_sha256_matches_expected": true,
+  "model": "freegg/gpt-6.1-sol",
+  "transport_expected": "Responses",
+  "command_exit_code": 0,
+  "duration_seconds": 18.55,
+  "original_jsonc_preserved": true,
+  "shared_helpers_preserved": true,
+  "profile_directory": "${PROJECT_ROOT}\\analysis\\agent-freegg-live\\0",
+  "raw_logs_private": true,
+  "session_evidence": {
+    "session_id": "ses_db27fea38ffeBAiOKr6ZvilIwO",
+    "response_text": "OK",
+    "response_exact_ok": true,
+    "stored_session_matches_events": true,
+    "stored_workspace_isolated": true,
+    "session_archived": true,
+    "session_model_matches_expected": true,
+    "assistant_model_matches_expected": true,
+    "assistant_finish_reason": "stop",
+    "idle_outcome": "succeeded",
+    "tokens": {
+      "input": 3,
+      "output": 5,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 7671
+      }
+    }
+  },
+  "isolation_evidence": {
+    "helper_reviewed_before_execution": true,
+    "user_directories_and_xdg_roots_disposable": true,
+    "database": "${PROJECT_ROOT}\\analysis\\agent-freegg-live\\0\\smoke.sqlite",
+    "database_inspection_mode": "read-only",
+    "service_discovery_uses_disposable_xdg_state": true,
+    "source_jsonc_access": "read-only",
+    "user_machine_environment_changed": false,
+    "proxy_changed": false,
+    "product_changed": false,
+    "helpers_changed": false
+  },
+  "limitations": [
+    "The successful CLI session and its persisted model were verified; no HTTP traffic capture was performed. Responses is the expected provider transport."
+  ],
+  "review": {
+    "status": "findings-in-installed-app-harness",
+    "source_git_head": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+    "reviewed_sha256": {
+      "source/packages/core/src/generate.ts": "910e33a7cbff263b95b7ab8c7798d8312a5952d8ad43fa39b3ac310fda45172b",
+      "source/packages/core/test/generate.test.ts": "7ab469e7959ed54db4f2f08a342c10d6283504a41af560abbbb6d9d48f3aee0a",
+      "tools/check_installed_app.py": "b8d9cf89746f8b4fca8dfcecfdf69996db19a05e7a906cc15cc984d06aafcc2d"
+    },
+    "generation_diff": {
+      "findings": [],
+      "app_service_provided_by_node": true,
+      "all_generate_test_layers_provide_app": true,
+      "headers_match_canonical_session_request": true,
+      "duplicate_header_introduced": false,
+      "note": "App.Service is acquired once and App.node supplies it. User-Agent and x-opencode-client match session/model-request.ts; the HTTP transport normalizes header names. The 22 previously passed generation tests were not rerun."
+    },
+    "findings": [
+      {
+        "id": "installed-import-needs-network-flag",
+        "severity": "P2",
+        "file": "tools/check_installed_app.py",
+        "line": 176,
+        "problem": "--check-opencode-import alone reads report['network_startup'], which is populated only with --check-network-startup. An otherwise successful import check raises KeyError.",
+        "recommendation": "Read and validate startup state for either flag, or declare the dependency before launching the application.",
+        "evidence": "AST inspection confirmed the write is guarded at line 156 and the independent read at line 165."
+      },
+      {
+        "id": "installed-provider-keys-conditional-on-import",
+        "severity": "P2",
+        "file": "tools/check_installed_app.py",
+        "line": 55,
+        "problem": "--check-provider-models without --check-opencode-import drops the four provider key variables when building the child environment. Providers configured with environment references can fail although the parent has valid keys.",
+        "recommendation": "Forward the supported provider key variables when either provider inference or import validation is requested.",
+        "evidence": "The environment allowlist excludes provider keys; their only copy block is guarded by check_opencode_import."
+      },
+      {
+        "id": "installed-watchdog-concurrent-cleanup",
+        "severity": "P2",
+        "file": "tools/check_installed_app.py",
+        "line": 81,
+        "related_lines": [311, 319, 321],
+        "problem": "The watchdog thread can call owned.close() concurrently with normal or exception cleanup. Timer.cancel() does not stop an already running callback, and OwnedGui.close() is neither synchronized nor idempotent.",
+        "recommendation": "Serialize ownership transfer with a lock; detach the owned object once before closing it and ensure only one thread writes the final result.",
+        "evidence": "An in-memory AST fixture executed the existing OwnedGui.close method concurrently using synthetic API handles: both process and job handles were closed twice. No Windows API or product process was invoked."
+      }
+    ],
+    "validation": {
+      "python_compile_without_pycache": ["tools/check_installed_app.py", "tools/test_smoke_engine.py"],
+      "smoke_engine_unittest": {"command": "python -B -m unittest discover -s tools -p test_smoke_engine.py -q", "tests": 8, "passed": 8},
+      "provider_called_again": false,
+      "product_or_helpers_edited": false,
+      "excluded": ["statistics stack", "clippy", "the 22 already passed generation tests"]
+    },
+    "limitations": ["The installed GUI harness was reviewed statically; no real application was launched for this review.", "The principal agent owns subsequent harness edits; findings describe the recorded SHA256 snapshot."]
+  },
+  "results": [
+    {
+      "model": "freegg/gpt-6.1-sol",
+      "passed": true,
+      "profile_isolated": true,
+      "exit_code": 0,
+      "response_nonempty": true,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ]
+    }
+  ],
+  "evidence_paths": [
+    "${PROJECT_ROOT}\\analysis\\agent-freegg-live\\result.json",
+    "${PROJECT_ROOT}\\analysis\\agent-freegg-live\\0\\stdout.private.log",
+    "${PROJECT_ROOT}\\analysis\\agent-freegg-live\\0\\stderr.private.log",
+    "${PROJECT_ROOT}\\analysis\\agent-freegg-live\\0\\smoke.sqlite"
+  ]
+}

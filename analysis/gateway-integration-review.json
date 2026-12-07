@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "status": "read_only_review_complete_one_P2_reported",
+  "scope": {
+    "subject": "Integração do gateway próprio com catálogo filtrado, ModelResolver, PluginHooks, stream e helper de validação real.",
+    "product_or_shared_helpers_modified": false,
+    "gateway_module_imported_or_lifecycle_acquired": false,
+    "servers_started_or_stopped": false,
+    "ports_bound_or_probed": false,
+    "inference_or_remote_calls": 0,
+    "private_profiles_or_provider_keys_read": false,
+    "cargo_build_installation_or_rea_executed": false
+  },
+  "confirmed_integration": [
+    {
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:548",
+      "observation": "runInLocation fornece os serviços existentes da localização global.config, incluindo Provider.Service e PluginHooks.Service. Não cria um runtime global ou registro paralelo de plugins."
+    },
+    {
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:549",
+      "observation": "availableModels filtra os IDs privados e o endpoint de provider/model. A listagem e streamChat usam esse pool; streamChat exige o identificador completo selecionado e confere novamente o endpoint resolvido. Modelo desconhecido não cai no default global. As localizações pertencem ao snapshot tipado indicado abaixo."
+    },
+    {
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:644",
+      "observation": "O caller cria uma única SessionID para os headers canônicos e a passa ao prepare. Usa App.useragent(app), x-opencode-client e x-opencode-session."
+    },
+    {
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:661",
+      "observation": "prepare recebe request, resolved.ref, sessionID e allowURL ligado à política do gateway. llm.stream recebe prepared.request e prepared.options; portanto os hooks HTTP do adaptador são efetivamente oferecidos ao transporte."
+    },
+    {
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:561",
+      "observation": "O lifecycle registra activeBridge antes de syncGateway e o limpa na finalização antes de fechar o listener próprio. A ponte usa ModelResolver e LLMClient canônicos. Nenhum fluxo de startup foi executado nesta revisão."
+    },
+    {
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:404",
+      "observation": "Falhas da geração são capturadas no handler: SSE já iniciado emite um frame error e encerra; resposta JSON usa erro com type=api_error. A adaptação de erro não preserva uma categoria tipada completa do upstream, mas não foi tratada como novo blocker nesta revisão."
+    }
+  ],
+  "helper_review": {
+    "path": "tools/check_gateway_live.py",
+    "source_sha256": "0459b57be1ee259f71a0fd74d46e8205ad7ef9bcf4bc52fbbf26c66c4c04f5bc",
+    "python_ast_and_in_memory_compile_passed": true,
+    "helper_imported_or_executed": false,
+    "default_model": "opencode/hy4-flash-free",
+    "observations": [
+      "Valida o SHA indicado do motor, cria saída nova e usa prepare_environment com raízes e banco isolados.",
+      "Remove GAMBIARRA_GATEWAY_ENABLED somente do ambiente descartável; não altera o plano compartilhado nem variáveis persistentes.",
+      "O ambiente inicial de prepare_environment permite somente variáveis básicas do Windows. O helper não reinjeta XINGCHI_API_KEY, FREEGG_API_KEY, AGENTROUTER_API_KEY ou CODEX_GATEWAY_API_KEY.",
+      "O JSONC original é referenciado por integrations.json apenas como fonte de leitura; seu SHA é conferido novamente na finalização.",
+      "Portas do controle e gateway são escolhidas separadamente; readiness exige que /api/info informe o PID do processo iniciado.",
+      "Confere catálogo, modelo escolhido e exclusão dos quatro IDs privados antes do único pedido de geração. A chave do gateway é obtida em memória pela API de controle autenticada.",
+      "O relatório grava metadados, exact_ok e códigos selecionados, sem publicar a resposta do modelo, a chave do gateway, a senha de controle ou a configuração privada.",
+      "A finalização chama stop_owned_process somente para o processo que o helper iniciou."
+    ],
+    "new_P1_or_P2_confirmed_in_helper": false,
+    "limits": [
+      "A disponibilidade do modelo público e a geração real não foram testadas por esta revisão.",
+      "private_provider_called=false é declarado pelo helper com base em seu desenho e seleção de catálogo; não resulta de captura independente de tráfego.",
+      "success exige HTTP 200 e texto não vazio; exact_ok registra separadamente se o texto foi exatamente OK.",
+      "real_provider_inference/model_request são marcados antes do pedido e indicam a tentativa do fluxo; somente success com conteúdo comprova seu resultado positivo."
+    ]
+  },
+  "findings": [
+    {
+      "id": "GW-INTEGRATION-001",
+      "priority": "P2",
+      "status": "reported_to_coordinator_not_fixed_by_reviewer",
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:101",
+      "title": "IPv4 mapeado em IPv6 passa pela exclusão do próprio gateway e do proxy privado.",
+      "trigger": "Usar um provider com outro ID e baseURL http://[::ffff:127.0.0.1]:4199/v1 ou http://[::ffff:127.0.0.1]:8787/v1.",
+      "observed": "O predicado real retorna true para as duas URLs. URL.hostname normaliza o endereço para [::ffff:7f00:1], que não aparece na comparação limitada a 127.0.0.1, localhost e [::1]. Os equivalentes IPv4 diretos retornam false.",
+      "impact": "Um alias pode atravessar tanto a seleção do catálogo quanto allowURL, pois ambos usam o mesmo predicado. Isso reabre acesso ao proxy que deveria estar separado e pode causar recursão quando a rota aponta ao próprio gateway com sua chave válida e um modelo autorreferente.",
+      "evidence": "Execução isolada da função extraída da fonte e transpilada por Bun 1.4.4, com dependência Settings em memória. Nenhum módulo de servidor foi importado e nenhuma conexão foi aberta.",
+      "proof_scope": "Comprova a decisão incorreta do filtro. O acesso TCP, a autenticação da rota e um ciclo de recursão não foram executados.",
+      "later_source_read": "O corpo do predicado foi relido após uma mudança concorrente no gateway; a mesma comparação ainda estava presente no SHA c91cc344f969c005eb958a994a7746afdcd63b62eedbbb93290373e8f79286df.",
+      "recommended_fix": "Normalizar a identidade do host incluindo IPv4 mapeado em IPv6 antes de comparar portas próprias/8787, ou rejeitar explicitamente esses aliases locais. Aplicar a mesma regra no catálogo e no callback allowURL e cobrir os dois destinos com teste offline. Não alterar o comportamento de HTTPS público do Pollinations."
+    }
+  ],
+  "checks": {
+    "bun_version": "1.4.4",
+    "transpile": {
+      "method": "Bun.Transpiler.transformSync com loader=ts e target=bun, sem executar os módulos.",
+      "passed": true,
+      "files": [
+        "source/packages/server/src/gambiarra-local-gateway.ts",
+        "source/packages/core/src/cathorizon-gateway-request.ts",
+        "source/packages/util/src/larpcode-settings.ts"
+      ],
+      "core_helper_package_export_resolved": true,
+      "export_check": "import.meta.resolve('@opencode/core/cathorizon-gateway-request') resolve o novo arquivo pelo export wildcard existente. O padrão namespace export já foi exercitado pelos 11 testes do helper."
+    },
+    "focused_typecheck": {
+      "command": "bun --no-env-file check --no-script --project [ISOLATED_TEMP]/tsconfig.review.json --no-pretty",
+      "configuration": "Configuração temporária estende server/tsconfig.json, inclui gateway e helper, segue os imports e usa noEmit=true, incremental=false, composite=false e skipLibCheck=true.",
+      "exit_code": 1,
+      "passed": false,
+      "errors": 20,
+      "dependency_files_with_errors": 8,
+      "files_checked": 1065,
+      "errors_in_gateway_helper_or_settings": 0,
+      "started_at_utc": "2026-12-06T23:44:40.676001+00:00",
+      "elapsed_seconds": 2.88,
+      "dependency_error_locations": [
+        "source/packages/core/src/config/plugin/compatibility.ts:93",
+        "source/packages/core/src/gambiarra-jb-catalog.ts:225",
+        "source/packages/core/src/plugin/provider/beaverai.ts:1",
+        "source/packages/core/src/plugin/provider/larpcode-keyless.ts:4",
+        "source/packages/core/src/session/compaction.ts:535",
+        "source/packages/core/src/session/gambiarra-backend-context.ts:261",
+        "source/packages/core/src/tool/plugin/autojb.ts:46",
+        "source/packages/util/src/larpcode-impersonate-fetch.ts:695"
+      ],
+      "interpretation": "As assinaturas de prepare, runInLocation e llm.stream não geraram diagnósticos nesse snapshot. A verificação completa não passou devido a erros em dependências fora do escopo. Sua origem temporal não foi atribuída a esta mudança; nenhum desses arquivos foi alterado pelo revisor."
+    },
+    "pure_policy_results": [
+      {"url": "http://127.0.0.1:4199/v1", "allowed": false},
+      {"url": "http://127.0.0.1:8787/v1", "allowed": false},
+      {"url": "http://[::ffff:127.0.0.1]:4199/v1", "allowed": true},
+      {"url": "http://[::ffff:127.0.0.1]:8787/v1", "allowed": true},
+      {"url": "https://text.pollinations.ai/openai", "allowed": true}
+    ],
+    "provider_keys_forwarded": false,
+    "dotenv_disabled": true,
+    "home_xdg_and_cache_isolated": true,
+    "python_bytecode_written": false,
+    "inference_executed": false,
+    "existing_11_helper_tests_repeated": false,
+    "optional_settings_copy": "analysis/gateway-settings-tests.json"
+  },
+  "source_snapshots": {
+    "typed_and_transpiled": {
+      "source/packages/server/src/gambiarra-local-gateway.ts": "d5cd39ae1ebe5be693b49310b47b5ea5b9d5e8898418fb6e7323d06bb09317e5",
+      "source/packages/core/src/cathorizon-gateway-request.ts": "b1a5bf6120c9fbfebda6832968edb7d51983735c876542442d6349fc058fc580",
+      "source/packages/util/src/larpcode-settings.ts": "ceb49e0b905090681dbfa5edf97d7d1732d326a78bd2940f5c3b97fb67eee232",
+      "tools/check_gateway_live.py": "0459b57be1ee259f71a0fd74d46e8205ad7ef9bcf4bc52fbbf26c66c4c04f5bc"
+    },
+    "unchanged_during_focused_checks": true,
+    "later_observed_at_utc": "2026-12-06T23:47:13.390220+00:00",
+    "later_gateway_sha256": "c91cc344f969c005eb958a994a7746afdcd63b62eedbbb93290373e8f79286df",
+    "later_settings_sha256": "8a80614435c824be2e61d9797fb6dd8f1aaf8567e70bd933e2a67658bfea2fcd",
+    "helper_and_live_test_tool_unchanged": true,
+    "later_changes_reviewed": "Leitura dirigida confirmou o predicado de isolamento ainda sem IPv4 mapeado, sessionID compartilhada, allowURL, serviços da localização e llm.stream com options. Settings agora normaliza espaços da chave própria. Não se repetiu o typecheck sobre a edição posterior.",
+    "limits": "Relatório de revisão de fontes em um momento definido. Não valida o motor compilado, a UI em edição ou alterações posteriores dos outros responsáveis."
+  }
+}

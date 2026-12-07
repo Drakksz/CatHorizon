@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "product_source_version": "0.1.2",
+  "status": "source_investigation_complete_runtime_not_executed",
+  "snapshot_note": "Esta investigação registra o código anterior à implementação do capítulo do gateway pela equipe. Alterações posteriores de server, util e UI pertencem aos responsáveis designados; os achados não certificam a condição atual desses arquivos.",
+  "subsequent_authorized_helper": "analysis/gateway-request-helper.json",
+  "scope": {
+    "task": "Investigar o servidor de APIs próprio do aplicativo, sua inicialização, portas, autenticação e isolamento dos provedores Xingchi, FreeGG e AgentRouter.",
+    "product_sources_modified": false,
+    "native_or_build_scripts_modified": false,
+    "servers_started_or_stopped": false,
+    "ports_bound_or_probed": false,
+    "http_or_model_calls": 0,
+    "private_profiles_or_credentials_read": false,
+    "build_or_publication_performed": false,
+    "only_project_output_written": "analysis/gateway-lifecycle-investigation.json"
+  },
+  "conclusion": {
+    "startup_hook_exists": true,
+    "binding": "O gateway usa node:http.createServer e listen em 127.0.0.1; não depende de uma chamada Bun.serve separada.",
+    "own_gateway_default": "http://127.0.0.1:4199/v1",
+    "external_proxy_origin": "http://127.0.0.1:8787",
+    "default_enabled": true,
+    "source_supported_causes_of_enabled_but_stopped": [
+      "Porta fixa ocupada: o evento de erro do bind deixa running=false e salva lastError; o processo principal ainda pode concluir o startup.",
+      "A variável GAMBIARRA_GATEWAY_ENABLED=0 prevalece sobre uma preferência true salva. Nesse caso o status efetivo informa enabled=false, e não enabled=true.",
+      "A interface pode consultar um servidor diferente do host atual quando há vários servidores HTTP cadastrados, pois seleciona o primeiro da lista."
+    ],
+    "installed_failure_cause_confirmed": false,
+    "reason_not_confirmed": "Não foram consultados o processo instalado, seu ambiente, seus arquivos privados, seus listeners ou o endpoint de status. A análise identifica os caminhos causais no código, sem atribuir um deles à instância do usuário.",
+    "independence_gap": "O listener é separado do proxy 8787, mas usa o catálogo global de chat e as credenciais do ModelResolver. Não há filtro que separe os provedores próprios dos importados, autenticação própria de entrada ou bloqueio de modelos que apontem ao próprio gateway."
+  },
+  "startup_flow": [
+    {
+      "step": 1,
+      "location": "native/desktop/src/paths.rs:16",
+      "behavior": "O host define a raiz própria em %LOCALAPPDATA%/CatHorizon, com subdiretórios config, data, cache e state."
+    },
+    {
+      "step": 2,
+      "location": "native/desktop/src/desktop.rs:106",
+      "behavior": "O worker localiza o motor, executa network::prepare e só depois Sidecar::spawn. Uma falha anterior de rede impede iniciar o motor e, consequentemente, o gateway. Não existe um daemon do gateway iniciado pelo host em separado."
+    },
+    {
+      "step": 3,
+      "location": "native/desktop/src/sidecar.rs:41",
+      "behavior": "O host aloca uma porta efêmera para a API/UI principal e cria credenciais de controle próprias. Essa porta é distinta da porta fixa 4199 do gateway."
+    },
+    {
+      "step": 4,
+      "location": "native/desktop/src/sidecar.rs:62",
+      "behavior": "O filho executa serve --hostname 127.0.0.1 --port PORTA_EFEMERA e recebe as raízes XDG próprias. Remove leases e configurações explícitas herdadas listadas no código, mas não remove GAMBIARRA_GATEWAY_ENABLED ou GAMBIARRA_GATEWAY_PORT; essas variáveis podem ser herdadas do processo pai."
+    },
+    {
+      "step": 5,
+      "location": "source/packages/cli/src/index.ts:7",
+      "behavior": "O bootstrap e cathorizon-config carregam antes dos handlers. A importação de JSONC seleciona uma fonte de configuração de provedores; não é o arquivo de preferências localGatewayEnabled/localGatewayPort."
+    },
+    {
+      "step": 6,
+      "location": "source/packages/cli/src/commands/handlers/serve.ts:6",
+      "behavior": "serve chama ServerProcess.run em modo default, service ou stdio. A CLI não contém outro gate dedicado ao gateway; o gate efetivo é LarpcodeSettings.resolved().localGatewayEnabled."
+    },
+    {
+      "step": 7,
+      "location": "source/packages/cli/src/server-process.ts:107",
+      "behavior": "No modo service, o ambiente configurado do serviço é aplicado ao processo antes do import de @opencode/server/process. O modo default do host não carrega esse ambiente salvo do serviço, mas conserva o ambiente herdado do pai."
+    },
+    {
+      "step": 8,
+      "location": "source/packages/server/src/process.ts:102",
+      "behavior": "O servidor principal constrói createRoutes. O listener principal usa node:http e Effect NodeHttpServer; sua inicialização não é uma chamada Bun.serve do gateway."
+    },
+    {
+      "step": 9,
+      "location": "source/packages/server/src/routes.ts:203",
+      "behavior": "makeRoutes inclui Layer.effectDiscard(GambiarraGatewayLifecycle) com os serviços da aplicação. A inclusão não é condicionada ao ambiente: o lifecycle sempre pode registrar a ponte, e syncGateway decide se abre o listener. createEmbeddedRoutes também usa makeRoutes."
+    },
+    {
+      "step": 10,
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:476",
+      "behavior": "O lifecycle obtém Global, LocationServiceMap e LLMClient, prepara a localização global de configuração e atribui activeBridge. Depois chama syncGateway uma vez."
+    },
+    {
+      "step": 11,
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:444",
+      "behavior": "syncGateway lê as preferências efetivas. OFF encerra o listener próprio; ON com a mesma porta já ativa reutiliza-o; caso contrário chama startGateway, que para o anterior e faz listen na porta configurada em 127.0.0.1."
+    },
+    {
+      "step": 12,
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:662",
+      "behavior": "A finalização do escopo limpa activeBridge e fecha o listener. O servidor de APIs próprio vive junto do motor; fechar o aplicativo que possui o sidecar encerra esse gateway."
+    }
+  ],
+  "defaults_and_precedence": {
+    "source": "source/packages/util/src/larpcode-settings.ts",
+    "defaults_location": "source/packages/util/src/larpcode-settings.ts:99",
+    "enabled": true,
+    "port": 4199,
+    "hostname": "127.0.0.1",
+    "settings_file": "%LOCALAPPDATA%/CatHorizon/data/opencode/larpcode-settings.json no host instalado; em outros contextos, roots(opencode).data/larpcode-settings.json.",
+    "settings_file_location": "source/packages/util/src/larpcode-settings.ts:18",
+    "enabled_precedence": ["GAMBIARRA_GATEWAY_ENABLED válido", "localGatewayEnabled boolean salvo", "true"],
+    "port_precedence": ["GAMBIARRA_GATEWAY_PORT numérico válido para envNumber", "localGatewayPort numérico salvo", "4199"],
+    "resolution_location": "source/packages/util/src/larpcode-settings.ts:329",
+    "boolean_env_true_values": ["1", "true", "yes", "on"],
+    "boolean_env_false_values": ["0", "false", "no", "off"],
+    "env_trimmed_and_case_insensitive": true,
+    "port_setter_range": "1024 a 65535; grava inteiro",
+    "port_setter_location": "source/packages/util/src/larpcode-settings.ts:425",
+    "env_port_validation_difference": "envNumber aceita qualquer número finito >=1 e aplica floor, sem o teto 65535 do setter. Uma variável inválida para listen pode causar falha; a porta deve ser validada também na resolução e no bind.",
+    "missing_or_unreadable_settings_file": "read() devolve objeto vazio, portanto usa o ambiente ou os defaults.",
+    "native_setup_defaults": "O instalador preserva o objeto de preferências existente e altera opções de rede, sem atribuir localGatewayEnabled ou localGatewayPort em persist_network_preferences.",
+    "native_setup_location": "native/installer/src/windows/mod.rs:468",
+    "smoke_gate": {
+      "location": "analysis/v5-smoke-execution-plan.json:16",
+      "value": "GAMBIARRA_GATEWAY_ENABLED=0",
+      "meaning": "Desliga intencionalmente o listener próprio nos perfis de teste. As validações anteriores de chat/editor com esse plano não demonstram que a porta 4199 foi aberta.",
+      "production_default_inferred_from_smoke": false
+    },
+    "profile_mismatch": "Um processo sem as mesmas raízes XDG pode ler outro arquivo de preferências. OPENCODE_CONFIG_DIR altera a localização de configuração, mas não substitui por si só roots(opencode).data, usado pelo arquivo de switches."
+  },
+  "ports": [
+    {
+      "role": "Gateway próprio OpenAI-compatible",
+      "origin": "http://127.0.0.1:4199",
+      "base_url": "http://127.0.0.1:4199/v1",
+      "port_control": "GAMBIARRA_GATEWAY_PORT ou localGatewayPort",
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:435"
+    },
+    {
+      "role": "Proxy externo já existente de Xingchi/FreeGG/AgentRouter",
+      "origin": "http://127.0.0.1:8787",
+      "configured_routes": ["/v1", "/freegg/v1", "/agentrouter/v1"],
+      "location": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js:2558",
+      "ownership": "Externo ao gateway próprio; preservar diretório, processo e credenciais. Não usar 8787 como porta do novo listener."
+    },
+    {
+      "role": "API/UI principal do host nativo",
+      "origin": "http://127.0.0.1:PORTA_EFEMERA",
+      "location": "native/desktop/src/sidecar.rs:41",
+      "authentication": "Senha de controle aleatória e pareamento próprios do sidecar, independentes do listener 4199."
+    },
+    {
+      "role": "serve avulso sem --port",
+      "origin": "http://127.0.0.1:4096 ou próxima porta disponível",
+      "location": "source/packages/server/src/process.ts:151",
+      "note": "Esse fallback do listener principal não é aplicado ao gateway fixo 4199. O serviço gerenciado usa seu próprio default por canal."
+    }
+  ],
+  "management_and_authentication": {
+    "control_get": {
+      "path": "GET /_larpcode/gateway na API principal",
+      "location": "source/packages/server/src/handlers/gambiarra-marketplace.ts:684",
+      "result": "ok, status e models; GET consulta estado e catálogo, sem chamar syncGateway."
+    },
+    "control_post": {
+      "path": "POST /_larpcode/gateway na API principal",
+      "location": "source/packages/server/src/handlers/gambiarra-marketplace.ts:698",
+      "input_fields": ["enabled boolean", "port number finito"],
+      "flow": "Grava preferências, chama syncGateway e retorna ok:true, status e models. Falha de gravação retorna 400; falha de bind capturada em startGateway retorna no status, sem transformar a resposta em falha HTTP."
+    },
+    "control_authentication": {
+      "location": "source/packages/server/src/process.ts:190",
+      "behavior": "No servidor principal do host, dispatch exige a autenticação de controle/cookie apropriada antes de encaminhar a rota. A configuração desse listener não autentica automaticamente o node:http separado do gateway."
+    },
+    "data_endpoints": ["GET / ou /health", "GET /v1/models ou /models", "POST /v1/chat/completions ou /chat/completions"],
+    "unsupported_protocols": "O handler próprio não implementa /v1/responses ou a API nativa Gemini. Essas bibliotecas/protocolos podem ser usados internamente pelo resolver, mas a entrada do gateway é Chat Completions.",
+    "inbound_api_key_verified": false,
+    "authentication_evidence": "handleRequest não compara Authorization ou x-api-key. getGatewayStatus anuncia apiKeyHint=gambiarra-local (any key accepted). Ausência de chave também não é rejeitada.",
+    "authentication_location": "source/packages/server/src/gambiarra-local-gateway.ts:133",
+    "key_hint_location": "source/packages/server/src/gambiarra-local-gateway.ts:462",
+    "cors": "Access-Control-Allow-Origin=*; authorization e x-api-key são apenas permitidos pelo CORS, não verificados.",
+    "upstream_credentials": "A execução interna usa ModelResolver e a conexão ativa da integração do provedor selecionado. A chave informada pelo cliente ao listener próprio não é a chave de Xingchi/FreeGG/AgentRouter.",
+    "upstream_credentials_location": "source/packages/core/src/model-resolver.ts:498"
+  },
+  "ui_state": {
+    "path": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js",
+    "management_origin_selection_location": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js:3145",
+    "management_origin_selection": "Seleciona t.list.find com http.url; não filtra a instância própria por t.current ou ownUrl. Em ambiente com vários servidores pode editar outro servidor.",
+    "server_context_evidence": "source/packages/v5-web/assets/_assets/health-Dl7rgX9b.js:254",
+    "control_auth": "Envia Basic com a senha do servidor HTTP escolhido, quando presente.",
+    "enabled_switch": "O switch lê status.enabled; o badge lê status.running. ON não significa listener iniciado.",
+    "running_badge_location": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js:3227",
+    "enabled_switch_location": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js:3258",
+    "bind_error_displayed": "status.error é mostrado no painel; não foi afirmado que o erro é invisível.",
+    "error_display_location": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js:3273",
+    "copied_key": "A UI copia o literal gambiarra-local; ele é um placeholder aceito pelo código atual, sem valor de autenticação.",
+    "copied_key_location": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js:3314",
+    "status_refresh": "Consulta ao montar/reagir à origem e após POST. Não há timer de recuperação do listener nesse componente."
+  },
+  "findings": [
+    {
+      "id": "GW-LIFECYCLE-01",
+      "evidence_type": "source_confirmed_conditional_failure",
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:429",
+      "problem": "Colisão na porta fixa não impede o startup da API principal e não gera tentativa automática posterior.",
+      "trigger": "Outra instância/perfil ocupa 4199, ou o usuário configura 8787 já usado pelo proxy externo.",
+      "observed_code_path": "O listener recebe erro como EADDRINUSE, define running=false/lastError e resolve a Promise com status. O lifecycle aceita esse retorno e o processo principal pode chegar a status.ready. GET não tenta novo bind; somente um novo sync ou startup tenta novamente.",
+      "runtime_reproduced": false,
+      "proposal": "Manter 4199 como default próprio, distinguir erro de bind de preferência desligada, mostrar porta/origem/PID do proprietário quando disponível e devolver falha coerente ao POST. Nunca encerrar ou reutilizar cegamente o processo de 8787."
+    },
+    {
+      "id": "GW-CONFIG-01",
+      "evidence_type": "source_confirmed_precedence",
+      "location": "source/packages/util/src/larpcode-settings.ts:329",
+      "problem": "Um override de ambiente OFF continua vencendo a preferência salva após reiniciar.",
+      "trigger": "Motor recebe GAMBIARRA_GATEWAY_ENABLED=0 do harness, serviço ou processo pai.",
+      "observed_code_path": "set grava o arquivo, mas resolved e syncGateway continuam lendo o ambiente antes dele. O host não remove essa variável. sources() não inclui campos de origem para gateway enabled/port, dificultando identificar o override pela API atual.",
+      "installed_process_environment_inspected": false,
+      "proposal": "Expor requestedEnabled/effectiveEnabled/source e a origem da porta, preservando overrides explícitos. Manter o gate 0 apenas no harness que o solicitou; não alterar variáveis persistentes nem copiar defaults de smoke para o produto."
+    },
+    {
+      "id": "GW-AUTH-01",
+      "evidence_type": "source_confirmed",
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:133",
+      "problem": "O listener próprio não exige sua própria chave de acesso.",
+      "impact": "Qualquer cliente que alcance o loopback pode listar modelos ou usar as contas já conectadas ao motor; o literal mostrado pela UI não restringe esse acesso.",
+      "proposal": "Criar uma chave de entrada exclusiva do gateway no perfil CatHorizon, validá-la em /v1/models e /v1/chat/completions e responder 401 para chave ausente/incorreta. Não reutilizar chaves upstream ou a senha de controle temporária do sidecar."
+    },
+    {
+      "id": "GW-INVENTORY-01",
+      "evidence_type": "source_confirmed",
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:487",
+      "problem": "O catálogo exporta todo modelo chat disponível, incluindo provedores externos importados.",
+      "execution_location": "source/packages/server/src/gambiarra-local-gateway.ts:511",
+      "impact": "O servidor anunciado como próprio não está isolado de Xingchi, FreeGG e AgentRouter. Filtrar somente GET /models seria insuficiente: o POST constrói refs explícitas e usa resolver.resolve fora de uma política própria.",
+      "proposal": "Aplicar a mesma seleção de modelos autorizados à listagem, ao POST explícito e ao default. Excluir xingchi, freegg, agentrouter e agentrouter-gemini, mais aliases cujo destino efetivo seja o proxy 8787. Selecionar apenas modelos internos aprovados e realmente disponíveis."
+    },
+    {
+      "id": "GW-RECURSION-01",
+      "evidence_type": "source_confirmed_missing_guard_conditional_risk",
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:537",
+      "problem": "Um provedor/modelo configurado com baseURL no próprio gateway pode ser selecionado pelo gateway novamente.",
+      "trigger": "Adicionar uma rota OpenAI-compatible para http://127.0.0.1:4199/v1 e escolhê-la, diretamente ou como default, entre os modelos globais.",
+      "observed_code_path": "ModelResolver prepara o destino configurado, llm.stream envia ao mesmo listener e a nova requisição volta à mesma seleção. Não há guarda por endpoint ou marcador de salto no handler.",
+      "loop_executed": false,
+      "proposal": "Rejeitar destinos efetivos do próprio listener, considerando provider, modelo e variante, antes da listagem e da execução. Normalizar aliases de loopback e verificar a origem real, não somente nomes de provider. Acrescentar limite de salto defensivo para encadeamentos locais."
+    },
+    {
+      "id": "GW-MODEL-01",
+      "evidence_type": "source_confirmed",
+      "location": "source/packages/server/src/gambiarra-local-gateway.ts:514",
+      "problem": "Nome de modelo desconhecido sem slash pode cair silenciosamente no default global.",
+      "related_location": "source/packages/core/src/model-resolver.ts:568",
+      "observed_code_path": "Se input.model não casa com o catálogo e não contém provider/model, ref permanece undefined; resolver.resolve(undefined) escolhe fallback/default. Esse default pode pertencer aos provedores externos ou ao próprio gateway.",
+      "proposal": "Responder 404 para modelo explícito fora do catálogo permitido. Se model estiver ausente, usar somente um default aprovado do gateway; catálogo vazio deve gerar erro claro, sem fallback para provedores excluídos."
+    },
+    {
+      "id": "GW-UI-ORIGIN-01",
+      "evidence_type": "source_confirmed_conditional_origin_mismatch",
+      "location": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js:3145",
+      "problem": "A origem de gerenciamento é o primeiro servidor HTTP da lista, sem exigir que seja o motor próprio atual.",
+      "single_server_failure_claimed": false,
+      "proposal": "Vincular controles e status ao servidor da instância atual. Mostrar claramente origem de gerenciamento e baseURL de dados, mantendo 4199 e 8787 diferenciados."
+    }
+  ],
+  "proposed_isolation": {
+    "implementation_performed": false,
+    "listener": "Conservar node:http e 127.0.0.1:4199 como default; porta ajustável válida, sem bind em interfaces externas. Não renomear bibliotecas, módulos ou IDs genéricos apenas por marca.",
+    "separate_endpoints": {
+      "control": "API principal da instância atual: /_larpcode/gateway, com sua autenticação existente.",
+      "own_api": "http://127.0.0.1:4199/v1, com chave de entrada própria.",
+      "external_proxy": "http://127.0.0.1:8787 com suas rotas e credenciais existentes, preservadas."
+    },
+    "inbound_key": "Gerar e persistir uma chave exclusiva do gateway em armazenamento privado do perfil, apresentar mascarada e permitir rotação explícita. Validar em tempo constante; não registrar valor ou hash da chave em relatórios públicos.",
+    "model_policy": {
+      "excluded_provider_ids": ["xingchi", "freegg", "agentrouter", "agentrouter-gemini"],
+      "own_adapter_provider_id_if_registered": "Excluir também qualquer ID atribuído ao cliente do próprio gateway.",
+      "effective_endpoint_rules": "Rejeitar origens do próprio listener e do proxy externo 8787 mesmo quando o provider foi renomeado; considerar overrides por modelo/variante.",
+      "allowed_inventory": "Usar uma seleção explícita dos provedores internos aprovados. A implementação atual de modelos sem chave em core/plugin/provider/larpcode-keyless.ts demonstra uma possível origem de catálogo, não uma garantia de disponibilidade remota.",
+      "enforcement": "Uma regra compartilhada deve governar GET /models, seleção explícita no POST e default sem model.",
+      "no_available_models": "Retornar catálogo vazio e erro de indisponibilidade na geração, sem usar implicitamente X/F/AR."
+    },
+    "lifecycle": "Manter o acquireRelease já existente, serializar start/stop/sync, reportar erro de bind com running=false e origem da preferência, e oferecer tentativa explícita de reativação. Um serviço independente do aplicativo exigiria outro escopo de implementação e não existe no fluxo auditado.",
+    "status_contract": "Distinguir preferência pedida, preferência efetiva, origem env/file/default, listener ativo, porta real e erro. Expor readiness da ponte separada de running; não tratar health/listagem como inferência de modelo.",
+    "upstream_limits": "A designação infinite não elimina limites, cotas, indisponibilidade ou recusas dos serviços usados internamente. Nenhuma nova disponibilidade foi demonstrada nesta investigação."
+  },
+  "future_validation_not_run": [
+    "Perfil limpo: lifecycle registra a ponte e tenta abrir 4199 por default; desligamento do escopo fecha somente o listener próprio.",
+    "Preferências ON/OFF e porta sobrevivem à reabertura no mesmo perfil; override env=0 fica identificado sem alterar o ambiente persistente.",
+    "Colisão em porta própria retorna erro claro e não afeta o processo externo 8787; múltiplos perfis não anunciam o listener alheio como próprio.",
+    "Chave de entrada ausente/incorreta é rejeitada; chave própria válida permite catálogo e chamada autorizados.",
+    "Listagem e seleção não incluem X/F/AR, aliases para 8787 ou modelos que apontam ao próprio listener.",
+    "Modelo explícito desconhecido não cai no default global; ausência de model usa somente default permitido.",
+    "Uma requisição de geração pelo gateway próprio precisa produzir texto real para comprovar inferência; executar somente quando o coordenador delegar essa validação."
+  ],
+  "verification": {
+    "method": "Leitura dirigida de fontes e assets incorporados, busca de símbolos e conferência de hashes. Nenhum módulo de gateway foi importado ou executado.",
+    "existing_test_read": "source/packages/server/test/v5-local-gateway.test.ts",
+    "existing_test_scope": "Somente gate OFF e listener sem ponte retornando 503. Não prova persistência após restart, chave própria, colisão, inventário isolado ou inferência.",
+    "tests_executed_this_phase": false,
+    "remote_calls_this_phase": 0,
+    "private_configuration_inspected": false,
+    "source_snapshot": {
+      "source/packages/server/src/gambiarra-local-gateway.ts": "88e0b26de93ed49c38ec4c44b84065129dd6409a1824771f2e082bba849c1995",
+      "source/packages/util/src/larpcode-settings.ts": "ab43f37b8322d43839e18ce7efdd5c486042360f8c709e458fa901b85a4fe595",
+      "source/packages/server/src/routes.ts": "82bac2bba31da98abd6d9710ffdce8e492a7e5c03f4e464199ed06203c94c632",
+      "source/packages/cli/src/server-process.ts": "254cfac82a74510c4e45dfbd078645e7a5cf49455544368a668b58acb77ade94",
+      "native/desktop/src/sidecar.rs": "f06d32afd9df44123c913f9b43fb20dfea8aede889014bc4cedc08485ffa508b",
+      "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js": "a7c4e3e69956a72c57812bd1121b107b13bf4de30b8f2e640ba1a678a30cdfe8",
+      "analysis/v5-smoke-execution-plan.json": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427"
+    },
+    "reviewed_sources_unchanged_at_report_validation": false,
+    "concurrent_implementation_observed_in": [
+      "source/packages/server/src/gambiarra-local-gateway.ts",
+      "source/packages/util/src/larpcode-settings.ts",
+      "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js"
+    ],
+    "runtime_or_compiled_artifact_equivalence_proven": false,
+    "limits": [
+      "A investigação é sobre o código fonte atual; não executou nem extraiu o motor compilado.",
+      "A preferência e o ambiente da instância instalada não foram lidos; a causa específica da falha relatada permanece sem confirmação runtime.",
+      "Nenhuma porta foi sondada e nenhum processo de terceiros foi consultado, iniciado ou encerrado.",
+      "A equipe mantém a publicação suspensa até integrar e validar o capítulo do gateway no produto."
+    ]
+  }
+}

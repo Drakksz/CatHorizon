@@ -11,7 +11,7 @@
     "source_modified": false
   },
   "source": {
-    "path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite-V5-Setup.exe",
+    "path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite-V5-Setup.exe",
     "name": "GambiarraInfinite-V5-Setup.exe",
     "size": 345701668,
     "sha256": "e498513d726806d52ae504926980cc7c925061a83514b64fa48eb3444b15bb6b",

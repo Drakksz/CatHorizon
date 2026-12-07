@@ -1,0 +1,68 @@
+{
+  "success": true,
+  "release": "0.1.2",
+  "profile_isolated": true,
+  "remote_model_called": false,
+  "host_sha256": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+  "engine_sha256": "2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb",
+  "checks": {
+    "approved-host-and-engine": true,
+    "native-ui-loaded": true,
+    "engine-pid-in-owned-job": true,
+    "title-own-key-and-isolated-port": true,
+    "generated-own-key-separate": true,
+    "only-own-pool-in-model-selector": true,
+    "control-save-accepted": true,
+    "saved-key-and-model-1": true,
+    "gateway-owned-before-request-1": true,
+    "old-401-new-200-and-chat-ok-1": true,
+    "saved-key-and-model-2": true,
+    "gateway-owned-before-request-2": true,
+    "old-401-new-200-and-chat-ok-2": true,
+    "panel-reload-preserves-key-model-port": true,
+    "enabled-state-False": true,
+    "listener-state-False": true,
+    "enabled-state-True": true,
+    "listener-state-True": true,
+    "saved-file-preserves-own-settings": true,
+    "masked-ui-no-visible-key": true,
+    "two-local-fixture-calls": true,
+    "no-private-or-remote-fixture-routes": true,
+    "no-javascript-errors": true
+  },
+  "checks_passed": 23,
+  "rotations": [
+    {"round": 1, "old_key_http": 401, "new_key_http": 200, "chat_http": 200, "response_exact_ok": true},
+    {"round": 2, "old_key_http": 401, "new_key_http": 200, "chat_http": 200, "response_exact_ok": true}
+  ],
+  "stage": "enable",
+  "observed_model_ids": ["", "cathorizon-fixture/gateway-a", "cathorizon-fixture/gateway-b"],
+  "observed_default_model": "cathorizon-fixture/gateway-a",
+  "fixture_calls": [
+    {"authorized": true, "model": "gateway-b"},
+    {"authorized": true, "model": "gateway-b"}
+  ],
+  "cleanup": {
+    "scope": "private Job Object containing only the created installer and its descendants",
+    "wm_close_sent": true,
+    "forced_owned_job": true,
+    "root_exit_code": 1,
+    "root_stopped": true
+  },
+  "evidence": {
+    "result": "analysis/final-0.1.2-gateway-ui-04/result.json",
+    "result_sha256": "a0e7f9f7298d16459709e08b23825a2c1f692ec00bd6a2e4bf623a5ac0adb0b6",
+    "screenshots_masked": true,
+    "screenshots": [
+      "analysis/final-0.1.2-gateway-ui-04/gateway-before.png",
+      "analysis/final-0.1.2-gateway-ui-04/gateway-after.png"
+    ]
+  },
+  "harness_changes": "Used existing Python 3.13 with Playwright. Added sanitized observed model IDs and a bounded wait for the canonical model catalog before the panel snapshot; no product files changed.",
+  "preserved_attempts": [
+    {"result": "analysis/final-0.1.2-gateway-ui/result.json", "success": false, "reason": "Default Python 3.14 has no Playwright; the application was not launched."},
+    {"result": "analysis/final-0.1.2-gateway-ui-02/result.json", "success": false, "reason": "The first panel snapshot preceded model catalog readiness."},
+    {"result": "analysis/final-0.1.2-gateway-ui-03/result.json", "success": false, "reason": "The recorded selector contained only the automatic option; bounded catalog readiness was then added."}
+  ],
+  "scope": "Native gateway UI, local API key rotation and local fixture inference only. Synthetic profiles and secrets; no remote model calls. Gateway key values are absent from the report."
+}

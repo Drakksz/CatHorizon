@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "status": "sanitized_copy_of_verified_historical_test_evidence",
+  "success": true,
+  "success_scope": "Os oito testes registrados no snapshot abaixo; não constitui reexecução nem aprovação de alterações posteriores.",
+  "bun_version": "1.4.4",
+  "exit_code": 0,
+  "pass": 8,
+  "fail": 0,
+  "skip": 0,
+  "assertions": 62,
+  "external_operations_attempted_by_guard": 0,
+  "profile_isolated": true,
+  "model_calls": false,
+  "source_unchanged_during_run": true,
+  "source_sha256": {
+    "source/packages/util/src/larpcode-settings.ts": "ceb49e0b905090681dbfa5edf97d7d1732d326a78bd2940f5c3b97fb67eee232",
+    "source/packages/util/test/cathorizon-gateway-settings.test.ts": "08eaa87e52694433c89a3cc02e3fc066615d9fee110d671a27631967ee9a6786"
+  },
+  "evidence": {
+    "origin": "[ISOLATED_TEMP]/cathorizon-gateway-settings-dkvmln2z",
+    "result_file": "result.json",
+    "result_sha256": "712f2dc8cca5c75d0b8e55930dcafc4d36d51627f783aed7c4b3b7150644d3c0",
+    "log_file": "settings.log",
+    "log_sha256": "9437a7f7433575f74bfd887eb967e8755567517c37c1e8c5a5005d6dace03568",
+    "raw_log_confirmed": "bun test v1.4.4; 8 pass; 0 fail; 62 expect() calls; Ran 8 tests across 1 file.",
+    "guard_audit_file": "guard-audit.json",
+    "installed_guards": 39,
+    "guard_attempts": 0,
+    "verification_method": "Leitura do resultado, resumo do log bruto, auditor de isolamento e nomes dos oito testes existentes; não se confiou apenas no relato de outro agente."
+  },
+  "coverage_from_test_source": [
+    "Porta existente e defaults de chave própria/modelo vazios.",
+    "Persistência sem alterar configurações de providers ou suas variáveis de ambiente.",
+    "Recarga do disco e preservação das opções durante outra alteração.",
+    "Rotação/limpeza somente da chave do gateway e modelo automático vazio.",
+    "Limites de comprimento de chave e modelo.",
+    "Rejeição atômica de chaves inválidas sem gravar ou expor valores.",
+    "Rejeição de controles no modelo antes do trim.",
+    "Fallback para campos persistidos inválidos sem reescrever o arquivo."
+  ],
+  "later_source_status": {
+    "settings_changed_after_test_run": true,
+    "settings_later_observed_sha256": "8a80614435c824be2e61d9797fb6dd8f1aaf8567e70bd933e2a67658bfea2fcd",
+    "test_file_changed_after_test_run": false,
+    "current_source_tested_by_this_copy": false,
+    "note": "O responsável alterou Settings depois do resultado capturado. Os oito aprovados permanecem evidência do SHA original; esta cópia não executou os testes novamente."
+  },
+  "sanitization": {
+    "absolute_external_paths_included": false,
+    "credential_values_or_private_settings_contents_included": false,
+    "raw_private_log_copied": false
+  },
+  "limits": [
+    "A ausência de operações é a observação do auditor no processo de teste, não uma captura de tráfego pelo sistema operacional.",
+    "Não houve início de servidor, teste de modelo ou alteração do produto nesta cópia.",
+    "Os oito testes não foram somados aos 11 testes do adaptador como uma nova suíte."
+  ]
+}

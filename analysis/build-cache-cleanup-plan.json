@@ -1,0 +1,26 @@
+{
+  "executed": false,
+  "kept_latest_builds": 2,
+  "kept_releases": [
+    "release-0.1.1",
+    "release-0.1.1-candidate"
+  ],
+  "directories": [
+    {
+      "path": "native/desktop/target",
+      "bytes": 2528788389,
+      "files": 5469,
+      "removed": false
+    },
+    {
+      "path": "native/installer/target",
+      "bytes": 4275657960,
+      "files": 5515,
+      "removed": false
+    }
+  ],
+  "candidate_bytes": 6804446349,
+  "removed_bytes": 0,
+  "source_files_removed": false,
+  "reference_files_removed": false
+}

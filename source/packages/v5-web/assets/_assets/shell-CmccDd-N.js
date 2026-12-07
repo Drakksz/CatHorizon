@@ -2540,14 +2540,46 @@ deepseek-chat"class="w-full resize-y rounded-[6px] border border-v2-border-borde
   ra = g(`<div class=settings-provider-row><div class="settings-provider-lead min-w-0"><div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-layer-02 text-v2-text-text-muted"></div><div class="settings-provider-copy min-w-0"><div class=settings-provider-main><span class="settings-provider-name truncate"></span></div><p class="settings-provider-description truncate font-mono text-[11px]"></p></div></div><div class="flex shrink-0 items-center gap-1.5">`),
   ia = [{
     value: `@opencode/ai/providers/openai-compatible`,
-    label: `OpenAI Compatible (/chat/completions)`
+    label: `OpenAI Chat compatível (/chat/completions)`
+  }, {
+    value: `@opencode/ai/providers/openai/responses`,
+    label: `OpenAI Responses (/responses)`
   }, {
     value: `@opencode/ai/providers/openai-compatible/responses`,
-    label: `OpenAI Compatible (/responses)`
+    label: `Responses compatível (pacote existente)`
+  }, {
+    value: `@opencode/ai/providers/google`,
+    label: `Gemini (Google /generateContent)`
   }, {
     value: `@opencode/ai/providers/anthropic-compatible`,
-    label: `Anthropic Compatible (/messages)`
+    label: `Anthropic compatível (/messages)`
   }];
+const cathorizonProviderPresets = [{
+  id: `xingchi`, name: `Xingchi`, baseURL: `http://127.0.0.1:8787/v1`
+}, {
+  id: `freegg`, name: `FreeGG`, baseURL: `http://127.0.0.1:8787/freegg/v1`
+}, {
+  id: `agentrouter`, name: `AgentRouter`, baseURL: `http://127.0.0.1:8787/agentrouter/v1`
+}];
+const cathorizonProviderPresetsTemplate = g(`<div class="flex flex-col gap-2" data-cathorizon-provider-presets><span class="text-[12px] text-v2-text-text-muted">Preencher conexão:</span><div class="flex flex-wrap gap-2"></div><p class="text-[11px] text-v2-text-text-muted">Os atalhos só preenchem este formulário. A configuração muda ao salvar.</p></div>`);
+const cathorizonProviderNoticeTemplate = g(`<p class="text-[12px] text-v2-text-text-muted" data-cathorizon-provider-import-note>`);
+const cathorizonModelDetailsTemplate = g(`<details class="rounded-[6px] border border-v2-border-border-muted p-2.5" data-cathorizon-model-details><summary class="cursor-pointer text-[12px] font-medium text-v2-text-text-base">Nome, limites e protocolo por modelo</summary><div class="mt-3 flex flex-col gap-3"></div></details>`);
+const cathorizonAddModelTemplate = g(`<div class="flex items-end gap-2"><label class="flex min-w-0 flex-1 flex-col gap-1 text-[11px] text-v2-text-text-muted">ID do novo modelo<input type=text data-cathorizon-provider-field=new-model-id placeholder="Ex.: gpt-6.1-sol" class="h-8 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 text-[12px] text-v2-text-text-base"></label><div></div></div>`);
+const cathorizonModelRowTemplate = g(`<div class="flex flex-col gap-2 rounded-[6px] border border-v2-border-border-muted p-2.5"><label class="flex flex-col gap-1 text-[11px] text-v2-text-text-muted">ID do modelo<input type=text readonly data-cathorizon-model-field=id class="h-8 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 text-[12px] text-v2-text-text-base"></label><div class="grid grid-cols-1 gap-2 sm:grid-cols-2"><label class="flex flex-col gap-1 text-[11px] text-v2-text-text-muted">Nome do modelo<input type=text data-cathorizon-model-field=name class="h-8 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 text-[12px] text-v2-text-text-base"></label><label class="flex flex-col gap-1 text-[11px] text-v2-text-text-muted">Protocolo do modelo<select data-cathorizon-model-field=package class="h-8 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 text-[12px] text-v2-text-text-base"></select></label><label class="flex flex-col gap-1 text-[11px] text-v2-text-text-muted">Contexto (tokens)<input type=number min=1 step=1 data-cathorizon-model-field=context class="h-8 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 text-[12px] text-v2-text-text-base"></label><label class="flex flex-col gap-1 text-[11px] text-v2-text-text-muted">Saída máxima (tokens)<input type=number min=1 step=1 data-cathorizon-model-field=output class="h-8 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 text-[12px] text-v2-text-text-base"></label><label class="flex items-center gap-2 text-[12px] text-v2-text-text-base"><input type=checkbox data-cathorizon-model-field=tools>Ferramentas</label><label class="flex items-center gap-2 text-[12px] text-v2-text-text-base"><input type=checkbox data-cathorizon-model-field=vision>Imagens</label></div></div>`);
+const cathorizonProviderShow = c;
+function cathorizonProtocolChoices(existing) {
+  return existing && !ia.some(option => option.value === existing)
+    ? [...ia, { value: existing, label: `Manter pacote existente: ${existing}` }]
+    : ia;
+}
+function cathorizonModelIDs(text) {
+  return Array.from(new Set(text.split(/[\n,]+/).map(id => id.trim()).filter(Boolean)));
+}
+function cathorizonProviderFormBody(props) {
+  const body = u(St, props);
+  y(body, `data-cathorizon-provider-form`, `true`);
+  return body;
+}
 function aa(e) {
   return e.trim().toLowerCase().normalize(`NFKD`).replace(/[\u0300-\u036f]/g, ``).replace(/[^a-z0-9._-]+/g, `-`).replace(/^-+|-+$/g, ``).slice(0, 48);
 }
@@ -2584,6 +2616,31 @@ var sa = e => {
       [O, k] = o(!1),
       [j, M] = o(),
       [N, P] = o(),
+      [newModelID, setNewModelID] = o(``),
+      [modelDetails, setModelDetails] = o(Object.fromEntries((e.initial?.models ?? []).map(model => [model.id, { ...model }]))),
+      updateModel = (id, field, value) => setModelDetails(current => ({
+        ...current,
+        [id]: { ...current[id], [field]: value }
+      })),
+      selectPreset = preset => {
+        if (e.editing || O() || E()) return;
+        a(preset.name), d(preset.id), p(!0), g(preset.baseURL), b(``);
+        C(`@opencode/ai/providers/openai/responses`), M(void 0), P(void 0);
+      },
+      addModel = () => {
+        const id = newModelID().trim();
+        if (O() || !id) return;
+        if (/[\s,]/.test(id)) {
+          M(`Informe um único ID de modelo, sem espaços ou vírgulas.`);
+          return;
+        }
+        const ids = cathorizonModelIDs(w());
+        if (ids.includes(id)) {
+          M(`O modelo ${id} já está na lista.`);
+          return;
+        }
+        T([...ids, id].join(`\n`)), setNewModelID(``), M(void 0);
+      },
       F = e => {
         a(e), f() || d(aa(e));
       },
@@ -2634,10 +2691,20 @@ var sa = e => {
           M(`Informe a Base URL da API (ex: https://api.exemplo.com/v1).`);
           return;
         }
-        let s = Array.from(new Set(w().split(/[\n,]+/).map(e => e.trim()).filter(Boolean)));
+        let s = cathorizonModelIDs(w());
         if (s.length === 0) {
           M(`Adicione pelo menos um modelo (ou clique em Detectar modelos).`);
           return;
+        }
+        for (const id of s) {
+          const details = modelDetails()[id] ?? {};
+          for (const field of [`context`, `output`]) {
+            const value = details[field];
+            if (value !== undefined && value !== null && value !== `` && (!Number.isSafeInteger(Number(value)) || Number(value) <= 0)) {
+              M(`Informe um número inteiro positivo para ${field === `context` ? `o contexto` : `a saída máxima`} de ${id}.`);
+              return;
+            }
+          }
         }
         k(!0), M(void 0);
         try {
@@ -2653,11 +2720,21 @@ var sa = e => {
                 baseURL: o,
                 apiKey: _().trim(),
                 package: x(),
-                models: s.map(e => ({
-                  id: e,
-                  name: e,
-                  tools: !0
-                }))
+                // Unedited model settings remain owned by the backend's JSONC merge.
+                models: s.map(id => {
+                  const details = modelDetails()[id] ?? {};
+                  return {
+                    id,
+                    name: details.name?.trim() || id,
+                    context: details.context === undefined || details.context === null || details.context === `` ? undefined : Number(details.context),
+                    output: details.output === undefined || details.output === null || details.output === `` ? undefined : Number(details.output),
+                    tools: details.tools !== false,
+                    vision: details.vision === true,
+                    // null copies the provider's current package over an imported model package;
+                    // otherwise it removes the local override. Omission preserves the existing choice.
+                    ...(Object.prototype.hasOwnProperty.call(details, `package`) ? { package: details.package } : {})
+                  };
+                })
               })
             }),
             l = await c.json().catch(() => ({}));
@@ -2665,8 +2742,8 @@ var sa = e => {
           A({
             variant: `success`,
             icon: `circle-check`,
-            title: `Custom Provider salvo`,
-            description: `${l.provider.name} adicionado à configuração do OpenCode (${l.provider.models.length} modelos).`
+            title: `Provider salvo`,
+            description: `${l.provider.name} salvo no CatHorizon (${l.provider.models.length} modelos).`
           }), e.onSaved?.(l.provider), t.close();
         } catch (e) {
           M(e instanceof Error ? e.message : String(e));
@@ -2689,10 +2766,37 @@ var sa = e => {
               }
             });
           }
-        }), u(St, {
+        }), u(cathorizonProviderFormBody, {
           class: `flex flex-col gap-3 px-4 pb-2`,
           get children() {
             return [u(c, {
+              get when() {
+                return e.initial?.imported;
+              },
+              get children() {
+                const notice = cathorizonProviderNoticeTemplate();
+                v(notice, e.initial?.overridden ? `Este provider tem alterações locais. Salvar mantém o arquivo importado intacto.` : `Provider importado. As alterações serão salvas no perfil CatHorizon.`);
+                return notice;
+              }
+            }), u(c, {
+              get when() {
+                return !e.editing;
+              },
+              get children() {
+                const presets = cathorizonProviderPresetsTemplate();
+                v(presets.children[1], u(s, {
+                  each: cathorizonProviderPresets,
+                  children: preset => u(G, {
+                    type: `button`, size: `normal`, variant: `outline`,
+                    "data-cathorizon-provider-preset": preset.id,
+                    get disabled() { return O() || E(); },
+                    onClick: () => selectPreset(preset),
+                    children: preset.name
+                  })
+                }));
+                return presets;
+              }
+            }), u(c, {
               get when() {
                 return j();
               },
@@ -2707,14 +2811,14 @@ var sa = e => {
                 o = a.nextSibling,
                 s = r.nextSibling.firstChild,
                 c = s.nextSibling;
-              return v(a, () => n.t(`gb.providers.name`)), o.$$input = e => F(e.currentTarget.value), v(s, () => n.t(`gb.providers.id`)), c.$$input = e => {
+              return y(o, `data-cathorizon-provider-field`, `name`), y(c, `data-cathorizon-provider-field`, `id`), v(a, () => n.t(`gb.providers.name`)), o.$$input = e => F(e.currentTarget.value), v(s, () => n.t(`gb.providers.id`)), c.$$input = e => {
                 p(!0), d(e.currentTarget.value);
               }, y(c, `spellcheck`, !1), m(() => c.disabled = e.editing), m(() => o.value = i()), m(() => c.value = l()), t;
             })(), (() => {
               var t = Ki(),
                 r = t.firstChild,
                 i = r.nextSibling;
-              return v(r, () => n.t(`gb.providers.baseUrl`)), i.$$input = e => g(e.currentTarget.value), y(i, `spellcheck`, !1), v(t, u(c, {
+              return y(i, `data-cathorizon-provider-field`, `baseURL`), v(r, () => n.t(`gb.providers.baseUrl`)), i.$$input = e => g(e.currentTarget.value), y(i, `spellcheck`, !1), v(t, u(c, {
                 get when() {
                   return e.baseUrlHint;
                 },
@@ -2731,8 +2835,8 @@ var sa = e => {
                 i = r.nextSibling,
                 a = t.nextSibling.firstChild,
                 o = a.nextSibling;
-              return v(r, () => n.t(`gb.providers.apiKey`)), i.$$input = e => b(e.currentTarget.value), y(i, `spellcheck`, !1), v(a, () => n.t(`gb.providers.sdk`)), o.addEventListener(`change`, e => C(e.currentTarget.value)), v(o, u(s, {
-                each: ia,
+              return y(i, `data-cathorizon-provider-field`, `apiKey`), y(i, `autocomplete`, `new-password`), y(o, `data-cathorizon-provider-field`, `package`), v(r, () => n.t(`gb.providers.apiKey`)), i.$$input = e => b(e.currentTarget.value), y(i, `spellcheck`, !1), v(a, `Protocolo da API`), o.addEventListener(`change`, e => C(e.currentTarget.value)), v(o, u(s, {
+                get each() { return cathorizonProtocolChoices(x()); },
                 children: e => (() => {
                   var t = Qi();
                   return v(t, () => e.label), m(() => t.value = e.value), t;
@@ -2743,10 +2847,11 @@ var sa = e => {
                 t = e.firstChild,
                 r = t.firstChild,
                 i = t.nextSibling;
-              return v(r, () => n.t(`gb.providers.models`)), v(t, u(G, {
+              return y(i, `data-cathorizon-provider-field`, `models`), v(r, () => n.t(`gb.providers.models`)), v(t, u(G, {
                 type: `button`,
                 size: `normal`,
                 variant: `outline`,
+                "data-cathorizon-provider-action": `probe`,
                 get disabled() {
                   return E() || !h().trim();
                 },
@@ -2763,6 +2868,63 @@ var sa = e => {
                   return v(t, e), t;
                 })()
               }), null), m(() => i.value = w()), e;
+            })(), (() => {
+              const add = cathorizonAddModelTemplate();
+              const input = add.querySelector(`input`);
+              input.addEventListener(`input`, event => setNewModelID(event.currentTarget.value));
+              input.addEventListener(`keydown`, event => {
+                if (event.key === `Enter`) event.preventDefault(), addModel();
+              });
+              m(() => input.value = newModelID());
+              v(add.children[1], u(G, {
+                type: `button`, size: `normal`, variant: `outline`,
+                "data-cathorizon-provider-action": `add-model`,
+                get disabled() { return O() || !newModelID().trim(); },
+                onClick: addModel,
+                children: `Adicionar modelo`
+              }));
+              return add;
+            })(), (() => {
+              const details = cathorizonModelDetailsTemplate();
+              v(details.children[1], u(s, {
+                get each() { return cathorizonModelIDs(w()); },
+                children: id => {
+                  const row = cathorizonModelRowTemplate();
+                  y(row, `data-cathorizon-model`, id);
+                  const fields = Object.fromEntries(Array.from(row.querySelectorAll(`[data-cathorizon-model-field]`), field => [field.dataset.cathorizonModelField, field]));
+                  fields.id.value = id;
+                  for (const field of [`name`, `context`, `output`]) {
+                    fields[field].addEventListener(`input`, event => updateModel(id, field, event.currentTarget.value));
+                    m(() => fields[field].value = modelDetails()[id]?.[field] ?? (field === `name` ? id : ``));
+                  }
+                  for (const field of [`tools`, `vision`]) {
+                    fields[field].addEventListener(`change`, event => updateModel(id, field, event.currentTarget.checked));
+                    m(() => fields[field].checked = field === `tools` ? modelDetails()[id]?.tools !== false : modelDetails()[id]?.vision === true);
+                  }
+                  fields.package.addEventListener(`change`, event => updateModel(id, `package`, event.currentTarget.value || null));
+                  v(fields.package, u(s, {
+                    get each() {
+                      return [{ value: ``, label: `Usar protocolo atual do provider` }, ...cathorizonProtocolChoices(modelDetails()[id]?.package)];
+                    },
+                    children: option => {
+                      const element = Qi();
+                      v(element, option.label), m(() => element.value = option.value);
+                      return element;
+                    }
+                  }));
+                  m(() => fields.package.value = modelDetails()[id]?.package ?? ``);
+                  v(row, u(G, {
+                    type: `button`, size: `normal`, variant: `ghost-muted`,
+                    "data-cathorizon-model-action": `remove`,
+                    "aria-label": `Remover modelo ${id}`,
+                    get disabled() { return O(); },
+                    onClick: () => T(cathorizonModelIDs(w()).filter(value => value !== id).join(`\n`)),
+                    children: `Remover modelo`
+                  }), null);
+                  return row;
+                }
+              }));
+              return details;
             })()];
           }
         }), u(wt, {
@@ -2780,6 +2942,7 @@ var sa = e => {
             }), u(G, {
               type: `button`,
               variant: `submit`,
+              "data-cathorizon-provider-action": `save`,
               get disabled() {
                 return O();
               },
@@ -2799,22 +2962,25 @@ var sa = e => {
       i = oa(),
       [a, l] = o([]),
       [d, f] = o(``),
-      [h, g] = o(!1),
+      [h, g] = o(`loading`),
       [_, b] = o(),
       x = async () => {
         let e = i.connection();
         if (e?.http?.url) {
-          g(!0);
+          g(`loading`);
           try {
             let t = await fetch(new URL(`/_larpcode/custom-providers`, e.http.url), {
               headers: i.headers()
             });
-            if (!t.ok) return;
+            if (!t.ok) throw Error(`HTTP ${t.status}`);
             let n = await t.json();
-            n.ok && (f(n.configPath ?? ``), l(Array.isArray(n.providers) ? n.providers : []));
-          } catch {} finally {
-            g(!1);
+            if (!n.ok || !Array.isArray(n.providers)) throw Error(`Resposta de providers inválida.`);
+            f(n.configPath ?? ``), l(n.providers), g(`ready`);
+          } catch {
+            g(`error`);
           }
+        } else {
+          g(`unavailable`);
         }
       };
     n(() => void x()), p(() => {
@@ -2851,7 +3017,7 @@ var sa = e => {
               variant: `success`,
               icon: `circle-check`,
               title: `Provider removido`,
-              description: `${t.name} foi removido do opencode.jsonc.`
+              description: t.imported ? `As alterações locais de ${t.name} foram removidas. A configuração importada foi restaurada.` : `${t.name} foi removido da configuração local do CatHorizon.`
             }), await x(), e.onChanged?.();
           } catch (e) {
             A({
@@ -2869,7 +3035,7 @@ var sa = e => {
         t = e.firstChild,
         n = t.firstChild,
         i = n.firstChild;
-      return v(i, () => r.t(`gb.providers.section`)), v(n, u(c, {
+      return m(() => y(e, `data-cathorizon-providers-state`, h())), v(i, () => r.t(`gb.providers.section`)), v(n, u(c, {
         get when() {
           return d();
         },
@@ -2882,6 +3048,7 @@ var sa = e => {
         variant: `neutral`,
         icon: `plus`,
         class: `shrink-0`,
+        "data-cathorizon-provider-action": `add`,
         onClick: () => C(),
         get children() {
           return r.t(`gb.providers.add`);
@@ -2897,8 +3064,7 @@ var sa = e => {
               return (() => {
                 var e = na();
                 return v(e, (() => {
-                  var e = S(() => !!h());
-                  return () => e() ? r.t(`gb.providers.loading`) : r.t(`gb.providers.empty`);
+                  return () => h() === `loading` ? r.t(`gb.providers.loading`) : h() === `error` ? `Não foi possível carregar os providers.` : r.t(`gb.providers.empty`);
                 })()), e;
               })();
             },
@@ -2915,7 +3081,7 @@ var sa = e => {
                     o = a.firstChild,
                     s = a.nextSibling,
                     c = n.nextSibling;
-                  return v(i, u(V, {
+                  return y(t, `data-cathorizon-provider-row`, e.id), v(i, u(V, {
                     name: `providers`,
                     size: `small`
                   })), v(o, () => e.name), v(a, u(q, {
@@ -2926,22 +3092,28 @@ var sa = e => {
                     get children() {
                       return `${e.models.length} modelo${e.models.length === 1 ? `` : `s`}`;
                     }
+                  }), null), v(a, u(cathorizonProviderShow, {
+                    get when() { return e.imported; },
+                    get children() { return u(q, { children: e.overridden ? `Importado com alterações locais` : `Importado` }); }
                   }), null), v(s, () => e.baseURL), v(c, u(G, {
                     size: `normal`,
                     variant: `ghost-muted`,
+                    "data-cathorizon-provider-action": `edit`,
                     onClick: () => C(e),
                     get children() {
                       return r.t(`gb.market.edit`);
                     }
-                  }), null), v(c, u(G, {
-                    size: `normal`,
-                    variant: `ghost-muted`,
-                    get disabled() {
-                      return _() === e.id;
-                    },
-                    onClick: () => void w(e),
+                  }), null), v(c, u(cathorizonProviderShow, {
+                    get when() { return !e.imported || e.overridden; },
                     get children() {
-                      return r.t(`gb.market.remove`);
+                      return u(G, {
+                        size: `normal`,
+                        variant: `ghost-muted`,
+                        "data-cathorizon-provider-action": e.imported ? `restore` : `remove`,
+                        get disabled() { return _() === e.id; },
+                        onClick: () => void w(e),
+                        get children() { return e.imported ? `Restaurar configuração importada` : r.t(`gb.market.remove`); }
+                      });
                     }
                   }), null), t;
                 })()
@@ -2954,12 +3126,13 @@ var sa = e => {
   };
 b([`input`]);
 var la = g(`<div class="flex items-center gap-2"><code class="rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2.5 py-1 font-mono text-[11px] text-v2-text-text-base">`),
-  ua = g(`<div class="flex items-center gap-2"><code class="rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2.5 py-1 font-mono text-[11px] text-v2-text-text-base">gambiarra-local`),
-  da = g(`<div class="flex items-center gap-2"><input type=number min=1024 max=65535 class="h-7 w-[92px] rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 font-mono text-[12px] text-v2-text-text-base outline-none focus:border-v2-border-border-focus">`),
+  ua = g(`<div class="flex min-w-0 flex-wrap items-center gap-2"><input type=password minlength=16 maxlength=256 autocomplete=new-password spellcheck=false aria-label="Chave própria do servidor CatHorizon" data-cathorizon-gateway=apiKey class="h-8 w-full max-w-[320px] rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2.5 font-mono text-[12px] text-v2-text-text-base outline-none focus:border-v2-border-border-focus">`),
+  da = g(`<div class="flex items-center gap-2"><input type=number min=1024 max=65535 step=1 aria-label="Porta do servidor CatHorizon" data-cathorizon-gateway=port class="h-7 w-[92px] rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 font-mono text-[12px] text-v2-text-text-base outline-none focus:border-v2-border-border-focus">`),
   fa = g(`<div class="flex flex-wrap gap-1.5 rounded-[10px] border border-v2-border-border-muted bg-v2-background-bg-layer-01 p-3">`),
   pa = g(`<div class=settings-section data-component=local-gateway-section><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><h3 class=settings-section-title>`),
   ma = g(`<div class="px-4 py-2 text-[12px] text-v2-state-fg-danger">`),
   ha = g(`<button type=button class="gb-market-model-tag cursor-pointer hover:border-v2-border-border-strong">`),
+  cathorizonGatewayModelTemplate = g(`<select aria-label="Modelo padrão do servidor CatHorizon" data-cathorizon-gateway=model class="h-8 w-full max-w-[360px] rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 text-[12px] text-v2-text-text-base outline-none focus:border-v2-border-border-focus">`),
   ga = () => {
     let e = W(),
       t = _t(),
@@ -2970,6 +3143,24 @@ var la = g(`<div class="flex items-center gap-2"><code class="rounded-[6px] bord
       [b, x] = o(),
       [C, w] = o(),
       [T, E] = o(!1),
+      [gatewayKey, setGatewayKey] = o(``),
+      [gatewayModel, setGatewayModel] = o(``),
+      gatewayMessage = value => {
+        let message = String(value);
+        for (const key of [gatewayKey(), r()?.apiKey]) {
+          if (key) message = message.replaceAll(key, `[chave ocultada]`);
+        }
+        return message;
+      },
+      acceptGateway = (reply, submitted) => {
+        const status = reply.status;
+        const excluded = new Set([`xingchi`, `freegg`, `agentrouter`, `agentrouter-gemini`, ...(Array.isArray(status.excludedProviders) ? status.excludedProviders : [])]);
+        const models = (Array.isArray(reply.models) ? reply.models : []).filter(model =>
+          typeof model?.id === `string` && !excluded.has(model.providerID) && !excluded.has(model.id.split(`/`)[0]));
+        i(status), l(models), f(String(status.port));
+        if (!submitted || Object.prototype.hasOwnProperty.call(submitted, `apiKey`)) setGatewayKey(status.apiKey ?? ``);
+        if (!submitted || Object.prototype.hasOwnProperty.call(submitted, `model`)) setGatewayModel(status.defaultModel ?? ``);
+      },
       D = h(() => {
         let e = t.list.find(e => `http` in e && e.http?.url);
         return e && `http` in e ? e : void 0;
@@ -2985,19 +3176,26 @@ var la = g(`<div class="flex items-center gap-2"><code class="rounded-[6px] bord
         let e = D();
         if (e?.http?.url) try {
           let t = await fetch(new URL(`/_larpcode/gateway`, e.http.url), {
-            headers: O()
+            headers: O(),
+            signal: AbortSignal.timeout(15000)
           });
+          if (D() !== e) return;
           if (!t.ok) {
             x(`HTTP ${t.status}`);
             return;
           }
           let n = await t.json();
-          n.ok && n.status && (x(void 0), i(n.status), f(String(n.status.port)), l(Array.isArray(n.models) ? n.models : []));
+          if (D() !== e) return;
+          if (!n.ok || !n.status) {
+            x(`Não foi possível carregar o servidor de APIs.`);
+            return;
+          }
+          x(void 0), acceptGateway(n);
         } catch (e) {
-          x(e instanceof Error ? e.message : String(e));
+          x(`Não foi possível carregar o servidor de APIs.`);
         }
       };
-    n(() => void k()), p(() => {
+    p(() => {
       D() && k();
     });
     let j = async t => {
@@ -3011,24 +3209,26 @@ var la = g(`<div class="flex items-center gap-2"><code class="rounded-[6px] bord
                   ...O(),
                   "content-type": `application/json`
                 },
-                body: JSON.stringify(t)
+                body: JSON.stringify(t),
+                signal: AbortSignal.timeout(15000)
               }),
               a = await r.json().catch(() => ({}));
+            if (D() !== n) return;
             if (!r.ok || !a.ok || !a.status) {
-              let t = a.error?.message ?? `HTTP ${r.status}`;
+              let t = `Não foi possível salvar o servidor de APIs (HTTP ${r.status}).`;
               x(t), A({
                 variant: `error`,
-                title: e.t(`gb.gateway.section`),
+                title: `Servidor de APIs CatHorizon`,
                 description: t
               });
               return;
             }
-            i(a.status), f(String(a.status.port)), l(Array.isArray(a.models) ? a.models : []);
+            acceptGateway(a, t), x(a.status.error ? gatewayMessage(a.status.error) : void 0);
           } catch (t) {
-            let n = t instanceof Error ? t.message : String(t);
+            let n = `Não foi possível salvar o servidor de APIs. Tente novamente.`;
             x(n), A({
               variant: `error`,
-              title: e.t(`gb.gateway.section`),
+              title: `Servidor de APIs CatHorizon`,
               description: n
             });
           } finally {
@@ -3036,23 +3236,41 @@ var la = g(`<div class="flex items-center gap-2"><code class="rounded-[6px] bord
           }
         }
       },
+      saveGateway = () => {
+        if (g() || !r()) return;
+        const key = gatewayKey().trim();
+        if (key.length < 16 || key.length > 256) {
+          x(`A chave própria deve ter entre 16 e 256 caracteres.`);
+          return;
+        }
+        if (gatewayModel() && !a().some(model => model.id === gatewayModel())) {
+          x(`Escolha um modelo disponível deste servidor ou use a seleção automática.`);
+          return;
+        }
+        const patch = {};
+        if (key !== r().apiKey) patch.apiKey = key;
+        if (gatewayModel() !== (r().defaultModel ?? ``)) patch.model = gatewayModel();
+        if (Object.keys(patch).length) void j(patch);
+      },
       M = async (e, t) => {
         try {
           await navigator.clipboard.writeText(t), w(e), setTimeout(() => w(t => t === e ? void 0 : t), 1500);
-        } catch {}
+        } catch {
+          x(`Não foi possível copiar. Selecione e copie o campo manualmente.`);
+        }
       };
     return (() => {
       var t = pa(),
         n = t.firstChild,
         i = n.firstChild,
         o = i.firstChild;
-      return v(o, () => e.t(`gb.gateway.section`)), v(i, u(c, {
+      return m(() => y(t, `data-cathorizon-gateway-state`, g() ? `saving` : b() || r()?.error ? `error` : !r() ? `loading` : r().running ? `running` : `stopped`)), v(o, `Servidor de APIs CatHorizon`), v(i, u(c, {
         get when() {
           return r();
         },
         children: t => u(q, {
           get children() {
-            return S(() => !!t().running)() ? e.t(`gb.gateway.status.running`) : e.t(`gb.gateway.status.stopped`);
+            return S(() => !!t().running)() ? `Em execução` : `Parado`;
           }
         })
       }), null), v(n, u(c, {
@@ -3063,11 +3281,10 @@ var la = g(`<div class="flex items-center gap-2"><code class="rounded-[6px] bord
           return u(G, {
             size: `normal`,
             variant: `ghost-muted`,
+            "data-cathorizon-gateway": `models-list`,
             onClick: () => E(!T()),
             get children() {
-              return e.t(`gb.gateway.modelsCount`, {
-                count: a().length
-              });
+              return `${a().length} modelos deste servidor`;
             }
           });
         }
@@ -3075,27 +3292,30 @@ var la = g(`<div class="flex items-center gap-2"><code class="rounded-[6px] bord
         get children() {
           return [u(Z, {
             get title() {
-              return e.t(`gb.gateway.enable`);
+              return `Ativar servidor de APIs`;
             },
             get description() {
-              return e.t(`gb.gateway.desc`);
+              return `Porta padrão 4199, separada do proxy privado em 8787. Xingchi, FreeGG e AgentRouter continuam na seção de providers e no seletor de modelos do chat. Limites e disponibilidade dependem do serviço escolhido.`;
             },
             get children() {
-              return u(Y, {
+              const control = document.createElement(`div`);
+              y(control, `data-cathorizon-gateway`, `enabled`);
+              v(control, u(Y, {
                 get checked() {
                   return r()?.enabled ?? !1;
                 },
                 get disabled() {
-                  return g() || !D();
+                  return g() || !D() || !r();
                 },
                 onChange: e => void j({
                   enabled: e
                 }),
                 hideLabel: !0,
                 get children() {
-                  return e.t(`gb.gateway.enable`);
+                  return `Ativar servidor de APIs`;
                 }
-              });
+              }));
+              return control;
             }
           }), u(c, {
             get when() {
@@ -3103,51 +3323,90 @@ var la = g(`<div class="flex items-center gap-2"><code class="rounded-[6px] bord
             },
             children: e => (() => {
               var t = ma();
-              return v(t, e), t;
+              return y(t, `data-cathorizon-gateway`, `error`), v(t, () => gatewayMessage(e())), t;
             })()
           }), u(c, {
             get when() {
-              return r()?.enabled;
+              return r();
             },
             get children() {
               return [u(Z, {
                 get title() {
-                  return e.t(`gb.gateway.baseUrl`);
+                  return `Endereço local`;
                 },
-                description: `OpenAI-compatible /v1/chat/completions & /v1/models`,
+                description: `API compatível com OpenAI: /v1/chat/completions e /v1/models. Requer a chave própria deste servidor com o aplicativo aberto.`,
                 get children() {
                   var t = la(),
                     n = t.firstChild;
-                  return v(n, () => r().baseURL), v(t, u(G, {
+                  return y(n, `data-cathorizon-gateway`, `baseURL`), v(n, () => r().baseURL), v(t, u(G, {
                     size: `normal`,
                     variant: `outline`,
+                    "data-cathorizon-gateway": `copy-baseURL`,
                     onClick: () => void M(`baseURL`, r().baseURL),
                     get children() {
-                      return S(() => C() === `baseURL`)() ? e.t(`gb.gateway.copied`) : e.t(`gb.gateway.copy`);
+                      return S(() => C() === `baseURL`)() ? `Copiado` : `Copiar`;
                     }
                   }), null), t;
                 }
               }), u(Z, {
                 get title() {
-                  return e.t(`gb.gateway.apiKey`);
+                  return `Chave própria do servidor`;
                 },
                 get description() {
-                  return r().apiKeyHint;
+                  return `Use de 16 a 256 caracteres. Copiar usa a chave salva. Alterações só valem após salvar; as chaves dos providers privados permanecem separadas.`;
                 },
                 get children() {
-                  var t = ua();
-                  return t.firstChild, v(t, u(G, {
+                  var t = ua(),
+                    keyInput = t.firstChild;
+                  keyInput.addEventListener(`input`, event => setGatewayKey(event.currentTarget.value));
+                  return m(() => keyInput.value = gatewayKey()), m(() => keyInput.disabled = g()), v(t, u(G, {
                     size: `normal`,
                     variant: `outline`,
-                    onClick: () => void M(`apiKey`, `gambiarra-local`),
+                    "data-cathorizon-gateway": `copy-apiKey`,
+                    get disabled() { return !r()?.apiKey; },
+                    onClick: () => void M(`apiKey`, r().apiKey),
                     get children() {
-                      return S(() => C() === `apiKey`)() ? e.t(`gb.gateway.copied`) : e.t(`gb.gateway.copy`);
+                      return S(() => C() === `apiKey`)() ? `Copiada` : `Copiar chave salva`;
                     }
                   }), null), t;
                 }
               }), u(Z, {
+                title: `Modelo padrão do servidor`,
+                description: `A seleção automática usa somente as origens deste servidor. Escolher aqui não altera o modelo do chat.`,
+                get children() {
+                  const select = cathorizonGatewayModelTemplate();
+                  select.addEventListener(`change`, event => setGatewayModel(event.currentTarget.value));
+                  v(select, u(s, {
+                    get each() {
+                      return [{ id: ``, name: `Usar seleção automática` }, ...a()];
+                    },
+                    children: model => {
+                      const option = document.createElement(`option`);
+                      option.value = model.id;
+                      v(option, model.id ? `${model.name || model.title || model.id} (${model.id})` : model.name);
+                      return option;
+                    }
+                  }));
+                  m(() => { a(); select.value = gatewayModel(); }), m(() => select.disabled = g());
+                  return select;
+                }
+              }), u(Z, {
+                title: `Salvar chave e modelo`,
+                description: `Grava somente as alterações deste servidor no perfil CatHorizon.`,
+                get children() {
+                  return u(G, {
+                    type: `button`, size: `normal`, variant: `outline`,
+                    "data-cathorizon-gateway": `save`,
+                    get disabled() {
+                      return g() || gatewayKey().trim() === r()?.apiKey && gatewayModel() === (r()?.defaultModel ?? ``);
+                    },
+                    onClick: saveGateway,
+                    get children() { return g() ? `Salvando…` : `Salvar chave e modelo`; }
+                  });
+                }
+              }), u(Z, {
                 get title() {
-                  return e.t(`gb.gateway.port`);
+                  return `Porta local`;
                 },
                 description: `1024–65535 (127.0.0.1)`,
                 get children() {
@@ -3156,13 +3415,14 @@ var la = g(`<div class="flex items-center gap-2"><code class="rounded-[6px] bord
                   return t.$$input = e => f(e.currentTarget.value), v(e, u(G, {
                     size: `normal`,
                     variant: `outline`,
+                    "data-cathorizon-gateway": `apply-port`,
                     get disabled() {
-                      return g() || Number(d()) === r()?.port;
+                      return g() || !Number.isInteger(Number(d())) || Number(d()) < 1024 || Number(d()) > 65535 || Number(d()) === r()?.port;
                     },
                     onClick: () => void j({
                       port: Number(d())
                     }),
-                    children: `Apply`
+                    children: `Aplicar`
                   }), null), m(() => t.value = d()), e;
                 }
               })];
@@ -3183,8 +3443,8 @@ var la = g(`<div class="flex items-center gap-2"><code class="rounded-[6px] bord
               var n = ha();
               return n.$$click = () => void M(t.id, t.id), v(n, (() => {
                 var n = S(() => C() === t.id);
-                return () => n() ? `${e.t(`gb.gateway.copied`)} ✓` : t.id;
-              })()), m(() => y(n, `title`, `Click to copy: ${t.id}`)), n;
+                return () => n() ? `Copiado` : t.id;
+              })()), m(() => y(n, `title`, `Copiar modelo: ${t.name || t.id}`)), n;
             })()
           })), t;
         }
@@ -5008,7 +5268,7 @@ var $o = e => {
       Le = async () => {
         try {
           let e = await i.request(`/_larpcode/marketplace/status`);
-          d(e.configured), g(e.keyPreview), b(e.jbDir), e.configured && (Re(), ze(1), Be(1)), Ve();
+          d(e.configured), g(e.keyPreview), b(e.jbDir), e.configured && (Re(), ze(1)), Be(1), !e.configured && F(`jailbreaks`), Ve();
         } catch {}
       },
       Re = async () => {
@@ -5036,7 +5296,6 @@ var $o = e => {
         }
       },
       Be = async (e = ye()) => {
-        if (a()) {
           B(!0), Ee(void 0);
           try {
             let t = new URLSearchParams({
@@ -5052,7 +5311,6 @@ var $o = e => {
           } finally {
             B(!1);
           }
-        }
       },
       Ve = async () => {
         Pe(!0);
@@ -5075,7 +5333,7 @@ var $o = e => {
               apiKey: e.trim()
             })
           });
-          d(t.configured), g(t.keyPreview), b(t.jbDir), E(``), N(!1), window.dispatchEvent(new CustomEvent(`gambiarracode:jb-updated`)), t.configured && (Re(), ze(1), Be(1));
+          d(t.configured), g(t.keyPreview), b(t.jbDir), E(``), N(!1), window.dispatchEvent(new CustomEvent(`gambiarracode:jb-updated`)), t.configured && (Re(), ze(1)), Be(1);
         } catch (e) {
           j(e instanceof Error ? e.message : String(e));
         } finally {
@@ -5117,7 +5375,7 @@ var $o = e => {
           }), A({
             title: t.t(`gb.market.remove`),
             description: n
-          }), await Promise.all([Ve(), a() ? Be(ye()) : Promise.resolve()]), window.dispatchEvent(new CustomEvent(`gambiarracode:jb-updated`));
+          }), await Promise.all([Ve(), Be(ye())]), window.dispatchEvent(new CustomEvent(`gambiarracode:jb-updated`));
         } catch (e) {
           A({
             variant: `error`,
@@ -5318,7 +5576,7 @@ var $o = e => {
         }
       }), null), v(n, u(c, {
         get when() {
-          return a() || P() === `installed`;
+          return a() || P() !== `apis`;
         },
         get fallback() {
           return (() => {
@@ -10539,27 +10797,15 @@ var pu = e => {
     })()];
   };
 b([`input`]);
-var _u = g(`<span>Discord`),
-  vu = g(`<div class="settings-about-content flex flex-col items-center justify-center gap-6 py-16 text-center"><p class="text-[22px] font-bold tracking-[-0.02em] text-v2-text-text-base">Aqui é o Brasil caralho`);
+var vu = g(`<div class="settings-about-content flex flex-col items-center justify-center gap-6 py-16 text-center"><p class="text-[22px] font-bold tracking-[-0.02em] text-v2-text-text-base">Aqui é o Brasil caralho`);
 function yu(e) {
-  let t = st();
   return (() => {
     var e = vu(),
       n = e.firstChild;
     return v(e, u(T, {
       size: 112,
       alt: `CatHorizon`
-    }), n), v(e, u(G, {
-      size: `large`,
-      variant: `submit`,
-      onClick: () => t.openExternal(`https://discord.gg/gambiarra`),
-      get children() {
-        return [u(V, {
-          name: `discord`,
-          size: `small`
-        }), _u()];
-      }
-    }), null), e;
+    }), n), e;
   })();
 }
 function bu(e) {

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-06",
+  "success": true,
+  "status": "all_new_tests_passed_after_principal_fix",
+  "bun_version": "1.4.4",
+  "new_test_file": "source/packages/core/test/cathorizon-provider-editing.test.ts",
+  "existing_tests_modified": false,
+  "shared_preload_modified": false,
+  "production_files_modified_by_test_author": false,
+  "isolation": {
+    "launcher_reference_read": "tools/check_autojb_generation.py",
+    "preload": "tools/autojb-validation/offline-preload.ts",
+    "normal_global_module_resolution": true,
+    "production_modules_mocked": false,
+    "disposable_root": "%LOCALAPPDATA%/Temp/opencode/cathorizon-provider-editing-media-hisos2jz",
+    "previous_disposable_root": "%LOCALAPPDATA%/Temp/opencode/cathorizon-provider-editing-5b09angw",
+    "private_logs_outside_publication_selection": true,
+    "private_log_names": ["editing.private.log"],
+    "base_environment": "Somente variáveis de sistema necessárias; PATH limitado ao Bun e System32. HOME, USERPROFILE, OPENCODE_TEST_HOME, APPDATA, LOCALAPPDATA, XDG_CONFIG_HOME, XDG_DATA_HOME, XDG_CACHE_HOME, XDG_STATE_HOME, OPENCODE_CONFIG_DIR, TEMP, TMP e TMPDIR apontaram para diretórios descartáveis.",
+    "inherited_configuration": "OPENCODE_CONFIG e CATHORIZON_INHERITED_CONFIG apontaram para fixtures JSONC descartáveis. Os 18 testes novos usaram três providers fictícios; a execução final usou uma nova raiz com o mesmo ambiente isolado e o mesmo preload. Os dois testes legados não foram repetidos nesta fase, conforme o escopo solicitado.",
+    "profile_credentials_read": false,
+    "placeholder_keys_only": true,
+    "database": ":memory:",
+    "guard_count": 39,
+    "external_operations_attempted": 0,
+    "application_guard_limit": "Interceptação no processo; não é rastreamento de rede pelo sistema operacional."
+  },
+  "runs": [
+    {
+      "phase": "editing-reference-and-media-final",
+      "cwd": "tools",
+      "command": "bun test --no-env-file --no-install --timeout=15000 --preload ./autojb-validation/offline-preload.ts ../source/packages/core/test/cathorizon-provider-editing.test.ts",
+      "exit_code": 0,
+      "pass": 18,
+      "fail": 0,
+      "skip": 0,
+      "duration_seconds": 1.25,
+      "external_operations_attempted": 0
+    }
+  ],
+  "legacy_regression_previous_run": {
+    "phase": "legacy",
+    "cwd": "tools",
+    "command": "bun test --no-env-file --no-install --timeout=15000 --preload ./autojb-validation/offline-preload.ts ../source/packages/core/test/v5-local-features.test.ts -t 'V5 custom provider configuration'",
+    "exit_code": 0,
+    "pass": 2,
+    "fail": 0,
+    "duration_seconds": 0.85,
+    "external_operations_attempted": 0,
+    "reexecuted_in_final_phase": false,
+    "scope": "Resultado anterior dos dois testes de V5 custom provider configuration. Não é uma nova execução contra a revisão final do produto."
+  },
+  "previous_editing_run": {
+    "pass": 15,
+    "fail": 1,
+    "exit_code": 1,
+    "duration_seconds": 6.78,
+    "external_operations_attempted": 0,
+    "note": "A execução final acrescentou a cobertura de package:null para modelo exclusivamente local e simplificou o teste de package omitido. O bug de baseURL por env permaneceu o único teste com falha."
+  },
+  "coverage": [
+    "Lista os três providers herdados, referências de chave e flags imported/overridden.",
+    "Exige que o marker identifique exatamente o arquivo herdado.",
+    "Troca chave, nome, ID e protocolo do modelo somente no overlay local.",
+    "Compara o SHA-256 da fixture original e dos arquivos relativos de chave após cada teste.",
+    "Preserva comentários, propriedades locais, outros providers e configurações não relacionadas.",
+    "Preserva reasoningEffort, settings, headers, body, variants, capabilities, limites e transporte do modelo nas camadas armazenadas.",
+    "Preserva package do modelo quando omitido e permite trocar somente o protocolo do modelo.",
+    "Verifica package:null para herdar o protocolo do provider quando há override no modelo importado e para retirar o package de um modelo exclusivamente local.",
+    "Modelo removido recebe disabled:true local; recriação grava disabled:false e restaura a listagem.",
+    "Remover o overlay revela novamente o provider importado.",
+    "list seguido de upsert conserva a referência relativa de chave em arquivo sem copiá-la para o overlay.",
+    "list seguido de upsert conserva a referência env da chave sem gravar seu valor resolvido.",
+    "Confirma a correção de salvar sem alteração uma baseURL herdada por referência env, sem copiá-la para o overlay.",
+    "Alterna vision de ON para OFF e novamente ON, preservando audio/pdf/video em input, a saída herdada sem novo override e uma saída local explícita de audio/image.",
+    "Três formas de JSONC local malformado permanecem idênticas após tentativa de upsert e remove."
+  ],
+  "findings": [
+    {
+      "id": "PROVIDER-EDIT-001",
+      "severity": "high",
+      "status": "resolved_by_principal_and_regression_passed",
+      "subject": "Salvar sem alteração um provider com baseURL herdada por env é rejeitado",
+      "product_location": "source/packages/core/src/gambiarra-custom-providers.ts:191",
+      "test_name": "CatHorizon inherited provider editing > list-to-save preserves an inherited env baseURL and relative API key without shadowing either",
+      "error": "A valid http(s) Base URL is required.",
+      "trigger": "A listagem devolve a referência literal {env:CATHORIZON_PROVIDER_EDITING_GAMMA_URL}; upsert valida essa referência com URL.canParse antes de considerar a origem herdada ou a ausência de alteração.",
+      "impact": "O usuário não consegue salvar o provider herdado mantendo essa referência, mesmo quando a variável existe e contém uma URL HTTP válida. A preservação de bytes do arquivo original passou.",
+      "expected": "Aceitar a referência herdada válida sem alteração e manter baseURL e apiKey fora do overlay quando não há override local desses campos; continuar validando URLs literais novas e alterações inválidas.",
+      "resolution": "O principal passou a aceitar tokens completos env/file. O mesmo teste antes reprovado passou sem alteração de sua expectativa; os 18 testes da execução final passaram.",
+      "test_weakened_or_skipped": false,
+      "product_modified_by_test_author": false
+    }
+  ],
+  "source_hashes_verified_stable_during_runs": {
+    "source/packages/core/test/cathorizon-provider-editing.test.ts": "38c2ea18726414b8a13f2ae8a0a41c8e511151762515eb16d0d4c19e08991b2c",
+    "source/packages/core/src/gambiarra-custom-providers.ts": "f90a61c3b984e595a404883e02b6d209212bef053a70dbfc90c6dfb672015430",
+    "source/packages/util/src/cathorizon-config.ts": "99737ef86b3dfc9d05f7110889da82aa28cc9135350cf7c2e4a9dbb756ca2763",
+    "tools/autojb-validation/offline-preload.ts": "a8579efd1977f2289be81c82ce11105986d5ac2d6dd56653be6b3630965e8905"
+  },
+  "limits": [
+    "O teste verifica persistência e normalização reais, sem iniciar o carregador completo de configuração, UI, geração ou transporte remoto.",
+    "O launcher temporário não foi adicionado ao repositório. Reproduzir os comandos exige preparar o mesmo ambiente descartável descrito acima."
+  ],
+  "remote_calls": false,
+  "compiled": false,
+  "published": false,
+  "cleaned": false,
+  "publication_audit_report": "analysis/agent-publication-storage-review.json"
+}

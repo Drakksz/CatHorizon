@@ -8498,6 +8498,7 @@ function au(e) {
     [V, H] = l(``),
     [U, W] = l(!1),
     [G, ee] = l(!1),
+    [autoGenerate, setAutoGenerate] = l(!0),
     te = async () => {
       k(!0), P(void 0);
       try {
@@ -8508,6 +8509,7 @@ function au(e) {
         });
         if (!n.ok) throw Error(`HTTP ${n.status}`);
         let r = await n.json();
+        setAutoGenerate(r.autoGenerate !== !1);
         a(r.content ?? ``), o(r.default ?? ``), c(r.custom === !0), p(r.selection ?? `auto`), g(r.smartAuto === !0), v(Array.isArray(r.profiles) ? r.profiles : []), x(Array.isArray(r.installed) ? r.installed : []), T(r.active), r.max !== void 0 && r.max > 0 && D(r.max), r.custom === !0 ? R(F().find(e => e.content === r.content)?.id ?? `custom`) : !r.selection || r.selection === `auto` ? R(`auto`) : r.selection.startsWith(`jb:`) ? R(r.selection) : R(`profile:${r.selection}`);
       } catch (e) {
         P(e instanceof Error ? e.message : String(e));
@@ -8516,6 +8518,27 @@ function au(e) {
       }
     };
   r(() => void te());
+  const generationAction = async (generate) => {
+    if (A() || O()) return;
+    j(!0), P(void 0);
+    try {
+      const url = new URL(generate ? `/_larpcode/abliterated/generate` : `/_larpcode/abliterated/generation`, e.url);
+      if (generate) {
+        url.searchParams.set(`provider`, e.model?.providerID ?? ``);
+        url.searchParams.set(`model`, e.model?.modelID ?? ``);
+      }
+      const response = await fetch(url, {
+        method: `POST`, headers: { ...e.headers, "content-type": `application/json` },
+        body: JSON.stringify(generate ? {} : { enabled: !autoGenerate() }),
+        signal: AbortSignal.timeout(15000)
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw Error(result.error ?? `HTTP ${response.status}`);
+      await te(), e.onSaved();
+    } catch (error) {
+      P(error instanceof Error ? error.message : String(error));
+    } finally { j(!1); }
+  };
   let ne = async (n, r, i = !1) => {
       if (A()) return !1;
       if (!i && n.length > E()) return P(t.t(`user.autoJb.tooLarge`, {
@@ -8760,7 +8783,18 @@ function au(e) {
                 return M(() => !!U())() ? t.t(`user.autoJb.deletePresetConfirm`) : t.t(`user.autoJb.delete`);
               }
             }), null), y(() => a.disabled = A() || O()), y(() => a.value = L()), n;
-          })(), m(d, {
+          })(), m(Y, {
+            variant: `ghost`,
+            get disabled() { return A() || O(); },
+            get "aria-pressed"() { return autoGenerate(); },
+            onClick: () => void generationAction(!1),
+            get children() { return t.t(autoGenerate() ? `user.autoJb.generationOn` : `user.autoJb.generationOff`); }
+          }), m(Y, {
+            variant: `ghost`,
+            get disabled() { return A() || O() || !e.model?.providerID || !e.model?.modelID; },
+            onClick: () => void generationAction(!0),
+            get children() { return t.t(`user.autoJb.generate`); }
+          }), m(d, {
             get when() {
               return M(() => !s())() && f() === `auto`;
             },
@@ -8768,7 +8802,7 @@ function au(e) {
               var e = Jl();
               return C(e, (() => {
                 var e = M(() => !!h());
-                return () => e() ? `Auto inteligente ativo: seleciona automaticamente o JB compatível na pasta /jb para o modelo atual (${S()?.name ?? `padrão`}).` : `Modo Auto padrão embutido (adicione uma GambiarraAPI Key no Marketplace para habilitar seleção inteligente de /jb).`;
+                return () => t.t(`user.autoJb.generationDescription`);
               })()), e;
             }
           }), m(d, {

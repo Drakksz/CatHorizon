@@ -1,18 +1,39 @@
-# CatHorizon 0.1.0 — entrega
+# CatHorizon 0.1.2 — entrega
 
-O aplicativo e o instalador Windows x64 foram compilados. A entrega fica em
-`dist/release-0.1.0` e usa o motor V5 reconstruído, não o executável original
-extraído. Os arquivos originais permanecem como referências de análise.
+A entrega Windows x64 `0.1.2` preserva o contexto normal dos três provedores e
+mantém o Servidor de APIs CatHorizon separado. A revisão atual é
+`20261206-211549-0e54ea`, com guards de contexto aprovados em 18 testes de
+fonte e 133 asserções, sem operações externas detectadas. Passaram API 7,
+sessão Auto JB 6, gateway 56, GUI do servidor 23 e seis trocas no editor.
+O setup final passou em instalação e reinstalação, ambas em 100%, com
+38 arquivos conferidos em cada execução. Três chats reais responderam `OK`.
+O comparativo está disponível, com n=1 por cliente/modelo e opções preservadas;
+os números e limites ficam somente na validação técnica.
+O app instalado passou em 18 verificações em uma única execução, com três
+provedores e gateway OVH HTTP 200, JSONC original intacto e sem erros
+JavaScript. O produto está aprovado localmente, com artefatos identificados em
+`analysis/release-0.1.2-build.json`. O app também abriu uma nova GUI WARP antes
+fechada e confirmou conexão/proxy prontos; não foi executado um MSI novo.
+A release `v0.1.2` reúne os artefatos em `dist/release-0.1.2`, com hashes em
+`release.json` e `SHA256SUMS`. Os hashes dos artefatos testados também estão em
+`analysis/version-0.1.2-validation.md`. O destino de entrega é
+`%USERPROFILE%\Desktop\CatHorizon-0.1.2`.
+Os arquivos originais permanecem como referências de análise.
 
 `0.1.0` inicia a numeração própria do CatHorizon. `5.0.0` permanece como versão
 da referência de origem e nos relatórios históricos; as licenças e atribuições
 existentes continuam preservadas.
+A versão `0.1.2` identifica esta nova entrega; os resultados de `0.1.0` e
+`0.1.1` conservam seus nomes, versões e hashes históricos. Cada nova atualização
+entregue exige incremento de versão e atualização do `AGENTS.md`.
+Os ajustes do gateway pertencem à mesma `0.1.2`; não
+constituem uma entrega `0.1.3`.
 
 A marca atual usa um gato próprio de óculos pixelados, preservando a composição
 monocromática e o losango. A troca cobre ícones PE/Tao, splash, wizard, logos,
 favicons e a variante vermelha do Auto JB. Arte vetorial e derivados estão em
 `assets/`, sob licença MIT; referências antigas permanecem somente na análise
-local. Os hashes atuais ficam em `release.json` e `SHA256SUMS`.
+local. Os hashes de cada revisão ficam em `release.json` e `SHA256SUMS`.
 
 O wizard anterior corrigido passou na WebView2 real em 880×610, incluindo as
 três opções e suas mensagens. A instalação e reinstalação reais da revisão com
@@ -26,18 +47,23 @@ gato têm resultado próprio em `analysis/cat-installation-validation.json`.
   interface em JavaScript, hosts Rust e ferramentas de reprodução;
 - `release.json`, `SHA256SUMS` e `integrity-verification.json`: identificação
   e conferência de integridade dos artefatos.
+- `CatHorizon-0.1.2.png`: captura da release `v0.1.2`.
 
 O guia `USO.md` explica instalação, execução sem instalação, opções de rede,
 perfil compartilhado e pré-requisitos.
 
 Ao instalar, Auto JB inicia em ON/auto somente em perfis novos; configurações
 existentes são preservadas. A opção de rede marcada instala WARP quando
-ausente ou reutiliza sua instalação assinada, conecta e verifica o proxy.
-O fluxo é automático após clicar Instalar, mantendo o UAC normal do Windows.
+ausente usando o componente oficial assinado, ou reutiliza a instalação existente.
+O fluxo abre a GUI Cloudflare se estiver fechada e só confirma sucesso após
+verificar `Connected`, proxy pronto e GUI em execução. A abertura direta do
+aplicativo também assegura a GUI no fluxo WARP selecionado, antes de iniciar o
+motor. As opções salvas, Tor e controles de inicialização automática permanecem
+respeitados. O UAC normal do Windows é mantido.
 
 ## Reconstrução e recursos
 
-O motor CatHorizon 0.1.0 integra 76 módulos e 2.878 assets da interface V5. Auto JB,
+O motor CatHorizon 0.1.2 mantém a integração de 76 módulos e 2.878 assets da interface V5. Auto JB,
 perfis, presets, Auto WARP/Tor, imagem, Whisper, marketplace, gateway local,
 exportação, extensões e os demais módulos recuperados foram preservados.
 O inventário em `analysis/v5-features.json` vincula cada família às fontes e
@@ -47,7 +73,9 @@ todos os caminhos ou de serviços externos.
 O splash e a interface do instalador derivam dos templates recuperados,
 preservando layout, estilos, animações e ícones. A janela do instalador usa
 880 × 610 unidades lógicas. Os hosts Windows são implementações independentes
-em Rust/Tao/Wry/WebView2. Seus metadados identificam CatHorizon 0.1.0.
+em Rust/Tao/Wry/WebView2. O host desktop confirmou versão `0.1.2` e self-test.
+Na revisão anterior, GUI e setup confirmaram a mesma versão. O instalador usa título e marca
+`CatHorizon 0.1.2` e o cabeçalho `Instalar.`.
 
 A base pública isolada não correspondia ao V5: faltavam módulos de voz local,
 imagem, Auto JB e outras integrações. A versão final usa as diferenças
@@ -55,9 +83,165 @@ recuperadas dos sourcemaps e os assets web V5, com hashes de procedência.
 A árvore TSX original da interface não foi recuperada; o JavaScript gerado
 foi preservado em formato legível e integrado ao build reproduzível.
 
-## Verificações concluídas
+## Revisão do servidor de APIs
 
-Os resultados atuais da versão `0.1.0` estão em
+O novo **Servidor de APIs CatHorizon** tem controle em **Configurações >
+Provedores**, endereço padrão `http://127.0.0.1:4199/v1`, chave exclusiva gerada
+com prefixo `cathorizon-` e modelo independente do composer. Infinite preserva
+exatamente os nove provedores originais listados em `USO.md`; o rótulo exige
+custo zero ou ausente. O grupo não se estende a Ollama ou outros pagos.
+Xingchi, FreeGG, AgentRouter/Gemini e novos personalizados usam contas e
+configurações normais, sem rotinas ou rótulos Infinite. O servidor mantém
+catálogo próprio de modelos de texto disponíveis, incluindo Ollama e novos
+personalizados normais quando disponíveis, preservando preferências e contas.
+O catálogo exclui Xingchi, FreeGG, AgentRouter/Gemini, aliases do proxy local na
+porta `8787` e destinos que apontem ao próprio servidor. A aceitação de chat
+não atribui Infinite. Os provedores existentes, o editor e o JB geral permanecem disponíveis.
+
+Para Xingchi, FreeGG e AgentRouter/Gemini, a validação inclui latência até o
+primeiro texto e tempo total, preservando protocolo, streaming e opções de
+reasoning/effort. O requisito é não forçar otimização Infinite, fallback privado
+ou retentativas extras, nem reduzir esforço para aparentar velocidade.
+Compactação normal e autocompactação global são preservadas conforme a configuração.
+A frente nativa alterou somente os dois guards e o helper do grupo original;
+o isolamento passou nos testes de fonte. Os limites da checagem de tipos estão
+registrados na validação técnica. Assets do composer, custo, wire e host
+nativo permanecem iguais; o TSX alternativo alinhado integra o ZIP de fontes.
+Histórico normal preservado pode produzir requisições maiores em sessões
+longas; esse efeito é esperado fora das otimizações Infinite.
+Comparativo disponível em `analysis/provider-latency-comparison.json`, sem
+garantia de paridade de velocidade para outras solicitações.
+
+O contrato de entrada inclui `/v1/models` e `/v1/chat/completions` com JSON, SSE
+e ferramentas, autenticados por Bearer próprio; `/health` é público. Modelos
+excluídos ou desconhecidos retornam 404 antes de SSE. `/v1/responses` não é uma
+entrada suportada e retorna 404. Protocolos nativos, hooks HTTP canônicos,
+permissões e configurações privadas dos provedores continuam preservados.
+
+Na revisão anterior `20261206-205141-6a5793`, o gateway passou na chamada real:
+`ovhcloud/DeepSeek-V4.1-Flash-1017` retornou HTTP 200 e `OK` exato, com catálogo
+separado e JSONC original preservado, sem chamadas a Xingchi, FreeGG ou
+AgentRouter. Evidência: `analysis/final-0.1.2-gateway-live/result.json`.
+Esse OVH é a escolha recomendada no **Modelo padrão** do servidor,
+preservando a seleção do chat.
+
+Os testes offline registram 20 casos únicos de separação, oito settings e uma
+regressão de espaços em branco, acumulados por revisão, conforme
+`analysis/gateway-model-separation-tests.json` e
+`analysis/gateway-settings-tests.json`. Não houve reexecução completa dos 20
+casos contra o último código. O build permanece no hash aprovado; o TSX
+alternativo acompanha a UI incorporada em uma alteração somente de fonte.
+A prova OVH não garante disponibilidade das outras origens do catálogo, uso
+remoto ilimitado ou ausência de falhas upstream.
+
+## Validação final da revisão atual
+
+`analysis/release-0.1.2-app.json` registra 18 checks aprovados, sem composição
+de execuções: três chamadas reais Xingchi/FreeGG/Gemini Carbon HTTP 200 e uma
+do gateway próprio OVH HTTP 200, com chave exclusiva, catálogo separado e
+recusa anônima 401. Auto JB, configurações e JSONC original foram preservados.
+O relatório anterior à abertura registra nenhuma GUI WARP; o app iniciou uma
+nova GUI, PID `42476`, `reused:false`, `running:true`, com conexão/proxy prontos.
+
+No mesmo SHA, `release-0.1.2-contracts.json` passou em sete contratos gerais,
+`release-0.1.2-session.json` em seis da sessão Auto JB,
+`release-0.1.2-gateway.json` em 56 do servidor e
+`release-0.1.2-gateway-ui.json` em 23 verificações da GUI. O editor confirmou
+seis trocas em `release-0.1.2-editor.json`. Essas provas usam fixtures locais;
+os três chats reais e o comparativo têm seus próprios relatórios.
+
+`analysis/release-0.1.2-installation.json` confirma as duas execuções em 100%,
+com 38 arquivos conferidos e o mesmo SHA-256 do setup final. A procedência
+atual registra 3.008 entradas conferidas e 3.013 inputs requeridos, sem
+divergências. Resultados e hashes completos ficam na validação técnica.
+
+## Histórico: snapshot anterior com gateway
+
+`analysis/final-0.1.2-chat-gateway.json` confirma três respostas `OK` exatas
+em Xingchi, FreeGG e Gemini Carbon. `analysis/final-0.1.2-contracts-gateway.json`
+confirma sete contratos gerais da API; ambos identificam o motor anterior e o
+JSONC original preservado. O smoke geral não fez inferência remota.
+
+`analysis/final-0.1.2-provenance-gateway.json` conferiu 3.007 entradas
+inventariadas sem divergências e registra 3.012 inputs requeridos. O relatório
+canônico `analysis/final-0.1.2-build-gateway.json` identifica motor, host,
+setup e payload aprovados. As duas instalações reais passaram com esse mesmo
+setup em 100%, conferindo 38 arquivos em cada execução, título e marca
+`CatHorizon 0.1.2` e cabeçalho `Instalar.`, conforme
+`analysis/final-0.1.2-installation-gateway.json`.
+
+`analysis/final-0.1.2-gateway.json` confirma 56 contratos HTTP do servidor,
+incluindo JSON/SSE, ferramentas, autenticação, reset da chave e erros 404 antes
+de SSE. A GUI passou em 23 verificações em
+`analysis/final-0.1.2-gateway-ui.json`; o editor passou em cinco verificações
+e seis trocas de chave/modelo em `analysis/final-0.1.2-editor-gateway.json`.
+Essas provas usam fixtures locais, sem inferência remota.
+
+`analysis/final-0.1.2-installed-gateway-02/result.json` confirma 14 verificações
+aprovadas no motor identificado, com gateway em execução, catálogo separado,
+chave própria configurada, recusa anônima 401 e OVH HTTP 200 com texto não vazio.
+Importação, JSONC original e WARP foram preservados nessa prova.
+
+O agregado aprovado `analysis/final-0.1.2-app-gateway.json` usa duas execuções
+com os mesmos host e motor. `analysis/final-0.1.2-app-gateway-02/result.json` mantém status geral de falha
+por HTTP 500 no gateway, embora registre 16 checks e três chamadas de provedor
+HTTP 200 aprovados. O reteste dirigido posterior não reescreve esse resultado.
+O agregado reúne os resultados sem apresentar uma execução única integralmente
+aprovada. Essa aprovação identifica somente o snapshot anterior; a revisão
+atual tem sua própria execução integralmente aprovada, mantendo os limites
+upstream registrados.
+
+## Validação da revisão anterior ao gateway
+
+O motor `0.1.2`, revisão `20261206-202157-536d38`, passou em três chats reais
+com `OK` exato: `xingchi/gpt-6.1-sol`, `freegg/gpt-6.1-sol` e
+`agentrouter-gemini/gemini-4-carbon`, conforme `analysis/final-0.1.2-chat.json`.
+GPT e DeepSeek do AgentRouter mantêm o resultado upstream `400 content-blocked`;
+isso não foi convertido em sucesso ou garantia de compatibilidade universal.
+
+O backend `0.1.2` passou em 56 contratos HTTP do editor, com seis trocas de
+chave/modelo, credenciais efetivas, protocolos, recarga e restauração de quatro
+contas existentes, conforme `analysis/final-0.1.2-editor-contracts.json`. Os sete
+contratos gerais da API também passaram em `analysis/final-0.1.2-contracts.json`.
+Esses testes usaram fixtures/templates locais e não fizeram inferência remota.
+O host confirmou versão `0.1.2` e self-test. Rede passou em 58 casos offline e
+seis fixtures adicionais, conforme `analysis/version-0.1.2-network.json`.
+
+A GUI `0.1.2` passou em cinco verificações e seis trocas de chave/modelo com
+chamadas SSE locais, conforme `analysis/final-0.1.2-editor-ui.json`. O app
+instalado passou em 17 verificações e três chamadas reais HTTP 200 para Xingchi,
+FreeGG e Gemini Carbon, preservando o JSONC original, conforme
+`analysis/final-0.1.2-app/result.json`.
+
+Instalação e reinstalação chegaram a 100%, com 38 arquivos, registro, PATH e
+atalhos conferidos nas duas execuções. As preferências existentes foram
+preservadas, conforme `analysis/final-0.1.2-installation.json`.
+
+O editor salva overrides no perfil CatHorizon com precedência sobre a importação
+automática e sincroniza chaves literais com uma credencial própria. Restaurar
+remove somente essa credencial e recupera a seleção anterior. O JSONC original,
+suas referências relativas, APIs por modelo, timeouts, cabeçalhos, reasoning e
+permissões devem permanecer preservados.
+
+Antes de abrir diretamente o app, não havia GUI WARP em execução, conforme
+`analysis/version-0.1.2-warp-before.json`. O relatório do app confirmou uma nova
+GUI, PID `35648`, `reused:false`, `running:true`, conexão e proxy prontos. WARP
+já estava instalado; não foi executado um MSI novo. Os casos de instalação
+ausente continuam cobertos pelos testes offline.
+
+Essas evidências anteriores permanecem históricas.
+
+## Verificações históricas preservadas
+
+Os resultados da versão anterior `0.1.1` estão em
+`analysis/version-0.1.1-validation.md`. A abertura direta do aplicativo partiu
+do WARP desconectado e confirmou reconexão, proxy SOCKS5 e início do cliente
+Cloudflare. O editor gerou e ativou um perfil local por clique, salvou a opção
+de geração e voltou ao modo Auto. Esses testes da geração local não enviaram
+prompts a modelos remotos. Testes separados de conexão confirmaram texto real
+em Xingchi e FreeGG. A geração local usa templates e não implica eficácia de 100%.
+
+Os resultados anteriores da versão `0.1.0` estão em
 `analysis/version-0.1.0-validation.md`. Incluem a versão da CLI e da API, remoção
 dos dois botões do rodapé, instalação e abertura reais. O instalador tem 11
 regressões aprovadas e clippy sem avisos, incluindo pasta aberta e restauração
@@ -118,8 +302,9 @@ finais foram exercitados separadamente nos 23 testes registrados em
 ## Limites da entrega
 
 Não foi demonstrada equivalência integral de todos os comportamentos com
-uma execução do original. Desinstalação, serviços externos de IA/imagem/marketplace
-e integração Discord não foram validados nesta revisão. O download oficial foi consultado;
+uma execução do original. Desinstalação, serviços externos de imagem e integração
+Discord não foram validados nesta revisão. O catálogo público do Marketplace e
+as chamadas de IA discriminadas no relatório possuem testes próprios. O download oficial foi consultado;
 não foi executado um MSI novo, pois WARP já estava instalado. As verificações
 gráficas estão em relatórios separados. O STT integrado foi validado com
 áudio sintético; captura de microfone e seu fluxo de UI não foram testados.

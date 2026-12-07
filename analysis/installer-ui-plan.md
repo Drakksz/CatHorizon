@@ -27,7 +27,7 @@ ferramenta nunca sobrescreve uma execução anterior. Exemplo futuro, somente
 após conferir a distribuição:
 
 ```powershell
-$python = 'C:\Users\Drakksz\AppData\Local\Programs\Python\Python313\python.exe'
+$python = '${USER_HOME}\AppData\Local\Programs\Python\Python313\python.exe'
 $finalHash = '<SHA-256 real de CatHorizon-Setup.exe na distribuição final>'
 & $python -B -I .\tools\smoke_installer_ui.py --exe .\dist\CatHorizon-Setup.exe --expected-sha256 $finalHash --output .\analysis\installer-ui-final-001
 ```

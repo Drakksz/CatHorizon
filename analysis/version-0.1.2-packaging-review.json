@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-06",
+  "success": true,
+  "status": "packaging_defaults_updated_and_static_checks_passed",
+  "target_product_version": "0.1.2",
+  "scope": "Atualização exclusiva dos defaults de versão nos três tools autorizados e criação deste relatório. O mapa de versões fora desses arquivos foi somente leitura, durante trabalho concorrente dos demais responsáveis.",
+  "implementation_choice": "Bump conservador de um literal por arquivo, de 0.1.1 para 0.1.2. A derivação automática de source/VERSION não foi introduzida; os parâmetros explícitos continuam disponíveis e o fluxo de build e empacotamento permanece igual.",
+  "tool_defaults": [
+    {
+      "path": "tools/build_source.ps1",
+      "line": 6,
+      "parameter": "Version",
+      "previous_default": "0.1.1",
+      "default": "0.1.2",
+      "sha256_before": "c030d9df4ccd2e070f8b759cf2da35f650b92d2571554606a96dc047c095c4fd",
+      "sha256_after": "649ced3ddd39dbaf5ec9e035f72f3b1ffca1140f29c2ba59e3015f0d06ac6cc2",
+      "only_change_is_default_bump": true,
+      "remaining_0_1_1_occurrences": 0
+    },
+    {
+      "path": "tools/build_release.ps1",
+      "line": 11,
+      "parameter": "Version",
+      "previous_default": "0.1.1",
+      "default": "0.1.2",
+      "sha256_before": "486afd779d5370f1c731b3b7bb23482f7ea2278b672076cf838603326da46ba0",
+      "sha256_after": "aaec45065d9c22f4a6c6ec2b777a0f162a5e68b6ef6052564e3ac80993afd72c",
+      "only_change_is_default_bump": true,
+      "remaining_0_1_1_occurrences": 0
+    },
+    {
+      "path": "tools/package_release.py",
+      "line": 383,
+      "parameter": "--version",
+      "previous_default": "0.1.1",
+      "default": "0.1.2",
+      "sha256_before": "af2aaebc7f91b8104a5e0d2242bae216eea46da811db474630ee81a56e1b5642",
+      "sha256_after": "5793145adce6d9aff4ddf577963ca583b6be94a96c77282b47d848229ab06b41",
+      "only_change_is_default_bump": true,
+      "remaining_0_1_1_occurrences": 0
+    }
+  ],
+  "validation": {
+    "python_compile_in_memory_passed": true,
+    "python_ast_parse_passed": true,
+    "python_bytecode_files_written": false,
+    "python_argument_parser_default": "0.1.2",
+    "python_explicit_version_override_checked": "9.8.7",
+    "python_explicit_version_override_preserved": true,
+    "python_package_or_main_called": false,
+    "powershell_parser_results": [
+      {"path": "tools/build_source.ps1", "parse_errors": 0, "version_default_from_ast": "0.1.2", "script_executed": false},
+      {"path": "tools/build_release.ps1", "parse_errors": 0, "version_default_from_ast": "0.1.2", "script_executed": false}
+    ],
+    "exact_delta_verification": "Em memória, foi restaurado somente o literal anterior em cada arquivo. O SHA-256 dos bytes reconstruídos coincidiu com o hash capturado antes da edição nos três casos.",
+    "full_test_suites_run": false,
+    "historical_test_fixtures_modified": false
+  },
+  "version_map_read_only": {
+    "observation_note": "Este mapa é uma observação durante a atualização da equipe, não uma declaração de bloqueio da entrega final. Os arquivos fora do ownership não foram alterados por este agente.",
+    "already_observed_at_0_1_2": [
+      {"path": "source/VERSION", "line": 1, "owner": "principal"},
+      {"path": "source/packages/v5-recovery/provenance.json", "field": "productVersion", "owner": "principal"},
+      {"path": "source/packages/v5-recovery/integration.json", "field": "version", "owner": "principal"},
+      {"path": "source/packages/v5-web/provenance.json", "field": "version", "owner": "principal e agente de UI"},
+      {"path": "source/packages/cli/script/v5-web-assets.ts", "line": 10, "field": "fallback de OPENCODE_VERSION", "owner": "agente de UI"}
+    ],
+    "active_0_1_1_observed_outside_ownership": [
+      {"path": "native/desktop/Cargo.toml", "line": 3, "role": "Versão do crate do host", "owner": "agente nativo 3"},
+      {"path": "native/installer/Cargo.toml", "line": 3, "role": "Versão do crate do instalador", "owner": "agente nativo 3"},
+      {"path": "AGENTS.md", "line": 104, "role": "Versão atual declarada; exemplos de build, entrega e limpeza também ainda referem 0.1.1", "owner": "principal e responsável pela documentação"},
+      {"path": "README.md", "line": 1, "role": "Título e diretório da entrega atual", "owner": "responsável pela documentação"},
+      {"path": "USO.md", "line": 1, "role": "Título e descrição da versão atual", "owner": "responsável pela documentação"},
+      {"path": "ENTREGA.md", "line": 1, "role": "Título, diretório e descrição dos binários da entrega atual", "owner": "responsável pela documentação"}
+    ],
+    "version_flow_preserved": [
+      "build_source.ps1 propaga Version para OPENCODE_VERSION, VITE_OPENCODE_VERSION e o relatório do build.",
+      "build_release.ps1 passa Version explicitamente ao build de fontes e ao empacotador, e a registra nos metadados da release.",
+      "O build da CLI usa Script.version nos metadados e na definição de OPENCODE_VERSION; não foi alterado neste escopo."
+    ],
+    "historical_or_compatibility_values_not_treated_as_pending": [
+      "As versões 2.3.0 dos package.json da base e do protocolo não foram tratadas como versão comercial pendente. AGENTS.md distingue a versão de compatibilidade da versão do produto.",
+      "Referências a relatórios antigos, licenças, snapshots e fixtures 0.1.1 foram preservadas."
+    ],
+    "scope_limit": "Não foram escaneados builds, arquivos binários grandes, caches, logs privados, snapshots antigos ou todo o conteúdo minificado da interface. A versão final dos assets e metadados de release permanece com seus responsáveis."
+  },
+  "handoff_to_coordinator": {
+    "update_agents_every_delivery": "Pedido atual do usuário: atualizar AGENTS.md em cada entrega. A execução dessa atualização pertence ao principal ou ao responsável pelo arquivo; este agente não possui ownership de AGENTS.md.",
+    "requested_desktop_delivery": "%USERPROFILE%/Desktop/CatHorizon-0.1.2",
+    "desktop_directory_creation_owner": "principal",
+    "desktop_directory_created_by_this_agent": false,
+    "remaining_coordination": "Concluir versões nativas, UI, documentação, manifestos e finalização 0.1.2 com os responsáveis já designados."
+  },
+  "privacy_tools_modified": false,
+  "manifests_modified": false,
+  "temporary_finalizer_modified": false,
+  "build_executed": false,
+  "source_archive_created": false,
+  "snapshot_refreshed": false,
+  "published": false,
+  "cleaned": false
+}

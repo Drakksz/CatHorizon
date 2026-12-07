@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "product_version": "0.1.2",
+  "status": "native_build_and_host_checks_passed",
+  "verified_at_utc": "2026-12-06T23:23:23.517680+00:00",
+  "ownership": {
+    "source_files_edited": [
+      "native/desktop/Cargo.toml",
+      "native/desktop/Cargo.lock",
+      "native/installer/Cargo.toml",
+      "native/installer/Cargo.lock"
+    ],
+    "native_rs_ui_network_sources_changed": false,
+    "dependency_versions_or_lock_resolution_changed": false,
+    "installer_built": false,
+    "remote_model_calls": 0,
+    "other_agents_started": false
+  },
+  "build": {
+    "started_at_utc": "2026-12-06T23:21:45.269533+00:00",
+    "finished_at_utc": "2026-12-06T23:22:17.300399+00:00",
+    "elapsed_seconds": 32.03,
+    "command": "powershell -NoProfile -NonInteractive -File tools/build_native_desktop.ps1 -Configuration Release -SkipTests",
+    "exit_code": 0,
+    "cargo_locked": true,
+    "cargo_offline": true,
+    "cargo_tests_executed": false,
+    "installer_built": false,
+    "source_version_before_build": "0.1.2",
+    "four_exact_version_only_changes_verified": true,
+    "host_path": "dist/native/CatHorizon.exe",
+    "host_sha256": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+    "host_size_bytes": 2047488
+  },
+  "host": {
+    "path": "dist/native/CatHorizon.exe",
+    "sha256": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+    "size_bytes": 2047488,
+    "windows_version_info": {
+      "FileVersion": "0.1.2.0",
+      "ProductVersion": "0.1.2",
+      "FileMajorPart": 0,
+      "FileMinorPart": 1,
+      "FileBuildPart": 2,
+      "FilePrivatePart": 0
+    },
+    "version": {
+      "exit_code": 0,
+      "stdout": "CatHorizon 0.1.2+local"
+    },
+    "self_test": {
+      "exit_code": 0,
+      "engine_started": false,
+      "host_version": "0.1.2+local",
+      "ok": true,
+      "profile_modified": false,
+      "source": "independently implemented CatHorizon host"
+    }
+  },
+  "version_files": {
+    "native/desktop/Cargo.toml": {
+      "package": "cathorizon-desktop",
+      "version": "0.1.2",
+      "sha256": "b37029409333a769b0009bf26f5789472f1c5d68883d29bc5ff5cd2855541473",
+      "only_own_package_version_changed": true
+    },
+    "native/desktop/Cargo.lock": {
+      "package": "cathorizon-desktop",
+      "version": "0.1.2",
+      "sha256": "af40f6f2bced8c7c8b40ce1b60439a341031fd9dcd84eb1d357b1e753938651a",
+      "only_own_package_version_changed": true
+    },
+    "native/installer/Cargo.toml": {
+      "package": "cathorizon-installer",
+      "version": "0.1.2",
+      "sha256": "bcbca6ab415eac4a734f7124d479df7d5ce04154601d36312859f2ba5d9263c4",
+      "only_own_package_version_changed": true
+    },
+    "native/installer/Cargo.lock": {
+      "package": "cathorizon-installer",
+      "version": "0.1.2",
+      "sha256": "7e68059aeb3e312a771771197a87814d015d20458a2abb808715b867f59cd26c",
+      "only_own_package_version_changed": true
+    }
+  },
+  "unchanged_source_files_verified": 26,
+  "build_script_unchanged": true,
+  "version_derivation": {
+    "desktop": "BUILD_VERSION combina CARGO_PKG_VERSION e CATHORIZON_BUILD_REVISION. Os recursos Windows derivam da versão do pacote Cargo.",
+    "installer": "CATHORIZON_PACKAGE_VERSION e os recursos Windows derivam do manifesto do payload validado; nesta tarefa somente a versão do pacote Cargo foi alterada.",
+    "source_version_observed": "0.1.2"
+  },
+  "network_validation": {
+    "status": "offline_validation_passed",
+    "report": "analysis/version-0.1.2-network.json",
+    "existing_suite": {"passed": 58, "failed": 0},
+    "additional_missing_component_and_saved_tor_fixtures": {"passed": 6, "failed": 0},
+    "network_script_sha256": "980beb784580407cd95713d1a6db8b040e89984cb27e922855c1c5743f9340ca",
+    "network_script_modified": false,
+    "network_helper_modified": false,
+    "native_rebuild_needed_after_network_checks": false,
+    "real_warp_started_stopped_installed_or_uninstalled": false,
+    "live_012_reactivation": "A validação do host instalado 0.1.2 será feita pelo coordenador; os casos de rede deste relatório são fixtures identificadas.",
+    "result": "GUI fechada é iniciada; GUI aberta é reutilizada; o setup instala WARP ausente quando a opção está ativa. Instalação incompleta, assinatura inválida, falha de conexão ou encerramento da GUI geram erro. Tor e opções de rede anteriores permanecem respeitados."
+  },
+  "limits": [
+    "Somente as declarações de versão dos dois pacotes próprios foram alteradas. Cargo test e clippy não foram repetidos; resultados históricos não foram somados.",
+    "O script executou cargo fmt --check, cargo build --locked --release e seu --self-test. CARGO_NET_OFFLINE=true evitou novas consultas de dependências.",
+    "--version e --self-test também foram executados diretamente em dist/native/CatHorizon.exe com ambiente de processo isolado.",
+    "As verificações do host não iniciaram motor, GUI, configuração de rede, MSI ou perfil instalado.",
+    "A suíte de rede executou algoritmos reais com dependências simuladas; não comprova instalação MSI, elevação UAC ou reativação do WARP real.",
+    "O coordenador é responsável pelo empacotamento do instalador e pela validação de reativação real no host instalado 0.1.2."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "success": true,
+  "profile_isolated": true,
+  "remote_model_called": false,
+  "scripted_api_fixture": true,
+  "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+  "checks": {
+    "six_key_updates_and_model_calls": true,
+    "original_jsonc_preserved": true,
+    "local_comment_preserved": true,
+    "no_javascript_errors": true,
+    "local_api_received_six_updates": true
+  },
+  "providers": [
+    {
+      "provider": "xingchi",
+      "round": 1,
+      "new_key_used": true,
+      "edited_model_used": true,
+      "protocol": "@opencode/ai/providers/openai/responses",
+      "http": 200
+    },
+    {
+      "provider": "xingchi",
+      "round": 2,
+      "new_key_used": true,
+      "edited_model_used": true,
+      "protocol": "@opencode/ai/providers/openai/responses",
+      "http": 200
+    },
+    {
+      "provider": "freegg",
+      "round": 1,
+      "new_key_used": true,
+      "edited_model_used": true,
+      "protocol": "@opencode/ai/providers/openai/responses",
+      "http": 200
+    },
+    {
+      "provider": "freegg",
+      "round": 2,
+      "new_key_used": true,
+      "edited_model_used": true,
+      "protocol": "@opencode/ai/providers/openai/responses",
+      "http": 200
+    },
+    {
+      "provider": "agentrouter",
+      "round": 1,
+      "new_key_used": true,
+      "edited_model_used": true,
+      "protocol": "@opencode/ai/providers/openai-compatible",
+      "http": 200
+    },
+    {
+      "provider": "agentrouter",
+      "round": 2,
+      "new_key_used": true,
+      "edited_model_used": true,
+      "protocol": "@opencode/ai/providers/openai-compatible",
+      "http": 200
+    }
+  ],
+  "stage": "agentrouter-generate-2",
+  "page_errors": [],
+  "cleanup": {
+    "scope": "private Job Object containing only the created installer and its descendants",
+    "wm_close_sent": true,
+    "forced_owned_job": true,
+    "root_exit_code": 1,
+    "root_stopped": true
+  }
+}

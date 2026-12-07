@@ -1,6 +1,6 @@
 {
   "setup": "${PROJECT_ROOT}\\dist\\release-0.1.0\\CatHorizon-Setup.exe",
-  "destination": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\CatHorizon",
+  "destination": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon",
   "state_preexisting": true,
   "runs": [
     {
@@ -9,7 +9,7 @@
       "success": true,
       "setup_sha256": "755f2b971a41b9fb0c060fab5490a57922ce5f02317d8bb17803013669b057ea",
       "options": {
-        "destination": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\CatHorizon",
+        "destination": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon",
         "network": true,
         "desktop": true,
         "path": true
@@ -30,7 +30,7 @@
       "success": true,
       "setup_sha256": "755f2b971a41b9fb0c060fab5490a57922ce5f02317d8bb17803013669b057ea",
       "options": {
-        "destination": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\CatHorizon",
+        "destination": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon",
         "network": true,
         "desktop": true,
         "path": true

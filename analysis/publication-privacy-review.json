@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-06",
+  "status": "shared_sanitization_and_current_home_check_confirmed",
+  "success": true,
+  "scope": "Confirmação final dirigida, em leitura, da função compartilhada pelos dois exportadores, dos resíduos do home atual e da inclusão dos arquivos novos autorizados. Somente este relatório foi alterado. Nenhum log privado foi consultado; nenhuma exportação, publicação, limpeza, alteração de manifesto ou alteração de produto foi executada.",
+  "method": {
+    "shared_function": "tools/make_source_archive.py:public_report_content",
+    "definition_location": "tools/make_source_archive.py:30",
+    "snapshot_consumer_location": "tools/prepare_github.py:47",
+    "archive_consumer_location": "tools/make_source_archive.py:196",
+    "same_selector_used_by_both_exporters": true,
+    "inspection": "Leitura dirigida dos exportadores; importação com python -B; chamadas somente de source_files e public_report_content. Os bytes sanitizados foram mantidos em memória. O home atual foi procurado sem distinguir maiúsculas, normalizando sequências de barras somente para a checagem. A listagem Git usou --no-optional-locks e não executou refresh.",
+    "no_exporter_main_or_archive_invoked": true,
+    "private_logs_or_profiles_opened": false,
+    "scope_limit": "A confirmação cobre as raízes reais de projeto e home atual. Não abre investigação de UNC, outros homes, outros providers, Credential ou novos requisitos de publicação. Não substitui a revisão dos metadados dos artefatos finais."
+  },
+  "evidence": {
+    "public_reports_checked": 148,
+    "selected_root_json_reports": 106,
+    "selected_root_markdown_reports": 42,
+    "reports_with_anonymized_paths": 54,
+    "remaining_current_home_paths": 0,
+    "reports_with_remaining_current_home_paths": [],
+    "all_exports_idempotent": true,
+    "idempotency_failures": [],
+    "exported_json_validation_failures": [],
+    "source_report_size_or_mtime_changed_during_read": [],
+    "original_local_reports_written_by_reviewer": false,
+    "source_archive_sanitizes_report_content": true,
+    "snapshot_and_archive_use_same_content_function": true,
+    "exported_size_and_sha256_used_by_both_manifests": true,
+    "original_read_count_and_stability_checks_preserved_in_archive": true,
+    "count_note": "O principal registrou 146 relatórios no levantamento anterior. Esta confirmação encontrou 148 arquivos diretamente em analysis; a diferença descreve arquivos adicionados durante o trabalho da equipe."
+  },
+  "selection_verification": {
+    "selected_files": 12373,
+    "existing_modified_or_untracked_source_files_checked": 3060,
+    "existing_modified_or_untracked_source_files_omitted": [],
+    "required_feature_paths_missing": [],
+    "new_paths_relative_to_existing_github_manifest": 51,
+    "new_code_and_tool_paths_relative_to_existing_github_manifest": [
+      "source/packages/core/src/cathorizon-provider-credentials.ts",
+      "source/packages/core/src/gambiarra-jb-catalog.ts",
+      "source/packages/core/src/tool/plugin/autojb.ts",
+      "source/packages/core/test/cathorizon-provider-credentials.test.ts",
+      "source/packages/core/test/cathorizon-provider-editing.test.ts",
+      "source/packages/core/test/cathorizon-provider-references.test.ts",
+      "source/packages/core/test/tool-autojb.test.ts",
+      "source/packages/server/test/cathorizon-provider-editor.test.ts",
+      "source/packages/util/src/cathorizon-config.ts",
+      "source/packages/util/test/cathorizon-config.test.ts",
+      "tools/check_agentrouter_live.py",
+      "tools/check_autojb_session.py",
+      "tools/check_provider_editor.py",
+      "tools/check_provider_editor_contracts.py",
+      "tools/check_provider_sessions.py",
+      "tools/clean_build_outputs.py",
+      "tools/test_clean_build_outputs.py"
+    ],
+    "additional_required_paths_confirmed": [
+      "source/packages/core/src/generate.ts",
+      "source/packages/core/src/gambiarra-custom-providers.ts",
+      "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js",
+      "source/packages/v5-recovery/integration.json",
+      "source/packages/v5-web/provenance.json",
+      "tools/check_autojb_generation.py",
+      "tools/prepare_github.py",
+      "tools/make_source_archive.py",
+      "tools/test_delivery.py",
+      "analysis/provider-editing-tests.json",
+      "analysis/publication-privacy-review.json",
+      "analysis/agent-publication-storage-review.json"
+    ],
+    "all_authorized_new_source_and_tool_paths_selected": true,
+    "snapshot_only_operational_report_exclusion": "analysis/github-preparation.json",
+    "selection_note": "A inclusão foi confirmada no coletor comum; o refresh do snapshot não foi executado pelo revisor. As listas não representam inspeção do conteúdo dos novos módulos de outros agentes."
+  },
+  "test_evidence": {
+    "tests_reexecuted_in_this_phase": false,
+    "principal_sanitization_report": "analysis/public-report-sanitization.json",
+    "principal_archive_regressions_passed": 17,
+    "principal_additional_nested_path_test_passed": true,
+    "nested_path_test_location": "tools/test_delivery.py:204",
+    "test_source_reviewed": "O teste cobre caminhos de projeto e home, JSON serializado dentro de string, idempotência, preservação de número/booleano/URL, bytes originais locais e tamanho/SHA-256 dos bytes sanitizados no ZIP.",
+    "provider_editing_report_preserved": "analysis/provider-editing-tests.json",
+    "provider_editing_report_success": true,
+    "provider_editing_report_pass": 18,
+    "provider_editing_report_fail": 0,
+    "provider_editing_report_sha256": "1e9456be5161cbdbdade7093ec6dc6fedff17f2e34723d3d171291b8ae7e3bb5"
+  },
+  "findings": [
+    {
+      "id": "PRIVACY-001",
+      "status": "resolved_for_current_project_and_home",
+      "resolution": "A função compartilhada substitui primeiro a raiz do projeto e depois Path.home, com regex sem distinção de maiúsculas e suporte a múltiplas barras. A confirmação direta dos 148 relatórios exportáveis encontrou zero resíduos do home atual."
+    },
+    {
+      "id": "PRIVACY-002",
+      "status": "resolved_shared_function_confirmed",
+      "resolution": "prepare_github e make_source_archive chamam public_report_content antes de escrever e calcular os registros de tamanho e SHA-256; os bytes originais dos relatórios são preservados localmente."
+    }
+  ],
+  "reviewed_tool_sha256": {
+    "tools/make_source_archive.py": "19e535223278d8e1a709f2b85340a70f7039ad9b84277bd052b6a2adb78578f2",
+    "tools/prepare_github.py": "805da05e45863d14b33cd8012bc4caf35f8ae1a0b99c0cb54a2c9555351c693c"
+  },
+  "next_step": "Aguardar os metadados finais dos artefatos fornecidos pelo principal para a revisão dirigida solicitada.",
+  "previous_phase_note": "Os campos previous_phase abaixo preservam a evidência e as recomendações da rodada anterior. Não são achados atuais nem ampliam o escopo desta confirmação final.",
+  "previous_phase_requested_public_report_selection": "Somente arquivos JSON diretamente em analysis; não percorrer subdiretórios, perfis, caches ou logs.",
+  "previous_phase_selection_observation": {
+    "location": "tools/make_source_archive.py:146",
+    "current_extensions": [".json", ".md"],
+    "markdown_files_at_analysis_root": 41,
+    "snapshot_uses_same_selector": true,
+    "snapshot_only_extra_exclusion": "analysis/github-preparation.json",
+    "recommendation": "Ajustar a seleção compartilhada para o escopo de JSONs da raiz solicitado e aplicar a mesma exclusão de relatórios operacionais nos dois destinos. Os documentos públicos principais, fora de analysis, não fazem parte desta recomendação."
+  },
+  "previous_phase_method": {
+    "root_json_files_parsed": 100,
+    "invalid_json_files": 0,
+    "measurement_precedes_creation_of_this_report": true,
+    "source_report_bytes_changed": false,
+    "private_logs_or_profiles_opened": false,
+    "private_path_values_printed_or_copied_to_report": false,
+    "inspection": "JSON.parse equivalente via json.loads, percorrendo strings e chaves de objetos. A checagem normalizou barras invertidas repetidas somente em memória para localizar referências ao diretório real do usuário e caminhos de home POSIX. A simulação do snapshot aplicou exatamente as três substituições atuais de prepare_github; nenhum snapshot foi gravado.",
+    "path_counts_are_occurrences_not_unique_locations": true,
+    "scope_limit": "Este levantamento mede caminhos de home identificáveis. Não revalida credenciais, o fluxo de Credential, URLs privadas ou todos os demais dados que um relatório possa conter. A atividade concorrente pode acrescentar ou alterar relatórios."
+  },
+  "previous_phase_evidence": {
+    "raw_reports_with_home_paths": 43,
+    "raw_current_windows_home_occurrences": 893,
+    "raw_posix_home_occurrences": 1,
+    "snapshot_simulation_reports_with_remaining_home_paths": 28,
+    "snapshot_simulation_remaining_current_windows_home_occurrences": 220,
+    "snapshot_simulation_remaining_posix_home_occurrences": 1,
+    "source_archive_currently_sanitizes_report_content": false,
+    "source_archive_note": "O ZIP de fontes conserva os bytes originais dos relatórios; portanto a substituição parcial do snapshot não protege esse destino.",
+    "reports_with_home_paths_after_current_snapshot_substitution": [
+      "analysis/agent-agentrouter-live.json",
+      "analysis/agent-xingchi-live-tool-cycle.initial.json",
+      "analysis/agent-xingchi-live-tool-cycle.json",
+      "analysis/agent-xingchi-live.json",
+      "analysis/autojb-generation-tests.json",
+      "analysis/autojb-ui-evidence.json",
+      "analysis/autojb-ui-validation.json",
+      "analysis/autojb-validation.json",
+      "analysis/cat-installed-app-validation.json",
+      "analysis/engine-recovery.json",
+      "analysis/engine-static-checks.json",
+      "analysis/environment.json",
+      "analysis/github-publication-final.json",
+      "analysis/installer.json",
+      "analysis/marketplace-tool-tests.json",
+      "analysis/original-client-provider-baseline.json",
+      "analysis/provider-editing-investigation.json",
+      "analysis/provider-transport-tests.json",
+      "analysis/stt-integration.json",
+      "analysis/ui-transformations.json",
+      "analysis/ui.json",
+      "analysis/v5-autojb-validation.json",
+      "analysis/version-0.1.0-installation.json",
+      "analysis/version-0.1.0-installed-app.json",
+      "analysis/version-0.1.0-publication.json",
+      "analysis/version-0.1.1-installation.json",
+      "analysis/version-0.1.1-installed-app.json",
+      "analysis/version-0.1.1-reload.json"
+    ]
+  },
+  "previous_phase_findings": [
+    {
+      "id": "PRIVACY-001",
+      "severity": "medium",
+      "subject": "Substituir somente a raiz do projeto preserva a identidade local em outros caminhos",
+      "location": "tools/prepare_github.py:46",
+      "cause": "O tratamento opera no texto JSON serializado e conhece somente três grafias da raiz do projeto. Perfis, instalações, diretórios temporários e referências externas à raiz permanecem identificáveis; strings com JSON ou comandos escapados exigem tratamento além da primeira representação."
+    },
+    {
+      "id": "PRIVACY-002",
+      "severity": "medium",
+      "subject": "Snapshot e arquivo de fontes aplicam políticas diferentes",
+      "locations": ["tools/prepare_github.py:45", "tools/make_source_archive.py:178"],
+      "cause": "prepare_github transforma parcialmente os relatórios; make_source_archive copia seu conteúdo sem essa transformação. Os dois manifestos passam a registrar conteúdos diferentes para os mesmos relatórios."
+    }
+  ],
+  "previous_phase_recommendations": [
+    "Usar uma única função pura de preparação dos bytes de um relatório público, chamada pelos dois exportadores. Limitar a transformação aos JSONs escolhidos diretamente em analysis; preservar os demais fontes, manifestos de procedência e assets byte a byte.",
+    "Decodificar UTF-8 com suporte ao BOM, analisar JSON e percorrer todas as strings de objetos e arrays, incluindo chaves que contenham caminhos. Conservar tipos, números, valores booleanos e a estrutura. Rejeitar JSON inválido antes de publicar o destino.",
+    "Substituir primeiro raízes específicas e mais longas, como projeto, runtime descartável e instalações; depois anonimizar homes e caminhos locais restantes. Comparar caminhos Windows sem distinguir maiúsculas, reconhecer barras normais e invertidas e respeitar limites de componente para não atingir um prefixo de diretório vizinho.",
+    "Tratar caminhos que aparecem dentro de mensagens, listas de argumentos, erros e JSON serializado dentro de strings. Reconhecer as representações escapadas sem executar comandos nem expandir referências env/file. Não substituir sequências de escape ou barras indiscriminadamente em todo o documento.",
+    "Usar marcadores estáveis como ${PROJECT_ROOT}, ${USER_HOME}, ${TEMP_ROOT} e ${LOCAL_PATH}. Para raízes conhecidas, conservar o sufixo relativo útil à evidência. Para caminhos locais desconhecidos que ainda revelem a identidade, ocultar o caminho completo. Preservar URLs públicas, caminhos relativos e marcadores já sanitizados.",
+    "Reconhecer separadamente caminhos com unidade Windows, UNC e homes POSIX. Não confundir URLs HTTP com UNC nem tratar nomes virtuais do runtime como dados pessoais sem evidência. Se duas chaves se tornarem iguais após anonimizar, interromper a exportação em vez de perder silenciosamente uma entrada.",
+    "Serializar deterministicamente para UTF-8 e calcular tamanho e SHA-256 dos bytes efetivamente exportados. No arquivador, manter separadas a contagem de bytes originais lidos e a contagem dos bytes sanitizados; preservar as verificações atuais de identidade, tamanho original e mtime dos fontes.",
+    "Fazer a preparação e a checagem de resíduos antes de substituir um snapshot válido ou publicar o ZIP. Registrar somente nome relativo do relatório, categoria e quantidade de resíduos; nunca registrar o valor encontrado. Preservar os relatórios originais locais.",
+    "Manter a seleção de relatórios públicos explícita. Um JSON que seja somente uma transcrição privada não se torna adequado para publicação por anonimizar caminhos. Excluir esses artefatos da seleção quando a revisão de conteúdo não permitir publicá-los."
+  ],
+  "previous_phase_suggested_acceptance_cases": [
+    "JSON com BOM, arrays e strings de erro com caminhos; documento final continua válido e preserva tipos e valores não relacionados.",
+    "Raiz do projeto, home, instalação e temporários fora da raiz, incluindo diferença de maiúsculas e espaços.",
+    "Barras Windows, barras normais, caminhos UNC, home POSIX e JSON escapado dentro de strings.",
+    "URL pública, caminho relativo, placeholder e nome virtual de runtime permanecem corretos.",
+    "A sanitização é idempotente; os mesmos bytes de relatório entram no snapshot e no ZIP de fontes.",
+    "Manifestos registram o hash e tamanho do conteúdo exportado; os arquivos locais originais e as verificações contra alterações concorrentes são preservados.",
+    "Resíduo identificável ou colisão de chaves interrompe a exportação sem revelar valores e sem sobrescrever o snapshot válido."
+  ],
+  "previous_phase_reviewed_tool_sha256": {
+    "tools/prepare_github.py": "964d233c73a51d7660f0db0ce02a09678e12991bc81ec0ec0cc8e595d4d63fdb",
+    "tools/make_source_archive.py": "a83934cf061f246105316f9387c73829130953b1a3eaf017e5c155be9c406093"
+  },
+  "tools_edited": false,
+  "exports_created": false,
+  "published": false,
+  "credential_flow_edited": false
+}

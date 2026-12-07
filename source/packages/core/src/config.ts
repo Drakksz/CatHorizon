@@ -24,6 +24,7 @@ import { Connection } from "@opencode/schema/connection"
 import { WellKnown } from "./wellknown.js"
 import { AppProcess } from "@opencode/util/process"
 import { ChildProcess } from "effect/process"
+import { isInheritedOpenCodeConfig } from "@opencode/util/cathorizon-config"
 
 export function latest<K extends keyof Info>(entries: readonly Entry[], key: K): Info[K] | undefined {
   return entries.findLast((entry): entry is Document => entry.type === "document" && entry.info[key] !== undefined)
@@ -368,8 +369,9 @@ export const layer = (options?: Options) =>
           ...managedPolicies,
           ...integrated,
           ...wellknownDocuments.flat(),
+          ...(isInheritedOpenCodeConfig(sources.explicit) ? explicit : []),
           ...globalSupplementary,
-          ...explicit,
+          ...(isInheritedOpenCodeConfig(sources.explicit) ? [] : explicit),
           ...direct,
           ...projectSupplementary,
           ...content,

@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "review": "cathorizon-import-precedence-and-editable-provider-overrides",
+  "product_version": "0.1.1",
+  "sanitized": true,
+  "status": "passed_targeted_isolated_tests",
+  "latest_validation": "auth01_followup",
+  "request": "Permitir editar chaves e modelos de agentrouter, xingchi e freegg pela interface, persistindo no perfil CatHorizon e preservando o JSONC original.",
+  "scope": {
+    "product_source_edited_by_reviewer": true,
+    "guide_edited": true,
+    "allowed_repository_edits": [
+      "source/packages/util/test/cathorizon-config.test.ts",
+      "source/packages/core/test/config/config.test.ts",
+      "source/packages/core/src/cathorizon-provider-credentials.ts",
+      "source/packages/core/test/cathorizon-provider-credentials.test.ts",
+      "source/packages/server/src/handlers/gambiarra-marketplace.ts",
+      "source/packages/server/test/cathorizon-provider-editor.test.ts",
+      "AGENTS.md",
+      "analysis/agent-config-precedence-review.json"
+    ],
+    "coordinator_owns_custom_provider_config_and_ui": true,
+    "reviewer_owns_editor_credential_sync_and_route_integration": true,
+    "subagents_created": 0,
+    "ai_memory_pages_written": false,
+    "build_installation_publication_cleanup_executed": false
+  },
+  "precedence_finding": {
+    "severity": "major",
+    "state": "fixed_by_coordinator_verified_by_regression_tests",
+    "title": "A fonte importada ocupava a prioridade de um arquivo explícito e sombreava overrides do perfil local.",
+    "trigger": "O JSONC importado e o global CatHorizon definem os mesmos IDs de provider e modelo, com valores diferentes para name, settings.apiKey, baseURL ou campos do modelo.",
+    "previous_order_low_to_high": ["global CatHorizon", "OPENCODE_CONFIG importado", "arquivos diretos de projeto", "diretórios de projeto", "content", "managed settings"],
+    "impact": "Gravar o override no global local não garantia que ele chegasse ao catálogo efetivo: os campos presentes no importado eram aplicados depois.",
+    "evidence": [
+      {"path": "source/packages/core/src/config/discovery.ts", "line": 142},
+      {"path": "source/packages/core/src/config.ts", "line": 335},
+      {"path": "source/packages/core/src/config/plugin/provider.ts", "line": 146},
+      {"path": "source/packages/core/src/config/plugin/provider.ts", "line": 200},
+      {"path": "source/packages/core/src/config/plugin/provider.ts", "line": 230}
+    ],
+    "qualification": "Isso descreve o overlay de configuração. O resolver canônico já prioriza uma credencial salva sobre settings.apiKey; não se deve afirmar que qualquer troca de chave pelo serviço de credenciais era ignorada.",
+    "credential_precedence_evidence": [
+      {"path": "source/packages/core/src/model-resolver.ts", "line": 318},
+      {"path": "source/packages/core/test/model-resolver.test.ts", "line": 711}
+    ]
+  },
+  "coordinator_fix_reviewed": {
+    "automatic_import": "inheritOpenCodeConfig define CATHORIZON_INHERITED_CONFIG apenas depois de selecionar e validar uma importação automática; OPENCODE_CONFIG explícito e opt-out retornam antes dessa marcação.",
+    "recognition": "isInheritedOpenCodeConfig compara o caminho carregado com a marca usando path.resolve. Um marcador de outro arquivo não altera a prioridade do explícito.",
+    "inherited_order_low_to_high": ["JSONC importado", "global CatHorizon", "arquivos diretos de projeto", "diretórios de projeto", "content", "managed settings"],
+    "manual_order_low_to_high": ["global CatHorizon", "arquivo explícito manual", "arquivos diretos de projeto", "diretórios de projeto", "content", "managed settings"],
+    "preserved_contracts": [
+      "A origem continua sendo um documento de arquivo, não conteúdo JSON reserializado ou copiado para outro diretório.",
+      "As referências {file:...} continuam relativas ao caminho original.",
+      "A descoberta e o planejamento de watches continuam recebendo sources.explicit.",
+      "O destino global de gravação não passa a ser o arquivo importado.",
+      "O restante da ordem entre projeto, content e managed settings permanece na posição existente."
+    ],
+    "evidence": [
+      {"path": "source/packages/util/src/cathorizon-config.ts", "line": 6},
+      {"path": "source/packages/util/src/cathorizon-config.ts", "line": 24},
+      {"path": "source/packages/util/src/cathorizon-config.ts", "line": 29},
+      {"path": "source/packages/core/src/config.ts", "line": 372},
+      {"path": "source/packages/core/src/config/watch.ts", "line": 20},
+      {"path": "source/packages/core/src/config/variable.ts", "line": 42},
+      {"path": "source/packages/core/src/config.ts", "line": 471}
+    ]
+  },
+  "test_execution": {
+    "bun_version": "1.4.4",
+    "unique_tests_passed": 12,
+    "failed": 0,
+    "profile_isolated": true,
+    "database": ":memory:",
+    "test_cwd": "${PROJECT_ROOT}/tools",
+    "method": "subprocess com whitelist de ambiente do padrão tools/check_autojb_generation.py, diretórios HOME/XDG/APPDATA/TEMP descartáveis e caminhos de testes selecionados explicitamente",
+    "common_arguments": [
+      "${BUN_1_4_4}", "test", "--no-env-file", "--no-install", "--timeout=30000",
+      "--preload", "${PROJECT_ROOT}/tools/autojb-validation/offline-preload.ts",
+      "--preload", "${PROJECT_ROOT}/source/packages/core/test/preload.ts"
+    ],
+    "runs": [
+      {
+        "target": "source/packages/util/test/cathorizon-config.test.ts",
+        "passed": 6,
+        "failed": 0,
+        "exit_code": 0,
+        "guard_external_operations_attempted": 0,
+        "log": "${OPENCODE_TEMP}/cathorizon-config-precedence-yn419yxj/util.log"
+      },
+      {
+        "target": "source/packages/core/test/config/config.test.ts",
+        "test_name_pattern": "CatHorizon|loads explicit file and content overrides in priority order|substitutes environment variables and relative file contents|loads opencode JSON and JSONC files from lowest to highest priority",
+        "passed": 6,
+        "failed": 0,
+        "exit_code": 0,
+        "guard_external_operations_attempted": 0,
+        "repeated_after_test_formatting": true,
+        "log": "${OPENCODE_TEMP}/cathorizon-config-precedence-yn419yxj/config-final.log"
+      }
+    ],
+    "evidence": "${OPENCODE_TEMP}/cathorizon-config-precedence-yn419yxj/final-result.json",
+    "guard_limit": "Interceptações no nível da aplicação; não é uma captura de rede do sistema operacional.",
+    "model_calls": false,
+    "product_sources_and_guide_unchanged_during_validation": true,
+    "reviewed_source_sha256": [
+      {"path": "source/packages/util/src/cathorizon-config.ts", "sha256": "99737ef86b3dfc9d05f7110889da82aa28cc9135350cf7c2e4a9dbb756ca2763"},
+      {"path": "source/packages/core/src/config.ts", "sha256": "7a64ecf2e6f1b67fa38845612a64f8ffdb67fb203901c64d4e351361e8755882"},
+      {"path": "AGENTS.md", "sha256": "1cd1c105e14f7ab70101ba2b080f1c611e3927489d1e85b2a6f007a8b5af0f71"}
+    ],
+    "final_test_sha256": [
+      {"path": "source/packages/util/test/cathorizon-config.test.ts", "sha256": "fd7a1764196820d2b06f81b2f27d9f89842f94e557a580eb3213416b332cca5e"},
+      {"path": "source/packages/core/test/config/config.test.ts", "sha256": "5e522e2cc545e64a0947c0f002dbaf4f319c969e3eb27c469a26bb643e243c52"}
+    ]
+  },
+  "new_regression_coverage": [
+    {
+      "path": "source/packages/util/test/cathorizon-config.test.ts",
+      "contracts": [
+        "Importação automática marca somente a fonte selecionada e mantém OPENCODE_CONFIG_DIR.",
+        "Configuração explícita, opt-out e perfil sem integração não recebem marca automática.",
+        "CATHORIZON_OPENCODE_CONFIG escolhe a fonte automática em vez da indicada na integração.",
+        "Caminhos equivalentes são reconhecidos por resolução; undefined, vazio, ausência de marca e outro arquivo não são herdados.",
+        "Inicialização repetida conserva a marca; um arquivo manual selecionado depois não herda a prioridade da fonte anterior.",
+        "Falha na validação do arquivo não publica OPENCODE_CONFIG ou a marca de importação."
+      ]
+    },
+    {
+      "path": "source/packages/core/test/config/config.test.ts",
+      "line": 432,
+      "cases": ["inherited", "manual", "manual with an unrelated import marker"],
+      "providers": ["agentrouter", "xingchi", "freegg"],
+      "model_id": "shared",
+      "boundary": "Loader Config real com arquivos temporários e ConfigProviderPlugin real consumindo os documentos carregados; Provider.Service e Model.Service observam o resultado.",
+      "assertions": [
+        "Importado marcado carrega antes do global e o nome, a chave de fixture, baseURL, nome do modelo e limite de saída locais vencem nos mesmos IDs.",
+        "Explícito manual continua depois do global, com ou sem uma marca referente a outro caminho.",
+        "Uma referência relativa resolve no diretório do original, mesmo existindo um arquivo homônimo com conteúdo diferente no global.",
+        "O cabeçalho proveniente da referência importada é preservado no merge dos providers.",
+        "Os conteúdos completos do JSONC original e do global permanecem iguais após carregamento e composição, incluindo comentário e vírgula final do original."
+      ],
+      "credible_regression": "Com a ordem anterior global/explicit, o cenário inherited expõe os valores do original e falha. Uma inversão global incondicional faz os dois controles manual falharem."
+    }
+  ],
+  "existing_test_map": [
+    {
+      "path": "source/packages/core/test/config/config.test.ts",
+      "test": "loads explicit file and content overrides in priority order",
+      "purpose": "Controle de compatibilidade do OpenCode genérico: global, explícito manual, projeto e content.",
+      "selected_for_execution": true
+    },
+    {
+      "path": "source/packages/core/test/config/config.test.ts",
+      "test": "substitutes environment variables and relative file contents",
+      "purpose": "Contrato canônico de {env:...} e {file:...} no loader real.",
+      "selected_for_execution": true
+    },
+    {
+      "path": "source/packages/core/test/config/config.test.ts",
+      "test": "loads opencode JSON and JSONC files from lowest to highest priority",
+      "purpose": "Prioridade dos dois nomes globais e identidade dos documentos carregados.",
+      "selected_for_execution": true
+    },
+    {
+      "path": "source/packages/core/test/config/provider.test.ts",
+      "line": 1180,
+      "test": "loads configured providers and applies later model overrides",
+      "purpose": "Overlay parcial de providers, cabeçalhos, modelos e seleção padrão no consumidor canônico.",
+      "selected_for_execution": false
+    },
+    {
+      "path": "source/packages/core/test/config/provider.test.ts",
+      "line": 346,
+      "test": "adds key auth for custom providers without env credentials",
+      "purpose": "Custom providers oferecem o método canônico de entrada de chave.",
+      "selected_for_execution": false
+    },
+    {
+      "path": "source/packages/core/test/credential.test.ts",
+      "line": 20,
+      "test": "stores, updates, lists, and removes credentials",
+      "purpose": "Persistência e edição de credenciais no serviço; o caso de eventos, na linha 75, distingue Updated/Switched de operações sem mudança observável.",
+      "selected_for_execution": false
+    },
+    {
+      "path": "source/packages/core/test/integration.test.ts",
+      "line": 138,
+      "test": "connects with a key and stores the credential",
+      "purpose": "Entrada de chave no método da integração, validação do formulário, persistência e eventos de seleção.",
+      "selected_for_execution": false
+    },
+    {
+      "path": "source/packages/core/test/model-resolver.test.ts",
+      "line": 711,
+      "test": "prefers stored credentials over configured auth",
+      "purpose": "Verifica o Authorization efetivo sem confundir credencial ativa com settings.apiKey do JSONC.",
+      "selected_for_execution": false
+    },
+    {
+      "path": "source/packages/core/test/config/reload.test.ts",
+      "line": 277,
+      "test": "reloads config-backed domains without reloading external plugins",
+      "purpose": "Atualiza providers e integrações após config.updated; usa Config.Test, portanto não substitui prova de persistência em arquivo e watcher real.",
+      "selected_for_execution": false
+    },
+    {
+      "path": "source/packages/core/test/config/entry-observer.test.ts",
+      "line": 11,
+      "test": "closes the startup race and reloads later updates",
+      "purpose": "O observador troca a lista de documentos antes de executar o reload do consumidor.",
+      "selected_for_execution": false
+    },
+    {
+      "path": "source/packages/core/test/config/watch.test.ts",
+      "line": 40,
+      "test": "adds exact watches for explicit files only when not already covered",
+      "purpose": "Mantém a observação de um arquivo importado externo sem duplicar watches cobertos.",
+      "selected_for_execution": false
+    },
+    {
+      "path": "source/packages/core/test/model-plugins.test.ts",
+      "line": 343,
+      "test": "hides an account-specific inventory after switching credentials until its source refreshes",
+      "purpose": "Evita reutilizar modelos descobertos para uma conta anterior após trocar de credencial.",
+      "selected_for_execution": false
+    },
+    {
+      "path": "source/packages/core/test/v5-local-features.test.ts",
+      "line": 96,
+      "test": "round-trips JSONC models without discarding comments or unrelated settings",
+      "purpose": "Persistência pelo GambiarraCustomProviders em diretório XDG descartável. É o ponto adequado para ampliar cobertura das alterações seguintes do coordenador nesse módulo.",
+      "selected_for_execution": false
+    }
+  ],
+  "remaining_product_validation": [
+    "Exercitar a interface real para criar e trocar chaves e modelos dos três provedores, salvar, recarregar e reiniciar o aplicativo.",
+    "Conferir a configuração e a credencial usadas numa solicitação real ou num transporte de teste que observe a requisição efetiva; health e catálogo isoladamente não provam inferência.",
+    "Validar persistência, reload e remoção dos overrides no GambiarraCustomProviders após as mudanças do coordenador, incluindo precedência das credenciais ativas.",
+    "Comparar o hash do JSONC original antes e depois do fluxo real; os testes desta revisão usam apenas originais de fixture.",
+    "O coordenador atualizará os hashes de integração e os artefatos finais após concluir as alterações."
+  ],
+  "write_path_note": {
+    "evidence": {"path": "source/packages/core/src/config.ts", "line": 482},
+    "text": "Config.update suporta o patch de shell neste snapshot; não é uma API genérica de edição de providers. O caminho existente de persistência de providers é GambiarraCustomProviders, cuja implementação está sob alteração do coordenador."
+  },
+  "guide_addendum": {
+    "path": "AGENTS.md",
+    "section": "Configuração, ambiente e provedores",
+    "status": "applied_to_root_guide_after_explicit_authorization",
+    "text": "Permita adicionar e trocar chaves e modelos de agentrouter, xingchi e freegg pela interface. Salve as alterações somente no perfil CatHorizon; o JSONC original permanece em modo leitura. Overrides locais prevalecem sobre a fonte importada automaticamente, mantendo a precedência de arquivos explícitos manuais. Após salvar, atualize os catálogos e valide o uso da configuração efetiva, preservando a seleção e os dados anteriores.",
+    "note": "Adendo integrado à seção existente do AGENTS.md raiz, incluindo campo mascarado, teste isolado, preservação das APIs e campos, credencial canônica própria e restauração de contas. Nenhum AGENTS.md de snapshot ou componente foi editado."
+  },
+  "credential_editor_followup": {
+    "status": "implemented_and_passed_15_isolated_tests",
+    "problem": "Modificar apenas settings.apiKey não troca a autorização efetiva quando existe uma conexão ativa de ambiente ou uma credencial armazenada, que o resolver canônico prioriza.",
+    "implementation": [
+      "O POST do editor aguarda a sincronização da chave literal por Credential.Service antes de responder sucesso.",
+      "O helper cria ou reutiliza somente uma credencial de chave com label CatHorizon provider editor e metadata.cathorizonProviderEditor=true; contas anteriores não são sobrescritas ou removidas.",
+      "A chave é atualizada na credencial própria e essa credencial é ativada pelo serviço canônico. A seleção anterior fica registrada no metadata da própria credencial para restauração.",
+      "A restauração seleciona a conta anterior, quando ainda existe, antes de remover a credencial do editor; sem contas armazenadas restantes, a conexão de ambiente volta a ser selecionada.",
+      "Uma seleção posterior feita pelo usuário é preservada ao remover uma credencial do editor já inativa.",
+      "Limpar a chave ou fornecer referências {env:...}/{file:...} remove somente a credencial própria; essas referências não viram chaves literais no banco.",
+      "A ausência do campo apiKey na sincronização é uma operação sem mudança de credencial.",
+      "Falhas de criação, atualização, ativação ou remoção são propagadas com mensagem sanitizada; as rotas não retornam ok=true após uma falha de autenticação.",
+      "O ModelResolver e a prioridade global de autenticação não foram alterados. As mudanças do arquivo GambiarraCustomProviders continuam sob responsabilidade do coordenador."
+    ],
+    "evidence": [
+      {"path": "source/packages/core/src/cathorizon-provider-credentials.ts", "line": 7},
+      {"path": "source/packages/core/src/cathorizon-provider-credentials.ts", "line": 15},
+      {"path": "source/packages/core/src/cathorizon-provider-credentials.ts", "line": 35},
+      {"path": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "line": 620},
+      {"path": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "line": 650},
+      {"path": "source/packages/server/src/routes.ts", "line": 194},
+      {"path": "AGENTS.md", "line": 133}
+    ],
+    "test_execution": {
+      "bun_version": "1.4.4",
+      "passed": 15,
+      "failed": 0,
+      "exit_code": 0,
+      "files": [
+        {"path": "source/packages/core/test/cathorizon-provider-credentials.test.ts", "passed": 13},
+        {"path": "source/packages/server/test/cathorizon-provider-editor.test.ts", "passed": 2}
+      ],
+      "profile_isolated": true,
+      "database": ":memory:",
+      "external_operations_attempted_by_guard": 0,
+      "model_calls": false,
+      "source_unchanged_during_run": true,
+      "preloads": ["tools/autojb-validation/offline-preload.ts", "source/packages/core/test/preload.ts"],
+      "arguments": ["test", "--no-env-file", "--no-install", "--timeout=30000"],
+      "evidence": "${OPENCODE_TEMP}/cathorizon-editor-final-63z17p37/result.json",
+      "log": "${OPENCODE_TEMP}/cathorizon-editor-final-63z17p37/editor.log",
+      "guard_limit": "Interceptações no nível da aplicação; não é uma captura de rede do sistema operacional."
+    },
+    "contracts_verified": [
+      "Authorization efetivo construído pelo ModelResolver real usa a chave do editor em vez de uma chave de ambiente concorrente para agentrouter, xingchi e freegg; nenhuma requisição de inferência é enviada.",
+      "Rotacionar a chave reutiliza a mesma credencial própria e muda o Bearer efetivo; restaurar remove essa credencial e recupera a chave de ambiente intacta.",
+      "Duas contas preexistentes mantêm seus valores; a conta anteriormente selecionada é restaurada mesmo quando é mais antiga que outra conta armazenada.",
+      "Uma conta com o mesmo label, mas sem o marcador de propriedade, permanece intacta.",
+      "Restaurar uma credencial do editor já inativa mantém a seleção posterior do usuário.",
+      "Chave vazia e referências de ambiente/arquivo não criam credenciais literais; também removem a credencial própria criada anteriormente.",
+      "Falhas injetadas nos métodos create/update/activate/remove não são relatadas como sucesso e não alteram os valores das contas do usuário.",
+      "As rotas HTTP reais retornam 500 com ok=false e credential_sync_failed/credential_restore_failed após falha da credencial, informando o estado parcial sem reproduzir segredos ou a causa privada."
+    ],
+    "final_sha256": [
+      {"path": "source/packages/core/src/cathorizon-provider-credentials.ts", "sha256": "7b0b246ab29355356aa9c0590c6c73b4cd7ccd9fd714515211b10900a2d3cd34"},
+      {"path": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "sha256": "14a837e7e6a5a297c23470ee8a0280bb77655e1c43523634103c6b35a3e427ae"},
+      {"path": "source/packages/core/test/cathorizon-provider-credentials.test.ts", "sha256": "575056f26f42d8b725866819444828f76442fa7601819b32cd2342805cd10cab"},
+      {"path": "source/packages/server/test/cathorizon-provider-editor.test.ts", "sha256": "5ff1df533205ba3895f9aa7e57122bd92e9ac7b62db4f13ed8587c975516d0a0"},
+      {"path": "AGENTS.md", "sha256": "7188b0f1c9545ebae757d3cd332a753f8a6326683b2a60c887fb139327dde4cd"}
+    ],
+    "limits": [
+      "A gravação JSONC e a mutação de credencial não são uma transação única. Se a segunda etapa falhar, a rota retorna erro e informa que a configuração local já mudou; uma nova tentativa pode concluir a sincronização ou restauração.",
+      "As provas usam ambiente, contas e chaves de fixture isolados. O fluxo GUI com uma chave de ambiente concorrente e o build final serão validados pelo coordenador.",
+      "Não houve chamada a provedor real, build, instalação, publicação ou refresh do snapshot por este agente nesta fase.",
+      "Os testes anteriores de precedência, com 12 aprovações, pertencem à fase anterior e não estão incluídos nas 15 aprovações desta fase. Seus hashes do guia identificam aquele momento anterior à edição autorizada."
+    ]
+  },
+  "auth01_followup": {
+    "status": "fixed_code_stable_for_coordinator_build",
+    "finding": "AUTH01: o POST de registro completo persistia apiKey ausente como string vazia, mas passava undefined à sincronização e conservava a credencial antiga do editor.",
+    "fix": "A rota usa saved.success.provider.apiKey para sincronizar exatamente o valor normalizado salvo. Uma omissão passa string vazia e restaura a autenticação anterior removendo somente a credencial própria.",
+    "evidence": [
+      {"path": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "line": 622},
+      {"path": "source/packages/server/test/cathorizon-provider-editor.test.ts", "line": 17}
+    ],
+    "new_test_count": 1,
+    "test_contract": "Dois POSTs reais no handler: o primeiro instala e ativa a chave do editor; o segundo omite apiKey. Confere sucesso HTTP, apiKey vazia na resposta e no JSONC local, remoção da credencial própria, seleção da conexão de ambiente, resolução da chave de ambiente original e variável intacta.",
+    "execution": {
+      "passed": 14,
+      "failed": 0,
+      "new_route_test_passed": 1,
+      "existing_credential_sync_tests_passed": 13,
+      "only_new_route_test_and_sync_suite_executed": true,
+      "profile_isolated": true,
+      "external_operations_attempted_by_guard": 0,
+      "model_calls": false,
+      "source_unchanged_during_run": true,
+      "evidence": "${OPENCODE_TEMP}/cathorizon-auth01-ut3m664y/result.json",
+      "logs": ["${OPENCODE_TEMP}/cathorizon-auth01-ut3m664y/auth01.log", "${OPENCODE_TEMP}/cathorizon-auth01-ut3m664y/sync.log"]
+    },
+    "final_sha256": [
+      {"path": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "sha256": "07884f48a5cee9701a4115fb7a1868dd90fd1e04b69af6be24bbed647f931945"},
+      {"path": "source/packages/server/test/cathorizon-provider-editor.test.ts", "sha256": "2debf4cd1adff02114dc72de89c02ba12799a10f22cb0d50bf3c9dec3db435dd"},
+      {"path": "source/packages/core/src/cathorizon-provider-credentials.ts", "sha256": "7b0b246ab29355356aa9c0590c6c73b4cd7ccd9fd714515211b10900a2d3cd34"}
+    ],
+    "auth02_limit": "AUTH02 não foi demonstrado em AgentRouter, Xingchi ou FreeGG. Integrações que usam integrationID diferente do ID do provider, incluindo derivações Console, não foram validadas nesta correção. Nenhuma mudança no ModelResolver, nos providers globais ou nas contas Console foi feita.",
+    "scope": "Nesta correção foram editados somente a rota, um teste novo no arquivo de testes da rota e este relatório. O módulo de configuração customizada, o helper de credenciais e o AGENTS.md não foram alterados.",
+    "history_note": "Os hashes de credential_editor_followup identificam a fase anterior. Os hashes deste objeto identificam o código após AUTH01; o build final permanece sob responsabilidade do coordenador."
+  },
+  "limits": [
+    "Os testes adicionados exercitam a carga e a composição reais com chaves e endpoints de fixture, sem chamadas a modelos ou uso de credenciais privadas.",
+    "O consumidor de providers é real; seu ambiente de plugins e banco é de teste, sem instalação ou execução do aplicativo empacotado.",
+    "Leitura da implementação e mapeamento de testes não equivalem à execução de todos os testes mapeados.",
+    "tools/check_autojb_generation.py não seleciona estes testes de Config por padrão; a execução usa explicitamente os arquivos e o preload offline existente."
+  ]
+}

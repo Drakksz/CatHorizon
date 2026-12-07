@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "removed_bytes": 45436188512,
+  "removed_gib": 42.32,
+  "measurement": "Cumulative logical bytes removed from identified generated outputs and backups; not a net disk-space delta.",
+  "reports": [
+    "analysis/build-cleanup-completed.json",
+    "analysis/build-duplicate-cleanup-completed.json",
+    "analysis/installer-backup-cleanup.json",
+    "analysis/version-0.1.2-storage-cleanup.json",
+    "analysis/release-0.1.2-storage-cleanup.json"
+  ],
+  "current_release_preserved": "dist/release-0.1.2",
+  "latest_engine_builds_preserved": 2,
+  "installer_rollbacks_preserved_at_least": 2,
+  "source_profile_or_reference_files_removed": false
+}

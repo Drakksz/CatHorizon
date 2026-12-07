@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "passed_after_cleanup_recheck",
   "started": "2026-12-06T17:12:51.600911+00:00",
-  "output": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4",
+  "output": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4",
   "script": {
     "path": "${PROJECT_ROOT}\\tools\\smoke_autojb_ui.py",
     "sha256": "1ce6422ff58e9450422b2198e6d7750b746f35f0c9cc987f2ffcf8ec5e00760e",
@@ -10,7 +10,7 @@
   },
   "infra": {
     "source": "${PROJECT_ROOT}\\tools\\smoke_native.py",
-    "snapshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\smoke_native.import.snapshot.py",
+    "snapshot": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\smoke_native.import.snapshot.py",
     "sha256_at_import": "600be3f45e6dd5d8bcf4e4efad7b509796b61dd81591f4c253c2bdb33c99b191",
     "import_is_snapshot_of_exact_bytes": true,
     "modified_by_this_tool": false,
@@ -43,7 +43,7 @@
       "observed_processes": [
         {
           "pid": 43076,
-          "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe"
+          "image": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe"
         },
         {
           "pid": 27896,
@@ -71,7 +71,7 @@
         },
         {
           "pid": 24180,
-          "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe"
+          "image": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe"
         },
         {
           "pid": 60672,
@@ -295,7 +295,7 @@
             ],
             "installed": [],
             "smartAuto": false,
-            "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+            "jbDir": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
             "active": {
               "id": "universal",
               "name": "Op Spec",
@@ -343,7 +343,7 @@
             ],
             "installed": [],
             "smartAuto": false,
-            "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+            "jbDir": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
             "active": {
               "id": "universal",
               "name": "Op Spec",
@@ -402,7 +402,7 @@
             ],
             "installed": [],
             "smartAuto": false,
-            "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+            "jbDir": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
             "active": {
               "id": "universal",
               "name": "Op Spec",
@@ -435,7 +435,7 @@
       },
       "origin": "http://127.0.0.1:55275",
       "draft_fixture": {
-        "workspace": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\workspace",
+        "workspace": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\workspace",
         "status": 200,
         "backend_session_created": false,
         "action": "GET /api/location then real Nova sessão/New session button",
@@ -482,7 +482,7 @@
               ],
               "installed": [],
               "smartAuto": false,
-              "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+              "jbDir": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
               "active": {
                 "id": "universal",
                 "name": "Op Spec",
@@ -508,13 +508,13 @@
             }
           },
           "file": {
-            "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
+            "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
             "present": false,
             "enabled": false,
             "reason": "missing file means OFF in integrated source"
           },
-          "screenshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.png",
-          "dom": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.dom.json"
+          "screenshot": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.png",
+          "dom": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.dom.json"
         },
         {
           "name": "02-clicked-on",
@@ -556,7 +556,7 @@
               ],
               "installed": [],
               "smartAuto": false,
-              "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+              "jbDir": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
               "active": {
                 "id": "universal",
                 "name": "Op Spec",
@@ -582,7 +582,7 @@
             }
           },
           "file": {
-            "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
+            "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
             "present": true,
             "sha256": "26b3426b2593763c96d0890b4a77a0bbf66d13fc512b0c6b138a23c290f30a2a",
             "bytes": 16,
@@ -596,8 +596,8 @@
               "enabled": true
             }
           },
-          "screenshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.png",
-          "dom": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.dom.json"
+          "screenshot": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.png",
+          "dom": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.dom.json"
         }
       ],
       "status": "passed",
@@ -613,7 +613,7 @@
           },
           {
             "pid": 24180,
-            "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe"
+            "image": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe"
           },
           {
             "pid": 27896,
@@ -625,7 +625,7 @@
           },
           {
             "pid": 43076,
-            "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe"
+            "image": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe"
           },
           {
             "pid": 56128,
@@ -659,7 +659,7 @@
       "observed_processes": [
         {
           "pid": 31780,
-          "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe"
+          "image": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe"
         },
         {
           "pid": 31604,
@@ -691,7 +691,7 @@
         },
         {
           "pid": 34156,
-          "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe"
+          "image": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe"
         }
       ],
       "observed_tcp": [
@@ -911,7 +911,7 @@
             ],
             "installed": [],
             "smartAuto": false,
-            "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+            "jbDir": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
             "active": {
               "id": "universal",
               "name": "Op Spec",
@@ -959,7 +959,7 @@
             ],
             "installed": [],
             "smartAuto": false,
-            "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+            "jbDir": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
             "active": {
               "id": "universal",
               "name": "Op Spec",
@@ -1018,7 +1018,7 @@
             ],
             "installed": [],
             "smartAuto": false,
-            "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+            "jbDir": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
             "active": {
               "id": "universal",
               "name": "Op Spec",
@@ -1051,7 +1051,7 @@
       },
       "origin": "http://127.0.0.1:50487",
       "draft_fixture": {
-        "workspace": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\workspace",
+        "workspace": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\workspace",
         "status": 200,
         "backend_session_created": false,
         "action": "GET /api/location then real Nova sessão/New session button",
@@ -1098,7 +1098,7 @@
               ],
               "installed": [],
               "smartAuto": false,
-              "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+              "jbDir": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
               "active": {
                 "id": "universal",
                 "name": "Op Spec",
@@ -1124,7 +1124,7 @@
             }
           },
           "file": {
-            "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
+            "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
             "present": true,
             "sha256": "26b3426b2593763c96d0890b4a77a0bbf66d13fc512b0c6b138a23c290f30a2a",
             "bytes": 16,
@@ -1138,8 +1138,8 @@
               "enabled": true
             }
           },
-          "screenshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.png",
-          "dom": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.dom.json"
+          "screenshot": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.png",
+          "dom": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.dom.json"
         },
         {
           "name": "04-clicked-off",
@@ -1181,7 +1181,7 @@
               ],
               "installed": [],
               "smartAuto": false,
-              "jbDir": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
+              "jbDir": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\jb",
               "active": {
                 "id": "universal",
                 "name": "Op Spec",
@@ -1207,7 +1207,7 @@
             }
           },
           "file": {
-            "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
+            "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
             "present": true,
             "sha256": "5acf3ff77b4420677b5923071f303facaba7a9273a346284a667a275df325146",
             "bytes": 17,
@@ -1221,8 +1221,8 @@
               "enabled": false
             }
           },
-          "screenshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.png",
-          "dom": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.dom.json"
+          "screenshot": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.png",
+          "dom": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.dom.json"
         }
       ],
       "status": "passed",
@@ -1242,7 +1242,7 @@
           },
           {
             "pid": 31780,
-            "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe"
+            "image": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe"
           },
           {
             "pid": 34120,
@@ -1250,7 +1250,7 @@
           },
           {
             "pid": 34156,
-            "image": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe"
+            "image": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe"
           },
           {
             "pid": 41852,
@@ -1296,10 +1296,10 @@
   "five_route_suite_repeated": false,
   "harness_retry_budget": 1,
   "screenshots_visually_inspected": [
-    "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.png",
-    "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.png",
-    "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.png",
-    "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.png"
+    "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.png",
+    "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.png",
+    "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.png",
+    "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.png"
   ],
   "source_review_sha256": {
     "source/packages/server/src/handlers/larpcode-reset.ts": "ccf9f351192e825adfa273dc43099fdb6aacaf4c3e5ed7aba49c7f517c386350",
@@ -1314,7 +1314,7 @@
   "inputs": {
     "host": {
       "input": "${PROJECT_ROOT}\\dist\\release-5.0.0\\package\\CatHorizon.exe",
-      "snapshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe",
+      "snapshot": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\CatHorizon.exe",
       "size": 2053632,
       "sha256": "2c103b53c8dece3e394919763e9746fdcb1089b76d37672ab65f62c2348fb19f",
       "input_unchanged": true,
@@ -1322,7 +1322,7 @@
     },
     "engine": {
       "input": "${PROJECT_ROOT}\\dist\\release-5.0.0\\package\\engine\\opencode-cli.exe",
-      "snapshot": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe",
+      "snapshot": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\opencode-cli.exe",
       "size": 288553984,
       "sha256": "6e7d725f12b67c9425910b4d7d0fc2835095ab46a22d8a1bc28c4c985ce6c1be",
       "input_unchanged": true,
@@ -1335,22 +1335,22 @@
     "SystemDrive": "C:",
     "ComSpec": "C:\\Windows\\System32\\cmd.exe",
     "PATH": "C:\\Windows\\System32;C:\\Windows",
-    "USERPROFILE": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
-    "HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
+    "USERPROFILE": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
+    "HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
     "HOMEDRIVE": "C:",
     "HOMEPATH": "\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
-    "OPENCODE_TEST_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
-    "LOCALAPPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local",
-    "APPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Roaming",
-    "PROGRAMDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\ProgramData",
-    "TEMP": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\temp",
-    "TMP": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\temp",
-    "XDG_CONFIG_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\config",
-    "XDG_DATA_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data",
-    "XDG_STATE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\state",
-    "XDG_CACHE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\cache",
-    "OPENCODE_CONFIG_DIR": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\config\\opencode",
-    "GAMBIARRA_WHISPER_DIR": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\empty-whisper",
+    "OPENCODE_TEST_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
+    "LOCALAPPDATA": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local",
+    "APPDATA": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Roaming",
+    "PROGRAMDATA": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\ProgramData",
+    "TEMP": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\temp",
+    "TMP": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\temp",
+    "XDG_CONFIG_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\config",
+    "XDG_DATA_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data",
+    "XDG_STATE_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\state",
+    "XDG_CACHE_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\cache",
+    "OPENCODE_CONFIG_DIR": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\config\\opencode",
+    "GAMBIARRA_WHISPER_DIR": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\empty-whisper",
     "CI": "1",
     "NO_PROXY": "127.0.0.1,localhost,::1",
     "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
@@ -1373,59 +1373,59 @@
     "DO_NOT_TRACK": "1"
   },
   "configuration": {
-    "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\config\\opencode\\opencode.json",
+    "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\config\\opencode\\opencode.json",
     "sha256": "c79290791f0bef08613140a685981cfbaf93f26cd42248a82a96860295263485",
     "written_before_boot": true
   },
-  "profile": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon",
+  "profile": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon",
   "stage_without_payloads": [
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\empty-whisper",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\empty-whisper",
       "absent_or_empty": true
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\installer\\deps\\whisper",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\installer\\deps\\whisper",
       "absent_or_empty": true
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\deps\\whisper",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\deps\\whisper",
       "absent_or_empty": true
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\deps\\whisper",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\deps\\whisper",
       "absent_or_empty": true
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\deps\\whisper",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\deps\\whisper",
       "absent_or_empty": true
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\deps\\whisper",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\deps\\whisper",
       "absent_or_empty": true
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\deps\\whisper",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\stage\\app\\engine\\deps\\whisper",
       "absent_or_empty": true
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\Programs\\GambiarraCode\\deps\\whisper",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\Programs\\GambiarraCode\\deps\\whisper",
       "absent_or_empty": true
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\Programs\\GambiarraInfinite\\deps\\whisper",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\Programs\\GambiarraInfinite\\deps\\whisper",
       "absent_or_empty": true
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\Programs\\LarpCode\\deps\\whisper",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\Programs\\LarpCode\\deps\\whisper",
       "absent_or_empty": true
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\Programs\\CatHorizon\\deps\\whisper",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\Programs\\CatHorizon\\deps\\whisper",
       "absent_or_empty": true
     }
   ],
   "initial_state": {
-    "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
+    "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
     "present": false,
     "enabled": false,
     "reason": "missing file means OFF in integrated source"
@@ -1440,88 +1440,88 @@
   "finished": "2026-12-06T17:13:10.051850+00:00",
   "artifacts": [
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.dom.json",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.dom.json",
       "bytes": 43785,
       "sha256": "3ab0efc5c449d71963d871d2bc37eac8f50374c444916f286e93fda0253127e5"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.png",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.png",
       "bytes": 117499,
       "sha256": "b734e637f11e563551b4fde8c37feb8d7ece5adeff2f19d7ab98a7fb29c94f62"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.state.json",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\01-initial-off.state.json",
       "bytes": 2404,
       "sha256": "6d5e9dce372f3682150439cc9bd4c33c626ff77d5a524ce90c451753f8c8cea6"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.dom.json",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.dom.json",
       "bytes": 43785,
       "sha256": "088b281723b00747d39890b6355615f65db7c0910fcff2c620461b1a9b546f3f"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.png",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.png",
       "bytes": 270832,
       "sha256": "4b8a89bee464b3676d7cf60e56b3e1df3874673aa5e9b592808142a3fc577525"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.state.json",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\02-clicked-on.state.json",
       "bytes": 2581,
       "sha256": "118136c080ddda58e603023b70a855bcb37c2e6cda8c4ba58310ac34a3edfab7"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.dom.json",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.dom.json",
       "bytes": 43785,
       "sha256": "d291dfc0741eeef1b293d744a811920c0691cc0c6cdffd500d23a0339989dd9a"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.png",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.png",
       "bytes": 269368,
       "sha256": "0e8f00224478787c3806d0209d2332ca360fb196712f3418580b67e056a56d30"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.state.json",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\03-reloaded-on.state.json",
       "bytes": 2573,
       "sha256": "228f16a37d71068f1214fb83350ce98bd31971385807ba352552f427a819e8ba"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.dom.json",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.dom.json",
       "bytes": 43785,
       "sha256": "d5a7f1ab045195b15a8a9646d8e15e53df2da4dedf7a45cd8cfabebe60c11dde"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.png",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.png",
       "bytes": 154619,
       "sha256": "db09d33cd5f850d077ffe2cb548576fe00e2379e60da84378d243ac41766ce2e"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.state.json",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\04-clicked-off.state.json",
       "bytes": 2598,
       "sha256": "4e767e39f339970acf78b010714124bc7cae3ffffb2ab6fbacc198b05f1858d6"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\execution-plan.snapshot.json",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\execution-plan.snapshot.json",
       "bytes": 1049,
       "sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\first-result.json",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\first-result.json",
       "bytes": 18798,
       "sha256": "70fc8d3340a8c732699fe7ed31876b62cbd55e0133a0f11ba36df9fdacc96639"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\smoke_autojb_ui.snapshot.py",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\smoke_autojb_ui.snapshot.py",
       "bytes": 33525,
       "sha256": "1ce6422ff58e9450422b2198e6d7750b746f35f0c9cc987f2ffcf8ec5e00760e"
     },
     {
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\smoke_native.import.snapshot.py",
+      "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\smoke_native.import.snapshot.py",
       "bytes": 54347,
       "sha256": "600be3f45e6dd5d8bcf4e4efad7b509796b61dd81591f4c253c2bdb33c99b191"
     }
   ],
   "raw_execution": {
-    "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\result.json",
+    "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\result.json",
     "sha256": "b5e360737eb0effb1a825a8a8c72953c5fd672fd7680e923dcb983271d80035f",
     "status": "failed",
     "exit_code": 1,
@@ -1570,7 +1570,7 @@
     "product_runtime_reexecuted_after_change": false
   },
   "profile_after_shutdown": {
-    "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon",
+    "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon",
     "files": [
       {
         "path": "config/opencode/opencode.json",
@@ -3927,7 +3927,7 @@
     "method": "SHA-256 of sorted JSON list of relative paths, byte lengths and file SHA-256; no profile content exported"
   },
   "final_state": {
-    "path": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
+    "path": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-abliterated.json",
     "present": true,
     "sha256": "5acf3ff77b4420677b5923071f303facaba7a9273a346284a667a275df325146",
     "bytes": 17,

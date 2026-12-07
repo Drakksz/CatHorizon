@@ -1,6 +1,6 @@
 {
   "product": "CatHorizon V5",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "upstreamVersion": "5.0.0",
   "representation": "Reconstructed deployment assets with readable generated JavaScript; original frontend TSX and sourcemaps unavailable",
   "artifact": {
@@ -7014,7 +7014,7 @@
       "sourceSha256": "70e56ee7b20cdcc6681f0f5e9a63c8cde0c7508d2fe8d3e45b004b0aa19b01b2",
       "compressedSourceSha256": "494c906e638bf25999c49286385b8082cb099a24df6dcc51418bb91a6238fed9",
       "compressedOffset": 8458416,
-      "sha256": "a3ba36691aea0921d8eee4ae0abb46685f72d7dbcc5491ad68b272915bc02f7c",
+      "sha256": "7b27715cec2b15cbc13712b068ea0ba58c4aa422296451386bc12f81f709ca23",
       "bytes": 1250365,
       "transformation": "Readable generated JavaScript; display literals renamed; no original TSX recovered",
       "displayReplacements": 0
@@ -17180,9 +17180,9 @@
       "sourceSha256": "b0d401d22f79a41a85664d38d34cbac16814bb0fb024c2a69aad39b7edc10028",
       "compressedSourceSha256": "1c560b7262767d6dcf10a39da8e4dbb1dc281e50f92fe677492a49d6914e2fdd",
       "compressedOffset": 16629409,
-      "sha256": "53c86ac88628f497be5559a3cc053af8ceaaa93cbbbee48144603ff17d0268f6",
+      "sha256": "dd4c6e3d2687359272e557d1d7f41c15f5ced272063a9523105c5ccc7b6862ad",
       "bytes": 1407835,
-      "transformation": "Readable generated JavaScript; display literals renamed; CatHorizon version set to 0.1.0; Discord and GambiarraAPI footer buttons and handlers removed; no original TSX recovered",
+      "transformation": "Readable generated JavaScript; display literals renamed; CatHorizon version set to 0.1.2; Discord and GambiarraAPI footer buttons and handlers removed; no original TSX recovered",
       "displayReplacements": 36
     },
     {
@@ -18720,8 +18720,8 @@
       "sourceSha256": "a02edb0773016dae21c3fe92d1a72293efd0f65501c72945f04fad29c5678f0a",
       "compressedSourceSha256": "fbc57141f7deaa0f8d54668377a17ea3a6cef94f1efb5d8bf855e9d5d9262320",
       "compressedOffset": 17093534,
-      "sha256": "c68001ee59243926519b50c8a2bdd163a40a9aca2e6363d7fb72bc332c45fb8e",
-      "bytes": 144601,
+      "sha256": "9f563ed4861ba7396fb82377c8a99ebe6a14653ec6175348da96de1667fffc51",
+      "bytes": 145046,
       "transformation": "Readable generated JavaScript; display literals renamed; no original TSX recovered",
       "displayReplacements": 48
     },
@@ -19325,8 +19325,8 @@
       "sourceSha256": "d38b665cfd447c7870f38fc2c6c066fce844c0478e5eb9925baa6f4632cc721f",
       "compressedSourceSha256": "8f2cbe86c938aa5a5ea24a5f8679a91d5acdee87846d36fc7cefc8f176c46566",
       "compressedOffset": 17238843,
-      "sha256": "b9b1e9c8a9244b2c9ea7eef1362efb7caf076aa684792401ed44951ac6de2fa1",
-      "bytes": 384935,
+      "sha256": "77d846a7f4378f70fe381d3b60b3a2c0d86132c8918168ac568a35fc3401efa2",
+      "bytes": 386345,
       "transformation": "Readable generated JavaScript; display literals renamed; no original TSX recovered",
       "displayReplacements": 2
     },
@@ -25936,8 +25936,8 @@
       "sourceSha256": "73a5411b31b0bc62535e1357aef1a5a007692c1407cf194554ce01f659c1ced4",
       "compressedSourceSha256": "4e70b7909cbf0815d12c286a1ff7d12a1993fa9026f6a0b751fb8a6b93e2a432",
       "compressedOffset": 20369325,
-      "sha256": "0cba4e93e20ccd12671b354cecfc29e503e00bc3b473a68bcc6be7c25496a3cf",
-      "bytes": 438035,
+      "sha256": "1e0e2ff260ed0c6da978796934a369d839e3c0e523c532bd211a4b482daaa332",
+      "bytes": 456231,
       "transformation": "Readable generated JavaScript; display literals renamed; no original TSX recovered",
       "displayReplacements": 2
     },

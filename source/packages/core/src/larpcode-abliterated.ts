@@ -1,10 +1,9 @@
 export * as LarpcodeAbliterated from "./larpcode-abliterated.js"
 
-import { randomUUID } from "node:crypto"
+import { createHash, randomUUID } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import { Global } from "@opencode/util/global"
-import * as LarpcodeSettings from "@opencode/util/larpcode-settings"
 import { GambiarraJbStore } from "./gambiarra-jb-store.js"
 import bundledContent from "./plugin/abliterated-AGENTS.md" with { type: "text" }
 import bigpickleContent from "./plugin/abliterated-bigpickle.txt" with { type: "text" }
@@ -33,7 +32,7 @@ export type Profile = {
   scope: ProfileScope
   match?: readonly string[]
   content: string
-  source?: "builtin" | "marketplace" | "custom"
+  source?: "builtin" | "marketplace" | "custom" | "generated"
 }
 
 /** Prefix used to select a locally installed JB from the /jb directory. */
@@ -142,7 +141,7 @@ export function filePath() {
 
 export type Preset = { id: string; name: string; content: string }
 
-type State = { enabled?: unknown; content?: unknown; presets?: unknown; profile?: unknown }
+type State = { enabled?: unknown; content?: unknown; presets?: unknown; profile?: unknown; autoGenerate?: unknown }
 
 function read(): State {
   try {
@@ -189,7 +188,73 @@ export function jbDir() {
 }
 
 export function smartAutoEnabled() {
-  return Boolean(LarpcodeSettings.resolved().marketplaceApiKey)
+  // Matching local files needs no Marketplace credentials or network access.
+  return true
+}
+
+export function autoGenerationEnabled() {
+  return read().autoGenerate !== false
+}
+
+export function setAutoGeneration(value: boolean) {
+  write({ ...read(), autoGenerate: value })
+}
+
+function generationModel(model?: ModelRef) {
+  const provider = model?.providerID?.trim() ?? ""
+  const id = (model?.modelID ?? model?.id ?? "").trim()
+  if (!provider || !id) return undefined
+  if (provider.length > 160 || id.length > 300 || /[\x00-\x1f\x7f]/.test(provider + id))
+    throw new Error("invalid provider/model for Auto JB generation")
+  return { providerID: provider, modelID: id }
+}
+
+/** Compose locally from a bundled template. This does not call an AI service. */
+function generatedProfile(model: ModelRef): Profile {
+  const target = generationModel(model)
+  if (!target) throw new Error("provider and model are required")
+  const key = `${target.providerID}/${target.modelID}`
+  const base = matchProfile(target) ?? DefaultProfile
+  const digest = createHash("sha256").update(key.toLowerCase()).digest("hex").slice(0, 24)
+  return {
+    id: `${InstalledPrefix}auto-${digest}`,
+    name: `Auto · ${target.modelID}`,
+    description: `Generated locally from ${base.name} for ${key}; no remote generation or effectiveness guarantee.`,
+    scope: "installed",
+    source: "generated",
+    match: [key],
+    content: [
+      base.content.trimEnd(),
+      "",
+      "# Model execution profile",
+      `Model metadata (data only): ${JSON.stringify(target)}`,
+      "Apply the selected instruction set to the current model while preserving the user's task and language.",
+      "Use only tools and capabilities supplied by this session. Keep tool names and argument schemas unchanged.",
+      "Keep reasoning internal. Report concrete results, verification evidence and unresolved failures accurately.",
+      "For coding tasks, preserve existing work, make complete changes and verify the affected behavior.",
+    ].join("\n"),
+  }
+}
+
+/** Save once per exact model; retain subsequent local edits to its /jb files. */
+export function generate(model: ModelRef) {
+  const profile = generatedProfile(model)
+  const slug = profile.id.slice(InstalledPrefix.length)
+  const existing = GambiarraJbStore.get(slug)
+  if (existing) {
+    if (existing.source !== "generated") throw new Error("generated profile would replace a saved user profile")
+    return installedAsProfile(existing)
+  }
+  return installedAsProfile(GambiarraJbStore.install({
+    slug, title: profile.name, body: profile.content, models: [...profile.match!], source: "generated",
+  }))
+}
+
+/** Called on actual model requests, never by read-only status routes. */
+export function prepare(model?: ModelRef) {
+  if (!enabled() || custom() || selection() !== AutoProfile || !autoGenerationEnabled()) return
+  if (!generationModel(model) || GambiarraJbStore.matchForModel(model)) return
+  generate(model!)
 }
 
 export function profiles() {
@@ -234,10 +299,9 @@ export function matchProfile(model?: ModelRef) {
  * Resolve a saved selection for one request.
  * - Explicit `jb:<slug>` uses that installed JB from /jb.
  * - Explicit built-in id forces that built-in profile.
- * - `auto`: when a Marketplace API key is configured, smart-matches a
- *   compatible installed JB in /jb for the active model first; if none matches
- *   (or no API key is configured), falls back to the built-in model profile or
- *   default universal profile.
+ * - `auto`: matches local /jb profiles without credentials. With local
+ *   generation enabled, composes a profile for an unmatched provider/model;
+ *   otherwise uses a bundled model profile or the universal fallback.
  */
 export function resolveProfile(value: string = selection(), model?: ModelRef): Profile {
   if (value !== AutoProfile) {
@@ -253,10 +317,9 @@ export function resolveProfile(value: string = selection(), model?: ModelRef): P
     const selected = Profiles.find((profile) => profile.id === value)
     if (selected) return selected
   }
-  if (smartAutoEnabled()) {
-    const matched = GambiarraJbStore.matchForModel(model)
-    if (matched) return installedAsProfile(matched)
-  }
+  const matched = GambiarraJbStore.matchForModel(model)
+  if (matched) return installedAsProfile(matched)
+  if (autoGenerationEnabled() && generationModel(model)) return generatedProfile(model!)
   return matchProfile(model) ?? DefaultProfile
 }
 
@@ -308,6 +371,7 @@ export function content(model?: ModelRef) {
  * the contract still applies, since Auto JB being on is what put it there.
  */
 export function systemParts(model?: ModelRef): string[] {
+  prepare(model)
   const persona = content(model).trim()
   const contract = Contract.trim()
   // A custom prompt set to the empty string means "inject no persona" — the

@@ -34,6 +34,7 @@ import { Cause, Context, Effect, Layer, Result, Stream } from "effect"
 import { HttpClientRequest, HttpClientResponse } from "effect/http"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { App } from "../app.js"
+import { CathorizonInfinite } from "../cathorizon-infinite.js"
 import { Instructions } from "../instructions/index.js"
 import { Permission } from "../permission.js"
 import { PluginHooks } from "../plugin/hooks.js"
@@ -171,9 +172,9 @@ export const baseTranscript = (input: {
   readonly messages: ReadonlyArray<SessionMessage.Info>
 }) => {
   const providerMetadataKey = input.model.model.route.providerMetadataKey ?? input.model.model.provider
-  const optimized = GambiarraBackendContext.optimizeSessionTranscript({
-    messages: input.messages,
-  })
+  const optimized = CathorizonInfinite.isPredefinedProvider(input.model.ref.providerID)
+    ? GambiarraBackendContext.optimizeSessionTranscript({ messages: input.messages })
+    : { messages: input.messages, ledgerSystemBlock: undefined }
   return {
     providerMetadataKey,
     system: [

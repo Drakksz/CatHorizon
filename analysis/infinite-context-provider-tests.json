@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "status": "provider_context_guards_implemented_targeted_tests_passed_sources_frozen",
+  "scope": {
+    "product_files": [
+      "source/packages/core/src/cathorizon-infinite.ts",
+      "source/packages/core/src/session/model-request.ts",
+      "source/packages/core/src/session/compaction.ts"
+    ],
+    "new_test_files": [
+      "source/packages/core/test/cathorizon-infinite-transcript.test.ts",
+      "source/packages/core/test/cathorizon-infinite-compaction.test.ts"
+    ],
+    "other_product_or_shared_helper_files_edited": false,
+    "runtime_preferences_original_configuration_or_credentials_modified": false,
+    "provider_or_external_calls": 0,
+    "native_or_cli_build_executed": false,
+    "subagents_created": false
+  },
+  "implementation": {
+    "helper": "source/packages/core/src/cathorizon-infinite.ts",
+    "exports": ["CathorizonInfinite", "predefinedProviderIDs", "isPredefinedProvider"],
+    "predefined_provider_ids": [
+      "opencode", "pollinations", "beaverai", "ovhcloud", "kilo-free",
+      "vireonix", "jarvisclaw", "apisfreellm", "miklium"
+    ],
+    "predefined_provider_count": 9,
+    "classification": "Conjunto literal e função pura que normaliza maiúsculas/minúsculas e consulta somente providerID. Não usa canonical, custo, modelo, ambiente ou opções de opt-in.",
+    "outside_scope_examples": ["xingchi", "freegg", "agentrouter", "agentrouter-gemini", "custom-free", "puter", "ollama"],
+    "transcript": "baseTranscript chama optimizeSessionTranscript somente para os nove IDs. Para os demais, usa input.messages sem ledger; conserva a conversão canônica das mensagens e seus metadados para hooks.",
+    "compaction": "O atalho de resumo local automático/overflow exige o ID predefinido. Os demais continuam no fluxo existente de resumo pelo modelo. Compactação manual e configuração auto=false seguem seus caminhos existentes.",
+    "existing_comments_preserved": true,
+    "exact_delta_in_existing_files_verified": true,
+    "unchanged": [
+      "Limites e opções de saída",
+      "Hooks específicos dos provedores",
+      "Fallback global util e transporte",
+      "Retry e tratamento de content-filter",
+      "Custo, modo, identidade wire e permissões",
+      "Preferências auto, WARP, rede e dados originais"
+    ]
+  },
+  "validation": {
+    "bun_version": "1.4.4",
+    "cwd": "tools",
+    "command": "bun test --no-env-file --no-install --timeout=15000 --preload ./autojb-validation/offline-preload.ts ../source/packages/core/test/cathorizon-infinite-transcript.test.ts ../source/packages/core/test/cathorizon-infinite-compaction.test.ts",
+    "final_result": {
+      "passed": 18,
+      "failed": 0,
+      "assertions": 133,
+      "files": 2,
+      "exit_code": 0,
+      "started_at_utc": "2026-12-07T00:13:57.877328+00:00",
+      "finished_at_utc": "2026-12-07T00:14:00.746220+00:00",
+      "elapsed_seconds": 2.87,
+      "sources_changed_during_run": [],
+      "results_belong_to_final_source_and_test_hashes": true
+    },
+    "coverage": [
+      "Exatamente nove IDs predefinidos aceitos, inclusive em maiúsculas; privados, customizados e vazios recusados.",
+      "Xingchi, FreeGG, AgentRouter, AgentRouter Gemini e custom-free conservam todos os IDs de histórico longo, texto e metadados sem ledger. Puter e Ollama também permanecem fora do conjunto autorizado de nove IDs.",
+      "O transcript de um custom não adquire o recurso mesmo quando o runtime canônico é OpenCode e o preço configurado é gratuito.",
+      "OVH continua reduzindo histórico longo e produzindo ledger sem modificar as mensagens armazenadas.",
+      "Compactação automática dos quatro privados e de custom-free executa uma requisição ao modelo fixture e persiste o resumo retornado, passando pelos hooks de compactação.",
+      "Overflow de AgentRouter Gemini segue o fluxo normal do modelo fixture.",
+      "Compactação automática OVH mantém o resumo local sem chamar o modelo.",
+      "Compactação manual OVH ainda usa o modelo; auto=false ainda pula auto/overflow para privado e predefinido."
+    ],
+    "fixtures": "AppNodeBuilder, serviços e projetor de sessão canônicos com SQLite em memória. Resposta de geração fornecida por TestLLM; nenhuma API de provedor é acessada.",
+    "isolation": {
+      "home_xdg_temp_config_and_transpiler_cache_isolated": true,
+      "database": ":memory:",
+      "dotenv_disabled": true,
+      "package_install_disabled": true,
+      "credential_environment_empty": true,
+      "shared_offline_preload_modified": false,
+      "installed_guards": 39,
+      "external_operations_attempted": 0
+    },
+    "fixture_adjustment": "O primeiro histórico de compactação ficava abaixo do mínimo existente após redução e sete casos retornaram skipped. Somente o comprimento das mensagens fixture foi ampliado para alcançar o ramo automático; limiares e fontes do produto não foram alterados para fazer os testes passar.",
+    "test_type_adjustment": "A verificação de tipos encontrou IDs branded e comparações de expectativas mal tipados nas novas fixtures. Os testes foram ajustados para construtores canônicos de IDs e comparação textual, sem mudar expectativas ou código de produto.",
+    "focused_typecheck": {
+      "command": "bun --no-env-file check --no-script --project [ISOLATED_TEMP]/tsconfig.review.json --no-pretty",
+      "configuration": "Configuração temporária inclui os três fontes e os dois testes, seguindo imports; noEmit=true, incremental=false e composite=false. Não emite artefatos ou altera tsconfig do produto.",
+      "exit_code": 1,
+      "full_typecheck_passed": false,
+      "total_errors": 17,
+      "dependency_files_with_errors": 7,
+      "files_checked": 1070,
+      "errors_in_the_three_owned_sources_and_two_new_tests": 0,
+      "elapsed_seconds": 2.28,
+      "existing_dependency_error_files": [
+        "source/packages/core/src/config/plugin/compatibility.ts",
+        "source/packages/core/src/gambiarra-jb-catalog.ts",
+        "source/packages/core/src/plugin/provider/beaverai.ts",
+        "source/packages/core/src/plugin/provider/larpcode-keyless.ts",
+        "source/packages/core/src/session/gambiarra-backend-context.ts",
+        "source/packages/core/src/tool/plugin/autojb.ts",
+        "source/packages/util/src/larpcode-impersonate-fetch.ts"
+      ],
+      "limit": "Os mesmos arquivos já apresentavam diagnósticos na revisão anterior de integração do gateway. Não foram alterados neste ownership nem tratados como aprovação global de tipagem. Nenhum diagnóstico permaneceu nos cinco arquivos deste trabalho."
+    },
+    "scoped_git_diff_check_passed": true
+  },
+  "source_sha256": {
+    "source/packages/core/src/cathorizon-infinite.ts": "3496750ca064d4d206ebf06916dc8c2e6b56be2fefa705b6cbcf7f0954fa250f",
+    "source/packages/core/src/session/model-request.ts": "505cab5222b3f6983184eb7bab59408b693c0b379da333913491afe494e32531",
+    "source/packages/core/src/session/compaction.ts": "c5d3cfe1064b8134043d439e9f3ef126323e26f1de017a00f22783ce2409c1d2",
+    "source/packages/core/test/cathorizon-infinite-transcript.test.ts": "ff7718b15bd19efb2d2ceb0d38fbf4e9ef1ca49728416db17adc8c7832ceb9c1",
+    "source/packages/core/test/cathorizon-infinite-compaction.test.ts": "752b915f7feac10d7555dc58b7f24fa9c6a48f64422705852eeea9b6436a7b57"
+  },
+  "source_frozen": true,
+  "limits": [
+    "A validação é de fontes com histórico sintético e modelo fixture. Não comprova uma nova compilação da CLI nem inferência remota.",
+    "O coordenador compila e integra esses três fontes após o congelamento. Resultados de binários anteriores não foram atribuídos à alteração atual.",
+    "O guard limita somente as duas rotinas autorizadas; não altera a compactação normal, retries canônicos ou ferramentas existentes.",
+    "O auditor de operações intercepta o processo de teste; não é captura de tráfego pelo sistema operacional."
+  ],
+  "sanitization": {
+    "project_paths_relative": true,
+    "secrets_or_original_profile_contents_included": false
+  }
+}

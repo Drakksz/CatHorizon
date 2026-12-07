@@ -3,7 +3,7 @@
   "observed_on": "2026-12-06",
   "platform": "Windows",
   "shell": "PowerShell",
-  "workspace": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)",
+  "workspace": "${USER_HOME}\\Desktop\\Nova pasta (6)",
   "collection": {
     "description": "Inventário confirmado na inspeção anterior, reutilizado sem nova varredura da toolchain.",
     "discovery": "Get-Command e diretórios padrão específicos; nenhuma varredura de disco inteiro.",
@@ -27,13 +27,13 @@
     {
       "name": "pnpm",
       "version": "11.22.0",
-      "path": "C:\\Users\\Drakksz\\AppData\\Roaming\\npm\\pnpm.cmd",
+      "path": "${USER_HOME}\\AppData\\Roaming\\npm\\pnpm.cmd",
       "evidence": "Versão no manifesto do pacote global pnpm; wrapper encontrado por Get-Command."
     },
     {
       "name": "Bun",
       "version": "1.3.14",
-      "path": "C:\\Users\\Drakksz\\.bun\\bin\\bun.exe",
+      "path": "${USER_HOME}\\.bun\\bin\\bun.exe",
       "evidence": "Execução de --version."
     },
     {
@@ -47,7 +47,7 @@
     {
       "name": "Python",
       "version": "3.13.5",
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "path": "${USER_HOME}\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "evidence": "Execução de -B -I --version; versões dos pacotes via importlib.metadata, sem importá-los.",
       "packages": {"pip": "26.1.2", "PyInstaller": "6.11.0", "playwright": "1.55.0", "pefile": "2023.2.7"},
       "packages_not_found": ["pytest", "Nuitka"]
@@ -55,7 +55,7 @@
     {
       "name": "Python",
       "version": "3.12.16",
-      "path": "C:\\Users\\Drakksz\\.local\\bin\\python3.12.exe",
+      "path": "${USER_HOME}\\.local\\bin\\python3.12.exe",
       "evidence": "Execução de -B -I --version; pacotes desse ambiente não inventariados."
     },
     {
@@ -67,7 +67,7 @@
     {
       "name": "uv",
       "version": "0.13.7",
-      "path": "C:\\Users\\Drakksz\\.local\\bin\\uv.exe",
+      "path": "${USER_HOME}\\.local\\bin\\uv.exe",
       "evidence": "Execução de --version."
     },
     {
@@ -100,7 +100,7 @@
       "name": "Ghidra",
       "version": "12.1.4",
       "release": "PUBLIC",
-      "directory": "C:\\Users\\Drakksz\\Tools\\rea\\ghidra\\ghidra_12.1.4_PUBLIC",
+      "directory": "${USER_HOME}\\Tools\\rea\\ghidra\\ghidra_12.1.4_PUBLIC",
       "java_minimum_declared": "21",
       "confirmed_launchers": ["ghidraRun.bat", "support/analyzeHeadless.bat"],
       "evidence": "Ghidra/application.properties e existência dos launchers; Ghidra não iniciado."
@@ -108,8 +108,8 @@
     {
       "name": "REA CLI",
       "version": "7.0.0",
-      "path": "C:\\Users\\Drakksz\\AppData\\Roaming\\npm\\rea.cmd",
-      "package_directory": "C:\\Users\\Drakksz\\AppData\\Roaming\\npm\\node_modules\\rea-agents",
+      "path": "${USER_HOME}\\AppData\\Roaming\\npm\\rea.cmd",
+      "package_directory": "${USER_HOME}\\AppData\\Roaming\\npm\\node_modules\\rea-agents",
       "declared_node_requirement": "^22.23.4 || ^24.22.1 || >=26.12.1",
       "runtime_requirement_satisfied": true,
       "compiled_cli_modules_present": true,
@@ -133,7 +133,7 @@
     {
       "name": "innoextract",
       "version": "1.9",
-      "path": "C:\\Users\\Drakksz\\Desktop\\innoextract-1.9-windows\\innoextract.exe",
+      "path": "${USER_HOME}\\Desktop\\innoextract-1.9-windows\\innoextract.exe",
       "declared_inno_setup_support": "1.2.10 a 6.0.5",
       "in_path": false,
       "evidence": "Execução de --version, sem indicar instalador-alvo."
@@ -179,14 +179,14 @@
     {
       "name": "Ninja",
       "version": "1.13.2",
-      "path": "C:\\Users\\Drakksz\\Downloads\\ninja-win\\ninja.exe",
+      "path": "${USER_HOME}\\Downloads\\ninja-win\\ninja.exe",
       "evidence": "Execução de --version."
     },
     {
       "name": "Rust / Cargo",
       "rustc_version": "1.96.1",
       "cargo_version": "1.96.1",
-      "directory": "C:\\Users\\Drakksz\\.cargo\\bin",
+      "directory": "${USER_HOME}\\.cargo\\bin",
       "active_toolchain": "stable-x86_64-pc-windows-msvc",
       "evidence": "rustc --version, cargo --version e rustup toolchain list."
     },
@@ -201,7 +201,7 @@
     {
       "name": "PyInstaller",
       "version": "6.11.0",
-      "path": "C:\\Users\\Drakksz\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\pyinstaller.exe",
+      "path": "${USER_HOME}\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\pyinstaller.exe",
       "evidence": "Get-Command e importlib.metadata do Python 3.13.5; empacotador não executado."
     },
     {
@@ -223,7 +223,7 @@
     "Electron global", "electron-builder global", "Nuitka nos ambientes Python 3.13/3.14", "pytest nos ambientes Python 3.13/3.14"
   ],
   "initial_code_search": {
-    "roots": ["C:\\Users\\Drakksz\\Desktop", "C:\\Users\\Drakksz\\source\\repos"],
+    "roots": ["${USER_HOME}\\Desktop", "${USER_HOME}\\source\\repos"],
     "traversal_depth": 2,
     "visited_directories": 563,
     "observed_entries": 9153,

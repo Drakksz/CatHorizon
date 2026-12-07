@@ -11,7 +11,7 @@ const JB_DIR = path.join(Global.Path.data, "jb")
 const MAX_BODY = 750_000
 const SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,95}$/i
 
-export type InstalledJbSource = "marketplace" | "custom"
+export type InstalledJbSource = "marketplace" | "custom" | "generated"
 
 export type InstalledJb = {
   slug: string
@@ -123,7 +123,7 @@ function readEntryFromJson(filepath: string): InstalledJb | undefined {
       rating: typeof parsed.rating === "number" && Number.isFinite(parsed.rating) ? parsed.rating : undefined,
       ratingCount:
         typeof parsed.ratingCount === "number" && Number.isFinite(parsed.ratingCount) ? parsed.ratingCount : undefined,
-      source: parsed.source === "marketplace" ? "marketplace" : "custom",
+      source: parsed.source === "marketplace" || parsed.source === "generated" ? parsed.source : "custom",
       installedAt: typeof parsed.installedAt === "string" ? parsed.installedAt : now,
       updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : now,
       filePath: mdPath,
@@ -371,6 +371,12 @@ function scoreModelMatch(entry: InstalledJb, model?: JbModelRef): number {
   const rawModel = (model?.modelID ?? model?.id ?? "").trim()
   const rawFull = [model?.providerID, rawModel].filter(Boolean).join("/")
 
+  // Generated profiles belong to one exact provider/model. Fuzzy family
+  // matching must never reuse a generated sibling on another model.
+  if (entry.source === "generated") {
+    return rawFull && entry.models.some((value) => value.toLowerCase() === rawFull.toLowerCase()) ? 100 : 0
+  }
+
   const targets = [rawModel, rawFull].filter(Boolean)
   if (targets.length === 0) {
     return entry.models.some((m) => ["universal", "all", "*"].includes(m.trim().toLowerCase())) ? 15 : 0
@@ -409,6 +415,11 @@ export function matchForModel(model?: JbModelRef): InstalledJb | undefined {
       winner = { entry, score }
       continue
     }
+    if (entry.source !== "generated" && winner.entry.source === "generated") {
+      winner = { entry, score }
+      continue
+    }
+    if (entry.source === "generated" && winner.entry.source !== "generated") continue
     if (score !== winner.score) {
       if (score > winner.score) winner = { entry, score }
       continue

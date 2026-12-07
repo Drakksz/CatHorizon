@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "success": true,
+  "target_version": "0.1.2",
+  "source_version_observed": "0.1.2",
+  "engine": "source/.cathorizon-build/20261206-202157-536d38/cli/cli-windows-x64/bin/opencode.exe",
+  "engine_sha256": "4578aa9d13b59e857a878a4f3f22af4d536c0949a8f2cecc96448d6aac8518b2",
+  "engine_sha256_preserved": true,
+  "method": "Execução única de tools/check_autojb_session.py no motor indicado, com modelo roteirizado local e perfil descartável.",
+  "helper_exit_code": 0,
+  "helper_execution_count": 1,
+  "duration_seconds": 2.235,
+  "timeout_seconds": 90,
+  "scripted_model_fixture": true,
+  "remote_model_called": false,
+  "additional_remote_chats": 0,
+  "profile_isolated": true,
+  "fixture_model": "verifier/profile-fixture",
+  "checks": {
+    "tool_advertised_in_compiled_session": true,
+    "tool_result_returned_to_session": true,
+    "authored_content_saved_exactly": true,
+    "markdown_saved_exactly": true,
+    "created_profile_activated": true,
+    "session_completed_after_tool": true
+  },
+  "checks_passed": 6,
+  "checks_count": 6,
+  "model_fixture_requests": [
+    { "tools_include_autojb": true, "tool_result_received": false },
+    { "tools_include_autojb": true, "tool_result_received": true }
+  ],
+  "artifact_verification": {
+    "configured_provider_only_verifier": true,
+    "configured_model_only_profile_fixture": true,
+    "inference_endpoint_loopback": true,
+    "stored_assistant_models_only_fixture": true,
+    "stored_credential_count": 0,
+    "database_verification": "SQLite mode=ro",
+    "canonical_autojb_create_completed": true,
+    "tool_input_body_equals_saved_json_and_markdown": true,
+    "body_sha256": "cdefdfc91416324876a801e08f0ad1df16c09d368d834e09d977643c42b4579a",
+    "created_profile_activated": true,
+    "final_fixture_marker_seen": true,
+    "session_id": "ses_db250bce3ffe3LH8sLAZbaLW6x",
+    "event_types": ["step_start", "tool_use", "step_finish", "step_start", "text", "step_finish"],
+    "error_events": 0,
+    "stderr_bytes": 0
+  },
+  "evidence": {
+    "original_result": "analysis/final-0.1.2-session/result.json",
+    "original_result_sha256": "2cc82139ae53c8b208ddb4075272ede7eb34c008199d80f33de010c349ce0ddb",
+    "original_result_preserved": true,
+    "execution_capture": "analysis/final-0.1.2-session/execution.json"
+  },
+  "preservation": {
+    "product_fonts_ui_or_helpers_edited": false,
+    "original_configuration_read": false,
+    "real_credentials_inherited_by_fixture": false,
+    "credentials_registered": false,
+    "source_hashes_unchanged": {
+      "tools/check_autojb_session.py": "9cebdc808be2e717080d8a3dbe7cc76535da613e4e7f0bbac5d4fa7352aa51b2",
+      "tools/smoke_engine.py": "480a463a944203f83093ce695405cedec30e513cec1824a77c641a6bb9b0b02c",
+      "analysis/v5-smoke-execution-plan.json": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427"
+    },
+    "new_build_started": false,
+    "gui_or_installer_started": false,
+    "historical_visual_report_edited": false
+  },
+  "limits": [
+    "O modelo é uma fixture roteirizada em loopback. O teste comprova integração do motor com autojb create, persistência e retorno da ferramenta; não demonstra inferência remota nem conformidade universal de modelos.",
+    "Esta fase não executou GUI, instalação ou novas sessões remotas. A captura do instalador 0.1.2 ainda não foi inspecionada nesta atividade.",
+    "Perfis, bancos e logs permanecem locais. Este resumo contém somente identificadores de teste, checks, hashes e caminhos relativos."
+  ]
+}

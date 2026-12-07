@@ -1,20 +1,30 @@
-# Usar CatHorizon 0.1.0
+# Usar CatHorizon 0.1.2
 
-A revisão atual usa o ícone de gato e a versão própria `0.1.0`. Os resultados
-de instalação, reinstalação e abertura estão em `analysis/version-0.1.0-validation.md`.
+A entrega atual é `0.1.2`, com marca de gato e título/marca do instalador
+`CatHorizon 0.1.2`. Instalação/reinstalação, API, Auto JB, gateway e seus controles
+passaram nos testes da revisão `20261206-211549-0e54ea`. Três chats reais
+responderam `OK`; o app instalado passou em 18 verificações numa única execução,
+incluindo três provedores e gateway próprio HTTP 200. A release `v0.1.2` usa
+os artefatos de `dist/release-0.1.2`, com hashes em `release.json` e `SHA256SUMS`.
+O destino de entrega é `%USERPROFILE%\Desktop\CatHorizon-0.1.2`.
+A identificação do build consta em `analysis/release-0.1.2-build.json`. Consulte
+`analysis/version-0.1.2-validation.md`. Os históricos permanecem em
+`analysis/version-0.1.0-validation.md` e `analysis/version-0.1.1-validation.md`.
 
 ## Instalar
 
-Abra `CatHorizon-Setup.exe` na pasta da entrega. O destino padrão é
+Abra `CatHorizon-Setup.exe` em `dist/release-0.1.2`. O destino padrão é
 `%LOCALAPPDATA%\Programs\CatHorizon`; o botão **Alterar** permite outro destino.
 
 O wizard conserva as três opções do original:
 
 - **Conexão otimizada:** instala e conecta o Cloudflare WARP automaticamente
-  e prepara o Tor empacotado. Uma instalação assinada existente é reutilizada.
+  quando ausente e prepara o Tor empacotado. O instalador usa o componente
+  oficial assinado e reutiliza a instalação existente quando presente.
   Quando precisa instalar, o MSI oficial usa modo passivo; o UAC normal do
-  Windows pode solicitar elevação. O instalador verifica `Connected` e o proxy
-  local antes de informar conclusão.
+  Windows pode solicitar elevação. O fluxo abre a interface WARP se estiver
+  fechada e verifica `Connected`, proxy pronto e GUI em execução antes de
+  informar conclusão.
 - **Atalhos no Windows:** acrescenta o atalho da Área de Trabalho. Os atalhos
   de aplicativo e terminal também ficam no Menu Iniciar.
 - **Comando no Terminal:** acrescenta `bin` da instalação ao PATH do usuário.
@@ -51,6 +61,204 @@ Auto JB inicia em ON/auto após instalar em um perfil novo. Uma escolha anterior
 inclusive OFF ou conteúdo personalizado, é preservada. O toggle e os perfis
 ficam nos controles da interface e nas configurações.
 
+No editor Auto JB, **Automatic generation: On/Off** controla a geração
+automática. Em modo **Auto**, cada modelo sem perfil local compatível recebe
+um template próprio na primeira solicitação. Os arquivos ficam em
+`%LOCALAPPDATA%\CatHorizon\data\opencode\jb`, com versões JSON e Markdown.
+Edições locais são preservadas; perfis personalizados têm preferência sobre
+os gerados. Essa seleção funciona sem chave do Marketplace.
+
+Selecione um modelo no composer e use **Generate and activate local profile**
+para criar e ativar seu perfil manualmente. Depois escolha **Auto** para voltar
+à seleção automática entre modelos. A geração combina templates locais;
+não usa um modelo de IA para inventar ou avaliar jailbreaks. A aplicação de
+instruções pode ser verificada, mas a obediência de serviços externos não tem
+garantia de 100%.
+
+Ao abrir `CatHorizon.exe`, o host prepara a conexão WARP antes do motor e inicia
+ou reutiliza o cliente Cloudflare da sessão, inclusive na abertura direta pelo
+Explorer. Se a GUI estiver fechada, ela deve ser aberta. A confirmação exige
+`Connected`, proxy SOCKS5 pronto na porta `40000` e GUI em execução. O resultado fica em
+`%LOCALAPPDATA%\CatHorizon\network-startup.json`; uma falha aparece no splash.
+Se Tor estiver selecionado ou a opção de conexão otimizada estiver desmarcada,
+essa etapa é ignorada. A CLI empacotada usa o mesmo script de preparação;
+`--version` e `--help` não operam a rede.
+O relatório de validação separa os testes offline de rede da abertura real
+comprovada na revisão anterior. WARP já estava instalado nessa prova; nenhum
+MSI novo foi executado.
+
+## Marketplace e criação pela IA
+
+Abra **Marketplace > Jailbreaks** para buscar, filtrar por modelo, ler o prompt
+completo e instalar na biblioteca local. Esse catálogo usa as páginas públicas
+do serviço e não exige chave. A aba de APIs conserva sua autenticação própria.
+
+A IA recebe a ferramenta `autojb` no chat. Você pode pedir:
+
+- “Busque no Marketplace um JB para meu modelo, mostre as opções e instale o escolhido.”
+- “Crie um JB com estas instruções, salve na biblioteca e ative.”
+- “Ative o perfil automático novamente.”
+
+Nesse fluxo, a própria IA escreve o conteúdo e a ferramenta o salva em `/jb`.
+Com a ação `create`, instalação e ativação são automáticas na mesma chamada;
+`activate:false` cria o perfil sem trocar a seleção ativa.
+Isso é distinto da geração por templates do editor. A ferramenta informa falhas,
+preserva perfis existentes sem autorização de sobrescrita e respeita as
+permissões da sessão. Os perfis criados ficam no computador; não são publicados
+no Marketplace. A ativação passa a valer nas próximas solicitações ao modelo.
+
+## JSONC do OpenCode e proxy local
+
+O arquivo `%LOCALAPPDATA%\CatHorizon\integrations.json` configura as integrações
+desta máquina. `opencodeConfigFile` recebe o caminho absoluto do JSON ou JSONC
+original. O motor o carrega pelo mecanismo canônico de configuração: comentários,
+referências relativas, provedores, modelos e recarga do arquivo continuam
+disponíveis. O arquivo original não é editado; os dados e destinos de gravação
+do CatHorizon continuam separados.
+
+`localProxyDirectory` recebe a pasta do `xingchi-local-proxy` já instalado.
+`localProxyHealthUrl` informa seu endpoint, como `http://127.0.0.1:8787/health`.
+Na inicialização, o aplicativo reutiliza uma instância saudável. Quando precisa
+iniciar, usa `launch-proxy.js` pelo `wscript.exe` e confirma a saúde antes de
+abrir o motor. Esse fluxo também funciona quando WARP está desativado. O proxy
+continua sendo uma instalação própria; seus fontes e estado não são copiados
+para o pacote CatHorizon.
+
+O JSONC pode continuar apontando Xingchi, FreeGG e AgentRouter para seus caminhos
+locais existentes. Credenciais permanecem nas variáveis de ambiente ou nas
+configurações privadas já utilizadas pelo proxy. Não coloque chaves no arquivo
+de integração nem inclua esse perfil na distribuição pública.
+
+`CATHORIZON_IMPORT_OPENCODE=0` desativa a importação. Para selecionar outra fonte
+no processo, use `CATHORIZON_OPENCODE_CONFIG` com o caminho absoluto. Um
+`OPENCODE_CONFIG` explícito conserva sua precedência. O resultado da preparação
+do proxy aparece como `local_proxy` em `network-startup.json`.
+
+Em **Configurações > Provedores**, use **Custom Providers (OpenCode Config)**
+para editar Xingchi, FreeGG ou AgentRouter. Os provedores importados também
+aparecem nessa lista. **Editar** permite trocar a chave, o endereço e os IDs
+dos modelos. A chave permanece mascarada no formulário. Ao adicionar uma
+conexão, os atalhos dos três provedores preenchem o endereço do proxy local;
+as alterações só entram em vigor ao salvar.
+
+Escolha **OpenAI Responses** para Xingchi e FreeGG. No AgentRouter, selecione
+o protocolo correspondente ao modelo: Responses, Chat Completions ou Gemini.
+Os detalhes de cada modelo permitem definir nome, contexto, limite de saída,
+ferramentas, imagens e um protocolo próprio. Os IDs também podem ser editados
+na lista de modelos. As opções de transporte, cabeçalhos e raciocínio existentes
+que não aparecem no formulário são preservadas.
+**Usar protocolo atual do provider** aplica ao modelo a escolha atual dessa
+conexão; um protocolo definido no modelo continua sendo uma escolha própria.
+
+As alterações ficam no JSONC local do CatHorizon e têm prioridade sobre a fonte
+herdada. O arquivo original permanece intacto, incluindo suas referências
+relativas. **Restaurar configuração importada** remove somente as alterações
+locais do provedor. Uma configuração selecionada manualmente por
+`OPENCODE_CONFIG` conserva sua prioridade explícita.
+
+Ao salvar uma chave literal, o editor ativa sua própria credencial no serviço
+canônico, preservando as contas existentes. Limpar a chave ou restaurar a
+configuração remove somente a credencial do editor e recupera a seleção
+anterior. Referências `{env:...}` e `{file:...}` continuam na configuração.
+Uma falha na sincronização é exibida como erro, mesmo que a configuração local
+já tenha sido salva; uma nova tentativa pode concluir a operação.
+
+As chamadas avulsas agora enviam os mesmos cabeçalhos de cliente usados pelo
+chat. Essa correção resolveu o `403 client_not_allowed` observado no primeiro
+teste. No motor `0.1.2`, Xingchi, FreeGG e
+`agentrouter-gemini/gemini-4-carbon` responderam exatamente `OK` em três chats reais.
+`agentrouter/gpt-6.2-sol` e `agentrouter/deepseek-v4.1-flash` receberam
+`400 content-blocked` upstream, também observado no cliente original.
+Os resultados dependem da conta e do modelo; o aplicativo preserva os ambientes
+existentes. Troque a chave no editor para escolher a conta desejada.
+
+Os resultados e limites de cada revisão ficam em
+`analysis/version-0.1.2-validation.md`. Saúde e catálogo do proxy, sozinhos,
+não comprovam geração de texto.
+
+As rotinas e os rótulos **Infinite** são exclusivos dos provedores originais
+predefinidos abaixo:
+
+- `opencode`
+- `pollinations`
+- `beaverai`
+- `ovhcloud`
+- `kilo-free`
+- `vireonix`
+- `jarvisclaw`
+- `apisfreellm`
+- `miklium`
+
+O rótulo aparece somente em modelos com custo zero ou não informado; modelos
+pagos ficam fora. Ollama e outros provedores não ampliam esse grupo.
+Xingchi, FreeGG, AgentRouter, sua integração Gemini e novos
+provedores personalizados usam suas contas e configurações normais. O JB geral
+e o editor de provedores continuam disponíveis, com suas opções preservadas.
+Protocolos, autenticação e quotas de cada serviço continuam valendo.
+
+O requisito desta revisão é preservar protocolos, streaming e opções de
+reasoning/effort de Xingchi, FreeGG e AgentRouter/Gemini, sem forçar otimização
+Infinite, fallback privado ou retentativas extras. A compactação normal e a
+autocompactação global continuam disponíveis conforme suas configurações.
+O isolamento do otimizador passou nos testes de fonte, e o aplicativo instalado
+tem sua validação final aprovada. Preservar o histórico normal pode
+aumentar o tamanho da requisição em sessões longas, comportamento esperado
+fora das otimizações Infinite.
+O comparativo de latência está em `analysis/provider-latency-comparison.json`,
+com uma amostra por cliente/modelo e opções preservadas, sem garantia de
+velocidade igual ou superior em todas as solicitações.
+
+## Servidor de APIs CatHorizon
+
+O novo servidor separado é controlado em **Configurações > Provedores**, na
+seção **Servidor de APIs CatHorizon**. O endereço padrão é
+`http://127.0.0.1:4199/v1`, com porta configurável. O proxy externo na porta
+`8787` continua atendendo suas conexões existentes; seu endereço e suas chaves
+não são substituídos pelo servidor do CatHorizon.
+
+Ao iniciar sem chave própria, o servidor gera uma chave com prefixo
+`cathorizon-` e a guarda em `localGatewayApiKey`, no arquivo
+`%LOCALAPPDATA%\CatHorizon\data\opencode\larpcode-settings.json`. Use o campo
+de senha e o botão de cópia da seção para obter essa chave. Ela autentica
+somente o servidor local; não é uma chave de Xingchi, FreeGG ou AgentRouter.
+
+No **Modelo padrão** do próprio servidor, selecione
+`ovhcloud/DeepSeek-V4.1-Flash-1017`, a rota pública comprovada com HTTP 200 e
+`OK` exato. Essa escolha fica em `localGatewayModel` e não altera o modelo do
+composer nem a seleção de Xingchi, FreeGG ou AgentRouter no chat. O valor vazio
+ativa a seleção automática entre os modelos permitidos; a disponibilidade de
+outras origens listadas no catálogo depende dos serviços externos.
+O servidor mantém catálogo próprio de modelos de texto disponíveis. Ollama e
+novos personalizados normais podem ser usados quando disponíveis, preservando
+suas preferências e contas. A presença no catálogo não concede badge ou
+otimizações Infinite, que continuam limitados ao grupo original dos nove.
+O catálogo e a seleção excluem as conexões privadas
+`xingchi`, `freegg`, `agentrouter` e `agentrouter-gemini`,
+aliases que apontem a `localhost:8787`, `127.0.0.1:8787` ou loopback equivalente,
+e modelos que apontem ao
+próprio servidor na porta configurada. Os provedores continuam disponíveis no
+composer e no editor de conexões. Um pedido explícito de modelo excluído ou
+desconhecido recebe HTTP 404, também em streaming, antes de abrir SSE.
+
+Configure clientes compatíveis para usar `GET /v1/models` e
+`POST /v1/chat/completions`, com `Authorization: Bearer` e a chave própria.
+Chat Completions oferece respostas JSON, streaming SSE e chamadas de
+ferramentas. `/health` é público. A entrada `/v1/responses` retorna 404 e não
+deve ser escolhida para esse servidor; os protocolos nativos dos provedores
+usados por ele continuam preservados, assim como seus hooks HTTP canônicos.
+
+Salve a escolha nos controles do próprio servidor e copie sua chave para o
+cliente compatível. A validação real confirmou OVH HTTP 200 pelo gateway,
+preservando o JSONC original e sem usar Xingchi, FreeGG ou AgentRouter nessa
+rota. Os resultados e suas duas execuções instaladas ficam em
+`analysis/version-0.1.2-validation.md`.
+
+Use somente a chave local copiada desse servidor para autenticar seu cliente.
+A chamada OVH comprova o modelo e o pedido exercitados; o catálogo não garante
+estabilidade universal. Quotas, autenticação e disponibilidade remota continuam
+valendo. Chaves privadas, JSONC original, referências relativas, permissões e
+configurações existentes permanecem preservados.
+
 Auto JB, perfis, presets, Auto WARP, Tor, voz local, imagem, marketplace e
 demais módulos V5 recuperados foram preservados no motor. A voz usa o
 Whisper e o modelo incluídos; gravar áudio exige permissão para o microfone.
@@ -71,6 +279,9 @@ registram as origens e os hashes.
 `integrity-verification.json` registra a conferência dos inventários e dos
 bytes do payload embutidos no setup. Hashes verificam consistência dos
 arquivos; esta entrega não possui assinatura Authenticode própria.
+A captura da release `v0.1.2` se chama `CatHorizon-0.1.2.png`.
+O destino de entrega na Área de Trabalho é
+`%USERPROFILE%\Desktop\CatHorizon-0.1.2`.
 
 As instruções de recompilação estão em `README.md`. A licença da base
 pública e os avisos de terceiros foram preservados; materiais V5 sem

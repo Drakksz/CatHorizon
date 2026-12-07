@@ -138,7 +138,7 @@ def inspect_real_release(directory: Path) -> dict:
             "source/script/check-v5.mjs", "source/LICENSE",
         })
         missing = sorted(required - source_index.keys())
-        note(len(required) == integration["sourceArchive"]["requiredInputFiles"] == 3004 and not missing, "Faltam inputs V5 requeridos ou contagem diverge", {"expected": 3004, "observed": len(required), "missing": missing})
+        note(len(required) == integration["sourceArchive"]["requiredInputFiles"] and not missing, "Faltam inputs V5 requeridos ou contagem diverge", {"expected": integration["sourceArchive"]["requiredInputFiles"], "observed": len(required), "missing": missing})
         comparisons = [
             ("source/" + item["path"], item["finalSha256"], None)
             for item in integration["sourceModules"]

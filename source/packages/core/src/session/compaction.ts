@@ -21,6 +21,7 @@ import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { Clock, Context, DateTime, Effect, Exit, Fiber, Layer, Result, Scope, Stream } from "effect"
 import { Agent } from "../agent.js"
 import { Bus } from "../bus.js"
+import { CathorizonInfinite } from "../cathorizon-infinite.js"
 import { Database } from "../database/database.js"
 import { llmClient } from "../effect/app-node-platform.js"
 import { Instructions } from "../instructions/index.js"
@@ -516,7 +517,7 @@ export const layer = Layer.effect(
       // Deterministically extracts objectives, requirements, modified/inspected files, commands,
       // completed work, active work, blockers, and next moves locally in <5ms without burning
       // 190K tokens on the upstream provider or streaming wall-of-text summaries in the chat.
-      if (trigger.reason !== "manual") {
+      if (trigger.reason !== "manual" && CathorizonInfinite.isPredefinedProvider(context.model.ref.providerID)) {
         return {
           text: buildFallbackTemplateSummary(messages),
           ...(keepID ? { metadata: { keepID } } : {}),

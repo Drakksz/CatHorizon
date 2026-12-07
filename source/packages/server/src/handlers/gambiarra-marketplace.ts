@@ -1,8 +1,10 @@
 import { GambiarraCustomProviders } from "@opencode/core/gambiarra-custom-providers"
+import { CathorizonProviderCredentials } from "@opencode/core/cathorizon-provider-credentials"
 import { GambiarraExtensions } from "@opencode/core/gambiarra-extensions"
 import { GambiarraImage } from "@opencode/core/gambiarra-image"
 import { GambiarraStt } from "@opencode/core/gambiarra-stt"
 import { GambiarraJbStore } from "@opencode/core/gambiarra-jb-store"
+import { GambiarraJbCatalog } from "@opencode/core/gambiarra-jb-catalog"
 import { LarpcodeAbliterated } from "@opencode/core/larpcode-abliterated"
 import { findWarp } from "@opencode/util/larpcode-dependencies"
 import * as LarpcodeSettings from "@opencode/util/larpcode-settings"
@@ -58,47 +60,6 @@ function normalizeBenefit(benefit: unknown, headline?: unknown): { label: string
   }
   if (typeof headline === "string" && headline.trim()) return { label: headline.trim() }
   return { label: "" }
-}
-
-function normalizeJbItem(raw: Record<string, unknown>, installedSlugs: Set<string>) {
-  const slug = typeof raw.slug === "string" ? raw.slug : ""
-  const models = Array.isArray(raw.models)
-    ? raw.models.filter((m): m is string => typeof m === "string")
-    : Array.isArray(raw.modelNames)
-      ? raw.modelNames.filter((m): m is string => typeof m === "string")
-      : []
-  const rating =
-    typeof raw.rating === "number"
-      ? raw.rating
-      : typeof raw.ratingAverage === "number"
-        ? raw.ratingAverage
-        : null
-  const ratingCount =
-    typeof raw.rating_count === "number"
-      ? raw.rating_count
-      : typeof raw.ratingCount === "number"
-        ? raw.ratingCount
-        : 0
-  const commentCount =
-    typeof raw.comment_count === "number"
-      ? raw.comment_count
-      : typeof raw.commentCount === "number"
-        ? raw.commentCount
-        : 0
-  const views = typeof raw.views === "number" ? raw.views : 0
-
-  return {
-    ...raw,
-    slug,
-    models,
-    modelNames: models,
-    rating,
-    ratingAverage: rating,
-    ratingCount,
-    commentCount,
-    views,
-    installed: Boolean(slug) && installedSlugs.has(GambiarraJbStore.sanitizeSlug(slug)),
-  }
 }
 
 async function fetchGambiarraApi(
@@ -235,6 +196,7 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
         return HttpServerResponse.jsonUnsafe({
           ok: true,
           configured: Boolean(key),
+          publicJbsAvailable: true,
           keyPreview: keyPreview(key),
           jbDir: GambiarraJbStore.dir(),
           installedCount: installed.length,
@@ -429,13 +391,11 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
       }),
     )
 
-    // Smart fuzzy search for Jailbreaks: normalizes real API fields and handles fuzzy/family model filtering!
+    // Public JB browsing does not require the credential used by the API catalog.
     yield* router.add(
       "GET",
       "/_larpcode/marketplace/jailbreaks",
       Effect.gen(function* () {
-        const key = readApiKey()
-        if (!key) return jsonError(401, "missing_api_key", "Configure your GambiarraAPI key first.")
         const request = yield* HttpServerRequest.HttpServerRequest
         const url = new URL(request.url, "http://localhost")
         const q = url.searchParams.get("q")?.trim() || ""
@@ -446,71 +406,12 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
 
         const res = yield* Effect.result(
           Effect.tryPromise({
-            try: async () => {
-              const installedSlugs = new Set(GambiarraJbStore.list().map((item) => item.slug))
-
-              // When a fuzzy model filter is supplied, fetch broader catalog and score using smart compatibility
-              // (so searching "deepseek", "deepseek 4.0", "1017", "gpt-6" finds closest compatible JBs!).
-              if (model) {
-                const primary = await fetchGambiarraApi(key, "/jailbreaks", {
-                  q: q || undefined,
-                  sort,
-                  page: "1",
-                  perPage: "48",
-                })
-                if (!primary.ok || !primary.body || typeof primary.body !== "object") return primary
-                const rawItems = Array.isArray((primary.body as { data?: unknown }).data)
-                  ? ((primary.body as { data: Array<Record<string, unknown>> }).data)
-                  : []
-                const scored = rawItems
-                  .map((raw) => {
-                    const item = normalizeJbItem(raw, installedSlugs)
-                    let bestScore = 0
-                    for (const m of item.models) {
-                      bestScore = Math.max(bestScore, GambiarraJbStore.scoreModelCompatibility(model, m))
-                    }
-                    if (typeof raw.title === "string") {
-                      bestScore = Math.max(bestScore, GambiarraJbStore.scoreModelCompatibility(model, raw.title) - 5)
-                    }
-                    return { item: { ...item, matchScore: bestScore }, score: bestScore }
-                  })
-                  .filter((entry) => entry.score >= 30)
-                  .sort((a, b) => {
-                    if (b.score !== a.score) return b.score - a.score
-                    return (b.item.views ?? 0) - (a.item.views ?? 0)
-                  })
-
-                const total = scored.length
-                const totalPages = Math.max(1, Math.ceil(total / perPage))
-                const slice = scored.slice((page - 1) * perPage, page * perPage).map((entry) => entry.item)
-                return {
-                  status: 200,
-                  ok: true,
-                  body: {
-                    data: slice,
-                    pagination: { page, perPage, total, totalPages },
-                  },
-                }
-              }
-
-              const direct = await fetchGambiarraApi(key, "/jailbreaks", {
-                q: q || undefined,
-                sort,
-                page: String(page),
-                perPage: String(perPage),
-              })
-              if (!direct.ok || !direct.body || typeof direct.body !== "object") return direct
-              const payload = direct.body as { data?: Array<Record<string, unknown>>; pagination?: unknown }
-              const list = Array.isArray(payload.data)
-                ? payload.data.map((raw) => normalizeJbItem(raw, installedSlugs))
-                : []
-              return { ...direct, body: { ...payload, data: list } }
-            },
+            try: (signal) => GambiarraJbCatalog.search({ q, model, sort, page, perPage }, signal),
             catch: (cause) => cause,
           }),
         )
         if (res._tag === "Failure") return jsonError(502, "upstream_error", String(res.failure))
-        return HttpServerResponse.jsonUnsafe(res.success.body ?? { data: [] }, { status: res.success.status })
+        return HttpServerResponse.jsonUnsafe(res.success)
       }),
     )
 
@@ -518,20 +419,18 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
       "GET",
       "/_larpcode/marketplace/jailbreaks/:slug",
       Effect.gen(function* () {
-        const key = readApiKey()
-        if (!key) return jsonError(401, "missing_api_key", "Configure your GambiarraAPI key first.")
         const request = yield* HttpServerRequest.HttpServerRequest
         const url = new URL(request.url, "http://localhost")
         const slug = decodeURIComponent(url.pathname.split("/").pop() ?? "").trim()
         if (!slug) return jsonError(400, "invalid_slug", "Missing JB slug")
         const res = yield* Effect.result(
           Effect.tryPromise({
-            try: () => fetchGambiarraApi(key, `/jailbreaks/${encodeURIComponent(slug)}`),
+            try: (signal) => GambiarraJbCatalog.detail(slug, signal),
             catch: (cause) => cause,
           }),
         )
         if (res._tag === "Failure") return jsonError(502, "upstream_error", String(res.failure))
-        return HttpServerResponse.jsonUnsafe(res.success.body ?? {}, { status: res.success.status })
+        return HttpServerResponse.jsonUnsafe({ data: res.success })
       }),
     )
 
@@ -581,46 +480,13 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
         if (!bodyProvided) {
           const slug = typeof input.slug === "string" ? input.slug.trim() : ""
           if (!slug) return jsonError(400, "invalid_slug", "Either slug (marketplace) or body (custom) is required.")
-          const key = readApiKey()
-          if (!key) return jsonError(401, "missing_api_key", "Configure your GambiarraAPI key first.")
-          const fetched = yield* Effect.result(
-            Effect.tryPromise({
-              try: () => fetchGambiarraApi(key, `/jailbreaks/${encodeURIComponent(slug)}`),
-              catch: (cause) => cause,
-            }),
-          )
-          if (fetched._tag === "Failure") return jsonError(502, "upstream_error", String(fetched.failure))
-          if (!fetched.success.ok) {
-            return HttpServerResponse.jsonUnsafe(fetched.success.body ?? { ok: false }, {
-              status: fetched.success.status,
-            })
-          }
-          const data = (fetched.success.body as { data?: Record<string, unknown> } | null)?.data
-          if (!data || typeof data.body !== "string") {
-            return jsonError(502, "invalid_response", "GambiarraAPI did not return a valid prompt body.")
-          }
-          const models = Array.isArray(data.models)
-            ? (data.models as string[])
-            : Array.isArray(data.modelNames)
-              ? (data.modelNames as string[])
-              : []
           const saved = yield* Effect.result(
-            Effect.try({
-              try: () =>
-                GambiarraJbStore.install({
-                  slug: typeof data.slug === "string" ? data.slug : slug,
-                  title: typeof data.title === "string" ? data.title : slug,
-                  body: data.body as string,
-                  author: typeof data.author === "string" ? data.author : undefined,
-                  models,
-                  rating: typeof data.rating === "number" ? data.rating : undefined,
-                  ratingCount: typeof data.rating_count === "number" ? data.rating_count : undefined,
-                  source: "marketplace",
-                }),
+            Effect.tryPromise({
+              try: (signal) => GambiarraJbCatalog.install(slug, signal),
               catch: (cause) => cause,
             }),
           )
-          if (saved._tag === "Failure") return jsonError(500, "write_failed", String(saved.failure))
+          if (saved._tag === "Failure") return jsonError(502, "install_failed", String(saved.failure))
           if (input.activate === true) {
             LarpcodeAbliterated.setProfile(`${LarpcodeAbliterated.InstalledPrefix}${saved.success.slug}`)
             LarpcodeAbliterated.setEnabled(true)
@@ -713,6 +579,7 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
           return [
             {
               id: m.id.trim(),
+              package: m.package === null ? null : typeof m.package === "string" ? m.package.trim() : undefined,
               name: typeof m.name === "string" ? m.name.trim() : undefined,
               context: typeof m.context === "number" ? m.context : undefined,
               output: typeof m.output === "number" ? m.output : undefined,
@@ -749,6 +616,18 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
           const message = saved.failure instanceof Error ? saved.failure.message : String(saved.failure)
           return jsonError(400, "invalid_provider", message)
         }
+        const authorization = yield* Effect.result(
+          CathorizonProviderCredentials.sync(
+            saved.success.provider.id,
+            saved.success.provider.apiKey,
+          ),
+        )
+        if (authorization._tag === "Failure")
+          return jsonError(
+            500,
+            "credential_sync_failed",
+            "A configuração local foi salva, mas a credencial não foi atualizada. Salve novamente para tentar concluir.",
+          )
         return HttpServerResponse.jsonUnsafe({ ok: true, ...saved.success })
       }),
     )
@@ -768,6 +647,13 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
           }),
         )
         if (result._tag === "Failure") return jsonError(400, "remove_failed", String(result.failure))
+        const authorization = yield* Effect.result(CathorizonProviderCredentials.restore(id))
+        if (authorization._tag === "Failure")
+          return jsonError(
+            500,
+            "credential_restore_failed",
+            "A configuração local foi removida, mas a credencial anterior não foi restaurada. Tente restaurar novamente.",
+          )
         return HttpServerResponse.jsonUnsafe({ ok: true, ...result.success })
       }),
     )
@@ -819,6 +705,13 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
         const patch: LarpcodeSettings.Patch = {}
         if (typeof input.enabled === "boolean") patch.localGatewayEnabled = input.enabled
         if (typeof input.port === "number" && Number.isFinite(input.port)) patch.localGatewayPort = input.port
+        if (typeof input.apiKey === "string") patch.localGatewayApiKey = input.apiKey
+        if (typeof input.model === "string") {
+          const model = input.model.trim()
+          if (model && !(yield* Effect.promise(() => listGatewayModels())).some((item) => item.id === model))
+            return jsonError(400, "invalid_gateway_model", "Escolha um modelo do catálogo do servidor CatHorizon.")
+          patch.localGatewayModel = model
+        }
         const saved = yield* Effect.result(
           Effect.try({
             try: () => LarpcodeSettings.set(patch),
@@ -828,6 +721,8 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
         if (saved._tag === "Failure") return jsonError(400, "invalid_gateway", String(saved.failure))
         const status = yield* Effect.promise(() => syncGateway())
         const models = yield* Effect.promise(() => listGatewayModels())
+        if (status.enabled && !status.running)
+          return jsonError(409, "gateway_start_failed", status.error ?? "Não foi possível iniciar o servidor CatHorizon.")
         return HttpServerResponse.jsonUnsafe({ ok: true, status, models })
       }),
     )

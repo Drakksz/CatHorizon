@@ -43,6 +43,8 @@ pub fn escape_html(text: &str) -> String {
 }
 
 pub fn render_html(template: &str, destination: &str) -> Result<String, String> {
+    let version = option_env!("CATHORIZON_PACKAGE_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"));
+    let template = template.replace("%PACKAGE_VERSION%", &escape_html(version));
     let initializer = "let selectedInstallDir = \"%INSTALL_DIR%\";";
     if template.matches(initializer).count() != 1 {
         return Err("Inicializador de destino no HTML ausente ou ambíguo.".into());

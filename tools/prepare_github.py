@@ -44,12 +44,7 @@ def main():
         destination.parent.mkdir(parents=True,exist_ok=True)
         content=source.read_bytes()
         # Relatórios públicos não precisam dos caminhos absolutos do perfil local.
-        if relative.startswith('analysis/') and source.suffix in ('.json','.md'):
-            text=content.decode('utf-8-sig')
-            variants=[(str(ROOT).replace('\\','\\\\'),'${PROJECT_ROOT}'),(str(ROOT),'${PROJECT_ROOT}'),(ROOT.as_posix(),'${PROJECT_ROOT}')]
-            for before,after in variants:
-                text=text.replace(before,after)
-            content=text.encode('utf-8')
+        content=selection.public_report_content(relative,content)
         if source.suffix.lower() in {'.ts','.tsx','.js','.mjs','.json','.md','.ps1','.py','.rs','.toml','.yaml','.yml','.txt'}:
             text=content.decode('utf-8',errors='replace')
             for rule,pattern in [('github-token',r'gh[pousr]_[A-Za-z0-9]{30,}'),('github-fine-grained',r'github_pat_[A-Za-z0-9_]{50,}'),('private-key',r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----'),('aws-access-key',r'(?<![A-Za-z0-9+/])AKIA[A-Z0-9]{16}(?![A-Za-z0-9+/])')]:

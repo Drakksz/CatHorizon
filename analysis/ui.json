@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": {
-    "path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\GambiarraInfinite.exe",
+    "path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\GambiarraInfinite.exe",
     "length": 155397534,
     "sha256": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6",
     "opened_for_reading_only": true

@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "selected_files": 12467,
+  "known_credential_matches": [],
+  "residual_current_home_reports": [],
+  "required_updates_missing": [],
+  "gateway_private_key_scanned_without_disclosure": true,
+  "credential_values_disclosed": false,
+  "profiles_or_runtime_logs_included": false
+}

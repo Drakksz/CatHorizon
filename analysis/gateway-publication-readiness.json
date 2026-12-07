@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-06",
+  "review_completed": true,
+  "status": "static_review_passed_three_P2_resolved_final_artifacts_pending",
+  "static_checks_passed": true,
+  "scope": "Revisão dirigida somente leitura das três correções do finalizador e dos limites do script temporário de limpeza. Somente este relatório foi atualizado. Nenhum finalizador, script de limpeza, comando Git/GitHub, build, exclusão ou cópia para o Desktop foi executado.",
+  "observed_at_utc": "2026-12-06T23:55:04.297491Z",
+  "paths_relative_to_temp_opencode": [
+    "cathorizon_release_012.py",
+    "cathorizon_desktop_delivery.py",
+    "cathorizon_clean_test_backups.py"
+  ],
+  "reviewed_finalizers": [
+    {
+      "path_relative_to_temp_opencode": "cathorizon_release_012.py",
+      "sha256": "98ddb296f9bdd96e99bcdcd4281d458fb43b39fcf06be19d793c702a638dba69",
+      "size": 8490,
+      "syntax_valid_by_ast_read_only": true,
+      "script_executed": false
+    },
+    {
+      "path_relative_to_temp_opencode": "cathorizon_desktop_delivery.py",
+      "sha256": "c3780aa94f18bb88851faa2090536359fa28f30d5145568b67c07e36485f58ab",
+      "size": 1932,
+      "syntax_valid_by_ast_read_only": true,
+      "script_executed": false
+    }
+  ],
+  "release_contract": {
+    "version": "0.1.2",
+    "tag": "v0.1.2",
+    "staging_directory": "dist/release-0.1.2",
+    "desktop_directory": "%USERPROFILE%/Desktop/CatHorizon-0.1.2",
+    "binary_candidate_promotion": "O principal promoverá o candidato final com gateway para o diretório de release após validar o novo build. O script recebe o relatório de build por argumento; não contém SHA-256 de engine ou setup fixo.",
+    "core_artifacts": ["CatHorizon-Payload.zip", "CatHorizon-Setup.exe", "CatHorizon-Source.zip"],
+    "extra_assets": [
+      "CatHorizon-0.1.2.png",
+      "CatHorizon-About.png",
+      "CatHorizon-Marketplace.png",
+      "CatHorizon-Providers.png",
+      "CatHorizon-Gateway.png",
+      "CatHorizon-Installer.png",
+      "SHA256SUMS",
+      "integrity-verification.json",
+      "release.json",
+      "USO.md",
+      "AGENTS.md"
+    ],
+    "core_artifact_count": 3,
+    "extra_asset_count": 11,
+    "total_expected_github_asset_count": 14,
+    "png_count": 6,
+    "gateway_screenshot_explicitly_required": true,
+    "asset_count_basis": "Contagem literal da tupla extra_assets e dos três artefatos no AST; nenhum upload ou arquivo binário foi aberto.",
+    "source_inputs": {
+      "declared_required_input_files": 3012,
+      "calculated_required_input_files": 3012,
+      "web_asset_files": 2878,
+      "counts_agree_when_observed": true,
+      "validation_path": "verify_release.verify chama verify_archive do ZIP de fontes, que chama verify_source_inputs e compara versões, tamanho e hashes com os manifestos internos.",
+      "full_verifier_executed_by_reviewer": false,
+      "manifest_or_asset_hashes_recomputed": false
+    }
+  },
+  "gateway_scope_confirmed_in_finalizer": {
+    "required_reports": [
+      "analysis/final-0.1.2-installation-gateway.json",
+      "analysis/final-0.1.2-app-gateway.json",
+      "analysis/final-0.1.2-contracts-gateway.json",
+      "analysis/final-0.1.2-editor-gateway.json",
+      "analysis/final-0.1.2-gateway.json",
+      "analysis/final-0.1.2-gateway-ui.json"
+    ],
+    "report_presence_note": "Na rodada anterior os seis relatórios finais ainda estavam pendentes. Esta revisão confirmou o código dos vínculos de evidência sem consultar novamente sua disponibilidade ou aguardar arquivos.",
+    "explicit_runtime_check": "app.checks.own_gateway_real_inference_and_separation deve ser verdadeiro.",
+    "source_zip_snapshot_comparisons_include": [
+      "source/packages/core/src/cathorizon-gateway-request.ts",
+      "source/packages/server/src/gambiarra-local-gateway.ts",
+      "source/packages/v5-recovery/integration.json"
+    ],
+    "binary_binding": "O engine do app instalado é comparado ao build recebido e ao Payload. Contracts, editor, gateway e gateway_ui precisam indicar o mesmo engine_sha256. Os dois runs de instalação precisam indicar o SHA-256 exato do setup final; a verificação completa valida o Payload incorporado.",
+    "engine_report_binding_location": "cathorizon_release_012.py:53",
+    "published_metadata_report_paths": [
+      "analysis/version-0.1.2-validation.md",
+      "analysis/final-0.1.2-build-gateway.json",
+      "analysis/final-0.1.2-gateway.json",
+      "analysis/final-0.1.2-app-gateway.json"
+    ],
+    "old_fixed_binary_hash_found": false,
+    "provider_compatibility_report": "analysis/provider-compatibility-0.1.2.json"
+  },
+  "observed_order": [
+    "Promoção dos binários validados, atualização de fontes, manifestos, documentação, relatórios e capturas permanecem com o principal.",
+    "O finalizador pressupõe github/ já preparado e commitado: obtém HEAD e exige git status vazio. Não executa refresh, commit, push nem cria o ZIP de fontes.",
+    "O ZIP de fontes precisa existir antes de finalize. O finalizador compara seus inputs selecionados com github/, registra sourceCommit, calcula três artefatos e escreve release.json e SHA256SUMS.",
+    "Ainda em finalize, o verificador completo de github/tools/verify_release.py valida a release; em seguida o script copia documentos do snapshot e as notas.",
+    "Criação e push da tag v0.1.2, criação do draft com --verify-tag e upload dos 14 assets são passos externos executados pelo principal. publish exige main remoto e tag resolvida iguais a sourceCommit e compara os 14 tamanhos/digests antes de remover draft.",
+    "Após publicar, publish verifica latest, o commit resolvido pela tag e grava github-publication.json somente depois de confirmar esses resultados.",
+    "O script do Desktop exige o relatório de publicação com published verdadeiro e mesmo sourceCommit antes de criar o destino. Copia os arquivos da release, exceto release-notes.md, compara as cópias e verifica os três artefatos contra release.json."
+  ],
+  "release_history_scope": {
+    "history_supplied_by_coordinator": "v0.1.0 permanece a publicação anterior; v5.0.0 draft deve ser preservado e v0.1.1 nunca deve ser criado por esta entrega.",
+    "finalizer_targets_only_v0_1_2": true,
+    "operations_on_v0_1_0_v0_1_1_or_v5_0_0_found": false,
+    "remote_history_requeried_by_reviewer": false
+  },
+  "findings": [
+    {
+      "id": "GATEWAY-PUBLICATION-001",
+      "priority": "P2",
+      "status": "resolved_confirmed_by_targeted_read",
+      "location": "cathorizon_release_012.py:87",
+      "subject": "Referência de evidência do build final corrigida",
+      "previous_evidence": "metadata.reports apontava ao relatório final-0.1.2-build.json da revisão anterior ao gateway.",
+      "resolution": "metadata.reports agora inclui final-0.1.2-build-gateway.json, final-0.1.2-gateway.json e final-0.1.2-app-gateway.json. A referência antiga foi retirada dessa lista.",
+      "checked_without_script_execution": true
+    },
+    {
+      "id": "GATEWAY-PUBLICATION-002",
+      "priority": "P2",
+      "status": "resolved_confirmed_by_targeted_read",
+      "location": "cathorizon_release_012.py:78",
+      "subject": "Hash do setup ligado às duas execuções",
+      "previous_evidence": "Somente installation.runs[0].setup_sha256 era comparado ao setup final.",
+      "resolution": "A asserção usa all para comparar o SHA-256 do setup final a cada run de installation.runs. O contrato continua exigindo exatamente dois runs aprovados com título 0.1.2.",
+      "checked_without_script_execution": true
+    },
+    {
+      "id": "GATEWAY-PUBLICATION-003",
+      "priority": "P2",
+      "status": "resolved_confirmed_by_targeted_read",
+      "location": "cathorizon_release_012.py:122",
+      "subject": "Commit real da tag conferido antes de publicar",
+      "previous_evidence": "A resolução efetiva de commits/v0.1.2 era conferida somente após remover draft.",
+      "resolution": "A linha 122 exige que a tag resolvida seja sourceCommit antes de gh release edit na linha 123. A checagem posterior permanece na linha 127.",
+      "checked_without_github_calls": true
+    }
+  ],
+  "blocking_findings_summary": {
+    "P0": 0,
+    "P1": 0,
+    "unresolved_actual_P2": 0,
+    "resolved_previous_P2": 3,
+    "scope": "Correções e limites dirigidos dos scripts revisados; não é uma declaração de publicação ou validação dos binários finais."
+  },
+  "cleanup_script_read_only_review": {
+    "path_relative_to_temp_opencode": "cathorizon_clean_test_backups.py",
+    "sha256": "b8c42bbbd600a2cdb75620237048175aed4c7dbef105a71f3ad335c7c62166d4",
+    "size": 3358,
+    "syntax_valid_by_ast_read_only": true,
+    "static_scope_checks_passed": true,
+    "scope_checks": [
+      {
+        "check": "root",
+        "passed": true,
+        "evidence": "base é exclusivamente LOCALAPPDATA/Programs. tree verifica ancestrais e toda a árvore por lstat, recusa symlinks/reparse points e arquivos não regulares ou com hardlinks."
+      },
+      {
+        "check": "recorded_names",
+        "passed": true,
+        "evidence": "Os nomes vêm de installer-backup-inventory.json e precisam corresponder integralmente ao padrão .cathorizon-backup-<PID>-<timestamp>-0. O script não descobre candidatos por glob nem percorre caches ou referências externas."
+      },
+      {
+        "check": "selection_and_retention",
+        "passed": true,
+        "evidence": "Somente conditional_cleanup_candidate verdadeiro e preserve_for_rollback falso entram no plano. No inventário estável, são 13 nomes, separados dos dois rollbacks registrados. Backups novos não listados permanecem fora da iteração."
+      }
+    ],
+    "inventory_report": "analysis/installer-backup-inventory.json",
+    "inventory_sha256": "f7d5334c28d732a0554fad0ff42b5470bef3ed261f5011f43aaed0bc411d2ce2",
+    "recorded_candidates_count": 13,
+    "recorded_rollbacks_count": 2,
+    "candidate_and_rollback_sets_disjoint": true,
+    "file_identity_checks_in_code": "SHA-256 do manifesto raiz, identidade CatHorizon/versão, conjunto exato de arquivos, total de bytes e SHA-256 de cada arquivo, incluindo os cinco arquivos conhecidos de suporte. Nova enumeração confere metadados antes de formar o plano; todos os candidatos são validados antes do laço de remoção.",
+    "default_dry_run": true,
+    "execute_flag_required": true,
+    "script_or_dry_run_executed": false,
+    "backup_files_reopened_or_rehashed": false,
+    "files_removed": false,
+    "timing_ownership": "O principal executará somente após a validação da instalação final 0.1.2; esta revisão não altera essa condição."
+  },
+  "limits": [
+    "Esta é uma revisão estática dos hashes indicados dos finalizadores e do script de limpeza; não comprova revisões posteriores desses arquivos.",
+    "Não foram abertos binários, capturas, ZIPs ou logs privados nem executados testes de release, comandos Git ou chamadas GitHub.",
+    "Os 3012 inputs e 2878 assets foram contados pelos metadados atuais; a validação de seus bytes pertence à verificação final após o último build.",
+    "A cópia do Desktop depende da existência do comprovante local emitido após validar os hashes do GitHub. Este revisor não criou nem inspecionou essa cópia."
+  ],
+  "next_step": "Aguardar os hashes finais fornecidos pelo principal para a auditoria dirigida dos artefatos do último build.",
+  "finalizers_edited": false,
+  "git_or_publication_commands_executed": false,
+  "source_archive_created": false,
+  "desktop_copy_created": false,
+  "files_deleted": false
+}

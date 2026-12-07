@@ -12,7 +12,7 @@ uma conclusão obtida apenas pela alteração de nomes no executável.
 ## Alvo confirmado
 
 O caminho informado como `New Folder (6)` não existe neste ambiente. O material
-correspondente está em `C:\Users\Drakksz\Desktop\Nova pasta (6)`:
+correspondente está em `${USER_HOME}\Desktop\Nova pasta (6)`:
 
 - `GambiarraInfinite\GambiarraInfinite.exe`;
 - `GambiarraInfinite\gambiarra.cmd`;

@@ -1,0 +1,35 @@
+{
+  "version": "0.1.2",
+  "success": true,
+  "buildRevision": "20261206-205141-6a5793",
+  "engine": [
+    {
+      "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-205141-6a5793\\cli\\cli-windows-x64\\bin\\cathorizon.exe",
+      "sha256": "2D0D25678CDFD70710DCB9FCA621AE5FB5764BB86B7466AE5639E23174F56CBB",
+      "bytes": 288384512
+    },
+    {
+      "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261206-205141-6a5793\\cli\\cli-windows-x64\\bin\\opencode.exe",
+      "sha256": "2D0D25678CDFD70710DCB9FCA621AE5FB5764BB86B7466AE5639E23174F56CBB",
+      "bytes": 288384512
+    }
+  ],
+  "native": {
+    "path": "dist/native/CatHorizon.exe",
+    "validated_staging_path": "dist/native/CatHorizon.exe",
+    "size": 2047488,
+    "sha256": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39"
+  },
+  "setup": {
+    "path": "dist/release-0.1.2/CatHorizon-Setup.exe",
+    "validated_staging_path": "dist/release-0.1.2-gateway/CatHorizon-Setup.exe",
+    "size": 346997248,
+    "sha256": "cde6f74f16a966446076214b0a5e0173fa13d2a924586e3ac76537daabb1cf54"
+  },
+  "payload": {
+    "path": "dist/release-0.1.2/CatHorizon-Payload.zip",
+    "validated_staging_path": "dist/release-0.1.2-gateway/CatHorizon-Payload.zip",
+    "size": 345202383,
+    "sha256": "00aaff9bff68d99cc99ea39e66b884a306386cd810fb35060af7407e58feb999"
+  }
+}

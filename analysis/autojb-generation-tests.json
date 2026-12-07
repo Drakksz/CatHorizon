@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "runs": [
+    {
+      "phase": "local",
+      "exit_code": 0,
+      "pass": 13,
+      "fail": 0,
+      "external_operations_attempted": 0
+    },
+    {
+      "phase": "hooks",
+      "exit_code": 0,
+      "pass": 25,
+      "fail": 0,
+      "external_operations_attempted": 0
+    },
+    {
+      "phase": "reload",
+      "exit_code": 0,
+      "pass": 1,
+      "fail": 0,
+      "external_operations_attempted": 0
+    }
+  ],
+  "logs": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-generation-kv9ul3b5",
+  "model_calls": false,
+  "sources": {
+    "source\\packages\\core\\src\\larpcode-abliterated.ts": "b68f7f683ea989233f2013542dfa1c07efad652b11f50303af6270a2ad5aa8a8",
+    "source\\packages\\core\\src\\gambiarra-jb-store.ts": "fcadeef4f7f921b2f7357870d5cc5ac7d04801752c57d1bbae23d379da49356b",
+    "source\\packages\\core\\src\\plugin\\larpcode-auto-agents.ts": "b1c84b9164f89baa28a3927ef5f16609d093ac64222bb1bf2a2f958ee73b9e7c"
+  }
+}

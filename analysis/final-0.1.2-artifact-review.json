@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "product_version": "0.1.2",
+  "success": true,
+  "real_status": "artifact_integrity_review_passed",
+  "started_at_utc": "2026-12-06T23:30:55.462109+00:00",
+  "finished_at_utc": "2026-12-06T23:30:59.380645+00:00",
+  "elapsed_seconds": 3.92,
+  "scope": {
+    "read_only_artifact_audit": true,
+    "product_or_network_source_modified": false,
+    "installer_or_host_executed": false,
+    "cargo_or_test_install_executed": false,
+    "model_or_remote_calls": 0,
+    "only_project_output_written": "analysis/final-0.1.2-artifact-review.json"
+  },
+  "artifacts": {
+    "setup": {
+      "path": "dist/release-0.1.2/CatHorizon-Setup.exe",
+      "size_bytes": 346986496,
+      "sha256_before": "599edadcf275b7e0779957ee04a9cc9f4d8471a574f438d0efb3441be2690a56",
+      "sha256_after": "599edadcf275b7e0779957ee04a9cc9f4d8471a574f438d0efb3441be2690a56",
+      "expected_sha256": "599edadcf275b7e0779957ee04a9cc9f4d8471a574f438d0efb3441be2690a56",
+      "hash_and_size_unchanged": true
+    },
+    "payload": {
+      "path": "dist/release-0.1.2/CatHorizon-Payload.zip",
+      "size_bytes": 345191544,
+      "sha256_before": "138c38fbabd5e94710b5f9cbd9a281826b11acd40dda917552aa62004daaac2b",
+      "sha256_after": "138c38fbabd5e94710b5f9cbd9a281826b11acd40dda917552aa62004daaac2b",
+      "expected_sha256": "138c38fbabd5e94710b5f9cbd9a281826b11acd40dda917552aa62004daaac2b",
+      "hash_and_size_unchanged": true
+    },
+    "source_engine": {
+      "path": "source/.cathorizon-build/20261206-202157-536d38/cli/cli-windows-x64/bin/opencode.exe",
+      "size_bytes": 288350720,
+      "sha256_before": "4578aa9d13b59e857a878a4f3f22af4d536c0949a8f2cecc96448d6aac8518b2",
+      "sha256_after": "4578aa9d13b59e857a878a4f3f22af4d536c0949a8f2cecc96448d6aac8518b2",
+      "expected_sha256": "4578aa9d13b59e857a878a4f3f22af4d536c0949a8f2cecc96448d6aac8518b2",
+      "hash_and_size_unchanged": true
+    },
+    "source_host": {
+      "path": "dist/native/CatHorizon.exe",
+      "size_bytes": 2047488,
+      "sha256_before": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+      "sha256_after": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+      "expected_sha256": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+      "hash_and_size_unchanged": true
+    },
+    "package_host": {
+      "path": "dist/release-0.1.2/package/CatHorizon.exe",
+      "size_bytes": 2047488,
+      "sha256_before": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+      "sha256_after": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+      "expected_sha256": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+      "hash_and_size_unchanged": true
+    },
+    "network_source": {
+      "path": "native/installer/src/windows/network.ps1",
+      "size_bytes": 21769,
+      "sha256_before": "980beb784580407cd95713d1a6db8b040e89984cb27e922855c1c5743f9340ca",
+      "sha256_after": "980beb784580407cd95713d1a6db8b040e89984cb27e922855c1c5743f9340ca",
+      "expected_sha256": "980beb784580407cd95713d1a6db8b040e89984cb27e922855c1c5743f9340ca",
+      "hash_and_size_unchanged": true
+    }
+  },
+  "pe_metadata": {
+    "method": "Leitura de FileVersionInfo via .NET; nenhum execut\u00e1vel auditado foi iniciado.",
+    "results": [
+      {
+        "path": "dist/release-0.1.2/CatHorizon-Setup.exe",
+        "FileVersion": "0.1.2",
+        "ProductVersion": "0.1.2",
+        "NumericFileVersion": "0.1.2.0",
+        "NumericProductVersion": "0.1.2.0"
+      },
+      {
+        "path": "dist/release-0.1.2/package/CatHorizon.exe",
+        "FileVersion": "0.1.2.0",
+        "ProductVersion": "0.1.2",
+        "NumericFileVersion": "0.1.2.0",
+        "NumericProductVersion": "0.1.2.0"
+      }
+    ]
+  },
+  "payload_manifest": {
+    "path": "dist/release-0.1.2/package/package-manifest.json",
+    "sha256": "e5dae203274d52057e00111e5cc92cf5274a6b2760f10c2c4950ee18454f1f63",
+    "files": 38,
+    "version": "0.1.2",
+    "matches_payload_manifest_exactly": true,
+    "all_38_payload_file_hashes_and_sizes_verified": true,
+    "engine_manifest_matches_extracted_package": true,
+    "engine_manifest_consistent_with_outer_manifest": true,
+    "archive_verifier_calls": 1,
+    "verification": {
+      "archive": "CatHorizon-Payload.zip",
+      "files": 38,
+      "expanded_size": 535979482,
+      "inventory_verified": true,
+      "version": "0.1.2",
+      "engine_sha256": "4578aa9d13b59e857a878a4f3f22af4d536c0949a8f2cecc96448d6aac8518b2",
+      "engine_manifest_verified": true
+    }
+  },
+  "embedding": {
+    "verifier": "tools/verify_release.py:verify_embedded_payload",
+    "calls": 1,
+    "payload_size": 345191544,
+    "payload_sha256": "138c38fbabd5e94710b5f9cbd9a281826b11acd40dda917552aa62004daaac2b",
+    "setup_file_offset": 1042880,
+    "exact_bytes_embedded": true
+  },
+  "network_source_parity": {
+    "source_path": "native/installer/src/windows/network.ps1",
+    "source_sha256": "980beb784580407cd95713d1a6db8b040e89984cb27e922855c1c5743f9340ca",
+    "payload_path": "network/start-warp.ps1",
+    "packaged_sha256": "cd86767d38f1623e40c2afbc10ec2d561da031a2e7538fdb1c1b81c977f578f3",
+    "packaged_size_bytes": 21772,
+    "exact_packaged_bytes_match_unpacked_release": true,
+    "bytes_match_source_after_utf8_bom_removal": true,
+    "packaging_transformation": "O empacotador acrescenta somente BOM UTF-8 para preservar a leitura no Windows PowerShell 5.1; o restante dos bytes coincide exatamente.",
+    "prior_offline_network_suite": {
+      "report": "analysis/version-0.1.2-network.json",
+      "passed": 58,
+      "failed": 0,
+      "rerun_this_phase": false
+    }
+  },
+  "source_integrity": {
+    "native_sources_unchanged_since_version_only_build": true,
+    "native_sources_checked": 26,
+    "native_source_sha256": {
+      "native/desktop/build.rs": "a0380899422f2348f8f63b8f09e3d1eccc5a63930e0b070678ad1e23b5477dc7",
+      "native/installer/build.rs": "612d8ca59083969facaef698ff3102473d75be65d67e7c7fe0af6082246e8c99",
+      "native/installer/src/lib.rs": "7935d6d584fd1a611fc8654f3edf4e144db649c063283c21a505ae3b6e802826",
+      "native/installer/src/main.rs": "2a4fb07eea1e09674b344dac798557541b58aea65a1dfb99b0871a265195e151",
+      "native/installer/src/package.rs": "09cc51bcc9af868e2b7c67d46d26de78572089e6c2deb375214951e14045072c",
+      "native/installer/src/protocol.rs": "e719e580618ae99696cc6e36d86fef1ff5ce2bca6cd8ea5ec20ee927f6aca25c",
+      "native/installer/ui/index.html": "7690b7b779fed5f52e263a15dde371b5ef1810a132410b36974c2f3529c45240",
+      "native/installer/ui/window-icon.rgba": "5aa60cfb6ca5ad2a6552dd30c568785294be600f059d7bd1e620d06f0978b5e9",
+      "native/installer/src/tests/mod.rs": "26d47dbca28a7c744f31f4c1717b595f4eab2cfd40b920cf25ff33c1fac15a7d",
+      "native/installer/src/windows/gui.rs": "648a6dfd52e9be45a1792fcc28f21adbbc0d4a9bb3f87eeeb4637aa7e18828da",
+      "native/installer/src/windows/mod.rs": "00b97d6a7094a52b90a400c1de82ea30be37d77d1c3d546f9212ac83bb824131",
+      "native/desktop/src/bridge.js": "c9f5db80a0bbac21662d50186f756967371dbd5386d985494836d87182d417bc",
+      "native/desktop/src/desktop.rs": "22d2d677800cdd514dff69efbea8a668ef8596eb2aaab0da13ee1d60c49a0f16",
+      "native/desktop/src/file_dialog.rs": "f829a157ed25ae9f40b86c077533b86ade27df741f515c6d63088aa1a7755bdf",
+      "native/desktop/src/ipc.rs": "cf3cfd694200535c32d37a632c0fbe836386fe304366c9e3ff6dd51099419195",
+      "native/desktop/src/lib.rs": "6776965033e8aecbc5b83d7ac5f7876cdd2b3b81c9bf866c9531f268cbb641d7",
+      "native/desktop/src/main.rs": "b9be66d8600a388dcce01870d2d1075f38fddeb5fd7035c09ec56a9d70300885",
+      "native/desktop/src/manifest.rs": "4b0c3364122f3961171a924e2301f83d9a32787782790c0f255367ef709bc783",
+      "native/desktop/src/network.rs": "fd0e6b0c87e8cae859b84e55b97fe5858f185949c0aaf461de1c8a9ee2a507df",
+      "native/desktop/src/paths.rs": "04fc661824e6f606182389274e5f6aec14803b40273847a625cbe4ae02545391",
+      "native/desktop/src/platform.rs": "5649d7e154fdddc2587eb3fad49d511b669c36b1a4f3780001141d96bc18f9c4",
+      "native/desktop/src/sidecar.rs": "f06d32afd9df44123c913f9b43fb20dfea8aede889014bc4cedc08485ffa508b",
+      "native/desktop/tests/bridge.cjs": "19fa885a1e0bfb6fa2a99768bfeb806ef3112c63f9a448044ce58ac2514643f9",
+      "native/desktop/tests/contracts.rs": "727187b1535c232975d57175bad8e34dd764c0c0584b3aa6e561d9ef19c3cdb7",
+      "native/desktop/ui/splash.html": "3bed2317300543e27408f27cde30a67eaaaa008f63aa68a85e611eb8f373dc81",
+      "native/desktop/ui/window-icon.rgba": "5aa60cfb6ca5ad2a6552dd30c568785294be600f059d7bd1e620d06f0978b5e9"
+    },
+    "native_package_versions": {
+      "native/desktop/Cargo.toml": {
+        "package": "cathorizon-desktop",
+        "version": "0.1.2",
+        "sha256": "b37029409333a769b0009bf26f5789472f1c5d68883d29bc5ff5cd2855541473"
+      },
+      "native/desktop/Cargo.lock": {
+        "package": "cathorizon-desktop",
+        "version": "0.1.2",
+        "sha256": "af40f6f2bced8c7c8b40ce1b60439a341031fd9dcd84eb1d357b1e753938651a"
+      },
+      "native/installer/Cargo.toml": {
+        "package": "cathorizon-installer",
+        "version": "0.1.2",
+        "sha256": "bcbca6ab415eac4a734f7124d479df7d5ce04154601d36312859f2ba5d9263c4"
+      },
+      "native/installer/Cargo.lock": {
+        "package": "cathorizon-installer",
+        "version": "0.1.2",
+        "sha256": "7e68059aeb3e312a771771197a87814d015d20458a2abb808715b867f59cd26c"
+      }
+    },
+    "source_version": "0.1.2",
+    "tools_verify_release_sha256": "92c60231d8cfbc493fca813320dc07f46a34121c662092b13fe94b961f88dc5c",
+    "tools_package_release_sha256": "5793145adce6d9aff4ddf577963ca583b6be94a96c77282b47d848229ab06b41"
+  },
+  "sanitization": {
+    "paths_are_project_relative": true,
+    "credentials_or_private_profile_contents_included": false
+  },
+  "limits": [
+    "Esta auditoria confirma identidade, invent\u00e1rios, metadados PE e bytes incorporados; n\u00e3o executa setup, host ou motor.",
+    "Instala\u00e7\u00e3o, reinstala\u00e7\u00e3o e UI isolada est\u00e3o sob valida\u00e7\u00e3o do coordenador. Os resultados n\u00e3o s\u00e3o presumidos aqui.",
+    "A reabertura real do WARP no aplicativo instalado 0.1.2 n\u00e3o foi executada por esta auditoria; os 58 casos anteriores s\u00e3o mocks identificados.",
+    "A identidade dos fontes nativos foi comparada com o snapshot anterior. A proced\u00eancia completa do motor desde os fontes n\u00e3o \u00e9 demonstrada somente pelo hash do execut\u00e1vel.",
+    "O arquivo de fontes e outros diret\u00f3rios de release n\u00e3o foram verificados; uma \u00fanica passagem validou o payload com 38 arquivos e uma \u00fanica chamada validou o embedding."
+  ]
+}

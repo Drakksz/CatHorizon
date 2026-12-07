@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "product_version": "0.1.2",
+  "status": "compiled_available_chat_catalog_preservation_confirmed",
+  "success": true,
+  "success_scope": "Presença e disponibilidade de catálogo no motor instalado observado, sem afirmar inferência de todos os modelos.",
+  "requested_infinite_scope": {
+    "predefined_providers_only": true,
+    "excluded_private_provider_ids": ["xingchi", "freegg", "agentrouter", "agentrouter-gemini"],
+    "new_custom_provider_automatically_opted_in": false,
+    "zero_price_implies_infinite": false,
+    "catalog_presence_implies_infinite": false,
+    "policy_review": "analysis/infinite-provider-scope-review.json",
+    "snapshot_note": "Os modelos e a política de gateway abaixo descrevem a evidência capturada antes de uma eventual política positiva adicional. Preservação no chat e elegibilidade a rotinas Infinite são decisões distintas. Esta revisão não modifica a implementação."
+  },
+  "reviewed_at_utc": "2026-12-06T23:59:48.365182+00:00",
+  "engine_sha256": "2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb",
+  "scope": {
+    "product_helpers_or_tests_modified": false,
+    "private_configuration_or_profile_contents_read": false,
+    "model_or_remote_calls_this_review": 0,
+    "server_or_installer_executed": false,
+    "source_rescan_performed": false,
+    "git_comparison": "Somente o registro packages/core/src/plugin/provider.ts foi comparado com HEAD da árvore source.",
+    "publication_or_desktop_delivery_performed": false,
+    "only_project_output_written": "analysis/final-provider-preservation.json"
+  },
+  "evidence": {
+    "path": "analysis/final-0.1.2-app-gateway/result.json",
+    "sha256": "165ce3171bb8cecd825c5d2af934d75817a0e8c5b44393c3c1d52f6adf3f6dc8",
+    "field": "opencode_model_observation.models",
+    "observation_http_status": 200,
+    "installed_engine_sha256_matches_final": true,
+    "source_report_unchanged_between_reads": true,
+    "source_run_status": "failed",
+    "source_run_error": "Timeout 30000ms exceeded while waiting for event \"response\"",
+    "source_run_error_scope": "O harness não observou a resposta POST de AutoJB esperada. A causa de race foi informada pelo coordenador; não foi investigada novamente nesta revisão.",
+    "catalog_observation_completed_before_harness_failure": true,
+    "failed_full_run_declared_passed_by_this_review": false,
+    "private_traceback_or_profile_fields_copied": false,
+    "catalog_capture_location": "tools/check_installed_app.py:174",
+    "catalog_capture": "GET /api/model com a localização de configuração da instância; o harness grava somente providerID e id de cada modelo.",
+    "catalog_handler_location": "source/packages/server/src/handlers/model.ts:14",
+    "availability_location": "source/packages/core/src/model.ts:251",
+    "modality_selection_location": "source/packages/core/src/model.ts:291",
+    "availability_meaning": "O handler usa Model.available; sem types explícitos, retorna os modelos chat habilitados e disponíveis naquela localização. Isso confirma modelos selecionáveis no catálogo observado, sem provar autenticação ou resposta remota para cada um."
+  },
+  "summary": {
+    "observed_provider_count": 14,
+    "observed_available_chat_model_count": 67,
+    "unique_provider_model_pairs": 67,
+    "duplicate_pairs": 0,
+    "preserved_in_chat": true,
+    "available_at_observation": true,
+    "all_observed_models_remotely_tested": false,
+    "excluded_only_from_own_gateway_by_provider_id": {
+      "provider_count": 4,
+      "model_count": 11,
+      "provider_ids": ["xingchi", "freegg", "agentrouter", "agentrouter-gemini"],
+      "removed_from_chat": false
+    },
+    "own_gateway_candidates_before_endpoint_filter": {
+      "provider_count": 10,
+      "model_count": 56,
+      "actual_gateway_inventory_captured_by_this_review": false,
+      "condition": "Além de ser chat disponível, cada modelo precisa passar a política de endpoint efetivo, resolução e hooks. Os 56 são candidatos pelo ID do provedor, não uma contagem observada no endpoint próprio do gateway."
+    }
+  },
+  "provider_inventory": [
+    {
+      "providerID": "opencode",
+      "label": "OpenCode",
+      "model_count": 12,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": true,
+      "model_ids": [
+        "subq-savant-1.4-free",
+        "tinsel-alpha-free",
+        "seaglass-alpha-free",
+        "tidepool-alpha-free",
+        "hy4-flash-free",
+        "iceman-free",
+        "flint-40b-free",
+        "deepseek-v4.1-flash-free",
+        "nemotron-3.5-super-vl-free",
+        "mimo-v2.6-flash-free",
+        "nemotron-3.5-lightning-free",
+        "big-pickle"
+      ]
+    },
+    {
+      "providerID": "ovhcloud",
+      "label": "OVHcloud",
+      "model_count": 18,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": true,
+      "model_ids": [
+        "DeepSeek-V4.1-Flash-1017",
+        "Qwen3.5-397B-A17B",
+        "Qwen3.8-27B",
+        "Qwen3.6-27B",
+        "qwen3.6-35b-a3b",
+        "Qwen2.5-VL-72B-Instruct",
+        "qwen3-vl-30b-a3b",
+        "Meta-Llama-3_3-70B-Instruct",
+        "gpt-oss-120b",
+        "gpt-oss-20b",
+        "gemma-4-26b-a4b",
+        "nemotron3-omni-30b",
+        "nemotron3-nano-30b",
+        "Mistral-Small-3.2-24B-Instruct-2506",
+        "Qwen3.5-9B",
+        "laguna-xs-2.1",
+        "Olala-v1.0-mini-7A1B",
+        "Olala-v1.0-summarise"
+      ]
+    },
+    {
+      "providerID": "beaverai",
+      "label": "BeaverAI",
+      "model_count": 10,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": true,
+      "model_ids": [
+        "blue/DeepSeek-V4.1-Flash",
+        "Cgg507/cydonia-24b",
+        "Cgg507/inkling-2-mini-uncensored",
+        "Cgg507/ornith-1.5-35b-a3b-reap20-v3",
+        "Davizig10jojo/mradermacher/S5-nano-uncensored-GGUF:IQ4_XS",
+        "MaoTiger/orion-26b-a4b-v1.1",
+        "Maya Eary/koboldcpp/G4-MeroMero-26B-A4B-it-uncensored-heretic",
+        "Meus Artis/koboldcpp/Gemma-4-E4B-it-Ultra-Uncensored-Heretic",
+        "Mimi/koboldcpp/TheDrummer_Rocinante-XL-16B-v1-Q6_K_L",
+        "Shizukani/koboldcpp/debug-gemma-4-E2B-Queen-it-qat-q4_0-unquantized.i1-Q4_K_M"
+      ]
+    },
+    {
+      "providerID": "kilo-free",
+      "label": "Kilo Free",
+      "model_count": 9,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": true,
+      "model_ids": [
+        "nvidia/nemotron-3.5-lightning:free",
+        "kilo-auto/free",
+        "baidu/ernie-5.5-flash-preview:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "recursive/flint-v1.0:free",
+        "particle-ai/particle-1:free",
+        "liquid/lfm-3-1.7b:free"
+      ]
+    },
+    {
+      "providerID": "vireonix",
+      "label": "Vireonix",
+      "model_count": 1,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": true,
+      "model_ids": ["vireonix-default"]
+    },
+    {
+      "providerID": "jarvisclaw",
+      "label": "JarvisClaw",
+      "model_count": 1,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": true,
+      "model_ids": ["auto/free"]
+    },
+    {
+      "providerID": "apisfreellm",
+      "label": "APIsFreeLLM",
+      "model_count": 1,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": true,
+      "model_ids": ["free-ai"]
+    },
+    {
+      "providerID": "miklium",
+      "label": "Miklium",
+      "model_count": 1,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": true,
+      "model_ids": ["miklium-lm-nano"]
+    },
+    {
+      "providerID": "ollama",
+      "label": "Ollama",
+      "model_count": 2,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": true,
+      "model_ids": ["llama3.1:latest", "qwen3.5:9b"],
+      "availability_limit": "A presença de modelos locais não comprova que o serviço Ollama estará acessível em outra máquina ou execução."
+    },
+    {
+      "providerID": "pollinations",
+      "label": "Pollinations",
+      "model_count": 1,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": true,
+      "model_ids": ["openai-fast"]
+    },
+    {
+      "providerID": "xingchi",
+      "label": "Xingchi",
+      "model_count": 1,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": false,
+      "gateway_exclusion_does_not_remove_chat_provider": true,
+      "model_ids": ["gpt-6.1-sol"]
+    },
+    {
+      "providerID": "freegg",
+      "label": "FreeGG",
+      "model_count": 1,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": false,
+      "gateway_exclusion_does_not_remove_chat_provider": true,
+      "model_ids": ["gpt-6.1-sol"]
+    },
+    {
+      "providerID": "agentrouter",
+      "label": "AgentRouter",
+      "model_count": 7,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": false,
+      "gateway_exclusion_does_not_remove_chat_provider": true,
+      "model_ids": [
+        "glm-5.3",
+        "claude-opus-5",
+        "gpt-5.6-sol",
+        "claude-opus-4-8",
+        "deepseek-v4-flash",
+        "gpt-6.2-sol",
+        "deepseek-v4.1-flash"
+      ],
+      "availability_limit": "Modelos presentes no catálogo podem continuar recebendo recusas upstream; a evidência anterior de GPT/DeepSeek 400 content-blocked permanece válida e não foi repetida."
+    },
+    {
+      "providerID": "agentrouter-gemini",
+      "label": "AgentRouter Gemini",
+      "model_count": 2,
+      "preserved_in_chat": true,
+      "observed_available": true,
+      "modality": "chat",
+      "gateway_eligible_by_provider_id": false,
+      "gateway_exclusion_does_not_remove_chat_provider": true,
+      "model_ids": ["gemini-4-carbon", "gemini-4-neon"]
+    }
+  ],
+  "modality_groups": {
+    "observed_available_chat_text": {
+      "model_count": 67,
+      "provider_count": 14,
+      "model_type": "chat",
+      "classification_basis": "A API sem query types retorna Model.available de chat; o snapshot do harness conserva somente IDs."
+    },
+    "text_candidates_for_own_gateway": {
+      "model_count_before_endpoint_checks": 56,
+      "provider_count_before_endpoint_checks": 10,
+      "provider_ids": ["opencode", "ovhcloud", "beaverai", "kilo-free", "vireonix", "jarvisclaw", "apisfreellm", "miklium", "ollama", "pollinations"],
+      "eligible_only_if_available_and_effective_route_allowed": true,
+      "guaranteed_working_remote_models": false
+    },
+    "image_audio_video_embedding_and_decision": {
+      "counts_from_this_snapshot": null,
+      "removal_inferred": false,
+      "limit": "Modelos que geram outras modalidades ficam fora da consulta padrão de chat e do gateway de texto. A observação não registra capabilities; suporte de entrada de imagem ou áudio não foi contado pelo nome do modelo."
+    }
+  },
+  "gateway_filter_scope": {
+    "location": "source/packages/server/src/gambiarra-local-gateway.ts:91",
+    "catalog_location": "source/packages/server/src/gambiarra-local-gateway.ts:554",
+    "generation_selection_location": "source/packages/server/src/gambiarra-local-gateway.ts:589",
+    "policy": "Parte de todos os modelos chat disponíveis e aplica exclusões por ID e endpoint; não contém uma allowlist exclusiva de BeaverAI, OVH, Kilo ou outro provedor.",
+    "excluded_provider_ids": ["xingchi", "freegg", "agentrouter", "agentrouter-gemini"],
+    "reserved_self_provider_id": "cathorizon-local",
+    "excluded_endpoints": "A própria porta do gateway e a porta 8787 em aliases loopback, além de URLs inválidas ou protocolos diferentes de HTTP/HTTPS.",
+    "effect_on_chat_registry": "Nenhum: o filtro não remove providers, modelos ou credenciais do catálogo principal. A seleção no gateway é local ao seu bridge.",
+    "additional_checks": "A rota resolvida e as URLs após hooks passam pela mesma política antes do envio.",
+    "effective_private_endpoint_values_read": false,
+    "actual_gateway_catalog_observed_in_this_review": false
+  },
+  "builtin_registry_comparison": {
+    "path": "source/packages/core/src/plugin/provider.ts",
+    "source_git_head": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+    "baseline": "HEAD:packages/core/src/plugin/provider.ts na árvore source; não representa uma captura do catálogo de uma instalação anterior.",
+    "comparison_method": "git diff --unified=0 e comparação dos membros de ProviderPlugins com git show HEAD do mesmo arquivo, sem execução dos módulos.",
+    "diff_exit_code": 0,
+    "baseline_registered_plugins": 30,
+    "current_registered_plugins": 34,
+    "removed_registered_plugins": [],
+    "removed_diff_lines": 0,
+    "added_diff_lines": 8,
+    "added_registered_plugins": ["BeaverAIPlugin", "KeylessProvidersPlugin", "PollinationsPlugin", "PuterPlugin"],
+    "preserved_examples": ["OllamaPlugin", "OpencodePlugin", "KiloPlugin", "OpenRouterPlugin", "OpenAIPlugin", "LMStudioPlugin", "VLLMPlugin", "ClaudeAgentPlugin"],
+    "current_core_registry_includes_provider_plugins": "source/packages/core/src/plugin/internal.ts:269",
+    "all_registered_providers_claimed_active": false,
+    "availability_limit": "Registro preservado não significa que toda integração esteja conectada. Credenciais, descoberta e serviço local continuam determinando Model.available. Somente os 14 provedores observados foram marcados como disponíveis no catálogo desta instância."
+  },
+  "source_evidence_sha256": {
+    "analysis/final-0.1.2-app-gateway/result.json": "165ce3171bb8cecd825c5d2af934d75817a0e8c5b44393c3c1d52f6adf3f6dc8",
+    "source/packages/server/src/gambiarra-local-gateway.ts": "03001bd3b3fd9eec8bc10d8efdc09a9f692d0deea202fd1f5d93a88046117d5e",
+    "source/packages/server/src/handlers/model.ts": "cc6c8a5d2df1eb6d5edac28dc84311f26c5de0236ce0ae93f46c30752bdcd68e",
+    "source/packages/core/src/model.ts": "1713738d8fc545e261e0524a60f5574d838887a17e1467419985d6577da2fd5b",
+    "source/packages/core/src/plugin/provider.ts": "9ee33bcb1d3b59c6e1d7ab280ebcd79ff25c4ed36a0121756a21386443b34f5e",
+    "source/packages/core/src/plugin/internal.ts": "57b380c6b9992f030d3de533c370906d561b33cca457706871473e02a1ac45dc",
+    "tools/check_installed_app.py": "c0c08718f07a7cbb6145c40c20bf1daa52aeea9e0876e639918eac74f2601fc1"
+  },
+  "limits": [
+    "Nenhuma inferência nova foi solicitada; a preservação do catálogo não garante sucesso remoto de 67 modelos.",
+    "Os três CHATs reais anteriores do motor final estão em analysis/final-0.1.2-chat-gateway.json; eles não validam todos os demais provedores.",
+    "O harness de aplicativo completo falhou depois da captura do catálogo. Esta revisão não declara instalação, AutoJB ou GUI integralmente aprovados por esse resultado.",
+    "A disponibilidade é uma observação da instância e do momento capturados; provedores sem modelos disponíveis ou sem conexão podem continuar registrados sem aparecer nessa lista.",
+    "A investigação não altera o produto, não inicia serviços, não repete testes de sessão e não publica no GitHub ou copia a entrega ao desktop. A finalização da entrega permanece com o coordenador."
+  ],
+  "sanitization": {
+    "paths_are_project_relative": true,
+    "private_configuration_contents_included": false,
+    "credentials_or_private_response_contents_included": false,
+    "copied_model_fields": ["providerID", "id"]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "target_version": "0.1.2",
+  "status": "passed",
+  "success": true,
+  "scope": "Revisão visual dirigida dos quatro PNGs existentes solicitados, sem navegação ou novas capturas.",
+  "method": "Leitura direta dos quatro arquivos reais com functions.read em um lote. Identidade dos PNGs registrada por SHA-256.",
+  "findings": [],
+  "summary": {
+    "images_inspected": 4,
+    "p1_count": 0,
+    "p2_count": 0,
+    "installer_heading": "Instalar.",
+    "installer_title": "CatHorizon 0.1.2",
+    "cat_brand_visible": true,
+    "gateway_separate_controls_legible": true,
+    "actual_key_visible_in_gateway_image": false,
+    "both_provider_editors_legible_in_visible_area": true
+  },
+  "images": [
+    {
+      "path": "analysis/release-0.1.2-installation/01-install/before-install.png",
+      "sha256": "cada62720553858a1fad1175ad20b29d3e896f32cd58aebfa0275563ae29f5c7",
+      "width": 880,
+      "height": 610,
+      "observations": [
+        "Cabeçalho Instalar. inteiro e legível, sem símbolos da animação intermediária.",
+        "Barra da janela CatHorizon 0.1.2, ícone de gato e marca de gato no painel esquerdo visíveis.",
+        "Conexão otimizada, Atalhos no Windows, Comando no Terminal, Pasta de instalação, Alterar, Cancelar e Instalar estão legíveis."
+      ]
+    },
+    {
+      "path": "analysis/release-0.1.2-gateway-ui/gateway-after.png",
+      "sha256": "a029cc9a4311746ea2124e06a03b5dd00b1d5d073364e0d6507bb733b72e731d",
+      "width": 712,
+      "height": 633,
+      "observations": [
+        "Ativar servidor de APIs, Endereço local, Chave própria do servidor, Modelo padrão do servidor, Salvar chave e modelo e Porta local estão legíveis.",
+        "O texto distingue o servidor padrão em 4199 do proxy privado em 8787 e informa que a escolha de modelo não altera o chat.",
+        "Endereço e porta locais coincidem no frame; o seletor identifica gateway-b do provedor cathorizon-fixture.",
+        "A área do valor da chave está coberta pela máscara da captura. Nenhum valor de chave está legível; Copiar chave salva permanece visível."
+      ],
+      "key_value_visible": false,
+      "password_input_type_proven_by_image": false
+    },
+    {
+      "path": "analysis/release-0.1.2-editor/xingchi-editor.png",
+      "sha256": "8737ac9b7089785bf14157f1c710a979fec212bdf7d82f3317855135997b4503",
+      "width": 1280,
+      "height": 800,
+      "observations": [
+        "Editar Custom Provider, fechamento, Cancelar e Salvar Provider estão visíveis e legíveis.",
+        "Contexto, saída máxima, Ferramentas, Imagens, Remover modelo, ID, nome e protocolo identificam as opções exibidas.",
+        "editor-added, Edited xingchi 1 e OpenAI Responses (/responses) estão legíveis.",
+        "A versão v0.1.2+local e a marca CatHorizon com gato aparecem no aplicativo."
+      ]
+    },
+    {
+      "path": "analysis/release-0.1.2-editor/agentrouter-editor.png",
+      "sha256": "5d1cf60ad6507b314ecf82f57571a5b5e369bce719309ea1b31ca90d84a7cbca",
+      "width": 1280,
+      "height": 800,
+      "observations": [
+        "Editar Custom Provider, fechamento, Cancelar e Salvar Provider estão visíveis e legíveis.",
+        "editor-added, Edited agentrouter 1 e OpenAI Chat compatível identificam o modelo e o protocolo.",
+        "Os labels de contexto, saída máxima, ferramentas e imagens estão legíveis na região mostrada.",
+        "A versão v0.1.2+local e a marca CatHorizon com gato aparecem no aplicativo."
+      ]
+    }
+  ],
+  "preservation": {
+    "product_code_or_helpers_edited": false,
+    "existing_reports_or_images_edited": false,
+    "new_ui_actions_or_captures": false,
+    "engine_or_harness_started": false,
+    "tests_run": false,
+    "model_calls": 0,
+    "only_file_authored": "analysis/release-0.1.2-visual-review.json"
+  },
+  "limits": [
+    "A aprovação cobre o conteúdo visível dos quatro frames. Os editores estão rolados na região dos modelos; campos superiores não aparecem. A largura dos seletores limita o sufixo longo do endpoint, mantendo o nome do protocolo identificável.",
+    "A máscara do PNG não comprova type=password, autenticação, persistência ou funcionamento de chaves. Os contratos de runtime existentes não foram reexecutados nesta revisão."
+  ]
+}

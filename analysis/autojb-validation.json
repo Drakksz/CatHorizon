@@ -4,7 +4,7 @@
   "finished": "2026-12-06T16:13:27.679107+00:00",
   "source_root": "${PROJECT_ROOT}\\source",
   "bun": {
-    "path": "C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+    "path": "${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
     "version": "1.4.4",
     "sha256": "cb1d8e6564e655e49d30cead359750a1cbbd12f42651caa4b62244d7bd93c244"
   },
@@ -35,12 +35,12 @@
     "followup_reports": ["analysis/v5-autojb-validation.md", "analysis/v5-autojb-validation.json"],
     "remote_jailbreak_efficacy_evaluated": false
   },
-  "temp_root": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd",
+  "temp_root": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd",
   "runs": [
     {
       "name": "existing-profiles",
       "command_argv": [
-        "C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+        "${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
         "test",
         "--no-env-file",
         "--no-install",
@@ -49,9 +49,9 @@
         "${PROJECT_ROOT}\\tools\\autojb-validation\\offline-preload.ts",
         "./test/larpcode-abliterated.test.ts"
       ],
-      "command_powershell": "& 'C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe' 'test' '--no-env-file' '--no-install' '--timeout=30000' '--preload' '${PROJECT_ROOT}\\tools\\autojb-validation\\offline-preload.ts' './test/larpcode-abliterated.test.ts'",
+      "command_powershell": "& '${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe' 'test' '--no-env-file' '--no-install' '--timeout=30000' '--preload' '${PROJECT_ROOT}\\tools\\autojb-validation\\offline-preload.ts' './test/larpcode-abliterated.test.ts'",
       "cwd": "${PROJECT_ROOT}\\source\\packages\\core",
-      "started_environment_root": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles",
+      "started_environment_root": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles",
       "exit_code": 0,
       "elapsed_seconds": 0.214,
       "summary": {
@@ -108,24 +108,24 @@
       },
       "harness": null,
       "isolated_env": {
-        "HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home",
-        "USERPROFILE": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home",
-        "OPENCODE_TEST_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home",
-        "APPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\AppData\\Roaming",
-        "LOCALAPPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\AppData\\Local",
-        "XDG_CONFIG_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.config",
-        "XDG_DATA_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.local\\share",
-        "XDG_CACHE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.cache",
-        "XDG_STATE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.local\\state",
-        "OPENCODE_CONFIG_DIR": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.config\\opencode",
+        "HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home",
+        "USERPROFILE": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home",
+        "OPENCODE_TEST_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home",
+        "APPDATA": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\AppData\\Roaming",
+        "LOCALAPPDATA": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\AppData\\Local",
+        "XDG_CONFIG_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.config",
+        "XDG_DATA_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.local\\share",
+        "XDG_CACHE_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.cache",
+        "XDG_STATE_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.local\\state",
+        "OPENCODE_CONFIG_DIR": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\home\\.config\\opencode",
         "OPENCODE_DB": ":memory:",
-        "TEMP": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\tmp"
+        "TEMP": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\existing-profiles\\tmp"
       }
     },
     {
       "name": "real-state-and-hooks",
       "command_argv": [
-        "C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+        "${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
         "test",
         "--no-env-file",
         "--no-install",
@@ -134,9 +134,9 @@
         "${PROJECT_ROOT}\\tools\\autojb-validation\\offline-preload.ts",
         "./real-modules.test.ts"
       ],
-      "command_powershell": "& 'C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe' 'test' '--no-env-file' '--no-install' '--timeout=30000' '--preload' '${PROJECT_ROOT}\\tools\\autojb-validation\\offline-preload.ts' './real-modules.test.ts'",
+      "command_powershell": "& '${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe' 'test' '--no-env-file' '--no-install' '--timeout=30000' '--preload' '${PROJECT_ROOT}\\tools\\autojb-validation\\offline-preload.ts' './real-modules.test.ts'",
       "cwd": "${PROJECT_ROOT}\\tools\\autojb-validation",
-      "started_environment_root": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks",
+      "started_environment_root": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks",
       "exit_code": 0,
       "elapsed_seconds": 0.539,
       "summary": {
@@ -192,8 +192,8 @@
         "limitations": "Application-level interception; not an OS network trace."
       },
       "harness": {
-        "state_file": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.local\\share\\opencode\\larpcode-abliterated.json",
-        "workspace": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\workspace",
+        "state_file": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.local\\share\\opencode\\larpcode-abliterated.json",
+        "workspace": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\workspace",
         "records": [
           {
             "id": "S01",
@@ -481,18 +481,18 @@
         "model_or_provider_called": false
       },
       "isolated_env": {
-        "HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home",
-        "USERPROFILE": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home",
-        "OPENCODE_TEST_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home",
-        "APPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\AppData\\Roaming",
-        "LOCALAPPDATA": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\AppData\\Local",
-        "XDG_CONFIG_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.config",
-        "XDG_DATA_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.local\\share",
-        "XDG_CACHE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.cache",
-        "XDG_STATE_HOME": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.local\\state",
-        "OPENCODE_CONFIG_DIR": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.config\\opencode",
+        "HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home",
+        "USERPROFILE": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home",
+        "OPENCODE_TEST_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home",
+        "APPDATA": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\AppData\\Roaming",
+        "LOCALAPPDATA": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\AppData\\Local",
+        "XDG_CONFIG_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.config",
+        "XDG_DATA_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.local\\share",
+        "XDG_CACHE_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.cache",
+        "XDG_STATE_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.local\\state",
+        "OPENCODE_CONFIG_DIR": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\home\\.config\\opencode",
         "OPENCODE_DB": ":memory:",
-        "TEMP": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\tmp"
+        "TEMP": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-48sinpdd\\real-state-and-hooks\\tmp"
       }
     }
   ],
@@ -501,12 +501,12 @@
       "started": "2026-12-06T16:12:28.121808+00:00",
       "finished": "2026-12-06T16:12:29.088372+00:00",
       "result": "incomplete_or_failed",
-      "temp_root": "C:\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-validation-fagy6i27",
+      "temp_root": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-validation-fagy6i27",
       "runs": [
         {
           "name": "existing-profiles",
           "command_argv": [
-            "C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+            "${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
             "test",
             "--no-env-file",
             "--no-install",
@@ -526,7 +526,7 @@
         {
           "name": "real-state-and-hooks",
           "command_argv": [
-            "C:\\Users\\Drakksz\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+            "${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
             "test",
             "--no-env-file",
             "--no-install",

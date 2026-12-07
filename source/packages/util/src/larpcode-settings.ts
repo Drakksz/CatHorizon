@@ -71,6 +71,8 @@ export type Stored = {
   marketplaceApiKey?: string
   localGatewayEnabled?: boolean
   localGatewayPort?: number
+  localGatewayApiKey?: string
+  localGatewayModel?: string
   richPresence?: boolean
   richPresenceClientId?: string
   richPresenceMode?: DiscordRpcMode
@@ -88,6 +90,8 @@ export type Resolved = {
   marketplaceApiKey: string
   localGatewayEnabled: boolean
   localGatewayPort: number
+  localGatewayApiKey: string
+  localGatewayModel: string
   richPresence: boolean
   richPresenceClientId: string
   richPresenceMode: DiscordRpcMode
@@ -107,6 +111,8 @@ export const Defaults: Resolved = {
   marketplaceApiKey: "",
   localGatewayEnabled: true,
   localGatewayPort: 4199,
+  localGatewayApiKey: "",
+  localGatewayModel: "",
   richPresence: true,
   richPresenceClientId: DISCORD_RPC_DEFAULT_CLIENT_ID,
   richPresenceMode: DISCORD_RPC_MODES[0],
@@ -274,6 +280,17 @@ function storedString(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined
 }
 
+function storedGatewayApiKey(value: unknown): string | undefined {
+  if (typeof value !== "string" || /[\r\n\0]/.test(value)) return undefined
+  const key = value.trim()
+  return key === "" || (key.length >= 16 && key.length <= 256) ? key : undefined
+}
+
+function storedGatewayModel(value: unknown): string | undefined {
+  if (typeof value !== "string" || value.length > 256 || /[\u0000-\u001f\u007f-\u009f]/.test(value)) return undefined
+  return value.trim()
+}
+
 function envRpcMode(name: string): DiscordRpcMode | undefined {
   const raw = envString(name)
   if (!raw) return undefined
@@ -332,6 +349,8 @@ export function resolved(): Resolved {
       Defaults.localGatewayEnabled,
     localGatewayPort:
       envNumber("GAMBIARRA_GATEWAY_PORT") ?? storedNumber(state.localGatewayPort) ?? Defaults.localGatewayPort,
+    localGatewayApiKey: storedGatewayApiKey(state.localGatewayApiKey) ?? Defaults.localGatewayApiKey,
+    localGatewayModel: storedGatewayModel(state.localGatewayModel) ?? Defaults.localGatewayModel,
     richPresence: envBool("LARPCODE_RICH_PRESENCE") ?? storedBool(state.richPresence) ?? Defaults.richPresence,
     richPresenceClientId:
       envString("LARPCODE_RICH_PRESENCE_CLIENT_ID") ??
@@ -428,6 +447,16 @@ export function set(patch: Patch): Resolved {
       throw new Error("localGatewayPort must be between 1024 and 65535")
     }
     next.localGatewayPort = Math.floor(port)
+  }
+  if (patch.localGatewayApiKey !== undefined) {
+    const key = storedGatewayApiKey(patch.localGatewayApiKey)
+    if (key === undefined) throw new Error("localGatewayApiKey must be empty or 16 to 256 characters without CR, LF or NUL")
+    next.localGatewayApiKey = key
+  }
+  if (patch.localGatewayModel !== undefined) {
+    const model = storedGatewayModel(patch.localGatewayModel)
+    if (model === undefined) throw new Error("localGatewayModel must be at most 256 characters without control characters")
+    next.localGatewayModel = model
   }
   if (patch.richPresence !== undefined) {
     next.richPresence = Boolean(patch.richPresence)

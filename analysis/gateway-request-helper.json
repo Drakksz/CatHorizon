@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "status": "helper_implemented_and_targeted_tests_passed",
+  "scope": {
+    "source_files_edited": [
+      "source/packages/core/src/cathorizon-gateway-request.ts",
+      "source/packages/core/test/cathorizon-gateway-request.test.ts"
+    ],
+    "server_util_ui_or_native_modified_by_this_phase": false,
+    "session_model_request_modified": false,
+    "retry_policy_or_warp_or_fallback_plugin_modified": false,
+    "new_global_runtime_or_plugin_registry_created": false,
+    "real_provider_or_model_calls": 0,
+    "servers_or_ports_started": false,
+    "product_built": false
+  },
+  "implementation": {
+    "module": "source/packages/core/src/cathorizon-gateway-request.ts",
+    "namespace": "CathorizonGatewayRequest",
+    "signature": "prepare(base: LLMRequest, model: Model.Ref, options?: { sessionID?: SessionID; allowURL?: (url: string) => boolean })",
+    "return_value": "Effect<{ request: LLMRequest; options: StreamOptions }, never, PluginHooks.Service>; violações de destino usam Effect.die com Error genérico.",
+    "runtime_dependency": "PluginHooks.Service da localização do caller, sem criar outra instância no helper.",
+    "hook_scope": {
+      "domain": "session",
+      "agent": "cathorizon-gateway",
+      "kind": "generate",
+      "model": "A Model.Ref resolvida recebida do caller.",
+      "sessionID": "Recebida em options ou gerada uma vez por preparação com SessionID.create(). Todos os hooks da preparação recebem a mesma identidade; nenhuma Session é persistida."
+    },
+    "model_request": "Executa model.request no registro canônico. Aplica baseURL alterada via route.with e LanguageModel.update e copia os headers resultantes sem modificar a requisição original.",
+    "http_envelope": "Oferece StreamOptions.http quando há hook HTTP do provedor ou uma política allowURL. Converte os envelopes Effect/Web, executa http.request, chama o handler canônico, executa http.response e devolve HttpClientResponse.fromWeb.",
+    "body_preservation": "Quando o hook mantém o mesmo Request, reaplica exatamente req.body ao envelope de saída. Não relê nem reserializa esse corpo. Quando o hook substitui Request, usa os bytes do corpo substituto e seu content-type.",
+    "bodyless_response_statuses": [204, 205, 304],
+    "provider_filtering": "has recebe model.providerID; trigger usa o filtro providerID já implementado por PluginHooks. Não há tabela paralela de provedores.",
+    "allowURL": {
+      "public_sdk_changed": false,
+      "core_local_option_only": true,
+      "checkpoints": [
+        "Após model.request, valida a baseURL final da route, quando definida.",
+        "Após http.request e conversão do envelope, valida sent.url imediatamente antes de handler(sent), mesmo sem hooks HTTP registrados."
+      ],
+      "rejection": "Effect.die(new Error('Gateway destination is not allowed'))",
+      "credentials_headers_body_or_destination_in_error": false,
+      "policy_owner": "O caller define gatewayModelAllowed(providerID, url), incluindo exclusão de 8787 e da origem do próprio gateway. O helper não codifica uma lista de providers nem proíbe HTTPS do Pollinations.",
+      "limits": "A validação cobre os destinos antes dos envios vistos pelo middleware. Não resolve DNS nem inspeciona redirecionamentos internos de um transporte ou efeitos de rede iniciados por um plugin."
+    },
+    "why_dedicated_adapter": "O envelope HTTP reproduz o trecho canônico de core/src/session/model-request.ts:519 sem depender do ciclo de Session, armazenamento, ferramentas, transporte persistente ou retry. Extrair o trecho compartilhado exigiria editar o runner fora do ownership autorizado.",
+    "canonical_reference": "source/packages/core/src/session/model-request.ts:519"
+  },
+  "caller_usage": {
+    "import": "import { CathorizonGatewayRequest } from '@opencode/core/cathorizon-gateway-request'",
+    "prepare": "const prepared = yield* CathorizonGatewayRequest.prepare(base, resolved.ref, { sessionID, allowURL: (url) => gatewayModelAllowed(resolved.ref.providerID, url) })",
+    "stream": "yield* llm.stream(prepared.request, prepared.options).pipe(/* consumidor existente */)",
+    "location_requirements": "Adicionar PluginHooks.Service aos serviços exigidos por runInLocation; obter a localização existente que carrega os plugins canônicos.",
+    "wire_headers": "O caller mantém a criação de x-opencode-session, User-Agent=App.useragent(app) e x-opencode-client=app.name no ai.request. Passe esse mesmo sessionID ao helper para correlação entre headers e hooks.",
+    "caller_owned_validation": "A pré-seleção de catálogo e a validação do endpoint resolvido continuam no gateway. allowURL repete a política após possíveis reescritas dos hooks."
+  },
+  "verification": {
+    "bun_version": "1.4.4",
+    "command": "bun test --no-env-file --no-install --timeout=15000 ./test/cathorizon-gateway-request.test.ts",
+    "cwd": "source/packages/core",
+    "passed": 11,
+    "failed": 0,
+    "assertions": 56,
+    "exit_code": 0,
+    "started_at_utc": "2026-12-06T23:39:42.158560+00:00",
+    "finished_at_utc": "2026-12-06T23:39:43.199469+00:00",
+    "elapsed_seconds": 1.04,
+    "home_xdg_and_cache_isolated": true,
+    "credential_environment_empty": true,
+    "dotenv_disabled": true,
+    "package_install_disabled": true,
+    "canonical_registry": "LayerNode.compile(PluginHooks.node), sem inicializar banco, catálogo remoto ou servidor.",
+    "transport_fixture": "OpenAIChat.route, LLMClient.layer e RequestExecutor.layer com HttpClient em memória e resposta SSE estática. Nenhuma conexão TCP ou chamada de provedor.",
+    "coverage": [
+      "model.request muda URL e headers, preservando a requisição de origem; uma reescrita HTTPS de Pollinations permanece permitida.",
+      "http.request mantém identidade exata do corpo quando não o substitui.",
+      "http.request pode substituir URL, content-type e corpo.",
+      "http.response pode substituir status, headers e corpo.",
+      "Todos os hooks recebem kind=generate, agent=cathorizon-gateway e a mesma identidade de preparação.",
+      "Filtros canônicos de providerID excluem hooks de outro provedor e evitam middleware desnecessário.",
+      "Hooks somente de resposta funcionam para 204, 205 e 304 sem corpo.",
+      "allowURL rejeita uma URL trocada em model.request com erro genérico.",
+      "allowURL rejeita URL trocada em http.request antes de chamar o handler.",
+      "allowURL permanece ativo mesmo quando não há hook HTTP registrado.",
+      "Uma geração real do protocolo interno com SSE em memória produz OK e observa a ordem request, transporte fixture, response."
+    ],
+    "scoped_diff_check_passed": true,
+    "source_sha256": {
+      "source/packages/core/src/cathorizon-gateway-request.ts": "b1a5bf6120c9fbfebda6832968edb7d51983735c876542442d6349fc058fc580",
+      "source/packages/core/test/cathorizon-gateway-request.test.ts": "61e23e3afe585934c3b3078c784b2decd1d71f77e4768e282756cf4c90561459"
+    },
+    "limits": [
+      "Os testes comprovam adaptação dos hooks com fixtures; não comprovam inferência de um provedor remoto.",
+      "A integração do helper no servidor, a política completa de catálogo/URLs e a interface pertencem aos outros responsáveis.",
+      "Não houve build do produto ou alteração de manifesto/procedência nesta fase."
+    ]
+  }
+}

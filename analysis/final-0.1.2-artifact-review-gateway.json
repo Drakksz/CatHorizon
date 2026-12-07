@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-06",
+  "observed_at_utc": "2026-12-06T23:56:48.486743Z",
+  "success": true,
+  "status": "final_gateway_setup_and_payload_integrity_passed",
+  "staging_directory": "dist/release-0.1.2-gateway",
+  "version": "0.1.2",
+  "scope": "Auditoria independente em leitura do novo setup e Payload com gateway indicados pelo coordenador. Somente este relatório foi criado. Não foram executados produto, instalador, scripts empacotados, contratos HTTP ou comandos de publicação e limpeza.",
+  "checks": {
+    "setup_size_matches_supplied_value": true,
+    "setup_sha256_matches_supplied_value": true,
+    "payload_sha256_matches_supplied_value": true,
+    "all_38_payload_records_size_and_sha256_verified": true,
+    "zip_has_39_entries_including_package_manifest": true,
+    "payload_version_0_1_2": true,
+    "engine_internal_manifest_verified": true,
+    "engine_sha256_matches_supplied_value": true,
+    "host_sha256_matches_supplied_value": true,
+    "network_script_matches_current_source_with_utf8_bom": true,
+    "setup_pe_file_and_product_versions_0_1_2": true,
+    "exact_payload_bytes_embedded_in_setup": true,
+    "watched_files_unchanged_during_reads": true
+  },
+  "setup": {
+    "path": "dist/release-0.1.2-gateway/CatHorizon-Setup.exe",
+    "size": 346997248,
+    "sha256": "cde6f74f16a966446076214b0a5e0173fa13d2a924586e3ac76537daabb1cf54",
+    "file_version": "0.1.2",
+    "product_version": "0.1.2",
+    "file_version_parts": [0, 1, 2, 0],
+    "product_version_parts": [0, 1, 2, 0],
+    "pe_metadata_source": "PowerShell Get-Item.VersionInfo",
+    "pe_metadata_read_stable": true
+  },
+  "payload": {
+    "path": "dist/release-0.1.2-gateway/CatHorizon-Payload.zip",
+    "size": 345202383,
+    "sha256": "00aaff9bff68d99cc99ea39e66b884a306386cd810fb35060af7407e58feb999",
+    "inventory_manifest": "package-manifest.json",
+    "inventory_records": 38,
+    "zip_entries_including_manifest": 39,
+    "expanded_size_excluding_package_manifest": 536013274,
+    "package_manifest_sha256": "81a6ead2abe7edcbcf579e917ed3940d0cfb792469faaec80db52761a8b3431c",
+    "engine_manifest_sha256": "b35b0a8840df478316784b313d0d517902e387d975f2f223588c7cc4b583b3ad",
+    "inventory_verified": true,
+    "engine_manifest_verified": true,
+    "full_inventory_verification_passes": 1
+  },
+  "engine": {
+    "payload_path": "engine/opencode-cli.exe",
+    "size": 288384512,
+    "sha256": "2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb",
+    "bytes_verified_during_payload_inventory_pass": true
+  },
+  "host": {
+    "payload_path": "CatHorizon.exe",
+    "size": 2047488,
+    "sha256": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+    "bytes_verified_during_payload_inventory_pass": true
+  },
+  "network_script": {
+    "payload_path": "network/start-warp.ps1",
+    "size": 21772,
+    "sha256": "cd86767d38f1623e40c2afbc10ec2d561da031a2e7538fdb1c1b81c977f578f3",
+    "source_path": "native/installer/src/windows/network.ps1",
+    "source_size": 21769,
+    "source_sha256": "980beb784580407cd95713d1a6db8b040e89984cb27e922855c1c5743f9340ca",
+    "exact_bytes_match_source_with_single_utf8_bom": true,
+    "body_disclosed_or_executed": false
+  },
+  "embedding": {
+    "helper": "verify_release.verify_embedded_payload",
+    "payload_size": 345202383,
+    "payload_sha256": "00aaff9bff68d99cc99ea39e66b884a306386cd810fb35060af7407e58feb999",
+    "setup_file_offset": 1042880,
+    "exact_bytes_embedded": true
+  },
+  "verification_method": {
+    "helper": "tools/verify_release.py",
+    "helper_sha256": "92c60231d8cfbc493fca813320dc07f46a34121c662092b13fe94b961f88dc5c",
+    "functions_called": ["sha256", "verify_archive", "verify_embedded_payload", "records_by_path"],
+    "inventory_and_embedding_duration_seconds": 2.78,
+    "full_release_verify_or_cli_main_called": false,
+    "payload_extracted_to_disk": false,
+    "post_success_large_file_rescan": false,
+    "metadata_stability": "Identidade do arquivo, dispositivo, tamanho e mtime comparados antes e depois das leituras; nenhum mudou. O inventário verificou tamanho e SHA-256 de cada um dos 38 arquivos em uma única passagem completa.",
+    "artifact_metadata_before": {
+      "dist/release-0.1.2-gateway/CatHorizon-Setup.exe": {"size": 346997248, "mtime_ns": 1796601325152899900},
+      "dist/release-0.1.2-gateway/CatHorizon-Payload.zip": {"size": 345202383, "mtime_ns": 1796601254460770500}
+    },
+    "artifact_metadata_after": {
+      "dist/release-0.1.2-gateway/CatHorizon-Setup.exe": {"size": 346997248, "mtime_ns": 1796601325152899900},
+      "dist/release-0.1.2-gateway/CatHorizon-Payload.zip": {"size": 345202383, "mtime_ns": 1796601254460770500}
+    },
+    "additional_watched_files_unchanged": ["tools/verify_release.py", "native/installer/src/windows/network.ps1"],
+    "files_changed_during_operation": []
+  },
+  "findings": [],
+  "publication_readiness_reference": {
+    "report": "analysis/gateway-publication-readiness.json",
+    "previous_finalizer_P2_resolved": 3,
+    "finalizer_review_repeated_in_this_phase": false
+  },
+  "limits": [
+    "Esta revisão comprova integridade do setup e Payload indicados, sem comprovar inferência, GUI ou instalação; as validações finais de contratos pertencem aos agentes responsáveis.",
+    "Não foi executada a verificação completa de release.json, SHA256SUMS e ZIP de fontes nesta fase.",
+    "Este relatório não comprova publicação no GitHub, cópia final do Desktop ou limpeza efetiva dos backups."
+  ],
+  "source_zip_created_or_verified": false,
+  "product_helpers_or_docs_modified": false,
+  "private_profiles_or_logs_opened": false,
+  "git_or_publication_commands_executed": false,
+  "cleanup_executed": false
+}

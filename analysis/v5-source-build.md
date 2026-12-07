@@ -41,7 +41,7 @@ Execute em um processo PowerShell separado para manter intacto o ambiente do cal
 
 ```powershell
 $project = '${PROJECT_ROOT}'
-$bun = 'C:\Users\Drakksz\AppData\Local\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe'
+$bun = '${USER_HOME}\AppData\Local\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe'
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$project\tools\build_source.ps1" -Target Cli -BunPath $bun
 ```
 

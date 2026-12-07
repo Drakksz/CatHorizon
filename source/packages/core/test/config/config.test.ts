@@ -15,6 +15,7 @@ import { Credential } from "@opencode/core/credential"
 import { ConfigV1 } from "../fixture/v1-config/config"
 import { ConfigPermissionV1 } from "@opencode/core/v1/config/permission"
 import { ConfigNormalize } from "@opencode/core/config/normalize"
+import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
 import { ConfigVariable } from "@opencode/core/config/variable"
 import { FSUtil } from "@opencode/util/fs-util"
 import { Watcher } from "@opencode/core/filesystem/watcher"
@@ -23,6 +24,9 @@ import { Global } from "@opencode/util/global"
 import { Location } from "@opencode/core/location"
 import { Project } from "@opencode/core/project"
 import { Provider } from "@opencode/core/provider"
+import { Model } from "@opencode/core/model"
+import { Plugin } from "@opencode/core/plugin"
+import { PluginHost } from "@opencode/core/plugin/host"
 import { AbsolutePath } from "@opencode/core/schema"
 import { WellKnown } from "@opencode/core/wellknown"
 import { KV } from "@opencode/core/kv"
@@ -34,6 +38,7 @@ import { withEnv } from "../fixture/env"
 import { location } from "../fixture/location"
 import { tmpdir, withTempDir } from "../fixture/tmpdir"
 import { testEffect } from "../lib/effect"
+import { PluginTestLayer } from "../plugin/fixture"
 
 const it = testEffect(Layer.empty)
 const itWithPermissions = process.platform === "win32" || process.getuid?.() === 0 ? it.live.skip : it.live
@@ -423,6 +428,116 @@ describe("Config", () => {
       }),
     ),
   )
+
+  for (const scenario of [
+    { name: "inherited", marker: "same", winner: "local", order: ["original", "global"] },
+    { name: "manual", marker: "absent", winner: "original", order: ["global", "original"] },
+    {
+      name: "manual with an unrelated import marker",
+      marker: "other",
+      winner: "original",
+      order: ["global", "original"],
+    },
+  ] as const) {
+    it.live(`applies CatHorizon ${scenario.name} provider precedence without changing the original JSONC`, () =>
+      Effect.acquireDisposable(Effect.promise(() => tmpdir())).pipe(
+        Effect.flatMap((tmp) => {
+          const global = path.join(tmp.path, "global")
+          const project = path.join(tmp.path, "project")
+          const originalDirectory = path.join(tmp.path, "external")
+          const original = path.join(originalDirectory, "original.jsonc")
+          const local = path.join(global, "opencode.jsonc")
+          const ids = ["agentrouter", "xingchi", "freegg"] as const
+          const providers = (origin: "original" | "local") =>
+            Object.fromEntries(
+              ids.map((id) => [
+                id,
+                {
+                  name: `${origin} ${id}`,
+                  package: "@opencode/ai/providers/openai-compatible",
+                  settings: { apiKey: `${origin}-fixture-key`, baseURL: `https://${origin}.example.test/v1` },
+                  headers:
+                    origin === "original" ? { "x-origin-reference": "{file:reference.txt}" } : { "x-local": "local" },
+                  models: {
+                    shared: {
+                      name: `${origin} model`,
+                      limit: { context: 8192, output: origin === "original" ? 1024 : 2048 },
+                    },
+                  },
+                },
+              ]),
+            )
+          const originalText = `{
+            // Keep the original comment, trailing comma, and relative reference.
+            "providers": ${JSON.stringify(providers("original"))},
+          }\n`
+          const localText = JSON.stringify({ providers: providers("local") })
+          return Effect.promise(async () => {
+            await Promise.all(
+              [global, project, originalDirectory].map((directory) => fs.mkdir(directory, { recursive: true })),
+            )
+            await Promise.all([
+              fs.writeFile(original, originalText),
+              fs.writeFile(local, localText),
+              fs.writeFile(path.join(originalDirectory, "reference.txt"), "from-original-directory"),
+              fs.writeFile(path.join(global, "reference.txt"), "wrong-global-directory"),
+            ])
+          }).pipe(
+            Effect.andThen(
+              withEnv(
+                {
+                  CATHORIZON_INHERITED_CONFIG:
+                    scenario.marker === "same"
+                      ? original
+                      : scenario.marker === "other"
+                        ? path.join(originalDirectory, "unrelated.jsonc")
+                        : undefined,
+                },
+                () =>
+                  Effect.gen(function* () {
+                    const config = yield* Config.Service
+                    const entries = yield* config.entries()
+                    const documents = entries.filter((entry) => entry.type === "document")
+                    expect(documents.map((document) => (document.path === original ? "original" : "global"))).toEqual(
+                      scenario.order,
+                    )
+                    expect(documents.find((document) => document.path === original)?.info.providers?.xingchi?.headers)
+                      .toEqual({ "x-origin-reference": "from-original-directory" })
+
+                    yield* Effect.gen(function* () {
+                      const host = yield* PluginHost.make(yield* Plugin.Service, "cathorizon-config-precedence")
+                      yield* ConfigProviderPlugin.Plugin.effect(host).pipe(Effect.provideService(Config.Service, config))
+                      const providers = yield* Provider.Service
+                      const models = yield* Model.Service
+                      for (const id of ids) {
+                        const providerID = Provider.ID.make(id)
+                        const provider = yield* providers.get(providerID)
+                        expect(provider?.name).toBe(`${scenario.winner} ${id}`)
+                        expect(provider?.settings).toMatchObject({
+                          apiKey: `${scenario.winner}-fixture-key`,
+                          baseURL: `https://${scenario.winner}.example.test/v1`,
+                        })
+                        expect(provider?.headers?.["x-origin-reference"]).toBe("from-original-directory")
+                        const model = yield* models.get(providerID, Model.ID.make("shared"))
+                        expect(model?.name).toBe(`${scenario.winner} model`)
+                        expect(model?.limit.output).toBe(scenario.winner === "original" ? 1024 : 2048)
+                      }
+                    }).pipe(Effect.provide(PluginTestLayer))
+
+                    expect(yield* Effect.promise(() => fs.readFile(original, "utf8"))).toBe(originalText)
+                    expect(yield* Effect.promise(() => fs.readFile(local, "utf8"))).toBe(localText)
+                  }).pipe(
+                    Effect.provide(
+                      testLayer(project, global, project, undefined, undefined, undefined, undefined, { file: original }),
+                    ),
+                  ),
+              ),
+            ),
+          )
+        }),
+      ),
+    )
+  }
 
   it.live("layers integration documents below remote and user config and reloads when they change", () =>
     withTempDir((tmp) =>

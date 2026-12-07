@@ -1,5 +1,5 @@
 import http from "node:http"
-import { randomUUID } from "node:crypto"
+import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto"
 import {
   ai,
   LLMClient,
@@ -11,6 +11,9 @@ import {
   ToolDefinition,
 } from "@opencode/ai/effect"
 import { LarpcodeAbliterated } from "@opencode/core/larpcode-abliterated"
+import { App } from "@opencode/core/app"
+import { CathorizonGatewayRequest } from "@opencode/core/cathorizon-gateway-request"
+import { PluginHooks } from "@opencode/core/plugin/hooks"
 import * as LarpcodeFast from "@opencode/core/larpcode-fast"
 import { Location } from "@opencode/core/location"
 import { LocationServiceMap } from "@opencode/core/location-services"
@@ -36,6 +39,9 @@ export type GatewayStatus = {
   port: number
   baseURL: string
   apiKeyHint: string
+  apiKey: string
+  defaultModel: string
+  excludedProviders: string[]
   error?: string
 }
 
@@ -81,6 +87,37 @@ let activePort = 4199
 let running = false
 let lastError: string | undefined
 let activeBridge: RuntimeBridge | undefined
+
+export const excludedGatewayProviders = ["xingchi", "freegg", "agentrouter", "agentrouter-gemini"] as const
+
+/** Keep private connections and routes back into either local server outside this catalog. */
+export function gatewayModelAllowed(providerID: string, baseURL?: string, port = activePort) {
+  const provider = providerID.toLowerCase()
+  if (excludedGatewayProviders.some((id) => provider === id) || provider === "cathorizon-local") return false
+  if (!baseURL) return true
+  try {
+    const url = new URL(baseURL)
+    if (!["http:", "https:"].includes(url.protocol)) return false
+    const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "")
+    const loopback = host === "localhost" || host === "::1" || /^127\./.test(host) ||
+      /^::ffff:(?:127\.|7f[0-9a-f]{2}:)/.test(host)
+    if (loopback &&
+      [port, LarpcodeSettings.resolved().localGatewayPort, 8787].includes(Number(url.port || (url.protocol === "https:" ? 443 : 80)))) return false
+  } catch {
+    return false
+  }
+  return true
+}
+
+function authorized(req: http.IncomingMessage) {
+  const header = req.headers.authorization
+  const supplied = typeof header === "string" && /^Bearer\s+/i.test(header)
+    ? header.replace(/^Bearer\s+/i, "").trim()
+    : typeof req.headers["x-api-key"] === "string" ? req.headers["x-api-key"] : ""
+  const expected = LarpcodeSettings.resolved().localGatewayApiKey
+  const candidate = Buffer.from(supplied), secret = Buffer.from(expected)
+  return secret.length > 0 && candidate.length === secret.length && timingSafeEqual(candidate, secret)
+}
 
 function setCors(res: http.ServerResponse) {
   res.setHeader("access-control-allow-origin", "*")
@@ -149,6 +186,11 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
 
   if (req.method === "GET" && (pathname === "/" || pathname === "/health")) {
     sendJson(res, 200, { ok: true, service: "CatHorizon Local OpenAI Gateway", baseURL: `http://127.0.0.1:${activePort}/v1` })
+    return
+  }
+
+  if (!authorized(req)) {
+    sendJson(res, 401, { error: { message: "Use the API key of the CatHorizon server", type: "authentication_error" } })
     return
   }
 
@@ -270,7 +312,25 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
       }
     }
 
-    const requestedModel = typeof payload.model === "string" ? payload.model.trim() : undefined
+    const requested = typeof payload.model === "string" ? payload.model.trim() : ""
+    let requestedModel: string
+    try {
+      const available = await bridge.listModels()
+      const selected = requested && requested !== "auto" ? requested : LarpcodeSettings.resolved().localGatewayModel
+      const model = selected
+        ? available.find((item) => item.id === selected || item.modelID === selected)
+        : available.find((item) => item.providerID === "opencode" && item.modelID.endsWith("-free")) ?? available[0]
+      if (!model) {
+        sendJson(res, selected ? 404 : 503, { error: { message: selected
+          ? `Model is outside the CatHorizon server catalog: ${selected}`
+          : "No model is available in the CatHorizon server catalog", type: "model_not_found" } })
+        return
+      }
+      requestedModel = model.id
+    } catch {
+      sendJson(res, 503, { error: { message: "The CatHorizon server catalog is unavailable", type: "service_unavailable" } })
+      return
+    }
     const stream = payload.stream === true
     const temperature = typeof payload.temperature === "number" ? payload.temperature : undefined
     const maxTokens =
@@ -302,7 +362,7 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
           })}\n\n`,
         )
       }
-      let modelLabel = requestedModel || "gambiarra"
+      let modelLabel = requestedModel
       let toolIndex = 0
       writeChunk(modelLabel, { role: "assistant" })
       try {
@@ -421,6 +481,8 @@ export async function stopGateway(): Promise<void> {
 
 export async function startGateway(port = LarpcodeSettings.resolved().localGatewayPort): Promise<GatewayStatus> {
   await stopGateway()
+  if (!LarpcodeSettings.resolved().localGatewayApiKey)
+    LarpcodeSettings.set({ localGatewayApiKey: `cathorizon-${randomBytes(24).toString("hex")}` })
   lastError = undefined
   activePort = port
   const next = http.createServer((req, res) => {
@@ -447,6 +509,8 @@ export async function syncGateway(): Promise<GatewayStatus> {
     await stopGateway()
     return getGatewayStatus()
   }
+  if (!cfg.localGatewayApiKey)
+    LarpcodeSettings.set({ localGatewayApiKey: `cathorizon-${randomBytes(24).toString("hex")}` })
   if (running && activePort === cfg.localGatewayPort) return getGatewayStatus()
   return startGateway(cfg.localGatewayPort)
 }
@@ -459,7 +523,10 @@ export function getGatewayStatus(): GatewayStatus {
     running,
     port,
     baseURL: `http://127.0.0.1:${port}/v1`,
-    apiKeyHint: "gambiarra-local (any key accepted)",
+    apiKeyHint: "Chave exclusiva do servidor CatHorizon; independente das chaves dos provedores.",
+    apiKey: cfg.localGatewayApiKey,
+    defaultModel: cfg.localGatewayModel,
+    excludedProviders: [...excludedGatewayProviders],
     error: lastError,
   }
 }
@@ -478,18 +545,30 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
     const global = yield* Global.Service
     const locations = yield* LocationServiceMap.Service
     const llm = yield* LLMClient.Service
+    const app = yield* App.Service
     const locServices = locations.get(Location.Ref.make({ directory: AbsolutePath.make(global.config) }))
 
-    const runInLocation = <A, E>(eff: Effect.Effect<A, E, Model.Service | ModelResolver.Service>) =>
+    const runInLocation = <A, E>(eff: Effect.Effect<A, E, Model.Service | ModelResolver.Service | Provider.Service | PluginHooks.Service>) =>
       Effect.runPromise(eff.pipe(Effect.provide(locServices)))
+
+    const availableModels = Effect.gen(function* () {
+      const models = yield* Model.Service
+      const providers = yield* Provider.Service
+      const available = yield* models.available(["chat"])
+      return yield* Effect.filter(available, (model) => Effect.gen(function* () {
+        if (!gatewayModelAllowed(model.providerID)) return false
+        const provider = yield* providers.get(model.providerID)
+        const baseURL = model.settings?.baseURL ?? provider?.settings?.baseURL
+        return gatewayModelAllowed(model.providerID, typeof baseURL === "string" ? baseURL : undefined)
+      }))
+    })
 
     activeBridge = {
       listModels: async () => {
         return runInLocation(
           Effect.gen(function* () {
-            const models = yield* Model.Service
             // Explicitly only chat/text models; image-only models stay isolated to GambiarraImage.
-            const list = yield* models.available(["chat"])
+            const list = yield* availableModels
             return list
               .filter((m) => (m.type ?? "chat") === "chat")
               .map((m) => ({
@@ -505,36 +584,12 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
       streamChat: async (input) => {
         return runInLocation(
           Effect.gen(function* () {
-            const models = yield* Model.Service
             const resolver = yield* ModelResolver.Service
 
-            const available = yield* models.available(["chat"])
-            const chatModels = available.filter((m) => (m.type ?? "chat") === "chat")
-
-            let ref: Model.Ref | undefined
-            if (input.model) {
-              const slash = input.model.indexOf("/")
-              if (slash > 0) {
-                const providerID = input.model.slice(0, slash)
-                const modelID = input.model.slice(slash + 1)
-                const exact = chatModels.find((m) => m.providerID === providerID && m.id === modelID)
-                if (exact) ref = { providerID: exact.providerID, id: exact.id }
-              }
-              if (!ref) {
-                const byId = chatModels.find(
-                  (m) => m.id === input.model || `${m.providerID}/${m.id}` === input.model,
-                )
-                if (byId) ref = { providerID: byId.providerID, id: byId.id }
-              }
-              if (!ref && slash > 0) {
-                ref = Model.Ref.make({
-                  providerID: Provider.ID.make(input.model.slice(0, slash)),
-                  id: Model.ID.make(input.model.slice(slash + 1)),
-                })
-              }
-            }
-
-            const resolved = yield* resolver.resolve(ref)
+            const chatModels = yield* availableModels
+            const selected = chatModels.find((model) => `${model.providerID}/${model.id}` === input.model)
+            if (!selected) throw new Error(`Model not found in the CatHorizon server catalog: ${input.model ?? ""}`)
+            const resolved = yield* resolver.resolve({ providerID: selected.providerID, id: selected.id })
             if (!resolved) {
               throw new Error(
                 input.model
@@ -542,6 +597,8 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
                   : "No chat model is currently available in CatHorizon",
               )
             }
+            if (!gatewayModelAllowed(resolved.ref.providerID, resolved.model.route.endpoint.baseURL))
+              throw new Error("The selected route is outside the CatHorizon server catalog")
 
             const systemParts = input.system.map((s) => SystemPart.make(s))
             if (LarpcodeAbliterated.enabled()) {
@@ -589,6 +646,7 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
                   )
                 : undefined
 
+            const sessionID = SessionID.create()
             const request = ai.request({
               model: resolved.model,
               system: systemParts.length > 0 ? systemParts : undefined,
@@ -597,7 +655,15 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
               ...(input.toolChoice ? { toolChoice: input.toolChoice } : {}),
               ...(input.temperature !== undefined ? { temperature: input.temperature } : {}),
               ...(input.maxTokens !== undefined ? { maxOutputTokens: input.maxTokens } : {}),
-              headers: { "x-opencode-session": SessionID.create() },
+              headers: {
+                "x-opencode-session": sessionID,
+                "User-Agent": App.useragent(app),
+                "x-opencode-client": app.name,
+              },
+            })
+            const prepared = yield* CathorizonGatewayRequest.prepare(request, resolved.ref, {
+              sessionID,
+              allowURL: (url) => gatewayModelAllowed(resolved.ref.providerID, url),
             })
 
             let fullText = ""
@@ -606,7 +672,7 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
             let finishReason = "stop"
             const startedAt = Date.now()
 
-            yield* llm.stream(request).pipe(
+            yield* llm.stream(prepared.request, prepared.options).pipe(
               Stream.runForEach((event) => {
                 if (LLMEvent.is.textDelta(event)) {
                   fullText += event.text

@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-06",
+  "status": "completed_findings_closed",
+  "scope": "Revisão dos arquivos do editor sem alterações no produto ou helpers, seguida de três testes exclusivos de referências herdadas em source/packages/core/test/cathorizon-provider-references.test.ts.",
+  "history_note": "As observações e impactos originais dos achados permanecem como histórico. Os campos status e closure registram as correções verificadas e a decisão de produto posterior.",
+  "open_findings": 0,
+  "new_test_file": "source/packages/core/test/cathorizon-provider-references.test.ts",
+  "product_or_shared_helper_edited": false,
+  "remote_calls": 0,
+  "product_processes_started": 0,
+  "gui_executed": false,
+  "new_agents_created": 0,
+  "source_snapshots": {
+    "tools/check_provider_editor.py": {
+      "first_sha256": "d807540135ddd7548e8082519e6a775e55c5dea87dd676263afa65dccf37ae59",
+      "intermediate_sha256": "684151d72f452a93555ec714206771a964ba53741c210170819bcb212f0c62db",
+      "previous_reviewed_sha256": "d7d14f5274dad3b63a98cc6a71f0cd62ca035572db8f8a5e9dbd1bf54a04ebcd",
+      "reviewed_sha256": "2dac52de10901cd4178012863f9fead41ab491409fd500685661fc0f8f46f7f7"
+    },
+    "source/packages/core/src/gambiarra-custom-providers.ts": {
+      "first_sha256": "2992c3b77359fdee15ed994c57e7e930b8707a5e4a7959503a1bc90c8ca0882e",
+      "reviewed_sha256": "f90a61c3b984e595a404883e02b6d209212bef053a70dbfc90c6dfb672015430",
+      "verified_fix_sha256": "a82b03e880c043b6fb8b611d91b30e651756fc3790e97c04919b3673e0f7b548"
+    },
+    "source/packages/core/test/cathorizon-provider-references.test.ts": {
+      "verified_sha256": "fc34cfa3a8f2235545884624aa274f708ef8e24166684e18604893661b720146"
+    },
+    "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js": {
+      "label_verified_sha256": "a7c4e3e69956a72c57812bd1121b107b13bf4de30b8f2e640ba1a678a30cdfe8",
+      "reviewer_edited": false
+    },
+    "note": "reviewed_sha256 identifica a revisão inicial; verified_fix_sha256 e verified_sha256 identificam o código real usado nos três testes novos. O hash do asset identifica a inspeção do rótulo, sem execução GUI nesta fase."
+  },
+  "findings": [
+    {
+      "id": "EDITOR-REVIEW-001",
+      "priority": "P2",
+      "status": "closed_by_verified_fix",
+      "closure": {
+        "resolution_type": "ui_label_and_user_scope_decision",
+        "decision": "O usuário definiu package:null como seleção explícita do protocolo atual do provedor, sem promessa de herança dinâmica futura e sem novo esquema privado.",
+        "ui_label": "Usar protocolo atual do provider",
+        "label_verified": true,
+        "ui_path": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js",
+        "ui_line": 2907,
+        "backend_contract_verified_at": "source/packages/core/src/gambiarra-custom-providers.ts:223",
+        "verification": "Inspeção do rótulo real e do ramo package:null; o backend continua selecionando o package atual como definido pelo usuário.",
+        "gui_executed": false,
+        "new_null_contract_test_added": false,
+        "note": "A suíte de 18 testes do outro agente não foi repetida. Os três testes novos tratam somente referências e mudanças explícitas de package."
+      },
+      "path": "source/packages/core/src/gambiarra-custom-providers.ts",
+      "line": 223,
+      "title": "package:null fixa o protocolo atual do provedor em vez de manter a herança",
+      "trigger": "Um modelo importado tem package Responses. O usuário escolhe herdar do provedor Chat Completions e depois muda somente o protocolo do provedor para Gemini.",
+      "observed": "A primeira gravação salva o package Chat Completions no modelo. A mudança posterior do provedor mantém esse package explícito no modelo, que continua usando Chat Completions.",
+      "impact": "A opção de interface de herdar do provedor deixa de acompanhar as alterações futuras do protocolo do provedor.",
+      "evidence": {
+        "method": "Execução da fonte TS real com filesystem em memória, jsonc-parser real e ConfigNormalize passthrough para fixtures nativas válidas.",
+        "model_package_after_null": "@opencode/ai/providers/openai-compatible",
+        "provider_package_after_change": "@opencode/ai/providers/google",
+        "model_package_after_change": "@opencode/ai/providers/openai-compatible",
+        "follows_provider": false,
+        "physical_file_writes": 0
+      },
+      "related_sources": [
+        { "path": "source/packages/core/src/gambiarra-custom-providers.ts", "line": 227 },
+        { "path": "source/packages/core/src/config/plugin/provider.ts", "line": 229 },
+        { "path": "analysis/provider-editing-investigation.json", "line": 77 }
+      ],
+      "initial_suggested_fix": "Manter uma representação efetiva de herança que acompanhe o package do provedor. Cobrir a sequência package:null seguida de mudança somente no package do provedor.",
+      "accepted_resolution": "Rótulo explícito sobre o protocolo atual; herança dinâmica futura ficou fora do escopo por decisão do usuário."
+    },
+    {
+      "id": "EDITOR-REVIEW-002",
+      "priority": "P2",
+      "status": "closed_by_verified_fix",
+      "closure": {
+        "verification": "O teste de gravação sem alterações preservou os bytes do JSONC e de quatro arquivos relativos. package e name do provedor e do modelo não foram copiados para o overlay. A resolução canônica continuou encontrando os mesmos valores ao lado do original.",
+        "test_file": "source/packages/core/test/cathorizon-provider-references.test.ts",
+        "test_lines": [140, 167],
+        "explicit_package_changes_still_persist": true,
+        "production_modules_mocked": false,
+        "passed": true
+      },
+      "path": "source/packages/core/src/gambiarra-custom-providers.ts",
+      "line": 269,
+      "title": "Salvar copia referências relativas de package importado para outro diretório",
+      "trigger": "O provedor importado usa package:{file:./protocol.txt}. O usuário altera somente a chave, mantendo o protocolo mostrado no editor.",
+      "observed": "configEntry.package recebe o texto da referência e o grava no JSONC local. A referência passa a ser resolvida ao lado do perfil CatHorizon. A origem importada permanece byte a byte intacta, mas o valor efetivo muda ou fica vazio.",
+      "impact": "Uma edição de chave pode invalidar o adaptador do provedor. A mesma cópia ocorre em previousModel.package para modelos que conservam referências relativas de protocolo.",
+      "evidence": {
+        "method": "Execução da fonte TS real com arquivos exclusivamente em memória e jsonc-parser real.",
+        "copied_to_local": "{file:./protocol.txt}",
+        "original_reference_resolution": "C:/review-memory/original/protocol.txt",
+        "local_reference_resolution": "C:/review-memory/profile/config/protocol.txt",
+        "original_unchanged": true,
+        "physical_file_writes": 0
+      },
+      "related_sources": [
+        { "path": "source/packages/core/src/gambiarra-custom-providers.ts", "line": 227 },
+        { "path": "source/packages/core/src/config/variable.ts", "line": 62 },
+        { "path": "source/packages/core/src/config.ts", "line": 177 }
+      ],
+      "suggested_fix": "Omitir overrides herdados sem alteração também para package e package do modelo. Quando uma referência precisar ser gravada em outra origem, preservar seu diretório de resolução."
+    },
+    {
+      "id": "EDITOR-REVIEW-003",
+      "priority": "P2",
+      "status": "closed_by_verified_fix",
+      "closure": {
+        "verification": "O teste salvou uma chave fictícia com a Base URL herdada {env:CATHORIZON_PROVIDER_REFERENCES_ORIGIN}/v1. O overlay omitiu baseURL, o JSONC original permaneceu idêntico e ConfigVariable.substitute resolveu a origem com sufixo antes e depois da gravação.",
+        "test_file": "source/packages/core/test/cathorizon-provider-references.test.ts",
+        "test_line": 124,
+        "production_modules_mocked": false,
+        "passed": true
+      },
+      "path": "source/packages/core/src/gambiarra-custom-providers.ts",
+      "line": 192,
+      "title": "Base URL com referência interpolada ainda é rejeitada ao salvar",
+      "trigger": "A configuração herdada contém baseURL:{env:FIXTURE_ORIGIN}/v1, e a variável representa uma origem HTTP válida. O usuário salva uma chave nova mantendo a Base URL.",
+      "observed": "A regex aceita apenas uma referência que ocupa o campo inteiro. Como o texto termina com /v1, URL.canParse recebe a expressão não resolvida e o upsert lança A valid http(s) Base URL is required.",
+      "impact": "Configurações aceitas pelo carregador canônico continuam impossíveis de editar quando a referência aparece junto com um sufixo.",
+      "evidence": {
+        "method": "Execução da fonte TS real com filesystem em memória.",
+        "unchanged_reference_rejected": true,
+        "error": "A valid http(s) Base URL is required.",
+        "canonical_loader_supports_interpolation": true,
+        "physical_file_writes": 0
+      },
+      "related_sources": [
+        { "path": "source/packages/core/src/config/variable.ts", "line": 28 },
+        { "path": "source/packages/core/src/config/variable.ts", "line": 47 }
+      ],
+      "suggested_fix": "Preservar referências herdadas sem alteração também quando interpoladas. Validar a URL efetiva pelo mecanismo canônico, mantendo a referência e sua origem no armazenamento."
+    }
+  ],
+  "resolved_during_review": [
+    {
+      "id": "EDITOR-REVIEW-RESOLVED-001",
+      "path": "tools/check_provider_editor.py",
+      "current_line": 191,
+      "previous_problem": "A fixture aceitava model incorreto e o helper marcava edited_model_used:true sem conferir calls[-1].model.",
+      "prior_evidence": "O Handler extraído via AST recebeu model WRONG-MODEL e retornou 200 com OK. As verificações anteriores de chave e protocolo também passaram; nenhum socket foi aberto.",
+      "resolution": "O responsável acrescentou a comparação explícita calls[-1]['model'] == 'editor-added'. A condição rejeita o contraexemplo observado.",
+      "reviewer_edited_helper": false,
+      "gui_retest_performed": false
+    },
+    {
+      "id": "EDITOR-REVIEW-RESOLVED-002",
+      "path": "source/packages/core/src/gambiarra-custom-providers.ts",
+      "current_line": 192,
+      "previous_problem": "Base URL contendo somente {env:VAR} ou {file:path} era rejeitada como URL literal.",
+      "resolution": "O responsável acrescentou reconhecimento dessas referências simples. EDITOR-REVIEW-003 cobre o caso diferente com interpolação e sufixo.",
+      "reviewer_edited_product": false
+    },
+    {
+      "id": "EDITOR-REVIEW-RESOLVED-003",
+      "path": "tools/check_provider_editor.py",
+      "current_line": 120,
+      "previous_problem": "O limite local de 20 segundos não interrompe fetch pendente na WebView e inicialmente não existia limite externo para page.evaluate.",
+      "resolution": "O responsável acrescentou um watchdog global de 300 segundos, relatório de progresso, fechamento do Job próprio e encerramento do processo verificador. O risco de espera indefinida fica mitigado por esse limite global.",
+      "remaining_limit": "O timeout de cada chamada continua não limitado a 20 segundos; o watchdog global é de 300 segundos. A revisão não executou nem esperou esse timer.",
+      "reviewer_edited_helper": false,
+      "gui_retest_performed": false
+    }
+  ],
+  "isolation_review": {
+    "status": "no_escape_found_in_inspected_paths",
+    "evidence_type": "static",
+    "disposable_output_required_new": true,
+    "child_environment_built_from_system_allowlist": true,
+    "user_machine_environment_writes_found": false,
+    "database": "helpers.prepare_environment define OPENCODE_DB como output/smoke.sqlite; continua descartável mesmo com os diretórios XDG redefinidos pelo host.",
+    "webview": "AppPaths::discover usa LOCALAPPDATA/CatHorizon; o WebContext usa paths.webview. LOCALAPPDATA é descartável no helper.",
+    "configuration": "integrations.json e original.jsonc são fixtures locais novas. O JSONC original real do usuário não participa desse helper.",
+    "cleanup": "OwnedGui cria processo suspenso e o associa a um Job Object privado antes de retomar. await_cdp exige listener loopback pertencente ao Job. close limita encerramento ao processo criado e aos descendentes.",
+    "related_sources": [
+      { "path": "tools/smoke_engine.py", "line": 68 },
+      { "path": "tools/smoke_installer_ui.py", "line": 227 },
+      { "path": "tools/smoke_installer_ui.py", "line": 375 },
+      { "path": "native/desktop/src/paths.rs", "line": 17 },
+      { "path": "native/desktop/src/desktop.rs", "line": 74 },
+      { "path": "native/desktop/src/sidecar.rs", "line": 75 }
+    ]
+  },
+  "validation": {
+    "reference_tests": {
+      "status": "passed",
+      "success": true,
+      "bun_version": "1.4.4",
+      "test_file": "source/packages/core/test/cathorizon-provider-references.test.ts",
+      "test_file_sha256": "fc34cfa3a8f2235545884624aa274f708ef8e24166684e18604893661b720146",
+      "cwd": "tools",
+      "command": "bun test --no-env-file --no-install --timeout=15000 --preload ./autojb-validation/offline-preload.ts ../source/packages/core/test/cathorizon-provider-references.test.ts",
+      "exit_code": 0,
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "duration_seconds": 1.706,
+      "cases": [
+        "saves an env baseURL with a suffix without shadowing the inherited expression",
+        "keeps unchanged provider and model package/name file references beside the original",
+        "writes explicit provider and model package changes without copying unchanged name references"
+      ],
+      "disposable_root": "${USER_HOME}/AppData/Local/Temp/opencode/cathorizon-provider-references-jjdb2nfa",
+      "execution_report": "${USER_HOME}/AppData/Local/Temp/opencode/cathorizon-provider-references-jjdb2nfa/result.json",
+      "private_log": "${USER_HOME}/AppData/Local/Temp/opencode/cathorizon-provider-references-jjdb2nfa/references.private.log",
+      "real_credentials_used": false,
+      "original_configuration_read": false,
+      "remote_calls": 0,
+      "external_operations_attempted": 0,
+      "guard_count": 39,
+      "guard_attempts": [],
+      "production_modules_mocked": false,
+      "sources_stable_during_run": true,
+      "other_agent_test_suite_repeated": false,
+      "source_hashes": {
+        "source/packages/core/test/cathorizon-provider-references.test.ts": "fc34cfa3a8f2235545884624aa274f708ef8e24166684e18604893661b720146",
+        "source/packages/core/src/gambiarra-custom-providers.ts": "a82b03e880c043b6fb8b611d91b30e651756fc3790e97c04919b3673e0f7b548",
+        "source/packages/core/src/config/variable.ts": "993372736db3550bf722331ee5a546c2b4fa21d19ca269f39480f76cabdecd09",
+        "source/packages/util/src/cathorizon-config.ts": "99737ef86b3dfc9d05f7110889da82aa28cc9135350cf7c2e4a9dbb756ca2763",
+        "tools/autojb-validation/offline-preload.ts": "a8579efd1977f2289be81c82ce11105986d5ac2d6dd56653be6b3630965e8905"
+      },
+      "isolation": "Somente variáveis do sistema foram herdadas. HOME, USERPROFILE, OPENCODE_TEST_HOME, APPDATA, LOCALAPPDATA, XDG, TEMP, TMP, TMPDIR, OPENCODE_CONFIG_DIR e a fixture OPENCODE_CONFIG ficaram em uma raiz descartável exclusiva; OPENCODE_DB=:memory:. O preload bloqueou rede, processos externos e gravações fora da raiz.",
+      "guard_limit": "Interceptação no processo; não é captura de rede pelo sistema operacional."
+    },
+    "python_compile": {
+      "method": "compile(path.read_bytes(), str(path), 'exec', dont_inherit=True)",
+      "passed": true,
+      "pycache_written": false,
+      "helper_imported_or_executed": false
+    },
+    "fixture_handler_probe": {
+      "method": "Handler extraído com ast, executado com BytesIO e respostas em memória.",
+      "physical_file_writes": 0,
+      "sockets_opened": 0,
+      "finding_status": "resolved_by_owner_model_assertion"
+    },
+    "core_probe": {
+      "method": "Remoção dos imports/export na memória, Bun.Transpiler e execução das funções reais list/upsert com filesystem Map e jsonc-parser real.",
+      "passed_as_reproduction": true,
+      "configuration_normalization": "Passthrough somente para fixtures nativas válidas; não valida o carregador completo.",
+      "physical_file_writes": 0,
+      "remote_calls": 0,
+      "process_environment_inherited": "Somente variáveis do sistema; Bun --no-env-file --no-install e cache de transpiler desativado."
+    },
+    "reports": {
+      "functional_cycle_passed": true,
+      "exact_byte_match": false,
+      "historical_strict_passed": false,
+      "file_content": "OK\n",
+      "file_bytes": 3,
+      "file_hex": "4f4b0a",
+      "updated": [
+        "analysis/agent-xingchi-live.json",
+        "analysis/agent-xingchi-live-tool-cycle.json",
+        "analysis/agent-xingchi-live-tool-cycle.initial.json"
+      ],
+      "note": "O LF canônico atende ao ciclo funcional solicitado. passed=false mantém apenas o critério estrito histórico; nenhum teste remoto foi repetido."
+    }
+  },
+  "coverage_gaps": [
+    "Os três testes novos verificam persistência real, normalização e substituição canônica de referências. A fixture WebView continua sendo uma validação separada com URLs e chaves literais.",
+    "O encerramento de package:null verifica o rótulo da fonte e a decisão explícita do usuário; não declara herança dinâmica nem adiciona um novo esquema de configuração.",
+    "Esta fase não executou a GUI, recompilou o motor, chamou provedores, verificou screenshots nem testou uma release nova. O coordenador mantém essa validação final."
+  ],
+  "limitations": [
+    "As verificações estão ligadas aos hashes registrados; alterações posteriores dos responsáveis precisam de conferência direcionada.",
+    "Os três testes usam módulos reais e arquivos descartáveis, mas não iniciam o carregador completo do aplicativo nem a WebView. As sondas anteriores em memória permanecem somente como evidência histórica."
+  ]
+}

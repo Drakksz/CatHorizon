@@ -22,9 +22,13 @@ function Test-Case([string] $Id, [scriptblock] $Body) {
 }
 
 function Invoke-Scenario([string] $Operation, [hashtable] $Options = @{}, [hashtable] $Replies = @{}) {
-    $config = @{ Installed=$true; AfterMsi=$true; MsiExit=0; RejectSignature=''; DownloadFailure=$false; ProxyFailure=$false; ServiceState='Running'; ForeignService=$false }
+    $config = @{ Installed=$true; AfterMsi=$true; MsiExit=0; RejectSignature=''; DownloadFailure=$false; ProxyFailure=$false; ServiceState='Running'; ForeignService=$false; GuiRunning=$false; GuiExit=$false; Autostart='1'; Egress='warp'; Network=$true; LocalProxy=$false; LocalProxyHealthy=$true; LocalProxyMissing=$false; LocalProxyForeignUrl=$false }
     foreach ($key in $Options.Keys) { $config[$key] = $Options[$key] }
     $state = [pscustomobject]@{ Steps=(New-Object 'Collections.Generic.List[string]'); Commands=(New-Object 'Collections.Generic.List[string]'); Output=(New-Object 'Collections.Generic.List[object]'); Counts=@{}; Downloads=0; MsiCalls=0; SleepCalls=0; ProxyCalls=0; Error=$null; Present=$config.Installed; ServiceState=$config.ServiceState }
+    $state | Add-Member -NotePropertyName GuiRunning -NotePropertyValue $config.GuiRunning
+    $state | Add-Member -NotePropertyName GuiLaunches -NotePropertyValue 0
+    $state | Add-Member -NotePropertyName LocalProxyHealthy -NotePropertyValue $config.LocalProxyHealthy
+    $state | Add-Member -NotePropertyName LocalProxyLaunches -NotePropertyValue 0
     $root = Join-Path $script:TemporaryRoot ([Guid]::NewGuid().ToString('N'))
     $directory = Join-Path $root 'ProgramFiles\Cloudflare\Cloudflare WARP'
     $null = [IO.Directory]::CreateDirectory($directory)
@@ -32,14 +36,30 @@ function Invoke-Scenario([string] $Operation, [hashtable] $Options = @{}, [hasht
     if ($config.Installed) {
         [IO.File]::WriteAllText($cli, 'NON EXECUTABLE offline CLI fixture')
         [IO.File]::WriteAllText((Join-Path $directory 'warp-svc.exe'), 'NON EXECUTABLE service fixture')
+        [IO.File]::WriteAllText((Join-Path $directory 'Cloudflare WARP.exe'), 'NON EXECUTABLE GUI fixture')
     }
     $prior = @{}
-    foreach ($key in @('ProgramFiles','ProgramW6432','CATHORIZON_WORK_DIR')) { $prior[$key]=[Environment]::GetEnvironmentVariable($key,'Process') }
+    foreach ($key in @('ProgramFiles','ProgramW6432','CATHORIZON_WORK_DIR','CATHORIZON_PROFILE_ROOT','CATHORIZON_NETWORK_CONFIG','CATHORIZON_WARP_AUTOSTART','LARPCODE_EGRESS','LARPCODE_FORCE_TOR')) { $prior[$key]=[Environment]::GetEnvironmentVariable($key,'Process') }
     $module = $null
     try {
         $env:ProgramFiles = Join-Path $root 'ProgramFiles'
         $env:ProgramW6432 = $env:ProgramFiles
         $env:CATHORIZON_WORK_DIR = $root
+        $env:CATHORIZON_PROFILE_ROOT = $root
+        if ($config.LocalProxy) {
+            $proxyRoot=Join-Path $root 'local-proxy'
+            $null=[IO.Directory]::CreateDirectory($proxyRoot)
+            if (-not $config.LocalProxyMissing) {
+                foreach ($name in @('launch-proxy.js','start-proxy.ps1','proxy.mjs')) { [IO.File]::WriteAllText((Join-Path $proxyRoot $name),'NON EXECUTABLE offline fixture') }
+            }
+            $health=if ($config.LocalProxyForeignUrl) { 'https://example.invalid/health' } else { 'http://127.0.0.1:8787/health' }
+            [IO.File]::WriteAllText((Join-Path $root 'integrations.json'),(@{localProxyDirectory=$proxyRoot;localProxyHealthUrl=$health}|ConvertTo-Json -Compress))
+        }
+        $env:CATHORIZON_NETWORK_CONFIG = Join-Path $root 'network.json'
+        [IO.File]::WriteAllText($env:CATHORIZON_NETWORK_CONFIG, ('{"connect_warp":'+$config.Network.ToString().ToLowerInvariant()+'}'))
+        $env:CATHORIZON_WARP_AUTOSTART = $config.Autostart
+        $env:LARPCODE_EGRESS = $config.Egress
+        Remove-Item Env:LARPCODE_FORCE_TOR -ErrorAction SilentlyContinue
         $module = New-Module -Name ('CatHorizonOffline_'+[Guid]::NewGuid().ToString('N')) -ArgumentList $script:Definitions,$state,$config,$Replies,$cli -ScriptBlock {
             param($Definitions,$State,$Config,$Replies,$Cli)
             . ([scriptblock]::Create($Definitions))
@@ -76,7 +96,27 @@ function Invoke-Scenario([string] $Operation, [hashtable] $Options = @{}, [hasht
                 $magic.CopyTo($bytes,0)
                 [IO.File]::WriteAllBytes($Msi,$bytes)
             }
-            function Start-Process([string] $FilePath,[string] $ArgumentList,[string] $Verb,[switch] $Wait,[switch] $PassThru) {
+            function Get-Process([string] $Name) {
+                if ($Name -ne 'Cloudflare WARP') { throw 'Consulta de processo inesperada.' }
+                if ($script:State.GuiRunning) { [pscustomobject]@{SessionId=[Diagnostics.Process]::GetCurrentProcess().SessionId;Path=(Join-Path (Split-Path -Parent $script:Cli) 'Cloudflare WARP.exe');Id=12345} }
+            }
+            function Get-LocalProxyHealth([Uri] $Uri) {
+                if ($Uri.Host -ne '127.0.0.1') { throw 'Health externo recusado pelo mock.' }
+                return $script:State.LocalProxyHealthy
+            }
+            function Start-LocalProxyLauncher([string] $Launcher,[int] $Port) {
+                if (-not $Launcher.StartsWith($env:CATHORIZON_WORK_DIR) -or $Port -ne 8787) { throw 'Launcher real recusado pelo mock.' }
+                $script:State.LocalProxyLaunches++
+                $script:State.LocalProxyHealthy=$true
+            }
+            function Start-Process([string] $FilePath,[string] $ArgumentList,[string] $Verb,[string] $WorkingDirectory,[switch] $Wait,[switch] $PassThru) {
+                if ($FilePath -eq (Join-Path (Split-Path -Parent $script:Cli) 'Cloudflare WARP.exe')) {
+                    $script:State.GuiLaunches++
+                    $script:State.GuiRunning = -not $script:Config.GuiExit
+                    $result=[pscustomobject]@{Id=12345}
+                    $result | Add-Member -MemberType ScriptMethod -Name Dispose -Value {}
+                    return $result
+                }
                 if ($FilePath -notlike '*\System32\msiexec.exe' -and $FilePath -notlike '*\System32\sc.exe') { throw 'Processo não autorizado pelo mock.' }
                 if ($Verb -ne 'RunAs' -or -not $Wait -or -not $PassThru) { throw 'Elevação UAC/espera ausente.' }
                 if ($FilePath -like '*\msiexec.exe') {
@@ -117,7 +157,7 @@ function Invoke-Scenario([string] $Operation, [hashtable] $Options = @{}, [hasht
                 if ($script:Config.ProxyFailure) { throw 'Porta 40000 não é proxy SOCKS5.' }
                 [pscustomobject]@{ready=$true;protocol='socks5';address='127.0.0.1:40000'}
             }
-            function Start-Sleep([int] $Seconds) { if ($Seconds -ne 1) { throw 'Espera inesperada.' }; $script:State.SleepCalls++ }
+            function Start-Sleep([int] $Seconds,[int] $Milliseconds) { if ($Seconds -ne 1 -and $Milliseconds -ne 200) { throw 'Espera inesperada.' }; $script:State.SleepCalls++ }
             function Invoke-WebRequest { throw 'HTTP real bloqueado.' }
             function Invoke-RestMethod { throw 'HTTP real bloqueado.' }
         }
@@ -130,6 +170,8 @@ function Invoke-Scenario([string] $Operation, [hashtable] $Options = @{}, [hasht
                 'off' { Invoke-WarpSetup $false $false }
                 'install-only' { Invoke-WarpSetup $true $false }
                 'connect-only' { Invoke-WarpSetup $false $true }
+                'startup' { Invoke-WarpStartup }
+                'local-proxy' { Invoke-LocalProxyStartup }
             } } $Operation | ForEach-Object { $state.Output.Add($_) }
         } catch { $state.Error=$_.Exception.Message }
     } finally {
@@ -154,7 +196,7 @@ $sourceHash=Get-BytesHash $sourceBytes
 $tokens=$null; $errors=$null
 $ast=[Management.Automation.Language.Parser]::ParseInput([Text.Encoding]::UTF8.GetString($sourceBytes).TrimStart([char]0xfeff),$sourceFullPath,[ref]$tokens,[ref]$errors)
 Assert-Check ($errors.Count -eq 0) 'network.ps1 inválido; nada carregado.'
-$names=@('Assert-OfficialUri','Assert-CloudflareSignature','Get-WarpInstallation','Install-Warp','Invoke-WarpMsi','Test-WarpProxySettings','Connect-Warp','Invoke-WarpSetup')
+$names=@('Assert-OfficialUri','Assert-CloudflareSignature','Get-WarpInstallation','Install-Warp','Invoke-WarpMsi','Test-WarpProxySettings','Connect-Warp','Invoke-WarpSetup','Start-WarpGui','Invoke-WarpStartup','Get-LocalProxyHealth','Start-LocalProxyLauncher','Invoke-LocalProxyStartup')
 $nodes=@($ast.FindAll({param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst]},$false))
 $definitions=@(); $records=@()
 foreach ($name in $names) {
@@ -212,6 +254,59 @@ try {
         }
     }
     $order=@('--version','registration show','settings','mode proxy','proxy port 40000','settings','status','connect','status')
+    Test-Case 'local-proxy-unconfigured-does-nothing' {
+        $result=Invoke-Scenario 'local-proxy'
+        $evidence=Assert-Scenario $result @()
+        Assert-Check ($result.Output[0].skipped -and $result.LocalProxyLaunches -eq 0) 'Proxy não configurado foi iniciado.'
+        $evidence
+    }
+    Test-Case 'local-proxy-reuses-healthy-instance' {
+        $result=Invoke-Scenario 'local-proxy' @{LocalProxy=$true}
+        $evidence=Assert-Scenario $result @()
+        Assert-Check ($result.Output[0].healthy -and $result.Output[0].reused -and $result.LocalProxyLaunches -eq 0) 'Instância saudável não foi reutilizada.'
+        $evidence
+    }
+    Test-Case 'local-proxy-starts-independently-of-warp' {
+        $result=Invoke-Scenario 'startup' @{LocalProxy=$true;LocalProxyHealthy=$false;Autostart='0'}
+        $evidence=Assert-Scenario $result @()
+        Assert-Check ($result.Output[0].local_proxy.healthy -and $result.LocalProxyLaunches -eq 1) 'Proxy local não iniciou sem WARP.'
+        $evidence
+    }
+    Test-Case 'local-proxy-rejects-foreign-health-url' {
+        Assert-Scenario (Invoke-Scenario 'local-proxy' @{LocalProxy=$true;LocalProxyForeignUrl=$true}) @() 'health check do proxy'
+    }
+    Test-Case 'local-proxy-missing-launcher-reports-failure' {
+        Assert-Scenario (Invoke-Scenario 'local-proxy' @{LocalProxy=$true;LocalProxyHealthy=$false;LocalProxyMissing=$true}) @() 'Arquivos do proxy local'
+    }
+    Test-Case 'startup-reconnects-and-launches-signed-gui-without-msi' {
+        $result=Invoke-Scenario 'startup'
+        $evidence=Assert-Scenario $result $order
+        Assert-Check ($result.Output[0].connection.connected -and $result.Output[0].gui.running -and $result.GuiLaunches -eq 1) 'Startup não confirmou GUI e conexão.'
+        $evidence
+    }
+    Test-Case 'startup-reuses-existing-gui' {
+        $result=Invoke-Scenario 'startup' @{GuiRunning=$true}
+        $evidence=Assert-Scenario $result $order
+        Assert-Check ($result.GuiLaunches -eq 0 -and $result.Output[0].gui.reused) 'Interface duplicada.'
+        $evidence
+    }
+    foreach ($option in @(@{Autostart='0'},@{Egress='tor'},@{Network=$false})) {
+        Test-Case ('startup-skips-'+($option.Keys -join '-')) {
+            $result=Invoke-Scenario 'startup' $option
+            $evidence=Assert-Scenario $result @()
+            Assert-Check ($result.Output[0].skipped -and $result.GuiLaunches -eq 0) 'Startup não respeitou preferência.'
+            $evidence
+        }
+    }
+    Test-Case 'startup-absent-does-not-download-or-install' {
+        Assert-Scenario (Invoke-Scenario 'startup' @{Installed=$false}) @() 'WARP configurado, mas ausente'
+    }
+    Test-Case 'startup-rejects-unsigned-gui' {
+        Assert-Scenario (Invoke-Scenario 'startup' @{RejectSignature='Cloudflare WARP.exe'}) $order 'Assinatura simulada inválida'
+    }
+    Test-Case 'startup-reports-gui-exit-as-failure' {
+        Assert-Scenario (Invoke-Scenario 'startup' @{GuiExit=$true}) $order 'interface WARP encerrou'
+    }
     Test-Case 'auto-existing-signed-no-download-no-msi-no-new-registration' {
         $result=Invoke-Scenario 'auto'
         $evidence=Assert-Scenario $result $order

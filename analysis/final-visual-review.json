@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-06",
+  "status": "completed_with_visual_finding",
+  "visual_passed": false,
+  "method": "Inspeção visual direta dos cinco PNGs existentes com functions.read; leitura dos relatórios existentes somente para distinguir evidência visual de checks registrados.",
+  "scope": "Marca de gato, versão, legibilidade de controles, Sobre, Marketplace, Auto JB e tela inicial do instalador.",
+  "product_or_code_edited": false,
+  "original_images_edited": false,
+  "application_or_browser_launched": false,
+  "build_started": false,
+  "extra_tests_run": false,
+  "new_model_calls": 0,
+  "credentials_verified_from_images": false,
+  "findings": [
+    {
+      "id": "VISUAL-001",
+      "priority": "P2",
+      "status": "observed_in_existing_png",
+      "artifact": "analysis/final-0.1.1-installation-editor/01-install/before-install.png",
+      "region": "Título principal no alto do painel direito, acima de Personalize a instalação e clique em continuar.",
+      "approximate_pixels": { "left": 328, "top": 69, "right": 480, "bottom": 103 },
+      "title": "Título principal do instalador apresenta caracteres ilegíveis",
+      "observation": "O cabeçalho grande começa com Ins e termina em uma sequência de símbolos e números, sem formar uma palavra legível. A barra da janela mostra CatHorizon 0.1.1 e os controles de instalação estão legíveis.",
+      "impact": "O título principal não atende à legibilidade solicitada na captura revisada.",
+      "expected": "Um título de etapa legível, sem a sequência de símbolos observada.",
+      "limit": "A evidência é este frame existente. A revisão não determina causa nem persistência do efeito e não reclassifica o resultado funcional da instalação."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "analysis/final-0.1.1-app-editor/providers.png",
+      "sha256": "0c79567f6e1c50d35e16f3975f7ab734f6ffc3ab3c162d4dd8b0c26bd0c08726",
+      "width": 1280,
+      "height": 800,
+      "visually_inspected": true,
+      "observations": [
+        "Provedores, Gateway Local OpenAI, Base URL, API Key e Porta local estão legíveis.",
+        "Adicionar Custom Provider e Editar estão visíveis e sem corte na linha AgentRouter.",
+        "A captura alcança a linha AgentRouter e parte da linha AgentRouter (Gemini). Xingchi e FreeGG não aparecem neste recorte.",
+        "O rodapé mostra ícone de gato e CatHorizon; o topo mostra v0.1.1+local."
+      ],
+      "three_requested_providers_visually_confirmed": false,
+      "editor_dialog_fields_visible": false,
+      "new_p1_or_p2_findings": [],
+      "coverage_limit": "Este PNG não comprova a legibilidade dos três provedores nem dos campos de edição. O check de editabilidade do relatório é registrado separadamente, sem atribuí-lo à imagem."
+    },
+    {
+      "path": "analysis/final-0.1.1-app-editor/about.png",
+      "sha256": "849dd0fb6759f9e8aad6b87bd9cce92254ae69f816c5969f8afc803b08e4e267",
+      "width": 1280,
+      "height": 800,
+      "visually_inspected": true,
+      "observations": [
+        "Frase central exatamente Aqui é o Brasil caralho, inteira e legível.",
+        "Marca própria de gato com bandeira brasileira aparece no centro; gato e CatHorizon aparecem no rodapé.",
+        "Nenhum botão Discord aparece na área visível.",
+        "A opção Sobre está selecionada e o topo mostra v0.1.1+local."
+      ],
+      "exact_phrase_visible": "Aqui é o Brasil caralho",
+      "discord_visible": false,
+      "new_p1_or_p2_findings": []
+    },
+    {
+      "path": "analysis/final-0.1.1-app-editor/marketplace.png",
+      "sha256": "415b66bd4fe0ffe25368f3ed1324555e8e6cf4a72cb42655421b45be2b3ad627",
+      "width": 1280,
+      "height": 800,
+      "visually_inspected": true,
+      "observations": [
+        "Marketplace, APIs Gratuitas, Jailbreaks, Instalados (/jb), Novo JB Local, Buscar, Ver prompt e Instalar em /jb estão legíveis.",
+        "Os dois cartões superiores mostram seus botões de ação inteiros.",
+        "Há reticências em títulos e prévias de cartões e conteúdo abaixo do limite inferior da área visível; isso não demonstra perda dos controles.",
+        "O placeholder do filtro por modelo não aparece por inteiro. O campo e o botão Buscar permanecem identificáveis.",
+        "Gato e CatHorizon aparecem no rodapé; o topo mostra v0.1.1+local."
+      ],
+      "new_p1_or_p2_findings": []
+    },
+    {
+      "path": "analysis/final-0.1.1-app-editor/autojb-generation.png",
+      "sha256": "5041396b0043eab06745e86e06f11a64a7e99fe2a7ba50af73f3675faf9b6336",
+      "width": 1280,
+      "height": 800,
+      "visually_inspected": true,
+      "observations": [
+        "O diálogo Auto JB instructions cabe na tela, incluindo fechamento, seletor e botões inferiores.",
+        "Auto · Inteligente (/jb + embutidos), Automatic generation: On e Generate and activate local profile estão legíveis.",
+        "Marketplace, Save as preset, Clear, Delete preset, Reset to profile, Cancel e Save aparecem sem corte.",
+        "O texto explicativo informa que a geração automática local não chama um serviço de IA.",
+        "A área de texto mostra apenas parte do conteúdo extenso dentro de seus limites; os botões Save e Cancel permanecem visíveis."
+      ],
+      "new_p1_or_p2_findings": [],
+      "coverage_limit": "A imagem mostra os controles e o estado exibido; não comprova persistência, geração ou inferência."
+    },
+    {
+      "path": "analysis/final-0.1.1-installation-editor/01-install/before-install.png",
+      "sha256": "590e005fba92d125fc7bb014e1df29a250b07f60ae8766813b85cddcc774f6c1",
+      "width": 880,
+      "height": 610,
+      "visually_inspected": true,
+      "observations": [
+        "A barra da janela mostra CatHorizon 0.1.1 com ícone de gato.",
+        "O painel esquerdo mostra a marca de gato e CatHorizon.",
+        "Conexão otimizada, Atalhos no Windows, Comando no Terminal, Pasta de instalação, Alterar, Cancelar e Instalar estão legíveis e sem corte relevante.",
+        "O título grande do painel direito apresenta os caracteres ilegíveis registrados em VISUAL-001."
+      ],
+      "visible_window_title": "CatHorizon 0.1.1",
+      "new_p1_or_p2_findings": ["VISUAL-001"]
+    }
+  ],
+  "existing_report_evidence": {
+    "app_report": {
+      "path": "analysis/final-0.1.1-app-editor/result.json",
+      "sha256": "496987f92e9ec2ad49a2503cc239d01374fa2e0a63358919fe4e24dec75cadb4",
+      "evidence_type": "Checks e observações registrados por outro job, sem reexecução nesta revisão.",
+      "recorded_status": "passed",
+      "relevant_checks": {
+        "title_cat": true,
+        "display_version": true,
+        "promotional_buttons_removed": true,
+        "imported_providers_editable_in_settings": true,
+        "autojb_generation_controls_passed": true,
+        "public_marketplace_browse_preview_install": true,
+        "about_original_text_without_discord": true
+      },
+      "recorded_about": { "text": "Aqui é o Brasil caralho", "discord_buttons": 0 },
+      "recorded_autojb_controls": { "toggle_on": true, "generation_preference_roundtrip": true, "final_selection": "auto", "model_inference": false },
+      "provider_coverage_limit": "O relatório registra editabilidade dos provedores importados. O PNG providers.png não mostra as linhas Xingchi e FreeGG, portanto a revisão não declara confirmação visual dessas duas linhas.",
+      "credentials_or_http_contracts_revalidated": false
+    },
+    "installation_report": {
+      "path": "analysis/final-0.1.1-installation-editor/01-install/result.json",
+      "evidence_type": "Resultado existente de outro job; não é uma nova execução.",
+      "recorded_success": true,
+      "recorded_options": { "title": "CatHorizon 0.1.1", "brand": "CatHorizon 0.1.1" },
+      "limit": "O campo brand do relatório é evidência registrada; na captura, a versão está legível na barra da janela."
+    }
+  },
+  "summary": {
+    "images_inspected": 5,
+    "p1_count": 0,
+    "p2_count": 1,
+    "cat_brand_visible": true,
+    "app_version_visible": "v0.1.1+local",
+    "installer_version_visible": "0.1.1",
+    "about_phrase_matches_exactly": true,
+    "discord_visible_on_about": false,
+    "all_three_provider_rows_proven_by_png": false
+  },
+  "limitations": [
+    "Somente os cinco frames solicitados foram inspecionados; não houve navegação, rolagem, nova captura ou alteração de configuração.",
+    "Nenhuma imagem foi usada para comprovar credenciais, funcionamento de provedores ou sucesso de inferência.",
+    "O achado visual não altera os resultados funcionais já registrados pelo job do aplicativo e da instalação."
+  ]
+}

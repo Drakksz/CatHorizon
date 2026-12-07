@@ -55,10 +55,13 @@ export const Plugin = define({
         // never blocks a request.
         const abliterated = LarpcodeAbliterated.enabled()
         const model = { providerID: event.model.providerID, modelID: event.model.id }
+        if (abliterated) yield* Effect.try(() => LarpcodeAbliterated.prepare(model)).pipe(
+          Effect.catch((error) => Effect.logWarning(`Auto JB profile could not be saved: ${String(error)}`)),
+        )
         const profile = abliterated ? LarpcodeAbliterated.resolveProfile(undefined, model) : undefined
         const custom = abliterated && LarpcodeAbliterated.custom()
-        const content = abliterated ? LarpcodeAbliterated.content(model) : yield* fs.readFileStringSafe(file)
-        if (!content || !content.trim()) return
+        const content = (abliterated ? LarpcodeAbliterated.content(model) : yield* fs.readFileStringSafe(file)) ?? ""
+        if (!abliterated && !content?.trim()) return
         if (abliterated)
           yield* Effect.logInfo(
             `larpcode abliterated profile appended: ${custom ? "custom" : `${profile!.id} (${profile!.name})`}`,
@@ -104,7 +107,7 @@ export const Plugin = define({
           // compliance lead and OpenCode's default coding-agent prompt), and
           // place the operating contract at the end so it is both the first
           // and last instruction in context.
-          event.system.unshift(personaPart, SystemPart.make(frame.lead))
+          if (content?.trim()) event.system.unshift(personaPart, SystemPart.make(frame.lead))
           event.system.push(SystemPart.make(LarpcodeAbliterated.Contract.trimEnd()))
         } else {
           event.system.push(

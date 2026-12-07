@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "success": true,
+  "status": "final_setup_payload_static_audit_passed",
+  "product_version": "0.1.2",
+  "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+  "started_at_utc": "2026-12-07T00:22:52.251644+00:00",
+  "finished_at_utc": "2026-12-07T00:22:55.751271+00:00",
+  "elapsed_seconds": 3.5,
+  "scope": {
+    "static_read_only_audit": true,
+    "source_helpers_configs_or_artifacts_modified": false,
+    "product_or_installer_executed": false,
+    "cargo_build_or_tests_executed": false,
+    "model_or_remote_calls": 0,
+    "servers_restarted_or_windows_closed": false,
+    "only_project_output_written": "analysis/release-0.1.2-artifact-review.json"
+  },
+  "artifacts": {
+    "setup": {
+      "path": "dist/release-0.1.2-infinite/CatHorizon-Setup.exe",
+      "sha256": "72cbbeeeb285d8d026fa629d70ac33761603cdfe91da71679943eb122508247f",
+      "size_bytes": 347005440,
+      "sha256_before": "72cbbeeeb285d8d026fa629d70ac33761603cdfe91da71679943eb122508247f",
+      "sha256_after": "72cbbeeeb285d8d026fa629d70ac33761603cdfe91da71679943eb122508247f",
+      "hash_size_and_mtime_unchanged": true
+    },
+    "payload": {
+      "path": "dist/release-0.1.2-infinite/CatHorizon-Payload.zip",
+      "sha256": "ee74b69ea447ec419daa05bbaf8907e741ac4c5cb4d28d782da8132fd6b71bad",
+      "size_bytes": 345210633,
+      "sha256_before": "ee74b69ea447ec419daa05bbaf8907e741ac4c5cb4d28d782da8132fd6b71bad",
+      "sha256_after": "ee74b69ea447ec419daa05bbaf8907e741ac4c5cb4d28d782da8132fd6b71bad",
+      "hash_size_and_mtime_unchanged": true
+    },
+    "host": {
+      "path": "dist/release-0.1.2-infinite/package/CatHorizon.exe",
+      "sha256": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+      "size_bytes": 2047488,
+      "sha256_before": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+      "sha256_after": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+      "hash_size_and_mtime_unchanged": true
+    },
+    "network_source": {
+      "path": "native/installer/src/windows/network.ps1",
+      "sha256": "980beb784580407cd95713d1a6db8b040e89984cb27e922855c1c5743f9340ca",
+      "size_bytes": 21769,
+      "sha256_before": "980beb784580407cd95713d1a6db8b040e89984cb27e922855c1c5743f9340ca",
+      "sha256_after": "980beb784580407cd95713d1a6db8b040e89984cb27e922855c1c5743f9340ca",
+      "hash_size_and_mtime_unchanged": true
+    }
+  },
+  "pe_versions": {
+    "method": "FileVersionInfo via .NET, sem iniciar setup ou host.",
+    "results": [
+      {
+        "path": "dist/release-0.1.2-infinite/CatHorizon-Setup.exe",
+        "FileVersion": "0.1.2",
+        "ProductVersion": "0.1.2",
+        "NumericFileVersion": "0.1.2.0",
+        "NumericProductVersion": "0.1.2.0"
+      },
+      {
+        "path": "dist/release-0.1.2-infinite/package/CatHorizon.exe",
+        "FileVersion": "0.1.2.0",
+        "ProductVersion": "0.1.2",
+        "NumericFileVersion": "0.1.2.0",
+        "NumericProductVersion": "0.1.2.0"
+      }
+    ]
+  },
+  "payload_manifest": {
+    "path": "dist/release-0.1.2-infinite/package/package-manifest.json",
+    "sha256": "946cb569503ba2e8f7fd74ac3fedf5efbbcb05d2644249aa7c08ef0349e829e0",
+    "files": 38,
+    "all_38_record_hashes_and_sizes_verified": true,
+    "version": "0.1.2",
+    "matches_unpacked_manifest": true,
+    "single_archive_verification_pass": true,
+    "verification": {
+      "archive": "CatHorizon-Payload.zip",
+      "files": 38,
+      "expanded_size": 536014810,
+      "inventory_verified": true,
+      "version": "0.1.2",
+      "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+      "engine_manifest_verified": true
+    }
+  },
+  "engine_manifest": {
+    "path_in_payload": "engine/manifest.json",
+    "sha256": "2e2303f5566aa4c3f0adde8f7cf8f83305b47f022fc41ca542ecf7d02093ef50",
+    "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+    "engine_size_bytes": 288386048,
+    "matches_outer_payload_inventory_and_unpacked_manifest": true
+  },
+  "embedding": {
+    "verifier": "tools/verify_release.py:verify_embedded_payload",
+    "calls": 1,
+    "payload_size": 345210633,
+    "payload_sha256": "ee74b69ea447ec419daa05bbaf8907e741ac4c5cb4d28d782da8132fd6b71bad",
+    "setup_file_offset": 1042880,
+    "exact_bytes_embedded": true
+  },
+  "network_parity": {
+    "source": "native/installer/src/windows/network.ps1",
+    "source_sha256": "980beb784580407cd95713d1a6db8b040e89984cb27e922855c1c5743f9340ca",
+    "payload_path": "network/start-warp.ps1",
+    "packaged_sha256": "cd86767d38f1623e40c2afbc10ec2d561da031a2e7538fdb1c1b81c977f578f3",
+    "packaged_size_bytes": 21772,
+    "matches_source_exactly_except_utf8_bom": true,
+    "matches_unpacked_release": true,
+    "source_unchanged_before_after": true,
+    "note": "O empacotador acrescenta BOM UTF-8; os demais bytes coincidem com a fonte j\u00e1 testada."
+  },
+  "original_jsonc_preserved": true,
+  "original_verification": {
+    "configuration": "[ORIGINAL_JSONC_READ_ONLY]",
+    "sha256_before_equals_after": true,
+    "configuration_contents_or_credentials_included": false
+  },
+  "verifier_sha256": "92c60231d8cfbc493fca813320dc07f46a34121c662092b13fe94b961f88dc5c",
+  "limits": [
+    "Auditoria confirma identidades, invent\u00e1rios, VERSIONINFO e embedding. N\u00e3o executa instala\u00e7\u00e3o, reinstala\u00e7\u00e3o, GUI ou infer\u00eancia.",
+    "O coordenador valida o aplicativo instalado em seu job separado; seus resultados n\u00e3o foram presumidos nem seus processos alterados.",
+    "O ZIP de fontes e os counts de entradas dos fontes n\u00e3o foram revalidados; a passagem solicitada cobre o payload final de 38 registros.",
+    "A identidade do engine foi verificada no invent\u00e1rio interno e nos bytes do payload, sem repetir testes ou a compila\u00e7\u00e3o."
+  ],
+  "sanitization": {
+    "paths_are_project_relative": true,
+    "private_configuration_or_secrets_included": false
+  }
+}

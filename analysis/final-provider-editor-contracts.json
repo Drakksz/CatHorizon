@@ -1,0 +1,80 @@
+{
+  "success": true,
+  "validation": "Compiled final engine HTTP contracts with disposable profiles and local SSE fixtures",
+  "engine": "source/.cathorizon-build/20261206-200956-2f31ca/cli/cli-windows-x64/bin/opencode.exe",
+  "engine_sha256": "508f7bcf4a280b5ac44e76b570173622b5662b85a4f4c20774189ae457699fea",
+  "checks_passed": 56,
+  "checks_failed": 0,
+  "key_and_model_updates": 6,
+  "local_generation_calls": 6,
+  "providers": [
+    {
+      "id": "xingchi",
+      "passed_rounds": [1, 2],
+      "fixture_path": "/xingchi/v1/responses",
+      "current_key_and_model_used": true,
+      "original_key_and_models_restored": true
+    },
+    {
+      "id": "freegg",
+      "passed_rounds": [1, 2],
+      "fixture_path": "/freegg/v1/responses",
+      "current_key_and_model_used": true,
+      "original_key_and_models_restored": true
+    },
+    {
+      "id": "agentrouter",
+      "passed_rounds": [1, 2],
+      "fixture_path": "/agentrouter/v1/chat/completions",
+      "current_key_and_model_used": true,
+      "original_key_and_models_restored": true
+    }
+  ],
+  "configuration": {
+    "three_imported_providers_listed": true,
+    "automatic_integration_without_manual_OPENCODE_CONFIG": true,
+    "canonical_reload_verified": true,
+    "original_fixture_jsonc_byte_preserved": true,
+    "local_comment_preserved": true,
+    "opaque_settings_and_headers_preserved": true,
+    "timeouts_preserved": true,
+    "reasoning_and_model_options_preserved": true,
+    "per_model_package_preserved": true,
+    "local_overrides_absent_after_restoration": true
+  },
+  "authentication": {
+    "anonymous_routes_checked": 7,
+    "all_returned_401": true
+  },
+  "accounts": {
+    "stale_environment_keys_seeded": true,
+    "stale_active_accounts_seeded": 3,
+    "inactive_account_sentinel_seeded": true,
+    "preexisting_count": 4,
+    "remaining_after_override_restoration": 4,
+    "preexisting_accounts_unchanged": true,
+    "editor_owned_credentials_remaining_after_restoration": 0,
+    "final_fixture_cleanup_requested_ids": 7,
+    "final_fixture_credentials_remaining": 0,
+    "cleanup_passed": true
+  },
+  "isolation": {
+    "profile_isolated": true,
+    "real_credentials_used": false,
+    "external_provider_called": false,
+    "unexpected_fixture_routes": 0,
+    "owned_process_tree_termination_confirmed": true,
+    "product_and_helpers_changed_during_validation": false,
+    "rerun_needed": false
+  },
+  "evidence": {
+    "result": "analysis/final-provider-editor-contracts/result.json",
+    "result_sha256": "722e542c44faee4a00aa685d567cf3f00dbeb1de94ca9fd7daffcd5fe57090bc",
+    "private_logs": [
+      "analysis/final-provider-editor-contracts/stdout.private.log",
+      "analysis/final-provider-editor-contracts/stderr.private.log"
+    ],
+    "disposable_profile": "analysis/final-provider-editor-contracts/profile"
+  },
+  "scope": "The result proves backend HTTP editing, local inference transport, preservation and restoration. Native GUI validation is owned by the principal agent."
+}

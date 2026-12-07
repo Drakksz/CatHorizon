@@ -1,7 +1,7 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.2",
   "upstreamVersion": "5.0.0",
-  "buildRevision": "20261206-161757-52431a",
+  "buildRevision": "20261206-211549-0e54ea",
   "sourceModules": [
     {
       "path": "packages/util/src/larpcode-settings.ts",
@@ -63,7 +63,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "ab43f37b8322d43839e18ce7efdd5c486042360f8c709e458fa901b85a4fe595"
+      "finalSha256": "8a80614435c824be2e61d9797fb6dd8f1aaf8567e70bd933e2a67658bfea2fcd"
     },
     {
       "path": "packages/util/src/larpcode-discord-rpc.ts",
@@ -1862,7 +1862,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "279395312e408cbec2d78f901f774c7f4d10bd5ce43d71e308af3f7923ba96f0"
+      "finalSha256": "505cab5222b3f6983184eb7bab59408b693c0b379da333913491afe494e32531"
     },
     {
       "path": "packages/server/src/middleware/authorization.ts",
@@ -2103,7 +2103,7 @@
         "VariableDeclaration",
         "VariableDeclaration"
       ],
-      "finalSha256": "ecaddbca176ed163706439e33aa0fef424672e30567bf363f8a700d61910b65e"
+      "finalSha256": "c5d3cfe1064b8134043d439e9f3ef126323e26f1de017a00f22783ce2409c1d2"
     },
     {
       "path": "packages/core/src/larpcode-abliterated.ts",
@@ -2187,7 +2187,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "96e9a21456af9d10dd0ae21f2c14c8c711044bdc28c8964c6627b47642960cec"
+      "finalSha256": "b68f7f683ea989233f2013542dfa1c07efad652b11f50303af6270a2ad5aa8a8"
     },
     {
       "path": "packages/core/src/gambiarra-jb-store.ts",
@@ -2240,7 +2240,7 @@
         "FunctionDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "c7e9480e459cccbf18bc79d71d23b0b667d39b6eeee4258e4026a01ee9f359c3"
+      "finalSha256": "fcadeef4f7f921b2f7357870d5cc5ac7d04801752c57d1bbae23d379da49356b"
     },
     {
       "path": "packages/core/src/config/plugin/mcp.ts",
@@ -2487,7 +2487,7 @@
         "ImportDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "6ca78f4440b32e56c1e51c7a4cfec6cf1e24258be77c469ecabf322961b24c81"
+      "finalSha256": "b1c84b9164f89baa28a3927ef5f16609d093ac64222bb1bf2a2f958ee73b9e7c"
     },
     {
       "path": "packages/core/src/larpcode-jb-frame.ts",
@@ -3517,7 +3517,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "0e059b4b1888b9cc849544572510811c99b8f27fa57deec01aa0d80f89d57ab2"
+      "finalSha256": "57b380c6b9992f030d3de533c370906d561b33cca457706871473e02a1ac45dc"
     },
     {
       "path": "packages/core/src/plugin/supervisor.ts",
@@ -3969,7 +3969,7 @@
         "FunctionDeclaration",
         "FunctionDeclaration"
       ],
-      "finalSha256": "ccf9f351192e825adfa273dc43099fdb6aacaf4c3e5ed7aba49c7f517c386350"
+      "finalSha256": "d47b682f458bc0a8d94f21de905dcfe5c1bd2937444fa653a2cee09262e420a3"
     },
     {
       "path": "packages/server/src/handlers/larpcode-settings.ts",
@@ -4045,7 +4045,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "af9c9c656ee0ecd4be63bb38e2e00c54236720f134bc3ea53538fcb1dfbf3dd2"
+      "finalSha256": "a82b03e880c043b6fb8b611d91b30e651756fc3790e97c04919b3673e0f7b548"
     },
     {
       "path": "packages/core/src/gambiarra-image.ts",
@@ -4227,7 +4227,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "88e0b26de93ed49c38ec4c44b84065129dd6409a1824771f2e082bba849c1995"
+      "finalSha256": "03001bd3b3fd9eec8bc10d8efdc09a9f692d0deea202fd1f5d93a88046117d5e"
     },
     {
       "path": "packages/server/src/larpcode-agent-export.ts",
@@ -4345,7 +4345,7 @@
         "FunctionDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "fb6bcadf1a4c141731cdc29c4a23de07cb1a67969fd8a7286bc664b5b15d1583"
+      "finalSha256": "61ac58e7af18fd99336e5334bda372d60bef8d4f311510d4cf01bddc22501fc0"
     },
     {
       "path": "packages/server/src/routes.ts",
@@ -4734,10 +4734,55 @@
         "VariableDeclaration",
         "ExpressionStatement"
       ],
-      "finalSha256": "371d0c26c79b8da83d11be84c9545b9f386fd270fc9a0fac744fec2cbbf3df3d"
+      "finalSha256": "816a48828d0142f98ea10aba0173ed240bde7ab50b4ebbc0d98b21d84d2a5135"
     }
   ],
   "manualAdaptations": [
+    {
+      "path": "packages/core/src/cathorizon-infinite.ts",
+      "sha256": "3496750ca064d4d206ebf06916dc8c2e6b56be2fefa705b6cbcf7f0954fa250f",
+      "reason": "Limit the original Infinite transcript optimization and local automatic summary to the nine predefined providers, preserving normal compaction elsewhere"
+    },
+    {
+      "path": "packages/core/src/cathorizon-gateway-request.ts",
+      "sha256": "b1a5bf6120c9fbfebda6832968edb7d51983735c876542442d6349fc058fc580",
+      "reason": "Apply canonical provider HTTP hooks to the separate local gateway without creating stored sessions"
+    },
+    {
+      "path": "packages/core/src/config.ts",
+      "sha256": "7a64ecf2e6f1b67fa38845612a64f8ffdb67fb203901c64d4e351361e8755882",
+      "reason": "Keep inherited original configuration below editable CatHorizon overrides while preserving explicit configuration precedence"
+    },
+    {
+      "path": "packages/core/src/cathorizon-provider-credentials.ts",
+      "sha256": "7b0b246ab29355356aa9c0590c6c73b4cd7ccd9fd714515211b10900a2d3cd34",
+      "reason": "Synchronize only editor-owned credentials through the canonical credential service, preserving existing accounts"
+    },
+    {
+      "path": "packages/ai/src/provider-error.ts",
+      "sha256": "77268925acacf064c63a1eca35274a0f2772d99da50a6bbc613017e4358d9850",
+      "reason": "Classify the gateway content-blocked response as a non-retryable content policy error"
+    },
+    {
+      "path": "packages/core/src/generate.ts",
+      "sha256": "910e33a7cbff263b95b7ab8c7798d8312a5952d8ad43fa39b3ac310fda45172b",
+      "reason": "Use the canonical coding client headers for stateless text generation, consistently with chat sessions"
+    },
+    {
+      "path": "packages/util/src/cathorizon-config.ts",
+      "sha256": "99737ef86b3dfc9d05f7110889da82aa28cc9135350cf7c2e4a9dbb756ca2763",
+      "reason": "Original CatHorizon implementation for a read-only OpenCode JSONC source with isolated profile writes"
+    },
+    {
+      "path": "packages/core/src/gambiarra-jb-catalog.ts",
+      "sha256": "f838e15f027935d3f7c9d6a445cb52ec2d162bec996c1cf2679f76da1430a77d",
+      "reason": "Original CatHorizon implementation for public Marketplace browsing and local installation"
+    },
+    {
+      "path": "packages/core/src/tool/plugin/autojb.ts",
+      "sha256": "953bdd3053c0cd5be641141e70fcf763ccf4f02014ef4e2da4f531fed15fea78",
+      "reason": "Original CatHorizon agent tool for catalog access and AI-authored local profiles"
+    },
     {
       "path": "packages/tui/src/component/logo.tsx",
       "sha256": "4e65475f629267e750c5cfcc3ae466ceed79170cbcf3c0565b154844c8c511a0",
@@ -4913,7 +4958,7 @@
     },
     {
       "path": "packages/cli/script/v5-web-assets.ts",
-      "sha256": "06b0f5f465ae91ae8fbb5bceaeda20840e270fed6a86a3d12d6412d69cc05580",
+      "sha256": "cda9630acca652c18e0ef5b23686f2f680bd5401ff8edb04eb6813f86af66a52",
       "reason": "Build, branding, workspace dependency or original-source layout adaptation"
     }
   ],
@@ -4929,7 +4974,7 @@
     ]
   },
   "sourceArchive": {
-    "requiredInputFiles": 3004,
+    "requiredInputFiles": 3013,
     "missingOrExcluded": [],
     "externalRecoveredTreeRequiredForBuild": false
   },

@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "status": "stable-for-commit",
+  "scope": "Align the alternative app source with the existing embedded Infinite provider group; preserve the final 0.1.2 runtime.",
+  "source_changed": "source/packages/app/src/providers/models/models.tsx",
+  "source_sha256": "259e7e31a23ed442fb727d822c487c865d05fd1eab9c5c719bd1211a13937c0a",
+  "api_preserved": "isFreeModel(model: { provider: { id: string }; cost?: { input: number } })",
+  "eligible_providers": [
+    "opencode", "pollinations", "beaverai", "ovhcloud", "kilo-free",
+    "vireonix", "jarvisclaw", "apisfreellm", "miklium"
+  ],
+  "cost_guard": "!model.cost || model.cost.input === 0",
+  "excluded_private_providers": ["xingchi", "freegg", "agentrouter", "agentrouter-gemini"],
+  "other_negative_cases": ["new-custom", "ollama", "lmstudio", "openai", "anthropic", "google"],
+  "compiled_reference": {
+    "path": "source/packages/v5-web/assets/_assets/models-BUAMkQrC.js",
+    "line": 98,
+    "sha256": "c21551df108cd305e9f2b7a524d8302c85899a6991fdfd902df196bb4330fed9",
+    "edited": false
+  },
+  "validation": {
+    "syntax_passed": true,
+    "syntax_tool": "Existing TypeScript 6.0.3 transpileModule with diagnostics; no application build or module execution.",
+    "method": "Evaluate the actual extracted TSX predicate after transpilation and the actual embedded JavaScript predicate against the same independent expected outcomes.",
+    "cases_passed": 57,
+    "cases_failed": 0,
+    "original_provider_ids_checked": 9,
+    "excluded_provider_ids_checked": 10,
+    "cost_states": [0, "missing", 1],
+    "all_nine_originals_accept_zero_or_missing_cost": true,
+    "private_custom_and_out_of_scope_providers_rejected": true,
+    "positive_cost_rejected_for_every_provider": true,
+    "source_compiled_predicates_agree": true
+  },
+  "final_engine": {
+    "path": "source/.cathorizon-build/20261206-205141-6a5793/cli/cli-windows-x64/bin/opencode.exe",
+    "sha256": "2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb",
+    "sha256_rechecked": true,
+    "rebuilt_or_executed": false
+  },
+  "preserved_validation": {
+    "gateway": "analysis/final-0.1.2-gateway-ui.json",
+    "gateway_checks_passed": 23,
+    "editor": "analysis/final-0.1.2-editor-gateway.json",
+    "editor_rounds_passed": 6
+  },
+  "unchanged": ["embedded assets", "binaries", "manifests", "prices", "provider configuration", "HTTP helpers"],
+  "remote_calls": 0,
+  "limitation": "This check establishes label eligibility and parity with the existing runtime. Infinite is the existing group label; it does not establish unlimited upstream service."
+}

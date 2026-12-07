@@ -2,7 +2,7 @@
 
 ## Procedência
 
-- Entrada: `C:\Users\Drakksz\Desktop\Nova pasta (6)\GambiarraInfinite-V5-Setup.exe`; 345701668 bytes.
+- Entrada: `${USER_HOME}\Desktop\Nova pasta (6)\GambiarraInfinite-V5-Setup.exe`; 345701668 bytes.
 - SHA-256: `e498513d726806d52ae504926980cc7c925061a83514b64fa48eb3444b15bb6b`.
 - Executável e scripts extraídos não foram executados; endpoints não foram acessados.
 - Original não foi alterado. O payload opaco não foi extraído nem descriptografado.

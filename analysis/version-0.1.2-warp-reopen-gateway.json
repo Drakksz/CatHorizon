@@ -1,0 +1,15 @@
+{
+  "version": "0.1.2",
+  "success": true,
+  "gui_started_by_direct_app": true,
+  "connection": {
+    "connected": true,
+    "mode_verified": true,
+    "proxy": "127.0.0.1:40000",
+    "proxy_protocol": "socks5",
+    "proxy_ready": true,
+    "registration_created": false
+  },
+  "fresh_msi_install_executed": false,
+  "source": "analysis/final-0.1.2-installed-gateway-02/result.json"
+}

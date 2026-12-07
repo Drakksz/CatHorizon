@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "target_version": "0.1.2",
+  "status": "passed",
+  "success": true,
+  "engine": "source/.cathorizon-build/20261206-211549-0e54ea/cli/cli-windows-x64/bin/opencode.exe",
+  "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+  "engine_sha256_preserved": true,
+  "helper": "tools/check_gateway.py",
+  "helper_sha256": "b1d1351c0ea28e49c29fb08d39fda4c0e4f7e685c18008017f4965015ceb1ea8",
+  "helper_execution_count": 1,
+  "helper_exit_code": 0,
+  "duration_seconds": 4.114,
+  "checks": {
+    "passed": 56,
+    "failed": 0,
+    "total": 56,
+    "all_passed": true,
+    "details": "analysis/release-0.1.2-gateway/result.json"
+  },
+  "coverage": {
+    "control_anonymous_get_and_post_rejected_401": true,
+    "own_gateway_key_by_bearer_and_x_api_key": true,
+    "missing_or_provider_key_rejected_401": true,
+    "public_health_ready": true,
+    "private_and_recursive_models_excluded_from_catalog_and_execution": true,
+    "unknown_models_rejected_404_before_sse": true,
+    "private_global_default_preserved": true,
+    "own_selected_default_and_first_pool_model_used": true,
+    "json_and_sse_exact_ok": true,
+    "native_chat_and_responses_upstream": true,
+    "tool_call_and_result_roundtrip": true,
+    "own_key_rotation": true,
+    "empty_key_reset_while_running": true,
+    "new_key_persisted": true,
+    "disable_closes_port_and_reenable_recovers": true,
+    "busy_port_returns_409_and_recovery_succeeds": true,
+    "listener_owned_by_engine_on_loopback_only": true,
+    "global_config_preserved": true,
+    "no_credentials_registered": true,
+    "engine_bytes_preserved": true
+  },
+  "key_reset": {
+    "requested_empty_key": true,
+    "listener_was_active": true,
+    "listener_still_active": true,
+    "new_key_nonempty": true,
+    "new_key_differs_from_previous": true,
+    "local_value_nonempty": true,
+    "local_value_matches_new_key": true,
+    "previous_key_rejected": true,
+    "new_key_accepted": true
+  },
+  "fixture_only": true,
+  "scripted_api_fixture": true,
+  "profile_isolated": true,
+  "real_credentials_used": false,
+  "remote_model_called": false,
+  "fixture_calls": 10,
+  "unexpected_fixture_routes": 0,
+  "cleanup": {"tree_termination_confirmed": true},
+  "owned_process_exited": true,
+  "evidence": {
+    "original_result": "analysis/release-0.1.2-gateway/result.json",
+    "original_result_sha256": "0317834ea416a4c381413501c15d3567487afbf90388c543c4cd607130d59191",
+    "original_result_preserved": true,
+    "execution_capture": "analysis/release-0.1.2-gateway/execution.json"
+  },
+  "preservation": {
+    "product_or_helpers_edited": false,
+    "helper_changed_during_run": false,
+    "original_profile_or_real_credentials_used": false,
+    "persistent_user_machine_environment_written": false,
+    "source_hashes_before_and_after": {
+      "tools/check_gateway.py": "b1d1351c0ea28e49c29fb08d39fda4c0e4f7e685c18008017f4965015ceb1ea8",
+      "tools/check_provider_editor_contracts.py": "346d98afe8bedce07ed40d1f087796909cce4ed92e4b9adbb7c2b8f752b42045",
+      "tools/smoke_engine.py": "480a463a944203f83093ce695405cedec30e513cec1824a77c641a6bb9b0b02c",
+      "tools/smoke_installer_ui.py": "f76b3c395d230347a221d9f5876e75ed7eb630ced3965979e2cad8959455c1ad",
+      "analysis/v5-smoke-execution-plan.json": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427"
+    },
+    "credential_values_or_absolute_paths_in_summary": false
+  },
+  "findings_in_covered_contracts": [],
+  "limits": [
+    "Uma execução dos 56 contratos no motor identificado pelo hash acima, somente com fixtures locais. Não demonstra inferência remota nem disponibilidade universal de provedores.",
+    "Entrada Chat Completions com JSON/SSE; Responses é um adaptador upstream nesta fixture. Gemini upstream e variantes específicas IPv6/espaços na chave não foram acrescentados.",
+    "O gateway usa modelo custom normal permitido; isso não concede rótulo ou otimização Infinite. Os guards de contexto/compactação têm sua evidência fonte separada em analysis/infinite-context-provider-tests.json.",
+    "Contenção por configuração e proxy local, sem captura de pacotes do sistema operacional. Perfis, settings, bancos e logs privados permanecem locais e não devem acompanhar o resumo público.",
+    "Não houve build, instalação, GUI ou repetição de outras suítes nesta atividade."
+  ]
+}

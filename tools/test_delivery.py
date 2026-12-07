@@ -201,6 +201,30 @@ class SourceArchiveTests(unittest.TestCase):
             self.assertNotIn("analysis/runtime/profile/private.json", archive.namelist())
             self.assertNotIn("analysis/stdout.private.log", archive.namelist())
 
+    def test_relatorios_publicos_anonimizam_caminhos_inclusive_json_aninhado(self) -> None:
+        original = json.dumps({
+            "project": str(self.root / "analysis" / "result.json"),
+            "outside": str(Path.home() / "AppData" / "Local" / "example"),
+            "nested": json.dumps({"path": str(self.root / "nested")}),
+            "url": "https://github.com/Drakksz/CatHorizon", "count": 38, "passed": True,
+        }).encode("utf-8")
+        report = self.write("analysis/public-paths.json", original)
+        exported = self.module.public_report_content("analysis/public-paths.json", original)
+        value = json.loads(exported)
+        self.assertTrue(value["project"].startswith("${PROJECT_ROOT}"))
+        self.assertTrue(value["outside"].startswith("${USER_HOME}"))
+        self.assertTrue(json.loads(value["nested"])["path"].startswith("${PROJECT_ROOT}"))
+        self.assertEqual((value["count"], value["passed"]), (38, True))
+        self.assertEqual(value["url"], "https://github.com/Drakksz/CatHorizon")
+        self.assertEqual(self.module.public_report_content("analysis/public-paths.json", exported), exported)
+        self.module.archive(self.output)
+        with zipfile.ZipFile(self.output) as archive:
+            self.assertEqual(archive.read("analysis/public-paths.json"), exported)
+            entry = next(item for item in json.loads(archive.read("source-manifest.json"))["files"]
+                if item["path"] == "analysis/public-paths.json")
+            self.assertEqual((entry["size"], entry["sha256"]), (len(exported), digest(exported)))
+        self.assertEqual(report.read_bytes(), original)
+
     def test_exclusoes_source_independem_de_maiusculas_no_windows(self) -> None:
         self.write("source/NODE_MODULES/vendor.bin", b"dependencia instalada")
         self.write("source/.CATHORIZON-BUILD/result.bin", b"saida de compilacao")

@@ -46,112 +46,112 @@
   "files": [
     {
       "name": "SDL2.dll",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\SDL2.dll",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\SDL2.dll",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\SDL2.dll",
       "sha256": "de23db1694a3c7a4a735e7ecd3d214b2023cc2267922c6c35d30c7fc7370d677",
       "bytes": 2500096
     },
     {
       "name": "ggml-base.dll",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-base.dll",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-base.dll",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-base.dll",
       "sha256": "8d39c07aa87336605b9f635a620dca54717a05ee469a0a8360a98548c13f79f0",
       "bytes": 730112
     },
     {
       "name": "ggml-cpu-alderlake.dll",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-alderlake.dll",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-alderlake.dll",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-alderlake.dll",
       "sha256": "ad8f82b0844638d32ae3430164253c2959c6ced3df91dfe537bf4a4659a78192",
       "bytes": 1020928
     },
     {
       "name": "ggml-cpu-cannonlake.dll",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-cannonlake.dll",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-cannonlake.dll",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-cannonlake.dll",
       "sha256": "ee77279108cabd969f343d59e1b276cd4865e253fd9a95ff2964a3ffc8deb1e1",
       "bytes": 1064448
     },
     {
       "name": "ggml-cpu-cascadelake.dll",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-cascadelake.dll",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-cascadelake.dll",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-cascadelake.dll",
       "sha256": "5fc36128c3fd4bdd9695a15a6fb107f0ddae8dfdfff5ebeb2c164cb86fab6c44",
       "bytes": 1069056
     },
     {
       "name": "ggml-cpu-haswell.dll",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-haswell.dll",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-haswell.dll",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-haswell.dll",
       "sha256": "4f73242546d21ac9d969d7f0b65b59425b6735f200a282217e4bcdb1241b7412",
       "bytes": 1021952
     },
     {
       "name": "ggml-cpu-icelake.dll",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-icelake.dll",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-icelake.dll",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-icelake.dll",
       "sha256": "0c81fb0c1eb667d16704db6769746452204765948e0acccf5a4ac0c24d48de87",
       "bytes": 1069056
     },
     {
       "name": "ggml-cpu-sandybridge.dll",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-sandybridge.dll",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-sandybridge.dll",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-sandybridge.dll",
       "sha256": "7359322839c10611644a5f4905ae2bf94727f0d75199f7952c0156bbc07428a4",
       "bytes": 1051136
     },
     {
       "name": "ggml-cpu-skylakex.dll",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-skylakex.dll",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-skylakex.dll",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-skylakex.dll",
       "sha256": "1677c24c9dfc47e78af1a23151c39d7275198bc6195c6d3c6b303ab845527d48",
       "bytes": 1064448
     },
     {
       "name": "ggml-cpu-sse42.dll",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-sse42.dll",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-sse42.dll",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-sse42.dll",
       "sha256": "12750ca1f363f89aac65897eec07e263f529fd4935d0ee12922663c7904b95e2",
       "bytes": 854016
     },
     {
       "name": "ggml-cpu-x64.dll",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-x64.dll",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-cpu-x64.dll",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-x64.dll",
       "sha256": "c693e520294a5c4c664676d32a5adbd4dd4afc737abd7f722299833d46807ad1",
       "bytes": 859136
     },
     {
       "name": "ggml-small-q5_1.bin",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-small-q5_1.bin",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml-small-q5_1.bin",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-small-q5_1.bin",
       "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
       "bytes": 190085487
     },
     {
       "name": "ggml.dll",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml.dll",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\ggml.dll",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml.dll",
       "sha256": "854b3c776bf7b5dfe12dc64206a81fece241582d49adff87346b934e1f006361",
       "bytes": 62464
     },
     {
       "name": "whisper-cli.exe",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\whisper-cli.exe",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\whisper-cli.exe",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\whisper-cli.exe",
       "sha256": "5d6dfed3346283b7deda6059540903c9fcffb438bdb9691dbbef8703215e74ab",
       "bytes": 500736
     },
     {
       "name": "whisper-server.exe",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\whisper-server.exe",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\whisper-server.exe",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\whisper-server.exe",
       "sha256": "214418f6705775f8a10fa21f9e4c76f1cd64b3446253cb4d6d9ce0d7c54e9292",
       "bytes": 747520
     },
     {
       "name": "whisper.dll",
-      "original_path": "C:\\Users\\Drakksz\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\whisper.dll",
+      "original_path": "${USER_HOME}\\Desktop\\Nova pasta (6)\\GambiarraInfinite\\deps\\whisper\\whisper.dll",
       "path": "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\whisper.dll",
       "sha256": "9b97c86cc0980bf630c673916b2ab7a3f8f591bc8ed59361210d21d111b61e79",
       "bytes": 1315840

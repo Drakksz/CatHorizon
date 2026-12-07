@@ -1,0 +1,182 @@
+{
+  "review_status": "snapshot_review_complete_auth01_pending_review",
+  "reviewed_at_utc": "2026-12-06T23:04:00.415379+00:00",
+  "snapshot_note": "As evidências de código e hashes pertencem ao momento da revisão. Este relatório não certifica alterações posteriores nem o build final; as evidências de execução do motor final serão registradas pela validação delegada.",
+  "next_runtime_validation": {
+    "status": "awaiting_final_engine_and_explicit_delegation",
+    "planned_scope_if_delegated": "Uma única sessão CHAT por alvo: Gemini Carbon, FreeGG e Xingchi.",
+    "remote_calls_authorized_or_executed_by_this_status_update": 0
+  },
+  "scope": {
+    "task": "Revisão somente em leitura das rotas do editor, sincronização canônica, seleção de credenciais e afinidade de transporte.",
+    "product_source_modified_this_phase": false,
+    "harness_or_other_agent_helpers_modified": false,
+    "output": "analysis/agent-provider-auth-review.json",
+    "model_or_provider_http_calls": 0,
+    "original_service_or_database_used": false,
+    "provider_credentials_forwarded_to_subprocess": false,
+    "build_or_provenance_changes": false,
+    "carbon_full_chat_executed": false
+  },
+  "ai_fix_49_pass_summary": {
+    "source_report": "analysis/agent-agentrouter-live.json",
+    "test_file": "source/packages/ai/test/provider-error.test.ts",
+    "bun_version": "1.4.4",
+    "passed": 49,
+    "failed": 0,
+    "assertions": 130,
+    "rerun_this_phase": false,
+    "source_hashes_still_match_tested_snapshot": true,
+    "behavior": "content-blocked literal ou código estruturado produz ContentPolicy, com isRetryable=false. O mapeamento já existente de Generate projeta reason=content_filter.",
+    "request_or_retry_policy_modified": false,
+    "sha256": {
+      "source/packages/ai/src/provider-error.ts": "77268925acacf064c63a1eca35274a0f2772d99da50a6bbc613017e4358d9850",
+      "source/packages/ai/test/provider-error.test.ts": "56bf08cf53e2970d02845d9c3dace04613d16e3ae1c4111ab33fbe137ec5b390"
+    }
+  },
+  "previous_base_url_finding": {
+    "status": "fixed_in_current_source",
+    "path": "source/packages/core/src/gambiarra-custom-providers.ts",
+    "line": 192,
+    "observed_fix": "upsert reconhece referências {env:...} e {file:...}, inclusive em uma baseURL composta, evitando aplicar URL.canParse ao token sem resolução. A preservação de referências herdadas continua no overlay.",
+    "editor_tests_reported_by_request": 17,
+    "editor_tests_rerun_by_this_review": false,
+    "test_result_claim": "O pedido informa uma reexecução pelos responsáveis; esta revisão não atribui resultado a essa execução.",
+    "previous_review": "analysis/agent-agentrouter-live.json#editor_read_only_review",
+    "previous_finding_remains_open": false
+  },
+  "canonical_sync_review": {
+    "module": "source/packages/core/src/cathorizon-provider-credentials.ts",
+    "routes": {
+      "list": "GET /_larpcode/custom-providers retorna o overlay de configuração.",
+      "save": "POST /_larpcode/custom-providers grava o overlay e chama sync; falha na sincronização retorna credential_sync_failed com HTTP 500 e informa que a configuração já foi salva.",
+      "restore": "POST /_larpcode/custom-providers/remove remove o overlay e chama restore; falha retorna credential_restore_failed com HTTP 500. A restauração é chamada mesmo quando nenhum overlay foi removido."
+    },
+    "observed_guards": [
+      "O editor identifica suas próprias linhas por label, tipo key e metadata.cathorizonProviderEditor=true.",
+      "Uma chave literal usa uma linha dedicada; a rotação reutiliza essa linha em vez de sobrescrever contas alheias.",
+      "previousCredentialID registra a seleção anterior. restore a reativa antes de remover a linha do editor, quando a linha do editor ainda é a seleção atual.",
+      "Uma seleção posterior de outra conta é mantida ao remover uma linha inativa do editor.",
+      "Chave vazia ou referência env/file chama a restauração. O módulo não resolve nem grava o segredo da referência.",
+      "Um Semaphore serializa as operações deste módulo no processo; a validação final confere a linha ativa e o valor esperado.",
+      "Os erros expostos são genéricos e não contêm a exceção privada da credencial."
+    ],
+    "selection_chain": [
+      "ConfigProvider registra métodos env sob o ID do provedor configurado e aplica os overlays de settings.",
+      "Credential.list ordena a seleção ativa por último; Integration.resolveConnections inverte as contas salvas e as coloca antes das conexões de ambiente.",
+      "ModelResolver.prepare seleciona provider.integrationID quando presente; usa o ID do provedor como fallback. Resolve novamente o valor da conexão ao preparar o modelo.",
+      "loadCatalogPackage aplica a credencial resolvida sobre apiKey/authToken/accessToken dos settings. A precedência já conhecida foi tratada como contexto, não como um novo achado."
+    ],
+    "existing_auth_tests_read": "source/packages/core/test/cathorizon-provider-credentials.test.ts",
+    "existing_auth_tests_executed_this_phase": false
+  },
+  "route_affinity": {
+    "credential_selection": {
+      "path": "source/packages/core/src/model-resolver.ts",
+      "line": 498,
+      "observed": "O modelo é preparado com a conexão ativa da integração efetiva e com o valor atual da credencial. SessionRunnerModel chama o resolver em cada preparação de pedido."
+    },
+    "http_and_sse": {
+      "path": "source/packages/ai/src/route/transport/http.ts",
+      "line": 46,
+      "observed": "Auth.toEffect aplica os headers da credencial ao construir a requisição. Uma geração já em andamento conserva o modelo/segredo com que foi preparada."
+    },
+    "websocket": {
+      "path": "source/packages/core/src/session/model-transport.ts",
+      "line": 118,
+      "observed": "A afinidade combina a URL e o hash dos headers de handshake ordenados, incluindo o header de autenticação. O interceptor de handshake roda antes do cálculo. Mudança de URL ou autenticação fecha o canal anterior e abre outro.",
+      "rotation_line": 317,
+      "existing_regression_test": "source/packages/core/test/session-model-transport.test.ts:927",
+      "existing_regression_test_name": "rotates when refreshed authorization changes handshake affinity",
+      "existing_regression_test_executed_this_phase": false,
+      "additional_affinity_defect_confirmed": false
+    },
+    "logical_session_affinity": {
+      "path": "source/packages/core/src/session/affinity.ts",
+      "line": 7,
+      "observed": "A afinidade lógica usa parentID, fork.sessionID ou id e alimenta headers de sessão e promptCacheKey. A seleção da conta continua a cargo de Integration/ModelResolver."
+    }
+  },
+  "findings": [
+    {
+      "id": "AUTH-01",
+      "priority": "P2",
+      "classification": "actionable_in_target_scope",
+      "status": "pending_review_by_installer_agent",
+      "status_note": "Correção encaminhada ao agente instalador; implementação e teste de rota permanecem pendentes de revisão neste relatório. Nenhuma rota ou helper foi alterado por esta revisão.",
+      "title": "apiKey omitida no POST limpa a configuração, mas conserva a credencial canônica do editor.",
+      "path": "source/packages/server/src/handlers/gambiarra-marketplace.ts",
+      "line": 604,
+      "related_locations": [
+        "source/packages/server/src/handlers/gambiarra-marketplace.ts:622",
+        "source/packages/core/src/gambiarra-custom-providers.ts:263",
+        "source/packages/core/src/cathorizon-provider-credentials.ts:37"
+      ],
+      "trigger": "Após salvar uma chave literal pelo editor, enviar um POST válido que omita apiKey, por exemplo ao alterar nome ou modelos.",
+      "cause": "A rota passa string vazia para upsert quando apiKey não é string, mas passa undefined para sync no mesmo caso. upsert persiste apiKey vazia; sync retorna sem fazer operação alguma.",
+      "impact": "O endpoint pode retornar sucesso e a listagem mostrar chave vazia, enquanto o próximo modelo continua autenticando com a antiga linha do editor. Os estados de configuração e autenticação divergem.",
+      "evidence": "Leitura dos dois argumentos na rota e execução do sync real com Credential.Service inteiramente em memória: o argumento da configuração ficou vazio, o argumento de sync ficou undefined, nenhuma operação de credencial ocorreu e a linha anterior permaneceu selecionada.",
+      "verification_limit": "O servidor HTTP e a gravação do overlay não foram executados; a rota foi analisada estaticamente. A prova executou o helper real com serviço substituto, sem banco ou chaves reais.",
+      "assigned_fix": "Passar string vazia para sync quando apiKey for omitida, em sintonia com upsert e o contrato de substituição completa do registro.",
+      "required_route_regression": "Salvar uma chave literal e depois enviar POST omitindo apiKey; verificar que configuração e autenticação aplicam a mesma limpeza, restaurando a seleção anterior sem modificar credenciais alheias.",
+      "fixed_by_this_review": false
+    },
+    {
+      "id": "AUTH-02",
+      "priority": null,
+      "classification": "optional_console_remapped_integration_limitation",
+      "status": "out_of_target_proxy_scope",
+      "target_proxy_ids": ["xingchi", "freegg", "agentrouter"],
+      "evidence_in_target_proxy_ids": false,
+      "compatibility_blocker_for_target_proxies": false,
+      "scope_note": "Limitação específica e opcional de provedores Console com integrationID remapeada. Não constitui blocker de compatibilidade dos proxies Xingchi, FreeGG ou AgentRouter. ModelResolver e contas Console permanecem fora do escopo de alteração.",
+      "title": "Provedor ligado a outra integração sincroniza a chave sob um ID que o resolver não utiliza.",
+      "path": "source/packages/core/src/cathorizon-provider-credentials.ts",
+      "line": 38,
+      "related_locations": [
+        "source/packages/server/src/handlers/gambiarra-marketplace.ts:621",
+        "source/packages/core/src/model-resolver.ts:500",
+        "source/packages/core/src/config/plugin/provider.ts:194",
+        "source/packages/core/src/config/integration.ts:40"
+      ],
+      "trigger": "Um provedor entregue por um ConfigIntegration.Document, por exemplo uma rota da Console, possui provider.integrationID diferente do providerID. Uma configuração local expõe esse provedor no editor e salva uma nova chave.",
+      "cause": "sync usa Integration.ID.make(providerID), enquanto ModelResolver consulta provider.integrationID. O overlay local preserva a integrationID previamente atribuída pelo documento da integração.",
+      "impact": "O editor cria/ativa uma linha sob o ID da rota e pode retornar sucesso, mas os modelos da rota continuam usando a conta da integração fornecedora. A restauração também atua somente sob o ID da rota.",
+      "evidence": "As duas escolhas de integração estão explícitas no código. Na prova em memória, sync criou a linha da rota, o seletor com a regra do resolver continuou apontando à conta fornecedora e a credencial dessa conta não foi alterada.",
+      "verification_limit": "Condição específica de provedores com integração remapeada; não foi demonstrada nos IDs simples agentrouter/xingchi/freegg. O servidor, ConfigIntegration e ModelResolver completos não foram executados na prova.",
+      "suggested_fix": "Detectar a integração efetiva antes de informar sucesso. Para integrações compartilhadas, recusar a troca isolada com erro claro até existir um override por provedor; sincronizar cegamente a integração fornecedora pode trocar a conta de outras rotas.",
+      "fixed_by_this_review": false
+    }
+  ],
+  "verification": {
+    "method": "Leitura de fontes e uma prova isolada do módulo sync com Credential.Service em memória.",
+    "bun_version": "1.4.4",
+    "proof_exit_code": 0,
+    "dotenv_disabled": true,
+    "install_disabled": true,
+    "home_xdg_temp_and_transpiler_cache_isolated": true,
+    "real_credential_service_or_database_initialized": false,
+    "http_routes_invoked": false,
+    "model_calls": 0,
+    "proof_result": {
+      "omitted_api_key_config_argument_empty": true,
+      "omitted_api_key_sync_argument_undefined": true,
+      "omitted_api_key_editor_credential_retained": true,
+      "omitted_api_key_no_credential_operation": true,
+      "remapped_integration_editor_target_differs_from_resolver": true,
+      "remapped_integration_original_account_unchanged": true
+    },
+    "parallel_edit_handling": "Os arquivos da rota e da sincronização mudaram por formatação e foram relidos. Uma alteração posterior no editor ampliou referências de baseURL e a preservação de campos herdados; o trecho relevante foi relido e as localizações foram atualizadas. Os hashes abaixo identificam o conteúdo revisado, sem aguardar ou modificar trabalho de outros agentes.",
+    "reviewed_source_sha256": {
+      "source/packages/server/src/handlers/gambiarra-marketplace.ts": "14a837e7e6a5a297c23470ee8a0280bb77655e1c43523634103c6b35a3e427ae",
+      "source/packages/core/src/cathorizon-provider-credentials.ts": "7b0b246ab29355356aa9c0590c6c73b4cd7ccd9fd714515211b10900a2d3cd34",
+      "source/packages/core/src/gambiarra-custom-providers.ts": "a82b03e880c043b6fb8b611d91b30e651756fc3790e97c04919b3673e0f7b548",
+      "source/packages/core/src/credential.ts": "efa8530c1823978af213a8a53fa4ec1b9b6a1a6fa77280925517824ac1825aab",
+      "source/packages/core/src/integration.ts": "a620c48ae582e073dd22d9917c4f7fd7a45c510197488c5926e642796fa5c5b0",
+      "source/packages/core/src/config/plugin/provider.ts": "1b8bc276c1aef17966a909d8564109dce4de4327221734c3159e1fc6e5f164e9",
+      "source/packages/core/src/model-resolver.ts": "42e0ebe27aa35a05ef60c0759318ad3b744b1936bfcb0606c1f4ff3022c30f0c",
+      "source/packages/core/src/session/model-transport.ts": "968862d42168651802b5e6baf3349be4cfa2ca5db6b04ccff9a64fa868bffbed",
+      "source/packages/core/test/cathorizon-provider-credentials.test.ts": "575056f26f42d8b725866819444828f76442fa7601819b32cd2342805cd10cab"
+    }
+  }
+}

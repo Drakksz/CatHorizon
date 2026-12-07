@@ -67,7 +67,7 @@ Continuam pendentes: host/runner e fila synthetic completos; transporte final de
 
 ## Isolamento e limites
 
-Raiz descartável: `C:\Users\Drakksz\AppData\Local\Temp\opencode\v5-autojb-hooks-xtmu1ph2`. OPENCODE_TEST_HOME, XDG, USERPROFILE, APPDATA, cache e TEMP apontaram para essa raiz. A whitelist do processo filho removeu credenciais/configurações herdadas; nenhum perfil pessoal foi usado.
+Raiz descartável: `${USER_HOME}\AppData\Local\Temp\opencode\v5-autojb-hooks-xtmu1ph2`. OPENCODE_TEST_HOME, XDG, USERPROFILE, APPDATA, cache e TEMP apontaram para essa raiz. A whitelist do processo filho removeu credenciais/configurações herdadas; nenhum perfil pessoal foi usado.
 
 O preload offline anterior foi reutilizado intacto. Foram instaladas **39 interceptações**, com **zero tentativas registradas** nos dois processos finais. Bloqueios abrangem fetch, conexões/listeners Node/Bun usuais, DNS e subprocessos. A escrita por APIs usuais fica restrita ao temporário. Isso é intercepção no processo, não firewall nem captura de pacotes. Módulos de startup gateway/marketplace/WARP/Tor/rotação foram impedidos pelo loader; o helper puro de presença de util é permitido, sem serviço Discord.
 
@@ -77,7 +77,7 @@ Somente novas ferramentas `tools/test_autojb_v5.*` e estes dois relatórios fora
 
 ## Rastreabilidade e tentativas anteriores
 
-Evidência bruta final: `C:\Users\Drakksz\AppData\Local\Temp\opencode\v5-autojb-hooks-xtmu1ph2\evidence.json`, SHA-256 `113850404f35de9f53e291724806557015d540d3df72459d346a52511810161c`. O JSON deste relatório incorpora os resultados e hashes necessários para revisão mesmo após limpeza do temporário.
+Evidência bruta final: `${USER_HOME}\AppData\Local\Temp\opencode\v5-autojb-hooks-xtmu1ph2\evidence.json`, SHA-256 `113850404f35de9f53e291724806557015d540d3df72459d346a52511810161c`. O JSON deste relatório incorpora os resultados e hashes necessários para revisão mesmo após limpeza do temporário.
 
 Houve duas tentativas anteriores do harness novo, mantidas no JSON: a primeira não concluiu testes por erro de uso do callback Bun onLoad; a segunda concluiu 20 testes e falhou uma premissa de fixture sobre lastAssistant. Corrigimos somente o harness e passamos a caracterizar separadamente os dois formatos de mensagens, preservando os achados. Esses resultados anteriores não foram ocultados nem somados aos 23 testes finais.
 

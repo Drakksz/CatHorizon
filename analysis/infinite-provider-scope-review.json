@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "status": "bounded_read_only_scope_review_complete",
+  "reviewed_at_utc": "2026-12-07T00:04:57.416063+00:00",
+  "compiled_evidence_engine_sha256": "2d0d25678cdfd70710dcb9fca621ae5fb5764bb86b7466ae5639e23174f56cbb",
+  "scope": {
+    "request": "Manter as rotinas Infinite existentes somente nos provedores predefinidos; excluir Xingchi, FreeGG e AgentRouter, incluindo Gemini, e não habilitar automaticamente novos customizados.",
+    "product_helpers_tests_or_runtime_preferences_modified": false,
+    "remote_or_model_calls_this_review": 0,
+    "quotas_retry_counts_or_network_settings_changed": false,
+    "original_proxy_or_user_configuration_modified": false,
+    "full_repository_rescan_or_test_suite_executed": false
+  },
+  "nominal_predefined_inventory": {
+    "keyless_specs": {
+      "path": "source/packages/core/src/plugin/provider/larpcode-keyless.ts:28",
+      "provider_ids": ["ovhcloud", "kilo-free", "vireonix", "jarvisclaw", "apisfreellm", "miklium"],
+      "existing_behavior": "Hooks de pedido/resposta por providerID aplicam compactação do payload, seleção de modelos irmãos e recuperação de respostas. A expressão Infinite Context aparece na compactação desse módulo.",
+      "registration_locations": ["source/packages/core/src/plugin/provider/larpcode-keyless.ts:581", "source/packages/core/src/plugin/provider/larpcode-keyless.ts:616", "source/packages/core/src/plugin/provider/larpcode-keyless.ts:709", "source/packages/core/src/plugin/provider/larpcode-keyless.ts:891"]
+    },
+    "other_predefined_recovery_paths": [
+      {
+        "providerID": "beaverai",
+        "path": "source/packages/core/src/plugin/provider/beaverai.ts:1053",
+        "existing_behavior": "Compactação e recuperação específicas do acesso anônimo, limitadas por hooks a beaverai. loaded.hasKey impede a compactação anônima nos caminhos examinados."
+      },
+      {
+        "providerID": "pollinations",
+        "path": "source/packages/core/src/plugin/provider/pollinations.ts:324",
+        "existing_behavior": "Adaptação, compactação e retry próprios registrados somente para pollinations."
+      },
+      {
+        "providerID": "opencode",
+        "path": "source/packages/util/src/larpcode-impersonate-fetch.ts:3404",
+        "existing_behavior": "Recuperação e fallback selecionados pelo host opencode.ai ou subdomínio, pelas rotas e pelas preferências existentes. O override global não recebe providerID."
+      }
+    ],
+    "predefined_with_adapter_or_local_discovery_but_no_specific_infinite_recovery_confirmed": [
+      {
+        "providerID": "puter",
+        "path": "source/packages/core/src/plugin/provider/puter.ts:151",
+        "existing_behavior": "Adapter HTTP próprio e autenticação Puter, com hooks por providerID. Os trechos examinados não demonstram o mesmo retry/contexto Infinite dos módulos keyless; não atribuir essa capacidade pelo registro ou preço."
+      },
+      {
+        "providerID": "ollama",
+        "path": "source/packages/core/src/plugin/provider/ollama.ts:44",
+        "existing_behavior": "Descoberta local predefinida de modelos. Não há nesse trecho recuperação Infinite equivalente ao pool keyless. Continua disponível no chat quando Model.available o publica."
+      }
+    ],
+    "predefined_nominal_candidates_for_positive_gateway_policy": ["opencode", "ovhcloud", "beaverai", "kilo-free", "vireonix", "jarvisclaw", "apisfreellm", "miklium", "pollinations", "puter", "ollama"],
+    "candidate_list_meaning": "IDs já predefinidos identificados nos módulos e no catálogo anterior. A lista pode delimitar o gateway, conservando somente as capacidades que cada integração já possuía; não concede automaticamente uma recuperação nova a Puter, Ollama ou qualquer outro provedor.",
+    "excluded_ids": ["xingchi", "freegg", "agentrouter", "agentrouter-gemini"],
+    "all_builtin_registry_members_treated_as_infinite": false,
+    "all_zero_price_models_treated_as_infinite": false
+  },
+  "current_guards": [
+    {
+      "component": "Pool keyless",
+      "location": "source/packages/core/src/plugin/provider/larpcode-keyless.ts:581",
+      "selection_axis": "providerID exato da spec",
+      "guard": "Cada hook é registrado com providerID=ref; PluginHooks.trigger filtra pelo event.model.providerID.",
+      "private_four_included": false,
+      "unknown_custom_id_included": false,
+      "preserve_existing_recovery": true
+    },
+    {
+      "component": "BeaverAI e Pollinations",
+      "location": "source/packages/core/src/plugin/provider/beaverai.ts:1078",
+      "selection_axis": "providerID específico",
+      "guard": "Os hooks usam beaverProviderRef ou pollinationsRef. Não são registrados para os quatro provedores privados.",
+      "private_four_included": false,
+      "unknown_custom_id_included": false,
+      "preserve_existing_recovery": true
+    },
+    {
+      "component": "Override fetch e freeFallback",
+      "location": "source/packages/util/src/larpcode-impersonate-fetch.ts:3418",
+      "selection_axis": "host da URL efetiva",
+      "guard": "Se isOpencodeHost(host) for false, devolve nativeFetch imediatamente. O host aceito é opencode.ai ou um subdomínio. freeFallback só é consultado depois dessa seleção.",
+      "guard_definition": "source/packages/util/src/larpcode-impersonate-fetch.ts:204",
+      "fallback_preference": "source/packages/util/src/larpcode-impersonate-fetch.ts:1607",
+      "private_loopback_8787_reaches_this_recovery": false,
+      "private_four_condition": "Os endpoints X/F/AR no proxy 127.0.0.1:8787 não passam pelo host OpenCode; não alterar esse funcionamento comprovado.",
+      "unknown_custom_edge": "Um custom com outro ID que aponte diretamente a opencode.ai passa pelo gate por host. A camada util não consegue distinguir sua origem ou ID apenas pela URL. Não usar o host nem canonical como concessão automática de Infinite a customizados."
+    },
+    {
+      "component": "Auto-rotate",
+      "location": "source/packages/core/src/plugin/larpcode-auto-rotate.ts:90",
+      "selection_axis": "host da resposta, status e preferência",
+      "guard": "Exige host OpenCode, status 429/403, padrão de quota e autoRotate ativo. O hook é global, mas faz o gate por URL antes de considerar a rotação.",
+      "private_loopback_8787_reaches_this_recovery": false,
+      "unknown_custom_edge": "Assim como o override fetch, uma rota custom para o mesmo host não é distinguida por providerID. Esta revisão não altera limites, contadores ou rotação."
+    },
+    {
+      "component": "Registro canônico de hooks",
+      "location": "source/packages/core/src/plugin/hooks.ts:88",
+      "selection_axis": "event.model.providerID",
+      "guard": "providerID nas opções de registro restringe o hook. canonical serve à resolução e aos defaults do runtime; não substitui automaticamente a identidade do evento nem deve aprovar aliases novos."
+    }
+  ],
+  "broad_context_paths": {
+    "unconditional_backend_transcript_optimization": {
+      "location": "source/packages/core/src/session/model-request.ts:174",
+      "observation": "baseTranscript chama optimizeSessionTranscript apenas com messages; não testa providerID, endpoint ou origem predefinida antes de produzir ledger e mensagens reduzidas.",
+      "unknown_custom_receives_it": true,
+      "private_four_receive_it": true
+    },
+    "automatic_and_overflow_local_summary": {
+      "location": "source/packages/core/src/session/compaction.ts:519",
+      "observation": "summarize usa o resumo local de backend para qualquer trigger diferente de manual; o caminho examinado não contém guarda por provedor.",
+      "unknown_custom_receives_it": true,
+      "private_four_receive_it": true
+    },
+    "interpretation_limit": "Esses caminhos de redução e resumo são amplos. Não foi encontrado neles um switch nominal contextOff nem foi provado um contexto remoto ilimitado. A limitação de escopo deve distinguir as adições de backend da compactação e dos retries normais do motor."
+  },
+  "minimum_policy_recommendation": {
+    "implementation_by_this_review": false,
+    "core_local_guard": "isPredefinedInfiniteProvider(providerID, effectiveEndpoint, predefinedOrigin)",
+    "rules": [
+      "Recusar explicitamente xingchi, freegg, agentrouter e agentrouter-gemini, inclusive Gemini e variações de maiúsculas.",
+      "Exigir uma identidade predefinida aprovada e sua procedência; custom novo deve resultar false por padrão.",
+      "Não promover custom pelo campo canonical, custo zero, sufixo free, presença no catálogo ou igualdade isolada de host.",
+      "Conferir o endpoint efetivo para impedir aliases do proxy privado 8787 e do próprio gateway, mantendo os hooks e serviços próprios fora dessa classificação.",
+      "Aplicar somente as capacidades Infinite já existentes para aquela integração, sem alterar quotas, retries canônicos, WARP ou preferências do usuário."
+    ],
+    "minimum_context_call_sites": ["source/packages/core/src/session/model-request.ts:174", "source/packages/core/src/session/compaction.ts:519"],
+    "outside_policy_behavior": "Usar o transcript e a compactação normais existentes do motor; não remover providers, configurações, autenticação, modelos ou ferramentas do chat.",
+    "gateway_call_site": "source/packages/server/src/gambiarra-local-gateway.ts:94",
+    "gateway_gap": "A função atual tem exclusões por ID e URL, mas permite outro custom com endpoint HTTPS público. Uma política positiva de predefinidos evita esse opt-in implícito, se esse for o contrato desejado para o gateway.",
+    "util_boundary": "O fetch global não recebe a identidade canônica do provedor. Uma política por origem exige essa informação no ponto core antes do transporte ou uma opção interna explícita por chamada; não redefinir isOpencodeHost para alterar o funcionamento dos privados.",
+    "ui_boundary": "O responsável pela interface deve consumir a mesma classificação; preço zero não comprova Infinite. Nenhuma alteração da UI foi feita por esta revisão."
+  },
+  "installed_gateway_contrast_closed": {
+    "later_evidence": "analysis/final-0.1.2-installed-gateway-02/result.json",
+    "later_evidence_sha256": "9fbbaeae5070e6d4985af9b3d7792dae77711419b99f83c2220a28146b44ba5b",
+    "status": "passed",
+    "same_final_engine": true,
+    "autojb_on": true,
+    "model": "ovhcloud/DeepSeek-V4.1-Flash-1017",
+    "http": 200,
+    "response_nonempty": true,
+    "gateway_inference_and_separation_check_passed": true,
+    "earlier_failure_evidence": "analysis/final-0.1.2-app-gateway-02/result.json",
+    "earlier_failure": "HTTP 500, error_type=api_error, sem mensagem upstream capturada.",
+    "bounded_log_review": {
+      "log": "[PRIVATE_PROFILE_LOG]/opencode-local.log",
+      "period_utc": ["2026-12-06T23:58:00.000Z", "2026-12-07T00:00:16.703Z"],
+      "lines_in_period": 115,
+      "pid53340_mentions": 0,
+      "pid_field_present": false,
+      "error_marker_lines": 1,
+      "error_message_category": "worktree discovery failed",
+      "upstream_cause_or_ovh_error_found": false,
+      "private_payloads_or_credentials_published": false
+    },
+    "conclusion": "O resultado posterior com AutoJB ON confirma que a primeira falha não demonstra bloqueio determinístico pelo template. A causa exata do 500 anterior continua desconhecida; não foi inventada nem repetida inferência para diagnosticá-la."
+  },
+  "source_snapshot_sha256": {
+    "source/packages/core/src/plugin/provider/larpcode-keyless.ts": "d30022b2ebda8e36bed228ddb03ede9150320914574da794f7393fb066d904be",
+    "source/packages/core/src/plugin/provider/beaverai.ts": "d13775245fb544db0dc5446c29cd26d2fb5c1275918861bbb5188d5eae949458",
+    "source/packages/core/src/plugin/provider/pollinations.ts": "91e31230163ab46b8e02c4e0e8914a9fe35f86066a73601c9874c9ac4def54a3",
+    "source/packages/core/src/plugin/provider/puter.ts": "1ad820c712aaf4d5b61f75bcfe43c96869edd3a31e2cf68a8dff726d1a2d557a",
+    "source/packages/core/src/plugin/provider/ollama.ts": "4f2a75b6ab61e3890d86b2718ff414e03d2a0549ca3a97f927abf2fd25757e3e",
+    "source/packages/core/src/plugin/larpcode-auto-rotate.ts": "bb32e5b770bcc548f77b3a22e59d6b3b56c84e921d6325c79c0e2d7e4b3fd029",
+    "source/packages/core/src/plugin/hooks.ts": "5ad3235e961ddcd283e7468d63da349abf7fc7f7094327bf22b7f3cbd4b7ede7",
+    "source/packages/util/src/larpcode-impersonate-fetch.ts": "3ecc98f3386201dba07f543d8be05bf195064aa74686dcb6d6c4fbef2378ee31",
+    "source/packages/core/src/session/model-request.ts": "279395312e408cbec2d78f901f774c7f4d10bd5ce43d71e308af3f7923ba96f0",
+    "source/packages/core/src/session/compaction.ts": "ecaddbca176ed163706439e33aa0fef424672e30567bf363f8a700d61910b65e",
+    "source/packages/server/src/gambiarra-local-gateway.ts": "03001bd3b3fd9eec8bc10d8efdc09a9f692d0deea202fd1f5d93a88046117d5e"
+  },
+  "limits": [
+    "Leitura dirigida de funções e nominal de specs; não houve reexecução de testes, abertura de listener ou inferência.",
+    "O relatório identifica comportamento de fontes nesse snapshot; alterações posteriores pertencem ao coordenador e não foram presumidas como testadas.",
+    "As 67 entradas e 14 integrações preservadas no chat estão em analysis/final-provider-preservation.json. Sua presença não concede Infinite nem comprova disponibilidade remota universal.",
+    "O relatório não altera a prioridade de credenciais, as contas Console, os proxies originais ou o escopo de publicação e entrega do coordenador."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "status": "passed_candidate",
+  "success": true,
+  "final_build": false,
+  "engine": "source/.cathorizon-build/20261206-204853-188b33/cli/cli-windows-x64/bin/opencode.exe",
+  "engine_sha256": "32e27eeefa1874b4eb46917164d4e521100e4fefd06c3bb33ab653a258f64485",
+  "helper": "tools/check_gateway.py",
+  "helper_source_sha256": "b1d1351c0ea28e49c29fb08d39fda4c0e4f7e685c18008017f4965015ceb1ea8",
+  "helper_exit_code": 0,
+  "duration_seconds": 3.313,
+  "checks_passed": 56,
+  "checks_count": 56,
+  "checks": {
+    "own_client_key_authentication": true,
+    "private_provider_and_recursive_endpoint_exclusion": true,
+    "private_global_default_preserved": true,
+    "own_default_without_private_fallback": true,
+    "chat_json_and_sse": true,
+    "native_chat_and_responses_upstream": true,
+    "tool_call_and_result": true,
+    "own_key_rotation": true,
+    "empty_key_reset_while_running": true,
+    "new_key_persisted": true,
+    "disable_reenable_and_busy_port": true,
+    "owned_loopback_listener": true,
+    "config_and_engine_preserved": true,
+    "owned_process_cleanup": true
+  },
+  "fixture_only": true,
+  "scripted_api_fixture": true,
+  "real_credentials_used": false,
+  "remote_model_called": false,
+  "fixture_calls": 10,
+  "unexpected_fixture_routes": 0,
+  "evidence": "analysis/gateway-contracts-candidate-retry-2/result.json",
+  "evidence_sha256": "aa846c0371bdd740327d76238c24bdc606499a9cb01623eef77a33868b2dd06b",
+  "harness_attempts": [
+    {
+      "evidence": "analysis/gateway-contracts-candidate/result.json",
+      "evidence_sha256": "a82967afa6295641ff427a1988ba413a38f701bc1274a5be7c97e11395eff6ad",
+      "success": false,
+      "checks_passed": 6,
+      "checks_count": 7,
+      "fixture_calls": 0,
+      "cause": "O helper consultou o catálogo em uma Location diferente, sem esperar sua ativação.",
+      "harness_fix": "Consultar /api/model na mesma OPENCODE_CONFIG_DIR usada pelo gateway e aguardar a sentinela global."
+    },
+    {
+      "evidence": "analysis/gateway-contracts-candidate-retry-1/result.json",
+      "evidence_sha256": "5fb87dba1c8e373759385b893ad80a895476ce877bd37fa3a70f5452e9f4d537",
+      "success": false,
+      "checks_passed": 40,
+      "checks_count": 41,
+      "fixture_calls": 8,
+      "cause": "A fixture exigia texto bruto de tool result, mas o modelo canônico serializa esse valor como string JSON.",
+      "harness_fix": "Decodificar a string JSON e continuar exigindo exatamente fixture-result e o mesmo call ID."
+    },
+    {
+      "evidence": "analysis/gateway-contracts-candidate-retry-2/result.json",
+      "success": true,
+      "checks_passed": 56,
+      "checks_count": 56,
+      "fixture_calls": 10,
+      "tool_result_json_encoding_observed": true
+    }
+  ],
+  "product_findings_in_covered_contracts": [],
+  "limits": [
+    "Resultado do motor candidato identificado pelo hash, sem atribuir aprovação ao build final ou à árvore fonte posteriormente alterada.",
+    "Somente fixtures locais; o teste não demonstra inferência remota, Gemini upstream ou compatibilidade universal.",
+    "Entrada Chat Completions JSON/SSE; Responses foi exercitado como adaptador upstream. Contenção por proxy não é captura de pacotes.",
+    "As duas falhas anteriores pertencem ao helper e seus resultados foram preservados. Nenhum código de produto ou helper compartilhado foi alterado por este agente."
+  ]
+}

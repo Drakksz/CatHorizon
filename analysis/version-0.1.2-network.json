@@ -1,0 +1,1563 @@
+{
+  "schema_version": 2,
+  "observed_at": "2026-12-06T23:23:25.2406713Z",
+  "status": "offline_validation_passed",
+  "source": {
+    "unchanged_during_run": true,
+    "path": "native\\installer\\src\\windows\\network.ps1",
+    "sha256": "980beb784580407cd95713d1a6db8b040e89984cb27e922855c1c5743f9340ca",
+    "functions": [
+      {
+        "sha256_utf8": "f1e216a15b5c2d2562048fab6b640ec91d1f67c9be40db6d45e3ff5a8400340c",
+        "name": "Assert-OfficialUri"
+      },
+      {
+        "sha256_utf8": "607f42c08d51ac4c44b215707fd91792f334e6585410d0747a624122b8ac532e",
+        "name": "Assert-CloudflareSignature"
+      },
+      {
+        "sha256_utf8": "ed5f7585b1b345c33a8ff7421220f8afdf79b1b24d30cc199aa374f4ee3d2f91",
+        "name": "Get-WarpInstallation"
+      },
+      {
+        "sha256_utf8": "60d2582a006cdef0651ad37dfb386bcb17073799080b93505f6fac111e278593",
+        "name": "Install-Warp"
+      },
+      {
+        "sha256_utf8": "4161c94ba764f6c73d998b01c46ad1e907bdf13258a34287570a32a1f1e4ed8c",
+        "name": "Invoke-WarpMsi"
+      },
+      {
+        "sha256_utf8": "43c79842b89bdb737f29a610aa5eba9f409c79f37266919f151e57252584aa24",
+        "name": "Test-WarpProxySettings"
+      },
+      {
+        "sha256_utf8": "32f9eb84c6fe8ab10a75097fcf74e23803a871b92312b093169c0d394c52802b",
+        "name": "Connect-Warp"
+      },
+      {
+        "sha256_utf8": "00726e04aeeeece2949a7658cb0d6001138c3a7d2a6d531590ba1022a5059c6c",
+        "name": "Invoke-WarpSetup"
+      },
+      {
+        "sha256_utf8": "c87ad4e96cf3c86a5dc5f3801a7c8a5a1e7677ddedc5d8bd487d3b042e95bcc7",
+        "name": "Start-WarpGui"
+      },
+      {
+        "sha256_utf8": "3fc97deb6a564b3a6ede59060ac48d702c19c6ea4394ac434e9c7a766dbffb3f",
+        "name": "Invoke-WarpStartup"
+      },
+      {
+        "sha256_utf8": "94b425368b37a0084f09cf312f4e911e8a4f9fb201b94cafccf5c2daf3be0cbd",
+        "name": "Get-LocalProxyHealth"
+      },
+      {
+        "sha256_utf8": "c6f31b2ac8b464bfce65af256ec5397ef7c93dbcc804098dab6ab597cda41cab",
+        "name": "Start-LocalProxyLauncher"
+      },
+      {
+        "sha256_utf8": "ac31559ac3d27092a5a2617e4a50fd3881e7a9d492f63723c033d2fa0c5fe4b2",
+        "name": "Invoke-LocalProxyStartup"
+      }
+    ]
+  },
+  "summary": {
+    "elapsed_ms": 1712,
+    "failed": 0,
+    "passed": 58
+  },
+  "cases": [
+    {
+      "id": "uri-official",
+      "passed": true,
+      "evidence": {
+        "accepted": true,
+        "http_requested": false,
+        "uri": "https://downloads.cloudflareclient.com/v1/download/windows/ga"
+      }
+    },
+    {
+      "id": "uri-cloudflare",
+      "passed": true,
+      "evidence": {
+        "accepted": true,
+        "http_requested": false,
+        "uri": "https://developers.cloudflare.com/warp-client/"
+      }
+    },
+    {
+      "id": "uri-443",
+      "passed": true,
+      "evidence": {
+        "accepted": true,
+        "http_requested": false,
+        "uri": "https://downloads.cloudflareclient.com:443/warp.msi"
+      }
+    },
+    {
+      "id": "uri-http-rejected",
+      "passed": true,
+      "evidence": {
+        "accepted": false,
+        "http_requested": false,
+        "uri": "http://downloads.cloudflareclient.com/warp.msi"
+      }
+    },
+    {
+      "id": "uri-foreign-rejected",
+      "passed": true,
+      "evidence": {
+        "accepted": false,
+        "http_requested": false,
+        "uri": "https://example.invalid/warp.msi"
+      }
+    },
+    {
+      "id": "uri-suffix-rejected",
+      "passed": true,
+      "evidence": {
+        "accepted": false,
+        "http_requested": false,
+        "uri": "https://downloads.cloudflareclient.com.example.invalid/"
+      }
+    },
+    {
+      "id": "uri-prefix-rejected",
+      "passed": true,
+      "evidence": {
+        "accepted": false,
+        "http_requested": false,
+        "uri": "https://evilcloudflare.com/"
+      }
+    },
+    {
+      "id": "uri-credentials-rejected",
+      "passed": true,
+      "evidence": {
+        "accepted": false,
+        "http_requested": false,
+        "uri": "https://fixture:fixture@downloads.cloudflareclient.com/"
+      }
+    },
+    {
+      "id": "uri-port-rejected",
+      "passed": true,
+      "evidence": {
+        "accepted": false,
+        "http_requested": false,
+        "uri": "https://downloads.cloudflareclient.com:8443/"
+      }
+    },
+    {
+      "id": "authenticode-real-unsigned-rejected",
+      "passed": true,
+      "evidence": {
+        "error": "Assinatura Authenticode ausente ou inv\u00e1lida. O componente Cloudflare n\u00e3o ser\u00e1 executado.",
+        "status": "NotSigned"
+      }
+    },
+    {
+      "id": "settings-Mode: WarpProxy on port 40000",
+      "passed": true,
+      "evidence": {
+        "text": "Mode: WarpProxy on port 40000",
+        "accepted": true
+      }
+    },
+    {
+      "id": "settings-Service mode: WarpProxy on port 40000",
+      "passed": true,
+      "evidence": {
+        "text": "Service mode: WarpProxy on port 40000",
+        "accepted": true
+      }
+    },
+    {
+      "id": "settings-(user set)\tMode: WarpProxy on port 40000\r\r-",
+      "passed": true,
+      "evidence": {
+        "text": "(user set)\tMode: WarpProxy on port 40000\r\r\n",
+        "accepted": true
+      }
+    },
+    {
+      "id": "settings-(user set)\tMode: WarpProxy on port 40001\r\r-",
+      "passed": true,
+      "evidence": {
+        "text": "(user set)\tMode: WarpProxy on port 40001\r\r\n",
+        "accepted": false
+      }
+    },
+    {
+      "id": "settings-Mode: Proxy-Proxy port: 40000",
+      "passed": true,
+      "evidence": {
+        "text": "Mode: Proxy\nProxy port: 40000",
+        "accepted": true
+      }
+    },
+    {
+      "id": "settings-Mode: Warp",
+      "passed": true,
+      "evidence": {
+        "text": "Mode: Warp",
+        "accepted": false
+      }
+    },
+    {
+      "id": "settings-Mode: WarpProxy on port 400000",
+      "passed": true,
+      "evidence": {
+        "text": "Mode: WarpProxy on port 400000",
+        "accepted": false
+      }
+    },
+    {
+      "id": "settings-Mode: WarpProxy on port 40001",
+      "passed": true,
+      "evidence": {
+        "text": "Mode: WarpProxy on port 40001",
+        "accepted": false
+      }
+    },
+    {
+      "id": "local-proxy-unconfigured-does-nothing",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "local-proxy-reuses-healthy-instance",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "local-proxy-starts-independently-of-warp",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "local-proxy-rejects-foreign-health-url",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "O health check do proxy deve usar http://127.0.0.1:PORT/health."
+      }
+    },
+    {
+      "id": "local-proxy-missing-launcher-reports-failure",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "Arquivos do proxy local configurado est\u00e3o ausentes."
+      }
+    },
+    {
+      "id": "startup-reconnects-and-launches-signed-gui-without-msi",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "socks5-probe-mock",
+          "signature:Cloudflare WARP.exe"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 1,
+        "sleeps_without_wait": 1,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "startup-reuses-existing-gui",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "socks5-probe-mock",
+          "signature:Cloudflare WARP.exe"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 1,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "startup-skips-Autostart",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "startup-skips-Egress",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "startup-skips-Network",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "startup-absent-does-not-download-or-install",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "WARP configurado, mas ausente. Execute o instalador com Conex\u00e3o otimizada."
+      }
+    },
+    {
+      "id": "startup-rejects-unsigned-gui",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "socks5-probe-mock",
+          "signature:Cloudflare WARP.exe"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 1,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "Assinatura simulada inv\u00e1lida."
+      }
+    },
+    {
+      "id": "startup-reports-gui-exit-as-failure",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "socks5-probe-mock",
+          "signature:Cloudflare WARP.exe"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 1,
+        "sleeps_without_wait": 1,
+        "output_count": 0,
+        "error": "A interface WARP encerrou durante a inicializa\u00e7\u00e3o."
+      }
+    },
+    {
+      "id": "auto-existing-signed-no-download-no-msi-no-new-registration",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "socks5-probe-mock"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 1,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "auto-absent-download-signed-msi-and-connect",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status"
+        ],
+        "steps": [
+          "download-official-mock",
+          "signature:Cloudflare-WARP.msi",
+          "msi-write-race-blocked",
+          "msi-runas-passive-mock",
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "socks5-probe-mock"
+        ],
+        "downloads_mocked": 1,
+        "msi_mocked": 1,
+        "proxy_probes_mocked": 1,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "off-no-external-operation",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "install-only-reuse-without-connect",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "connect-only-does-not-download",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "socks5-probe-mock"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 1,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "stopped-existing-service-runas-without-reinstall",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "service-start-runas-mock",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "socks5-probe-mock"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 1,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "proxy-policy-not-applied-blocks-done",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "WARP n\u00e3o confirmou WarpProxy na porta 40000; pol\u00edtica existente preservada."
+      }
+    },
+    {
+      "id": "already-connected-proxy-compatible-no-reconfigure",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "status",
+          "status"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "status",
+          "status",
+          "socks5-probe-mock"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 1,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "installed-version-user-set-prefix-reused-without-reconfigure",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "status",
+          "status"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "status",
+          "status",
+          "socks5-probe-mock"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 1,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "missing-registration-create-once-then-confirm",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "registration new",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "registration new",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "socks5-probe-mock"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 1,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "registration-unknown-error-preserves-external-registration",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "Consulta de registro WARP falhou (exit=7); registro existente preservado."
+      }
+    },
+    {
+      "id": "existing-invalid-signature-warp-cli.exe",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [
+          "signature:warp-cli.exe"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "Assinatura simulada inv\u00e1lida."
+      }
+    },
+    {
+      "id": "existing-invalid-signature-warp-svc.exe",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "Assinatura simulada inv\u00e1lida."
+      }
+    },
+    {
+      "id": "foreign-service-path-no-overwrite",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "Servi\u00e7o CloudflareWARP aponta para outro execut\u00e1vel. Configura\u00e7\u00e3o preservada; instala\u00e7\u00e3o bloqueada."
+      }
+    },
+    {
+      "id": "download-failure-no-msi-no-connect",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [
+          "download-official-mock"
+        ],
+        "downloads_mocked": 1,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "Download simulado falhou."
+      }
+    },
+    {
+      "id": "downloaded-msi-signature-rejection-before-runas",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [
+          "download-official-mock",
+          "signature:Cloudflare-WARP.msi"
+        ],
+        "downloads_mocked": 1,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "Assinatura simulada inv\u00e1lida."
+      }
+    },
+    {
+      "id": "msi-error-no-connect-or-success",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [
+          "download-official-mock",
+          "signature:Cloudflare-WARP.msi",
+          "msi-write-race-blocked",
+          "msi-runas-passive-mock"
+        ],
+        "downloads_mocked": 1,
+        "msi_mocked": 1,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "Instala\u00e7\u00e3o WARP cancelada ou falhou. MSI exit=1603."
+      }
+    },
+    {
+      "id": "msi-1638-requires-installed-signed-binaries",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status"
+        ],
+        "steps": [
+          "download-official-mock",
+          "signature:Cloudflare-WARP.msi",
+          "msi-write-race-blocked",
+          "msi-runas-passive-mock",
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "socks5-probe-mock"
+        ],
+        "downloads_mocked": 1,
+        "msi_mocked": 1,
+        "proxy_probes_mocked": 1,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "msi-1638-without-binaries-is-error",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [
+          "download-official-mock",
+          "signature:Cloudflare-WARP.msi",
+          "msi-write-race-blocked",
+          "msi-runas-passive-mock"
+        ],
+        "downloads_mocked": 1,
+        "msi_mocked": 1,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "MSI exit=1638, mas CLI/servi\u00e7o assinado n\u00e3o foi encontrado. Nenhum sucesso ser\u00e1 informado."
+      }
+    },
+    {
+      "id": "msi-3010-reports-reboot-without-connect",
+      "passed": true,
+      "evidence": {
+        "commands": [],
+        "steps": [
+          "download-official-mock",
+          "signature:Cloudflare-WARP.msi",
+          "msi-write-race-blocked",
+          "msi-runas-passive-mock"
+        ],
+        "downloads_mocked": 1,
+        "msi_mocked": 1,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 1,
+        "error": null
+      }
+    },
+    {
+      "id": "exit-error---version",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "warp-cli instalado incompat\u00edvel: vers\u00e3o n\u00e3o p\u00f4de ser confirmada."
+      }
+    },
+    {
+      "id": "exit-error-mode proxy",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "warp-cli mode proxy falhou (exit=19); registro preservado."
+      }
+    },
+    {
+      "id": "exit-error-proxy port 40000",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "warp-cli proxy port 40000 falhou (exit=19); registro preservado."
+      }
+    },
+    {
+      "id": "exit-error-connect",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "warp-cli connect falhou (exit=19)."
+      }
+    },
+    {
+      "id": "exit-error-status",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 0,
+        "output_count": 0,
+        "error": "warp-cli status falhou (exit=19)."
+      }
+    },
+    {
+      "id": "disconnected-no-success-after-30-immediate-replies",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 0,
+        "sleeps_without_wait": 30,
+        "output_count": 0,
+        "error": "WARP n\u00e3o confirmou Connected e proxy SOCKS5 40000 ap\u00f3s 30 verifica\u00e7\u00f5es. Status ainda n\u00e3o \u00e9 Connected. Nenhum sucesso ser\u00e1 informado."
+      }
+    },
+    {
+      "id": "connected-with-nonproxy-port-blocks-success",
+      "passed": true,
+      "evidence": {
+        "commands": [
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status",
+          "status"
+        ],
+        "steps": [
+          "signature:warp-cli.exe",
+          "signature:warp-svc.exe",
+          "signature:warp-cli.exe",
+          "--version",
+          "registration show",
+          "settings",
+          "mode proxy",
+          "proxy port 40000",
+          "settings",
+          "status",
+          "connect",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock",
+          "status",
+          "socks5-probe-mock"
+        ],
+        "downloads_mocked": 0,
+        "msi_mocked": 0,
+        "proxy_probes_mocked": 30,
+        "sleeps_without_wait": 30,
+        "output_count": 0,
+        "error": "WARP n\u00e3o confirmou Connected e proxy SOCKS5 40000 ap\u00f3s 30 verifica\u00e7\u00f5es. Porta 40000 n\u00e3o \u00e9 proxy SOCKS5. Nenhum sucesso ser\u00e1 informado."
+      }
+    }
+  ],
+  "loading": {
+    "method": "FunctionDefinitionAst only",
+    "production_http_downloader_loaded": false,
+    "top_level_switch_executed": false,
+    "production_process_runner_loaded": false
+  },
+  "simulation": {
+    "real_authenticode": "Unsigned temporary file rejected with NotSigned",
+    "live_connection_proven": false,
+    "real_algorithms": [
+      "Assert-OfficialUri",
+      "Assert-CloudflareSignature",
+      "Get-WarpInstallation",
+      "Install-Warp",
+      "Invoke-WarpMsi",
+      "Test-WarpProxySettings",
+      "Connect-Warp",
+      "Invoke-WarpSetup",
+      "Start-WarpGui",
+      "Invoke-WarpStartup",
+      "Get-LocalProxyHealth",
+      "Start-LocalProxyLauncher",
+      "Invoke-LocalProxyStartup"
+    ],
+    "mocked_dependencies": [
+      "Get-WarpService",
+      "Save-WarpMsi",
+      "Assert-CloudflareSignature for workflow cases",
+      "Start-Process",
+      "Invoke-Warp",
+      "Test-WarpProxy",
+      "Start-Sleep"
+    ]
+  },
+  "boundaries": {
+    "warp_installed": false,
+    "http_requests_made": false,
+    "msi_executed": false,
+    "real_profile_modified": false,
+    "engine_executed": false,
+    "registry_modified": false,
+    "warp_connected": false,
+    "temporary_fixtures_removed": true
+  },
+  "limits": [
+    "CLI/MSI/service/HTTP/proxy results in workflow cases are mocks.",
+    "Real unsigned-file Authenticode rejection and URI/settings parsers executed.",
+    "No real MSI, UAC, signed Cloudflare certificate, TCP proxy probe or warp-cli process executed in this suite.",
+    "Separate main transport evidence: analysis/warp-real-validation.json; it does not prove a fresh MSI install."
+  ],
+  "product_version": "0.1.2",
+  "execution": {
+    "command": "powershell -NoProfile -NonInteractive -File tools/test_installer_network.ps1 -SourcePath native/installer/src/windows/network.ps1 -ReportDirectory [isolated temporary directory]",
+    "exit_code": 0,
+    "started_at_utc": "2026-12-06T23:23:22.963113+00:00",
+    "finished_at_utc": "2026-12-06T23:23:25.291665+00:00",
+    "test_script_sha256": "435ec9d9e510032f9900bb0a5725faec334ab1fad756d25b14e2bbdc8eb2dc57",
+    "provider_credentials_forwarded": false
+  },
+  "coverage": {
+    "closed_warp_gui": "startup-reconnects-and-launches-signed-gui-without-msi",
+    "running_warp_gui_reused": "startup-reuses-existing-gui",
+    "warp_absent_installer_installs": "auto-absent-download-signed-msi-and-connect",
+    "warp_absent_host_reports_error": "startup-absent-does-not-download-or-install",
+    "service_stopped_reactivated": "stopped-existing-service-runas-without-reinstall",
+    "tor_preference_preserved": "startup-skips-Egress",
+    "autostart_disabled_preserved": "startup-skips-Autostart",
+    "network_option_disabled_preserved": "startup-skips-Network",
+    "gui_exit_is_error": "startup-reports-gui-exit-as-failure",
+    "bad_gui_signature_is_error": "startup-rejects-unsigned-gui",
+    "missing_cli_is_error_before_msi": "installer-missing-cli-fails-before-msi",
+    "missing_service_executable_is_error_before_msi": "installer-missing-service-executable-fails-before-msi",
+    "missing_service_registration_is_error_before_msi": "installer-missing-service-registration-fails-before-msi",
+    "missing_gui_file_is_error": "host-missing-gui-file-reports-error",
+    "saved_tor_egress_preserved": "saved-tor-egress-skips-warp",
+    "saved_force_tor_preserved": "saved-force-tor-skips-warp"
+  },
+  "additional_fixtures": {
+    "method": "Funções selecionadas do network.ps1 carregadas por FunctionDefinitionAst, com leitura UTF-8 explícita; harness temporário separado, sem alterar a suíte compartilhada.",
+    "passed": 6,
+    "failed": 0,
+    "source_unchanged": true,
+    "external_operation_attempts": 0,
+    "cases": [
+      {
+        "id": "installer-missing-cli-fails-before-msi",
+        "passed": true,
+        "error": "WARP existente incompleto: CLI/serviço ausente. Repare a instalação Cloudflare; não será reinstalada automaticamente.",
+        "fixture": true
+      },
+      {
+        "id": "installer-missing-service-executable-fails-before-msi",
+        "passed": true,
+        "error": "WARP existente incompleto: CLI/serviço ausente. Repare a instalação Cloudflare; não será reinstalada automaticamente.",
+        "fixture": true
+      },
+      {
+        "id": "installer-missing-service-registration-fails-before-msi",
+        "passed": true,
+        "error": "WARP existente incompleto: CLI/serviço ausente. Repare a instalação Cloudflare; não será reinstalada automaticamente.",
+        "fixture": true
+      },
+      {
+        "id": "host-missing-gui-file-reports-error",
+        "passed": true,
+        "error": "Interface Cloudflare WARP ausente. Repare a instalação Cloudflare.",
+        "fixture": true
+      },
+      {
+        "id": "saved-tor-egress-skips-warp",
+        "passed": true,
+        "skipped": true,
+        "reason": "Tor selected",
+        "fixture": true
+      },
+      {
+        "id": "saved-force-tor-skips-warp",
+        "passed": true,
+        "skipped": true,
+        "reason": "Tor selected",
+        "fixture": true
+      }
+    ],
+    "real_warp_process_started_or_stopped": false,
+    "msi_executed": false,
+    "real_profile_modified": false
+  },
+  "source_review": {
+    "network_script_modified": false,
+    "shared_test_helper_modified": false,
+    "confirmed_closed_gui_or_absent_installation_bug": false,
+    "desktop_embeds_network_script": "native/desktop/src/network.rs:12",
+    "startup_calls_connection_then_gui": "native/installer/src/windows/network.ps1:369",
+    "closed_gui_launched_and_confirmed": "native/installer/src/windows/network.ps1:274",
+    "absent_installation_downloads_msi": "native/installer/src/windows/network.ps1:119",
+    "setup_invokes_install_option": "native/installer/src/windows/network.ps1:251",
+    "installer_requests_network_setup": "native/installer/src/windows/mod.rs:664",
+    "host_requires_connection_proxy_and_running_gui": "native/desktop/src/network.rs:74",
+    "behavior_limits": [
+      "O startup abre a GUI após Connect-Warp concluir; uma falha anterior é propagada e impede anunciar sucesso.",
+      "A ausência completa pode iniciar instalação no setup quando install_warp está ativo. O startup do host não instala WARP automaticamente e informa ausência quando a conexão está configurada.",
+      "A ausência parcial de CLI, serviço ou arquivo da GUI exige reparo explícito e gera erro; não dispara reinstalação silenciosa.",
+      "As preferências de Tor, autostart OFF e conexão desativada evitam iniciar WARP. Nenhuma dessas preferências foi alterada nesta tarefa."
+    ]
+  },
+  "live_012": {
+    "warp_gui_closed_and_reopened": false,
+    "warp_fresh_install": false,
+    "uac_or_msi_executed": false,
+    "warp_uninstalled_to_simulate_absence": false,
+    "real_profile_or_preferences_changed": false,
+    "note": "Closed/running/absent/service scenarios in this report are explicit mocks. The coordinator owns the installed 0.1.2 reactivation check; prior 0.1.1 evidence is not reused as a 0.1.2 runtime result."
+  }
+}

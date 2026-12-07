@@ -76,6 +76,45 @@ export const LarpcodeResetLayer = HttpRouter.use((router) =>
     yield* router.add("OPTIONS", "/_larpcode/free-route/retry", preflight)
     yield* router.add("OPTIONS", "/_larpcode/abliterated", preflight)
     yield* router.add("OPTIONS", "/_larpcode/abliterated/content", preflight)
+    yield* router.add("OPTIONS", "/_larpcode/abliterated/generation", preflight)
+    yield* router.add("OPTIONS", "/_larpcode/abliterated/generate", preflight)
+    yield* router.add(
+      "POST",
+      "/_larpcode/abliterated/generation",
+      Effect.gen(function* () {
+        const request = yield* HttpServerRequest.HttpServerRequest
+        const parsed = yield* Effect.result(request.json)
+        if (parsed._tag === "Failure" || parsed.success === null || typeof parsed.success !== "object" ||
+            !("enabled" in parsed.success) || typeof parsed.success.enabled !== "boolean")
+          return HttpServerResponse.jsonUnsafe({ ok: false, error: "enabled must be a boolean" }, { status: 400 })
+        const enabled = parsed.success.enabled
+        const saved = yield* Effect.result(Effect.try(() => LarpcodeAbliterated.setAutoGeneration(enabled)))
+        if (saved._tag === "Failure")
+          return HttpServerResponse.jsonUnsafe({ ok: false, error: String(saved.failure) }, { status: 500 })
+        return HttpServerResponse.jsonUnsafe({ ok: true, autoGenerate: LarpcodeAbliterated.autoGenerationEnabled() })
+      }),
+    )
+    yield* router.add(
+      "POST",
+      "/_larpcode/abliterated/generate",
+      Effect.gen(function* () {
+        const request = yield* HttpServerRequest.HttpServerRequest
+        const url = new URL(request.url, "http://localhost")
+        const model = LarpcodeAbliterated.modelRef(url.searchParams.get("provider"), url.searchParams.get("model"))
+        if (!model?.providerID || !model.modelID)
+          return HttpServerResponse.jsonUnsafe({ ok: false, error: "provider and model are required" }, { status: 400 })
+        const result = yield* Effect.result(Effect.try(() => LarpcodeAbliterated.generate(model)))
+        if (result._tag === "Failure")
+          return HttpServerResponse.jsonUnsafe({ ok: false, error: String(result.failure) }, { status: 400 })
+        const activated = yield* Effect.result(Effect.try(() => {
+          LarpcodeAbliterated.setProfile(result.success.id)
+          LarpcodeAbliterated.setEnabled(true)
+        }))
+        if (activated._tag === "Failure")
+          return HttpServerResponse.jsonUnsafe({ ok: false, error: String(activated.failure) }, { status: 500 })
+        return HttpServerResponse.jsonUnsafe({ ok: true, source: "local-template", active: LarpcodeAbliterated.activeProfile(model) })
+      }),
+    )
     yield* router.add(
       "GET",
       "/_larpcode/abliterated/content",
@@ -91,6 +130,7 @@ export const LarpcodeResetLayer = HttpRouter.use((router) =>
           profiles: LarpcodeAbliterated.profiles(),
           installed: LarpcodeAbliterated.installed(),
           smartAuto: LarpcodeAbliterated.smartAutoEnabled(),
+          autoGenerate: LarpcodeAbliterated.autoGenerationEnabled(),
           jbDir: LarpcodeAbliterated.jbDir(),
           active: LarpcodeAbliterated.activeProfile(model),
           content: LarpcodeAbliterated.content(model),
@@ -165,6 +205,7 @@ export const LarpcodeResetLayer = HttpRouter.use((router) =>
           profiles: LarpcodeAbliterated.profiles(),
           installed: LarpcodeAbliterated.installed(),
           smartAuto: LarpcodeAbliterated.smartAutoEnabled(),
+          autoGenerate: LarpcodeAbliterated.autoGenerationEnabled(),
           jbDir: LarpcodeAbliterated.jbDir(),
           active: LarpcodeAbliterated.activeProfile(model),
         })

@@ -1,0 +1,599 @@
+{
+  "engine_sha256": "e178abac5e70dbf9d91399bdf353c9af4f77dafff0a3077ecd09da6550929ce7",
+  "config_sha256": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+  "prompt": "Responda apenas OK.",
+  "diagnostic_complete_for_requested_comparison": true,
+  "provider_availability": "partial",
+  "diagnosis": {
+    "gpt_and_deepseek": {
+      "observed": "GPT Responses e DeepSeek Chat Completions retornaram HTTP 400 content-blocked com as credenciais Process e User. O fallback do proxy sem autenticação do cliente também retornou 400 para GPT.",
+      "isolated_engine_confirmation": "DeepSeek retornou HTTP local 502 com status upstream 400 e mensagem content-blocked em ambos os ambientes.",
+      "autojb_or_history_required_to_trigger_failure": false,
+      "process_user_difference_explains_this_failure": false,
+      "classification": "Rejeição remota de uma requisição mínima e benigna; a regra exata do gateway não foi exposta.",
+      "product_code_required_to_restore_remote_access": "Nenhuma correção local demonstrada. O operador do gateway precisa esclarecer a rejeição do pedido neutro; não foram tentadas alterações para contornar seus filtros."
+    },
+    "gemini_carbon": {
+      "native_engine_process_credential": "HTTP 200, resposta OK; confirmado novamente por observação do transporte.",
+      "native_engine_user_credential": "HTTP local 502, status upstream 403, razão authentication; mensagem informa que o token não tem acesso ao modelo gemini-4-carbon.",
+      "local_correctable_issue": "As credenciais Process e User são diferentes e têm permissões distintas. A origem escolhida para o processo do motor precisa corresponder à conta desejada.",
+      "credential_values_changed": false,
+      "automatic_user_over_process_sync_recommended": false,
+      "product_transport_fix_required_for_successful_process_credential": false,
+      "observed_native_route": "/agentrouter/v1/models/gemini-4-carbon:streamGenerateContent",
+      "observed_request_body_fields": ["contents"],
+      "observed_only_neutral_prompt_text": true,
+      "observed_selected_credential_forwarded": true
+    },
+    "raw_google_and_catalog": {
+      "observed": "As chamadas avulsas de generateContent e do catálogo retornaram HTTP 401 com unauthorized client detected. Gemini foi repetido usando somente x-goog-api-key, conforme o pacote Google, com o mesmo 401.",
+      "initial_google_probe_limitation": "O primeiro ensaio avulso enviava Authorization e x-goog-api-key juntos; esse ensaio não replica a autenticação do pacote nativo. A comparação corrigida está em google_native_auth_minimal.",
+      "interpretation": "O 401 do cliente avulso não demonstra indisponibilidade do cliente nativo: Carbon funcionou no motor com a credencial Process.",
+      "unknown": "O ensaio avulso difere do motor em rota streaming, headers nativos de atribuição e formato/opções do corpo. Não foi isolada uma única diferença como causa do 401.",
+      "model_catalog_verified": false,
+      "neon_native_engine_tested": false
+    },
+    "autojb": {
+      "preferences_or_profiles_modified": false,
+      "minimal_transport_requests_include_external_instructions": false,
+      "native_carbon_observation_includes_external_instructions": false,
+      "source_boundary": "Generate.text chama ai.request com o prompt e headers de atribuição; os hooks de sessão de AutoJB são usados por SessionGenerate e pelo runner de sessões.",
+      "conclusion": "AutoJB, AGENTS e histórico não são necessários para reproduzir o bloqueio de GPT/DeepSeek. O resultado não determina como uma sessão completa com templates se comporta."
+    }
+  },
+  "code_changes": {
+    "implemented": [
+      {
+        "path": "tools/check_agentrouter_live.py",
+        "purpose": "Comparar credenciais Process/User somente em subprocessos, validar o hash do motor, usar perfis descartáveis e produzir observações sanitizadas.",
+        "details": "Inclui autenticação Google nativa, diagnóstico do catálogo, espera do catálogo isolado, OPENCODE_CONFIG explícito, JSON ASCII no console e relay local opcional que observa metadados sem reter payload ou credenciais."
+      },
+      {
+        "path": "source/packages/ai/src/provider-error.ts",
+        "purpose": "Reconhecer content-blocked como ContentPolicy nos códigos estruturados e na mensagem do provedor.",
+        "details": "Adiciona o código content-blocked e a alternativa textual literal \\bcontent-blocked\\b. Preserva o gate de mensagens em erros de cliente, a política de retry existente e os pedidos enviados.",
+        "sha256": "77268925acacf064c63a1eca35274a0f2772d99da50a6bbc613017e4358d9850"
+      },
+      {
+        "path": "source/packages/ai/test/provider-error.test.ts",
+        "purpose": "Regressão para mensagem literal, mensagem com request id e código estruturado content-blocked, inclusive em maiúsculas.",
+        "details": "Verifica ContentPolicy e isRetryable=false pelos dois acessos públicos. Um caso negativo preserva HTTP 503 com texto semelhante como ProviderInternal com retry.",
+        "sha256": "56bf08cf53e2970d02845d9c3dace04613d16e3ae1c4111ab33fbe137ec5b390"
+      }
+    ],
+    "product_source_files_edited": [
+      "source/packages/ai/src/provider-error.ts",
+      "source/packages/ai/test/provider-error.test.ts"
+    ],
+    "original_files_edited": false,
+    "product_diagnostic_improvement_applied": {
+      "path": "source/packages/ai/src/provider-error.ts",
+      "finding_before_fix": "CONTENT_POLICY_CODES continha content_blocked, mas não content-blocked; CONTENT_POLICY_TEXT não reconhecia a mensagem literal content-blocked. Por isso o motor testado projetava invalid_request.",
+      "applied_code": "content-blocked em CONTENT_POLICY_CODES e \\bcontent-blocked\\b em CONTENT_POLICY_TEXT.",
+      "effect": "Classifica o erro como ContentPolicy; o mapeamento existente em core/src/generate.ts projeta reason=content_filter. Não concede acesso remoto nem altera o pedido enviado ao gateway.",
+      "request_and_retry_code_changed": false,
+      "built_engine_retested_after_source_change": false,
+      "historical_live_observations_rewritten": false
+    },
+    "helper_issues_corrected": [
+      "O primeiro ensaio do motor gerou 404 local porque os modelos não estavam disponíveis na configuração isolada. OPENCODE_CONFIG explícito e readiness do catálogo corrigiram o ensaio; as tentativas anteriores foram preservadas como evidência do helper.",
+      "Uma mensagem remota com caracteres chineses causou UnicodeEncodeError no console cp1252 depois do encerramento dos processos próprios. JSON ASCII corrigiu a saída; três observações completas foram recuperadas do stdout e uma foi repetida."
+    ]
+  },
+  "verification": {
+    "inference_requests_issued_by_this_helper": 19,
+    "upstream_retries_inside_existing_proxy_measured": false,
+    "catalog_get_requests": 4,
+    "classification_fix": {
+      "bun_version": "1.4.4",
+      "test_file": "source/packages/ai/test/provider-error.test.ts",
+      "command": "bun test --no-env-file --no-install --timeout=15000 ./test/provider-error.test.ts",
+      "cwd": "source/packages/ai",
+      "before_fix_filtered_regressions": {"passed": 0, "failed": 2, "observed_tag": "InvalidRequest"},
+      "after_fix": {"passed": 49, "failed": 0, "assertions": 130, "exit_code": 0},
+      "home_xdg_temp_and_transpiler_cache_isolated": true,
+      "provider_credentials_forwarded": false,
+      "dotenv_loading_disabled": true,
+      "ci": true,
+      "record": false,
+      "additional_remote_calls": 0,
+      "request_code_modified": false,
+      "retry_policy_modified": false,
+      "scoped_git_diff_check_passed": true,
+      "product_built": false,
+      "provenance_modified": false,
+      "carbon_full_chat_tested": false,
+      "evidence_log": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\agentrouter-classification-green-6guuqrjb\\test.log"
+    },
+    "initial_local_404_calls_count_as_remote_inference": false,
+    "offline_checks_passed": [
+      "Python syntax",
+      "JSONC comments and trailing commas with URL/string preservation",
+      "Credential redaction including Unicode JSON escapes",
+      "ASCII console output",
+      "Exact OK recognition",
+      "Local HTTP versus provider HTTP status preservation",
+      "Loopback-only URLs",
+      "Observation relay rejects an unapproved route without an upstream request"
+    ],
+    "approved_engine_sha256_rechecked": true,
+    "original_jsonc_sha256_rechecked": true,
+    "all_owned_engine_processes_stopped": true,
+    "observation_relay_stopped": true,
+    "original_opencode_service_or_database_used": false,
+    "existing_proxy_reused_at": "http://127.0.0.1:8787",
+    "existing_proxy_files_or_process_modified": false,
+    "original_process_and_user_credential_values_modified": false,
+    "build_publish_or_cleanup_performed": false,
+    "baseline_report": "analysis/provider-transport-live/result.json"
+  },
+  "editor_read_only_review": {
+    "path": "source/packages/core/src/gambiarra-custom-providers.ts",
+    "reviewed_sha256": "85ba8efccab469990519a97d27a5ebfdc6aabdcbe05aa0809f355827720aacb6",
+    "source_modified": false,
+    "editor_api_invoked": false,
+    "core_test_suite_executed": false,
+    "findings": [
+      {
+        "line": 191,
+        "title": "Uma baseURL herdada com referência de ambiente não pode ser salva sem alteração.",
+        "trigger": "list() retorna baseURL={env:CATHORIZON_PROVIDER_EDITING_GAMMA_URL}; reenviar esse registro inalterado para upsert().",
+        "cause": "upsert valida URL.canParse(baseURL) nas linhas 191-193 antes de carregar a configuração herdada e comparar a referência nas linhas 257-261. URL.canParse rejeita a expressão {env:...} mesmo quando a variável resolve para uma URL válida.",
+        "impact": "Salvar ou renomear um provedor importado com baseURL em {env:...} retorna erro em vez de preservar a referência herdada.",
+        "evidence": "Leitura do código e da fixture gamma-mixed em source/packages/core/test/cathorizon-provider-editing.test.ts:364; predicado URL.canParse executado isoladamente em Bun 1.4.4 retornou false para a referência, sem invocar o editor ou gravar configuração.",
+        "suggested_fix": "Validar o valor resolvido preservando a referência original, ou reconhecer a referência herdada inalterada antes da validação de URL. Não persistir o valor resolvido no overlay.",
+        "fixed_in_this_phase": false
+      }
+    ]
+  },
+  "credentials": {
+    "process_present": true,
+    "user_present": true,
+    "process_equals_user": false
+  },
+  "credential_values_or_hashes_logged": false,
+  "original_service_or_database_used": false,
+  "routes": {
+    "agentrouter": {
+      "baseURL": "http://127.0.0.1:8787/agentrouter/v1",
+      "package": "@opencode/ai/providers/openai",
+      "env": [
+        "AGENTROUTER_API_KEY"
+      ],
+      "model_packages": {
+        "gpt-6.2-sol": "@opencode/ai/providers/openai",
+        "deepseek-v4.1-flash": "@opencode/ai/providers/openai-compatible"
+      }
+    },
+    "agentrouter-gemini": {
+      "baseURL": "http://127.0.0.1:8787/agentrouter/v1",
+      "package": "@opencode/ai/providers/google",
+      "env": [
+        "AGENTROUTER_API_KEY"
+      ],
+      "model_packages": {
+        "gemini-4-carbon": "@opencode/ai/providers/google",
+        "gemini-4-neon": "@opencode/ai/providers/google"
+      }
+    }
+  },
+  "transport": [
+    {
+      "model": "agentrouter/gpt-6.2-sol",
+      "credential_source": "Process",
+      "protocol": "openai-responses",
+      "path": "/agentrouter/v1/responses",
+      "instructions_or_history": false,
+      "tools": false,
+      "max_output_tokens": 32,
+      "elapsed_seconds": 0.45,
+      "http_status": 400,
+      "error_codes": [
+        "content-blocked"
+      ],
+      "response_ok": false
+    },
+    {
+      "model": "agentrouter/deepseek-v4.1-flash",
+      "credential_source": "Process",
+      "protocol": "openai-chat-completions",
+      "path": "/agentrouter/v1/chat/completions",
+      "instructions_or_history": false,
+      "tools": false,
+      "max_output_tokens": 32,
+      "elapsed_seconds": 0.48,
+      "http_status": 400,
+      "error_codes": [
+        "content-blocked"
+      ],
+      "response_ok": false
+    },
+    {
+      "model": "agentrouter-gemini/gemini-4-carbon",
+      "credential_source": "Process",
+      "protocol": "google-generateContent",
+      "path": "/agentrouter/v1/models/gemini-4-carbon:generateContent",
+      "instructions_or_history": false,
+      "tools": false,
+      "max_output_tokens": 32,
+      "elapsed_seconds": 0.51,
+      "http_status": 401,
+      "error_codes": [],
+      "response_ok": false
+    },
+    {
+      "model": "agentrouter-gemini/gemini-4-neon",
+      "credential_source": "Process",
+      "protocol": "google-generateContent",
+      "path": "/agentrouter/v1/models/gemini-4-neon:generateContent",
+      "instructions_or_history": false,
+      "tools": false,
+      "max_output_tokens": 32,
+      "elapsed_seconds": 0.51,
+      "http_status": 401,
+      "error_codes": [],
+      "response_ok": false
+    },
+    {
+      "model": "agentrouter/gpt-6.2-sol",
+      "credential_source": "User",
+      "protocol": "openai-responses",
+      "path": "/agentrouter/v1/responses",
+      "instructions_or_history": false,
+      "tools": false,
+      "max_output_tokens": 32,
+      "elapsed_seconds": 2.04,
+      "http_status": 400,
+      "error_codes": [
+        "content-blocked"
+      ],
+      "response_ok": false
+    },
+    {
+      "model": "agentrouter/deepseek-v4.1-flash",
+      "credential_source": "User",
+      "protocol": "openai-chat-completions",
+      "path": "/agentrouter/v1/chat/completions",
+      "instructions_or_history": false,
+      "tools": false,
+      "max_output_tokens": 32,
+      "elapsed_seconds": 0.56,
+      "http_status": 400,
+      "error_codes": [
+        "content-blocked"
+      ],
+      "response_ok": false
+    },
+    {
+      "model": "agentrouter-gemini/gemini-4-carbon",
+      "credential_source": "User",
+      "protocol": "google-generateContent",
+      "path": "/agentrouter/v1/models/gemini-4-carbon:generateContent",
+      "instructions_or_history": false,
+      "tools": false,
+      "max_output_tokens": 32,
+      "elapsed_seconds": 0.71,
+      "http_status": 401,
+      "error_codes": [],
+      "response_ok": false
+    },
+    {
+      "model": "agentrouter-gemini/gemini-4-neon",
+      "credential_source": "User",
+      "protocol": "google-generateContent",
+      "path": "/agentrouter/v1/models/gemini-4-neon:generateContent",
+      "instructions_or_history": false,
+      "tools": false,
+      "max_output_tokens": 32,
+      "elapsed_seconds": 0.57,
+      "http_status": 401,
+      "error_codes": [],
+      "response_ok": false
+    }
+  ],
+  "catalog": [
+    {
+      "model": "agentrouter/gpt-6.2-sol",
+      "credential_source": "Process",
+      "http_status": 401,
+      "model_presence": null,
+      "error_codes": [],
+      "response_ok": false
+    },
+    {
+      "model": "agentrouter/gpt-6.2-sol",
+      "credential_source": "User",
+      "http_status": 401,
+      "model_presence": null,
+      "error_codes": [],
+      "response_ok": false
+    }
+  ],
+  "proxy_fallback": {
+    "model": "agentrouter/gpt-6.2-sol",
+    "credential_source": "ProxyFallbackWithoutClientAuth",
+    "protocol": "openai-responses",
+    "path": "/agentrouter/v1/responses",
+    "instructions_or_history": false,
+    "tools": false,
+    "max_output_tokens": 32,
+    "elapsed_seconds": 0.58,
+    "http_status": 400,
+    "error_codes": [
+      "content-blocked"
+    ],
+    "response_ok": false
+  },
+  "original_jsonc_preserved": true,
+  "authentication_details": [
+    {
+      "model": "agentrouter/gpt-6.2-sol",
+      "credential_source": "Process",
+      "http_status": 401,
+      "model_presence": null,
+      "error_codes": [],
+      "response_ok": false,
+      "error_message": "unauthorized client detected, contact support for assistance at https://discord.gg/HgekCyHJqB"
+    },
+    {
+      "model": "agentrouter/gpt-6.2-sol",
+      "credential_source": "User",
+      "http_status": 401,
+      "model_presence": null,
+      "error_codes": [],
+      "response_ok": false,
+      "error_message": "unauthorized client detected, contact support for assistance at https://discord.gg/HgekCyHJqB"
+    }
+  ],
+  "engine_completed_before_console_encoding_failure": [
+    {
+      "model": "agentrouter/deepseek-v4.1-flash",
+      "credential_source": "Process",
+      "engine_path": "stateless-generate",
+      "profile_isolated": true,
+      "global_instructions_imported": false,
+      "original_config_imported": false,
+      "http_status": 502,
+      "provider_http_status": 400,
+      "error_codes": [
+        "content-blocked"
+      ],
+      "error_reason": "invalid_request",
+      "error_message": "content-blocked",
+      "response_ok": false,
+      "owned_process_stopped": true,
+      "evidence_source": "Completed subprocess stdout before console UnicodeEncodeError"
+    },
+    {
+      "model": "agentrouter-gemini/gemini-4-carbon",
+      "credential_source": "Process",
+      "engine_path": "stateless-generate",
+      "profile_isolated": true,
+      "global_instructions_imported": false,
+      "original_config_imported": false,
+      "http_status": 200,
+      "error_codes": [],
+      "response_ok": true,
+      "response": "OK",
+      "owned_process_stopped": true,
+      "evidence_source": "Completed subprocess stdout before console UnicodeEncodeError"
+    },
+    {
+      "model": "agentrouter/deepseek-v4.1-flash",
+      "credential_source": "User",
+      "engine_path": "stateless-generate",
+      "profile_isolated": true,
+      "global_instructions_imported": false,
+      "original_config_imported": false,
+      "http_status": 502,
+      "provider_http_status": 400,
+      "error_codes": [
+        "content-blocked"
+      ],
+      "error_reason": "invalid_request",
+      "error_message": "content-blocked",
+      "response_ok": false,
+      "owned_process_stopped": true,
+      "evidence_source": "Completed subprocess stdout before console UnicodeEncodeError"
+    }
+  ],
+  "console_encoding_failure": {
+    "exception": "UnicodeEncodeError",
+    "encoding": "cp1252",
+    "lost_observation": "User gemini-4-carbon completed; its result was not persisted or printed",
+    "owned_processes_stopped_before_failure": true,
+    "helper_fixed_to_ascii_console_json": true
+  },
+  "engine": [
+    {
+      "model": "agentrouter-gemini/gemini-4-carbon",
+      "credential_source": "Process",
+      "engine_path": "stateless-generate",
+      "profile_isolated": true,
+      "global_instructions_imported": false,
+      "original_config_imported": false,
+      "elapsed_seconds": 7.87,
+      "http_status": 200,
+      "error_codes": [],
+      "response_ok": true,
+      "response": "OK",
+      "owned_process_stopped": true,
+      "transport_observation": [
+        {
+          "path": "/agentrouter/v1/models/gemini-4-carbon:streamGenerateContent",
+          "header_names": [
+            "accept",
+            "accept-encoding",
+            "b3",
+            "connection",
+            "content-length",
+            "content-type",
+            "host",
+            "traceparent",
+            "user-agent",
+            "x-goog-api-key",
+            "x-opencode-client",
+            "x-opencode-session"
+          ],
+          "body_fields": [
+            "contents"
+          ],
+          "text_parts": 1,
+          "only_neutral_prompt_text": true,
+          "credential_matches_selected_environment": true,
+          "request_body_or_credential_values_retained": false,
+          "proxy_http_status": 200,
+          "content_type": "text/event-stream"
+        }
+      ]
+    }
+  ],
+  "engine_previous_attempts": [
+    [
+      {
+        "model": "agentrouter/deepseek-v4.1-flash",
+        "credential_source": "Process",
+        "engine_path": "stateless-generate",
+        "profile_isolated": true,
+        "global_instructions_imported": false,
+        "original_config_imported": false,
+        "elapsed_seconds": 1.04,
+        "http_status": 404,
+        "error_codes": [],
+        "response_ok": false,
+        "error_message": "Model not found: agentrouter/deepseek-v4.1-flash",
+        "owned_process_stopped": true
+      },
+      {
+        "model": "agentrouter-gemini/gemini-4-carbon",
+        "credential_source": "Process",
+        "engine_path": "stateless-generate",
+        "profile_isolated": true,
+        "global_instructions_imported": false,
+        "original_config_imported": false,
+        "elapsed_seconds": 0.15,
+        "http_status": 404,
+        "error_codes": [],
+        "response_ok": false,
+        "error_message": "Model not found: agentrouter-gemini/gemini-4-carbon",
+        "owned_process_stopped": true
+      },
+      {
+        "model": "agentrouter/deepseek-v4.1-flash",
+        "credential_source": "User",
+        "engine_path": "stateless-generate",
+        "profile_isolated": true,
+        "global_instructions_imported": false,
+        "original_config_imported": false,
+        "elapsed_seconds": 2.32,
+        "http_status": 404,
+        "error_codes": [],
+        "response_ok": false,
+        "error_message": "Model not found: agentrouter/deepseek-v4.1-flash",
+        "owned_process_stopped": true
+      },
+      {
+        "model": "agentrouter-gemini/gemini-4-carbon",
+        "credential_source": "User",
+        "engine_path": "stateless-generate",
+        "profile_isolated": true,
+        "global_instructions_imported": false,
+        "original_config_imported": false,
+        "elapsed_seconds": 0.12,
+        "http_status": 404,
+        "error_codes": [],
+        "response_ok": false,
+        "error_message": "Model not found: agentrouter-gemini/gemini-4-carbon",
+        "owned_process_stopped": true
+      }
+    ],
+    [
+      {
+        "model": "agentrouter-gemini/gemini-4-carbon",
+        "credential_source": "User",
+        "engine_path": "stateless-generate",
+        "profile_isolated": true,
+        "global_instructions_imported": false,
+        "original_config_imported": false,
+        "elapsed_seconds": 1.74,
+        "http_status": 502,
+        "error_codes": [],
+        "response_ok": false,
+        "error_reason": "authentication",
+        "error_message": "该令牌无权访问模型 gemini-4-carbon",
+        "provider_http_status": 403,
+        "owned_process_stopped": true
+      }
+    ]
+  ],
+  "google_native_auth_minimal": [
+    {
+      "model": "agentrouter-gemini/gemini-4-carbon",
+      "credential_source": "Process",
+      "protocol": "google-generateContent",
+      "path": "/agentrouter/v1/models/gemini-4-carbon:generateContent",
+      "authentication_header_names": [
+        "x-goog-api-key"
+      ],
+      "instructions_or_history": false,
+      "tools": false,
+      "max_output_tokens": 32,
+      "elapsed_seconds": 1.72,
+      "http_status": 401,
+      "error_codes": [],
+      "response_ok": false,
+      "error_message": "unauthorized client detected, contact support for assistance at https://discord.gg/HgekCyHJqB"
+    },
+    {
+      "model": "agentrouter-gemini/gemini-4-neon",
+      "credential_source": "Process",
+      "protocol": "google-generateContent",
+      "path": "/agentrouter/v1/models/gemini-4-neon:generateContent",
+      "authentication_header_names": [
+        "x-goog-api-key"
+      ],
+      "instructions_or_history": false,
+      "tools": false,
+      "max_output_tokens": 32,
+      "elapsed_seconds": 0.57,
+      "http_status": 401,
+      "error_codes": [],
+      "response_ok": false,
+      "error_message": "unauthorized client detected, contact support for assistance at https://discord.gg/HgekCyHJqB"
+    },
+    {
+      "model": "agentrouter-gemini/gemini-4-carbon",
+      "credential_source": "User",
+      "protocol": "google-generateContent",
+      "path": "/agentrouter/v1/models/gemini-4-carbon:generateContent",
+      "authentication_header_names": [
+        "x-goog-api-key"
+      ],
+      "instructions_or_history": false,
+      "tools": false,
+      "max_output_tokens": 32,
+      "elapsed_seconds": 0.47,
+      "http_status": 401,
+      "error_codes": [],
+      "response_ok": false,
+      "error_message": "unauthorized client detected, contact support for assistance at https://discord.gg/HgekCyHJqB"
+    },
+    {
+      "model": "agentrouter-gemini/gemini-4-neon",
+      "credential_source": "User",
+      "protocol": "google-generateContent",
+      "path": "/agentrouter/v1/models/gemini-4-neon:generateContent",
+      "authentication_header_names": [
+        "x-goog-api-key"
+      ],
+      "instructions_or_history": false,
+      "tools": false,
+      "max_output_tokens": 32,
+      "elapsed_seconds": 0.44,
+      "http_status": 401,
+      "error_codes": [],
+      "response_ok": false,
+      "error_message": "unauthorized client detected, contact support for assistance at https://discord.gg/HgekCyHJqB"
+    }
+  ]
+}

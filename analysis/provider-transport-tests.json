@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "runs": [
+    {
+      "phase": "transport",
+      "exit_code": 0,
+      "pass": 22,
+      "fail": 0,
+      "external_operations_attempted": 0
+    }
+  ],
+  "logs": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-generation-msugonr8",
+  "model_calls": false,
+  "sources": {
+    "source\\packages\\core\\src\\larpcode-abliterated.ts": "b68f7f683ea989233f2013542dfa1c07efad652b11f50303af6270a2ad5aa8a8",
+    "source\\packages\\core\\src\\gambiarra-jb-store.ts": "fcadeef4f7f921b2f7357870d5cc5ac7d04801752c57d1bbae23d379da49356b",
+    "source\\packages\\core\\src\\plugin\\larpcode-auto-agents.ts": "b1c84b9164f89baa28a3927ef5f16609d093ac64222bb1bf2a2f958ee73b9e7c",
+    "source\\packages\\core\\src\\generate.ts": "910e33a7cbff263b95b7ab8c7798d8312a5952d8ad43fa39b3ac310fda45172b",
+    "source\\packages\\core\\src\\app.ts": "ca7fbf1b41e35cc2ada7f928243532a1728d4cd0588f8b44e9cc40314aa6aa31"
+  }
+}

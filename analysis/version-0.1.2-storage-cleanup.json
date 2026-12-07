@@ -1,0 +1,79 @@
+{
+  "executed": true,
+  "kept_latest_builds": 2,
+  "kept_releases": [
+    "release-0.1.2"
+  ],
+  "directories": [
+    {
+      "path": "source/.cathorizon-build/20261206-204353-c5fa44",
+      "bytes": 645161073,
+      "files": 1311,
+      "removed": true
+    },
+    {
+      "path": "source/.cathorizon-build/20261206-202157-536d38",
+      "bytes": 645079892,
+      "files": 1311,
+      "removed": true
+    },
+    {
+      "path": "source/.cathorizon-build/20261206-200956-2f31ca",
+      "bytes": 645076820,
+      "files": 1311,
+      "removed": true
+    },
+    {
+      "path": "source/.cathorizon-build/20261206-192939-df3083",
+      "bytes": 644995300,
+      "files": 1310,
+      "removed": true
+    },
+    {
+      "path": "source/.cathorizon-build/20261206-190836-ceb17a",
+      "bytes": 644994014,
+      "files": 1310,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.1.1",
+      "bytes": 1228084652,
+      "files": 41,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.1.1-candidate",
+      "bytes": 1228095064,
+      "files": 41,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.1.1-editor",
+      "bytes": 1228163632,
+      "files": 41,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.1.2-before-gateway",
+      "bytes": 1228163997,
+      "files": 41,
+      "removed": true
+    },
+    {
+      "path": "native/desktop/target",
+      "bytes": 2536360565,
+      "files": 5497,
+      "removed": true
+    },
+    {
+      "path": "native/installer/target",
+      "bytes": 4632434048,
+      "files": 5545,
+      "removed": true
+    }
+  ],
+  "candidate_bytes": 15306609057,
+  "removed_bytes": 15306609057,
+  "source_files_removed": false,
+  "reference_files_removed": false
+}

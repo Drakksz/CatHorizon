@@ -47,6 +47,49 @@ describe("V5 local profile persistence", () => {
   test.each(["../outside", "folder/profile", "folder\\profile"])("rejects profile lookup outside /jb: %s", (slug) => {
     expect(() => GambiarraJbStore.get(slug)).toThrow("Invalid JB slug")
   })
+
+  test("automatic generation persists per exact model and retains local edits", () => {
+    const first = { providerID: "test-provider", modelID: "test-model-one" }
+    const second = { providerID: "test-provider", modelID: "test-model-two" }
+    LarpcodeAbliterated.setProfile("auto")
+    LarpcodeAbliterated.setAutoGeneration(true)
+    LarpcodeAbliterated.setEnabled(false)
+    LarpcodeAbliterated.prepare(first)
+    expect(GambiarraJbStore.list()).toHaveLength(0)
+    LarpcodeAbliterated.setEnabled(true)
+    LarpcodeAbliterated.prepare(first)
+    const generated = GambiarraJbStore.matchForModel(first)!
+    expect(generated.source).toBe("generated")
+    expect(GambiarraJbStore.matchForModel(second)).toBeUndefined()
+    GambiarraJbStore.install({ ...generated, body: "Retain this local instruction edit." })
+    LarpcodeAbliterated.prepare(first)
+    expect(LarpcodeAbliterated.content(first)).toBe("Retain this local instruction edit.")
+    LarpcodeAbliterated.prepare(second)
+    expect(GambiarraJbStore.list()).toHaveLength(2)
+    LarpcodeAbliterated.setContent("Explicit custom instructions.")
+    LarpcodeAbliterated.prepare({ ...second, modelID: "test-model-three" })
+    expect(GambiarraJbStore.list()).toHaveLength(2)
+    expect(LarpcodeAbliterated.content(first)).toBe("Explicit custom instructions.")
+    LarpcodeAbliterated.resetContent()
+    for (const entry of GambiarraJbStore.list()) GambiarraJbStore.remove(entry.slug)
+    LarpcodeAbliterated.setAutoGeneration(false)
+    LarpcodeAbliterated.prepare(first)
+    expect(GambiarraJbStore.list()).toHaveLength(0)
+    expect(LarpcodeAbliterated.activeProfile(first).id).toBe("universal")
+    LarpcodeAbliterated.setEnabled(false)
+  })
+
+  test("local matching has no Marketplace key requirement and user profiles outrank generated ones", () => {
+    const model = { providerID: "test-provider", modelID: "test-model" }
+    const generated = LarpcodeAbliterated.generate(model)
+    const custom = GambiarraJbStore.install({ title: "User profile", body: "User-selected local rules.", models: ["test-model"], source: "custom" })
+    expect(LarpcodeAbliterated.smartAutoEnabled()).toBe(true)
+    expect(LarpcodeAbliterated.resolveProfile("auto", model).id).toBe(`jb:${custom.slug}`)
+    expect(() => LarpcodeAbliterated.generate({ ...model, modelID: "bad\nmodel" })).toThrow("invalid provider/model")
+    expect(() => LarpcodeAbliterated.generate({ modelID: "missing-provider" })).toThrow("provider and model")
+    GambiarraJbStore.remove(custom.slug)
+    GambiarraJbStore.remove(generated.id.slice(3))
+  })
 })
 
 describe("V5 custom provider configuration", () => {

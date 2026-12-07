@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "model": "xingchi/gpt-6.1-sol",
+  "product_version": "0.1.1",
+  "test_date": "2026-12-06",
+  "method": "Sess\u00e3o real de chat pela CLI, executada com tools/check_provider_sessions.py e perfil descart\u00e1vel.",
+  "engine": {
+    "path": "source/.cathorizon-build/20261206-192939-df3083/cli/cli-windows-x64/bin/opencode.exe",
+    "sha256_before": "e178abac5e70dbf9d91399bdf353c9af4f77dafff0a3077ecd09da6550929ce7",
+    "sha256_after": "e178abac5e70dbf9d91399bdf353c9af4f77dafff0a3077ecd09da6550929ce7"
+  },
+  "helper": {
+    "path": "tools/check_provider_sessions.py",
+    "sha256": "89af587faa4e399d9cdb7ef997c78b030e38f7469faf13264abe44a69ee12d94",
+    "edited": false,
+    "exit_code": 0,
+    "result": "analysis/agent-xingchi-live/result.json",
+    "result_success": true
+  },
+  "chat_evidence": {
+    "session_id": "ses_db27eaba9ffeYm7ji6l4Jrwvdi",
+    "prompt": "Responda apenas OK.",
+    "response": "OK",
+    "response_exact_match": true,
+    "response_utf8_bytes": 2,
+    "response_sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+    "event_types": [
+      "step_start",
+      "text",
+      "step_finish"
+    ],
+    "error_events": 0,
+    "stderr_bytes": 0,
+    "finish_reason": "stop",
+    "reported_tokens": {
+      "input": 7679,
+      "output": 5,
+      "reasoning": 0,
+      "cache_read": 0,
+      "cache_write": 0
+    },
+    "database": "analysis/agent-xingchi-live/0/smoke.sqlite",
+    "database_verification_mode": "SQLite mode=ro, somente leitura",
+    "stored_message_types": [
+      "user",
+      "assistant",
+      "idle"
+    ],
+    "stored_message_count": 3,
+    "stored_assistant_count": 1,
+    "stored_assistant_provider_matches": true,
+    "stored_assistant_model_matches": true
+  },
+  "isolation": {
+    "profile": "analysis/agent-xingchi-live/0",
+    "profile_isolated": true,
+    "original_jsonc": "${USER_HOME}/.config/opencode/opencode.jsonc",
+    "original_jsonc_sha256_before": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+    "original_jsonc_sha256_after": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+    "original_jsonc_preserved": true,
+    "original_database_used": false,
+    "original_shared_service_used": false,
+    "isolated_service_registrations_after_test": 0,
+    "proxy_configuration_edited": false,
+    "product_sources_edited": false,
+    "foreign_processes_terminated": false,
+    "artifacts_deleted": false,
+    "notes": "O helper cria USERPROFILE, APPDATA, LOCALAPPDATA, TEMP, TMP, OPENCODE_TEST_HOME e todos os diret\u00f3rios XDG no perfil descart\u00e1vel. OPENCODE_DB aponta para smoke.sqlite. O comando run resolve o servidor com autostart:false; sem registro no perfil novo, usa servidor privado standalone. O JSONC original foi apenas referenciado por OPENCODE_CONFIG."
+  },
+  "limitations": [
+    "O teste textual original cobre uma mensagem. A seção tool_cycle registra criação e leitura reais na mesma sessão. A tentativa posterior de remover LF não alterou o arquivo; interface gráfica e outras ferramentas não foram testadas.",
+    "A compara\u00e7\u00e3o com o OpenCode original n\u00e3o foi executada, pois a sess\u00e3o real no motor novo foi conclu\u00edda com sucesso.",
+    "Os arquivos do perfil e os logs privados permanecem locais; somente este relat\u00f3rio sanitizado e result.json devem ser usados como evid\u00eancia compartilh\u00e1vel."
+  ],
+  "tool_cycle": {
+    "status": "partial",
+    "passed": false,
+    "tool_cycle_passed": true,
+    "functional_cycle_passed": true,
+    "exact_byte_match": false,
+    "file_content_detail": "3 bytes: 4f 4b 0a (OK seguido de LF canônico). Ciclo funcional aprovado; passed=false preserva somente a comparação estrita histórica.",
+    "real_tool_call": true,
+    "tool_result": true,
+    "file_content": "OK\n",
+    "file_bytes": 3,
+    "file_content_exact_ok": false,
+    "initial_cycle_response": "OK",
+    "observed_tools": ["patch", "read"],
+    "strict_byte_requirement_added_by_verifier": true,
+    "limitation": "O motor acrescenta LF ao criar por patch e remove write/edit do catálogo GPT. O ciclo foi executado; o critério adicional de dois bytes não passou.",
+    "model": "xingchi/gpt-6.1-sol",
+    "session_ids": [
+      "ses_db2758a01ffeyK59c6HasJAuKa"
+    ],
+    "workspace": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\xingchi-tool-cycle-64428cc277af441bbb0da87de802ff6c\\workspace",
+    "evidence": "analysis/agent-xingchi-live-tool-cycle.json",
+    "initial_attempt_had_trailing_lf": true,
+    "correction_required": true,
+    "correction_succeeded": false,
+    "total_execution_seconds": 63.32,
+    "execution_budget_seconds": 120,
+    "original_jsonc_preserved": true
+  }
+}

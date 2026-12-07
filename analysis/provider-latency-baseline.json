@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "benchmark": "provider-cli-latency",
+  "benchmark_helper": "tools/benchmark_provider_latency.py",
+  "benchmark_helper_sha256": "c6b27e69a62ccb45efec4134a33c4596e76912174f295baeca78912a4195206a",
+  "prompt": "Responda apenas OK.",
+  "models": [
+    "xingchi/gpt-6.1-sol",
+    "freegg/gpt-6.1-sol",
+    "agentrouter-gemini/gemini-4-carbon"
+  ],
+  "samples_per_client_and_model": 1,
+  "warmup_requests": 0,
+  "maximum_cli_model_submissions": 6,
+  "original_configuration_sha256": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+  "clients": {
+    "original": {
+      "status": "completed",
+      "engine": "%APPDATA%/ai.opencode.desktop/cli/2.4.5-x64/opencode-cli.exe",
+      "engine_sha256": "0c94f7b5674801b9f50ef72a7cf74fbaaa45269c90341b0d689ab297f66f13d4",
+      "engine_size": 274472328,
+      "reported_version": "2.4.5",
+      "required_flags_confirmed": [
+        "--standalone",
+        "--format",
+        "--model",
+        "--title",
+        "--archived"
+      ],
+      "started_at_utc": "2026-12-07T00:14:37.471027+00:00",
+      "profile_isolated": true,
+      "standalone": true,
+      "pool_workers": 3,
+      "private_directory": "%LOCALAPPDATA%/Temp/opencode/provider-latency-original-zuv95yn3",
+      "forwarded_environment_key_names": [
+        "XINGCHI_API_KEY",
+        "FREEGG_API_KEY",
+        "AGENTROUTER_API_KEY"
+      ],
+      "negative_plugin_guards": [
+        "-larpcode.spoof.user-agent",
+        "-opencode.provider.ollama",
+        "-opencode.provider.lmstudio",
+        "-opencode.provider.vllm",
+        "-gambiarra.provider.beaverai",
+        "-larpcode.provider.puter",
+        "-opencode.config.mcp",
+        "-opencode.config.skill",
+        "-opencode.config.command"
+      ],
+      "provider_options_overridden": false,
+      "wall_clock_timeout_seconds": 180,
+      "results": [
+        {
+          "model": "xingchi/gpt-6.1-sol",
+          "passed": true,
+          "request_submissions": 1,
+          "first_event_seconds": 2.703088,
+          "first_step_event_seconds": 2.703088,
+          "first_text_event_seconds": 2.703539,
+          "first_step_finish_event_seconds": 2.882262,
+          "total_seconds": 3.087569,
+          "provider_first_token_seconds": null,
+          "text_events": 1,
+          "text_events_with_end_time": 1,
+          "delta_events": 0,
+          "response_nonempty": true,
+          "response_exact_ok": true,
+          "event_types": [
+            "step_start",
+            "text",
+            "step_finish"
+          ],
+          "errors": [],
+          "timed_out": false,
+          "exit_code": 0
+        },
+        {
+          "model": "freegg/gpt-6.1-sol",
+          "passed": true,
+          "request_submissions": 1,
+          "first_event_seconds": 6.52038,
+          "first_step_event_seconds": 6.52038,
+          "first_text_event_seconds": 6.81634,
+          "first_step_finish_event_seconds": 6.960296,
+          "total_seconds": 7.1502,
+          "provider_first_token_seconds": null,
+          "text_events": 1,
+          "text_events_with_end_time": 1,
+          "delta_events": 0,
+          "response_nonempty": true,
+          "response_exact_ok": true,
+          "event_types": [
+            "step_start",
+            "text",
+            "step_finish"
+          ],
+          "errors": [],
+          "timed_out": false,
+          "exit_code": 0
+        },
+        {
+          "model": "agentrouter-gemini/gemini-4-carbon",
+          "passed": true,
+          "request_submissions": 1,
+          "first_event_seconds": 8.95348,
+          "first_step_event_seconds": 8.95348,
+          "first_text_event_seconds": 9.149786,
+          "first_step_finish_event_seconds": 9.1503,
+          "total_seconds": 9.343548,
+          "provider_first_token_seconds": null,
+          "text_events": 1,
+          "text_events_with_end_time": 1,
+          "delta_events": 0,
+          "response_nonempty": true,
+          "response_exact_ok": true,
+          "event_types": [
+            "step_start",
+            "text",
+            "step_finish"
+          ],
+          "errors": [],
+          "timed_out": false,
+          "exit_code": 0
+        }
+      ],
+      "original_configuration_preserved": true,
+      "parent_environment_keys_preserved": true,
+      "engine_identity_unchanged": true,
+      "success": true
+    },
+    "cathorizon": {
+      "status": "completed",
+      "engine": "${PROJECT_ROOT}/source/.cathorizon-build/20261206-211549-0e54ea/cli/cli-windows-x64/bin/opencode.exe",
+      "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+      "benchmark_helper_sha256": "e0cdaefa4efe2836321d7a2b1ddc947bc5169acece8bd5320c7b9170cdf9e452",
+      "engine_size": 288386048,
+      "reported_version": "0.1.2",
+      "required_flags_confirmed": [
+        "--standalone",
+        "--format",
+        "--model",
+        "--title",
+        "--archived"
+      ],
+      "started_at_utc": "2026-12-07T00:19:33.243359+00:00",
+      "profile_isolated": true,
+      "standalone": true,
+      "pool_workers": 3,
+      "private_directory": "%LOCALAPPDATA%/Temp/opencode/provider-latency-cathorizon-_neyuody",
+      "forwarded_environment_key_names": [
+        "XINGCHI_API_KEY",
+        "FREEGG_API_KEY",
+        "AGENTROUTER_API_KEY"
+      ],
+      "negative_plugin_guards": [
+        "-larpcode.spoof.user-agent",
+        "-opencode.provider.ollama",
+        "-opencode.provider.lmstudio",
+        "-opencode.provider.vllm",
+        "-gambiarra.provider.beaverai",
+        "-larpcode.provider.puter",
+        "-opencode.config.mcp",
+        "-opencode.config.skill",
+        "-opencode.config.command"
+      ],
+      "provider_options_overridden": false,
+      "wall_clock_timeout_seconds": 180,
+      "results": [
+        {
+          "model": "xingchi/gpt-6.1-sol",
+          "passed": true,
+          "request_submissions": 1,
+          "first_event_seconds": 3.744644,
+          "first_step_event_seconds": 3.744644,
+          "first_text_event_seconds": 3.745252,
+          "first_step_finish_event_seconds": 3.925117,
+          "total_seconds": 4.298391,
+          "provider_first_token_seconds": null,
+          "text_events": 1,
+          "text_events_with_end_time": 1,
+          "delta_events": 0,
+          "response_nonempty": true,
+          "response_exact_ok": true,
+          "event_types": [
+            "step_start",
+            "text",
+            "step_finish"
+          ],
+          "errors": [],
+          "timed_out": false,
+          "exit_code": 0
+        },
+        {
+          "model": "freegg/gpt-6.1-sol",
+          "passed": true,
+          "request_submissions": 1,
+          "first_event_seconds": 5.50167,
+          "first_step_event_seconds": 5.50167,
+          "first_text_event_seconds": 5.793722,
+          "first_step_finish_event_seconds": 5.940203,
+          "total_seconds": 6.278643,
+          "provider_first_token_seconds": null,
+          "text_events": 1,
+          "text_events_with_end_time": 1,
+          "delta_events": 0,
+          "response_nonempty": true,
+          "response_exact_ok": true,
+          "event_types": [
+            "step_start",
+            "text",
+            "step_finish"
+          ],
+          "errors": [],
+          "timed_out": false,
+          "exit_code": 0
+        },
+        {
+          "model": "agentrouter-gemini/gemini-4-carbon",
+          "passed": true,
+          "request_submissions": 1,
+          "first_event_seconds": 12.010411,
+          "first_step_event_seconds": 12.010411,
+          "first_text_event_seconds": 12.215912,
+          "first_step_finish_event_seconds": 12.216505,
+          "total_seconds": 12.652053,
+          "provider_first_token_seconds": null,
+          "text_events": 1,
+          "text_events_with_end_time": 1,
+          "delta_events": 0,
+          "response_nonempty": true,
+          "response_exact_ok": true,
+          "event_types": [
+            "step_start",
+            "text",
+            "step_finish"
+          ],
+          "errors": [],
+          "timed_out": false,
+          "exit_code": 0
+        }
+      ],
+      "original_configuration_preserved": true,
+      "parent_environment_keys_preserved": true,
+      "engine_identity_unchanged": true,
+      "success": true
+    }
+  },
+  "pending_clients": {},
+  "metrics": {
+    "origin": "Parent monotonic clock immediately before CLI process creation; includes private server startup.",
+    "first_step_event_seconds": "Arrival of the first JSON step_start event.",
+    "first_text_event_seconds": "Arrival of the first nonempty CLI JSON text event, possibly a completed buffered text part.",
+    "total_seconds": "Time until the owned CLI exits, or until its benchmark timeout is handled.",
+    "provider_first_token_seconds": "Not measured: CLI events do not prove arrival time of the provider's first token."
+  },
+  "original_text_event_observation": {
+    "all_three_results_exact_ok": true,
+    "nonempty_text_events_per_model": 1,
+    "each_text_event_had_an_end_time": true,
+    "incremental_delta_events_observed": 0,
+    "true_provider_TTFT_measured": false,
+    "interpretation": "The first_text_event_seconds metric is observable CLI output latency. Each observed text event contains a completed text part, so the measured time must not be presented as first-token latency."
+  },
+  "limits": [
+    "One sample per model cannot characterize jitter, cache effects or latency percentiles.",
+    "Each client runs alone, with three concurrent provider sessions; the clients are never benchmarked in parallel.",
+    "A fresh profile/private server adds startup and cache costs. This is not the warm shared service used by the interactive client.",
+    "No effort, protocol, headers, headerTimeout or provider/model option is overridden. Original JSONC remains the explicit read-only configuration source.",
+    "Retry, fallback and tool events stop the owned CLI; no benchmark resubmission or warmup is performed. Transport-internal attempts are not independently traced.",
+    "Raw stdout/stderr and response bodies are not written to the public report. Private diagnostics also retain only event metadata or stderr hashes/classifications."
+  ],
+  "comparison_complete": true,
+  "cli_model_submissions": 6
+}

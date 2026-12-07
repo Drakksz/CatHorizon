@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "repository": "https://github.com/Drakksz/CatHorizon",
+  "release": "https://github.com/Drakksz/CatHorizon/releases/tag/v0.1.0",
+  "source_commit": "9b0c43cfcd7b580446d31928221d8173e007e0e4",
+  "published": true,
+  "latest": true,
+  "github_asset_hashes_verified": 9,
+  "installer": "https://github.com/Drakksz/CatHorizon/releases/download/v0.1.0/CatHorizon-Setup.exe",
+  "agent_guide": "https://github.com/Drakksz/CatHorizon/blob/main/AGENTS.md",
+  "previous_numbering_preserved_as_draft": true,
+  "local_project": "${PROJECT_ROOT}\\github",
+  "installed_app": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon\\CatHorizon.exe",
+  "real_install_and_reinstall_passed": true,
+  "promotional_buttons_removed": [
+    "Discord",
+    "GambiarraAPI"
+  ]
+}

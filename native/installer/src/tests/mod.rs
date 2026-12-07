@@ -319,9 +319,12 @@ fn manifest_and_zip_case_collisions_are_rejected() {
 
 #[test]
 fn html_path_is_json_in_script_and_escaped_in_both_html_tokens() {
-    let template = "<span title=\"%INSTALL_DIR%\">%INSTALL_DIR%</span><script>let selectedInstallDir = \"%INSTALL_DIR%\";</script>";
+    let template = "<title>CatHorizon %PACKAGE_VERSION%</title><span title=\"%INSTALL_DIR%\">%INSTALL_DIR%</span><script>let selectedInstallDir = \"%INSTALL_DIR%\";</script>";
     let path = "C:\\Users\\Nome & Filhos\\A's <pasta>";
     let html = protocol::render_html(template, path).unwrap();
+    let version = option_env!("CATHORIZON_PACKAGE_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"));
+    assert!(html.contains(&format!("<title>CatHorizon {version}</title>")));
+    assert!(!html.contains("%PACKAGE_VERSION%"));
     assert!(html.contains("title=\"C:\\Users\\Nome &amp; Filhos\\A&#39;s &lt;pasta&gt;\""));
     assert!(html.contains("let selectedInstallDir = \"C:\\\\Users\\\\Nome \\u0026 Filhos\\\\A's \\u003cpasta\\u003e\";"));
     assert!(!html.contains("%INSTALL_DIR%"));
