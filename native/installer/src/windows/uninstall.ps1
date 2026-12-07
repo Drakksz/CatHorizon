@@ -58,8 +58,14 @@ try {
     foreach ($shortcutPath in $owned.shortcuts) {
         if (-not (Test-Path -LiteralPath $shortcutPath -PathType Leaf)) { continue }
         $shortcut = $shell.CreateShortcut($shortcutPath)
-        $launcher = Join-Path $root 'installer\launch.ps1'
-        if ($shortcut.Arguments.Contains('"' + $launcher + '"')) { Remove-Item -LiteralPath $shortcutPath -Force }
+        $arguments = $shortcut.Arguments.Replace('/', '\')
+        foreach ($launcherName in @('launch.ps1', 'launch.vbs')) {
+            $launcher = Join-Path $root ('installer\' + $launcherName)
+            if ($arguments.IndexOf('"' + $launcher + '"', [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+                Remove-Item -LiteralPath $shortcutPath -Force
+                break
+            }
+        }
     }
     foreach ($file in $files | Where-Object { $_ -ne (Join-Path $PSScriptRoot 'owned.json') -and $_ -ne $PSCommandPath }) {
         if (Test-Path -LiteralPath $file -PathType Leaf) { Remove-Item -LiteralPath $file -Force }

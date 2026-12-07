@@ -1,0 +1,76 @@
+{
+  "success": true,
+  "profile_isolated": true,
+  "remote_model_called": false,
+  "checks": {
+    "approved-host-and-engine": true,
+    "native-ui-loaded": true,
+    "engine-pid-in-owned-job": true,
+    "title-own-key-and-isolated-port": true,
+    "generated-own-key-separate": true,
+    "only-own-pool-in-model-selector": true,
+    "control-save-accepted": true,
+    "saved-key-and-model-1": true,
+    "gateway-owned-before-request-1": true,
+    "old-401-new-200-and-chat-ok-1": true,
+    "saved-key-and-model-2": true,
+    "gateway-owned-before-request-2": true,
+    "old-401-new-200-and-chat-ok-2": true,
+    "panel-reload-preserves-key-model-port": true,
+    "enabled-state-False": true,
+    "listener-state-False": true,
+    "enabled-state-True": true,
+    "listener-state-True": true,
+    "saved-file-preserves-own-settings": true,
+    "masked-ui-no-visible-key": true,
+    "two-local-fixture-calls": true,
+    "no-private-or-remote-fixture-routes": true,
+    "no-javascript-errors": true
+  },
+  "rotations": [
+    {
+      "round": 1,
+      "old_key_http": 401,
+      "new_key_http": 200,
+      "chat_http": 200,
+      "response_exact_ok": true
+    },
+    {
+      "round": 2,
+      "old_key_http": 401,
+      "new_key_http": 200,
+      "chat_http": 200,
+      "response_exact_ok": true
+    }
+  ],
+  "host_sha256": "073639b7bfae9538598187e21cf54503a967cb34e8a04bb1647095e1fcfa9ffb",
+  "engine_sha256": "02113937eb7b5033782a27354ae8a4807504c535d8e64a5d7b515800cb625cbc",
+  "stage": "enable",
+  "observed_model_ids": [
+    "",
+    "cathorizon-fixture/gateway-a",
+    "cathorizon-fixture/gateway-b"
+  ],
+  "observed_default_model": "cathorizon-fixture/gateway-a",
+  "fixture_calls": [
+    {
+      "authorized": true,
+      "model": "gateway-b"
+    },
+    {
+      "authorized": true,
+      "model": "gateway-b"
+    }
+  ],
+  "cleanup": {
+    "scope": "private Job Object containing only the created installer and its descendants",
+    "wm_close_sent": true,
+    "forced_owned_job": true,
+    "root_exit_code": 1,
+    "root_stopped": true
+  },
+  "product_version": "0.1.3",
+  "helper": "check_gateway_ui.py",
+  "result_source": "analysis/release-0.1.3-gateway-ui/result.json",
+  "helper_log_sha256": "2f213c9d7310e76658534b3df7e85c0d69f07034829b51cb299c10539976ea5b"
+}

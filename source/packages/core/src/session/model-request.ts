@@ -142,9 +142,9 @@ export const applyEffortDirective = (
   maxTokens: number | undefined,
 ): { readonly tier: EffortTier; readonly system: Array<SystemPart>; readonly maxTokens: number | undefined } => {
   const tier = normalizeEffortTier(variant)
+  if (tier === "default") return { tier, system, maxTokens }
   const budget = EFFORT_EXECUTION_BUDGETS[tier]
   const nextMaxTokens = maxTokens === undefined ? budget.maxOutputTokens : Math.min(maxTokens, budget.maxOutputTokens)
-  if (tier === "default") return { tier, system, maxTokens: nextMaxTokens }
   const directive = SystemPart.make(EFFORT_SYSTEM_DIRECTIVES[tier])
   return {
     tier,

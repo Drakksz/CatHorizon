@@ -25,6 +25,15 @@ function diag(line: string): void {
   } catch { /* ignore */ }
 }
 
+function diagnosticOrigin(value: string): string {
+  try {
+    const url = new URL(value)
+    return url.hostname ? `${url.protocol}//${url.host}` : "[invalid URL]"
+  } catch {
+    return "[invalid URL]"
+  }
+}
+
 // Routes undici requests through the bundled Tor SOCKS5 proxy when the
 // destination host matches a configured allowlist (just opencode.ai for now)
 // and leaves everything else on the direct pool.
@@ -123,8 +132,8 @@ export async function installTorRoutingDispatcher(): Promise<{ installed: boolea
   let undici: UndiciModule
   try {
     undici = (await import("undici")) as UndiciModule
-  } catch (e) {
-    return { installed: false, reason: `undici not available: ${(e as Error).message}` }
+  } catch {
+    return { installed: false, reason: "undici not available" }
   }
   if (!undici.Agent || !undici.setGlobalDispatcher) {
     return { installed: false, reason: "undici Agent/setGlobalDispatcher missing" }
@@ -148,88 +157,72 @@ export async function installTorRoutingDispatcher(): Promise<{ installed: boolea
   let dispatchSeq = 0
   class RouterDispatcher extends DispatcherBase {
     override dispatch(opts: DispatchOptions, handler: DispatchHandler): boolean {
-      try {
-        const origin = (opts.origin ?? "") as string
-        let hostname = ""
-        if (origin) {
-          try {
-            hostname = new URL(origin.toString()).hostname
-          } catch {
-            hostname = ""
-          }
+      const origin = (opts.origin ?? "") as string
+      let hostname = ""
+      if (origin) {
+        try {
+          hostname = new URL(origin.toString()).hostname
+        } catch {
+          hostname = ""
         }
-        const isOC = shouldRouteThroughTor(hostname)
-        const target = isOC ? torAgent : directAgent
-        if (hostname) {
-          const seq = ++dispatchSeq
-          const method = (opts as { method?: string }).method ?? "?"
-          const path = (opts as { path?: string }).path ?? "/"
-          // Only log the first 80 chars of path so query params with secrets don't flood.
-          const shortPath = path.length > 80 ? path.slice(0, 80) + "…" : path
-          diag(`[dispatcher] #${seq} ${method} ${hostname}${shortPath} -> ${isOC ? "TOR" : "DIRECT"}`)
-          // Wrap the handler to log response status + response headers + body excerpt.
-          // Only wrap opencode.ai paths — too noisy otherwise.
-          if (isOC) {
-            const start = handler.onResponseStart?.bind(handler)
-            const data = handler.onResponseData?.bind(handler)
-            const end = handler.onResponseEnd?.bind(handler)
-            let status = 0
-            const respHeaders: Record<string, string | string[]> = {}
-            let bodyBuf = ""
-            handler.onResponseStart = (controller, statusCode, headers, statusMessage) => {
-              status = statusCode
-              // undici 7 passes IncomingHttpHeaders; older builds passed a
-              // Buffer[] of alternating name/value pairs. Accept both.
-              try {
-                if (Array.isArray(headers)) {
-                  const list = headers as unknown as Array<Buffer | string>
-                  for (let i = 0; i < list.length; i += 2) {
-                    const name = (list[i] as Buffer).toString("utf8").toLowerCase()
-                    const val = (list[i + 1] as Buffer).toString("utf8")
-                    respHeaders[name] = val
-                  }
-                } else if (headers && typeof headers === "object") {
-                  for (const [name, value] of Object.entries(headers)) {
-                    if (value !== undefined) respHeaders[name.toLowerCase()] = value as string | string[]
-                  }
-                }
-              } catch { /* ignore */ }
-              start?.(controller, statusCode, headers, statusMessage)
-            }
-            handler.onResponseData = (controller, chunk) => {
-              try {
-                if (bodyBuf.length < 2048) bodyBuf += chunk.toString("utf8")
-              } catch { /* ignore */ }
-              data?.(controller, chunk)
-            }
-            handler.onResponseEnd = (controller, trailers) => {
-              try {
-                const rl = JSON.stringify({
-                  "cf-ray": respHeaders["cf-ray"],
-                  "x-request-id": respHeaders["x-request-id"],
-                  "x-ratelimit-remaining": respHeaders["x-ratelimit-remaining"],
-                  "x-ratelimit-limit": respHeaders["x-ratelimit-limit"],
-                  "x-ratelimit-reset": respHeaders["x-ratelimit-reset"],
-                  "ratelimit-remaining": respHeaders["ratelimit-remaining"],
-                  "ratelimit-limit": respHeaders["ratelimit-limit"],
-                  "retry-after": respHeaders["retry-after"],
-                  "content-type": respHeaders["content-type"],
-                  "cf-cache-status": respHeaders["cf-cache-status"],
-                  "server": respHeaders["server"],
-                })
-                diag(`[dispatcher] #${seq} response status=${status} ${rl}`)
-                const excerpt = bodyBuf.length > 800 ? bodyBuf.slice(0, 800) + "…" : bodyBuf
-                diag(`[dispatcher] #${seq} body: ${excerpt.replace(/\n/g, " ")}`)
-              } catch { /* ignore */ }
-              end?.(controller, trailers)
-            }
-          }
-        }
-        return target.dispatch(opts, handler)
-      } catch (e) {
-        diag(`[dispatcher] ERROR routing: ${(e as Error).message}`)
-        return directAgent.dispatch(opts, handler)
       }
+      const isOC = shouldRouteThroughTor(hostname)
+      const target = isOC ? torAgent : directAgent
+      if (hostname) {
+        const seq = ++dispatchSeq
+        const method = (opts as { method?: string }).method ?? "?"
+        // Log only the origin; credentials, URL paths and query values stay private.
+        diag(`[dispatcher] #${seq} ${method} ${diagnosticOrigin(origin.toString())} -> ${isOC ? "TOR" : "DIRECT"}`)
+        // Wrap only response metadata; never capture or log response body chunks.
+        // Only wrap opencode.ai paths — too noisy otherwise.
+        if (isOC) {
+          const start = handler.onResponseStart?.bind(handler)
+          const end = handler.onResponseEnd?.bind(handler)
+          let status = 0
+          const respHeaders: Record<string, string | string[]> = {}
+          handler.onResponseStart = (controller, statusCode, headers, statusMessage) => {
+            status = statusCode
+            // undici 7 passes IncomingHttpHeaders; older builds passed a
+            // Buffer[] of alternating name/value pairs. Accept both.
+            try {
+              if (Array.isArray(headers)) {
+                const list = headers as unknown as Array<Buffer | string>
+                for (let i = 0; i < list.length; i += 2) {
+                  const name = (list[i] as Buffer).toString("utf8").toLowerCase()
+                  const val = (list[i + 1] as Buffer).toString("utf8")
+                  respHeaders[name] = val
+                }
+              } else if (headers && typeof headers === "object") {
+                for (const [name, value] of Object.entries(headers)) {
+                  if (value !== undefined) respHeaders[name.toLowerCase()] = value as string | string[]
+                }
+              }
+            } catch { /* ignore */ }
+            start?.(controller, statusCode, headers, statusMessage)
+          }
+          handler.onResponseEnd = (controller, trailers) => {
+            try {
+              const rl = JSON.stringify({
+                "cf-ray": respHeaders["cf-ray"],
+                "x-request-id": respHeaders["x-request-id"],
+                "x-ratelimit-remaining": respHeaders["x-ratelimit-remaining"],
+                "x-ratelimit-limit": respHeaders["x-ratelimit-limit"],
+                "x-ratelimit-reset": respHeaders["x-ratelimit-reset"],
+                "ratelimit-remaining": respHeaders["ratelimit-remaining"],
+                "ratelimit-limit": respHeaders["ratelimit-limit"],
+                "retry-after": respHeaders["retry-after"],
+                "content-type": respHeaders["content-type"],
+                "cf-cache-status": respHeaders["cf-cache-status"],
+                "server": respHeaders["server"],
+              })
+              diag(`[dispatcher] #${seq} response status=${status} ${rl}`)
+            } catch { /* ignore */ }
+            end?.(controller, trailers)
+          }
+        }
+      }
+      // Propagate synchronous Tor/handler failures without replaying the request directly.
+      return target.dispatch(opts, handler)
     }
     override async close(): Promise<void> {
       await Promise.all([torAgent.close(), directAgent.close()])
@@ -308,7 +301,7 @@ export async function torFetch(input: Parameters<typeof globalThis.fetch>[0], in
   }
   try {
     const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url
-    diag(`[torFetch] -> ${url}`)
+    diag(`[torFetch] -> ${diagnosticOrigin(url)}`)
   } catch { /* ignore */ }
   // undici.fetch accepts a dispatcher option that overrides the global.
   // Pass our tor agent so this exact call goes through SOCKS5 regardless
@@ -320,7 +313,7 @@ export async function torFetch(input: Parameters<typeof globalThis.fetch>[0], in
     ) => Promise<Response>
   }).fetch(input, { ...init, dispatcher: _torFetchAgent })) as Response
   try {
-    diag(`[torFetch] <- status=${res.status} url=${res.url}`)
+    diag(`[torFetch] <- status=${res.status} origin=${diagnosticOrigin(res.url)}`)
   } catch { /* ignore */ }
   return res
 }
@@ -355,6 +348,7 @@ export function installGlobalFetchOverride(): { installed: boolean; reason?: str
   if (typeof globalThis.fetch !== "function") return { installed: false, reason: "globalThis.fetch not a function" }
   _originalGlobalFetch = globalThis.fetch.bind(globalThis)
   const routed: typeof globalThis.fetch = (async (input: Parameters<typeof globalThis.fetch>[0], init?: RequestInit): Promise<Response> => {
+    let host: string
     try {
       const url =
         typeof input === "string"
@@ -362,13 +356,15 @@ export function installGlobalFetchOverride(): { installed: boolean; reason?: str
           : input instanceof URL
             ? input.href
             : (input as Request).url
-      const host = new URL(url).hostname.toLowerCase()
-      if (shouldRouteThroughTor(host)) {
-        diag(`[global-fetch] routing ${host} through torFetch`)
-        return (await torFetch(input, init)) as Response
-      }
-    } catch (e) {
-      diag(`[global-fetch] ERROR extracting url: ${(e as Error).message}, using original fetch`)
+      host = new URL(url).hostname.toLowerCase()
+    } catch {
+      diag(`[global-fetch] URL parsing failed; original fetch validates the request`)
+      return _originalGlobalFetch!(input as Parameters<typeof globalThis.fetch>[0], init)
+    }
+    if (shouldRouteThroughTor(host)) {
+      diag(`[global-fetch] routing ${host} through torFetch`)
+      // Keep the selected route on failure; the caller receives the original Tor error.
+      return torFetch(input, init)
     }
     return _originalGlobalFetch!(input as Parameters<typeof globalThis.fetch>[0], init)
   }) as typeof globalThis.fetch

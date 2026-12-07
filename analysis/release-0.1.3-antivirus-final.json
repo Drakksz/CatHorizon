@@ -1,0 +1,39 @@
+{
+  "version": "0.1.3",
+  "success": true,
+  "scanner": "Kaspersky 21.27",
+  "completed": true,
+  "scanner_exit_code": 0,
+  "statistics": {
+    "processed": 86,
+    "ok": 86,
+    "detected": 0,
+    "suspicions": 0,
+    "skipped": 0,
+    "corrupted": 0,
+    "errors": 0
+  },
+  "effective_action": "Report only",
+  "remediation_requested": false,
+  "effective_try_disinfect": false,
+  "effective_try_delete": false,
+  "archives_scanned": false,
+  "ichecker_enabled": true,
+  "iswift_enabled": true,
+  "scope": [
+    "Installed 0.1.3 files",
+    "Unpacked final 0.1.3 payload",
+    "Final 0.1.3 setup"
+  ],
+  "engine_sha256": "02113937eb7b5033782a27354ae8a4807504c535d8e64a5d7b515800cb625cbc",
+  "host_sha256": "073639b7bfae9538598187e21cf54503a967cb34e8a04bb1647095e1fcfa9ffb",
+  "setup_sha256": "e61baff583818e9aa35910c815bac76f4218981b048b6d9297ecfd27227222b3",
+  "artifact_hashes_preserved_during_scan": true,
+  "source_report_sha256": "d02b13eb4934e7e94f7b6d3e9b0e10964209d8dece361f43969f36e19e91aa81",
+  "limits": [
+    "The scanner used its existing iChecker/iSwift cache; this is not a forced rescan of every byte.",
+    "Archives were not opened; the unpacked payload was included separately.",
+    "No guarantee of absence of malware.",
+    "The action argument was ignored by non-interactive mode; the effective report confirms Report only and no remediation."
+  ]
+}

@@ -289,6 +289,7 @@ function Get-LocalProxyHealth([Uri] $Uri) {
     $request.Proxy = $null
     $request.AllowAutoRedirect = $false
     $request.Timeout = 1500
+    $request.ReadWriteTimeout = 1500
     $response = $null
     try {
         $response = $request.GetResponse()
@@ -306,8 +307,13 @@ function Start-LocalProxyLauncher([string] $Launcher, [int] $Port) {
     try {
         $env:PORT = [string]$Port
         # Reutiliza o launcher zero-window do repositório informado pelo usuário.
-        $process = Start-Process -FilePath $wscript -ArgumentList ('//B //NoLogo "' + $Launcher + '"') -WorkingDirectory (Split-Path -Parent $Launcher) -Wait -PassThru
-        try { if ($process.ExitCode -ne 0) { throw 'O launcher do proxy local informou falha.' } }
+        # Start-Process -Wait também espera os descendentes, incluindo o proxy persistente.
+        # Aguarde somente o launcher; o health check abaixo confirma o serviço.
+        $process = Start-Process -FilePath $wscript -ArgumentList ('//B //NoLogo "' + $Launcher + '"') -WorkingDirectory (Split-Path -Parent $Launcher) -PassThru
+        try {
+            if (-not $process.WaitForExit(15000)) { throw 'O launcher do proxy local não encerrou em 15 segundos. Nenhum processo foi encerrado.' }
+            if ($process.ExitCode -ne 0) { throw 'O launcher do proxy local informou falha.' }
+        }
         finally { $process.Dispose() }
     } finally { $env:PORT = $previousPort }
 }

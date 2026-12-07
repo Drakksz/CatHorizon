@@ -1,4 +1,4 @@
-# CatHorizon 0.1.2
+# CatHorizon 0.1.3
 
 <p align="center"><img src="assets/cathorizon-cat.png" width="220" alt="Gato CatHorizon com óculos pixelados" /></p>
 
@@ -16,21 +16,38 @@ o V5 original ainda não foi demonstrada.
 Uso do instalador, pacote sem instalação e opções de rede: `USO.md`.
 Orientações para agentes e uso de skills: `AGENTS.md`.
 
-CatHorizon `0.1.2` preserva o contexto normal de Xingchi, FreeGG e AgentRouter,
-mantendo suas opções e o servidor de APIs separado. A CLI atual é a revisão
-`20261206-211549-0e54ea`. Passaram 18 testes dos guards, sete contratos da API,
-seis da sessão Auto JB, 56 do gateway, 23 verificações da GUI e seis trocas no
-editor. Instalação e reinstalação do setup final conferiram 38 arquivos em
-cada execução; três chats reais responderam exatamente `OK`.
-O aplicativo instalado passou em 18 verificações em uma única execução, com
-três chamadas reais aos provedores e uma ao gateway OVH HTTP 200, preservando
-o JSONC original. O produto está aprovado localmente; artefatos em
-`analysis/release-0.1.2-build.json`. A release é `v0.1.2`, com artefatos em
-`dist/release-0.1.2` e hashes em `release.json` e `SHA256SUMS`.
-O destino de entrega é `%USERPROFILE%\Desktop\CatHorizon-0.1.2`.
-Resultados detalhados estão em `analysis/version-0.1.2-validation.md`.
-As provas anteriores ficam no histórico.
-As releases `0.1.0` e `0.1.1` mantêm seus relatórios históricos.
+CatHorizon `0.1.3` corrige a abertura pelos atalhos gráficos para iniciar sem
+janela de console. O atalho de terminal continua aberto para uso da CLI, e o
+desinstalador reconhece os atalhos antigos e os novos.
+A inicialização também corrige o reconhecimento do estado conectado do WARP
+e a espera pelo launcher do proxy local, sem aguardar o serviço persistente.
+Quando WARP está selecionado, o launcher não inicia Tor apenas por ele ter
+sido habilitado na instalação. A verificação de integridade e a preparação
+da rede ocorrem em paralelo, ambas antes de iniciar o motor.
+
+As correções de segurança impedem a repetição direta dos pedidos selecionados
+para Tor após falha nos caminhos corrigidos, retiram dados sensíveis dos
+diagnósticos revistos e limitam a remoção de skills à entrada do inventário.
+O modo DEFAULT de esforço preserva o limite de saída recebido, mantendo os
+orçamentos das escolhas explícitas. A validação Xingchi confirmou o limite
+corrigido no pedido da instalação final, sem reduzir reasoning/effort.
+
+A revisão `20261207-072223-8bf0ed` passou em instalação e reinstalação, ambas
+em 100%, com 38 arquivos por execução e preferências Auto JB preservadas.
+No motor final passaram cinco contratos da API, 56 do gateway e 56 do editor,
+usando fixtures locais. O aplicativo instalado passou em 18 verificações,
+sem erros JavaScript; a GUI do gateway passou em 23. A identificação dos binários está em
+`analysis/release-0.1.3-build.json`; resultados e limites estão na validação técnica.
+Os comparativos da abertura e do Xingchi instalado estão disponíveis, com
+uma amostra por modo/cliente e condições de cache distintas entre rodadas;
+não garantem paridade de velocidade nem isolam a causa das diferenças.
+
+A release `v0.1.3` usa `dist/release-0.1.3`, com identificação e hashes em
+`release.json` e `SHA256SUMS`. O destino de entrega é
+`%USERPROFILE%\Desktop\CatHorizon-0.1.3`. A auditoria de segurança e as medições
+de abertura desta revisão são registradas em `analysis/version-0.1.3-validation.md`.
+Os resultados publicados da `0.1.2` permanecem em
+`analysis/version-0.1.2-validation.md`, com suas versões e hashes originais.
 
 ## Instalar e testar
 
@@ -38,6 +55,8 @@ Execute `CatHorizon-Setup.exe`. O destino padrão é
 `%LOCALAPPDATA%\Programs\CatHorizon`; abra o aplicativo pelo Menu Iniciar ou
 pelo executável nessa pasta. O comando `cathorizon` fica disponível em um novo
 terminal após instalar com a opção de PATH.
+Os atalhos gráficos criados pelo instalador abrem sem console. O atalho de
+terminal mantém a janela aberta para os comandos da CLI.
 
 Com **Conexão otimizada** marcada, o setup instala WARP quando ausente ou
 reutiliza a instalação existente, sempre verificando a assinatura oficial
@@ -75,20 +94,18 @@ CatHorizon. O campo `localProxyDirectory` integra o launcher do
 saudável é reutilizada; se estiver ausente, o launcher configurado a inicia sem
 janela de terminal. As configurações dessa máquina não entram nos fontes públicos.
 
-Chamadas avulsas e sessões usam os cabeçalhos canônicos do cliente. No motor
-`0.1.2` testado com gateway, três chats reais responderam exatamente `OK`:
-Xingchi, FreeGG e `agentrouter-gemini/gemini-4-carbon`. GPT e DeepSeek do
-AgentRouter retornaram `400 content-blocked` upstream. Os resultados por modelo
-e os limites da validação ficam em `analysis/version-0.1.2-validation.md`.
+Chamadas avulsas e sessões usam os cabeçalhos canônicos do cliente. Na `0.1.3`,
+Xingchi respondeu `OK` pela CLI instalada; FreeGG e
+`agentrouter-gemini/gemini-4-carbon` passaram com HTTP 200 na interface.
+GPT e DeepSeek do AgentRouter conservam o limite histórico `400 content-blocked`
+upstream. Resultados por modelo e limites estão em `analysis/version-0.1.3-validation.md`.
 O editor de provedores permite adicionar e trocar chaves, endpoints e modelos
 dos três serviços, incluindo os importados. As mudanças são salvas no perfil
 CatHorizon, com prioridade sobre a fonte herdada, preservando o JSONC original.
 Protocolos por modelo mantêm o suporte a Responses, Chat Completions e Gemini.
 Chaves literais usam uma credencial própria do editor; restaurar remove somente
-essa credencial e recupera a seleção anterior. No SHA atual passaram sete
-contratos gerais da API, 56 do gateway, 23 verificações da GUI do servidor e
-seis trocas de chave/modelo no editor. Instalação e reinstalação conferiram
-38 arquivos em cada execução, preservando preferências e o JSONC original.
+essa credencial e recupera a seleção anterior. As provas da entrega anterior
+permanecem identificadas como `0.1.2`; não validam automaticamente a `0.1.3`.
 
 **Infinite** identifica rotinas exclusivas dos nove provedores originais
 predefinidos listados em `USO.md`, com rótulo limitado a custo zero ou ausente.
@@ -101,13 +118,14 @@ autenticação e as quotas de cada origem permanecem válidos.
 Xingchi, FreeGG e AgentRouter/Gemini devem preservar protocolo, streaming e
 opções de reasoning/effort do cliente original, sem forçar otimização Infinite,
 fallback privado ou retentativas extras. A compactação normal e a autocompactação
-global continuam disponíveis conforme a configuração. O comparativo de latência
-está em `analysis/provider-latency-comparison.json`, com uma amostra por
-cliente/modelo; não demonstra paridade ou melhora universal de velocidade.
+global continuam disponíveis conforme a configuração. O comparativo histórico
+de latência da `0.1.2` está em `analysis/provider-latency-comparison.json`, com
+uma amostra por cliente/modelo; não mede a abertura da `0.1.3` nem demonstra
+paridade ou melhora universal de velocidade.
 Preservar o histórico normal pode produzir requisições maiores em sessões
 longas; isso é esperado sem otimizações Infinite nesses provedores.
 
-O novo **Servidor de APIs CatHorizon**, em **Configurações > Provedores**, usa
+O **Servidor de APIs CatHorizon**, em **Configurações > Provedores**, usa
 `http://127.0.0.1:4199/v1`, chave exclusiva e modelo próprio. Mantém catálogo
 próprio de modelos de texto disponíveis, incluindo Ollama e personalizados
 normais quando disponíveis, preservando suas preferências. O catálogo exclui
@@ -117,12 +135,11 @@ no editor. As rotinas Infinite permanecem limitadas ao grupo original dos nove;
 aceitar um modelo de chat no servidor não lhe concede Infinite. A entrada é
 `/v1/chat/completions`, com JSON, SSE e ferramentas, além de `/v1/models`;
 ambos exigem Bearer próprio. `/health` é público; `/v1/responses` retorna 404.
-O aplicativo instalado confirmou `ovhcloud/DeepSeek-V4.1-Flash-1017` pelo
+Na validação instalada da `0.1.3`, o aplicativo confirmou `ovhcloud/DeepSeek-V4.1-Flash-1017` pelo
 servidor próprio, com HTTP 200, texto não vazio, catálogo separado e acesso
 anônimo recusado por 401. Para usar a rota comprovada, selecione esse OVH no
 **Modelo padrão** do próprio servidor, mantendo a seleção do chat. A prova
-atual está em `analysis/release-0.1.2-app.json`, vinculada ao mesmo motor dos
-contratos finais e ao JSONC original preservado.
+está em `analysis/release-0.1.3-app.json`, com JSONC e preferências preservados.
 O servidor não elimina quotas, autenticação ou indisponibilidade dos serviços
 remotos. Detalhes de configuração e seleção estão em `USO.md`.
 
@@ -175,21 +192,20 @@ Manifesto: `analysis/original-files.json`. Relatórios disponíveis incluem
 
 ## Compilação e empacotamento
 
-Os scripts ficam em `tools/`. O fluxo integrado compila o motor com as
-diferenças V5, o host Rust e um instalador com payload real, além do arquivo de
-fontes. Em uma sessão PowerShell separada, a partir desta pasta:
+Os scripts em `tools/` compilam o motor, os hosts Rust, o instalador e o arquivo
+de fontes. Após a limpeza de `node_modules`, targets Cargo e do package extraído,
+reinstale as dependências do lockfile e extraia os helpers de runtime do
+`CatHorizon-Payload.zip` preservado da `0.1.2`. O ZIP e o build final anterior
+permanecem referências; recuperar dependências não valida um novo build.
 
-```powershell
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.1.2
-```
-
-No checkout público, obtenha o payload da release e forneça os helpers
-identificados nele. A partir da raiz, com Bun 1.4.4, Rust e MSVC disponíveis:
+No checkout público, obtenha esse payload da release `v0.1.2` e coloque-o em
+`dist/release-0.1.2`. Use uma pasta de extração livre. A partir da raiz, com
+Bun 1.4.4, Rust e MSVC disponíveis:
 
 ```powershell
 bun install --cwd source --frozen-lockfile --ignore-scripts
-Expand-Archive .\CatHorizon-Payload.zip .\runtime
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.1.2 -BunPath C:\caminho\bun.exe -EngineDependencies .\runtime\engine\deps -OutputDirectory .\dist\release-0.1.2
+Expand-Archive .\dist\release-0.1.2\CatHorizon-Payload.zip .\runtime-0.1.2
+powershell -NoProfile -File tools\build_release.ps1 -Version 0.1.3 -BunPath C:\caminho\bun.exe -EngineDependencies .\runtime-0.1.2\engine\deps -OutputDirectory .\dist\release-0.1.3
 ```
 
 O runtime Bun, as bibliotecas nativas e o modelo Whisper continuam dependências
@@ -207,8 +223,8 @@ identificados; não são instalados ou conectados pelo build.
 o fluxo e preserva resultados anteriores para diagnóstico. Gerar esses
 arquivos não declara paridade funcional com o V5; consulte os relatórios de
 validação e suas limitações.
-A tag desta entrega é `v0.1.2`; a captura publicada usa o nome
-`CatHorizon-0.1.2.png`. A versão deve coincidir entre CLI, API, interface,
+A tag desta entrega é `v0.1.3`; a captura usa o nome
+`CatHorizon-0.1.3.png`. A versão deve coincidir entre CLI, API, interface,
 desktop, setup e manifestos antes da publicação.
 
 CLI e desktop usam o mesmo perfil em `%LOCALAPPDATA%\CatHorizon`. O comando

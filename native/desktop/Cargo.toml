@@ -1,6 +1,6 @@
 [package]
 name = "cathorizon-desktop"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2021"
 publish = false
 description = "Independent CatHorizon Windows host; not recovered original source"

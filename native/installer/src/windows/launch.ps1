@@ -1,5 +1,17 @@
 param([switch] $Cli)
 $ErrorActionPreference = 'Stop'
+
+function Get-LaunchEgress([object] $Settings) {
+    $selected = ([string]$env:LARPCODE_EGRESS).Trim().ToLowerInvariant()
+    if ($selected -in @('warp', 'tor')) { return $selected }
+    $forced = ([string]$env:LARPCODE_FORCE_TOR).Trim().ToLowerInvariant()
+    if ($forced -in @('1', 'true', 'yes', 'on')) { return 'tor' }
+    if ($forced -in @('0', 'false', 'no', 'off')) { return 'warp' }
+    if ($Settings.egress -is [string] -and $Settings.egress -cin @('warp', 'tor')) { return $Settings.egress }
+    if ($Settings.forceTor -is [bool] -and $Settings.forceTor) { return 'tor' }
+    return 'warp'
+}
+
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $configPath = Join-Path $PSScriptRoot 'network.json'
 $tor = $null
@@ -11,7 +23,18 @@ try {
     $env:XDG_CACHE_HOME = Join-Path $profileRoot 'cache'
     $env:OPENCODE_CONFIG_DIR = Join-Path $env:XDG_CONFIG_HOME 'opencode'
     $config = Get-Content -LiteralPath $configPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $settings = $null
     if ($config.enable_tor_auto) {
+        # A capacidade instalada não substitui a saída escolhida. O leitor canônico
+        # também usa os padrões quando o arquivo de preferências não pode ser lido.
+        $settingsPath = Join-Path $env:XDG_DATA_HOME 'opencode\larpcode-settings.json'
+        try {
+            if (Test-Path -LiteralPath $settingsPath -PathType Leaf) {
+                $settings = Get-Content -LiteralPath $settingsPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            }
+        } catch { $settings = $null }
+    }
+    if ($config.enable_tor_auto -and (Get-LaunchEgress $settings) -eq 'tor') {
         $exe = [IO.Path]::GetFullPath((Join-Path $root $config.tor_relative))
         if (-not $exe.StartsWith($root.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Caminho Tor fora da instalação.' }
         $actual = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash

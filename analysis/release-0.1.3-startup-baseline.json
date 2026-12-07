@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "version": "0.1.2",
+  "success": true,
+  "scope": "Duas medi\u00e7\u00f5es sequenciais autorizadas da mesma instala\u00e7\u00e3o: uma abertura direta do host e uma abertura do wrapper com os argumentos do atalho GUI. Somente instrumenta\u00e7\u00e3o e evid\u00eancias abaixo de TEMP/opencode foram criadas pelo diagn\u00f3stico. N\u00e3o houve altera\u00e7\u00e3o de fontes, manifestos ou relat\u00f3rios can\u00f4nicos.",
+  "host_sha256": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+  "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0",
+  "installed_path": "%LOCALAPPDATA%/Programs/CatHorizon/CatHorizon.exe",
+  "samples_per_mode": 1,
+  "sequential_launches": 2,
+  "model_inference_requests": 0,
+  "measurements": [
+    {
+      "mode": "host-direct",
+      "evidence_relative_to_temp_opencode": "startup012-direct-20261207-095041/result.json",
+      "evidence_sha256": "636df9e2612caa37744e7157982334dad26dd34454ac3a4e69f40106f650e486",
+      "host_window_seconds": 0.2462,
+      "network_report_and_engine_first_observed_seconds": 7.7545,
+      "engine_listen_seconds": 8.1342,
+      "authenticated_api_ready_seconds": 8.4857,
+      "frontend_root_rendered_seconds": 9.2057,
+      "network_powershell_first_observed_seconds": 2.1454,
+      "visible_owned_console_windows": 0,
+      "owned_cmd_processes": 0
+    },
+    {
+      "mode": "gui-wrapper",
+      "evidence_relative_to_temp_opencode": "startup012-wrapper-20261207-095221/result.json",
+      "evidence_sha256": "a1cf083895cafdacb897822b5c15646078688ce345d453cfabe340b437fdf34a",
+      "tor_first_observed_seconds": 0.7056,
+      "host_process_first_observed_seconds": 7.8104,
+      "host_window_seconds": 8.1322,
+      "network_report_and_engine_first_observed_seconds": 13.6059,
+      "engine_listen_seconds": 14.0201,
+      "authenticated_api_ready_seconds": 14.4116,
+      "frontend_root_rendered_seconds": 15.1418,
+      "network_powershell_first_observed_seconds": 9.1944,
+      "visible_owned_console_windows": 0,
+      "hidden_owned_console_window_classes": [
+        "ConsoleWindowClass"
+      ],
+      "hidden_console_window_owner_exe": "tor.exe",
+      "owned_cmd_processes": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "STARTUP-012-001",
+      "priority": "P2",
+      "subject": "O wrapper inicia Tor antes do host mesmo com WARP salvo como sele\u00e7\u00e3o atual",
+      "runtime_evidence": "O wrapper iniciou tor.exe em 0.7056 s e o host apareceu em 7.8104 s. installer/network.json tem enable_tor_auto=true, mas larpcode-settings.json tem egress=warp e forceTor=false. O script instalado \u00e9 id\u00eantico ao template conferido, incluindo o BOM.",
+      "source_location": "native/installer/src/windows/launch.ps1:14",
+      "source_behavior": "O wrapper decide iniciar Tor somente pelo checkbox persistido do instalador e espera Bootstrapped 100% antes de iniciar o host; a prefer\u00eancia atual WARP n\u00e3o participa dessa condi\u00e7\u00e3o. O host depois executa a pr\u00f3pria prepara\u00e7\u00e3o WARP.",
+      "impact_observed": "Nesse modo a janela vis\u00edvel demorou 8.1322 s, enquanto a abertura direta mostrou a janela em 0.2462 s. O total at\u00e9 o primeiro root renderizado foi 15.1418 s no wrapper e 9.2057 s no direto.",
+      "suggestion_to_coordinator": "Alinhar a escolha de rede do wrapper \u00e0 prefer\u00eancia atual, preservando os recursos Tor e WARP e seus controles. Evitar esperar bootstrap Tor quando a escolha atual \u00e9 WARP.",
+      "product_modified_by_this_agent": false
+    },
+    {
+      "id": "STARTUP-012-002",
+      "classification": "observed_startup_phase",
+      "subject": "A prepara\u00e7\u00e3o de rede antecede a cria\u00e7\u00e3o do engine mesmo com rede j\u00e1 saud\u00e1vel",
+      "source_location": "native/desktop/src/desktop.rs:108",
+      "runtime_evidence": "No host direto, PowerShell de rede foi observado em 2.1454 s e o novo engine em 7.7545 s; no wrapper, o PowerShell do host apareceu em 9.1944 s e o engine em 13.6059 s. S\u00e3o limites observados, incluindo intervalo de amostragem e trabalho concorrente.",
+      "interpretation": "O splash aparece antes da API. A espera de startup inclui verifica\u00e7\u00e3o de integridade e rede; estes n\u00fameros n\u00e3o isolam o custo de cada comando WARP ou de assinatura.",
+      "network_reused": true,
+      "warp_account_created": false,
+      "warp_gui_reused": true,
+      "proxy_8787_reused": true
+    }
+  ],
+  "console_observations": {
+    "reported_visible_cmd_reproduced": false,
+    "gui_shortcut_target_exe": "powershell.exe",
+    "gui_shortcut_window_style": 1,
+    "gui_shortcut_has_hidden_argument": true,
+    "gui_shortcut_has_no_exit_argument": false,
+    "gui_shortcut_invokes_installer_launch_ps1": true,
+    "cli_no_exit_is_intentional": true,
+    "wrapper_waits_for_host_exit": true,
+    "wrapper_wait_location": "native/installer/src/windows/launch.ps1:57",
+    "wrapper_powershell_lifetime_note": "O PowerShell do wrapper permanece vivo por WaitForExit enquanto o app est\u00e1 aberto. Nesta medi\u00e7\u00e3o ele n\u00e3o apresentou janela ConsoleWindowClass vis\u00edvel. Exist\u00eancia do processo PowerShell n\u00e3o comprova uma janela CMD aberta.",
+    "existing_cmd_parent_chains": [
+      {
+        "pid": 27132,
+        "ppid": 27248,
+        "parent_present": false,
+        "attribution": "N\u00e3o atribu\u00edvel ao CatHorizon a partir do pai j\u00e1 encerrado."
+      },
+      {
+        "pid": 4940,
+        "ppid": 16276,
+        "chain_exes": [
+          "cmd.exe",
+          "language_server.exe",
+          "Antigravity.exe",
+          "explorer.exe"
+        ]
+      },
+      {
+        "pid": 11448,
+        "ppid": 3040,
+        "chain_exes": [
+          "cmd.exe",
+          "node.exe",
+          "language_server.exe",
+          "Antigravity.exe",
+          "explorer.exe"
+        ]
+      },
+      {
+        "pid": 3688,
+        "ppid": 40228,
+        "chain_exes": [
+          "cmd.exe",
+          "codex.exe",
+          "ChatGPT.exe",
+          "ChatGPT.exe",
+          "explorer.exe"
+        ]
+      }
+    ],
+    "proxy_8787_before_and_after": {
+      "pid": 27820,
+      "ppid": 29148,
+      "exe": "node.exe",
+      "path": "C:/Program Files/nodejs/node.exe",
+      "parent_present": false,
+      "preserved": true
+    },
+    "warp_proxy_40000_before_and_after": {
+      "pid": 7476,
+      "exe": "warp-svc.exe",
+      "preserved": true
+    },
+    "captures": "Os relat\u00f3rios de cada modo cont\u00eam PIDs, parentes, caminhos sanitizados, classes Win32, dimens\u00f5es e visibilidade das janelas pr\u00f3prias. Nenhum t\u00edtulo, argumento ou conte\u00fado de console foi gravado.",
+    "pixel_screenshots": "Nenhuma captura de pixels foi feita; a inspe\u00e7\u00e3o visual da GUI permanece com o coordenador."
+  },
+  "preservation": {
+    "previous_apps_consoles_proxy_and_warp_processes_terminated": false,
+    "previous_cmd_processes_preserved": 4,
+    "original_jsonc_bytes_preserved_both_runs": true,
+    "integration_config_bytes_preserved_both_runs": true,
+    "autojb_preferences_bytes_preserved_both_runs": true,
+    "gateway_and_network_preferences_bytes_preserved_both_runs": true,
+    "parent_environment_key_values_preserved": true,
+    "credentials_command_lines_environment_blocks_or_titles_published": false,
+    "warp_reconfiguration_or_account_command_requested_by_diagnostic": false,
+    "cleanup": "Somente os dois Jobs exclusivos e seus descendentes foram encerrados. O fechamento do pr\u00f3prio Job foi for\u00e7ado ap\u00f3s a janela de sa\u00edda do helper; o c\u00f3digo de sa\u00edda de limpeza n\u00e3o representa uma falha da medi\u00e7\u00e3o de readiness.",
+    "root_job_cleanup_confirmed_in_both_reports": true,
+    "normal_runtime_profile_writes": "A abertura normal pode gravar cache, logs, cookies, relat\u00f3rio network-startup.json e housekeeping do banco. O diagn\u00f3stico n\u00e3o cria sess\u00f5es, n\u00e3o altera prefer\u00eancias e n\u00e3o regrava configura\u00e7\u00f5es originais."
+  },
+  "reusable_instrument": {
+    "path_relative_to_temp_opencode": "cathorizon_startup_diagnostic.py",
+    "python": "py -3.13 -B",
+    "existing_owned_process_helper": "tools/smoke_installer_ui.py:OwnedGui",
+    "modes": [
+      "host-direct",
+      "gui-wrapper"
+    ],
+    "output": "Diret\u00f3rio novo abaixo de %LOCALAPPDATA%/Temp/opencode; result.json e events.json sanitizados.",
+    "before_after_usage": "Repetir cada modo sequencialmente na instala\u00e7\u00e3o final 0.1.3, com --version 0.1.3 e --label identificando a revis\u00e3o; usar diret\u00f3rios novos. N\u00e3o iniciar enquanto houver outro host CatHorizon usando o mesmo WebView/perfil.",
+    "network_gate": "S\u00f3 abre o host quando WARP, SOCKS5 40000, GUI WARP e proxy 8787 j\u00e1 est\u00e3o saud\u00e1veis. N\u00e3o tenta reparar ou reconfigurar rede. No modo wrapper, portas Tor j\u00e1 ocupadas impedem a abertura para preservar a inst\u00e2ncia anterior.",
+    "readiness": "GET /api/info executado no WebView pr\u00f3prio j\u00e1 pareado, por cookie; exige HTTP 200 e PID do engine dentro do Job. Nenhum segredo de autentica\u00e7\u00e3o \u00e9 extra\u00eddo ou persistido.",
+    "instrumentation_overhead": "Leituras Win32 e CDP a cada aproximadamente 200 ms; API e frontend s\u00e3o limites superiores observados."
+  },
+  "limits": [
+    "Uma amostra por modo; ambos usam perfil e caches existentes, portanto n\u00e3o constituem benchmark de primeiro boot ou disco frio.",
+    "avp.com, avp.exe e avpui.exe estavam presentes nas duas medi\u00e7\u00f5es. O coordenador informou scanner paralelo; seu impacto de I/O e CPU n\u00e3o foi isolado nem medido.",
+    "O wrapper foi aberto como processo PowerShell com os argumentos efetivos do atalho e seu diret\u00f3rio, dentro de um Job exclusivo. O Shell Explorer n\u00e3o foi invocado; nenhum detalhe de inicializa\u00e7\u00e3o do console foi for\u00e7ado pelo diagn\u00f3stico al\u00e9m do mecanismo existente de Job.",
+    "A an\u00e1lise deste agente cobre startup e atribui\u00e7\u00e3o de processos. N\u00e3o \u00e9 auditoria PE nem varredura de malware; essas frentes permanecem com os respons\u00e1veis designados.",
+    "N\u00e3o apareceram processos ou janelas que demonstrem mal\u00edcia neste recorte. Isso n\u00e3o constitui certificado de aus\u00eancia de malware."
+  ],
+  "sources_docs_manifests_or_canonical_reports_modified": false,
+  "builds_uploads_scans_or_releases_executed": false
+}

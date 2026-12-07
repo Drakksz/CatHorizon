@@ -1,0 +1,22 @@
+{
+  "version": "0.1.3",
+  "success": false,
+  "command": [
+    "bun",
+    "test",
+    "packages/core/test/cathorizon-infinite-transcript.test.ts",
+    "packages/core/test/cathorizon-infinite-compaction.test.ts"
+  ],
+  "log_sha256": "5d784f80d4e002bc20cd7a5a268f6d9ae568a59fd03c9ae1270b0d5b1fb7ab69",
+  "summary": [
+    "bun test v1.4.4 (38afee6c8)",
+    "Failed to scan non-existent root directory for tests: \"${PROJECT_ROOT}\\source\\do-not-run-tests-from-root\" in --cwd=\"${PROJECT_ROOT}\\source\""
+  ],
+  "profile_isolated": true,
+  "real_models_called": false,
+  "source_sha256": {
+    "packages/core/src/cathorizon-infinite.ts": "3496750ca064d4d206ebf06916dc8c2e6b56be2fefa705b6cbcf7f0954fa250f",
+    "packages/core/src/session/model-request.ts": "505cab5222b3f6983184eb7bab59408b693c0b379da333913491afe494e32531",
+    "packages/core/src/session/compaction.ts": "c5d3cfe1064b8134043d439e9f3ef126323e26f1de017a00f22783ce2409c1d2"
+  }
+}

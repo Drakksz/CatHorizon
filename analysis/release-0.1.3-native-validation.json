@@ -1,0 +1,23 @@
+{
+  "version": "0.1.3",
+  "success": true,
+  "host_sha256": "073639b7bfae9538598187e21cf54503a967cb34e8a04bb1647095e1fcfa9ffb",
+  "host_bytes": 2058752,
+  "desktop_unit_tests": 8,
+  "desktop_integration_tests": 14,
+  "installer_unit_tests": 10,
+  "bridge_tests_executed_by_native_builder": true,
+  "desktop_format_and_self_test_passed": true,
+  "native_build_log_sha256": "603b2b8af8bcc345a99c34e41c354b5b04d60b794c8e8f1da63a8684a953130d",
+  "local_proxy_health_guard_verified": true,
+  "network_source_sha256": "ce4020b910fa403555815d3eaf5994653cebcdc6536572039d3e83a506a2bec4",
+  "installer_unit_log_sha256": "1045b2afe9632bbd59e18d6fe6f332b1aa2c13fbf967996251187614f5acc4b6",
+  "graphical_launcher_fixture": {
+    "real_wscript_and_powershell": true,
+    "spaces_apostrophe_ampersand_path": true,
+    "visible_windows": 0,
+    "product_launched_by_fixture": false
+  },
+  "fixture_script_sha256": "1eb681b674b39f09df2ff125de98d8dc9cca7dcafb55e77df56cb906be84f669",
+  "runtime_startup_parity_verified_by_this_report": false
+}

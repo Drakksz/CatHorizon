@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.1.3",
+  "review_date": "2026-12-07",
+  "review_type": "read_only_review_of_existing_pngs",
+  "success": true,
+  "conclusion": "Não identifiquei defeito visual concreto nem chave legível nos seis PNGs revistos. A versão 0.1.3 aparece nas capturas que mostram a versão; a marca de gato permanece visível nas telas completas. O Sobre contém a frase solicitada e não mostra Discord.",
+  "recommendation": "Sem bloqueador visual observado nas capturas fornecidas para a entrega 0.1.3. Esta conclusão se limita aos pixels examinados.",
+  "findings": [],
+  "finding_counts": {
+    "P1": 0,
+    "P2": 0,
+    "other": 0
+  },
+  "method": {
+    "tool": "read",
+    "evidence": "Os seis arquivos PNG existentes foram abertos como imagens e examinados visualmente.",
+    "screenshots_reviewed": 6,
+    "application_runs": 0,
+    "tests_run": 0,
+    "builds_run": 0,
+    "scans_run": 0,
+    "network_requests": 0,
+    "child_agents_created": 0,
+    "product_files_modified": [],
+    "only_output_written": "analysis/release-0.1.3-visual-review.json"
+  },
+  "screenshots": [
+    {
+      "path": "dist/release-0.1.3/CatHorizon-0.1.3.png",
+      "result": "pass",
+      "observations": [
+        "Tela inicial renderizada, com projetos, busca e navegação visíveis.",
+        "Rótulo superior v0.1.3+local; nome CatHorizon e ícone de gato no rodapé.",
+        "Nenhuma chave em texto legível ou mensagem de erro visível."
+      ],
+      "limit": "A captura mostra a tela inicial; não demonstra uma conversa ou resposta de modelo."
+    },
+    {
+      "path": "dist/release-0.1.3/CatHorizon-About.png",
+      "result": "pass",
+      "observations": [
+        "Página Sobre selecionada, com gato vermelho e marca CatHorizon preservados.",
+        "A frase visível é exatamente Aqui é o Brasil caralho, com acentos corretos.",
+        "Não há texto, botão ou convite Discord visível na página Sobre capturada.",
+        "Rótulo superior v0.1.3+local. Nenhuma chave legível."
+      ],
+      "required_phrase": "Aqui é o Brasil caralho",
+      "phrase_matches_visible_pixels": true,
+      "discord_visible": false
+    },
+    {
+      "path": "dist/release-0.1.3/CatHorizon-Marketplace.png",
+      "result": "pass",
+      "observations": [
+        "Marketplace mostra abas de APIs, Jailbreaks e Instalados, busca, cartões e ações de instalação local em /jb.",
+        "Rótulo superior v0.1.3+local e marca de gato no rodapé.",
+        "Não há chave legível nem erro visível na captura."
+      ],
+      "limit": "Cartões inferiores continuam além da área capturada e títulos longos usam reticências; isso não demonstra defeito visual. Conteúdo dos perfis não foi tratado como código executável nem avaliado nesta revisão."
+    },
+    {
+      "path": "dist/release-0.1.3/CatHorizon-Providers.png",
+      "result": "pass",
+      "observations": [
+        "Página Provedores mostra o Servidor de APIs CatHorizon com indicador Em execução e controles visíveis.",
+        "Endereço exibido http://127.0.0.1:4199/v1; texto diferencia o servidor do proxy privado em 8787.",
+        "Campo Chave própria do servidor mostra somente marcadores de senha; nenhum valor de chave é legível.",
+        "Rótulo superior v0.1.3+local e marca de gato no rodapé."
+      ],
+      "credential_display": "masked_password_markers",
+      "limit": "O indicador Em execução é evidência de apresentação visual; a imagem isolada não comprova resposta HTTP ou inferência."
+    },
+    {
+      "path": "dist/release-0.1.3/CatHorizon-Gateway.png",
+      "result": "pass",
+      "observations": [
+        "Recorte do painel do gateway mostra ativação, endereço local, cópia, seleção de modelo, salvamento e porta.",
+        "Endereço exibido http://127.0.0.1:56842/v1 e modelo gateway-b com identificação de fixture.",
+        "A região do campo de chave está coberta por um bloco opaco magenta; nenhum valor da chave é legível."
+      ],
+      "credential_display": "opaque_cover_in_screenshot",
+      "version_check": "not_applicable_to_crop",
+      "cat_brand_check": "not_applicable_to_crop",
+      "limit": "O recorte não inclui cabeçalho de versão ou rodapé com gato. A cobertura opaca impede conferir o mascaramento original desse campo; não foi classificada como defeito do produto. Provedores oferece evidência separada do campo mascarado."
+    },
+    {
+      "path": "dist/release-0.1.3/CatHorizon-Installer.png",
+      "result": "pass",
+      "observations": [
+        "Título da janela CatHorizon 0.1.3, com ícone de gato; painel lateral conserva o gato e o nome CatHorizon.",
+        "Opções Conexão otimizada, Atalhos no Windows e Comando no Terminal, destino e botões de instalação estão visíveis.",
+        "Nenhuma chave ou credencial é legível; não há mensagem de erro visível."
+      ],
+      "limit": "Tela anterior à instalação; não comprova progresso, conclusão, UAC ou instalação real de WARP."
+    }
+  ],
+  "checks": {
+    "release_version_where_visible": {
+      "success": true,
+      "app_label": "v0.1.3+local",
+      "installer_title": "CatHorizon 0.1.3",
+      "gateway_crop": "Sem versão visível; não aplicável ao recorte."
+    },
+    "cat_brand_where_visible": {
+      "success": true,
+      "observation": "Gato e marca CatHorizon presentes nas cinco capturas completas; o sexto arquivo é um recorte do painel gateway."
+    },
+    "credentials_not_legible": {
+      "success": true,
+      "providers_field_masked": true,
+      "gateway_field_covered": true,
+      "limit": "Inspeção apenas do conteúdo visível das imagens; não foram abertos perfis, lidas credenciais ou verificados metadados privados."
+    },
+    "about_phrase_exact_and_no_discord_visible": {
+      "success": true,
+      "expected": "Aqui é o Brasil caralho",
+      "basis": "Leitura direta dos pixels do PNG Sobre, sem inferir erro de encoding a partir de saídas textuais de ferramentas."
+    }
+  },
+  "functional_results_reported_by_coordinator": {
+    "independently_reexecuted_by_this_reviewer": false,
+    "app": "18/18 aprovados, conforme informado.",
+    "providers": "FreeGG e Carbon HTTP 200, conforme informado.",
+    "gateway": "OVH HTTP 200, conforme informado.",
+    "gateway_ui": "23/23 aprovados, conforme informado.",
+    "limit": "Esses resultados são contexto fornecido pelo coordenador. Não foram deduzidos das imagens, reexecutados ou conferidos em relatórios funcionais nesta tarefa."
+  },
+  "limits": [
+    "Revisão de seis capturas existentes; não inspeção de estados ocultos, interação, outros tamanhos de janela ou todas as telas do produto.",
+    "Nenhuma nova GUI, teste, compilação, varredura ou conexão de rede foi executada. Nenhum arquivo de produto foi alterado.",
+    "Não foram criados novos requisitos de UX nem bloqueadores hipotéticos.",
+    "Esta revisão visual não reabre a auditoria de segurança, não certifica ausência de malware e não substitui a validação dos artefatos finais."
+  ]
+}

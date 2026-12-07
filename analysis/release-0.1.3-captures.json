@@ -1,0 +1,40 @@
+{
+  "version": "0.1.3",
+  "success": true,
+  "engine_sha256": "02113937eb7b5033782a27354ae8a4807504c535d8e64a5d7b515800cb625cbc",
+  "host_sha256": "073639b7bfae9538598187e21cf54503a967cb34e8a04bb1647095e1fcfa9ffb",
+  "setup_sha256": "e61baff583818e9aa35910c815bac76f4218981b048b6d9297ecfd27227222b3",
+  "captures": [
+    {
+      "path": "CatHorizon-0.1.3.png",
+      "sha256": "e4750188777ebaae65996fbe42df01249bc97a4fc8ef07d33e3ca37a6534346a",
+      "source": "analysis/release-0.1.3-app/installed-app.png"
+    },
+    {
+      "path": "CatHorizon-About.png",
+      "sha256": "60591297c142005524152a219da6f38276d0454b30c03c786164fedb073b5bc6",
+      "source": "analysis/release-0.1.3-app/about.png"
+    },
+    {
+      "path": "CatHorizon-Marketplace.png",
+      "sha256": "75c15253231bbe48fe43eb1ce21ee9b721f7d1d7a6687487ba75dfc6b33a264e",
+      "source": "analysis/release-0.1.3-app/marketplace.png"
+    },
+    {
+      "path": "CatHorizon-Providers.png",
+      "sha256": "4e0604e029b18ce40805884a91fcc75ffa948f7268e1b9fb08b968d4bf1216e5",
+      "source": "analysis/release-0.1.3-app/providers.png"
+    },
+    {
+      "path": "CatHorizon-Gateway.png",
+      "sha256": "df2b431775fcfc97dc6ae919744525a6452edd8d1361cb719ae9ccc1f2b1f1a1",
+      "source": "analysis/release-0.1.3-gateway-ui/gateway-after.png"
+    },
+    {
+      "path": "CatHorizon-Installer.png",
+      "sha256": "c60771b67e6d5a705f1ef38adfc410f5d8b029ab59908d09d013b7c5b75b670c",
+      "source": "analysis/release-0.1.3-installation/01-install/before-install.png"
+    }
+  ],
+  "visual_review_completed_by_copy": false
+}

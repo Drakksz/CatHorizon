@@ -42499,7 +42499,7 @@ var kX = () => {
     let e = new URLSearchParams(location.search);
     e.has(`auth_token`) && (e.delete(`auth_token`), history.replaceState(null, ``, location.pathname + (e.size ? `?${e}` : ``) + location.hash));
   },
-  AX = uX(`0.1.2`);
+  AX = uX(`0.1.3`);
 DX(), `serviceWorker` in navigator && window.addEventListener(`load`, () => {
   navigator.serviceWorker.getRegistrations().then(e => Promise.all(e.map(e => e.unregister()))).catch(() => {}), `caches` in window && caches.keys().then(e => Promise.all(e.map(e => caches.delete(e)))).catch(() => {});
 }, {

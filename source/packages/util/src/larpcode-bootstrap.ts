@@ -48,6 +48,15 @@ function diag(line: string): void {
   }
 }
 
+function diagnosticOrigin(value: string): string {
+  try {
+    const url = new URL(value)
+    return url.hostname ? `${url.protocol}//${url.host}` : "[invalid URL]"
+  } catch {
+    return "[invalid URL]"
+  }
+}
+
 function shouldRouteThroughTor(hostname: string): boolean {
   if (!hostname) return false
   const h = hostname.toLowerCase()
@@ -163,7 +172,7 @@ async function torFetch(input: RequestInfo | URL, init?: RequestInit): Promise<R
     } as never)
   }
   const urlStr = typeof input === "string" ? input : input instanceof URL ? input.href : (input as Request).url
-  diag(`[bootstrap-torFetch] -> ${urlStr?.slice(0, 160)}`)
+  diag(`[bootstrap-torFetch] -> ${diagnosticOrigin(urlStr)}`)
   const res = (await (
     undici as unknown as {
       fetch: (
@@ -211,7 +220,7 @@ async function torFetch(input: RequestInfo | URL, init?: RequestInit): Promise<R
     const target = envHttps || envHttp || envAll
     const torForced = LarpcodeSettings.resolved().forceTor
     if (target) {
-      diag(`[bootstrap-proxy] bun native fetch will use proxy=${target} (no undici needed)`)
+      diag(`[bootstrap-proxy] bun native fetch will use proxy=${diagnosticOrigin(target)} (no undici needed)`)
       return
     }
     if (torForced) {
@@ -232,8 +241,8 @@ async function torFetch(input: RequestInfo | URL, init?: RequestInit): Promise<R
       }
       process.exit(17)
     }
-  } catch (e) {
-    diag(`[bootstrap-proxy] reporter failed: ${(e as Error).message}`)
+  } catch {
+    diag(`[bootstrap-proxy] reporter failed`)
   }
 })()
 
@@ -253,22 +262,25 @@ async function torFetch(input: RequestInfo | URL, init?: RequestInit): Promise<R
       input: RequestInfo | URL,
       init?: RequestInit,
     ): Promise<Response> => {
+      let host: string
       try {
         const url = typeof input === "string" ? input : input instanceof URL ? input.href : (input as Request).url
-        const host = new URL(url).hostname.toLowerCase()
-        if (shouldRouteThroughTor(host)) {
-          diag(`[bootstrap-fetch] routing ${host} through torFetch (LARPCODE_FORCE_TOR=1)`)
-          return await torFetch(input, init)
-        }
-      } catch (e) {
-        diag(`[bootstrap-fetch] ERROR: ${(e as Error).message}, falling through to native`)
+        host = new URL(url).hostname.toLowerCase()
+      } catch {
+        diag(`[bootstrap-fetch] URL parsing failed; native fetch validates the request`)
+        return original(input as RequestInfo | URL, init)
+      }
+      if (shouldRouteThroughTor(host)) {
+        diag(`[bootstrap-fetch] routing ${host} through torFetch (LARPCODE_FORCE_TOR=1)`)
+        // A selected Tor request must fail on Tor errors, never retry on another route.
+        return torFetch(input, init)
       }
       return original(input as RequestInfo | URL, init)
     }) as typeof globalThis.fetch
     ;(globalThis as { __larpcodeFetchPatched?: boolean }).__larpcodeFetchPatched = true
     diag(`[bootstrap-fetch] EARLY patch installed at CLI entry (LARPCODE_FORCE_TOR=1)`)
-  } catch (e) {
-    diag(`[bootstrap-fetch] FAILED to install: ${(e as Error).message}`)
+  } catch {
+    diag(`[bootstrap-fetch] FAILED to install`)
   }
   void readFileSync
 })()
@@ -297,7 +309,7 @@ async function torFetch(input: RequestInfo | URL, init?: RequestInit): Promise<R
   try {
     const result = installImpersonateFetchOverride()
     diag(`[bootstrap-impersonate] install result: ${JSON.stringify(result)}`)
-  } catch (e) {
-    diag(`[bootstrap-impersonate] FAILED: ${(e as Error).message}`)
+  } catch {
+    diag(`[bootstrap-impersonate] FAILED to install`)
   }
 })()

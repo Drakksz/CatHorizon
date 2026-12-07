@@ -1,0 +1,31 @@
+{
+  "version": "0.1.3",
+  "scanner": "Kaspersky 21.27",
+  "completed": true,
+  "malware_detected": false,
+  "statistics": {
+    "processed": 168940,
+    "ok": 168940,
+    "detected": 0,
+    "suspicions": 0,
+    "skipped": 0,
+    "corrupted": 0,
+    "errors": 0
+  },
+  "scope": [
+    "Installation 0.1.2",
+    "Workspace at scan time, before final 0.1.3 compilation"
+  ],
+  "report_sha256": "d2eb04f289f205fa1ced73ec5fec235a9f84ab918e44015c95d5c2d8631c05eb",
+  "effective_action": "Report only",
+  "try_disinfect": false,
+  "try_delete": false,
+  "archives_scanned": false,
+  "defender_scan_completed": false,
+  "defender_error": "0x80004005",
+  "limits": [
+    "One local scan, no guarantee of absence of malware.",
+    "The final 0.1.3 artifacts require their own evidence.",
+    "The scanner warned that the action argument was ignored; the effective report confirms Report only and no remediation."
+  ]
+}

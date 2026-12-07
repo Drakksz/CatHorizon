@@ -1,0 +1,30 @@
+{
+  "version": "0.1.3",
+  "success": true,
+  "buildRevision": "20261207-072223-8bf0ed",
+  "engine": {
+    "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261207-072223-8bf0ed\\cli\\cli-windows-x64\\bin\\opencode.exe",
+    "size": 288380416,
+    "sha256": "02113937eb7b5033782a27354ae8a4807504c535d8e64a5d7b515800cb625cbc"
+  },
+  "host": {
+    "path": "${PROJECT_ROOT}\\dist\\native\\CatHorizon.exe",
+    "size": 2058752,
+    "sha256": "073639b7bfae9538598187e21cf54503a967cb34e8a04bb1647095e1fcfa9ffb"
+  },
+  "payload": {
+    "path": "${PROJECT_ROOT}\\dist\\release-0.1.3\\CatHorizon-Payload.zip",
+    "size": 345205060,
+    "sha256": "8863d93f88c0373fe6f2b1fe7c92ebb1610fea8d6d15c548546e5d6773e4a2a8"
+  },
+  "setup": {
+    "path": "${PROJECT_ROOT}\\dist\\release-0.1.3\\CatHorizon-Setup.exe",
+    "size": 347003392,
+    "sha256": "e61baff583818e9aa35910c815bac76f4218981b048b6d9297ecfd27227222b3"
+  },
+  "payload_files": 38,
+  "source_build_report": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261207-072223-8bf0ed\\build-result.json",
+  "runtime_dependencies_from_verified_release": "0.1.2",
+  "source_archive_not_finalized": true,
+  "installation_not_proven_by_build": true
+}

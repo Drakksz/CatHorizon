@@ -320,6 +320,8 @@ function allSkillDirs(): string[] {
       path.join(home, ".config", "opencode", "skills"),
       path.join(home, ".config", "opencode", "skill"),
       path.join(home, ".local", "share", "opencode", "skills"),
+      path.join(home, ".claude", "skills"),
+      path.join(home, ".agents", "skills"),
       path.join(Global.Path.cache, "skills"),
     ]) {
       if (fs.existsSync(candidate)) dirs.add(candidate)
@@ -702,31 +704,86 @@ function parseSkillMarkdown(raw: string, fallbackSlug: string): { name: string; 
   }
 }
 
+function skillPathInside(root: string, candidate: string): boolean {
+  const relative = path.relative(root, candidate)
+  return relative !== "" && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative)
+}
+
+function skillPathWithoutLinks(value: string): boolean {
+  const resolved = path.resolve(value)
+  let current = path.parse(resolved).root
+  for (const part of path.relative(current, resolved).split(path.sep).filter(Boolean)) {
+    current = path.join(current, part)
+    // lstat also identifies Windows directory junctions; never follow a linked ancestor.
+    if (fs.lstatSync(current).isSymbolicLink()) return false
+  }
+  return true
+}
+
+function skillRemovalEntry(root: string, filePath: string) {
+  try {
+    const directory = path.resolve(root)
+    const file = path.resolve(filePath)
+    if (!skillPathInside(directory, file)) return undefined
+    const parts = path.relative(directory, file).split(path.sep)
+    const folder = parts.length > 1 && parts.at(-1)?.toLowerCase() === "skill.md"
+    if (folder ? parts.length > 3 : parts.length !== 1 || !file.toLowerCase().endsWith(".md")) return undefined
+    const target = folder ? path.dirname(file) : file
+    if (!skillPathInside(directory, target) || !skillPathWithoutLinks(file)) return undefined
+    if (!fs.lstatSync(directory).isDirectory() || !fs.lstatSync(file).isFile()) return undefined
+    const stat = fs.lstatSync(target)
+    if (folder ? !stat.isDirectory() : !stat.isFile()) return undefined
+    const realRoot = fs.realpathSync.native(directory)
+    const realFile = fs.realpathSync.native(file)
+    const realTarget = fs.realpathSync.native(target)
+    if (!skillPathInside(realRoot, realFile) || !skillPathInside(realRoot, realTarget)) return undefined
+    return { root: directory, file, target, folder, realRoot, realFile, realTarget, stat }
+  } catch {
+    return undefined
+  }
+}
+
+function skillTreeWithoutLinks(directory: string): boolean {
+  for (const name of fs.readdirSync(directory)) {
+    const candidate = path.join(directory, name)
+    const stat = fs.lstatSync(candidate)
+    if (stat.isSymbolicLink()) return false
+    if (stat.isDirectory()) {
+      if (!skillTreeWithoutLinks(candidate)) return false
+    } else if (!stat.isFile()) return false
+  }
+  return true
+}
+
 export function listSkills(): ManagedSkillRecord[] {
   const bySlug = new Map<string, ManagedSkillRecord>()
+  const add = (root: string, filePath: string, slug: string) => {
+    if (!skillRemovalEntry(root, filePath)) return
+    const parsed = parseSkillMarkdown(fs.readFileSync(filePath, "utf8"), slug)
+    if (isSkillDeleted(slug, parsed.name, filePath) || bySlug.has(slug)) return
+    bySlug.set(slug, { slug, ...parsed, filePath })
+  }
   for (const root of allSkillDirs()) {
-    if (!fs.existsSync(root)) continue
     try {
+      if (!skillPathWithoutLinks(root) || !fs.lstatSync(root).isDirectory()) continue
       for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
         if (entry.name.startsWith(".")) continue
         if (entry.isDirectory()) {
-          const filePath = path.join(root, entry.name, "SKILL.md")
-          if (!fs.existsSync(filePath)) continue
-          const raw = fs.readFileSync(filePath, "utf8")
-          const parsed = parseSkillMarkdown(raw, entry.name)
-          if (isSkillDeleted(entry.name, parsed.name, filePath)) continue
-          if (!bySlug.has(entry.name)) {
-            bySlug.set(entry.name, { slug: entry.name, ...parsed, filePath })
+          const directory = path.join(root, entry.name)
+          if (!skillPathWithoutLinks(directory)) continue
+          const filePath = path.join(directory, "SKILL.md")
+          if (fs.existsSync(filePath)) {
+            add(root, filePath, entry.name)
+          } else {
+            // Include the existing one-level cache layout in the same inventory used for removal.
+            for (const nested of fs.readdirSync(directory, { withFileTypes: true })) {
+              if (nested.isDirectory() && !nested.name.startsWith(".")) {
+                add(root, path.join(directory, nested.name, "SKILL.md"), nested.name)
+              }
+            }
           }
         } else if (entry.isFile() && entry.name.endsWith(".md")) {
-          const slug = entry.name.replace(/\.md$/i, "")
-          const filePath = path.join(root, entry.name)
-          const raw = fs.readFileSync(filePath, "utf8")
-          const parsed = parseSkillMarkdown(raw, slug)
-          if (isSkillDeleted(slug, parsed.name, filePath)) continue
-          if (!bySlug.has(slug)) {
-            bySlug.set(slug, { slug, ...parsed, filePath })
-          }
+          add(root, path.join(root, entry.name), entry.name.replace(/\.md$/i, ""))
         }
       }
     } catch {
@@ -780,121 +837,42 @@ export function removeSkill(
   input: string | { slug?: string; id?: string; name?: string; filePath?: string },
 ): boolean {
   const spec = typeof input === "string" ? { slug: input, id: input, name: input } : input
-  const rawSlug = (spec.slug ?? spec.id ?? spec.name ?? "").trim()
-  if (!rawSlug && !spec.filePath) return false
-
-  markSkillDeleted(spec)
-  const targetKeys = new Set(skillCanonicalKeys(spec))
-
-  let removed = false
-
-  const tryRemoveSkillFileOrDir = (filePath: string, folderOrSlug: string, parsedName?: string) => {
-    const candidateKeys = skillCanonicalKeys({ slug: folderOrSlug, name: parsedName, filePath })
-    if (!candidateKeys.some((k) => targetKeys.has(k))) return false
-    markSkillDeleted({ slug: folderOrSlug, id: parsedName, name: parsedName, filePath })
-    try {
-      if (path.basename(filePath).toLowerCase() === "skill.md") {
-        const parentDir = path.dirname(filePath)
-        fs.rmSync(parentDir, { recursive: true, force: true })
-      } else {
-        fs.rmSync(filePath, { force: true })
-      }
-      return true
-    } catch {
-      return false
+  const selectors = [spec.slug, spec.id, spec.name].map((value) => value?.trim()).filter(Boolean)
+  const requestedPath = spec.filePath?.trim()
+  if ((!selectors.length && !requestedPath) || requestedPath?.startsWith("skill://")) return false
+  const roots = allSkillDirs()
+  const matches = listSkills().flatMap((skill) => {
+    const keys = new Set(skillCanonicalKeys({ slug: skill.slug, name: skill.name }))
+    if (!selectors.every((value) => skillCanonicalKeys({ slug: value }).some((key) => keys.has(key)))) return []
+    const entry = roots.map((root) => skillRemovalEntry(root, skill.filePath)).find(Boolean)
+    if (!entry) return []
+    // A supplied path must identify this inventory entry, not merely share its name.
+    if (requestedPath) {
+      const requested = path.resolve(requestedPath)
+      if (path.relative(entry.file, requested) !== "" && path.relative(entry.target, requested) !== "") return []
     }
-  }
-
-  // 1. If an explicit filePath was passed and exists on disk, remove it directly
-  if (spec.filePath && !spec.filePath.startsWith("skill://") && fs.existsSync(spec.filePath)) {
-    try {
-      const stat = fs.statSync(spec.filePath)
-      if (stat.isDirectory()) {
-        fs.rmSync(spec.filePath, { recursive: true, force: true })
-        removed = true
-      } else if (stat.isFile()) {
-        if (path.basename(spec.filePath).toLowerCase() === "skill.md") {
-          fs.rmSync(path.dirname(spec.filePath), { recursive: true, force: true })
-        } else {
-          fs.rmSync(spec.filePath, { force: true })
-        }
-        removed = true
-      }
-    } catch {
-      /* ignore */
-    }
-  }
-
-  // 2. Scan all skill roots (including compatibility/cache roots) and remove any matching folder or .md file
-  const roots = new Set<string>(allSkillDirs())
+    return [{ skill, entry }]
+  })
+  if (matches.length !== 1) return false
+  const { skill, entry } = matches[0]!
   try {
-    const home = os.homedir()
-    for (const compat of [path.join(home, ".claude", "skills"), path.join(home, ".agents", "skills")]) {
-      if (fs.existsSync(compat)) roots.add(compat)
-    }
+    if (entry.folder && !skillTreeWithoutLinks(entry.target)) return false
+    // Recheck paths and identity immediately before removal; refuse a replaced entry or junction.
+    const current = skillRemovalEntry(entry.root, entry.file)
+    if (!current || current.realRoot !== entry.realRoot || current.realFile !== entry.realFile ||
+        current.realTarget !== entry.realTarget || current.stat.dev !== entry.stat.dev ||
+        current.stat.ino !== entry.stat.ino) return false
+    fs.rmSync(entry.target, { recursive: entry.folder, force: false })
   } catch {
-    /* ignore */
+    return false
   }
-
-  for (const root of roots) {
-    if (!fs.existsSync(root)) continue
-    try {
-      for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
-        if (entry.name.startsWith(".")) continue
-        const full = path.join(root, entry.name)
-        if (entry.isDirectory()) {
-          const skillMd = path.join(full, "SKILL.md")
-          if (fs.existsSync(skillMd)) {
-            let parsedName: string | undefined
-            try {
-              parsedName = parseSkillMarkdown(fs.readFileSync(skillMd, "utf8"), entry.name).name
-            } catch {
-              /* ignore */
-            }
-            if (tryRemoveSkillFileOrDir(skillMd, entry.name, parsedName)) {
-              removed = true
-            }
-          } else {
-            // Check nested 1-level (e.g. URL skill cache <hash>/<skillName>/SKILL.md)
-            try {
-              for (const sub of fs.readdirSync(full, { withFileTypes: true })) {
-                if (!sub.isDirectory()) continue
-                const nestedMd = path.join(full, sub.name, "SKILL.md")
-                if (!fs.existsSync(nestedMd)) continue
-                let parsedName: string | undefined
-                try {
-                  parsedName = parseSkillMarkdown(fs.readFileSync(nestedMd, "utf8"), sub.name).name
-                } catch {
-                  /* ignore */
-                }
-                if (tryRemoveSkillFileOrDir(nestedMd, sub.name, parsedName)) {
-                  removed = true
-                }
-              }
-            } catch {
-              /* ignore */
-            }
-          }
-        } else if (entry.isFile() && entry.name.endsWith(".md")) {
-          const stem = entry.name.replace(/\.md$/i, "")
-          let parsedName: string | undefined
-          try {
-            parsedName = parseSkillMarkdown(fs.readFileSync(full, "utf8"), stem).name
-          } catch {
-            /* ignore */
-          }
-          if (tryRemoveSkillFileOrDir(full, stem, parsedName)) {
-            removed = true
-          }
-        }
-      }
-    } catch {
-      /* ignore */
-    }
+  try {
+    markSkillDeleted({ slug: skill.slug, name: skill.name, filePath: skill.filePath })
+  } catch {
+    // The filesystem removal succeeded even if the optional tombstone cannot be persisted.
   }
-
   touchPrimaryConfig()
-  return removed || true
+  return true
 }
 
 export function getAll() {

@@ -42,6 +42,10 @@ def main():
     installed=Path(os.environ['LOCALAPPDATA'])/'Programs/CatHorizon/CatHorizon.exe'
     state_file=Path(os.environ['LOCALAPPDATA'])/'CatHorizon/data/opencode/larpcode-abliterated.json'
     state_before=state_file.read_bytes() if state_file.exists() else None
+    # Preserve a private recovery copy before explicitly exercising saved UI preferences.
+    # This file lives only in the diagnostic directory, never in public top-level reports.
+    if args.exercise_autojb_generation and state_before is not None:
+        (output/'autojb-before.private.json').write_bytes(state_before)
     expected_enabled=json.loads(state_before).get('enabled') is True if state_before else False
     if args.check_opencode_import:
         integration=Path(os.environ['LOCALAPPDATA'])/'CatHorizon/integrations.json'
@@ -387,8 +391,27 @@ def main():
         stage('failed')
     finally:
         watchdog.cancel()
+        exercised_state=state_file.read_bytes() if args.exercise_autojb_generation and state_file.exists() else None
         if owned:
             report['cleanup']=owned.close()
+        if args.exercise_autojb_generation and state_before is not None:
+            # All product processes owned by this run have stopped before restoration.
+            temporary_state=state_file.with_name(state_file.name+'.verification-'+str(os.getpid())+'.tmp')
+            try:
+                if state_file.read_bytes()!=exercised_state:
+                    raise RuntimeError('A preferência mudou após o teste; alteração concorrente preservada.')
+                with temporary_state.open('xb') as stream:
+                    stream.write(state_before)
+                os.replace(temporary_state,state_file)
+                restored=state_file.read_bytes()==state_before
+                report['autojb_original_state_restored']=restored
+                if not restored:
+                    raise RuntimeError('A preferência Auto JB anterior não foi restaurada.')
+            except Exception as error:
+                report['status']='failed'
+                report['preference_restore_error']=type(error).__name__
+            finally:
+                temporary_state.unlink(missing_ok=True)
         (output/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False))
     return 0 if report['status']=='passed' else 1

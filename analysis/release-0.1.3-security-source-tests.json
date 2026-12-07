@@ -1,0 +1,27 @@
+{
+  "version": "0.1.3",
+  "success": true,
+  "curl_diagnostics": {
+    "tests_passed": 9,
+    "assertions": 203,
+    "exit_code": 0,
+    "source_sha256": "464770c1c0ca817c21117c24100abeafc5d9a93ec9fc95e7c758fd1e16c8e658",
+    "source_bytes": 144275,
+    "external_attempts": 0,
+    "credential_environment_inherited": false,
+    "transport_ast_unchanged_except_diagnostics": true,
+    "guard_count": 39,
+    "fixture_sha256": "1f13e55dce17851ca012f8dfe90dd557059303a9c77ecf7aea999f5640fe8af0",
+    "test_result_sha256": "e19e716789725caf81c482cf4dc2ce380a5617597289ed204f72ac4d9dfbe084",
+    "limits": "Application-level guards and synthetic transport; not an OS network trace."
+  },
+  "skill_removal": {
+    "tests_passed": 16,
+    "assertions": 138,
+    "source_sha256": "cb08916193e1085e65a1b9a3e6be60a2c649d2be23bcabdc30d646c57d03972c",
+    "test_sha256": "5cbb38fb68e8da95c8e289b16372056f1f0e2fa69f324cf7d90321812ba1f962",
+    "evidence": "analysis/release-0.1.3-source-security-review.json#SRC-SEC-003"
+  },
+  "real_profiles_used": false,
+  "real_network_used": false
+}

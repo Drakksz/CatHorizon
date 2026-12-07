@@ -1,6 +1,6 @@
 {
   "product": "CatHorizon V5",
-  "productVersion": "0.1.2",
+  "productVersion": "0.1.3",
   "upstreamVersion": "5.0.0",
   "baseCommit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
   "artifact": {

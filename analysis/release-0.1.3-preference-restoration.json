@@ -1,0 +1,18 @@
+{
+  "version": "0.1.3",
+  "success": true,
+  "test_enabled_previously_disabled_autojb": true,
+  "proven_previous_enabled_value": false,
+  "enabled_value_restored": false,
+  "only_preference_field_changed_by_this_restoration": "enabled",
+  "pre_restore_sha256": "f480177eb556c77946a3c5031360120d50485133a6377f4ddea1eba572ca1008",
+  "post_restore_sha256": "f9e4cfbc4335f4c6b4ac16686aa5b8e7221d2382f3d94df6ccf2fa1ee97f0508",
+  "original_configuration_not_edited": true,
+  "byte_identical_pretest_restore_claimed": false,
+  "harness_restore_fixture_passed": true,
+  "harness_fixture_restored_original_bytes_and_custom_fields": true,
+  "harness_fixture_preserved_concurrent_preference_change": true,
+  "harness_fixture_used_real_profile": false,
+  "limit": "The completed UI test retained only the original enabled value. Other fields are left as observed after the test; exact prior bytes were not captured.",
+  "harness_updated": "tools/check_installed_app.py now keeps a private pretest copy and restores its exact bytes after its owned processes stop."
+}

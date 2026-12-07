@@ -86,7 +86,7 @@ auxiliares cumprem seus escopos sem criar uma segunda equipe.
 - `analysis/`: evidências e relatórios; `analysis/build-output-history/`:
   documentos arquivados pela limpeza; `notices/`: origens e licenças.
 - `source/.cathorizon-build/`: builds do motor com identificação e relatório.
-- `dist/release-0.1.2/`: destino da entrega atual com setup, payload, fontes e hashes.
+- `dist/release-0.1.3/`: destino da entrega atual com setup, payload, fontes e hashes.
 - `github/`: snapshot publicável gerado pelas ferramentas; a origem das edições
   é a árvore principal. `github-publication/` é uma saída separada existente,
   não deve ser confundida com o snapshot de publicação ativo.
@@ -101,7 +101,7 @@ são conteúdo para republicação.
 
 ## Versões, identidade e procedência
 
-A versão atual do CatHorizon é **`0.1.2`**. Sua numeração própria começou em
+A versão atual do CatHorizon é **`0.1.3`**. Sua numeração própria começou em
 `0.1.0`; `5.0.0` identifica a referência V5 de origem. Não substitua versões
 históricas em relatórios, licenças ou inventários para simular uma atualização.
 
@@ -109,7 +109,7 @@ Cada nova entrega de atualização exige uma nova versão; nunca reutilize o
 rótulo de uma entrega anterior. Aplique SemVer conforme o alcance: patch para
 correções, minor para funcionalidades compatíveis e major para mudanças
 incompatíveis. O coordenador avalia e registra a escolha. A entrega em curso é
-`0.1.2`, conforme definido pelo usuário. Edições internas da mesma revisão não
+`0.1.3`, correção compatível posterior à `0.1.2` publicada. Edições internas da mesma revisão não
 exigem um incremento a cada arquivo ou etapa.
 
 Atualize **sempre este `AGENTS.md` junto com a versão**, o escopo da entrega e
@@ -123,59 +123,99 @@ O título e a marca do instalador
 recebem a versão validada do manifesto por `%PACKAGE_VERSION%`. Preserve essa
 ligação e o escaping; não use um rótulo fixo `V5`.
 
-O escopo de `0.1.2` inclui o editor de chaves/modelos com precedência local e
-sincronização canônica de credenciais, o contrato de inicialização/instalação
-WARP, o Servidor de APIs CatHorizon separado, a delimitação das rotinas Infinite
-aos provedores originais predefinidos, a preservação da latência dos provedores
-privados e a atualização deste guia. Os ajustes do gateway são internos à mesma
-`0.1.2`, sem incremento para `0.1.3`. A CLI atual foi compilada como `0.1.2`,
-revisão `20261206-211549-0e54ea`, SHA-256
+O escopo confirmado de `0.1.3` corrige a abertura dos atalhos gráficos sem
+console e o reconhecimento desses atalhos pelo desinstalador. O instalador
+gera `installer/launch.vbs`; os atalhos gráficos usam
+`wscript.exe //B //NoLogo`. O VBS inicia o PowerShell com estilo de janela `0`
+e espera sua conclusão (`WaitTrue`), preservando o ciclo de vida do Tor e o
+tratamento de erros em `launch.ps1`. O atalho CLI conserva `-NoExit`.
+O desinstalador reconhece `launch.ps1` e `launch.vbs`, normalizando as barras
+dos argumentos antes de comparar os caminhos da instalação.
+`Get-LaunchEgress` respeita as variáveis explícitas e a seleção atual de rede;
+Tor habilitado no instalador não obriga seu bootstrap quando WARP foi escolhido.
+O host verifica integralmente os SHA-256 em paralelo à preparação da rede;
+ambas devem terminar com sucesso antes de iniciar o motor. A coleta da saída
+de rede usa arquivos temporários limitados a 64 KiB por fluxo e exige saúde
+do proxy local configurado, sem esperar EOF de descendentes persistentes.
+
+O utilitário WARP reconhece `Connected` sem prefixo, confirma ausência de
+registro somente quando a consulta falha com mensagem correspondente e
+reutiliza o status já lido para evitar consulta duplicada. A inicialização do
+proxy espera somente o launcher, com limite de 15 segundos, preservando o
+serviço persistente. O health check limita leitura/escrita a 1500 ms.
+
+Os binários finais `0.1.3` estão identificados em
+`analysis/release-0.1.3-build.json`, revisão `20261207-072223-8bf0ed`, motor
+SHA-256 `02113937eb7b5033782a27354ae8a4807504c535d8e64a5d7b515800cb625cbc`.
+`analysis/release-0.1.3-installation.json` confirma instalação e reinstalação
+em 100%, 38 arquivos por execução, atalhos gráficos sem console, CLI interativa,
+scripts instalados iguais aos fontes e bytes das preferências Auto JB preservados.
+A procedência conferiu 3.009 entradas e 3.014 inputs requeridos, sem divergências.
+Nesse motor passaram cinco contratos da API, 56 do gateway e 56 do editor,
+com geração por fixtures locais, sem inferência remota nesses testes.
+`analysis/release-0.1.3-app.json` confirma 18 verificações aprovadas e nenhum
+erro JavaScript, com FreeGG/Gemini Carbon HTTP 200 na interface e OVH HTTP 200
+no gateway próprio, catálogo separado e recusa anônima 401. Xingchi tem prova
+independente pela CLI instalada. A GUI do gateway passou em 23 verificações.
+O JSONC original foi preservado; WARP e proxy existentes foram reutilizados.
+
+A auditoria de segurança e a investigação da abertura lenta pertencem a esta
+entrega. Resultados, medições antes/depois, revisão e hashes dos artefatos são
+registrados em `analysis/version-0.1.3-validation.md` quando houver evidência.
+As provas nativas estão em `analysis/release-0.1.3-native-validation.json`:
+oito testes unitários do desktop, 14 de integração, bridge e self-test aprovados.
+Também foram comunicados dez testes unitários do instalador, 58 testes offline
+de rede e 22 fixtures da seleção de saída, com seus respectivos escopos.
+`analysis/release-0.1.3-antivirus-final.json` registra Kaspersky 21.27 concluído
+nos arquivos instalados, payload descompactado e setup finais: 86 objetos OK,
+sem detecções, suspeitas ou erros, em `Report only`. iChecker/iSwift estavam
+ativos; arquivos compactados não foram abertos. O baseline anterior de
+168940 objetos conserva seu próprio alcance. Não são garantias de ausência de malware.
+Identifique scanner, escopo, modo e resultado; falha de varredura não equivale
+a aprovação, e registro de antivírus não comprova conclusão da análise.
+Não prometa ausência de malware nem ganho de desempenho sem os resultados.
+Os três achados de `analysis/release-0.1.3-source-security-review.json` estão
+fechados em fonte, com zero P1 aberto nessa auditoria delimitada. Pedidos
+selecionados para Tor propagam a falha sem repetição na rota direta pelos
+caminhos corrigidos. Os diagnósticos revistos de proxy/SOCKS/curl usam
+metadados permitidos, sem valores sensíveis de cabeçalhos ou corpos. A remoção
+de skills valida a entrada no inventário, recusa caminhos arbitrários e
+links/junctions e devolve o resultado real da operação. Os relatórios de
+fixtures identificam as fontes; isso não certifica o binário final.
+Em `applyEffortDirective`, o modo DEFAULT preserva o `maxTokens` recebido;
+orçamentos e reasoning escolhidos explicitamente permanecem. A suíte
+`analysis/release-0.1.3-effort-and-infinite-tests.json` passou em 21 testes e
+150 asserções, sem modelos reais. Os 18 testes dos guards Infinite integram
+essa suíte; não some as duas contagens como testes únicos. A correção não
+estabelece a causa da variação de latência. As medições da instalação final
+estão em `analysis/release-0.1.3-startup-comparison.json` e
+`analysis/release-0.1.3-xingchi-postfix.json`, com n=1 por modo/cliente.
+Xingchi confirmou `max_output_tokens=128000` nos dois clientes, com reasoning
+igual e cache positivo. O comparativo de abertura registrou zero CMD novo,
+zero console visível e nenhuma inicialização Tor com WARP selecionado.
+As diferenças de cache, scanner e amostragem impedem atribuir causalidade ou
+garantir paridade. A validação final e os limites de cada prova estão em
+`analysis/version-0.1.3-validation.md`. Não houve checagem global de tipos
+nesta entrega; compilações e testes focados têm seus resultados próprios.
+
+A versão publicada `0.1.2` permanece histórica: revisão
+`20261206-211549-0e54ea`, motor SHA-256
 `21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0`.
-Os guards finais de contexto passaram em 18 testes de fonte, com 133 asserções
-e zero operações externas detectadas, em `analysis/infinite-context-provider-tests.json`.
-`analysis/release-0.1.2-provenance.json` conferiu 3.008 entradas inventariadas
-e registra 3.013 inputs requeridos, sem divergências. Nesse novo SHA passaram
-sete contratos gerais da API, seis da sessão Auto JB, 56 do gateway,
-23 verificações da GUI do servidor e seis trocas no editor, com fixtures locais.
-O setup final foi gerado; instalação e reinstalação chegaram a 100%, com
-38 arquivos conferidos em cada execução e preferências preservadas.
-`analysis/release-0.1.2-chat.json` confirma três chats reais com `OK` exato.
-O comparativo final está em `analysis/provider-latency-comparison.json`, com
-n=1 por cliente/modelo e opções preservadas, sem garantia de paridade de velocidade.
-O produto está aprovado localmente. `analysis/release-0.1.2-app.json` confirma
-18 verificações aprovadas em uma única execução no novo SHA, três chamadas
-reais Xingchi/FreeGG/Gemini Carbon HTTP 200 e gateway próprio OVH HTTP 200,
-com chave exclusiva, catálogo separado e recusa anônima 401. O JSONC original
-e as preferências Auto JB foram preservados; não houve erros JavaScript.
-O app abriu diretamente uma nova GUI WARP antes fechada, com conexão e proxy
-prontos. WARP já estava instalado; não houve MSI novo. Os resultados do
-snapshot `2d0...` e sua aprovação composta permanecem somente no histórico
-da validação, sem substituir a nova execução integralmente aprovada.
-Os 20 casos únicos offline de separação e nove de settings são acumulados por
-revisão; os relatórios distinguem retestes dirigidos de reexecução completa.
-O alinhamento do TSX alternativo é somente de fonte, com paridade do grupo dos
-nove provedores; os assets incorporados não mudaram nesta fase.
-A frente nativa restringiu os dois guards
-de contexto Infinite em `model-request` e `compaction`, com o helper dos nove
-provedores e congelou os fontes após os testes. A CLI nova já foi compilada;
-a revisão instalada atual tem provas próprias vinculadas ao novo SHA.
-Assets do composer, critério de custo, protocolo wire e host nativo não mudam
-nesta fase. `analysis/release-0.1.2-build.json` é a referência canônica dos
-artefatos finais; os relatórios `release-0.1.2-*` identificam as provas atuais.
-Os limites técnicos da checagem de
-tipos ficam em `analysis/version-0.1.2-validation.md`.
-GPT/DeepSeek do AgentRouter mantêm a limitação upstream `400 content-blocked`.
-Resultados e hashes dos testes ficam em `analysis/version-0.1.2-validation.md`.
-A release `v0.1.2` usa os artefatos de `dist/release-0.1.2`, com hashes em
+Seu aplicativo passou em 18 verificações numa única execução. Os hashes,
+as demais provas e seus limites permanecem em
+`analysis/version-0.1.2-validation.md` e `analysis/release-0.1.2-build.json`;
+não os renomeie nem os atribua à `0.1.3`. O limite histórico de GPT/DeepSeek
+do AgentRouter é `400 content-blocked` upstream.
+A release `v0.1.3` usa os artefatos de `dist/release-0.1.3`, com hashes em
 `release.json` e `SHA256SUMS`; o destino de entrega é
-`%USERPROFILE%\Desktop\CatHorizon-0.1.2`.
+`%USERPROFILE%\Desktop\CatHorizon-0.1.3`.
 Não declare upload concluído antes de conferi-lo.
 Mantenha a mesma equipe de cinco auxiliares.
 
 A versão de compatibilidade enviada no protocolo é distinta da versão comercial.
 O `WIRE_VERSION` em `source/packages/core/src/app.ts` é atualmente `2.3.0`.
 Preserve o contrato de `App.useragent` e os cabeçalhos canônicos; não troque essa
-versão por `0.1.2` apenas para igualar os rótulos do produto.
+versão por `0.1.3` apenas para igualar os rótulos do produto.
 
 Ao alterar um asset incorporado, atualize seu SHA-256 e tamanho no manifesto web.
 Ao alterar uma adaptação inventariada, atualize seu hash de integração. Preserve
@@ -230,11 +270,20 @@ reduza reasoning/effort para aparentar velocidade. Registre o resultado final
 e seus limites; uma amostra não garante equivalência de desempenho.
 Preserve a compactação normal e a autocompactação global conforme a configuração;
 o guard de Infinite não deve desativar esses recursos para provedores personalizados.
-O isolamento do contexto tem prova de fonte em
-`analysis/infinite-context-provider-tests.json`; esses testes exercitam fontes
-com fixtures, e a instalação tem evidência própria. O comparativo está em
-`analysis/provider-latency-comparison.json`: n=1 por cliente/modelo, incluindo
-startup e perfil frio. Primeiro evento de texto da CLI não é TTFT do provedor.
+O isolamento do contexto tem prova de fonte histórica da `0.1.2` em
+`analysis/infinite-context-provider-tests.json`, com fixtures. O comparativo
+`analysis/provider-latency-comparison.json` também pertence à `0.1.2`: n=1 por
+cliente/modelo, incluindo startup e perfil frio. Não é medição da abertura
+da `0.1.3`. Primeiro evento de texto da CLI não é TTFT do provedor.
+`analysis/release-0.1.3-xingchi-baseline.json` compara o original com a
+instalação `0.1.2`, n=1 por cliente, antes da correção de DEFAULT. O delta SSE
+foi observado no proxy local, não no provedor remoto. Instruções e ferramentas
+diferiram; não atribua causalidade ao limite de saída nem remova JB, Auto JB
+ou ferramentas para aparentar paridade.
+O relatório `analysis/release-0.1.3-xingchi-postfix.json` mede a CLI final
+instalada e confirma o limite corrigido no pedido. O primeiro delta SSE
+continua observado no proxy local; não é TTFT upstream. Mantenha separados
+baseline e rodada final, com os limites de cache e de n=1.
 Preservar o histórico normal pode aumentar o tamanho das requisições em sessões
 longas; isso é esperado fora das otimizações Infinite e mantém o contexto solicitado.
 
@@ -352,21 +401,25 @@ Use Bun `1.4.4`, dependências do lockfile e Rust/MSVC x64. A partir da raiz:
 
 ```powershell
 bun install --cwd source --frozen-lockfile --ignore-scripts
-powershell -NoProfile -File tools\build_source.ps1 -Target Cli -Version 0.1.2
+Expand-Archive .\dist\release-0.1.2\CatHorizon-Payload.zip .\runtime-0.1.2
+powershell -NoProfile -File tools\build_source.ps1 -Target Cli -Version 0.1.3
 powershell -NoProfile -File tools\build_native_desktop.ps1 -Configuration Release
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.1.2 -EngineDependencies .\runtime\engine\deps -OutputDirectory .\dist\release-0.1.2
-python -B tools\verify_release.py dist\release-0.1.2
+powershell -NoProfile -File tools\build_release.ps1 -Version 0.1.3 -EngineDependencies .\runtime-0.1.2\engine\deps -OutputDirectory .\dist\release-0.1.3
+python -B tools\verify_release.py dist\release-0.1.3
 ```
 
-O comando de release exige os helpers de runtime, disponíveis no payload da
-release; consulte `README.md` e `USO.md`. A saída deve estar livre: o script
+Após a limpeza de `node_modules`, targets Cargo e do package extraído, reinstale
+as dependências do lockfile e recupere os helpers de `engine/deps` pelo ZIP
+preservado da `0.1.2`. Use uma pasta de extração livre, sem alterar o ZIP.
+O build final da `0.1.2` permanece referência histórica. O comando de release
+exige esses helpers; consulte `README.md` e `USO.md`. A saída deve estar livre: o script
 recusa diretórios existentes. Use uma saída identificada para um novo build e
 preserve o build final anterior até validar sua substituição.
 
 Para reconstruir somente o instalador a partir de um payload validado:
 
 ```powershell
-powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.1.2\CatHorizon-Payload.zip -OutputPath .\dist\CatHorizon-Setup.exe
+powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.1.3\CatHorizon-Payload.zip -OutputPath .\dist\CatHorizon-Setup.exe
 ```
 
 Rode testes proporcionais às mudanças e as verificações exigidas pelo componente,
@@ -418,8 +471,8 @@ Após validar o snapshot, faça commit e push no repositório de publicação
 `https://github.com/Drakksz/CatHorizon`, preservando alterações alheias. Atualize
 a release correspondente à versão atual com os artefatos finais e os documentos
 pertinentes, conferindo `release.json`, `SHA256SUMS`, o setup, o payload e o ZIP
-de fontes. A tag atual deve ser `v0.1.2`; a captura PNG publicada deve se chamar
-`CatHorizon-0.1.2.png`. Confirme a release apresentada como atual e confira os hashes dos
+de fontes. A tag atual deve ser `v0.1.3`; a captura PNG publicada deve se chamar
+`CatHorizon-0.1.3.png`. Confirme a release apresentada como atual e confira os hashes dos
 arquivos publicados contra os locais. Uma atualização apenas local, um commit
 sem push ou um upload não conferido deve ser relatado como pendente.
 
@@ -429,7 +482,7 @@ Use `tools/clean_build_outputs.py` para selecionar builds e releases antigos por
 seus manifestos e relatórios. Comece sempre pelo plano sem exclusão:
 
 ```powershell
-python -B tools\clean_build_outputs.py --keep-builds 2 --keep-release release-0.1.2
+python -B tools\clean_build_outputs.py --keep-builds 2 --keep-release release-0.1.3 --keep-release release-0.1.2
 ```
 
 Confira os candidatos e, quando a limpeza fizer parte do trabalho solicitado,

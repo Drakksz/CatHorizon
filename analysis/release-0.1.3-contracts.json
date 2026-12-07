@@ -1,0 +1,48 @@
+{
+  "engine_sha256": "02113937eb7b5033782a27354ae8a4807504c535d8e64a5d7b515800cb625cbc",
+  "plan_sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427",
+  "origin": "http://127.0.0.1:55920",
+  "profile": "${PROJECT_ROOT}\\analysis\\release-0.1.3-contracts\\profile",
+  "model_request": false,
+  "vpn_install_or_connect_requested": false,
+  "configuration_applies_only_to_smoke": true,
+  "checks": [
+    {
+      "contract": "authenticated-readiness-own-pid",
+      "passed": true
+    },
+    {
+      "contract": "anonymous-api-rejected",
+      "passed": true
+    },
+    {
+      "contract": "compiled-html-and-entry-modules",
+      "passed": true,
+      "assets": [
+        {
+          "path": "/_assets/index-DQ8o4doe.js",
+          "size": 1407835,
+          "sha256": "66e27b63f855b7135a4c37c4a5bec66a53ba203ff6c4716a915e7ca9b3b59d4f"
+        }
+      ]
+    },
+    {
+      "contract": "autojb-local-generation-api-persistence-and-validation",
+      "passed": true,
+      "model_inference": false
+    },
+    {
+      "contract": "pairing-cookie-authorizes-session",
+      "passed": true
+    }
+  ],
+  "success": true,
+  "version": "0.1.3",
+  "cleanup": {
+    "tree_termination_confirmed": true
+  },
+  "owned_process_stopped": true,
+  "product_version": "0.1.3",
+  "evidence_helper": "smoke_engine.py",
+  "evidence_log_sha256": "2cf552360d29284059b9125ec0ea621f235ae651c717e4de2a83c789d95e24cf"
+}

@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path
 import socket
+import subprocess
 import time
 import winreg
 
@@ -131,7 +132,36 @@ def validate_installed(destination, payload_manifest):
     GUI.require(str(destination/'bin').casefold() in {entry.rstrip('\\').casefold() for entry in path.split(';')},'Comando cathorizon ausente do PATH do usuário.')
     menu=Path(os.environ['APPDATA'])/'Microsoft/Windows/Start Menu/Programs/CatHorizon'
     GUI.require((menu/'CatHorizon.lnk').is_file() and (menu/'CatHorizon CLI.lnk').is_file(),'Atalhos do Menu Iniciar ausentes.')
-    return {'verified_files':len(verified),'uninstall_registry_verified':True,'user_path_verified':True,'start_menu_shortcuts_verified':True}
+    # A interface gráfica deve abrir sem console; a CLI conserva sua janela interativa.
+    script='''$ErrorActionPreference='Stop'
+    $shell=New-Object -ComObject WScript.Shell
+    $menu=Join-Path $env:APPDATA 'Microsoft/Windows/Start Menu/Programs/CatHorizon'
+    $rows=@(foreach($name in @('CatHorizon.lnk','CatHorizon CLI.lnk')) {
+      $link=$shell.CreateShortcut((Join-Path $menu $name))
+      [pscustomobject]@{name=$name;target=$link.TargetPath;arguments=$link.Arguments}
+    })
+    ConvertTo-Json -InputObject $rows -Compress'''
+    process=subprocess.run([str(Path(os.environ['SystemRoot'])/'System32/WindowsPowerShell/v1.0/powershell.exe'),
+                            '-NoLogo','-NoProfile','-NonInteractive','-Command',script],
+                           capture_output=True,text=True,encoding='utf-8',check=True,
+                           creationflags=subprocess.CREATE_NO_WINDOW,timeout=15)
+    shortcuts={row['name']:row for row in json.loads(process.stdout)}
+    graphical=shortcuts['CatHorizon.lnk'];cli=shortcuts['CatHorizon CLI.lnk']
+    GUI.require(Path(graphical['target'])==Path(os.environ['SystemRoot'])/'System32/wscript.exe'
+                and graphical['arguments'].replace('/','\\')==f'//B //NoLogo "{destination / "installer/launch.vbs"}"'.replace('/','\\'),
+                'Atalho gráfico não usa o launcher sem console.')
+    GUI.require(Path(cli['target']).name.casefold()=='powershell.exe'
+                and '-NoExit' in cli['arguments'] and cli['arguments'].endswith(' -Cli'),
+                'Atalho da CLI perdeu seu modo interativo.')
+    for name in ('launch.vbs','launch.ps1','uninstall.ps1'):
+        expected=(ROOT/'native/installer/src/windows'/name).read_bytes()
+        if name.endswith('.ps1'):
+            expected=b'\xef\xbb\xbf'+expected
+        GUI.require((destination/'installer'/name).read_bytes()==expected,
+                    'Script instalado diverge da fonte validada: '+name)
+    return {'verified_files':len(verified),'uninstall_registry_verified':True,'user_path_verified':True,
+            'start_menu_shortcuts_verified':True,'graphical_shortcut_without_console':True,
+            'interactive_cli_shortcut_preserved':True,'installed_launcher_sources_match':True}
 
 
 def main():

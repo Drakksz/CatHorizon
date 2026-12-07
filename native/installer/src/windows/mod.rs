@@ -14,6 +14,7 @@ use winreg::{enums::*, RegKey, RegValue};
 const CREATE_NO_WINDOW: u32 = 0x08000000;
 const NETWORK: &str = include_str!("network.ps1");
 const LAUNCH: &str = include_str!("launch.ps1");
+const GRAPHICAL_LAUNCH: &str = include_str!("launch.vbs");
 const UNINSTALL: &str = include_str!("uninstall.ps1");
 const UNINSTALL_KEY: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\CatHorizon";
 
@@ -330,6 +331,8 @@ fn write_support(
     let support = root.join("installer");
     fs::create_dir(&support).map_err(|e| error("Criar suporte do instalador", e))?;
     write_powershell(&support.join("launch.ps1"), LAUNCH)?;
+    fs::write(support.join("launch.vbs"), GRAPHICAL_LAUNCH)
+        .map_err(|e| error("Criar launcher gráfico sem console", e))?;
     write_powershell(&support.join("uninstall.ps1"), UNINSTALL)?;
     let tor_relative = if request.enable_tor_auto {
         Some(format!("{}/tor.exe", tor_prefix(manifest)?))
@@ -374,6 +377,7 @@ fn write_support(
         [
             package::ROOT_MANIFEST,
             "installer/launch.ps1",
+            "installer/launch.vbs",
             "installer/network.json",
             "installer/owned.json",
             "installer/uninstall.ps1",
@@ -619,17 +623,25 @@ fn create_shortcuts(destination: &Path, desktop: bool) -> Result<(), String> {
     let mut script =
         "$ErrorActionPreference='Stop'; $shell=New-Object -ComObject WScript.Shell;\n".to_owned();
     for (link, cli) in shortcuts {
-        let arguments = format!(
-            "-NoLogo -NoProfile -ExecutionPolicy Bypass {}-File \"{}\"{}",
-            if cli {
-                "-NoExit "
-            } else {
-                "-WindowStyle Hidden "
-            },
-            destination.join("installer/launch.ps1").display(),
-            if cli { " -Cli" } else { "" }
-        );
-        script.push_str(&format!("$link=$shell.CreateShortcut({}); $link.TargetPath={}; $link.Arguments={}; $link.WorkingDirectory={}; $link.IconLocation={}; $link.Save();\n", ps_literal(&link.to_string_lossy()), ps_literal(&powershell()?.to_string_lossy()), ps_literal(&arguments), ps_literal(&destination.to_string_lossy()), ps_literal(&format!("{},0", destination.join("CatHorizon.exe").display()))));
+        let (target, arguments) = if cli {
+            (
+                powershell()?,
+                format!(
+                    "-NoLogo -NoProfile -ExecutionPolicy Bypass -NoExit -File \"{}\" -Cli",
+                    destination.join("installer/launch.ps1").display()
+                ),
+            )
+        } else {
+            (
+                PathBuf::from(env::var_os("SystemRoot").ok_or("SystemRoot não definido.")?)
+                    .join("System32/wscript.exe"),
+                format!(
+                    "//B //NoLogo \"{}\"",
+                    destination.join("installer/launch.vbs").display()
+                ),
+            )
+        };
+        script.push_str(&format!("$link=$shell.CreateShortcut({}); $link.TargetPath={}; $link.Arguments={}; $link.WorkingDirectory={}; $link.IconLocation={}; $link.Save();\n", ps_literal(&link.to_string_lossy()), ps_literal(&target.to_string_lossy()), ps_literal(&arguments), ps_literal(&destination.to_string_lossy()), ps_literal(&format!("{},0", destination.join("CatHorizon.exe").display()))));
     }
     checked(ps(&script)?, "Criar atalhos locais")?;
     Ok(())

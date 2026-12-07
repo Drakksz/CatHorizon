@@ -105,12 +105,18 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
     // Verification and startup run after the splash is constructed, off the UI thread.
     let worker = thread::spawn(move || {
         let start = (|| -> Result<Sidecar> {
-            let engine = crate::manifest::locate(&worker_paths.engine, &adjacent_engine)?;
-            crate::network::prepare(
-                &worker_paths,
-                adjacent_engine.parent().context("Package has no parent")?,
+            let package = adjacent_engine.parent().context("Package has no parent")?;
+            // Hashing the engine and preparing WARP are independent. Both must
+            // succeed before the engine can start any provider or gateway work.
+            let engine = prepare_startup(
                 &worker_stop,
+                || crate::manifest::locate(&worker_paths.engine, &adjacent_engine),
+                |cancel| crate::network::prepare(&worker_paths, package, cancel),
             )?;
+            ensure!(
+                !worker_stop.load(Ordering::Acquire),
+                "Inicialização cancelada."
+            );
             Sidecar::spawn(&engine, &worker_paths, &connection)
         })();
         match start {
@@ -206,10 +212,115 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
     Ok(())
 }
 
+fn prepare_startup<T: Send>(
+    stop: &AtomicBool,
+    verify: impl FnOnce() -> Result<T> + Send,
+    network: impl FnOnce(&AtomicBool) -> Result<()>,
+) -> Result<T> {
+    ensure!(!stop.load(Ordering::Acquire), "Inicialização cancelada.");
+    thread::scope(|scope| {
+        let verification = scope.spawn(move || {
+            let result = verify();
+            if result.is_err() {
+                stop.store(true, Ordering::Release);
+            }
+            result
+        });
+        let network = network(stop);
+        let engine = verification
+            .join()
+            .map_err(|_| anyhow::anyhow!("Engine verification panicked"))??;
+        network?;
+        ensure!(!stop.load(Ordering::Acquire), "Inicialização cancelada.");
+        Ok(engine)
+    })
+}
+
 fn same_origin(candidate: &str, expected: &str) -> bool {
     match (url::Url::parse(candidate), url::Url::parse(expected)) {
         (Ok(candidate), Ok(expected)) => candidate.origin() == expected.origin(),
         _ => false,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn verification_and_network_overlap_but_both_must_finish() {
+        let stop = AtomicBool::new(false);
+        let (started_tx, started_rx) = mpsc::channel();
+        let (release_tx, release_rx) = mpsc::channel();
+        let result = prepare_startup(
+            &stop,
+            move || {
+                started_tx.send(()).unwrap();
+                release_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+                Ok("verified engine")
+            },
+            |_| {
+                started_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+                release_tx.send(()).unwrap();
+                Ok(())
+            },
+        );
+        assert_eq!(result.unwrap(), "verified engine");
+        assert!(!stop.load(Ordering::Acquire));
+    }
+
+    #[test]
+    fn verification_failure_cancels_network_and_remains_the_error() {
+        let stop = AtomicBool::new(false);
+        let (failed_tx, failed_rx) = mpsc::channel();
+        let error = prepare_startup::<()>(
+            &stop,
+            || {
+                failed_tx.send(()).unwrap();
+                anyhow::bail!("fixture hash mismatch")
+            },
+            |cancel| {
+                failed_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+                let deadline = Instant::now() + Duration::from_secs(5);
+                while !cancel.load(Ordering::Acquire) && Instant::now() < deadline {
+                    thread::yield_now();
+                }
+                assert!(cancel.load(Ordering::Acquire));
+                anyhow::bail!("fixture network cancelled")
+            },
+        )
+        .unwrap_err();
+        assert!(stop.load(Ordering::Acquire));
+        assert!(error.to_string().contains("fixture hash mismatch"));
+    }
+
+    #[test]
+    fn failed_or_cancelled_network_never_releases_a_verified_engine() {
+        let stop = AtomicBool::new(false);
+        let result = prepare_startup(
+            &stop,
+            || Ok("verified"),
+            |_| anyhow::bail!("fixture WARP failure"),
+        );
+        assert!(result
+            .unwrap_err()
+            .to_string()
+            .contains("fixture WARP failure"));
+        let result = prepare_startup(
+            &stop,
+            || Ok("verified"),
+            |cancel| {
+                cancel.store(true, Ordering::Release);
+                Ok(())
+            },
+        );
+        assert!(result.is_err());
+        let result = prepare_startup::<()>(
+            &stop,
+            || panic!("must not verify"),
+            |_| panic!("must not prepare"),
+        );
+        assert!(result.is_err());
     }
 }
 

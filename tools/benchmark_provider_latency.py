@@ -253,6 +253,8 @@ def parser():
     result.add_argument("--client", choices=("original", "cathorizon"), required=True)
     result.add_argument("--engine", type=Path)
     result.add_argument("--sha256", help="Required approved engine SHA-256 for CatHorizon")
+    result.add_argument("--expected-version", default=(ROOT / "source/VERSION").read_text(encoding="utf-8").strip(),
+                        help="Approved CatHorizon product version; defaults to source/VERSION")
     result.add_argument("--config", type=Path, required=True, help="Existing original JSONC, opened read-only")
     result.add_argument("--plan", type=Path, default=ROOT / "analysis/v5-smoke-execution-plan.json")
     result.add_argument("--report", type=Path, default=ROOT / "analysis/provider-latency-baseline.json")
@@ -312,8 +314,8 @@ def run(args):
         preflight = check_cli(engine, directory / "preflight", environment, workspace)
         if args.client == "original" and preflight["reported_version"] != "2.4.5":
             raise ValueError("Original client must be version 2.4.5")
-        if args.client == "cathorizon" and preflight["reported_version"] != "0.1.2":
-            raise ValueError("Approved CatHorizon client must be version 0.1.2")
+        if args.client == "cathorizon" and preflight["reported_version"] != args.expected_version:
+            raise ValueError("Approved CatHorizon client must be version " + args.expected_version)
         client = {"status": "running", "engine": path_label(engine), "engine_sha256": digest,
             "benchmark_helper_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "engine_size": engine_identity[2], **preflight,

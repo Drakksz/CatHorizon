@@ -1,0 +1,337 @@
+{
+  "success": true,
+  "profile_isolated": true,
+  "real_credentials_used": false,
+  "external_provider_called": false,
+  "generation_requested": true,
+  "checks": [
+    {
+      "contract": "approved-engine-sha256",
+      "passed": true
+    },
+    {
+      "contract": "automatic-integration-no-manual-opencode-config",
+      "passed": true
+    },
+    {
+      "contract": "authenticated-owned-engine-ready",
+      "passed": true
+    },
+    {
+      "contract": "anonymous-401:GET:/_larpcode/custom-providers",
+      "passed": true
+    },
+    {
+      "contract": "anonymous-401:POST:/_larpcode/custom-providers",
+      "passed": true
+    },
+    {
+      "contract": "anonymous-401:POST:/_larpcode/custom-providers/remove",
+      "passed": true
+    },
+    {
+      "contract": "anonymous-401:POST:/_larpcode/custom-providers/probe",
+      "passed": true
+    },
+    {
+      "contract": "anonymous-401:GET:/api/credential",
+      "passed": true
+    },
+    {
+      "contract": "anonymous-401:POST:/api/credential",
+      "passed": true
+    },
+    {
+      "contract": "anonymous-401:POST:/api/experimental/generate/text",
+      "passed": true
+    },
+    {
+      "contract": "three-imported-providers-listed",
+      "passed": true
+    },
+    {
+      "contract": "local-config-write-target-isolated",
+      "passed": true
+    },
+    {
+      "contract": "preexisting-account-seeded:xingchi",
+      "passed": true
+    },
+    {
+      "contract": "preexisting-account-seeded:freegg",
+      "passed": true
+    },
+    {
+      "contract": "preexisting-account-seeded:agentrouter",
+      "passed": true
+    },
+    {
+      "contract": "inactive-account-sentinel-seeded",
+      "passed": true
+    },
+    {
+      "contract": "save-accepted:xingchi:1",
+      "passed": true
+    },
+    {
+      "contract": "list-shows-current-key-and-models:xingchi:1",
+      "passed": true
+    },
+    {
+      "contract": "opaque-settings-and-model-options-preserved:xingchi:1",
+      "passed": true
+    },
+    {
+      "contract": "local-raw-fields-preserved:xingchi:1",
+      "passed": true
+    },
+    {
+      "contract": "current-key-and-model-used:xingchi:1",
+      "passed": true
+    },
+    {
+      "contract": "save-accepted:xingchi:2",
+      "passed": true
+    },
+    {
+      "contract": "list-shows-current-key-and-models:xingchi:2",
+      "passed": true
+    },
+    {
+      "contract": "opaque-settings-and-model-options-preserved:xingchi:2",
+      "passed": true
+    },
+    {
+      "contract": "local-raw-fields-preserved:xingchi:2",
+      "passed": true
+    },
+    {
+      "contract": "current-key-and-model-used:xingchi:2",
+      "passed": true
+    },
+    {
+      "contract": "save-accepted:freegg:1",
+      "passed": true
+    },
+    {
+      "contract": "list-shows-current-key-and-models:freegg:1",
+      "passed": true
+    },
+    {
+      "contract": "opaque-settings-and-model-options-preserved:freegg:1",
+      "passed": true
+    },
+    {
+      "contract": "local-raw-fields-preserved:freegg:1",
+      "passed": true
+    },
+    {
+      "contract": "current-key-and-model-used:freegg:1",
+      "passed": true
+    },
+    {
+      "contract": "save-accepted:freegg:2",
+      "passed": true
+    },
+    {
+      "contract": "list-shows-current-key-and-models:freegg:2",
+      "passed": true
+    },
+    {
+      "contract": "opaque-settings-and-model-options-preserved:freegg:2",
+      "passed": true
+    },
+    {
+      "contract": "local-raw-fields-preserved:freegg:2",
+      "passed": true
+    },
+    {
+      "contract": "current-key-and-model-used:freegg:2",
+      "passed": true
+    },
+    {
+      "contract": "save-accepted:agentrouter:1",
+      "passed": true
+    },
+    {
+      "contract": "list-shows-current-key-and-models:agentrouter:1",
+      "passed": true
+    },
+    {
+      "contract": "opaque-settings-and-model-options-preserved:agentrouter:1",
+      "passed": true
+    },
+    {
+      "contract": "local-raw-fields-preserved:agentrouter:1",
+      "passed": true
+    },
+    {
+      "contract": "current-key-and-model-used:agentrouter:1",
+      "passed": true
+    },
+    {
+      "contract": "save-accepted:agentrouter:2",
+      "passed": true
+    },
+    {
+      "contract": "list-shows-current-key-and-models:agentrouter:2",
+      "passed": true
+    },
+    {
+      "contract": "opaque-settings-and-model-options-preserved:agentrouter:2",
+      "passed": true
+    },
+    {
+      "contract": "local-raw-fields-preserved:agentrouter:2",
+      "passed": true
+    },
+    {
+      "contract": "current-key-and-model-used:agentrouter:2",
+      "passed": true
+    },
+    {
+      "contract": "override-removed:xingchi",
+      "passed": true
+    },
+    {
+      "contract": "original-key-and-models-restored:xingchi",
+      "passed": true
+    },
+    {
+      "contract": "override-removed:freegg",
+      "passed": true
+    },
+    {
+      "contract": "original-key-and-models-restored:freegg",
+      "passed": true
+    },
+    {
+      "contract": "override-removed:agentrouter",
+      "passed": true
+    },
+    {
+      "contract": "original-key-and-models-restored:agentrouter",
+      "passed": true
+    },
+    {
+      "contract": "editor-owned-credentials-removed-and-preexisting-accounts-preserved",
+      "passed": true
+    },
+    {
+      "contract": "local-overrides-absent-after-restoration",
+      "passed": true
+    },
+    {
+      "contract": "six-provider-edit-rounds",
+      "passed": true
+    },
+    {
+      "contract": "original-jsonc-byte-preserved",
+      "passed": true
+    }
+  ],
+  "rounds": [
+    {
+      "provider": "xingchi",
+      "round": 1,
+      "package": "@opencode/ai/providers/openai/responses",
+      "generation_checked": true,
+      "passed": true
+    },
+    {
+      "provider": "xingchi",
+      "round": 2,
+      "package": "@opencode/ai/providers/openai/responses",
+      "generation_checked": true,
+      "passed": true
+    },
+    {
+      "provider": "freegg",
+      "round": 1,
+      "package": "@opencode/ai/providers/openai/responses",
+      "generation_checked": true,
+      "passed": true
+    },
+    {
+      "provider": "freegg",
+      "round": 2,
+      "package": "@opencode/ai/providers/openai/responses",
+      "generation_checked": true,
+      "passed": true
+    },
+    {
+      "provider": "agentrouter",
+      "round": 1,
+      "package": "@opencode/ai/providers/openai-compatible",
+      "generation_checked": true,
+      "passed": true
+    },
+    {
+      "provider": "agentrouter",
+      "round": 2,
+      "package": "@opencode/ai/providers/openai-compatible",
+      "generation_checked": true,
+      "passed": true
+    }
+  ],
+  "stage": "restore",
+  "engine_sha256": "02113937eb7b5033782a27354ae8a4807504c535d8e64a5d7b515800cb625cbc",
+  "credential_ownership": {
+    "preexisting_count": 4,
+    "remaining_count": 4,
+    "editor_owned_remaining": 0,
+    "preexisting_accounts_unchanged": true
+  },
+  "completed": true,
+  "credential_cleanup": {
+    "requested": 7,
+    "remaining": 0,
+    "passed": true
+  },
+  "process_cleanup": {
+    "tree_termination_confirmed": true
+  },
+  "fixture_calls": [
+    {
+      "provider": "xingchi",
+      "path": "/xingchi/v1/responses",
+      "key_matches": true,
+      "model_matches": true
+    },
+    {
+      "provider": "xingchi",
+      "path": "/xingchi/v1/responses",
+      "key_matches": true,
+      "model_matches": true
+    },
+    {
+      "provider": "freegg",
+      "path": "/freegg/v1/responses",
+      "key_matches": true,
+      "model_matches": true
+    },
+    {
+      "provider": "freegg",
+      "path": "/freegg/v1/responses",
+      "key_matches": true,
+      "model_matches": true
+    },
+    {
+      "provider": "agentrouter",
+      "path": "/agentrouter/v1/chat/completions",
+      "key_matches": true,
+      "model_matches": true
+    },
+    {
+      "provider": "agentrouter",
+      "path": "/agentrouter/v1/chat/completions",
+      "key_matches": true,
+      "model_matches": true
+    }
+  ],
+  "unexpected_fixture_routes": 0,
+  "limitations": [],
+  "product_version": "0.1.3",
+  "evidence_helper": "check_provider_editor_contracts.py",
+  "evidence_log_sha256": "59a5abcf2b3704bdb207257d39889b180dd439dc5474104f5d20ac84131a6b07"
+}

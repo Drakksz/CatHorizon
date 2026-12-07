@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "report_type": "startup-comparison-installed-final",
+  "release_version": "0.1.3",
+  "created_at_utc": "2026-12-07T10:32:12.023399+00:00",
+  "status": "duas_aberturas_sequenciais_medidas_e_encerradas",
+  "success": true,
+  "samples_per_version_and_mode": 1,
+  "measurement_order": [
+    "0.1.3 host-direct",
+    "0.1.3 gui-wrapper",
+    "Xingchi original",
+    "Xingchi CatHorizon"
+  ],
+  "identities": {
+    "baseline": {
+      "version": "0.1.2",
+      "host_sha256": "df2350c83c7eabae075ca38aa9e59bb685269e19dc6ab5814c744f14ba179e39",
+      "engine_sha256": "21ee4539c30a141936c7793d59984a9b27ff80e093e40ca86ffc97e1819b75a0"
+    },
+    "final": {
+      "version": "0.1.3",
+      "host_sha256": "073639b7bfae9538598187e21cf54503a967cb34e8a04bb1647095e1fcfa9ffb",
+      "engine_sha256": "02113937eb7b5033782a27354ae8a4807504c535d8e64a5d7b515800cb625cbc"
+    },
+    "pre_fix_candidate_excluded_sha256_prefix": "bd07e998"
+  },
+  "modes": [
+    {
+      "mode": "host-direct",
+      "started_at_utc": "2026-12-07T10:27:39.525811+00:00",
+      "success": true,
+      "baseline_0_1_2_seconds": {
+        "host_visible_window": 0.2462,
+        "api_authenticated_ready": 8.4857,
+        "frontend_root_rendered": 9.2057,
+        "engine_listen_socket": 8.1342
+      },
+      "final_0_1_3_seconds": {
+        "process_created_and_resumed": 0.0658,
+        "host_process_first_observed": 0.0658,
+        "host_visible_window": 0.2878,
+        "owned_cdp_listener": 0.2878,
+        "engine_process_first_observed": 3.6465,
+        "network_report_refreshed": 3.6465,
+        "engine_listen_socket": 4.5305,
+        "api_authenticated_ready": 5.2177,
+        "frontend_root_rendered": 5.8304
+      },
+      "observed_difference_seconds_final_minus_baseline": {
+        "host_visible_window": 0.0416,
+        "api_authenticated_ready": -3.268,
+        "frontend_root_rendered": -3.3753,
+        "engine_listen_socket": -3.6037
+      },
+      "visible_owned_console_windows": 0,
+      "owned_cmd_processes": 0,
+      "owned_console_class_observations": [],
+      "owned_process_names": [
+        "CatHorizon.exe",
+        "conhost.exe",
+        "msedgewebview2.exe",
+        "opencode-cli.exe",
+        "powershell.exe",
+        "whisper-server.exe"
+      ],
+      "tor_processes_observed": 0,
+      "preexisting_cmd_count": 4,
+      "preexisting_processes_preserved_at_end_of_mode": true,
+      "named_preferences_and_original_jsonc_byte_preserved": true,
+      "parent_key_values_preserved": true,
+      "network_before": {
+        "warp_cli_present": true,
+        "queries_only": true,
+        "warp_socks5_ready": true,
+        "warp_connected": true,
+        "warp_proxy_mode_40000": true,
+        "proxy_8787_healthy": true,
+        "warp_gui_already_running": true,
+        "safe_to_reuse_current_network": true
+      },
+      "network_during": {
+        "skipped": false,
+        "connected": true,
+        "mode_verified": true,
+        "warp_proxy_ready": true,
+        "registration_created": false,
+        "warp_gui_reused": true,
+        "local_proxy_reused": true,
+        "local_proxy_healthy": true,
+        "error_reported": false
+      },
+      "network_after": {
+        "warp_socks5_ready": true,
+        "proxy_8787_healthy": true
+      },
+      "wrapper_network_selection": null,
+      "gui_shortcut_metadata": null,
+      "launcher_support_metadata": [],
+      "api_observation": {
+        "http": 200,
+        "version": "0.1.3",
+        "cookie_authenticated": true,
+        "engine_pid_owned": true,
+        "request": "GET /api/info"
+      },
+      "owned_cleanup": {
+        "scope": "private Job Object containing only the created installer and its descendants",
+        "wm_close_sent": true,
+        "forced_owned_job": true,
+        "root_exit_code": 1,
+        "root_stopped": true
+      },
+      "resident_antivirus_process_names": [
+        "avp.exe",
+        "avpui.exe"
+      ],
+      "instrument_sha256": "258c4bee1ddd79d5bacffdecf2931b9262bdb2b5248bc14293c3b2d0cc08c022"
+    },
+    {
+      "mode": "gui-wrapper",
+      "started_at_utc": "2026-12-07T10:27:58.835442+00:00",
+      "success": true,
+      "baseline_0_1_2_seconds": {
+        "host_visible_window": 8.1322,
+        "api_authenticated_ready": 14.4116,
+        "frontend_root_rendered": 15.1418,
+        "engine_listen_socket": 14.0201
+      },
+      "final_0_1_3_seconds": {
+        "process_created_and_resumed": 0.0185,
+        "host_process_first_observed": 0.4498,
+        "host_visible_window": 0.6812,
+        "owned_cdp_listener": 0.6812,
+        "engine_process_first_observed": 4.0815,
+        "network_report_refreshed": 4.0815,
+        "engine_listen_socket": 4.3911,
+        "frontend_root_rendered": 5.072,
+        "api_authenticated_ready": 5.1102
+      },
+      "observed_difference_seconds_final_minus_baseline": {
+        "host_visible_window": -7.451,
+        "api_authenticated_ready": -9.3014,
+        "frontend_root_rendered": -10.0698,
+        "engine_listen_socket": -9.629
+      },
+      "visible_owned_console_windows": 0,
+      "owned_cmd_processes": 0,
+      "owned_console_class_observations": [
+        {
+          "class": "ConsoleWindowClass",
+          "visible": false,
+          "owner_exe": "powershell.exe",
+          "first_observed_seconds": 0.2353
+        }
+      ],
+      "owned_process_names": [
+        "CatHorizon.exe",
+        "conhost.exe",
+        "msedgewebview2.exe",
+        "opencode-cli.exe",
+        "powershell.exe",
+        "warp-cli.exe",
+        "whisper-server.exe",
+        "wscript.exe"
+      ],
+      "tor_processes_observed": 0,
+      "preexisting_cmd_count": 4,
+      "preexisting_processes_preserved_at_end_of_mode": true,
+      "named_preferences_and_original_jsonc_byte_preserved": true,
+      "parent_key_values_preserved": true,
+      "network_before": {
+        "warp_cli_present": true,
+        "queries_only": true,
+        "warp_socks5_ready": true,
+        "warp_connected": true,
+        "warp_proxy_mode_40000": true,
+        "proxy_8787_healthy": true,
+        "warp_gui_already_running": true,
+        "safe_to_reuse_current_network": true
+      },
+      "network_during": {
+        "skipped": false,
+        "connected": true,
+        "mode_verified": true,
+        "warp_proxy_ready": true,
+        "registration_created": false,
+        "warp_gui_reused": true,
+        "local_proxy_reused": true,
+        "local_proxy_healthy": true,
+        "error_reported": false
+      },
+      "network_after": {
+        "warp_socks5_ready": true,
+        "proxy_8787_healthy": true
+      },
+      "wrapper_network_selection": {
+        "tor_capable": true,
+        "tor_selected": false,
+        "selection_source": "saved-egress",
+        "wrapper_would_start_tor": false
+      },
+      "gui_shortcut_metadata": {
+        "target_exe": "wscript.exe",
+        "launcher": "wsh-vbs",
+        "window_style": 1,
+        "effective_target_arguments_and_working_directory_from_shortcut": true,
+        "raw_arguments_persisted": false
+      },
+      "launcher_support_metadata": [
+        {
+          "path_inside_installation": "installer/launch.ps1",
+          "size": 5231,
+          "sha256": "19471e3c5d506f115cfca11c024d1b3128050fd19cf2e863cd4e805e26be7ceb"
+        },
+        {
+          "path_inside_installation": "installer/network.json",
+          "size": 346,
+          "sha256": "c9ad0bcf0df724c2cbae184b29baddc82ac1fba7875fd179f2cef5772a1e6ffc"
+        },
+        {
+          "path_inside_installation": "installer/launch.vbs",
+          "size": 682,
+          "sha256": "e6cc359ce043c6e474d95b504859fdae50acdd65ab36ff49ccf77140ff053fd3"
+        }
+      ],
+      "api_observation": {
+        "http": 200,
+        "version": "0.1.3",
+        "cookie_authenticated": true,
+        "engine_pid_owned": true,
+        "request": "GET /api/info"
+      },
+      "owned_cleanup": {
+        "scope": "private Job Object containing only the created installer and its descendants",
+        "wm_close_sent": false,
+        "forced_owned_job": true,
+        "root_exit_code": 1,
+        "root_stopped": true
+      },
+      "resident_antivirus_process_names": [
+        "avp.exe",
+        "avpui.exe"
+      ],
+      "instrument_sha256": "258c4bee1ddd79d5bacffdecf2931b9262bdb2b5248bc14293c3b2d0cc08c022"
+    }
+  ],
+  "console_classes_checked": [
+    "CASCADIA_HOSTING_WINDOW_CLASS",
+    "ConsoleWindowClass"
+  ],
+  "console_scope": "Classes Win32, visibilidade e PIDs amostrados. Nenhum titulo, argumento ou conteudo de console foi coletado.",
+  "final_process_preservation": [
+    {
+      "pid": 3688,
+      "exe": "cmd.exe",
+      "same_process_after_all_measurements": true
+    },
+    {
+      "pid": 4940,
+      "exe": "cmd.exe",
+      "same_process_after_all_measurements": true
+    },
+    {
+      "pid": 11448,
+      "exe": "cmd.exe",
+      "same_process_after_all_measurements": true
+    },
+    {
+      "pid": 27132,
+      "exe": "cmd.exe",
+      "same_process_after_all_measurements": true
+    },
+    {
+      "pid": 27820,
+      "exe": "node.exe",
+      "same_process_after_all_measurements": true
+    }
+  ],
+  "all_observed_startup_descendants_stopped": true,
+  "cathorizon_gui_remaining": false,
+  "preexisting_original_opencode_process_count": 6,
+  "preexisting_original_opencode_preserved_without_interaction": true,
+  "model_inference_requests_by_startup_measurements": 0,
+  "source_product_files_edited_by_diagnostic": false,
+  "scans_builds_installs_or_uploads_started_by_diagnostic": false,
+  "evidence": [
+    {
+      "role": "historical_0.1.2_startup_summary",
+      "bytes": 9634,
+      "sha256": "be922219311cbff49805d04b0f1f8e66d1e5efadcc03272471ea4300082dd985"
+    },
+    {
+      "role": "final_host_direct_observation",
+      "bytes": 16376,
+      "sha256": "1c85c379733912e59f6e2410801112b1387ac2b88bdaefd8a667ef21d82fcc6a"
+    },
+    {
+      "role": "final_gui_wrapper_observation",
+      "bytes": 19030,
+      "sha256": "757089a0f9a912ff12aaed0b54b82f59ddd54ceae7632885382c458a7ba05a40"
+    }
+  ],
+  "limits": [
+    "n=1 por versao e modo, perfil e caches existentes. Nao e medicao de primeiro boot ou disco frio.",
+    "A baseline 0.1.2 teve scanner paralelo informado pelo coordenador. O custo de CPU e I/O nao foi isolado.",
+    "Nesta rodada o coordenador suspendeu novas aberturas GUI, builds e varreduras. Processos residentes avp.exe e avpui.exe permaneceram presentes; a observacao nao prova ausencia de atividade do antivirus.",
+    "O OpenCode original ja estava aberto como aplicativo preexistente, preservado sem interacao. Nao houve teste GUI concorrente do CatHorizon.",
+    "Os tempos sao primeiras observacoes, com intervalo nominal de 200 ms, sobrecarga Win32/CDP e variacao de escalonamento.",
+    "Janela visivel pode ser splash; frontend_root_rendered e o primeiro root nao vazio, sem prova de interatividade ou comparacao de pixels.",
+    "API pronta e limite superior observado por GET /api/info autenticado no WebView pareado, com PID do motor dentro do Job.",
+    "gui-wrapper executa o destino, argumentos literais, diretorio e estilo do atalho dentro de Job exclusivo; nao aciona o Shell Explorer.",
+    "Ausencia de console ou Tor significa ausencia nas amostras observadas; processos ou janelas muito breves podem escapar do intervalo.",
+    "O helper encerrou forcadamente somente os Jobs proprios apos solicitar fechamento. O codigo de limpeza 1 nao representa falha da medicao de prontidao.",
+    "A abertura normal pode gravar logs, cache, cookies, relatorio de rede e housekeeping do banco; nao foi exigida identidade de todo o estado de runtime.",
+    "As diferencas observadas nao garantem desempenho futuro nem isolam causalmente cada correcao."
+  ]
+}

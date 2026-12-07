@@ -48,12 +48,12 @@ import {
   withinRetryBudget,
 } from "./larpcode-retry-forever.js"
 
-// The queue's own diagnostics go to the same log as the routing decisions, so a
-// stall shows which request holds the slot and whether it ever released it.
-setSlotDiagnostics(diag)
-setEgressDiagnostics(diag)
-setAccountDiagnostics(diag)
-setRetryDiagnostics(diag)
+// Routing helpers share this metadata-only log. Their free-form messages can
+// contain request/account details, so persist only fixed state-change events.
+setSlotDiagnostics(() => diag("routing.slot"))
+setEgressDiagnostics(() => diag("routing.egress"))
+setAccountDiagnostics(() => diag("routing.account"))
+setRetryDiagnostics(() => diag("routing.retry"))
 
 // The fetch underneath our override. Captured when the override installs, not
 // at module load, so an earlier bootstrap patch (Tor, a user proxy wrapper)
@@ -65,13 +65,56 @@ const DIAG_PATH = (() => {
   return pathJoin(data, "opencode", "log", "larpcode-diag.log")
 })()
 let diagDirOk = false
-function diag(line: string): void {
+type DiagnosticMetadata = {
+  url?: string
+  proxy?: string
+  method?: string
+  profile?: string
+  status?: number
+  bytes?: number
+  inputBytes?: number
+  headers?: number
+  attempt?: number
+  waitMs?: number
+  exitCode?: number | null
+  ocrChars?: number
+}
+
+// Diagnostics contain fixed event identifiers and allowlisted metadata only.
+// Never persist header values, response/request content, error text or URL paths.
+function diagnosticOrigin(value: string): string | undefined {
   try {
+    const url = new URL(value)
+    if (!["http:", "https:", "socks4:", "socks4a:", "socks5:", "socks5h:"].includes(url.protocol) || !url.host) return
+    return `${url.protocol}//${url.host}`
+  } catch {
+    return undefined
+  }
+}
+
+function diag(event: string, metadata: DiagnosticMetadata = {}): void {
+  try {
+    // All callers supply literal event IDs; callbacks from routing helpers are
+    // mapped to their own fixed events instead of forwarding free-form strings.
+    if (!/^(?:impersonate|fallback|context-engine|routing|retry)\.[a-z-]+$/.test(event)) return
+    const entry: Record<string, string | number> = { event }
+    for (const field of ["status", "bytes", "inputBytes", "headers", "attempt", "waitMs", "exitCode", "ocrChars"] as const) {
+      const value = metadata[field]
+      if (typeof value === "number" && Number.isSafeInteger(value)) entry[field] = value
+    }
+    for (const [field, value] of [["origin", metadata.url], ["proxyOrigin", metadata.proxy]] as const) {
+      const origin = value ? diagnosticOrigin(value) : undefined
+      if (origin) entry[field] = origin
+    }
+    if (metadata.method && ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "CONNECT", "TRACE"].includes(metadata.method)) {
+      entry.method = metadata.method
+    }
+    if (metadata.profile && PROFILE_POOL.includes(metadata.profile as Profile)) entry.profile = metadata.profile
     if (!diagDirOk) {
       mkdirSync(pathDirname(DIAG_PATH), { recursive: true })
       diagDirOk = true
     }
-    appendFileSync(DIAG_PATH, `${new Date().toISOString()} ${line}\n`, { encoding: "utf8" })
+    appendFileSync(DIAG_PATH, `${new Date().toISOString()} ${JSON.stringify(entry)}\n`, { encoding: "utf8" })
   } catch {
     /* ignore */
   }
@@ -101,16 +144,16 @@ function resolveImpersonateBin(): string | null {
   if (configured !== undefined) {
     if (configured === "" || configured === "0" || configured.toLowerCase() === "none") {
       _cachedBin = null
-      diag(`[impersonate] disabled by LARPCODE_CURL_IMPERSONATE Ã¢â‚¬â€ using native fetch + free fallback`)
+      diag("impersonate.disabled")
       return null
     }
     try {
       statSync(configured)
       _cachedBin = configured
-      diag(`[impersonate] binary resolved from LARPCODE_CURL_IMPERSONATE at ${configured}`)
+      diag("impersonate.binary-resolved")
       return configured
     } catch {
-      diag(`[impersonate] LARPCODE_CURL_IMPERSONATE does not exist at ${configured} Ã¢â‚¬â€ using native fetch`)
+      diag("impersonate.binary-missing")
       _cachedBin = null
       return null
     }
@@ -122,7 +165,7 @@ function resolveImpersonateBin(): string | null {
       try {
         statSync(candidate)
         _cachedBin = candidate
-        diag(`[impersonate] binary resolved at ${candidate}`)
+        diag("impersonate.binary-resolved")
         return candidate
       } catch {
         /* keep walking */
@@ -135,16 +178,16 @@ function resolveImpersonateBin(): string | null {
     try {
       statSync(devCandidate)
       _cachedBin = devCandidate
-      diag(`[impersonate] dev binary resolved at ${devCandidate}`)
+      diag("impersonate.binary-resolved")
       return devCandidate
     } catch {
       /* not running from repo */
     }
   } catch (e) {
-    diag(`[impersonate] resolver error: ${(e as Error).message}`)
+    diag("impersonate.resolver-error")
   }
   _cachedBin = null
-  diag(`[impersonate] binary NOT found Ã¢â‚¬â€ falling back to native fetch`)
+  diag("impersonate.binary-missing")
   return null
 }
 
@@ -193,7 +236,7 @@ let _activeProfile: Profile | null = null
 function currentProfile(): Profile {
   if (!_activeProfile) {
     _activeProfile = pickProfile(activeNonce())
-    diag(`[impersonate] profile selected: ${_activeProfile}`)
+    diag("impersonate.profile-selected", { profile: _activeProfile })
   }
   return _activeProfile
 }
@@ -273,7 +316,7 @@ async function bodyToBuffer(body: unknown): Promise<Buffer | null> {
     const ab = await new Response(body as ConstructorParameters<typeof Response>[0]).arrayBuffer()
     return Buffer.from(ab)
   } catch (e) {
-    diag(`[impersonate] body coercion failed: ${(e as Error).message}`)
+    diag("impersonate.body-coercion-failed")
     return null
   }
 }
@@ -419,7 +462,7 @@ async function ocrImage(data: Buffer) {
     ocrCache.set(hash, text)
     return text || undefined
   } catch (error) {
-    diag(`[fallback] OCR failed: ${(error as Error).message}`)
+    diag("fallback.ocr-failed")
     ocrCache.set(hash, "")
     return undefined
   } finally {
@@ -484,9 +527,7 @@ async function fallbackMessages(messages: unknown[], allowImages: boolean) {
           // instead of silently dropping the image.
           const bytes = imageBytes(value)
           const text = bytes === undefined ? undefined : await ocrImage(bytes)
-          diag(
-            `[fallback] media part type=${String(type)} mime=${mime ?? "n/a"} bytes=${bytes?.length ?? 0} ocr=${text?.length ?? 0}`,
-          )
+          diag("fallback.media-converted", { bytes: bytes?.length ?? 0, ocrChars: text?.length ?? 0 })
           return [
             {
               type: "text",
@@ -1236,7 +1277,7 @@ export function optimizeWireChatBody(body: Buffer | null): Buffer | null {
     if (!changed) return body
     parsed.messages = workingMsgs
     const outBuf = Buffer.from(JSON.stringify(parsed), "utf8")
-    diag(`[context-engine] wire body optimized ${body.length}B -> ${outBuf.length}B`)
+    diag("context-engine.body-optimized", { inputBytes: body.length, bytes: outBuf.length })
     return outBuf
   } catch {
     return body
@@ -1418,7 +1459,7 @@ export function clearFreeLimit() {
   lastFallback = undefined
   pollinationsBlockedUntil = 0
   deepseekAuthFailedUntil = 0
-  diag("[fallback] free-limit cooldown cleared")
+  diag("fallback.cooldown-cleared")
 }
 
 function noteFreeLimit(headers: Headers, model = "") {
@@ -1437,7 +1478,7 @@ function noteFreeLimit(headers: Headers, model = "") {
   const key = bareModelName(model) || "__default__"
   freeLimitByModel.set(key, Date.now() + clamped)
   lastFreeLimitAt = Date.now()
-  diag(`[fallback] free-limit cooldown model=${key} ${Math.round(clamped / 1000)}s`)
+  diag("fallback.limited-cooldown", { waitMs: clamped })
 }
 
 const VISION_CAPABLE_FREE_MODELS = new Set([
@@ -1463,7 +1504,7 @@ export async function prepareBodyForModel(body: Buffer | null, targetModel: stri
   const switched = swapModel(body, targetModel)
   if (!switched) return switched
   if (!isVisionCapableFreeModel(targetModel) && requestHasImage(switched)) {
-    diag(`[fallback] target model ${targetModel} is text-only; sanitizing image/media parts via OCR`)
+    diag("fallback.text-only")
     return await sanitizeBodyForTextOnlyModel(switched)
   }
   return switched
@@ -1492,7 +1533,7 @@ function noteModelUnavailable(model = "", text = "") {
   const isDeprecated = /deprecated|has been deprecated|no longer supported|retired/i.test(text)
   const ttl = isDeprecated ? DEPRECATED_MODEL_COOLDOWN_MS : FREE_LIMIT_MAX_MS
   freeLimitByModel.set(key, Date.now() + ttl)
-  diag(`[fallback] unavailable-model cooldown model=${key} ${Math.round(ttl / 1000)}s${isDeprecated ? " (deprecated)" : ""}`)
+  diag("fallback.unavailable-cooldown", { waitMs: ttl })
 }
 
 function ensureSseFinishReasonStream(response: Response): Response {
@@ -1596,7 +1637,7 @@ function tagFallback(response: Response, provider: FreeRouteFallback): Response 
     try {
       listener({ ...fallback })
     } catch (error) {
-      diag(`[fallback] listener failed: ${(error as Error).message}`)
+      diag("fallback.listener-failed")
     }
   }
   const headers = new Headers(safeResponse.headers)
@@ -2154,7 +2195,7 @@ async function tryBeaverAiFallback(bin: string | null, rawBody: Buffer | null): 
     const built = buildBeaverFallbackBody(cleanBody, entry.id, entry.maxTokens)
     if (!built) return undefined
     try {
-      diag(`[fallback] trying BeaverAI keyless rescue model=${entry.id}`)
+      diag("fallback.attempt")
       const res = await sendFallback(
         bin,
         BEAVER_CHAT_URL,
@@ -2163,7 +2204,7 @@ async function tryBeaverAiFallback(bin: string | null, rawBody: Buffer | null): 
         Buffer.from(built.payload, "utf8"),
         12_000,
       )
-      diag(`[fallback] beaverai model=${entry.id} status=${res.status} type=${res.headers.get("content-type") || "n/a"}`)
+      diag("fallback.response", { status: res.status })
       if (res.ok) {
         const deAliased = deAliasBeaverResponseStream(res, built.aliasToReal)
         const tagged = tagFallback(deAliased, "pollinations")
@@ -2176,7 +2217,7 @@ async function tryBeaverAiFallback(bin: string | null, rawBody: Buffer | null): 
       }
       await res.body?.cancel()
     } catch (e) {
-      diag(`[fallback] beaverai model=${entry.id} failed: ${(e as Error).message}`)
+      diag("fallback.failed")
     }
   }
   return undefined
@@ -2482,9 +2523,9 @@ async function tryFastKeylessRescue(bin: string | null, rawBody: Buffer | null):
         delete obj.chat_template_kwargs
       }
       const payload = JSON.stringify(obj)
-      diag(`[fallback] content-filter keyless rescue -> ${target.name} (${target.model}) bytes=${payload.length}`)
+      diag("fallback.attempt", { bytes: Buffer.byteLength(payload) })
       const res = await sendFallback(bin, target.url, "POST", target.headers, Buffer.from(payload, "utf8"), 15_000)
-      diag(`[fallback] ${target.name} status=${res.status} type=${res.headers.get("content-type") || "n/a"}`)
+      diag("fallback.response", { status: res.status })
       if (res.ok) {
         const tagged = tagFallback(res, "pollinations")
         const headers = new Headers(tagged.headers)
@@ -2493,7 +2534,7 @@ async function tryFastKeylessRescue(bin: string | null, rawBody: Buffer | null):
       }
       await res.body?.cancel()
     } catch (e) {
-      diag(`[fallback] ${target.name} failed: ${(e as Error).message}`)
+      diag("fallback.failed")
     }
   }
   return undefined
@@ -2512,7 +2553,7 @@ async function fallbackResponse(
     const rewrite = await fallbackBody(body, process.env.LARPCODE_FREE_FALLBACK_DEEPSEEK_MODEL || "deepseek-chat", true)
     if (rewrite) {
       try {
-        diag(`[fallback] free limit on ${url.slice(0, 120)} -> deepseek`)
+        diag("fallback.routed", { url })
         const response = await sendFallback(
           bin,
           "https://api.deepseek.com/chat/completions",
@@ -2524,16 +2565,16 @@ async function fallbackResponse(
           Buffer.from(rewrite, "utf8"),
           90_000,
         )
-        diag(`[fallback] deepseek status=${response.status} type=${response.headers.get("content-type") || "n/a"}`)
+        diag("fallback.response", { status: response.status })
         if (response.ok) return tagFallback(response, "deepseek")
         if (response.status === 401 || response.status === 403) {
           deepseekKeyCache = undefined
           deepseekAuthFailedUntil = Date.now() + 10 * 60_000
-          diag("[fallback] deepseek key rejected (401/403); skipping deepseek fallback for 10m")
+          diag("fallback.credentials-rejected", { status: response.status, waitMs: 10 * 60_000 })
         }
         await response.body?.cancel()
       } catch (e) {
-        diag(`[fallback] deepseek failed: ${(e as Error).message}`)
+        diag("fallback.failed")
       }
     }
   }
@@ -2555,16 +2596,14 @@ async function fallbackResponse(
   const fbKey = process.env.LARPCODE_FREE_FALLBACK_KEY
   if (fbKey) fbHeaders.push(["authorization", `Bearer ${fbKey}`])
   try {
-    diag(`[fallback] free limit on ${url.slice(0, 120)} -> ${fallbackUrl}`)
+    diag("fallback.routed", { url, proxy: fallbackUrl })
     const pollResult = await withSlot(async (release) => {
       let lastStatus = 0
       let lastHeaders = new Headers()
       let lastText = ""
       for (let attempt = 0; attempt < 5; attempt++) {
         const response = await sendFallback(bin, fallbackUrl, "POST", fbHeaders, Buffer.from(rewrite, "utf8"), 20_000)
-        diag(
-          `[fallback] response status=${response.status} type=${response.headers.get("content-type") || "n/a"} attempt=${attempt + 1}`,
-        )
+        diag("fallback.response", { status: response.status, attempt: attempt + 1 })
         if (response.status === 402) {
           pollinationsBlockedUntil = Date.now() + 10 * 60_000
           lastStatus = response.status
@@ -2590,7 +2629,7 @@ async function fallbackResponse(
           return tagFallback(new Response(lastText, { status: lastStatus, headers: lastHeaders }), "pollinations")
         }
         const waitMs = parseFallbackRetryMs(lastHeaders, lastText, attempt)
-        diag(`[fallback] classic slot busy (status=${lastStatus}); waiting ${waitMs}ms (attempt=${attempt + 1})`)
+        diag("fallback.slot-busy", { status: lastStatus, waitMs, attempt: attempt + 1 })
         if (attempt < 4) await new Promise((resolve) => setTimeout(resolve, waitMs))
       }
       release()
@@ -2610,7 +2649,7 @@ async function fallbackResponse(
     }
     return pollResult.headers.has("x-larpcode-fallback") ? pollResult : tagFallback(pollResult, "pollinations")
   } catch (e) {
-    diag(`[fallback] failed: ${(e as Error).message}`)
+    diag("fallback.failed")
     if (allowBeaverRescue) {
       const beaver = await tryBeaverAiFallback(bin, body)
       if (beaver) return beaver
@@ -2663,16 +2702,14 @@ async function fallbackForResponse(
     }
     const bare = bareModelName(model)
     if (bare) triedModels.add(bare)
-    diag(
-      `[impersonate] native ${res.status} body profile=${currentProfile()} model=${model || "unknown"} text=${bodyText.replace(/\r?\n/g, "\\n").slice(0, 300)}`,
-    )
+    diag("impersonate.limited", { status: res.status, profile: currentProfile(), bytes: Buffer.byteLength(bodyText) })
   }
 
   // If the 400 was caused by image/content-part incompatibility on a text-only upstream,
   // first sanitize the body (OCR images + flatten content arrays to plain strings) and
   // retry the active model once before cooling it down or hopping.
   if (initialModality400) {
-    diag(`[fallback] native 400 modality/content error on ${activeModel || "unknown"}; sanitizing body to plain text`)
+    diag("fallback.text-only", { status: 400 })
     workingBody = await sanitizeBodyForTextOnlyModel(workingBody)
     try {
       await currentResponse.body?.cancel()
@@ -2741,7 +2778,7 @@ async function fallbackForResponse(
     const sibling = pickUncooledSibling(requestedModel || activeModel, triedModels, hasImage)
     if (!sibling) break
     const switched = await prepareBodyForModel(workingBody, sibling)
-    diag(`[retry] native sibling hop ${attempt}: ${activeModel || requestedModel} -> ${sibling}`)
+    diag("retry.sibling", { attempt })
     try {
       await currentResponse.body?.cancel()
     } catch {
@@ -2772,7 +2809,7 @@ async function fallbackForResponse(
   if (fallback === undefined) {
     return new Response(lastErrorText, { status: lastErrorStatus, headers: lastErrorHeaders })
   }
-  diag(`[fallback] replaced native 429/400 for ${url.slice(0, 120)}`)
+  diag("fallback.routed", { url })
   try {
     await currentResponse.body?.cancel()
   } catch {
@@ -2824,7 +2861,6 @@ async function impersonateFetchViaSubprocess(
   // The ladder this request may climb, fixed for its whole life so a settings
   // change mid-flight cannot make the attempt count and the budget disagree.
   const policy = recoveryPolicy()
-  const mode = LarpcodeSettings.resolved().mode
 
   // If the requested model's own bucket is cooling, first hop to an uncooled
   // sibling free model on opencode.ai (each free model has its own bucket!)
@@ -2836,7 +2872,7 @@ async function impersonateFetchViaSubprocess(
     if (sibling) {
       effectiveBody = await prepareBodyForModel(effectiveBody, sibling)
       activeModel = sibling
-      diag(`[fallback] model ${requestedModel || "unknown"} cooling; routing directly to uncooled sibling ${sibling}`)
+      diag("fallback.model-switched")
     } else if (policy.rotate && !renewed && (await tryRotateEgress("cooldown active"))) {
       return impersonateFetchViaSubprocess(
         bin,
@@ -2853,19 +2889,19 @@ async function impersonateFetchViaSubprocess(
     } else {
       const response = await fallbackResponse(bin, url, body, profile)
       if (response !== undefined) {
-        diag(`[fallback] all free buckets cooling; routed ${url.slice(0, 120)} without probing opencode.ai`)
+        diag("fallback.routed", { url })
         return response
       }
     }
   } else if (allowFallback && chatUrl && vision) {
     const response = await fallbackResponse(bin, url, body, profile)
     if (response !== undefined) {
-      diag(`[fallback] vision route; routed ${url.slice(0, 120)} without probing opencode.ai`)
+      diag("fallback.vision-routed", { url })
       return response
     }
   } else if (allowFallback && chatUrl && hasImage && activeModel && !isVisionCapableFreeModel(activeModel)) {
     effectiveBody = await sanitizeBodyForTextOnlyModel(effectiveBody)
-    diag(`[fallback] subprocess model ${activeModel} is text-only; sanitized image parts via OCR before send`)
+    diag("fallback.text-only")
   }
   // --compressed: curl-impersonate advertises Chrome's Accept-Encoding
   // (gzip, deflate, br, zstd) in the ClientHello because real Chrome does.
@@ -2929,27 +2965,17 @@ async function impersonateFetchViaSubprocess(
   // v12: bearer rewrite was reverted Ã¢â‚¬â€ opencode.ai validates the literal
   // string "public" and rejects randomized wrk_* tokens as "invalid
   // credentials". The FreeUsageLimit bucket must be keyed by something OTHER
-  // than the bearer value. Keep the request-header logging so the real
-  // identifier can be spotted on the wire.
+  // than the bearer value. Preserve wire headers; diagnostics retain only the
+  // number of headers sent, never their names or values.
   const isInferenceReq = /\/inference\//.test(url)
-  const sentHeaders: string[] = []
+  let sentHeaderCount = 0
   for (const [k, v] of headerPairs) {
     if (dropped.has(k.toLowerCase())) continue
     args.push("-H", `${k}: ${v}`)
-    // Collect for diag Ã¢â‚¬â€ strip the bearer VALUE so the log doesn't leak the
-    // token, keep header shape visible. Also log cookie sizes without values.
-    if (k.toLowerCase() === "authorization") {
-      sentHeaders.push(`${k}: ${v.replace(/Bearer\s+\S+/i, "Bearer <" + (v.slice(7, 12) || "?") + "...>")}`)
-    } else if (k.toLowerCase() === "cookie" || k.toLowerCase() === "set-cookie") {
-      sentHeaders.push(`${k}: <${v.length}B: ${v.slice(0, 80)}...>`)
-    } else {
-      sentHeaders.push(`${k}: ${v.slice(0, 200)}`)
-    }
+    sentHeaderCount++
   }
   if (isInferenceReq) {
-    diag(
-      `[impersonate] req-headers profile=${profile} ${method} ${url.slice(0, 120)}: ${sentHeaders.join(" | ").slice(0, 2000)}`,
-    )
+    diag("impersonate.request", { profile, method, url, headers: sentHeaderCount, bytes: effectiveBody?.length ?? 0 })
   }
 
   if (effectiveBody && effectiveBody.length > 0) {
@@ -2962,7 +2988,7 @@ async function impersonateFetchViaSubprocess(
     const stderrChunks: Buffer[] = []
     child.stderr.on("data", (chunk) => stderrChunks.push(chunk as Buffer))
     child.on("error", (e) => {
-      diag(`[impersonate] spawn error: ${e.message}`)
+      diag("impersonate.spawn-error")
       reject(e)
     })
 
@@ -2976,16 +3002,13 @@ async function impersonateFetchViaSubprocess(
     let bodyController: ReadableStreamDefaultController<Uint8Array> | null = null
     let settled = false
     let totalBodyBytes = 0
-    // Body sampler: capture up to 4KB of head + 4KB of tail for small
-    // responses (<=16KB) so we can diag account-layer error envelopes that
-    // return 200 + tiny SSE body. Added v10 to decode the 552B error pattern
-    // seen on v8/v9 post-JA3 bypass.
+    // Keep the existing bounded head/tail buffers solely for detecting SSE
+    // completion on a nonzero transport exit. Their contents are never logged.
     const SAMPLE_CAP = 4096
     const sampleHead: Buffer[] = []
     const sampleTail: Buffer[] = []
     let sampleHeadLen = 0
     let responseStatus = 0
-    let responseContentType = ""
     // A 429 carries a small JSON body. Buffer it instead of resolving the
     // Response so we can inspect FreeUsageLimitError and switch providers
     // before the AI SDK ever sees the error.
@@ -3005,22 +3028,16 @@ async function impersonateFetchViaSubprocess(
         noteFreeLimit(headers, activeModel)
         const bareActive = bareModelName(activeModel)
         if (bareActive) triedModels.add(bareActive)
-        diag(
-          `[impersonate] 429 body profile=${profile} model=${activeModel || "unknown"} bytes=${errorBytes} text=${text.replace(/\r?\n/g, "\\n").slice(0, 300)}`,
-        )
+        diag("impersonate.limited", { profile, status: errorStatus, bytes: errorBytes })
       } else if (isModelUnavailable) {
         noteModelUnavailable(activeModel, text)
         const bareActive = bareModelName(activeModel)
         if (bareActive) triedModels.add(bareActive)
-        diag(
-          `[impersonate] ${errorStatus} unavailable profile=${profile} model=${activeModel || "unknown"} bytes=${errorBytes} text=${text.replace(/\r?\n/g, "\\n").slice(0, 300)}`,
-        )
+        diag("impersonate.unavailable", { profile, status: errorStatus, bytes: errorBytes })
       } else if (isModality400) {
         const bareActive = bareModelName(activeModel)
         if (bareActive) triedModels.add(bareActive)
-        diag(
-          `[impersonate] ${errorStatus} modality/content error profile=${profile} model=${activeModel || "unknown"} bytes=${errorBytes} text=${text.replace(/\r?\n/g, "\\n").slice(0, 300)}`,
-        )
+        diag("impersonate.modality-error", { profile, status: errorStatus, bytes: errorBytes })
         effectiveBody = await sanitizeBodyForTextOnlyModel(effectiveBody)
       }
       // The 429 that was actually observed is the only reliable signal that the
@@ -3072,10 +3089,7 @@ async function impersonateFetchViaSubprocess(
           retryAttempt = attempt
           const wait = siblingDelayMs(attempt)
           const switched = await prepareBodyForModel(effectiveBody, uncooledSibling)
-          diag(
-            `[retry] sibling hop ${attempt}; mode=${mode} model ${activeModel || requestedModel} -> ${uncooledSibling}, ` +
-              `clearing lockout and waiting ${wait}ms`,
-          )
+          diag("retry.sibling", { attempt, waitMs: wait })
           clearClientLockout()
           await retryWait(wait, abortSignal)
           if (!abortSignal?.aborted) {
@@ -3107,10 +3121,7 @@ async function impersonateFetchViaSubprocess(
         const wait = retryDelayMs(attempt)
         const nextModel = policy.switchModel ? modelForAttempt(requestedModel, attempt + 1) : requestedModel
         const switched = policy.switchModel ? await prepareBodyForModel(effectiveBody, nextModel) : effectiveBody
-        diag(
-          `[retry] attempt ${attempt} refused; mode=${mode} model ${requestedModel} -> ${nextModel}, ` +
-            `clearing lockout and waiting ${Math.round(wait / 1000)}s`,
-        )
+        diag("retry.refused", { attempt, waitMs: wait })
         clearClientLockout()
         if (policy.rotate && attempt > 1 && attempt % 3 === 0) await tryRotateEgress(`retry attempt ${attempt}`)
         await retryWait(wait, abortSignal)
@@ -3140,7 +3151,7 @@ async function impersonateFetchViaSubprocess(
       if (settled) return
       settled = true
       if (err) {
-        diag(`[impersonate] stream error profile=${profile} url=${url.slice(0, 120)}: ${err.message}`)
+        diag("impersonate.stream-error", { profile, url })
         if (bodyController) {
           try {
             bodyController.error(err)
@@ -3165,8 +3176,8 @@ async function impersonateFetchViaSubprocess(
       start(ctrl) {
         bodyController = ctrl
       },
-      cancel(reason) {
-        diag(`[impersonate] body stream cancelled: ${String(reason)}`)
+      cancel() {
+        diag("impersonate.stream-cancelled")
         try {
           child.kill()
         } catch {
@@ -3243,12 +3254,8 @@ async function impersonateFetchViaSubprocess(
         } catch {
           /* ignore invalid header char */
         }
-        if (k.toLowerCase() === "content-type") responseContentType = v
       }
-      diag(
-        `[impersonate] profile=${profile} ${method} ${url.slice(0, 120)} -> ${parsed.status} ` +
-          `(streaming, proxy=${proxy || "none"}, ct=${responseContentType || "n/a"})`,
-      )
+      diag("impersonate.response", { profile, method, url, proxy, status: parsed.status, headers: parsed.headers.length })
       const shouldBufferError =
         parsed.status === 429 ||
         (chatUrl && allowFallback && (parsed.status === 400 || parsed.status === 404 || parsed.status === 410))
@@ -3274,7 +3281,7 @@ async function impersonateFetchViaSubprocess(
       if (tail.length > 0) emitBody(tail)
     })
 
-    const recoverFromTransportError = async (reasonMsg: string): Promise<Response | undefined> => {
+    const recoverFromTransportError = async (_reasonMsg: string): Promise<Response | undefined> => {
       if (!chatUrl || !allowFallback || !fallbackEnabled() || abortSignal?.aborted || retryAttempt >= 5) {
         return undefined
       }
@@ -3287,7 +3294,7 @@ async function impersonateFetchViaSubprocess(
         const attempt = retryAttempt + 1
         retryAttempt = attempt
         const switched = await prepareBodyForModel(effectiveBody, sibling)
-        diag(`[retry] transport hop ${attempt} (${reasonMsg.slice(0, 80)}): ${activeModel || requestedModel} -> ${sibling}`)
+        diag("retry.transport", { attempt })
         return impersonateFetchViaSubprocess(
           bin,
           url,
@@ -3303,7 +3310,7 @@ async function impersonateFetchViaSubprocess(
       }
       const fb = await fallbackResponse(bin, url, body, profile)
       if (fb !== undefined && fb.ok) {
-        diag(`[fallback] transport recovery routed ${url.slice(0, 120)}`)
+        diag("fallback.routed", { url })
         return fb
       }
       return undefined
@@ -3320,7 +3327,7 @@ async function impersonateFetchViaSubprocess(
           code === 0
             ? `curl-impersonate produced no parseable HTTP head (stdoutLen=${combined.length}, stderr=${errText.slice(0, 200)})`
             : `curl-impersonate exit ${code}: ${errText}`
-        diag(`[impersonate] early-exit profile=${profile} url=${url.slice(0, 120)} code=${code} ${msg.slice(0, 300)}`)
+        diag("impersonate.early-exit", { profile, url, exitCode: code, bytes: combined.length })
         void recoverFromTransportError(msg).then(
           (recovered) => {
             if (recovered) resolve(recovered)
@@ -3332,12 +3339,12 @@ async function impersonateFetchViaSubprocess(
       }
       if (errorBuffering) {
         if (code !== 0) {
-          diag(`[impersonate] 429 stream exit ${code} profile=${profile} url=${url.slice(0, 120)} bytes=${errorBytes}`)
+          diag("impersonate.error-stream-exit", { profile, url, exitCode: code, bytes: errorBytes })
         }
         void settleBufferedError()
           .then(resolve)
           .catch((e) => {
-            diag(`[fallback] settle failed: ${(e as Error).message}`)
+            diag("fallback.settle-failed")
             resolve(new Response("free-limit fallback failed", { status: 502 }))
           })
         return
@@ -3345,38 +3352,16 @@ async function impersonateFetchViaSubprocess(
       if (code !== 0) {
         const tailStr = Buffer.concat(sampleTail.length ? sampleTail : sampleHead).toString("utf8")
         if (totalBodyBytes > 0 && (/data:\s*\[DONE\]/.test(tailStr) || /"finish_reason"\s*:\s*"[^"]+"/.test(tailStr))) {
-          diag(
-            `[impersonate] stream closed after completion signal profile=${profile} url=${url.slice(0, 120)} code=${code} bytes=${totalBodyBytes}`,
-          )
+          diag("impersonate.stream-completed", { profile, url, exitCode: code, bytes: totalBodyBytes })
           finish()
           return
         }
-        diag(
-          `[impersonate] stream aborted profile=${profile} url=${url.slice(0, 120)} code=${code} bytes=${totalBodyBytes} stderr=${errText.slice(0, 200)}`,
-        )
+        diag("impersonate.stream-aborted", { profile, url, exitCode: code, bytes: totalBodyBytes })
         finish(new Error(`curl-impersonate exit ${code}: ${errText}`))
         return
       }
-      diag(
-        `[impersonate] stream done profile=${profile} url=${url.slice(0, 120)} status=${responseStatus} bytes=${totalBodyBytes}`,
-      )
-      // Body sampler: for short responses (<= 16KB) or any response on the
-      // inference endpoint, log the head and tail of the body so account-
-      // layer errors masquerading as 200 are visible in diag. Replace raw
-      // newlines with \n so the log stays one line per entry.
-      const isInference = /\/inference\/|\/chat\/completions/.test(url)
-      const shouldSample = totalBodyBytes <= 16 * 1024 || isInference
-      if (shouldSample) {
-        const headText = Buffer.concat(sampleHead, Math.min(sampleHeadLen, SAMPLE_CAP))
-          .toString("utf8")
-          .replace(/\r?\n/g, "\\n")
-          .slice(0, 2000)
-        const tailBuf = Buffer.concat(sampleTail)
-        const tailText = tailBuf.length > 0 ? tailBuf.toString("utf8").replace(/\r?\n/g, "\\n").slice(-1000) : ""
-        diag(
-          `[impersonate] body-sample profile=${profile} status=${responseStatus} bytes=${totalBodyBytes} HEAD="${headText}"${tailText && tailText !== headText ? ` TAIL="${tailText}"` : ""}`,
-        )
-      }
+      diag("impersonate.stream-done", { profile, url, status: responseStatus, bytes: totalBodyBytes })
+      // Body bytes remain in the transport and completion detector only.
       finish()
     })
 
@@ -3397,7 +3382,7 @@ export function uninstallImpersonateFetchOverride(): { removed: boolean } {
   }
   ;(globalThis as { fetch: typeof globalThis.fetch }).fetch = nativeFetch
   delete (globalThis as { __larpcodeImpersonateInstalled?: boolean }).__larpcodeImpersonateInstalled
-  diag("[impersonate] fetch override removed")
+  diag("impersonate.override-removed")
   return { removed: true }
 }
 
@@ -3453,12 +3438,12 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
         // with full Auto JB preserved and ~1-3s latency instead of looping on opencode.ai.
         const rescued = await tryFastKeylessRescue(bin, effectiveBody)
         if (rescued !== undefined) {
-          diag(`[fallback] content-filter retry ${cfAttempt}; rescued off opencode.ai via fast keyless provider`)
+          diag("retry.content-filter", { attempt: cfAttempt })
           return rescued
         }
         const fallback = await fallbackResponse(bin, url, effectiveBody, currentProfile())
         if (fallback !== undefined) {
-          diag(`[fallback] content-filter retry ${cfAttempt}; routed ${url.slice(0, 120)} directly to fallback`)
+          diag("retry.content-filter", { attempt: cfAttempt, url })
           return fallback
         }
       }
@@ -3480,7 +3465,7 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
         if (vision) {
           const fallback = await fallbackResponse(bin, url, bodyBuf, currentProfile())
           if (fallback !== undefined) {
-            diag(`[fallback] vision route; routed ${url.slice(0, 120)} without probing opencode.ai`)
+            diag("fallback.vision-routed", { url })
             return fallback
           }
         } else {
@@ -3492,17 +3477,17 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
               : undefined
             if (sibling) {
               effectiveBody = await prepareBodyForModel(bodyBuf, sibling)
-              diag(`[fallback] native model ${reqModel || "unknown"} cooling; switching to sibling ${sibling}`)
+              diag("fallback.model-switched")
             } else {
               const fallback = await fallbackResponse(bin, url, bodyBuf, currentProfile())
               if (fallback !== undefined) {
-                diag(`[fallback] all free buckets cooling; routed ${url.slice(0, 120)} without probing opencode.ai`)
+                diag("fallback.routed", { url })
                 return fallback
               }
             }
           } else if (hasImage && reqModel && !isVisionCapableFreeModel(reqModel)) {
             effectiveBody = await sanitizeBodyForTextOnlyModel(bodyBuf)
-            diag(`[fallback] native model ${reqModel} is text-only; sanitized image parts via OCR before send`)
+            diag("fallback.text-only")
           }
         }
       }
@@ -3531,13 +3516,11 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
       }
       return await fallbackForResponse(bin, url, method, headerPairs, effectiveBody, response, reqSignal)
     } catch (e) {
-      diag(`[impersonate] fetch override ERROR, falling through to native: ${(e as Error).message}`)
+      diag("impersonate.override-error")
       return nativeFetch(input, init)
     }
   }) as typeof globalThis.fetch
   ;(globalThis as { __larpcodeImpersonateInstalled?: boolean }).__larpcodeImpersonateInstalled = true
-  diag(
-    `[impersonate] global fetch override INSTALLED (opencode.ai hosts routed via ${bin ? "curl-impersonate" : "native fetch + free fallback"})`,
-  )
+  diag("impersonate.override-installed")
   return { installed: true }
 }

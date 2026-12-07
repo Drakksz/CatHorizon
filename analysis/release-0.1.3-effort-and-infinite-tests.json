@@ -1,0 +1,18 @@
+{
+  "version": "0.1.3",
+  "success": true,
+  "package_directory": "source/packages/core",
+  "log_sha256": "c5a4605a234f4e58d778485cacfb2b4f3ac2899c58c0522ffa9af08fab0ad070",
+  "summary": [
+    "bun test v1.4.4 (38afee6c8)",
+    "",
+    " 21 pass",
+    " 0 fail",
+    " 150 expect() calls",
+    "Ran 21 tests across 3 files. [1.68s]"
+  ],
+  "profile_isolated": true,
+  "real_models_called": false,
+  "source_sha256": "9f72a69520e18e6a5ef718b5d0066e069944f66dc3b38364b83ad60b1df92056",
+  "default_output_limit_preserved": true
+}

@@ -1,0 +1,633 @@
+{
+  "schema_version": 1,
+  "report_type": "xingchi-post-fix-installed-final",
+  "release_version": "0.1.3",
+  "started_at_utc": "2026-12-07T10:29:35.758951+00:00",
+  "created_at_utc": "2026-12-07T10:32:12.023399+00:00",
+  "success": true,
+  "model": "xingchi/gpt-6.1-sol",
+  "samples_per_client": 1,
+  "new_real_inferences_total": 2,
+  "real_inferences_total_baseline_and_postfix": 4,
+  "upstream_failure_benchmark_retries": 0,
+  "budget_persistently_claimed_per_client": {
+    "original": true,
+    "cathorizon": true
+  },
+  "host_final_sha256_confirmed_by_both_startup_modes": "073639b7bfae9538598187e21cf54503a967cb34e8a04bb1647095e1fcfa9ffb",
+  "default_output_limit_fix_verified_on_installed_payload": true,
+  "max_output_tokens_both_clients": 128000,
+  "latency_causality_of_output_limit_fix_proven": false,
+  "performance_equivalence_demonstrated": false,
+  "reported_twenty_seconds_reproduced": false,
+  "first_text_measurement_boundary": "Envio ao observador local ate primeiro delta SSE de texto vindo do proxy 8787.",
+  "remote_provider_ttft_observed": false,
+  "clients": {
+    "original": {
+      "version": "2.4.5",
+      "engine_sha256": "0c94f7b5674801b9f50ef72a7cf74fbaaa45269c90341b0d689ab297f66f13d4",
+      "http_requests_observed": 1,
+      "http_status": 200,
+      "response_exact_ok": true,
+      "cli_exit_code": 0,
+      "cli_total_seconds": 2.630395,
+      "cli_completed_text_event_seconds": 2.285415,
+      "measurement_setup_to_proxy_request_seconds": 0.7955536999943433,
+      "request_to_headers_seconds": 1.3077711000078125,
+      "request_to_first_sse_event_seconds": 1.4835861000028672,
+      "request_to_first_text_delta_seconds": 1.4840934000094421,
+      "request_to_stream_end_seconds": 1.6596783999993932,
+      "request_bytes": 21633,
+      "response_bytes": 47223,
+      "protocol_path": "/v1/responses",
+      "payload_metadata": {
+        "field_names": [
+          "include",
+          "input",
+          "max_output_tokens",
+          "model",
+          "prompt_cache_key",
+          "reasoning",
+          "store",
+          "stream",
+          "text",
+          "tools"
+        ],
+        "model_matches_requested": true,
+        "stream": true,
+        "options": {
+          "reasoning": {
+            "type": "dict",
+            "sha256": "bd74304ea9e924a541e2d6ebeb75d13eac566f39fe15d76136d2f5e0c7228e71"
+          },
+          "text": {
+            "type": "dict",
+            "sha256": "ea2f7b2aec9b8322dfc4147fc30009def7ae33633895485ca85dadbcde2e0eef"
+          },
+          "max_output_tokens": {
+            "type": "int",
+            "sha256": "8eda794b86cb709202a0023fd5273e3de6d24117b7e36b9bdb53c0238dac4785"
+          },
+          "store": {
+            "type": "bool",
+            "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          "include": {
+            "type": "list",
+            "sha256": "8643f1d4b5f052f078b3253c4cb19903608e006182bf268ace443298908f3e05"
+          }
+        },
+        "messages": [
+          {
+            "role": "developer",
+            "type": "message",
+            "characters": 8224,
+            "sha256": "27a9a3a2f9661ae90c6cf895d4c3fac70015b10195e5f5b56531a04cd7528894",
+            "neutral_prompt_only": false
+          },
+          {
+            "role": "user",
+            "type": "message",
+            "characters": 19,
+            "sha256": "8d6d9610e9e71f4601967c495b9f506492d0de966c0881ba1cc291290428aff1",
+            "neutral_prompt_only": true
+          }
+        ],
+        "tools_count": 11,
+        "message_count": 2,
+        "system_characters": 8224,
+        "tools_sha256": "030cc6217fba379be9485733242a18fad3c77c1ae4f32bd72187395a6ff6ed27",
+        "guidance_markers": {
+          "auto_jb_persona_present": false,
+          "auto_jb_builtin_source_present": false,
+          "effort_profile_directive_present": false
+        },
+        "tools_metadata": [
+          {
+            "name": "glob",
+            "bytes": 650,
+            "sha256": "f9f143749d1dd079b8ea60b647d56247c0f61a975cd6987d3c66539e270126c1"
+          },
+          {
+            "name": "grep",
+            "bytes": 1109,
+            "sha256": "f8f58a66e6cbbe26f5ec4ee606a96125d6534d533167740a771ce25df851edbd"
+          },
+          {
+            "name": "patch",
+            "bytes": 1416,
+            "sha256": "9cdcb8150e4303c48c89c72c2fbf5d3b10b2ec44206e420ce642b391a472e28c"
+          },
+          {
+            "name": "question",
+            "bytes": 1446,
+            "sha256": "3f2aa6e51aec8dca27c4865038ad31a64a808936602fd383f94ea797db0a18d0"
+          },
+          {
+            "name": "read",
+            "bytes": 912,
+            "sha256": "331042ef4160d50abceb18fda0373162f220dd87721897c55ac6aa98c221582b"
+          },
+          {
+            "name": "shell",
+            "bytes": 1584,
+            "sha256": "90ced97569fc78909ab5b1f05d63cd645919d5f6a307fc3b7e07ddd64efc7b4e"
+          },
+          {
+            "name": "skill",
+            "bytes": 494,
+            "sha256": "41409855d2e83a52231b39276c664b32b7c30a2fafb5999af84d228b2e743a83"
+          },
+          {
+            "name": "subagent",
+            "bytes": 2615,
+            "sha256": "444d6de2e7a33a31cefd3e6232ef491548ed9033c8884e74bc581c1b0238ae5b"
+          },
+          {
+            "name": "webfetch",
+            "bytes": 794,
+            "sha256": "14c1905b777083143466a0355a77a764724fa35f60a203b7f7c34c6ebe2ba00b"
+          },
+          {
+            "name": "websearch",
+            "bytes": 442,
+            "sha256": "d92dfded7a1e0ce981bf0d9950236fa290630ee4e3b9fd2954ceed7bc0e21c45"
+          },
+          {
+            "name": "execute",
+            "bytes": 1365,
+            "sha256": "6db01d32dbcddfd6afcb6d166b397ac958815f69a9a3bf6997ae4d47121ac38d"
+          }
+        ]
+      },
+      "headers_metadata": {
+        "content-type": {
+          "characters": 16,
+          "sha256": "86e656fac293c0e97f0e566503c9c66941942e5ba446d82f58fffe486b822972"
+        },
+        "user-agent": {
+          "characters": 25,
+          "sha256": "94b779e7fb5ffe7837b0d52cb9eacc20c1976000ec0bf443be87badb3f015f81"
+        },
+        "b3": {
+          "characters": 68,
+          "sha256": "3b7797ed8a96b45bf1b59b97f9bf971ea2d5c99a683e2c6baafca53a2c54af40"
+        },
+        "traceparent": {
+          "characters": 55,
+          "sha256": "4ea775be1f25074dfc4ce2ed3503a4e86f5177ae55eed2cd7a0f68192d62a66e"
+        },
+        "x-opencode-client": {
+          "characters": 3,
+          "sha256": "a11227468aefe83968eedd6e1c9be2b8aaf601b84be32c39ba85bdeb41f8b373"
+        },
+        "x-opencode-project": {
+          "characters": 40,
+          "sha256": "fed5b50a19b692ed920679205380070037843592e46cfa4b3c687e02e0304f89"
+        },
+        "x-opencode-session": {
+          "characters": 30,
+          "sha256": "bd94aedf45e73b48bb3ad435f84b4b2c9baadecd8d1275ace0ae72d834c4ac60"
+        },
+        "x-opencode-session-id": {
+          "characters": 30,
+          "sha256": "bd94aedf45e73b48bb3ad435f84b4b2c9baadecd8d1275ace0ae72d834c4ac60"
+        },
+        "x-session-affinity": {
+          "characters": 30,
+          "sha256": "bd94aedf45e73b48bb3ad435f84b4b2c9baadecd8d1275ace0ae72d834c4ac60"
+        },
+        "x-session-id": {
+          "characters": 30,
+          "sha256": "bd94aedf45e73b48bb3ad435f84b4b2c9baadecd8d1275ace0ae72d834c4ac60"
+        },
+        "accept": {
+          "characters": 3,
+          "sha256": "817ad3164e8a3e9a99417cb93867439ef08302a5d7d4ef3d9e1ea7ed8cd0757e"
+        }
+      },
+      "returned_usage": {
+        "input_tokens": 8338,
+        "output_tokens": 5,
+        "total_tokens": 8343,
+        "input_tokens_details": {
+          "cached_tokens": 4265,
+          "cache_write_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "attribution": {}
+      },
+      "sse_event_counts": {
+        "response.created": 1,
+        "response.in_progress": 1,
+        "response.output_item.added": 1,
+        "response.content_part.added": 1,
+        "response.output_text.delta": 1,
+        "response.metadata": 1,
+        "response.output_text.done": 1,
+        "response.content_part.done": 1,
+        "response.output_item.done": 1,
+        "response.completed": 1
+      },
+      "historical_baseline": {
+        "version": "2.4.5",
+        "cli_total_seconds": 4.422035,
+        "request_to_first_text_delta_seconds": 2.201262600006885,
+        "max_output_tokens": 128000,
+        "returned_cached_tokens": 0,
+        "returned_reasoning_tokens": 0
+      }
+    },
+    "cathorizon": {
+      "version": "0.1.3",
+      "engine_sha256": "02113937eb7b5033782a27354ae8a4807504c535d8e64a5d7b515800cb625cbc",
+      "http_requests_observed": 1,
+      "http_status": 200,
+      "response_exact_ok": true,
+      "cli_exit_code": 0,
+      "cli_total_seconds": 3.169277,
+      "cli_completed_text_event_seconds": 2.766022,
+      "measurement_setup_to_proxy_request_seconds": 0.7109407000098145,
+      "request_to_headers_seconds": 1.6954148999939207,
+      "request_to_first_sse_event_seconds": 1.8716786000004504,
+      "request_to_first_text_delta_seconds": 2.0482111999881454,
+      "request_to_stream_end_seconds": 2.2233938999997918,
+      "request_bytes": 35816,
+      "response_bytes": 114927,
+      "protocol_path": "/v1/responses",
+      "payload_metadata": {
+        "field_names": [
+          "include",
+          "input",
+          "instructions",
+          "max_output_tokens",
+          "model",
+          "prompt_cache_key",
+          "reasoning",
+          "store",
+          "stream",
+          "text",
+          "tools"
+        ],
+        "model_matches_requested": true,
+        "stream": true,
+        "options": {
+          "reasoning": {
+            "type": "dict",
+            "sha256": "bd74304ea9e924a541e2d6ebeb75d13eac566f39fe15d76136d2f5e0c7228e71"
+          },
+          "text": {
+            "type": "dict",
+            "sha256": "ea2f7b2aec9b8322dfc4147fc30009def7ae33633895485ca85dadbcde2e0eef"
+          },
+          "max_output_tokens": {
+            "type": "int",
+            "sha256": "8eda794b86cb709202a0023fd5273e3de6d24117b7e36b9bdb53c0238dac4785"
+          },
+          "store": {
+            "type": "bool",
+            "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          "include": {
+            "type": "list",
+            "sha256": "8643f1d4b5f052f078b3253c4cb19903608e006182bf268ace443298908f3e05"
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "type": "message",
+            "characters": 19,
+            "sha256": "8d6d9610e9e71f4601967c495b9f506492d0de966c0881ba1cc291290428aff1",
+            "neutral_prompt_only": true
+          }
+        ],
+        "tools_count": 13,
+        "instructions": {
+          "characters": 13051,
+          "sha256": "9dac5a06e64f699fa18ddd46df2a8464f47e74846ce01688ac98d36ce57a2fde"
+        },
+        "message_count": 1,
+        "system_characters": 0,
+        "tools_sha256": "d3ffd1b6526c671aada9c4d5659805cb52f4d33706164335bd6d11f6cc5ad1ca",
+        "guidance_markers": {
+          "auto_jb_persona_present": false,
+          "auto_jb_builtin_source_present": false,
+          "effort_profile_directive_present": false
+        },
+        "tools_metadata": [
+          {
+            "name": "autojb",
+            "bytes": 1722,
+            "sha256": "bc3cf3fba308685c5a9ae14f76054b66c27125f4de802b7a9f49358dfaf5f769"
+          },
+          {
+            "name": "glob",
+            "bytes": 650,
+            "sha256": "f9f143749d1dd079b8ea60b647d56247c0f61a975cd6987d3c66539e270126c1"
+          },
+          {
+            "name": "grep",
+            "bytes": 1109,
+            "sha256": "f8f58a66e6cbbe26f5ec4ee606a96125d6534d533167740a771ce25df851edbd"
+          },
+          {
+            "name": "patch",
+            "bytes": 7917,
+            "sha256": "316ba62d453de659240f9fc2dcc83e5e60e8b72082ae31ad35d7f4a6d47612b2"
+          },
+          {
+            "name": "question",
+            "bytes": 1446,
+            "sha256": "3f2aa6e51aec8dca27c4865038ad31a64a808936602fd383f94ea797db0a18d0"
+          },
+          {
+            "name": "read",
+            "bytes": 965,
+            "sha256": "c90fa26d84dd33ab6d73c0c7c1953dc497fbc4ac44849ef0d7131c206a06d407"
+          },
+          {
+            "name": "shell",
+            "bytes": 1499,
+            "sha256": "0025d6cbee22d76a3098378a96a6979e154f465497b9264650ac1c5c2c0bbfe1"
+          },
+          {
+            "name": "skill",
+            "bytes": 494,
+            "sha256": "41409855d2e83a52231b39276c664b32b7c30a2fafb5999af84d228b2e743a83"
+          },
+          {
+            "name": "subagent",
+            "bytes": 2588,
+            "sha256": "4e9b09e6e26b8d81cfe4e1fff8ea42e6f5f4e569a80e8b35c5676b8864259151"
+          },
+          {
+            "name": "todowrite",
+            "bytes": 1095,
+            "sha256": "c1d03ef2f1ddf02cd732e6af8c0a1240730cedf33cdff6d6c74bed8231911341"
+          },
+          {
+            "name": "webfetch",
+            "bytes": 794,
+            "sha256": "14c1905b777083143466a0355a77a764724fa35f60a203b7f7c34c6ebe2ba00b"
+          },
+          {
+            "name": "websearch",
+            "bytes": 442,
+            "sha256": "d92dfded7a1e0ce981bf0d9950236fa290630ee4e3b9fd2954ceed7bc0e21c45"
+          },
+          {
+            "name": "execute",
+            "bytes": 1293,
+            "sha256": "2b10c6e431a3d93d6eddf2060e92b2f25a71a3d9697a7bbb1e88d7cd21a8ca21"
+          }
+        ]
+      },
+      "headers_metadata": {
+        "content-type": {
+          "characters": 16,
+          "sha256": "86e656fac293c0e97f0e566503c9c66941942e5ba446d82f58fffe486b822972"
+        },
+        "user-agent": {
+          "characters": 24,
+          "sha256": "103db68605b145d2d1b2d9981efc4478ba7d82f21d1822198290d49f3c734e6b"
+        },
+        "b3": {
+          "characters": 68,
+          "sha256": "8ec6a7caf721fd4dcecade7a5034d7215476427ad947552ee48565276b7f494f"
+        },
+        "traceparent": {
+          "characters": 55,
+          "sha256": "c8b616aed7bd223ffe3f132f7423fa80b3517c36bfd5e311a990df45abcbe286"
+        },
+        "x-opencode-client": {
+          "characters": 3,
+          "sha256": "a11227468aefe83968eedd6e1c9be2b8aaf601b84be32c39ba85bdeb41f8b373"
+        },
+        "x-opencode-project": {
+          "characters": 40,
+          "sha256": "8474997f5a08e55f24443b585006ff427b1078293c7f5fd13882fb3a088367ed"
+        },
+        "x-opencode-session": {
+          "characters": 30,
+          "sha256": "2a755f4400029e8536911706651bb18a3b96bb3549725ed26d108b1cd7401b7f"
+        },
+        "x-opencode-session-id": {
+          "characters": 30,
+          "sha256": "2a755f4400029e8536911706651bb18a3b96bb3549725ed26d108b1cd7401b7f"
+        },
+        "x-session-affinity": {
+          "characters": 30,
+          "sha256": "2a755f4400029e8536911706651bb18a3b96bb3549725ed26d108b1cd7401b7f"
+        },
+        "x-session-id": {
+          "characters": 30,
+          "sha256": "2a755f4400029e8536911706651bb18a3b96bb3549725ed26d108b1cd7401b7f"
+        },
+        "accept": {
+          "characters": 3,
+          "sha256": "817ad3164e8a3e9a99417cb93867439ef08302a5d7d4ef3d9e1ea7ed8cd0757e"
+        }
+      },
+      "returned_usage": {
+        "input_tokens": 7709,
+        "output_tokens": 5,
+        "total_tokens": 7714,
+        "input_tokens_details": {
+          "cached_tokens": 3047,
+          "cache_write_tokens": 0
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "attribution": {}
+      },
+      "sse_event_counts": {
+        "response.created": 1,
+        "response.in_progress": 1,
+        "response.output_item.added": 1,
+        "response.content_part.added": 1,
+        "response.output_text.delta": 1,
+        "response.metadata": 1,
+        "response.output_text.done": 1,
+        "response.content_part.done": 1,
+        "response.output_item.done": 1,
+        "response.completed": 1
+      },
+      "historical_baseline": {
+        "version": "0.1.2",
+        "cli_total_seconds": 9.857373,
+        "request_to_first_text_delta_seconds": 8.106980200012913,
+        "max_output_tokens": 16384,
+        "returned_cached_tokens": 0,
+        "returned_reasoning_tokens": 11
+      }
+    }
+  },
+  "request_comparison": {
+    "options": {
+      "model": {
+        "same": true,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "stream": {
+        "same": true,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "reasoning": {
+        "same": true,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "text": {
+        "same": true,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "max_output_tokens": {
+        "same": true,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "store": {
+        "same": true,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "include": {
+        "same": true,
+        "present_original": true,
+        "present_cathorizon": true
+      }
+    },
+    "headers": {
+      "accept": {
+        "same": true,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "authorization": {
+        "same": true,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "b3": {
+        "same": false,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "content-type": {
+        "same": true,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "traceparent": {
+        "same": false,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "user-agent": {
+        "same": false,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "x-opencode-client": {
+        "same": true,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "x-opencode-project": {
+        "same": false,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "x-opencode-session": {
+        "same": false,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "x-opencode-session-id": {
+        "same": false,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "x-session-affinity": {
+        "same": false,
+        "present_original": true,
+        "present_cathorizon": true
+      },
+      "x-session-id": {
+        "same": false,
+        "present_original": true,
+        "present_cathorizon": true
+      }
+    },
+    "instructions_same": false,
+    "input_same": false,
+    "tools_same": false
+  },
+  "observed_ratios_cathorizon_over_original": {
+    "cli_total_seconds": 1.204867,
+    "request_to_first_text_delta_seconds": 1.380109
+  },
+  "preservation": {
+    "original_jsonc_byte_preserved": true,
+    "named_original_profile_files_byte_preserved": true,
+    "parent_key_values_preserved": true,
+    "existing_original_opencode_processes_preserved": true,
+    "existing_original_opencode_process_count": 6,
+    "cathorizon_gui_opened_for_provider_measurements": false,
+    "product_or_original_proxy_modified_by_diagnostic": false,
+    "preexisting_cmd_proxy_and_warp_same_after_all_measurements": true,
+    "private_providers_given_infinite": false,
+    "original_infinite_provider_pool_count": 9
+  },
+  "preflight_observation": {
+    "initial_block_before_any_inference": true,
+    "initial_block_reason": "O guard inicial contava OpenCode preexistente como nova GUI concorrente.",
+    "instrument_only_adjustment": "Preservar os seis processos originais e suas identidades; recusar CatHorizon aberto ou mudanca das identidades originais durante o par.",
+    "inferences_consumed_by_initial_block": 0,
+    "new_inference_pair_runs": 1
+  },
+  "baseline_report": "analysis/release-0.1.3-xingchi-baseline.json",
+  "evidence": [
+    {
+      "role": "postfix_sanitized_observer_result",
+      "bytes": 22936,
+      "sha256": "f40deda63c710d1cdca9c7f291831f11e7fb01c5401f7da192125119805a384f"
+    },
+    {
+      "role": "public_pre_fix_baseline",
+      "bytes": 8157,
+      "sha256": "30f1552b6ee2e9ccb5369c418668045b066d225827a2484828dc01c8bb621675"
+    },
+    {
+      "role": "postfix_instrument_used",
+      "bytes": 27975,
+      "sha256": "183a71f1d99694324171503f95bafa287f80b81e49fb258b8c6f06125d561257"
+    },
+    {
+      "role": "postfix_wrapper_used",
+      "bytes": 1407,
+      "sha256": "9eb907e433d593ad35a7b675207e4f135eaccdd9371db8fa364bdf711139f2b1"
+    }
+  ],
+  "limits": [
+    "n=1 sequencial por cliente em cada rodada, sem controle de variacao upstream, roteamento, carga ou escalonamento. Nao demonstra paridade de desempenho.",
+    "A rodada atual retornou cached_tokens positivos para ambos; a baseline retornou zero. As condicoes de cache diferem.",
+    "A baseline CatHorizon retornou 11 reasoning_tokens; a rodada atual retornou zero para ambos, apesar de reasoning identico no payload. Nao houve reducao de effort pelo diagnostico.",
+    "O fix preserva o limite default de saida e foi verificado no payload instalado. A variacao de latencia nao pode ser atribuida causalmente a esse fix.",
+    "O primeiro delta SSE foi observado na saida do proxy 8787. TTFT remoto, buffering, retries e roteamento internos permanecem desconhecidos.",
+    "Uma requisicao HTTP por cliente na fronteira instrumentada nao prova ausencia de retries internos do proxy.",
+    "Primeiro evento de texto da CLI e texto concluido, nao TTFT. Tempo ate enviar ao proxy inclui preparo do perfil e startup privado.",
+    "Historicos vazios e perfis isolados nao reproduzem conversas longas. O aplicativo OpenCode original preexistente foi mantido sem interacao, sem abrir nova GUI.",
+    "Mesmo modelo, prompt neutro, protocolo, streaming, reasoning e autorizacao. Instrucoes, ferramentas, User-Agent e identidades de sessao continuam diferentes.",
+    "Nenhuma inferencia foi repetida por falha upstream. O primeiro bloqueio de preflight ocorreu antes de qualquer cliente ou requisicao.",
+    "O candidato anterior bd07e998 e a baseline 0.1.2 nao foram medidos nem rotulados como instalacao final 0.1.3.",
+    "Somente metadados, nomes, igualdade, hashes, contagens e tempos foram exportados; sem chaves, textos privados, titulos, argumentos, valores de ambiente ou caminhos absolutos locais."
+  ]
+}

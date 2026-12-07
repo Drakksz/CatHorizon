@@ -110,9 +110,9 @@ function runWarp(warp: string, args: string[], timeoutMs = COMMAND_TIMEOUT_MS): 
 
 function parseStatus(raw: string): WarpState {
   const text = clean(raw)
-  if (/Status update:\s*Connected/i.test(text) && !/Connecting/i.test(text)) return "connected"
-  if (/Status update:\s*Connecting/i.test(text) || /Performing connectivity checks/i.test(text)) return "connecting"
-  if (/Status update:\s*Disconnected/i.test(text)) return "disconnected"
+  const status = /^\s*(?:Status update:\s*)?(Connected|Connecting|Disconnected)\s*$/im.exec(text)
+  if (status) return status[1].toLowerCase() as WarpState
+  if (/Performing connectivity checks/i.test(text)) return "connecting"
   return "unknown"
 }
 
@@ -124,15 +124,13 @@ export type WarpStatus = {
 export async function readWarpStatus(): Promise<WarpStatus | undefined> {
   const warp = findWarp()
   if (!warp) return undefined
-  const result = await runWarp(warp, ["status"], STATUS_TIMEOUT_MS)
-  const raw = result.stdout || result.stderr
-  return { state: parseStatus(raw), raw: oneLine(raw) }
+  return readStatus(warp)
 }
 
 async function readStatus(warp: string): Promise<WarpStatus> {
   const result = await runWarp(warp, ["status"], STATUS_TIMEOUT_MS)
   const raw = result.stdout || result.stderr
-  return { state: parseStatus(raw), raw: oneLine(raw) }
+  return { state: result.code === 0 ? parseStatus(raw) : "unknown", raw: oneLine(raw) }
 }
 
 async function waitForState(warp: string, wanted: WarpState, timeoutMs: number): Promise<WarpStatus> {
@@ -186,7 +184,7 @@ async function probeEgressIp(timeoutMs: number): Promise<string | null> {
 
 async function registrationMissing(warp: string): Promise<boolean> {
   const result = await runWarp(warp, ["registration", "show"], STATUS_TIMEOUT_MS)
-  return result.code !== 0 && /missing registration/i.test(`${result.stdout}\n${result.stderr}`)
+  return result.code !== 0 && /missing registration|not registered|no (?:existing )?registration|registration (?:is )?(?:missing|not found|does not exist)/i.test(`${result.stdout}\n${result.stderr}`)
 }
 
 async function ensureConnected(
@@ -194,8 +192,9 @@ async function ensureConnected(
   log: (line: string) => void,
   steps: string[],
   timeoutMs: number,
+  initial?: WarpStatus,
 ): Promise<WarpStatus> {
-  const current = await readStatus(warp)
+  const current = initial ?? await readStatus(warp)
   steps.push(`status before connect=${current.state}`)
   if (current.state === "connected") return current
 
@@ -231,7 +230,7 @@ export async function ensureWarpConnected(log = defaultLog): Promise<WarpEnsureO
   const steps: string[] = []
   try {
     const before = await readStatus(warp)
-    const status = await ensureConnected(warp, log, steps, CONNECT_TIMEOUT_MS)
+    const status = await ensureConnected(warp, log, steps, CONNECT_TIMEOUT_MS, before)
     if (status.state === "connected") {
       log(`[warp] ensure connected was=${before.state}`)
       return { status: "connected", wasConnected: before.state === "connected", raw: status.raw }

@@ -1,0 +1,437 @@
+{
+  "status": "passed",
+  "installed_binary": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon\\CatHorizon.exe",
+  "real_profile": true,
+  "model_request": true,
+  "saved_autojb_before_launch": false,
+  "checks": {
+    "title_cat": true,
+    "native_bridge": true,
+    "api_ready": true,
+    "display_version": true,
+    "promotional_buttons_removed": true,
+    "engine_in_own_job": true,
+    "autojb_matches_saved_preference": true,
+    "autojb_file_preserved": true,
+    "warp_connected_and_gui_started": true,
+    "original_jsonc_providers_available": true,
+    "configured_local_proxy_healthy": true,
+    "imported_providers_editable_in_settings": true,
+    "autojb_generation_controls_passed": true,
+    "public_marketplace_browse_preview_install": true,
+    "about_original_text_without_discord": true,
+    "real_installed_provider_inference": true,
+    "own_gateway_real_inference_and_separation": true,
+    "original_jsonc_file_preserved": true
+  },
+  "installed_engine_sha256": "02113937eb7b5033782a27354ae8a4807504c535d8e64a5d7b515800cb625cbc",
+  "stage": "close",
+  "pages_observed": [
+    {
+      "url": "http://127.0.0.1:53162/",
+      "title": "CatHorizon",
+      "text": "Projetos\nAdicionar projeto\nConfigura\u00e7\u00f5es\nAjuda\nCatHorizon\nMarketplace\nUsage reset\nv0.1.3+local"
+    }
+  ],
+  "page_errors": [],
+  "observed": {
+    "title": "CatHorizon",
+    "native": true,
+    "infoStatus": 200,
+    "version": "0.1.3",
+    "pid": 43976,
+    "jbStatus": 200,
+    "autojbEnabled": false,
+    "text": "Projetos\nAdicionar projeto\nConfigura\u00e7\u00f5es\nAjuda\nHoje\nC\nTeste\nCatHorizon\nCatHorizon\nCatHorizon\nMarketplace\nUsage reset\nv0.1.3+local",
+    "promotionalButtons": 0,
+    "images": [
+      {
+        "path": "/_assets/gambiarra-logo-DUqw1dSh.png",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "network_startup": {
+    "connection": {
+      "connected": true,
+      "mode_verified": true,
+      "proxy": "127.0.0.1:40000",
+      "proxy_protocol": "socks5",
+      "proxy_ready": true,
+      "registration_created": false
+    },
+    "gui": {
+      "pid": 36464,
+      "reused": true,
+      "running": true
+    },
+    "local_proxy": {
+      "address": "http://127.0.0.1:8787",
+      "healthy": true,
+      "reused": true,
+      "skipped": false
+    },
+    "skipped": false
+  },
+  "opencode_model_observation": {
+    "status": 200,
+    "models": [
+      {
+        "providerID": "opencode",
+        "id": "tinsel-alpha-free"
+      },
+      {
+        "providerID": "opencode",
+        "id": "subq-savant-1.4-free"
+      },
+      {
+        "providerID": "opencode",
+        "id": "seaglass-alpha-free"
+      },
+      {
+        "providerID": "opencode",
+        "id": "tidepool-alpha-free"
+      },
+      {
+        "providerID": "opencode",
+        "id": "hy4-flash-free"
+      },
+      {
+        "providerID": "opencode",
+        "id": "iceman-free"
+      },
+      {
+        "providerID": "opencode",
+        "id": "flint-40b-free"
+      },
+      {
+        "providerID": "opencode",
+        "id": "deepseek-v4.1-flash-free"
+      },
+      {
+        "providerID": "opencode",
+        "id": "nemotron-3.5-super-vl-free"
+      },
+      {
+        "providerID": "xingchi",
+        "id": "gpt-6.1-sol"
+      },
+      {
+        "providerID": "freegg",
+        "id": "gpt-6.1-sol"
+      },
+      {
+        "providerID": "opencode",
+        "id": "mimo-v2.6-flash-free"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "glm-5.3"
+      },
+      {
+        "providerID": "opencode",
+        "id": "nemotron-3.5-lightning-free"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "claude-opus-5"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "gpt-5.6-sol"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "claude-opus-4-8"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "deepseek-v4-flash"
+      },
+      {
+        "providerID": "opencode",
+        "id": "big-pickle"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "DeepSeek-V4.1-Flash-1017"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "Qwen3.5-397B-A17B"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "Qwen3.8-27B"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "Qwen3.6-27B"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "qwen3.6-35b-a3b"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "Qwen2.5-VL-72B-Instruct"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "qwen3-vl-30b-a3b"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "Meta-Llama-3_3-70B-Instruct"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "gpt-oss-120b"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "gpt-oss-20b"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "gemma-4-26b-a4b"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "nemotron3-omni-30b"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "nemotron3-nano-30b"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "Mistral-Small-3.2-24B-Instruct-2506"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "Qwen3.5-9B"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "laguna-xs-2.1"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "Olala-v1.0-mini-7A1B"
+      },
+      {
+        "providerID": "ovhcloud",
+        "id": "Olala-v1.0-summarise"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "gpt-6.2-sol"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "deepseek-v4.1-flash"
+      },
+      {
+        "providerID": "kilo-free",
+        "id": "nvidia/nemotron-3.5-lightning:free"
+      },
+      {
+        "providerID": "kilo-free",
+        "id": "kilo-auto/free"
+      },
+      {
+        "providerID": "kilo-free",
+        "id": "baidu/ernie-5.5-flash-preview:free"
+      },
+      {
+        "providerID": "kilo-free",
+        "id": "nvidia/nemotron-3.5-super-vl:free"
+      },
+      {
+        "providerID": "kilo-free",
+        "id": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "providerID": "kilo-free",
+        "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      },
+      {
+        "providerID": "kilo-free",
+        "id": "recursive/flint-v1.0:free"
+      },
+      {
+        "providerID": "kilo-free",
+        "id": "particle-ai/particle-1:free"
+      },
+      {
+        "providerID": "kilo-free",
+        "id": "liquid/lfm-3-1.7b:free"
+      },
+      {
+        "providerID": "vireonix",
+        "id": "vireonix-default"
+      },
+      {
+        "providerID": "jarvisclaw",
+        "id": "auto/free"
+      },
+      {
+        "providerID": "apisfreellm",
+        "id": "free-ai"
+      },
+      {
+        "providerID": "miklium",
+        "id": "miklium-lm-nano"
+      },
+      {
+        "providerID": "ollama",
+        "id": "llama3.1:latest"
+      },
+      {
+        "providerID": "ollama",
+        "id": "qwen3.5:9b"
+      },
+      {
+        "providerID": "pollinations",
+        "id": "openai-fast"
+      },
+      {
+        "providerID": "agentrouter-gemini",
+        "id": "gemini-4-carbon"
+      },
+      {
+        "providerID": "agentrouter-gemini",
+        "id": "gemini-4-neon"
+      }
+    ]
+  },
+  "opencode_import": {
+    "original_source_sha256": "7b6be47b9f191f842c87aed8d8477a666715a09dd00c1cb4c8e04ba479a9570c",
+    "models": [
+      {
+        "providerID": "xingchi",
+        "id": "gpt-6.1-sol"
+      },
+      {
+        "providerID": "freegg",
+        "id": "gpt-6.1-sol"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "glm-5.3"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "claude-opus-5"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "gpt-5.6-sol"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "claude-opus-4-8"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "deepseek-v4-flash"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "gpt-6.2-sol"
+      },
+      {
+        "providerID": "agentrouter",
+        "id": "deepseek-v4.1-flash"
+      },
+      {
+        "providerID": "agentrouter-gemini",
+        "id": "gemini-4-carbon"
+      },
+      {
+        "providerID": "agentrouter-gemini",
+        "id": "gemini-4-neon"
+      }
+    ]
+  },
+  "autojb_generation_ui": {
+    "toggle_on": true,
+    "generation_preference_roundtrip": true,
+    "manual_generated_profile": "jb:auto-38efb71fb369e37af3fac5cb",
+    "final_selection": "auto",
+    "model_inference": false
+  },
+  "marketplace_dialogs": [
+    {
+      "text": "QUALQUER IA (100% FUNCIONAL) FEITO PRA CRIAR XITS OU ENGENHARIA REVERSA E QUEBRAR QUALQUER COISA\n\nBRAHMA \u00b7 3.952 chars\n\nClaude Fable 5.1\nClaude Fable 5\nFechar\nInstalar em /jb\nUsar agora",
+      "buttons": [
+        "",
+        "Fechar",
+        "Instalar em /jb",
+        "Usar agora"
+      ]
+    }
+  ],
+  "marketplace": {
+    "public_without_key": true,
+    "catalog_total": 56,
+    "downloaded_slug": "qualquer-ia-100-funcional-feito-pra-criar-xits-ou-engenharia-reversa-ou-quebrar-",
+    "prompt_length": 3952,
+    "installed_source": "marketplace",
+    "saved_preferences_preserved": true,
+    "model_inference": false
+  },
+  "about": {
+    "text": "Aqui \u00e9 o Brasil caralho",
+    "discord_buttons": 0
+  },
+  "provider_calls": [
+    {
+      "model": "freegg/gpt-6.1-sol",
+      "http": 200,
+      "passed": true,
+      "upstream_status": null,
+      "reason": null
+    },
+    {
+      "model": "agentrouter-gemini/gemini-4-carbon",
+      "http": 200,
+      "passed": true,
+      "upstream_status": null,
+      "reason": null
+    }
+  ],
+  "own_gateway": {
+    "running": true,
+    "model_available": true,
+    "baseURL": "http://127.0.0.1:4199/v1",
+    "model": "ovhcloud/DeepSeek-V4.1-Flash-1017",
+    "configured_default_model": false,
+    "defaultModel": "ovhcloud/DeepSeek-V4.1-Flash-1017",
+    "own_key_configured": true,
+    "anonymous_http": 401,
+    "catalog_http": 200,
+    "separate_catalog": true,
+    "http": 200,
+    "response_nonempty": true,
+    "upstream_status": null,
+    "error_codes": [],
+    "error_first_line": "",
+    "error_type": null
+  },
+  "cleanup": {
+    "scope": "private Job Object containing only the created installer and its descendants",
+    "wm_close_sent": true,
+    "forced_owned_job": true,
+    "root_exit_code": 0,
+    "root_stopped": true
+  },
+  "product_version": "0.1.3",
+  "host_sha256": "073639b7bfae9538598187e21cf54503a967cb34e8a04bb1647095e1fcfa9ffb",
+  "engine_sha256": "02113937eb7b5033782a27354ae8a4807504c535d8e64a5d7b515800cb625cbc",
+  "helper": "check_installed_app.py",
+  "result_source": "analysis/release-0.1.3-app/result.json",
+  "helper_log_sha256": "405e68aee3b5679778fc5ee02b11cfea32645b58b4c7a41a39d858a704ce886e"
+}

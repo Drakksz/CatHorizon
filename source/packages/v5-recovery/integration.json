@@ -1,7 +1,7 @@
 {
-  "version": "0.1.2",
+  "version": "0.1.3",
   "upstreamVersion": "5.0.0",
-  "buildRevision": "20261206-211549-0e54ea",
+  "buildRevision": "20261207-072223-8bf0ed",
   "sourceModules": [
     {
       "path": "packages/util/src/larpcode-settings.ts",
@@ -501,7 +501,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "3ecc98f3386201dba07f543d8be05bf195064aa74686dcb6d6c4fbef2378ee31"
+      "finalSha256": "464770c1c0ca817c21117c24100abeafc5d9a93ec9fc95e7c758fd1e16c8e658"
     },
     {
       "path": "packages/util/src/larpcode-fallback-slot.ts",
@@ -1274,7 +1274,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "cd91bfc618d0cbc03d7486986c1e51e70dc4357da64c42957a8f8e86a62d4e2a"
+      "finalSha256": "3f6cb985c91134f33f8b05d893c77012a0f607f7bd6343bea41e05d3624dc8ec"
     },
     {
       "path": "packages/core/src/model-resolver.ts",
@@ -1550,7 +1550,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "cd909672247193501d6982f869958d450b1c6fa2884655bf8c1f8e14ad6d6e46"
+      "finalSha256": "cb08916193e1085e65a1b9a3e6be60a2c649d2be23bcabdc30d646c57d03972c"
     },
     {
       "path": "packages/core/src/skill.ts",
@@ -1862,7 +1862,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "505cab5222b3f6983184eb7bab59408b693c0b379da333913491afe494e32531"
+      "finalSha256": "9f72a69520e18e6a5ef718b5d0066e069944f66dc3b38364b83ad60b1df92056"
     },
     {
       "path": "packages/server/src/middleware/authorization.ts",
@@ -2724,7 +2724,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "51926b02b1bbdc501d4e01266881ae9f321fffe027818b84d2db44f8871642af"
+      "finalSha256": "1b36013357fb0a31c708129e0861fd853d4dcdb2c67ec490dbd52abf791a7dfc"
     },
     {
       "path": "packages/core/src/plugin/models-dev.ts",
@@ -4958,8 +4958,13 @@
     },
     {
       "path": "packages/cli/script/v5-web-assets.ts",
-      "sha256": "cda9630acca652c18e0ef5b23686f2f680bd5401ff8edb04eb6813f86af66a52",
+      "sha256": "f5b78c85ac09c3d3226a63dfb19c3c198742743b2937101d7f704baea3b2a145",
       "reason": "Build, branding, workspace dependency or original-source layout adaptation"
+    },
+    {
+      "path": "packages/util/src/larpcode-bootstrap.ts",
+      "sha256": "ac3f9d890231b3b865831a502ff7d174c38359bf50da925444f2aca8a3edf8c0",
+      "reason": "CatHorizon 0.1.3: redact diagnostic URLs and propagate selected Tor transport failures without direct replay"
     }
   ],
   "comparison": {
@@ -4974,7 +4979,7 @@
     ]
   },
   "sourceArchive": {
-    "requiredInputFiles": 3013,
+    "requiredInputFiles": 3014,
     "missingOrExcluded": [],
     "externalRecoveredTreeRequiredForBuild": false
   },

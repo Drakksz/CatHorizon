@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "target_release": "0.1.3",
+  "review_date": "2026-12-07",
+  "review_type": "static_source_review_before_final_build",
+  "report_complete": true,
+  "root": "${PROJECT_ROOT}",
+  "conclusion": "Não identifiquei indícios de comportamento malicioso nos pontos de fonte revistos. Foram identificadas falhas de privacidade e de delimitação de operações. Esta revisão parcial não certifica ausência de malware, não aprova dependências ou binários e não valida um futuro artefato 0.1.3.",
+  "build_handoff": {
+    "recommendation": "Recomendo prosseguir com o build 0.1.3 após o diagnóstico Xingchi do agente 5, ainda pendente conforme o coordenador. Não há P1 aberto nesta auditoria delimitada após a revisão somente leitura das correções 001/002 nos hashes congelados. Isso não aprova o binário futuro ou a publicação.",
+    "original_recommendation": "Resolver o P1 de saída fora do Tor antes de congelar a CLI; integrar e revisar as correções P2 com os respectivos responsáveis.",
+    "p1_ids": ["SRC-SEC-001"],
+    "p2_ids": ["SRC-SEC-002", "SRC-SEC-003"],
+    "open_p1_ids": [],
+    "latest_source_review": {
+      "mode": "read_only_frozen_sources_and_existing_test_evidence",
+      "closed_findings": ["SRC-SEC-001", "SRC-SEC-002"],
+      "finding_003": "Correção anterior preservada integralmente neste documento: fonte cb08916193e1085e65a1b9a3e6be60a2c649d2be23bcabdc30d646c57d03972c e 16 testes/138 asserções. O coordenador agora confirmou o congelamento; o registro anterior desse finding não foi reescrito nesta atualização.",
+      "reviewer_executed_new_tests": 0,
+      "product_or_test_files_modified": [],
+      "pending_outside_this_review": "Diagnóstico Xingchi do agente 5; sem nova investigação desse subsistema por este auditor.",
+      "limit": "A recomendação usa as observações estáticas e os registros existentes descritos nos fixes. Os demais campos de auditoria e validação anteriores permanecem históricos; nenhuma certificação de ausência de malware ou execução do futuro binário 0.1.3 é inferida."
+    },
+    "source_changes_made_by_this_reviewer": [],
+    "only_authorized_output": "analysis/release-0.1.3-source-security-review.json",
+    "coordination": "Auditor auxiliar da equipe existente; nenhum agente criado ou subdelegado. Os arquivos de produto continuam sob responsabilidade dos agentes já designados.",
+    "snapshot_limit": "Há correções concorrentes. Linhas e estados descrevem os trechos lidos para esta consolidação; não constituem confirmação posterior ao congelamento."
+  },
+  "findings": [
+    {
+      "id": "SRC-SEC-001",
+      "priority": "P1",
+      "status": "closed_source_reviewed_frozen",
+      "title": "Falha no Tor permite repetir a requisição pela rota original",
+      "confidence": "high_static",
+      "runtime_reproduced_by_reviewer": false,
+      "original_observations_state": "trigger, data_flow, locations, impact, suggested_fix e verification_needed_not_executed abaixo preservam a evidência anterior à correção. O estado atual, seus hashes e os limites do fechamento constam em fix.",
+      "trigger": "Selecionar egress=tor, enviar a um host aceito pelo roteador Tor e ocorrer rejeição de torFetch, por exemplo por indisponibilidade do SOCKS local. Não é necessário um endpoint controlado por atacante.",
+      "data_flow": [
+        "resolved() converte egress=tor em forceTor=true.",
+        "O bootstrap captura o fetch anterior, aguarda torFetch dentro de try e captura também a falha de transporte.",
+        "Depois do catch, chama original(input, init), que não impõe passagem pelo Tor.",
+        "O roteador global do core repete a mesma estrutura com _originalGlobalFetch; há também fallback síncrono para directAgent no dispatcher."
+      ],
+      "locations": [
+        {
+          "path": "source/packages/util/src/larpcode-settings.ts",
+          "line_start": 322,
+          "line_end": 341,
+          "evidence": "forceTor: egress === \"tor\""
+        },
+        {
+          "path": "source/packages/util/src/larpcode-bootstrap.ts",
+          "line_start": 260,
+          "line_end": 275,
+          "evidence": "return await torFetch(input, init) fica no try; o catch é seguido por return original(input as RequestInfo | URL, init)."
+        },
+        {
+          "path": "source/packages/core/src/larpcode-socks-dispatcher.ts",
+          "line_start": 353,
+          "line_end": 370,
+          "evidence": "return (await torFetch(input, init)) fica no try; após o catch ocorre return _originalGlobalFetch!(input as Parameters<typeof globalThis.fetch>[0], init)."
+        },
+        {
+          "path": "source/packages/core/src/larpcode-socks-dispatcher.ts",
+          "line_start": 225,
+          "line_end": 228,
+          "evidence": "Exceções síncronas em dispatch também chegam a return directAgent.dispatch(opts, handler)."
+        }
+      ],
+      "impact": "A seleção Tor deixa de garantir que o pedido passe pelo Tor. Sem outro proxy ou túnel independente, o destino pode observar a saída direta; com proxy herdado, observa essa outra saída. Também pode haver repetição do pedido após uma falha de transporte. O IP efetivamente exposto não foi medido.",
+      "severity_basis": "P1 por violação silenciosa da escolha explícita de privacidade, verificável no fluxo de controle. Não é evidência de exfiltração deliberada nem de quebra de TLS.",
+      "expected_behavior_not_flagged": "Hosts fora da lista Tor podem continuar na conexão normal; WARP, provedores privados e integrações explícitas não devem ser forçados a usar Tor por esta correção.",
+      "suggested_fix": "Separar extração da URL de envio. Para um destino selecionado para Tor, propagar a falha de torFetch e não chamar o transporte original ou direto. Preservar o comportamento normal dos destinos fora da lista. Aplicar a mesma regra às duas camadas e ao fallback síncrono do dispatcher.",
+      "owner": "Coordenador e agente responsável pelos dois arquivos; este auditor não os alterou.",
+      "verification_needed_not_executed": "Após a correção, o responsável deve comprovar que falha no SOCKS rejeita o pedido sem chamada ao transporte direto, e que destinos fora da lista conservam sua rota.",
+      "fix": {
+        "review_mode": "Leitura direcionada das três fontes congeladas e dos registros já produzidos; nenhuma nova execução de teste, aplicativo, build ou scanner.",
+        "observations": [
+          "No bootstrap, o try/catch do pedido cobre somente a extração e análise da URL. return torFetch(input, init) fica depois desse catch; sua rejeição não alcança o ramo original. O retorno original permanece para URL inválida ou host fora da lista.",
+          "O roteador global do core usa a mesma separação: falha do transporte Tor propaga ao chamador, sem executar _originalGlobalFetch como recuperação.",
+          "RouterDispatcher escolhe uma vez torAgent ou directAgent e retorna target.dispatch sem o catch que repetia o pedido no directAgent. Exceções síncronas de Tor/handler não têm essa repetição direta.",
+          "Os seletores de hostname continuam restritos à lista existente do core e a opencode.ai/subdomínios no bootstrap; a correção não passa a enviar hosts privados ou WARP indiscriminadamente ao Tor.",
+          "O wrapper curl ainda pode chamar nativeFetch no seu catch. Esse nome não prova saída direta: o fluxo de inicialização lido instala o bootstrap Tor antes do wrapper curl, que captura o fetch então vigente. O fechamento não afirma que todos os ramos possíveis de curl ou mudanças futuras de configuração garantem Tor."
+        ],
+        "fixed_locations": [
+          {"path": "source/packages/util/src/larpcode-bootstrap.ts", "line_start": 265, "line_end": 278, "purpose": "Separação entre análise da URL e envio Tor; erro Tor não cai no transporte original."},
+          {"path": "source/packages/core/src/larpcode-socks-dispatcher.ts", "line_start": 159, "line_end": 225, "purpose": "Seleção do dispatcher e envio único sem recuperação direta após falha síncrona."},
+          {"path": "source/packages/core/src/larpcode-socks-dispatcher.ts", "line_start": 350, "line_end": 369, "purpose": "Rejeição assíncrona de torFetch propagada pelo roteador global."},
+          {"path": "source/packages/util/src/larpcode-bootstrap.ts", "line_start": 304, "line_end": 310, "purpose": "Ordem observada: instalação do wrapper curl depois do wrapper Tor."},
+          {"path": "source/packages/util/src/larpcode-impersonate-fetch.ts", "line_start": 3397, "line_end": 3406, "purpose": "nativeFetch captura o fetch vigente na instalação; não é necessariamente o transporte direto."}
+        ],
+        "files_verified_against_freeze": [
+          {"path": "source/packages/util/src/larpcode-bootstrap.ts", "bytes": 13410, "sha256": "ac3f9d890231b3b865831a502ff7d174c38359bf50da925444f2aca8a3edf8c0"},
+          {"path": "source/packages/core/src/larpcode-socks-dispatcher.ts", "bytes": 17279, "sha256": "3f6cb985c91134f33f8b05d893c77012a0f607f7bd6343bea41e05d3624dc8ec"}
+        ],
+        "existing_test_evidence_read": {
+          "path": "analysis/release-0.1.3-transport-source-tests.json",
+          "execution_owner": "Coordenador; este auditor leu o resultado, não reexecutou a suíte.",
+          "check": "tor_fail_closed",
+          "success": true,
+          "cases": 34,
+          "vulnerable_fallback_mutations_detected": 3,
+          "async_tor_failures_preserve_error_and_direct_calls_zero": true,
+          "sync_tor_and_handler_failures_not_replayed": true,
+          "non_tor_private_and_warp_routes_preserved": true,
+          "stream_bytes_intact": true,
+          "network_requests": 0,
+          "real_child_processes_started": 0,
+          "profile_access": false,
+          "fixture_sha256": "13a56ec8b391f55c1f7a59ea12ca83e5d58506e168813522d48510dfc3b998e4",
+          "source_binding": "Os hashes de bootstrap e socks do registro conferem com os arquivos congelados lidos."
+        },
+        "closure_basis": "Fechado para os três caminhos de repetição identificados no finding: bootstrap, roteador global e catch síncrono do dispatcher. A leitura confirma a remoção desses caminhos e a evidência existente registra as regressões pertinentes.",
+        "limit": "Revisão de fonte e resultados de fixtures existentes; não medição do IP de saída, execução real de SOCKS/Tor, auditoria de todos os transportes ou validação de artefato compilado. Não constitui certificação de ausência de malware."
+      }
+    },
+    {
+      "id": "SRC-SEC-002",
+      "priority": "P2",
+      "status": "closed_source_reviewed_frozen",
+      "title": "Diagnósticos ainda persistem cabeçalhos sensíveis e trechos de respostas",
+      "confidence": "high_static",
+      "runtime_reproduced_by_reviewer": false,
+      "original_observations_state": "Os campos owner, trigger, locations, impact, partial_source_fixes_observed, remaining_boundary e suggested_fix preservam o estado anterior à correção completa, incluindo o antigo pendingfix. O fechamento atual está documentado em fix.",
+      "owner": "Agente UI já designado pelo coordenador; correção em curso.",
+      "trigger": "Uma chamada percorre curl-impersonate. Nas URLs /inference/, o diagnóstico inclui cabeçalhos; respostas pequenas ou de inferência/chat têm amostragem de conteúdo.",
+      "locations": [
+        {
+          "path": "source/packages/util/src/larpcode-impersonate-fetch.ts",
+          "line_start": 63,
+          "line_end": 74,
+          "evidence": "diag grava por appendFileSync em <XDG_DATA_HOME>/opencode/log/larpcode-diag.log, sem exigência de depuração neste trecho."
+        },
+        {
+          "path": "source/packages/util/src/larpcode-impersonate-fetch.ts",
+          "line_start": 2934,
+          "line_end": 2951,
+          "evidence": "Cookie/set-cookie incluem v.slice(0, 80); demais cabeçalhos incluem v.slice(0, 200). Authorization só substitui Bearer parcialmente; um valor Basic não é removido por essa expressão. req-headers persiste esses valores quando isInferenceReq é verdadeiro."
+        },
+        {
+          "path": "source/packages/util/src/larpcode-impersonate-fetch.ts",
+          "line_start": 3363,
+          "line_end": 3377,
+          "evidence": "shouldSample aceita respostas <=16 KiB ou URLs de inferência/chat. HEAD usa até 2000 caracteres e TAIL até 1000, sem redação do conteúdo."
+        }
+      ],
+      "impact": "Cookies, outros segredos de cabeçalho e conteúdo devolvido pelo modelo podem ficar em texto no log local. Sua coleta ou compartilhamento posterior pode divulgar dados. Nenhum log privado foi aberto para procurar valores reais e nenhum envio remoto desse log foi demonstrado.",
+      "partial_source_fixes_observed": [
+        {
+          "path": "source/packages/util/src/larpcode-bootstrap.ts",
+          "line_start": 51,
+          "line_end": 57,
+          "call_line": 223,
+          "state": "source_mitigation_observed_not_tested",
+          "observation": "diagnosticOrigin reconstrói protocol//host; o log do proxy usa esse helper, omitindo userinfo, caminho e query."
+        },
+        {
+          "path": "source/packages/core/src/larpcode-socks-dispatcher.ts",
+          "line_start": 175,
+          "line_end": 222,
+          "state": "source_mitigation_observed_not_tested",
+          "observation": "O dispatcher registra origem e metadados selecionados; o trecho lido não captura nem registra o corpo da resposta como antes."
+        }
+      ],
+      "remaining_boundary": "A revisão das duas correções acima não resolve os emissores independentes em larpcode-impersonate-fetch.ts. Esses trechos foram relidos e ainda continham o comportamento descrito.",
+      "expected_behavior_not_flagged": "Diagnósticos de estado, status HTTP e rota são legítimos; a falha é persistir segredos e conteúdo. A correção não exige remover WARP/Tor, provedores, JB ou o transporte curl.",
+      "suggested_fix": "Remover valores de autenticação/cookies e conteúdo de corpos dos diagnósticos. Usar metadados permitidos e URL sem userinfo/query, incluindo os emissores do transporte curl. Manter pendingfix até observar a correção desses emissores.",
+      "fix": {
+        "review_mode": "Leitura das três fontes congeladas e das evidências existentes do coordenador/agente nativo; sem novos testes ou alteração de fonte/teste.",
+        "observations": [
+          "Bootstrap e socks usam diagnosticOrigin para reconstruir protocol//host; userinfo, caminho, query e fragmento não compõem a origem registrada. Os erros revistos usam mensagens fixas, sem interpolar o erro original.",
+          "O dispatcher socks conserva metadados de resposta selecionados, sem instalar captura de onResponseData ou persistir excerpt do corpo. O handler de dados permanece fora desse wrapper de diagnóstico.",
+          "No curl, diag aceita identificadores de evento literais e monta uma nova entrada com campos permitidos. Números exigem inteiros seguros; método e perfil usam listas permitidas; URLs/proxies são reduzidos à origem em protocolos aceitos. Não há campo para valores de cabeçalho, corpo ou texto de exceção.",
+          "Os callbacks de diagnóstico dos helpers são mapeados a eventos fixos routing.slot/egress/account/retry; suas mensagens livres não são repassadas ao logger curl.",
+          "O loop de cabeçalhos mantém args.push(-H, k:v) para o transporte e registra somente a contagem enviada. Os antigos sentHeaders, cookies parciais e dumps de req-headers não são encaminhados ao novo diag.",
+          "O final do stream registra status, origem e contagem de bytes; a emissão HEAD/TAIL de body-sample foi removida. As amostras em memória continuam no detector de conclusão SSE e não são entregues ao logger.",
+          "URL, headers, body, sinal, resposta e erros continuam utilizados pelo transporte. Remover o conteúdo do diagnóstico não exige retirar autenticação, streaming, recuperação ou provedores privados."
+        ],
+        "fixed_locations": [
+          {"path": "source/packages/util/src/larpcode-bootstrap.ts", "line_start": 51, "line_end": 57, "call_lines": [175, 223], "purpose": "Origem sanitizada nos diagnósticos do destino e proxy."},
+          {"path": "source/packages/core/src/larpcode-socks-dispatcher.ts", "line_start": 28, "line_end": 35, "call_lines": [175, 304, 316], "purpose": "Origem sanitizada sem userinfo/caminho/query."},
+          {"path": "source/packages/core/src/larpcode-socks-dispatcher.ts", "line_start": 174, "line_end": 221, "purpose": "Diagnóstico de metadados de resposta sem captura ou excerpt de corpo."},
+          {"path": "source/packages/util/src/larpcode-impersonate-fetch.ts", "line_start": 53, "line_end": 56, "purpose": "Callbacks livres dos helpers convertidos em identificadores fixos."},
+          {"path": "source/packages/util/src/larpcode-impersonate-fetch.ts", "line_start": 68, "line_end": 120, "purpose": "Logger estruturado com campos, valores e origens permitidos."},
+          {"path": "source/packages/util/src/larpcode-impersonate-fetch.ts", "line_start": 2964, "line_end": 2979, "purpose": "Cabeçalhos preservados no transporte; só a contagem entra no diagnóstico."},
+          {"path": "source/packages/util/src/larpcode-impersonate-fetch.ts", "line_start": 3319, "line_end": 3365, "purpose": "Erros e detector SSE preservados; diagnóstico sem stderr, exceção ou body-sample."}
+        ],
+        "files_verified_against_freeze": [
+          {"path": "source/packages/util/src/larpcode-bootstrap.ts", "bytes": 13410, "sha256": "ac3f9d890231b3b865831a502ff7d174c38359bf50da925444f2aca8a3edf8c0"},
+          {"path": "source/packages/core/src/larpcode-socks-dispatcher.ts", "bytes": 17279, "sha256": "3f6cb985c91134f33f8b05d893c77012a0f607f7bd6343bea41e05d3624dc8ec"},
+          {"path": "source/packages/util/src/larpcode-impersonate-fetch.ts", "bytes": 144275, "sha256": "464770c1c0ca817c21117c24100abeafc5d9a93ec9fc95e7c758fd1e16c8e658"}
+        ],
+        "existing_test_evidence_read": [
+          {
+            "path": "analysis/release-0.1.3-transport-source-tests.json",
+            "execution_owner": "Coordenador; resultados lidos sem reexecução por este auditor.",
+            "check": "transport_logs",
+            "success": true,
+            "cases": 35,
+            "sentinel_values": 8,
+            "response_bytes_unchanged": true,
+            "streaming_handler_identity_preserved": true,
+            "response_body_captures": 0,
+            "url_headers_body_signal_forwarded_intact": true,
+            "private_loopback_route_preserved": true,
+            "network_requests": 0,
+            "real_profile_access": false,
+            "filesystem_writes": 0,
+            "child_processes_started": 0,
+            "fixture_sha256": "221098de3f95c1478a059451ee9c64498a0944359e43506774b1877bb75f2db6",
+            "source_binding": "O registro associa hashes de bootstrap/socks; não inclui o hash do curl. A evidência específica do curl consta separadamente abaixo."
+          },
+          {
+            "root": "%LOCALAPPDATA%/Temp/opencode/src-sec-002-r0yozryi",
+            "paths_read": ["final/test-result.json", "final/test.log", "final/guard-audit.json", "review/static-review.log", "review/guard-audit.json", "review.ts"],
+            "execution_owner": "Agente nativo, conforme o coordenador. Este auditor leu os artefatos existentes; não os executou.",
+            "runtime": "Bun 1.4.4 (38afee6c8)",
+            "exit_code": 0,
+            "passed": 9,
+            "failed": 0,
+            "assertions": 203,
+            "duration_ms": 116,
+            "source_bytes": 144275,
+            "source_sha256_before_and_after": "464770c1c0ca817c21117c24100abeafc5d9a93ec9fc95e7c758fd1e16c8e658",
+            "fake_curl_calls": 8,
+            "fake_native_calls": 5,
+            "log_entries": 28,
+            "log_sentinel_found": false,
+            "external_attempts": 0,
+            "credential_environment_inherited": false,
+            "application_guards_installed": 39,
+            "coverage_recorded": [
+              "Basic, Bearer e Digest seguem no transporte e ficam fora do diagnóstico.",
+              "SSE incremental e conclusão após saída curl não zero.",
+              "429 preserva resposta/cookies sem persistir corpo do erro.",
+              "Rotas nativas e não alvo preservam pedido, resposta e contagem de chamadas.",
+              "Desafio Cloudflare preserva recuperação nativo/curl e SSE.",
+              "stderr e erro de spawn não entram no log; entradas persistidas usam metadados permitidos."
+            ],
+            "static_review_record": {
+              "typescript_parse_diagnostics": 0,
+              "diagnostic_calls": 70,
+              "diagnostic_events_are_literals": true,
+              "all_transport_ast_unchanged_after_excluding_only_diagnostics": true,
+              "transport_normalized_sha256": "236b5a874f993a31ca575d6d682c84f783d1ca74280e0a6e0036d17ceff2e71e",
+              "interpretation": "Resultado do comparador AST existente, após as exclusões/normalizações definidas em review.ts. O script foi lido, não reexecutado. Não é prova formal de equivalência de todo o programa."
+            },
+            "guard_limit": "Intercepção no nível da aplicação, não rastreamento de rede do sistema operacional; números não demonstram chamadas reais aos provedores."
+          }
+        ],
+        "other_existing_evidence": {
+          "path": "analysis/release-0.1.3-transport-source-tests.json",
+          "check": "launcher_egress",
+          "success": true,
+          "cases": 22,
+          "use": "Registro existente do coordenador lido como contexto. Não é teste do logger curl nem foi reexecutado pelo auditor; fontes nativas não foram ampliadas nesta revisão."
+        },
+        "closure_basis": "Fechado nos emissores apontados, com sanitização de origem, remoção de valores de cabeçalhos e excerpts e evidências existentes vinculadas aos hashes das três fontes congeladas.",
+        "limit": "O log continua contendo origem/host e metadados permitidos. A correção não apaga logs antigos nem prova que nenhum outro subsistema possa registrar conteúdo. Não foram abertos logs privados, executados novos testes ou validados binários; não há certificação de ausência de malware. Evidências em TEMP continuam externas ao pacote final."
+      }
+    },
+    {
+      "id": "SRC-SEC-003",
+      "priority": "P2",
+      "status": "fixed_source_tested_pending_coordinator_freeze",
+      "title": "Remoção de skill aceita filePath fora do inventário e anuncia sucesso incondicional",
+      "confidence": "high_static",
+      "runtime_reproduced_by_reviewer": false,
+      "trigger": "Cliente autenticado envia um filePath existente ao endpoint de remoção de skill. O caminho não precisa corresponder a uma skill listada.",
+      "locations_state": "As locations abaixo preservam a evidência anterior à correção; os locais atuais estão em fixed_locations. O aplicativo não foi executado para reproduzir o código antigo.",
+      "locations": [
+        {
+          "path": "source/packages/server/src/handlers/gambiarra-marketplace.ts",
+          "line_start": 1071,
+          "line_end": 1088,
+          "evidence": "POST /_larpcode/extensions/skill/remove aceita filePath do JSON e o entrega a GambiarraExtensions.removeSkill."
+        },
+        {
+          "path": "source/packages/core/src/gambiarra-extensions.ts",
+          "line_start": 808,
+          "line_end": 825,
+          "evidence": "Para spec.filePath existente, statSync é seguido por rmSync recursivo de qualquer diretório; SKILL.md provoca exclusão recursiva do pai; outro arquivo é removido diretamente. Não há conferência contra o inventário nesse ramo."
+        },
+        {
+          "path": "source/packages/core/src/gambiarra-extensions.ts",
+          "line_start": 896,
+          "line_end": 897,
+          "evidence": "return removed || true sempre retorna true, inclusive quando nenhuma exclusão teve êxito."
+        }
+      ],
+      "impact": "Um pedido de remoção malformado ou um cliente autenticado comprometido pode apagar dados acessíveis ao processo fora da skill selecionada. O retorno oculta falhas. Não foi demonstrado acesso anônimo ou elevação de privilégio; a API já opera com a autoridade do usuário.",
+      "expected_behavior_not_flagged": "Excluir uma skill selecionada e seus próprios arquivos é esperado. As raízes de compatibilidade .claude/skills e .agents/skills não são, por si, maliciosas; devem continuar suportadas com identidade e limites conferidos.",
+      "suggested_fix": "Resolver a identidade e o caminho pelo inventário de skills suportado, conferir caminho real e limites da entrada, recusar destinos arbitrários e links que escapem desse limite e devolver o resultado real da operação. Não remover suporte a skills externas válidas.",
+      "fix": {
+        "owner_authorization": "Coordenador atribuiu gambiarra-extensions.ts e teste focado; nenhum subagente, build, UI, rede ou perfil real foi usado.",
+        "summary": "removeSkill agora seleciona exatamente uma entrada de listSkills, confere todos os identificadores recebidos e exige que filePath, se presente, corresponda ao arquivo ou ao diretório da entrada. A exclusão usa somente o alvo obtido do inventário, com limites lexicais e realpath.native, recusa de links/junctions nos ancestrais e descendentes e reconferência imediatamente antes de rmSync. Retorna false na recusa/falha e true somente após remoção sem erro; tombstone só é gravada após êxito.",
+        "compatibility": "listSkills inclui .claude/skills, .agents/skills e o layout de cache com um nível adicional, preservando remoção de entradas externas legítimas. A operação seleciona uma entrada; não apaga outras cópias por coincidência de nome. O formato da API e o handler não mudaram.",
+        "fixed_locations": [
+          {"path": "source/packages/core/src/gambiarra-extensions.ts", "line_start": 312, "line_end": 332, "purpose": "Raízes de inventário incluindo compatibilidade externa."},
+          {"path": "source/packages/core/src/gambiarra-extensions.ts", "line_start": 707, "line_end": 756, "purpose": "Limites, realpath nativo e recusa de links/junctions."},
+          {"path": "source/packages/core/src/gambiarra-extensions.ts", "line_start": 758, "line_end": 794, "purpose": "Inventário canônico de skills elegíveis."},
+          {"path": "source/packages/core/src/gambiarra-extensions.ts", "line_start": 836, "line_end": 875, "purpose": "Seleção única por identidade/caminho, reconferência e resultado booleano real."}
+        ],
+        "files": [
+          {"path": "source/packages/core/src/gambiarra-extensions.ts", "bytes": 30979, "sha256": "cb08916193e1085e65a1b9a3e6be60a2c649d2be23bcabdc30d646c57d03972c"},
+          {"path": "source/packages/core/test/gambiarra-extensions-removal.test.ts", "bytes": 12854, "sha256": "5cbb38fb68e8da95c8e289b16372056f1f0e2fa69f324cf7d90321812ba1f962"}
+        ],
+        "validation": {
+          "executed_by_this_reviewer": true,
+          "runtime": "Bun 1.4.4 (38afee6c8), Windows",
+          "working_directory": "source/packages/core",
+          "command_powershell": "& \"$env:LOCALAPPDATA\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe\" --no-env-file test ./test/gambiarra-extensions-removal.test.ts --timeout 10000",
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0,
+          "assertions": 138,
+          "duration_ms": 816,
+          "fixture_root_pattern": "%LOCALAPPDATA%/Temp/opencode/cathorizon-skill-removal-*/case-*",
+          "coverage": [
+            "Remoção normal da skill e de arquivos próprios, repetição retorna false e dados alheios preservados.",
+            "Markdown avulso e SKILL.md na raiz não provocam exclusão da raiz.",
+            "Skills externas regulares em .claude/skills e .agents/skills continuam listadas e removíveis.",
+            "Skill de cache aninhada remove somente o diretório folha.",
+            "Falha EACCES injetada retorna false, conserva a entrada e não grava tombstone; remoção posterior funciona.",
+            "Identidade ausente/desconhecida, identidade incompatível com caminho, nomes ambíguos, arquivo/diretório alheio, raiz/pai e caminho com prefixo semelhante são recusados.",
+            "Outra cópia em raiz de compatibilidade não é apagada pela seleção de uma entrada.",
+            "Quatro cenários criam junctions reais do Windows em TEMP: entrada, raiz, ancestral e descendente; todos recusados com alvos preservados.",
+            "Variações de caixa e barras do caminho Windows identificam a mesma entrada."
+          ],
+          "network_fetch_calls": 0,
+          "out_of_fixture_write_attempts": 0,
+          "fixture_cleanup": "Árvore TEMP criada pela suíte removida ao final; nenhum conteúdo real de skill ou perfil foi apagado.",
+          "limits": "Testes executam apenas o módulo com filesystem de fixtures. Não exercitam HTTP/UI nem comprovam o futuro binário. Não foi demonstrada eliminação de toda corrida de troca concorrente de filesystem; há reconferência imediatamente antes da remoção, sem operação atômica por handle."
+        },
+        "freeze": "Fonte e teste deste finding congelados após estes resultados. Aguarda congelamento e integração pelo coordenador; não é aprovação final dos outros achados ou da release. Os demais campos do relatório permanecem como snapshot da auditoria anterior."
+      }
+    }
+  ],
+  "scope": {
+    "coverage": "Leitura estática direcionada dos pontos abaixo; buscas em diretórios não significam revisão integral de cada arquivo ou dependência.",
+    "inspected_groups": [
+      {
+        "area": "Bootstrap e transporte",
+        "mode": "Leitura de trechos e funções; rastreamento de chamadas e buscas estáticas.",
+        "paths": [
+          "source/packages/cli/src/index.ts",
+          "source/packages/util/src/larpcode-bootstrap.ts",
+          "source/packages/util/src/larpcode-impersonate-fetch.ts",
+          "source/packages/util/src/larpcode-account-renewal.ts",
+          "source/packages/util/src/larpcode-settings.ts",
+          "source/packages/util/src/larpcode-dependencies.ts",
+          "source/packages/util/src/larpcode-warp.ts",
+          "source/packages/util/src/larpcode-egress.ts",
+          "source/packages/core/src/larpcode-bootstrap.ts",
+          "source/packages/core/src/larpcode-egress.ts",
+          "source/packages/core/src/larpcode-tor.ts",
+          "source/packages/core/src/larpcode-socks-dispatcher.ts"
+        ]
+      },
+      {
+        "area": "HTTP, autenticação e extensões",
+        "mode": "Leitura dos controles de autenticação/roteamento e de trechos dos handlers; gateway e provedores também localizados por buscas. Sem cobertura integral de todos os endpoints.",
+        "paths": [
+          "source/packages/server/src/routes.ts",
+          "source/packages/server/src/process.ts",
+          "source/packages/server/src/auth.ts",
+          "source/packages/server/src/middleware/authorization.ts",
+          "source/packages/server/src/request-site.ts",
+          "source/packages/server/src/cors.ts",
+          "source/packages/server/src/handlers/larpcode-reset.ts",
+          "source/packages/server/src/handlers/larpcode-settings.ts",
+          "source/packages/server/src/handlers/gambiarra-marketplace.ts",
+          "source/packages/server/src/gambiarra-local-gateway.ts",
+          "source/packages/server/src/larpcode-agent-export.ts",
+          "source/packages/server/src/larpcode-discord-rpc.ts",
+          "source/packages/core/src/gambiarra-extensions.ts",
+          "source/packages/core/src/gambiarra-image.ts",
+          "source/packages/core/src/gambiarra-stt.ts",
+          "source/packages/core/src/plugin/provider/larpcode-keyless.ts",
+          "source/packages/core/src/plugin.ts",
+          "source/packages/core/src/plugin/sdk.ts",
+          "source/packages/core/src/plugin/instance.ts",
+          "source/packages/cli/src/services/updater.ts"
+        ]
+      },
+      {
+        "area": "Host, instalador e console",
+        "mode": "Leitura de trechos de criação de processos, rede, scripts e limites IPC. Alterações nativas posteriores foram comunicadas pelo coordenador e não foram revalidadas integralmente por este auditor.",
+        "paths": [
+          "native/desktop/src/desktop.rs",
+          "native/desktop/src/network.rs",
+          "native/desktop/src/sidecar.rs",
+          "native/desktop/src/platform.rs",
+          "native/desktop/src/ipc.rs",
+          "native/desktop/src/bridge.js",
+          "native/installer/src/windows/mod.rs",
+          "native/installer/src/windows/network.ps1",
+          "native/installer/src/windows/launch.ps1",
+          "tools/package_release.py"
+        ]
+      },
+      {
+        "area": "Scripts e isolamento da interface embarcada",
+        "mode": "Buscas em JS/HTML embarcados e leitura de entrypoint, CSP, bridge, frames e receptor de mensagens; não revisão semântica integral dos bundles.",
+        "paths": [
+          "source/packages/v5-web/assets/index.html",
+          "source/packages/v5-web/assets/_assets/index-DQ8o4doe.js",
+          "source/packages/v5-web/assets/_assets/web-9Hb5TzXy.js",
+          "source/packages/v5-web/assets/_assets/browser-BjCcNpTw.js",
+          "source/packages/v5-web/assets/_assets/host-apis-k2WfHA0x.js",
+          "source/packages/v5-web/assets/_assets/language-B_v-O6-g.js",
+          "source/packages/cli/src/services/web-ui.ts",
+          "source/packages/server/src/content-headers.ts",
+          "source/packages/server/src/handlers/artifact.ts"
+        ]
+      },
+      {
+        "area": "Procedência e delimitação histórica",
+        "mode": "Metadados e comparação anterior de entradas textuais selecionadas do ZIP de fontes 0.1.2, sem executar ou calcular hash de binários. Igualdade de fontes não demonstra ausência de malware.",
+        "paths": [
+          "source/packages/v5-recovery/README.md",
+          "source/packages/v5-recovery/integration.json",
+          "analysis/release-0.1.2-build.json",
+          "analysis/release-0.1.2-provenance.json",
+          "dist/release-0.1.2/CatHorizon-Source.zip",
+          "source/package.json"
+        ],
+        "limit": "Os trechos de transporte, extensões e UI selecionados tinham correspondência no ZIP histórico; arquivos nativos já divergiam durante a auditoria. Atribuição histórica não valida o build 0.1.3. Lockfiles e dependências transitivas não receberam auditoria integral."
+      }
+    ],
+    "pattern_search_roots": [
+      "source/packages/core/src",
+      "source/packages/util/src",
+      "source/packages/server/src",
+      "source/packages/v5-web/assets",
+      "native/installer/src",
+      "native/desktop/src"
+    ],
+    "patterns_checked": [
+      "Acesso a env e caminhos conhecidos de credenciais/browser, seguido de busca por destinos de exfiltração.",
+      "Webhooks, endpoints inesperados, execução ofuscada e download seguido de execução.",
+      "Run/RunOnce, tarefas agendadas, serviços e pasta Startup, distinguindo strings de gramáticas de comandos efetivamente executados.",
+      "Carga de scripts/módulos externos, mensagens entre contextos, autorização HTTP e capacidade IPC."
+    ],
+    "out_of_scope": [
+      "Certificação de todo o código, dos binários embarcados ou de dependências transitivas.",
+      "Inspeção de segredos, bancos privados, logs privados ou conteúdo de perfis instalados.",
+      "Execução do aplicativo, testes, scanner, build, download, fetch ou cálculo de hash de binários por este auditor.",
+      "Análise do texto de JB como suposto código malicioso e expansão para outras árvores ou páginas."
+    ]
+  },
+  "network_inventory": {
+    "meaning": "Destinos encontrados nos pontos revistos e seus usos de código/contrato. Nenhum endpoint foi chamado por este auditor. A lista não é um inventário completo de toda a árvore.",
+    "entries": [
+      {
+        "destinations": ["https://opencode.ai", "https://*.opencode.ai"],
+        "purpose": "Inferência/conta OpenCode e transporte dos provedores predefinidos; os wrappers selecionam hosts dessa família.",
+        "assessment": "Integração esperada; falha de rota registrada em SRC-SEC-001."
+      },
+      {
+        "destinations": ["https://net.beaverai.org/v1/models", "https://net.beaverai.org/v1/chat/completions", "https://text.pollinations.ai/openai"],
+        "purpose": "Catálogo e inferência gratuita, incluindo recuperação de chamadas elegíveis quando freeFallback está habilitado.",
+        "assessment": "Reenvio de contexto entre esses serviços pertence ao recurso de fallback esperado; não foi identificado envio paralelo oculto para um coletor alheio. Isso não avalia retenção de dados pelos serviços."
+      },
+      {
+        "destinations": ["https://oai.endpoints.kepler.ai.cloud.ovh.net/v1", "https://api.kilo.ai/api/gateway", "https://api.vireonix.ai/v1", "https://api.jarvisclaw.ai/v1", "https://api.apisfreellm.com/v1", "https://miklium.vercel.app/api"],
+        "purpose": "Provedores keyless e destinos de recuperação predefinidos; miklium também usa /api/responses.",
+        "assessment": "Destinos esperados do grupo original. O roteamento por providerID e o roteamento Tor por hostname são controles diferentes."
+      },
+      {
+        "destinations": ["https://api.deepseek.com/chat/completions", "LARPCODE_FREE_FALLBACK_URL"],
+        "purpose": "Fallback configurável; DeepSeek usa chave configurada em env ou credencial local do próprio provedor.",
+        "assessment": "Não foi demonstrada coleta de todo o env para envio. O fallback pode usar uma chave configurada e transmitir contexto ao provedor; disponibilidade, cobrança e consentimento/configuração devem continuar explícitos no produto. Nenhum valor real de chave foi lido."
+      },
+      {
+        "destinations": ["https://downloads.cloudflareclient.com/v1/download/windows/ga"],
+        "purpose": "Obter MSI oficial WARP no fluxo de instalação selecionado.",
+        "assessment": "O código inspecionado restringe URLs HTTPS/redirecionamentos oficiais e verifica Authenticode/publicador Cloudflare antes da execução com UAC. Nenhum MSI foi baixado ou executado pelo auditor."
+      },
+      {
+        "destinations": ["https://api64.ipify.org", "https://api.ipify.org", "https://1.1.1.1/cdn-cgi/trace", "https://www.cloudflare.com/cdn-cgi/trace"],
+        "purpose": "Medir saída/IP e conectividade WARP/Tor.",
+        "assessment": "Diagnóstico de rede esperado; os provedores dessas sondas observam o IP de saída. Não foi identificado envio de prompt ou arquivos nessas sondas."
+      },
+      {
+        "destinations": ["https://gambiarraapi.cloud/api/v1", "https://gambiarraapi.cloud", "https://www.google.com/s2/favicons"],
+        "purpose": "Marketplace/JB, navegação e ícones de sites do catálogo. A API usa sua chave própria quando o fluxo a exige; favicons recebem o domínio do site.",
+        "assessment": "Integrações esperadas; não remover Marketplace ou JB como correção de segurança. A revisão não auditou todas as respostas remotas."
+      },
+      {
+        "destinations": ["https://image.pollinations.ai/prompt", "https://freeapi.pro/api/tti", "https://veida.ai", "https://www.kavel.ai", "URLs retornadas/configuradas por provedores de imagem"],
+        "purpose": "Geração de imagem e obtenção do resultado no recurso explicitamente acionado.",
+        "assessment": "Finalidade esperada; não houve validação dinâmica nem revisão completa de SSRF/redirecionamentos de todas as URLs de resultado."
+      },
+      {
+        "destinations": ["Discord IPC local", "https://cdn.discordapp.com", "https://discord.gg/gambiarra"],
+        "purpose": "Rich Presence configurável, imagem e links públicos. A presença pode divulgar o título da sessão no Discord.",
+        "assessment": "Comportamento funcional visível/configurável, distinguido de webhook de exfiltração. Não foi identificado webhook para credenciais nos pontos revistos."
+      },
+      {
+        "destinations": ["https://github.com/Tazmyan/LarpCode/releases/latest", "https://github.com/Tazmyan/LarpCode/releases/download/v<version>/cli.json"],
+        "purpose": "Referências herdadas do atualizador CLI; o código possui ramo desktopDistribution que recusa/pula atualização por esses canais.",
+        "assessment": "Nenhuma atualização foi executada. Constantes finais do build 0.1.3 e todos os ramos de distribuição não foram verificados; não atribuir alcance ao desktop apenas pela presença da URL."
+      },
+      {
+        "destinations": ["http://127.0.0.1:<porta-do-sidecar>", "http://127.0.0.1:4199/v1", "http://127.0.0.1:8787/health", "http://127.0.0.1:40000", "127.0.0.1:9150", "127.0.0.1:9151", "http://127.0.0.1:<porta-do-whisper>"],
+        "purpose": "Sidecar, gateway próprio, health do proxy privado configurado, proxy WARP, SOCKS/control Tor e transcrição Whisper local.",
+        "assessment": "Listeners/serviços locais esperados. Gateway exige sua própria Bearer key, com health público como contrato; o sidecar usa senha aleatória por processo; Tor usa cookie de controle. Esta auditoria não abriu portas nem exerceu esses contratos."
+      },
+      {
+        "destinations": ["Provedores e MCPs configurados pelo usuário"],
+        "purpose": "Inferência e ferramentas autorizadas no produto.",
+        "assessment": "Endereços privados e credenciais não foram renderizados. Ter capacidade de rede ou execução de comandos não prova comportamento malicioso."
+      }
+    ]
+  },
+  "expected_startup_and_permissions": [
+    {
+      "component": "Host e sidecar",
+      "observation": "O host prepara a rede e inicia o motor serve em 127.0.0.1 com senha aleatória e ambiente de perfil próprio. CREATE_NO_WINDOW oculta o console; não equivale a ocultar uma tarefa persistente maliciosa.",
+      "paths": ["native/desktop/src/sidecar.rs", "native/desktop/src/network.rs", "native/desktop/src/desktop.rs"]
+    },
+    {
+      "component": "Atalhos e CLI",
+      "observation": "Atalhos gráficos com wscript do Windows, VBS local e PowerShell sem janela foram informados como corrigidos pelo coordenador. A CLI continua sendo um fluxo de console explícito. EncodedCommand observado no instalador codifica scripts locais legíveis; não foi identificado payload remoto ofuscado nesse fluxo.",
+      "validation": "Inspeção de fonte parcial e estado comunicado; sem reexecução do atalho por este auditor."
+    },
+    {
+      "component": "WARP e proxy configurado",
+      "observation": "Instalação/serviço Cloudflare, conexão e GUI WARP são recursos solicitados, sujeitos a configuração e UAC. O proxy usa launcher do diretório explicitamente configurado; não é uma tarefa arbitrária baixada no startup.",
+      "reported_corrections": ["Espera apenas do launcher, sem esperar a árvore persistente de descendentes", "Reconhecimento de Connected sem prefixo"],
+      "validation": "Correções e testes pertencem ao coordenador/agente nativo; não foram reexecutados por este auditor."
+    },
+    {
+      "component": "Tor",
+      "observation": "Tor local, SOCKS 9150/control 9151 e rotação de circuito são esperados quando selecionados. O código de core pode iniciar Tor detached e reaproveitar uma instância por sonda da porta; isso não configura, por si, autorun do Windows.",
+      "limit": "Esta revisão não certifica a identidade de todo processo preexistente nem a correção integral do reaproveitamento; o problema concreto de saída está em SRC-SEC-001."
+    },
+    {
+      "component": "Ferramentas, extensões e importação",
+      "observation": "Shell, MCPs e plugins configurados podem executar código com a autoridade do usuário. Importação de contas/dados de outros agentes é recurso distinto de coleta clandestina. Foram lidos os caminhos e partes do fluxo; nenhum arquivo privado dessas contas foi aberto.",
+      "limit": "Não foram auditados integralmente cada plugin, pacote transitivo, importador ou fluxo de permissão de ferramenta. A remoção de skill tem falha delimitada em SRC-SEC-003."
+    },
+    {
+      "component": "Persistência do Windows",
+      "observation": "As buscas e os fluxos lidos mostraram PATH/atalhos/desinstalação próprios e serviço Cloudflare esperado. Não identifiquei criação clandestina de Run/RunOnce, tarefa agendada ou serviço alheio nesses pontos.",
+      "limit": "Resultado de busca e leitura parcial; não inspeção completa de persistência do sistema instalado."
+    }
+  ],
+  "cross_origin_review": {
+    "result": "Não identifiquei carregamento de script externo arbitrário nos caminhos revistos. Não foi demonstrada execução de código de outra origem com a capacidade do host.",
+    "controls_observed": [
+      {
+        "path": "source/packages/cli/src/services/web-ui.ts",
+        "line_start": 100,
+        "line_end": 108,
+        "observation": "CSP da UI usa script-src self, wasm-unsafe-eval e hash do script de tema inline. connect-src amplo suporta conexões configuráveis e não é, isoladamente, uma vulnerabilidade demonstrada."
+      },
+      {
+        "path": "native/desktop/src/bridge.js",
+        "line_start": 5,
+        "line_end": 17,
+        "observation": "Bridge só inicializa no frame principal e na origem configurada; cada pedido IPC carrega token de capacidade."
+      },
+      {
+        "path": "native/desktop/src/desktop.rs",
+        "line_start": 146,
+        "line_end": 156,
+        "observation": "O handler exige same_origin da origem IPC e token correspondente antes de executar a operação."
+      },
+      {
+        "path": "source/packages/server/src/handlers/artifact.ts",
+        "line_start": 216,
+        "line_end": 224,
+        "observation": "Preview de artefato recebe CSP sandbox allow-scripts sem allow-same-origin. O browser de HTML também usa iframe sandbox. Não foi demonstrada fuga do isolamento."
+      }
+    ],
+    "discarded_candidates": [
+      {
+        "candidate": "Rotas auxiliares sem autenticação própria",
+        "reason": "No fluxo desktop/serve examinado, process.ts dispatch autentica antes de entregar ao router, inclusive /_larpcode/. A ausência de verificação repetida dentro do handler não demonstra acesso anônimo.",
+        "path": "source/packages/server/src/process.ts",
+        "line_start": 190,
+        "line_end": 208
+      },
+      {
+        "candidate": "Receptor genérico de mensagens como injeção entre origens",
+        "reason": "Pe recebe E no chamador observado; E é BroadcastChannel, não window. Não foi demonstrado um chamador que exponha esse receptor a window.postMessage de outra origem.",
+        "path": "source/packages/v5-web/assets/_assets/language-B_v-O6-g.js",
+        "line_start": 811,
+        "line_end": 820
+      },
+      {
+        "candidate": "schtasks/Startup em assets",
+        "reason": "Os resultados encontrados nessa busca pertenciam a gramáticas de realce de sintaxe. Strings de gramática não demonstram execução de persistência."
+      }
+    ]
+  },
+  "preserved_allowlists_and_contracts": {
+    "meaning": "Comportamentos esperados que não foram classificados como malware e que as correções propostas devem preservar. Nenhuma lista foi editada pelo auditor.",
+    "infinite_provider_ids": ["opencode", "pollinations", "beaverai", "ovhcloud", "kilo-free", "vireonix", "jarvisclaw", "apisfreellm", "miklium"],
+    "infinite_additional_condition": "Custo zero ou ausente; não ampliar para provedores personalizados ou pagos.",
+    "private_providers_to_preserve": ["xingchi", "freegg", "agentrouter", "agentrouter-gemini"],
+    "gateway_contract": "Preservar exclusão dos provedores privados, aliases do proxy 8787 e autorreferência somente no gateway; composer e editor conservam as conexões existentes.",
+    "tor_bootstrap_host_selector": "opencode.ai e subdomínios.",
+    "tor_core_host_selector": "opencode.ai/subdomínios, subdomínios beaverai.org e TOR_ROUTED_HOSTS explícito; não substituir esta seleção por uma interceptação global de todos os destinos.",
+    "tor_core_explicit_hosts_observed": ["opencode.ai", "net.beaverai.org", "veida.ai", "kavel.ai", "www.kavel.ai", "freeapi.pro", "api.apisfreellm.com", "miklium.vercel.app", "oai.endpoints.kepler.ai.cloud.ovh.net", "ai-gateway.kilo.ai", "vireonix.ai", "api.vireonix.ai", "api.jarvisclaw.ai", "text.pollinations.ai", "gen.pollinations.ai"],
+    "other_contracts": ["Auto JB e seus controles/permissões", "Marketplace público e autenticado conforme o recurso", "Marca CatHorizon", "WIRE_VERSION 2.3.0", "Configuração e credenciais privadas existentes", "Inicialização WARP/Tor conforme escolhas salvas", "Permissões canônicas das ferramentas"]
+  },
+  "validation_and_external_evidence": {
+    "performed_by_this_reviewer": {
+      "source_reads": true,
+      "targeted_static_searches": true,
+      "selected_historical_source_zip_entries_read": true,
+      "finding_rechecks": "Trechos atuais de Tor, logs e remoção de skill relidos para esta consolidação.",
+      "application_runs": 0,
+      "tests_run": 0,
+      "builds_run": 0,
+      "scanners_run": 0,
+      "binary_hashes_computed": 0,
+      "downloads_or_network_fetches": 0,
+      "private_secret_values_opened": 0,
+      "product_files_written": 0,
+      "authorized_report_files_written": 1
+    },
+    "reported_by_coordinator_not_independently_verified": {
+      "native_validation": {
+        "status_reported": "passed",
+        "unit_tests": 8,
+        "integration_tests": 14,
+        "limit": "Não executados nem atribuídos a este auditor; não validam o P1 da CLI ou o artefato final por si."
+      },
+      "kaspersky": {
+        "version_reported": "21.27",
+        "status_reported": "completed",
+        "scope_reported": ["workspace", "instalação existente"],
+        "objects_scanned_reported": 168940,
+        "detections_reported": 0,
+        "suspicions_reported": 0,
+        "errors_reported": 0,
+        "archives_scan": false,
+        "mode": "report_only",
+        "configuration_reported": {"NoDisinfect": true, "NoDelete": true},
+        "integration_owner": "Coordenador, em evidência separada.",
+        "limit": "Números e configuração informados pelo coordenador; relatório bruto não foi lido por este auditor. Baseline do workspace/instalação anterior ao build final, sem análise de archives e sem certificação de um artefato 0.1.3."
+      },
+      "defender": {
+        "status_reported": "invalid_scan_disabled",
+        "hresult": "0x80004005",
+        "counts_as_successful_scan": false
+      }
+    },
+    "final_limit": "Ausência de indício nos pontos revistos, buscas sem resultado, testes funcionais anteriores e zero detecções reportadas não provam ausência de malware. Este documento registra evidência estática parcial e pendências concretas para integração."
+  }
+}

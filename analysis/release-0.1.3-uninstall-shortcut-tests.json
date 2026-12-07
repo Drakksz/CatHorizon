@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "cases": 4,
+  "real_files_removed": 0,
+  "old_and_new_shortcuts_recognized": true,
+  "foreign_shortcuts_preserved": true,
+  "version": "0.1.3",
+  "source_sha256": "86a29eb40e0fb660381fa24a6175234765ceb53e146b6109a45ae45e009040eb"
+}
