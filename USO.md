@@ -1,18 +1,25 @@
-# Usar CatHorizon 0.1.3
+# Usar CatHorizon 0.2.0
 
-A entrega `0.1.3` corrige a abertura pelos atalhos gráficos sem janela de
-console e mantém o atalho de terminal para uso da CLI. A release é `v0.1.3`,
-com artefatos em `dist/release-0.1.3`, hashes em `release.json` e `SHA256SUMS`
-e destino de entrega `%USERPROFILE%\Desktop\CatHorizon-0.1.3`.
-Evidências e limites desta revisão: `analysis/version-0.1.3-validation.md`.
-Os binários da revisão `20261207-072223-8bf0ed` estão identificados em
-`analysis/release-0.1.3-build.json`. O aplicativo instalado passou em
-18 verificações, sem erros JavaScript.
-O histórico publicado da `0.1.2` permanece em `analysis/version-0.1.2-validation.md`.
+A entrega `0.2.0` acrescenta o **CatHorizon Studio** (aparência, 53 wallpapers
+ASCII animados, wallpaper imagem/GIF, borda prismática, mascote gato, heatmap de
+uso de 84 dias, handoff de sessões, Auto JB+ com sync delimitado em `AGENTS.md`
+e backups nomeados com restauração, catálogo curado de skills/MCPs benignos,
+scanner estático offline, failover/cooldown opt-in no gateway local, diagnóstico
+unificado e atualizador verificado via `Drakksz/CatHorizon`) e melhorias de rede
+e host Rust, preservando integralmente Auto JB, `/jb`, `autojb`, Marketplace
+público, marca de gato, Infinite restrito aos 9 provedores e exclusões do
+gateway. A release é `v0.2.0`, com artefatos em `dist/release-0.2.0`, hashes em
+`release.json` e `SHA256SUMS` e destino de entrega
+`%USERPROFILE%\Desktop\CatHorizon-0.2.0`. Evidências e limites desta revisão:
+`analysis/version-0.2.0-validation.md`. Os binários da revisão
+`20261208-063904-492b34` estão identificados em
+`analysis/release-0.2.0-build.json`. O histórico publicado da `0.1.2` e da `0.1.3`
+permanece em `analysis/version-0.1.2-validation.md` e
+`analysis/version-0.1.3-validation.md`.
 
 ## Instalar
 
-Abra `CatHorizon-Setup.exe` em `dist/release-0.1.3`. O destino padrão é
+Abra `CatHorizon-Setup.exe` em `dist/release-0.2.0`. O destino padrão é
 `%LOCALAPPDATA%\Programs\CatHorizon`; o botão **Alterar** permite outro destino.
 
 O wizard conserva as três opções do original:
@@ -287,6 +294,49 @@ Auto JB, perfis, presets, Auto WARP, Tor, voz local, imagem, marketplace e
 demais módulos V5 recuperados foram preservados no motor. A voz usa o
 Whisper e o modelo incluídos; gravar áudio exige permissão para o microfone.
 
+## CatHorizon Studio, Auto JB+, Scanner e Atualizações (`0.2.0`)
+
+Clique no botão **Studio** no topo direito da interface para abrir o
+**CatHorizon Studio** (todas as opções começam no visual nativo padrão do
+CatHorizon e salvam somente no perfil `%LOCALAPPDATA%\CatHorizon`):
+
+- **Aparência:** 9 paletas curadas + construtor de tema personalizado, 53 cenas
+  ASCII animadas procedurais (pausa automática quando a janela fica oculta ou
+  perde foco, com opção de vidro fosco), wallpaper imagem/GIF até 25 MiB
+  (validação por magic bytes), borda prismática interativa no composer e
+  mascotes pixel-art (gato CatHorizon padrão).
+- **Uso & Handoff:** pílula HUD de tokens e heatmap de atividade de 84 dias
+  lidos em modo somente leitura do banco SQLite local, status e uso local do
+  Claude Code CLI (sem ler credenciais) e geração de handoff de sessão em 1
+  clique.
+- **Auto JB+ & Backups:** preserva todo o Auto JB existente (`/jb`, `autojb`,
+  Marketplace público) e adiciona verificação de carregamento no banco local,
+  sincronização opcional (opt-in) em bloco delimitado
+  (`<!-- CatHorizon:jb:start -->` ... `<!-- CatHorizon:jb:end -->`) no
+  `AGENTS.md` do projeto escolhido (com trava de revisão e preservação do
+  conteúdo existente) e linha do tempo de backups nomeados com manifesto
+  SHA-256 e restauração em 1 clique.
+- **Catálogo Dev:** 59 itens curados e auditados (45 skills offline e 14
+  templates MCP benignos), filtro **Instalados**, carrinho em lote, barra de
+  progresso ao vivo e testador JSON-RPC stdio de MCPs com mascaramento de
+  variáveis sensíveis.
+- **Scanner Estático Offline:** inspeção 100% local e somente leitura de pastas,
+  `.zip` (com proteção contra zip-slip e symlinks), `.exe`, `.dll` e scripts
+  para hooks de build, webhooks, PE disfarçado, entropia/packers/Authenticode,
+  PowerShell ofuscado e SHA-256.
+- **Sistema, Gateway & Updates:** failover automático opt-in (`429`/`502`/`503`)
+  com cooldown persistido e higienização de contexto no gateway local
+  (`127.0.0.1:4199/v1`, mantendo HTTP 404 pré-SSE para modelos excluídos ou
+  desconhecidos), diagnóstico unificado (`cathorizon doctor --json`), detecção
+  de vazamento WARP (`warp=off`), fallback condicional `MASQUE`, exclusão em
+  memória de exit nodes Tor gastos (`SETCONF ExcludeExitNodes`, sem `SAVECONF`),
+  reparos seguros sob demanda e verificador/downloader de atualizações fixado
+  em `Drakksz/CatHorizon` com conferência cruzada de `release.json` +
+  `SHA256SUMS` e validação PE32+ x64 + SHA-256 no host Rust antes de executar
+  `CatHorizon-Setup.exe` (`asInvoker`).
+- **Mídia local:** botão opcional na barra superior para controle Spotify /
+  SoundCloud via Windows GSMTC sob demanda (somente com o popover aberto).
+
 Os relatórios em `analysis` distinguem código presente, testes locais e
 serviços externos não exercitados. A compilação não demonstra execução de
 todos os recursos ou equivalência integral com o original.
@@ -303,11 +353,11 @@ registram as origens e os hashes.
 `integrity-verification.json` registra a conferência dos inventários e dos
 bytes do payload embutidos no setup. Hashes verificam consistência dos
 arquivos; esta entrega não possui assinatura Authenticode própria.
-A captura da release `v0.1.3` se chama `CatHorizon-0.1.3.png`.
+A captura da release `v0.2.0` se chama `CatHorizon-0.2.0.png`.
 O destino de entrega na Área de Trabalho é
-`%USERPROFILE%\Desktop\CatHorizon-0.1.3`.
+`%USERPROFILE%\Desktop\CatHorizon-0.2.0`.
 
 As instruções de recompilação estão em `README.md`. A licença da base
-pública e os avisos de terceiros foram preservados; materiais V5 sem
-licença identificada permanecem classificados como `NOASSERTION` em
-`notices/RECOVERED-SOURCE.md` e `notices/ASSETS.md`.
+pública, `notices/OpenNexus-LICENSE` (MIT) e os avisos de terceiros foram
+preservados; materiais V5 sem licença identificada permanecem classificados
+como `NOASSERTION` em `notices/RECOVERED-SOURCE.md` e `notices/ASSETS.md`.

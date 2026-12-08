@@ -73,6 +73,10 @@ export type Stored = {
   localGatewayPort?: number
   localGatewayApiKey?: string
   localGatewayModel?: string
+  localGatewayFailover?: boolean
+  localGatewayCooldownSec?: number
+  localGatewayMaxAttempts?: number
+  localGatewayContextSanitize?: boolean
   richPresence?: boolean
   richPresenceClientId?: string
   richPresenceMode?: DiscordRpcMode
@@ -92,6 +96,10 @@ export type Resolved = {
   localGatewayPort: number
   localGatewayApiKey: string
   localGatewayModel: string
+  localGatewayFailover: boolean
+  localGatewayCooldownSec: number
+  localGatewayMaxAttempts: number
+  localGatewayContextSanitize: boolean
   richPresence: boolean
   richPresenceClientId: string
   richPresenceMode: DiscordRpcMode
@@ -113,6 +121,10 @@ export const Defaults: Resolved = {
   localGatewayPort: 4199,
   localGatewayApiKey: "",
   localGatewayModel: "",
+  localGatewayFailover: false,
+  localGatewayCooldownSec: 45,
+  localGatewayMaxAttempts: 3,
+  localGatewayContextSanitize: false,
   richPresence: true,
   richPresenceClientId: DISCORD_RPC_DEFAULT_CLIENT_ID,
   richPresenceMode: DISCORD_RPC_MODES[0],
@@ -291,6 +303,19 @@ function storedGatewayModel(value: unknown): string | undefined {
   return value.trim()
 }
 
+function envBoundedInt(name: string, min: number, max: number): number | undefined {
+  const value = Number(process.env[name])
+  if (!Number.isFinite(value)) return undefined
+  const floored = Math.floor(value)
+  return floored >= min && floored <= max ? floored : undefined
+}
+
+function storedBoundedInt(value: unknown, min: number, max: number): number | undefined {
+  if (typeof value !== "number" || !Number.isFinite(value)) return undefined
+  const floored = Math.floor(value)
+  return floored >= min && floored <= max ? floored : undefined
+}
+
 function envRpcMode(name: string): DiscordRpcMode | undefined {
   const raw = envString(name)
   if (!raw) return undefined
@@ -351,6 +376,22 @@ export function resolved(): Resolved {
       envNumber("GAMBIARRA_GATEWAY_PORT") ?? storedNumber(state.localGatewayPort) ?? Defaults.localGatewayPort,
     localGatewayApiKey: storedGatewayApiKey(state.localGatewayApiKey) ?? Defaults.localGatewayApiKey,
     localGatewayModel: storedGatewayModel(state.localGatewayModel) ?? Defaults.localGatewayModel,
+    localGatewayFailover:
+      envBool("GAMBIARRA_GATEWAY_FAILOVER") ??
+      storedBool(state.localGatewayFailover) ??
+      Defaults.localGatewayFailover,
+    localGatewayCooldownSec:
+      envBoundedInt("GAMBIARRA_GATEWAY_COOLDOWN_SEC", 5, 3600) ??
+      storedBoundedInt(state.localGatewayCooldownSec, 5, 3600) ??
+      Defaults.localGatewayCooldownSec,
+    localGatewayMaxAttempts:
+      envBoundedInt("GAMBIARRA_GATEWAY_MAX_ATTEMPTS", 1, 8) ??
+      storedBoundedInt(state.localGatewayMaxAttempts, 1, 8) ??
+      Defaults.localGatewayMaxAttempts,
+    localGatewayContextSanitize:
+      envBool("GAMBIARRA_GATEWAY_CONTEXT_SANITIZE") ??
+      storedBool(state.localGatewayContextSanitize) ??
+      Defaults.localGatewayContextSanitize,
     richPresence: envBool("LARPCODE_RICH_PRESENCE") ?? storedBool(state.richPresence) ?? Defaults.richPresence,
     richPresenceClientId:
       envString("LARPCODE_RICH_PRESENCE_CLIENT_ID") ??
@@ -457,6 +498,28 @@ export function set(patch: Patch): Resolved {
     const model = storedGatewayModel(patch.localGatewayModel)
     if (model === undefined) throw new Error("localGatewayModel must be at most 256 characters without control characters")
     next.localGatewayModel = model
+  }
+  if (patch.localGatewayFailover !== undefined) {
+    if (typeof patch.localGatewayFailover !== "boolean") {
+      throw new Error("localGatewayFailover must be a boolean")
+    }
+    next.localGatewayFailover = patch.localGatewayFailover
+  }
+  if (patch.localGatewayCooldownSec !== undefined) {
+    const sec = storedBoundedInt(patch.localGatewayCooldownSec, 5, 3600)
+    if (sec === undefined) throw new Error("localGatewayCooldownSec must be between 5 and 3600")
+    next.localGatewayCooldownSec = sec
+  }
+  if (patch.localGatewayMaxAttempts !== undefined) {
+    const attempts = storedBoundedInt(patch.localGatewayMaxAttempts, 1, 8)
+    if (attempts === undefined) throw new Error("localGatewayMaxAttempts must be between 1 and 8")
+    next.localGatewayMaxAttempts = attempts
+  }
+  if (patch.localGatewayContextSanitize !== undefined) {
+    if (typeof patch.localGatewayContextSanitize !== "boolean") {
+      throw new Error("localGatewayContextSanitize must be a boolean")
+    }
+    next.localGatewayContextSanitize = patch.localGatewayContextSanitize
   }
   if (patch.richPresence !== undefined) {
     next.richPresence = Boolean(patch.richPresence)

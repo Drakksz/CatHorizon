@@ -8,7 +8,13 @@ import { resolved } from "@opencode/util/larpcode-settings"
 import { installImpersonateFetchOverride, uninstallImpersonateFetchOverride } from "@opencode/util/larpcode-impersonate-fetch"
 import { registerSecondaryEgressRotator } from "@opencode/util/larpcode-account-renewal"
 import { ensureWarpConnected, rotateWarpEgress } from "@opencode/util/larpcode-warp"
-import { ensureTor, probeExitIp, signalNewNym } from "./larpcode-tor.js"
+import {
+  applyExcludedTorExits,
+  ensureTor,
+  probeExitIp,
+  recordSpentTorExit,
+  signalNewNym,
+} from "./larpcode-tor.js"
 import {
   installGlobalFetchOverride,
   installTorRoutingDispatcher,
@@ -104,6 +110,12 @@ async function rotateTor(): Promise<EgressOutcome> {
   const ipBefore = await probeExitIp(15_000)
   step(`ip_before=${ipBefore ?? "unknown"}`)
 
+  if (ipBefore) {
+    recordSpentTorExit(ipBefore)
+  }
+  const excluded = await applyExcludedTorExits()
+  step(`exclude_exits=${excluded.ok ? excluded.count : `skipped:${excluded.reason ?? "failed"}`}`)
+
   const nym = await signalNewNym()
   step(`newnym=${nym.ok ? "ok" : nym.response}`)
   if (!nym.ok) {
@@ -117,6 +129,8 @@ async function rotateTor(): Promise<EgressOutcome> {
 
   let ipAfter = await probeExitIp(15_000)
   for (let attempt = 0; attempt < 2 && ipAfter && ipBefore && ipAfter === ipBefore; attempt++) {
+    recordSpentTorExit(ipAfter)
+    await applyExcludedTorExits()
     const retry = await signalNewNym()
     if (!retry.ok) break
     await sleep(8_000)
@@ -195,6 +209,33 @@ export async function ensureEgress(log = diag): Promise<{ mode: Egress; ok: bool
     mode,
     ok: ensured.status === "connected",
     detail: ensured.status === "connected" ? "WARP connected" : ensured.status === "skipped" ? ensured.reason : ensured.reason,
+  }
+}
+
+export async function restartTorEgress(): Promise<{
+  ok: boolean
+  detail: string
+  exitIp?: string | null
+}> {
+  const ensured = await ensureTor()
+  if (ensured.status !== "ready") {
+    return { ok: false, detail: `tor not ready: ${ensured.reason}` }
+  }
+  const routed = await setTorRouting(true)
+  if (!routed.ok) {
+    return { ok: false, detail: routed.reason ?? "tor routing failed" }
+  }
+  const nym = await signalNewNym()
+  await recycleTorPool()
+  const exitIp = await probeExitIp(12_000)
+  return {
+    ok: nym.ok && Boolean(exitIp),
+    detail: nym.ok
+      ? exitIp
+        ? `Tor circuit refreshed (${exitIp})`
+        : "Tor SIGNAL NEWNYM sent, but exit IP probe did not answer"
+      : `Tor SIGNAL NEWNYM failed: ${nym.response}`,
+    exitIp,
   }
 }
 

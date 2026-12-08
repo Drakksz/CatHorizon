@@ -44,6 +44,8 @@ pub enum Method {
     ConfirmDialog,
     #[serde(rename = "toggleFullscreen")]
     ToggleFullscreen,
+    #[serde(rename = "launchVerifiedInstaller")]
+    LaunchVerifiedInstaller,
 }
 
 #[derive(Debug, Default, Deserialize)]
@@ -84,6 +86,11 @@ pub struct ThemeArgument {
 pub struct ConfirmArgument {
     pub title: String,
     pub message: String,
+}
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct VerifiedInstallerArgument {
+    pub version: String,
 }
 
 #[derive(Debug, Serialize)]
@@ -167,6 +174,46 @@ pub fn theme_id(value: &str) -> Result<()> {
                 .all(|c| c.is_ascii_alphanumeric() || b"-_.".contains(&c)),
         "Invalid theme id"
     );
+    Ok(())
+}
+
+/// Strict semver validation matching `^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9]+)?$`.
+pub fn update_version(value: &str) -> Result<()> {
+    ensure!(
+        !value.is_empty() && value.len() <= 64 && value.is_ascii(),
+        "Invalid update version"
+    );
+    let bytes = value.as_bytes();
+    let mut index = 0usize;
+    for part in 0..3 {
+        let start = index;
+        while index < bytes.len() && bytes[index].is_ascii_digit() {
+            index += 1;
+        }
+        ensure!(index > start, "Invalid update version");
+        if part < 2 {
+            ensure!(
+                index < bytes.len() && bytes[index] == b'.',
+                "Invalid update version"
+            );
+            index += 1;
+        }
+    }
+    if index < bytes.len() {
+        ensure!(
+            bytes[index] == b'.' || bytes[index] == b'-',
+            "Invalid update version"
+        );
+        index += 1;
+        let suffix_start = index;
+        while index < bytes.len() && bytes[index].is_ascii_alphanumeric() {
+            index += 1;
+        }
+        ensure!(
+            index > suffix_start && index == bytes.len(),
+            "Invalid update version"
+        );
+    }
     Ok(())
 }
 

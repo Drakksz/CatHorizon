@@ -1,5 +1,6 @@
 import { Global } from "@opencode/util/global"
 import { inspect } from "@opencode/util/larpcode-dependencies"
+import { runDiagnostics, type DiagnosticsReport } from "@opencode/server/handlers/cathorizon-system"
 import { OpenCode } from "@opencode/client"
 import { Service } from "@opencode/client/effect/service"
 import { Effect } from "effect"
@@ -107,6 +108,39 @@ const handler = Effect.fn("cli.doctor")(function* (input: Runtime.Input<typeof C
       : "Cloudflare WARP routes traffic at the system level, so a proxy is optional.",
   })
 
+  let diagnostics: DiagnosticsReport | undefined
+  const diagnosticsResult = yield* Effect.result(
+    Effect.promise(() =>
+      runDiagnostics({
+        probe: false,
+        version: OPENCODE_VERSION,
+        dataDir: global.data,
+        dbPath: database,
+      }),
+    ),
+  )
+  if (diagnosticsResult._tag === "Success") {
+    diagnostics = diagnosticsResult.success
+    const skipIds = new Set(["version", "profile", "database", "helper_warp", "helper_tor", "helper_impersonate"])
+    for (const check of diagnostics.checks) {
+      if (skipIds.has(check.id)) continue
+      checks.push({
+        name: check.name,
+        status: check.status,
+        detail: check.detail,
+        hint: check.hint,
+        critical: check.critical,
+      })
+    }
+    if (diagnostics.update.ready && diagnostics.update.latestVersion) {
+      checks.push({
+        name: "Update",
+        status: "info",
+        detail: `Verified installer ready: CatHorizon v${diagnostics.update.latestVersion}`,
+      })
+    }
+  }
+
   const databases = findOpenCodeDatabases(global.data)
   checks.push({
     name: "OpenCode data",
@@ -133,6 +167,7 @@ const handler = Effect.fn("cli.doctor")(function* (input: Runtime.Input<typeof C
           ok: !checks.some((check) => check.status === "fail" && check.critical),
           checks,
           warnings: checks.filter((check) => check.status === "warn" || check.status === "fail"),
+          diagnostics,
         },
         null,
         2,
@@ -154,7 +189,7 @@ export default Runtime.handler(Commands.commands.doctor, (input) =>
 )
 
 function render(checks: ReadonlyArray<Check>) {
-  const lines = ["LARPCODE DOCTOR", "", ...checks.map(renderCheck)]
+  const lines = ["CATHORIZON DOCTOR", "", ...checks.map(renderCheck)]
   const warnings = checks.filter((check) => check.status === "warn" || check.status === "fail")
   if (warnings.length > 0) {
     lines.push("", "WARNINGS")

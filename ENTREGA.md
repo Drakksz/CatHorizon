@@ -1,56 +1,64 @@
-# CatHorizon 0.1.3 — entrega
+# CatHorizon 0.2.0 — entrega
 
-A entrega Windows x64 `0.1.3` corrige a abertura pelos atalhos gráficos sem
-console, preservando o terminal da CLI e o ciclo de vida do Tor. O desinstalador
-reconhece os atalhos antigos e os novos. A inicialização corrige o reconhecimento
-do estado WARP, evita uma consulta de status duplicada e espera somente o
-launcher do proxy, sem aguardar seu serviço persistente.
-A seleção WARP evita o bootstrap de Tor habilitado apenas pelo instalador.
-O host prepara a rede em paralelo à verificação integral de integridade,
-concluindo ambas antes de iniciar o motor.
+A entrega Windows x64 `0.2.0` expande a base estabilizada da `0.1.3` com o
+**CatHorizon Studio** (6 abas CSP `'self'` em `v5-web`: Aparência com 53 cenas
+ASCII animadas/wallpaper imagem-GIF/borda prismática/mascote gato CatHorizon,
+Uso & Handoff com heatmap de 84 dias e status Claude Code CLI, Auto JB+ com
+verificação em banco local, sync delimitado opt-in em `AGENTS.md` e backups
+nomeados com restauração, Catálogo Dev curado com 45 skills offline + 14 MCPs
+benignos, Scanner Estático Offline e painel Sistema/Gateway/Updates), failover
+e higienização opt-in no gateway `127.0.0.1:4199/v1`, detecção de vazamento
+WARP (`warp=off`) + fallback condicional `MASQUE`, parser Tor Control +
+`ExcludeExitNodes` em memória, diagnóstico unificado (`cathorizon doctor`),
+atualizador verificado `Drakksz/CatHorizon` (`release.json` + `SHA256SUMS` +
+checagem PE32+ x64/SHA-256 no Rust) e melhorias nativas do host (AppUserModelID,
+DWM dark titlebar, trim de memória ao minimizar e persistência de geometria da
+janela). Todo o Auto JB existente (`/jb`, `autojb`, Marketplace público), a
+marca de gato, Infinite restrito aos 9 provedores originais, exclusões do
+gateway, `WIRE_VERSION = "2.3.0"` e leitura somente leitura do `opencode.jsonc`
+foram preservados; conteúdos ofensivos, exploits, bypasses UAC/EoP, cheats e
+tomada de marca do OpenNexus foram estritamente excluídos (`16/16` no gate
+`tools/check_020_compliance.py`).
 
-Os três achados da auditoria de fonte foram corrigidos e fechados: repetição
-direta após falha Tor, dados sensíveis em diagnósticos e remoção arbitrária de
-skills. Não há P1 aberto nessa auditoria delimitada. O modo DEFAULT também
-preserva o `maxTokens` recebido, mantendo as escolhas explícitas de esforço.
+Os binários finais usam a revisão `20261208-063904-492b34`, identificada em
+`analysis/release-0.2.0-build.json`. Instalação e reinstalação reais via
+WebView2 passaram em `100%`, com `39` arquivos por execução (incluindo
+`notices/OpenNexus-LICENSE`), atalhos gráficos sem console (`launch.vbs`), CLI
+interativa (`-NoExit`) e bytes das preferências Auto JB preservados. No motor
+final passaram `5/5` contratos da API, `56/56` do gateway, `56/56` do editor,
+`25+1` hooks Auto JB V5, `25/25` do CatHorizon Studio (HTTP + Playwright,
+`page_errors: []`, `console_errors: []`) e `23/23` da GUI do gateway. O host
+Rust passou em `26/26` testes unitários/contratos + `7/7` `bridge.cjs` +
+`--self-test`; o instalador passou em `10/10` testes Rust e `61/61` testes de
+rede offline. O aplicativo instalado passou em `16/16` verificações sem erros
+JavaScript, com `opencode.jsonc` importado e preservado (`xingchi`, `freegg`,
+`agentrouter`, `agentrouter-gemini`), WARP conectado, proxy `:8787` saudável,
+Marketplace público sem chave e Sobre exato `"Aqui é o Brasil caralho"` sem
+Discord; a CLI instalada retornou `cathorizon v0.2.0` e `cathorizon doctor
+--json` `16/16` verdes. A procedência conferiu `2.882` assets web e `3.035`
+inputs V5 requeridos sem divergências.
 
-Os binários finais usam a revisão `20261207-072223-8bf0ed`, identificada em
-`analysis/release-0.1.3-build.json`. Instalação e reinstalação passaram em 100%,
-com 38 arquivos por execução, atalhos gráficos sem console, CLI interativa e
-bytes das preferências Auto JB preservados. Nesse motor passaram cinco
-contratos da API, 56 do gateway e 56 do editor, com geração por fixtures locais.
-A procedência conferiu 3.009 entradas e 3.014 inputs requeridos, sem divergências.
-As provas de fonte incluem rede, segurança e esforço; os 18 testes dos guards
-Infinite integram a suíte de 21, sem soma como testes únicos.
-O app instalado passou em 18 verificações, sem erros JavaScript, com FreeGG e
-Gemini Carbon HTTP 200 na interface e gateway próprio OVH HTTP 200, catálogo
-separado e recusa anônima 401. Xingchi tem prova independente pela CLI instalada;
-a GUI do gateway passou em 23 verificações.
-Os comparativos da instalação final registraram abertura menor nesta amostra,
-sem Tor indevido, CMD novo ou console visível, e confirmaram o limite de saída
-corrigido no Xingchi. São medições n=1, com cache e condições de execução
-distintos do baseline; não demonstram paridade nem isolam a causa da variação.
-A auditoria dos artefatos conferiu os 38 arquivos do payload, versões PE e
-bytes incorporados no setup. Kaspersky concluiu a varredura final sem detecções
-nos objetos processados, com os limites de cache e arquivos compactados
-descritos na validação técnica. O baseline anterior permanece separado.
-Resultados, medições, escopos e limites ficam em
-`analysis/version-0.1.3-validation.md`.
+Esta rodada `0.2.0` não executou inferência remota em modelos externos nem
+varredura antivírus; `runtimeParityVerified` permanece `false`. A divergência
+externa do binário irmão `..\GambiarraInfinite\GambiarraInfinite.exe` em
+`verify_originals.py` (`18/19`), as incompatibilidades dos harnesses legados
+`smoke_installer_ui.py` e `smoke_native.py` e a correção da guarda XDG em
+`cathorizon-provider-editor.test.ts` estão documentadas com seus hashes e
+limites em `analysis/version-0.2.0-validation.md`.
 
-A release `v0.1.3` usa os artefatos de `dist/release-0.1.3`, com hashes em
+A release `v0.2.0` usa os artefatos de `dist/release-0.2.0`, com hashes em
 `release.json` e `SHA256SUMS`. O destino de entrega é
-`%USERPROFILE%\Desktop\CatHorizon-0.1.3`.
+`%USERPROFILE%\Desktop\CatHorizon-0.2.0`.
 
-`0.1.2` é uma entrega publicada, com provas próprias em
-`analysis/version-0.1.2-validation.md`. Seus hashes e resultados permanecem
-históricos, sem renomeação ou atribuição automática à `0.1.3`.
-Os arquivos originais permanecem como referências de análise.
+As entregas publicadas `0.1.2` e `0.1.3` permanecem históricas, com provas e
+hashes originais em `analysis/version-0.1.2-validation.md` e
+`analysis/version-0.1.3-validation.md`, sem renomeação ou atribuição automática
+à `0.2.0`. Os arquivos originais permanecem como referências de análise.
 
 `0.1.0` inicia a numeração própria do CatHorizon. `5.0.0` permanece como versão
 da referência de origem e nos relatórios históricos; as licenças e atribuições
-existentes continuam preservadas.
-A versão `0.1.3` identifica as correções compatíveis posteriores à `0.1.2`.
-Os resultados anteriores conservam seus nomes, versões e hashes históricos.
+existentes continuam preservadas, acrescidas de `notices/OpenNexus-LICENSE`
+(MIT). A versão `0.2.0` é incremento minor compatível posterior à `0.1.3`.
 Cada nova entrega exige incremento de versão e atualização do `AGENTS.md`.
 
 A marca atual usa um gato próprio de óculos pixelados, preservando a composição
@@ -67,7 +75,7 @@ local. Os hashes de cada revisão ficam em `release.json` e `SHA256SUMS`.
   interface em JavaScript, hosts Rust e ferramentas de reprodução;
 - `release.json`, `SHA256SUMS` e `integrity-verification.json`: identificação
   e conferência de integridade dos artefatos.
-- `CatHorizon-0.1.3.png`: captura da release `v0.1.3`.
+- `CatHorizon-0.2.0.png`: captura da release `v0.2.0`.
 
 O guia `USO.md` explica instalação, execução sem instalação, opções de rede,
 perfil compartilhado e pré-requisitos.
@@ -347,9 +355,11 @@ Uma diferença intencional corrige a autorização nativa: o nome do host e
 e cookies continuam disponíveis. Empacotamento e verificação de assinatura
 do MSI também usam os controles descritos nos relatórios de implementação.
 
-A entrega não possui assinatura Authenticode própria. Feeds de atualização e
-endereços de serviços herdados continuam apontando aos seus destinos reais;
-não foi criado um serviço de atualização CatHorizon.
+A entrega não possui assinatura Authenticode própria. Na `0.2.0`, o verificador
+e downloader de atualizações foi alinhado exclusivamente ao repositório oficial
+`Drakksz/CatHorizon`, exigindo conferência cruzada de `release.json` e
+`SHA256SUMS` mais validação PE32+ x64 e SHA-256 no host Rust antes de executar
+o instalador como `asInvoker`.
 
 ## Origem e licenças
 

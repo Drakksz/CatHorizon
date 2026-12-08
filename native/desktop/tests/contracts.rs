@@ -1,3 +1,8 @@
+#[cfg(windows)]
+use cathorizon_desktop::{
+    desktop::{self, WindowGeometry},
+    platform,
+};
 use cathorizon_desktop::{
     file_dialog,
     ipc::{self, Response},
@@ -364,4 +369,248 @@ fn self_test_does_not_need_engine_or_profile() {
     assert_eq!(result["ok"], true);
     assert_eq!(result["engine_started"], false);
     assert_eq!(result["profile_modified"], false);
+}
+
+#[test]
+fn launch_verified_installer_ipc_and_version_validation_are_strict() {
+    let parsed = ipc::parse(
+        r#"{"id":"ch_upd","method":"launchVerifiedInstaller","params":{"version":"0.2.0"},"token":"tok"}"#,
+    )
+    .unwrap();
+    let arg: ipc::VerifiedInstallerArgument = serde_json::from_value(parsed.params).unwrap();
+    assert_eq!(arg.version, "0.2.0");
+    assert!(serde_json::from_value::<ipc::VerifiedInstallerArgument>(
+        json!({"version":"0.2.0","extra":true})
+    )
+    .is_err());
+
+    for valid in ["0.2.0", "1.2.3-rc1", "2.10.4.1", "0.2.0-beta2"] {
+        assert!(
+            ipc::update_version(valid).is_ok(),
+            "Expected valid version: {valid}"
+        );
+    }
+    for invalid in [
+        "",
+        "v0.2.0",
+        "0.2",
+        "0.2.",
+        "0.2.0-",
+        "0.2.0..1",
+        "../0.2.0",
+        "0.2.0/../evil",
+        "0.2.0\\evil",
+        "0.2.0\0",
+        "0.2.0 ",
+        "0.2.0-rc.1",
+        "0.2.0+meta",
+    ] {
+        assert!(
+            ipc::update_version(invalid).is_err(),
+            "Expected rejected version: {invalid}"
+        );
+    }
+}
+
+#[cfg(windows)]
+fn synthetic_pe64(size: usize, machine: u16, optional_magic: u16) -> Vec<u8> {
+    let mut bytes = vec![0u8; size.max(1024)];
+    bytes[0..2].copy_from_slice(b"MZ");
+    let pe_offset: u32 = 0x80;
+    bytes[60..64].copy_from_slice(&pe_offset.to_le_bytes());
+    let off = pe_offset as usize;
+    bytes[off..off + 4].copy_from_slice(b"PE\0\0");
+    bytes[off + 4..off + 6].copy_from_slice(&machine.to_le_bytes());
+    bytes[off + 20..off + 22].copy_from_slice(&0x00F0u16.to_le_bytes());
+    bytes[off + 24..off + 26].copy_from_slice(&optional_magic.to_le_bytes());
+    bytes
+}
+
+#[cfg(windows)]
+fn stage_update(
+    paths: &AppPaths,
+    version: &str,
+    payload: &[u8],
+    repo: &str,
+    meta_version: &str,
+    override_sha: Option<&str>,
+) -> std::path::PathBuf {
+    let dir = paths.cache.join("updates").join(version);
+    fs::create_dir_all(&dir).unwrap();
+    let setup = dir.join("CatHorizon-Setup.exe");
+    fs::write(&setup, payload).unwrap();
+    let (size, actual_sha) = manifest::digest(&setup).unwrap();
+    let meta = json!({
+        "version": meta_version,
+        "file": "CatHorizon-Setup.exe",
+        "sha256": override_sha.unwrap_or(&actual_sha),
+        "size": size,
+        "repo": repo,
+        "verifiedAt": "2026-12-08T00:00:00Z"
+    });
+    fs::write(
+        dir.join("verified.json"),
+        serde_json::to_vec(&meta).unwrap(),
+    )
+    .unwrap();
+    setup
+}
+
+#[cfg(windows)]
+#[test]
+fn pe64_validation_accepts_amd64_pe32_plus_and_rejects_invalid_binaries() {
+    let temp = tempfile::tempdir().unwrap();
+    let valid = temp.path().join("valid-x64.exe");
+    fs::write(&valid, synthetic_pe64(2048, 0x8664, 0x020b)).unwrap();
+    assert!(platform::validate_pe64(&valid).is_ok());
+
+    let pe32 = temp.path().join("x86.exe");
+    fs::write(&pe32, synthetic_pe64(2048, 0x014c, 0x010b)).unwrap();
+    assert!(platform::validate_pe64(&pe32).is_err());
+
+    let wrong_magic = temp.path().join("wrong-magic.exe");
+    fs::write(&wrong_magic, synthetic_pe64(2048, 0x8664, 0x010b)).unwrap();
+    assert!(platform::validate_pe64(&wrong_magic).is_err());
+
+    let script = temp.path().join("not-pe.exe");
+    fs::write(&script, b"@echo off\r\ncalc.exe\r\n").unwrap();
+    assert!(platform::validate_pe64(&script).is_err());
+
+    let truncated = temp.path().join("truncated.exe");
+    fs::write(&truncated, b"MZshort").unwrap();
+    assert!(platform::validate_pe64(&truncated).is_err());
+}
+
+#[cfg(windows)]
+#[test]
+fn verify_staged_installer_enforces_hash_pe64_repo_version_and_links() {
+    let temp = tempfile::tempdir().unwrap();
+    let paths = AppPaths::under(temp.path().join("CatHorizon"));
+    paths.create().unwrap();
+
+    // Valid staged installer passes
+    let good_bytes = synthetic_pe64(4096, 0x8664, 0x020b);
+    let expected = stage_update(
+        &paths,
+        "0.2.0",
+        &good_bytes,
+        "Drakksz/CatHorizon",
+        "0.2.0",
+        None,
+    );
+    assert_eq!(
+        desktop::verify_staged_installer(&paths, "0.2.0").unwrap(),
+        expected
+    );
+
+    // Tampered file bytes fail SHA-256 verification
+    let mut tampered = good_bytes.clone();
+    tampered[2048] ^= 0xFF;
+    fs::write(&expected, &tampered).unwrap();
+    assert!(desktop::verify_staged_installer(&paths, "0.2.0").is_err());
+
+    // Wrong repository in verified.json fails
+    stage_update(
+        &paths,
+        "0.2.1",
+        &good_bytes,
+        "RyanNXZ9/OpenNexus",
+        "0.2.1",
+        None,
+    );
+    assert!(desktop::verify_staged_installer(&paths, "0.2.1").is_err());
+
+    // Mismatched version in verified.json fails
+    stage_update(
+        &paths,
+        "0.2.2",
+        &good_bytes,
+        "Drakksz/CatHorizon",
+        "0.2.9",
+        None,
+    );
+    assert!(desktop::verify_staged_installer(&paths, "0.2.2").is_err());
+
+    // Non-PE payload fails even when SHA-256 matches
+    let non_pe = vec![b'A'; 4096];
+    stage_update(
+        &paths,
+        "0.2.3",
+        &non_pe,
+        "Drakksz/CatHorizon",
+        "0.2.3",
+        None,
+    );
+    assert!(desktop::verify_staged_installer(&paths, "0.2.3").is_err());
+
+    // Traversal version string fails
+    assert!(desktop::verify_staged_installer(&paths, "../0.2.0").is_err());
+
+    // Junction in updates directory is refused
+    let outside = temp.path().join("outside-update");
+    fs::create_dir_all(&outside).unwrap();
+    let outside_setup = outside.join("CatHorizon-Setup.exe");
+    fs::write(&outside_setup, &good_bytes).unwrap();
+    let (size, sha) = manifest::digest(&outside_setup).unwrap();
+    fs::write(
+        outside.join("verified.json"),
+        serde_json::to_vec(&json!({
+            "version": "0.2.4",
+            "file": "CatHorizon-Setup.exe",
+            "sha256": sha,
+            "size": size,
+            "repo": "Drakksz/CatHorizon",
+            "verifiedAt": "2026-12-08T00:00:00Z"
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+    let junction = paths.cache.join("updates").join("0.2.4");
+    let link = std::process::Command::new("cmd.exe")
+        .args(["/d", "/c", "mklink", "/J"])
+        .arg(&junction)
+        .arg(&outside)
+        .output()
+        .unwrap();
+    assert!(link.status.success(), "Could not create fixture junction");
+    assert!(desktop::verify_staged_installer(&paths, "0.2.4").is_err());
+    fs::remove_dir(junction).unwrap();
+}
+
+#[cfg(windows)]
+#[test]
+fn window_geometry_clamps_bounds_and_persists_safely() {
+    let temp = tempfile::tempdir().unwrap();
+    let config = temp.path().join("config");
+    fs::create_dir_all(&config).unwrap();
+
+    assert_eq!(
+        desktop::load_window_geometry(&config),
+        WindowGeometry::default()
+    );
+
+    let clamped = WindowGeometry {
+        width: 120.0,
+        height: 99999.0,
+        maximized: true,
+    }
+    .sanitized();
+    assert_eq!(clamped.width, 640.0);
+    assert_eq!(clamped.height, 4320.0);
+    assert!(clamped.maximized);
+
+    let saved = WindowGeometry {
+        width: 1440.0,
+        height: 900.0,
+        maximized: false,
+    };
+    desktop::save_window_geometry(&config, saved).unwrap();
+    assert_eq!(desktop::load_window_geometry(&config), saved);
+
+    // Corrupt or oversized file falls back safely to defaults
+    fs::write(config.join("window.json"), b"not-json").unwrap();
+    assert_eq!(
+        desktop::load_window_geometry(&config),
+        WindowGeometry::default()
+    );
 }

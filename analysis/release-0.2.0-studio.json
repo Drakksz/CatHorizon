@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "tool": "tools/check_studio_020.py",
+  "timestamp_utc": "2026-12-08T09:45:17.843789+00:00",
+  "engine": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261208-063904-492b34\\cli\\cli-windows-x64\\bin\\opencode.exe",
+  "engine_sha256": "85573649b3617ab8cb6a47beb4c3be32238f157632477f5afb00259467a55567",
+  "origin": "http://127.0.0.1:50397",
+  "gateway_port": 50398,
+  "isolated_profile": true,
+  "skip_ui": false,
+  "success": true,
+  "checks": [
+    {
+      "check": "engine_readiness_own_pid",
+      "passed": true,
+      "detail": {
+        "pid": 40904,
+        "version": "0.2.0",
+        "last_error": null
+      }
+    },
+    {
+      "check": "api_anonymous_rejected_401",
+      "passed": true,
+      "detail": {
+        "http": 401
+      }
+    },
+    {
+      "check": "studio_state_default_cathorizon",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "theme": "default",
+        "mascot_primary": "cat"
+      }
+    },
+    {
+      "check": "studio_state_post_and_persist",
+      "passed": true,
+      "detail": {
+        "post_http": 200,
+        "get_http": 200,
+        "theme": "cathorizon-obsidian"
+      }
+    },
+    {
+      "check": "studio_state_reset_default",
+      "passed": true,
+      "detail": {
+        "post_http": 200,
+        "get_http": 200,
+        "theme": "default"
+      }
+    },
+    {
+      "check": "scanner_clean_dir",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "verdict": "clean",
+        "score": 0,
+        "findings": 0
+      }
+    },
+    {
+      "check": "scanner_synthetic_threats_detected",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "verdict": "danger",
+        "score": 75,
+        "findings_count": 4,
+        "detected_build_hook": true,
+        "detected_webhook": true,
+        "detected_disguised_pe": true
+      }
+    },
+    {
+      "check": "scanner_zip_slip_safe",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "ok": true,
+        "escaped_files": []
+      }
+    },
+    {
+      "check": "studio_catalog_curated_safe",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "count": 59,
+        "prohibited_hits": []
+      }
+    },
+    {
+      "check": "studio_catalog_install_benign_skill",
+      "passed": true,
+      "detail": {
+        "skill_id": "skill:cpp-core",
+        "install_http": 200,
+        "job_done": true,
+        "job_failed": false,
+        "installed_confirmed": true
+      }
+    },
+    {
+      "check": "usage_analytics_84_days",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "heatmap_len": 84,
+        "has_totals": true,
+        "has_streak": true,
+        "has_models": true
+      }
+    },
+    {
+      "check": "backups_snapshot_list_and_restore",
+      "passed": true,
+      "detail": {
+        "snapshot_http": 200,
+        "backup_id": "20261208-064518-ca77880e",
+        "listed": true,
+        "restore_http": 200,
+        "restored_speed": "balanced"
+      }
+    },
+    {
+      "check": "autojb_verify_loaded",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "ok": true,
+        "autoJbEnabled": false
+      }
+    },
+    {
+      "check": "autojb_agents_sync_apply_clear_and_backup",
+      "passed": true,
+      "detail": {
+        "apply_http": 200,
+        "clear_http": 200,
+        "apply_backup_id": "20261208-064518-081cf333",
+        "outside_preserved_during_apply": true,
+        "backup_created": true,
+        "exact_bytes_restored_after_clear": true,
+        "before_len": 114,
+        "after_clear_len": 114
+      }
+    },
+    {
+      "check": "diagnostics_contract",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "egress": "warp",
+        "profile_status": "ok",
+        "database_status": "ok",
+        "profileWritable": true,
+        "dbOk": true
+      }
+    },
+    {
+      "check": "updates_status_cathorizon_repo",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "repo": "Drakksz/CatHorizon"
+      }
+    },
+    {
+      "check": "gateway_failover_settings_persisted",
+      "passed": true,
+      "detail": {
+        "post_http": 200,
+        "get_http": 200,
+        "running": true,
+        "failover": true,
+        "cooldownSec": 45,
+        "maxAttempts": 3,
+        "contextSanitize": true
+      }
+    },
+    {
+      "check": "gateway_excluded_and_unknown_404_pre_sse",
+      "passed": true,
+      "detail": {
+        "tested_cases": 10,
+        "failures": []
+      }
+    },
+    {
+      "check": "ui_existing_cathorizon_intact",
+      "passed": true,
+      "detail": {
+        "title": "CatHorizon",
+        "promoCount": 0,
+        "autoJbVisible": true,
+        "autoJbApiOk": true,
+        "studioScript": true
+      }
+    },
+    {
+      "check": "ui_studio_drawer_opens",
+      "passed": true,
+      "detail": {
+        "trigger_found": true
+      }
+    },
+    {
+      "check": "ui_studio_all_6_tabs_visited",
+      "passed": true,
+      "detail": {
+        "visited_count": 6,
+        "visited": [
+          "Aparência",
+          "Uso & Handoff",
+          "Auto JB+ & Backups",
+          "Catálogo Dev",
+          "Scanner Estático",
+          "Sistema, Gateway & Updates"
+        ],
+        "matched_keys": [
+          "appearance",
+          "autojb_backups",
+          "catalog",
+          "scanner",
+          "system",
+          "usage"
+        ]
+      }
+    },
+    {
+      "check": "ui_appearance_ascii_prism_mascot_active",
+      "passed": true,
+      "detail": {
+        "apiOk": true,
+        "theme": "cathorizon-obsidian",
+        "dataChTheme": "cathorizon-obsidian",
+        "dataChBgActive": "1",
+        "asciiEnabled": true,
+        "prismEnabled": true,
+        "mascotEnabled": true,
+        "mascotPrimary": "cat",
+        "hasCanvas": true,
+        "hasMascotDock": true,
+        "hasThemeStyle": true
+      }
+    },
+    {
+      "check": "ui_appearance_reset_default",
+      "passed": true,
+      "detail": {
+        "apiOk": true,
+        "theme": "default",
+        "dataChTheme": null,
+        "asciiEnabled": false,
+        "prismEnabled": false,
+        "mascotEnabled": false,
+        "mascotPrimary": "cat"
+      }
+    },
+    {
+      "check": "ui_zero_page_errors",
+      "passed": true,
+      "detail": {
+        "page_errors": [],
+        "console_errors_count": 0
+      }
+    },
+    {
+      "check": "owned_engine_stopped_cleanly",
+      "passed": true,
+      "detail": {
+        "tree_termination_confirmed": true,
+        "exited": true
+      }
+    }
+  ],
+  "version": "0.2.0",
+  "ui": {
+    "page_errors": [],
+    "console_errors": [],
+    "blocked_external_requests": [],
+    "screenshots": [
+      "${PROJECT_ROOT}\\analysis\\screenshots-0.2.0\\00-home.png",
+      "${PROJECT_ROOT}\\analysis\\screenshots-0.2.0\\01-tab-apar-ncia.png",
+      "${PROJECT_ROOT}\\analysis\\screenshots-0.2.0\\02-tab-uso-handoff.png",
+      "${PROJECT_ROOT}\\analysis\\screenshots-0.2.0\\03-tab-auto-jb-backups.png",
+      "${PROJECT_ROOT}\\analysis\\screenshots-0.2.0\\04-tab-cat-logo-dev.png",
+      "${PROJECT_ROOT}\\analysis\\screenshots-0.2.0\\05-tab-scanner-est-tico.png",
+      "${PROJECT_ROOT}\\analysis\\screenshots-0.2.0\\06-tab-sistema-gateway-updates.png",
+      "${PROJECT_ROOT}\\analysis\\screenshots-0.2.0\\07-appearance-active.png",
+      "${PROJECT_ROOT}\\analysis\\screenshots-0.2.0\\08-appearance-reset.png"
+    ]
+  },
+  "cleanup": {
+    "tree_termination_confirmed": true,
+    "exited": true
+  },
+  "summary": {
+    "total_checks": 25,
+    "passed": 25,
+    "failed": 0,
+    "failed_checks": []
+  }
+}

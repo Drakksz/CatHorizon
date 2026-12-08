@@ -121,6 +121,116 @@ export type WarpStatus = {
   raw: string
 }
 
+export type WarpTraceState = "on" | "plus" | "off" | "unknown"
+
+export type WarpTraceResult = {
+  ok: boolean
+  ip: string | null
+  warp: WarpTraceState
+  colo: string | null
+  leak: boolean
+  ipv6Prefix: string | null
+  via: "warp-proxy" | "direct"
+  endpoint?: string
+}
+
+const TRACE_URLS = [
+  "https://1.1.1.1/cdn-cgi/trace",
+  "https://www.cloudflare.com/cdn-cgi/trace",
+  "https://opencode.ai/cdn-cgi/trace",
+] as const
+
+export function ipv6Prefix64(address: string | null): string | null {
+  if (!address) return null
+  const cleanAddress = address.trim().split("%")[0]
+  if (!cleanAddress.includes(":")) return null
+  const sides = cleanAddress.split("::")
+  if (sides.length > 2) return null
+  const left = sides[0] ? sides[0].split(":").filter(Boolean) : []
+  const right = sides[1] ? sides[1].split(":").filter(Boolean) : []
+  const missing = 8 - (left.length + right.length)
+  if (sides.length === 1 && missing !== 0) return null
+  if (sides.length === 2 && missing < 0) return null
+  const groups = [...left, ...Array<string>(Math.max(0, missing)).fill("0"), ...right]
+  if (groups.length !== 8 || !groups.every((g) => /^[0-9a-fA-F]{1,4}$/.test(g))) return null
+  return `${groups.slice(0, 4).map((g) => g.toLowerCase().padStart(4, "0")).join(":")}::/64`
+}
+
+export function parseCloudflareTrace(text: string): { ip: string | null; warp: WarpTraceState; colo: string | null } {
+  let ip: string | null = null
+  let warp: WarpTraceState = "unknown"
+  let colo: string | null = null
+  for (const rawLine of text.split(/\r?\n/)) {
+    const idx = rawLine.indexOf("=")
+    if (idx <= 0) continue
+    const key = rawLine.slice(0, idx).trim().toLowerCase()
+    const value = rawLine.slice(idx + 1).trim()
+    if (!value) continue
+    if (key === "ip" && /^[0-9a-fA-F:.]+$/.test(value)) {
+      ip = value
+    } else if (key === "warp") {
+      const lowered = value.toLowerCase()
+      if (lowered === "on" || lowered === "plus" || lowered === "off") warp = lowered
+    } else if (key === "colo" && /^[A-Za-z0-9_-]{2,16}$/.test(value)) {
+      colo = value
+    }
+  }
+  return { ip, warp, colo }
+}
+
+export async function probeWarpTrace(options?: {
+  timeoutMs?: number
+  proxyUrl?: string | null
+  fetchImpl?: typeof fetch
+}): Promise<WarpTraceResult> {
+  const timeoutMs = options?.timeoutMs ?? 6_000
+  const proxy =
+    options && "proxyUrl" in options
+      ? options.proxyUrl || undefined
+      : await activeWarpProxyUrl().catch(() => undefined)
+  const fetcher = options?.fetchImpl ?? fetch
+  const via: "warp-proxy" | "direct" = proxy ? "warp-proxy" : "direct"
+
+  for (const url of TRACE_URLS) {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), timeoutMs)
+    try {
+      const response = await fetcher(url, {
+        signal: controller.signal,
+        headers: { "cache-control": "no-cache" },
+        ...(proxy ? ({ proxy } as RequestInit) : {}),
+      })
+      if (!response.ok) continue
+      const text = (await response.text()).trim()
+      const parsed = parseCloudflareTrace(text)
+      if (!parsed.ip) continue
+      return {
+        ok: true,
+        ip: parsed.ip,
+        warp: parsed.warp,
+        colo: parsed.colo,
+        leak: parsed.warp === "off",
+        ipv6Prefix: ipv6Prefix64(parsed.ip),
+        via,
+        endpoint: url,
+      }
+    } catch {
+      /* try the next trace endpoint */
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+  return {
+    ok: false,
+    ip: null,
+    warp: "unknown",
+    colo: null,
+    leak: false,
+    ipv6Prefix: null,
+    via,
+  }
+}
+
 export async function readWarpStatus(): Promise<WarpStatus | undefined> {
   const warp = findWarp()
   if (!warp) return undefined
@@ -143,19 +253,22 @@ async function waitForState(warp: string, wanted: WarpState, timeoutMs: number):
   return status
 }
 
-// Probe the address the outside world sees. 1.1.1.1's trace endpoint is the
-// most reliable through WARP, with the other two as fallbacks for networks
-// that block the anycast address. When WARP runs in WarpProxy mode on
-// 127.0.0.1:40000, probe through that proxy so we measure the WARP exit IP
-// rather than the raw ISP address.
-async function probeEgressIp(timeoutMs: number): Promise<string | null> {
+// Probe the address the outside world sees. Cloudflare trace endpoints report
+// both the exit IP and whether WARP actually carried the request (warp=on|plus
+// vs warp=off silent leak). When WARP runs in WarpProxy mode on 127.0.0.1:40000,
+// probe through that proxy so we measure the WARP exit IP rather than the raw
+// ISP address.
+async function probeEgressIp(timeoutMs: number, log = defaultLog): Promise<string | null> {
   const proxy = await activeWarpProxyUrl().catch(() => undefined)
-  const urls = [
-    "https://api64.ipify.org",
-    "https://1.1.1.1/cdn-cgi/trace",
-    "https://www.cloudflare.com/cdn-cgi/trace",
-    "https://api.ipify.org",
-  ]
+  const trace = await probeWarpTrace({ timeoutMs, proxyUrl: proxy ?? null })
+  if (trace.ok && trace.ip) {
+    if (trace.leak) {
+      log(`[warp] silent leak detected on ${trace.via} (warp=off, colo=${trace.colo ?? "unknown"})`)
+      return null
+    }
+    return trace.ip
+  }
+  const urls = ["https://api64.ipify.org", "https://api.ipify.org"]
   for (const url of urls) {
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), timeoutMs)
@@ -167,12 +280,7 @@ async function probeEgressIp(timeoutMs: number): Promise<string | null> {
       })
       if (!response.ok) continue
       const text = (await response.text()).trim()
-      if (url.endsWith("ipify.org")) {
-        if (/^[0-9a-fA-F:.]+$/.test(text)) return text
-        continue
-      }
-      const match = /(?:^|\n)ip=([^\r\n]+)/.exec(text)
-      if (match) return match[1].trim()
+      if (/^[0-9a-fA-F:.]+$/.test(text)) return text
     } catch {
       /* try the next probe */
     } finally {
@@ -244,6 +352,63 @@ export async function ensureWarpConnected(log = defaultLog): Promise<WarpEnsureO
   }
 }
 
+// Safe, non-destructive WARP reconnect / silent-leak repair used by diagnostics.
+// Never deletes any registration (preserving Team/Zero Trust bindings).
+export async function repairWarpConnection(log = defaultLog): Promise<WarpEnsureOutcome> {
+  const warp = findWarp()
+  if (!warp) {
+    log("[warp] repair skipped: warp-cli not installed")
+    return { status: "skipped", reason: "warp-cli not installed" }
+  }
+  const steps: string[] = []
+  try {
+    const before = await readStatus(warp)
+    const initialTrace = before.state === "connected" ? await probeWarpTrace({ timeoutMs: 6_000 }) : undefined
+    if (before.state === "connected" && initialTrace?.ok && !initialTrace.leak) {
+      log(`[warp] repair no-op: connected warp=${initialTrace.warp} colo=${initialTrace.colo ?? "unknown"}`)
+      return { status: "connected", wasConnected: true, raw: before.raw }
+    }
+
+    if (before.state !== "connected") {
+      const ensured = await ensureConnected(warp, log, steps, 25_000, before)
+      if (ensured.state === "connected") {
+        const trace = await probeWarpTrace({ timeoutMs: 6_000 })
+        if (!trace.leak) {
+          return { status: "connected", wasConnected: false, raw: ensured.raw }
+        }
+      }
+    }
+
+    // Reconnect and reset stale tunnel endpoint + keys without deleting registration.
+    log("[warp] repair: disconnecting and resetting tunnel endpoint + keys")
+    await runWarp(warp, ["disconnect"], 15_000)
+    await waitForState(warp, "disconnected", 10_000)
+    const endpointReset = await runWarp(warp, ["tunnel", "endpoint", "reset"], 15_000)
+    steps.push(`endpoint-reset code=${endpointReset.code}`)
+    const rotated = await runWarp(warp, ["tunnel", "rotate-keys"], 20_000)
+    steps.push(`rotate-keys code=${rotated.code}`)
+    const connected = await runWarp(warp, ["connect"], 20_000)
+    steps.push(`connect code=${connected.code}`)
+    const up = await waitForState(warp, "connected", CONNECT_TIMEOUT_MS)
+    if (up.state !== "connected") {
+      return { status: "failed", reason: `WARP status is ${up.state} after repair`, raw: up.raw }
+    }
+    const postTrace = await probeWarpTrace({ timeoutMs: 6_000 })
+    if (postTrace.leak) {
+      return {
+        status: "failed",
+        reason: "WARP reports Connected but trace still shows warp=off (silent leak)",
+        raw: `colo=${postTrace.colo ?? "unknown"} via=${postTrace.via}`,
+      }
+    }
+    return { status: "connected", wasConnected: false, raw: up.raw }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error)
+    log(`[warp] repair threw: ${message}`)
+    return { status: "failed", reason: message, raw: steps.join(" | ") }
+  }
+}
+
 // Rotate the WARP identity and leave the tunnel connected. Returns a structured
 // outcome instead of throwing so callers can report it without failing the
 // surrounding request or reset.
@@ -281,7 +446,7 @@ export async function rotateWarpEgress(options: WarpRotationOptions = {}): Promi
       }
     }
 
-    ipBefore = await probeEgressIp(8_000)
+    ipBefore = await probeEgressIp(8_000, log)
     step(`ip_before=${ipBefore ?? "unknown"}`)
 
     // Disconnect fully. `warp-cli` accepts commands while the tunnel is still
@@ -326,6 +491,8 @@ export async function rotateWarpEgress(options: WarpRotationOptions = {}): Promi
 
     if (!registrationRotated) {
       lastStep = "rotate-keys"
+      const endpointReset = await runWarp(warp, ["tunnel", "endpoint", "reset"], 15_000)
+      step(`endpoint-reset code=${endpointReset.code} out=${oneLine(endpointReset.stdout || endpointReset.stderr)}`)
       const rotated = await runWarp(warp, ["tunnel", "rotate-keys"], 20_000)
       step(`rotate-keys code=${rotated.code} out=${oneLine(rotated.stdout || rotated.stderr)}`)
       if (rotated.code !== 0) {
@@ -346,9 +513,13 @@ export async function rotateWarpEgress(options: WarpRotationOptions = {}): Promi
     let up = await waitForState(warp, "connected", connectTimeout)
 
     if (up.state !== "connected") {
-      // One bounded retry. A protocol handshake can lose the first attempt
-      // without leaving the daemon in a bad state.
+      // One bounded retry with endpoint reset + key rotation. Never deletes
+      // a non-free registration.
       await runWarp(warp, ["disconnect"], 10_000)
+      const resetRes = await runWarp(warp, ["tunnel", "endpoint", "reset"], 15_000)
+      step(`retry endpoint-reset code=${resetRes.code}`)
+      const rotRes = await runWarp(warp, ["tunnel", "rotate-keys"], 20_000)
+      step(`retry rotate-keys code=${rotRes.code}`)
       await runWarp(warp, ["connect"], 20_000)
       up = await waitForState(warp, "connected", connectTimeout)
       step(`retry status=${up.state}`)
@@ -371,7 +542,7 @@ export async function rotateWarpEgress(options: WarpRotationOptions = {}): Promi
     let ipAfter: string | null = null
     const deadline = Date.now() + probeTimeout
     while (Date.now() < deadline) {
-      ipAfter = await probeEgressIp(6_000)
+      ipAfter = await probeEgressIp(6_000, log)
       if (ipAfter) break
       await sleep(1_500)
     }

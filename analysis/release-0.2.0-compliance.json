@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "tool": "tools/check_020_compliance.py",
+  "timestamp_utc": "2026-12-08T10:06:18.638286+00:00",
+  "root": "${PROJECT_ROOT}",
+  "expected_version": "0.2.0",
+  "success": true,
+  "summary": {
+    "total_checks": 16,
+    "passed": 16,
+    "failed": 0,
+    "failed_checks": []
+  },
+  "checks": {
+    "prohibited_content_zero_hits": {
+      "passed": true,
+      "files_scanned": 9542,
+      "total_hits": 0,
+      "counts": {},
+      "samples": {},
+      "legacy_baseline_hits": {
+        "total": 103,
+        "by_term": {
+          "Tazmyan/LarpCode": 84,
+          "discord.gg": 19
+        },
+        "files_count": 83
+      },
+      "elapsed_seconds": 19.357
+    },
+    "runtime_no_opennexus_repo_reference": {
+      "passed": true,
+      "files_scanned": 9686,
+      "total_hits": 0,
+      "counts": {},
+      "samples": {}
+    },
+    "version_source_VERSION": {
+      "passed": true,
+      "expected": "0.2.0",
+      "observed": "0.2.0"
+    },
+    "version_native_desktop_cargo": {
+      "passed": true,
+      "file": "native/desktop/Cargo.toml",
+      "expected": "0.2.0",
+      "observed": "0.2.0"
+    },
+    "version_native_installer_cargo": {
+      "passed": true,
+      "file": "native/installer/Cargo.toml",
+      "expected": "0.2.0",
+      "observed": "0.2.0"
+    },
+    "version_v5_web_provenance": {
+      "passed": true,
+      "file": "source/packages/v5-web/provenance.json",
+      "field": "version",
+      "expected": "0.2.0",
+      "observed": "0.2.0"
+    },
+    "version_v5_recovery_provenance": {
+      "passed": true,
+      "file": "source/packages/v5-recovery/provenance.json",
+      "field": "productVersion",
+      "expected": "0.2.0",
+      "observed": "0.2.0"
+    },
+    "version_v5_recovery_integration": {
+      "passed": true,
+      "file": "source/packages/v5-recovery/integration.json",
+      "field": "version",
+      "expected": "0.2.0",
+      "observed": "0.2.0"
+    },
+    "invariant_wire_version": {
+      "passed": true,
+      "file": "source/packages/core/src/app.ts",
+      "expected": "2.3.0",
+      "observed": "2.3.0"
+    },
+    "invariant_infinite_9_providers": {
+      "passed": true,
+      "file": "source/packages/core/src/cathorizon-infinite.ts",
+      "expected": [
+        "opencode",
+        "pollinations",
+        "beaverai",
+        "ovhcloud",
+        "kilo-free",
+        "vireonix",
+        "jarvisclaw",
+        "apisfreellm",
+        "miklium"
+      ],
+      "observed": [
+        "opencode",
+        "pollinations",
+        "beaverai",
+        "ovhcloud",
+        "kilo-free",
+        "vireonix",
+        "jarvisclaw",
+        "apisfreellm",
+        "miklium"
+      ]
+    },
+    "invariant_gateway_4_excluded_providers": {
+      "passed": true,
+      "file": "source/packages/server/src/gambiarra-local-gateway.ts",
+      "expected": [
+        "xingchi",
+        "freegg",
+        "agentrouter",
+        "agentrouter-gemini"
+      ],
+      "observed": [
+        "xingchi",
+        "freegg",
+        "agentrouter",
+        "agentrouter-gemini"
+      ]
+    },
+    "attribution_opennexus_license": {
+      "passed": true,
+      "file": "notices/OpenNexus-LICENSE",
+      "has_mit_license": true,
+      "has_ryannxz9": true
+    },
+    "attribution_notices_readme": {
+      "passed": true,
+      "file": "notices/README.md",
+      "references_opennexus_license": true
+    },
+    "attribution_notices_dependencies": {
+      "passed": true,
+      "file": "notices/DEPENDENCIES.md",
+      "references_opennexus_license": true
+    },
+    "csp_index_html_studio_external_script": {
+      "passed": true,
+      "file": "source/packages/v5-web/assets/index.html",
+      "expected_src": "/_assets/cathorizon-studio.js",
+      "matching_script_tags": 1,
+      "studio_asset_exists": true,
+      "studio_asset_bytes": 119167
+    },
+    "csp_no_extra_inline_scripts": {
+      "passed": true,
+      "file": "source/packages/v5-web/assets/index.html",
+      "allowed_inline_id": "lc-theme-preload-script",
+      "total_script_tags": 3,
+      "inline_script_ids": [
+        "lc-theme-preload-script"
+      ],
+      "unexpected_inline_scripts": []
+    }
+  }
+}

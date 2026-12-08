@@ -34861,7 +34861,7 @@ function i4(e) {
     SSR: !1,
     VITE_OPENCODE_CHANNEL: `local`,
     VITE_OPENCODE_SERVER_MODE: `origin`,
-    VITE_OPENCODE_VERSION: `0.1.3`
+    VITE_OPENCODE_VERSION: `0.2.0`
   }, {
     preserveEmptyStrings: e?.preserveEmptyStrings
   });

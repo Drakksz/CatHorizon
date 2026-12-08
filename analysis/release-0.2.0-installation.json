@@ -1,0 +1,84 @@
+{
+  "setup": "${PROJECT_ROOT}\\dist\\release-0.2.0\\CatHorizon-Setup.exe",
+  "destination": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon",
+  "state_preexisting": true,
+  "runs": [
+    {
+      "phase": "01-install",
+      "real_installation": true,
+      "success": true,
+      "setup_sha256": "3b2a72a66e234625f2149d22c34114d311d2622a16091ea95e4ea865de9f994c",
+      "options": {
+        "destination": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon",
+        "network": true,
+        "desktop": true,
+        "path": true,
+        "title": "CatHorizon 0.2.0",
+        "brand": "CatHorizon 0.2.0",
+        "heading": "Instalar."
+      },
+      "progress": "100%",
+      "message": "Instalação concluída. Opções selecionadas foram verificadas.",
+      "cleanup": {
+        "scope": "private Job Object containing only the created installer and its descendants",
+        "wm_close_sent": false,
+        "forced_owned_job": true,
+        "root_exit_code": 0,
+        "root_stopped": true
+      }
+    },
+    {
+      "phase": "02-reinstall",
+      "real_installation": true,
+      "success": true,
+      "setup_sha256": "3b2a72a66e234625f2149d22c34114d311d2622a16091ea95e4ea865de9f994c",
+      "options": {
+        "destination": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon",
+        "network": true,
+        "desktop": true,
+        "path": true,
+        "title": "CatHorizon 0.2.0",
+        "brand": "CatHorizon 0.2.0",
+        "heading": "Instalar."
+      },
+      "progress": "100%",
+      "message": "Instalação concluída. Opções selecionadas foram verificadas.",
+      "cleanup": {
+        "scope": "private Job Object containing only the created installer and its descendants",
+        "wm_close_sent": false,
+        "forced_owned_job": false,
+        "root_exit_code": 0,
+        "root_stopped": true
+      }
+    }
+  ],
+  "success": true,
+  "model_request": false,
+  "first_validation": {
+    "verified_files": 39,
+    "uninstall_registry_verified": true,
+    "user_path_verified": true,
+    "start_menu_shortcuts_verified": true,
+    "graphical_shortcut_without_console": true,
+    "interactive_cli_shortcut_preserved": true,
+    "installed_launcher_sources_match": true
+  },
+  "autojb_first_install": "existing bytes preserved",
+  "reinstall_validation": {
+    "verified_files": 39,
+    "uninstall_registry_verified": true,
+    "user_path_verified": true,
+    "start_menu_shortcuts_verified": true,
+    "graphical_shortcut_without_console": true,
+    "interactive_cli_shortcut_preserved": true,
+    "installed_launcher_sources_match": true
+  },
+  "autojb_reinstall_preserved": true,
+  "product_version": "0.2.0",
+  "build_revision": "20261208-063904-492b34",
+  "engine_sha256": "85573649b3617ab8cb6a47beb4c3be32238f157632477f5afb00259467a55567",
+  "host_sha256": "cc82cca4d3c81ecdcaf56a5526e2fb577c1c45c59b202bc0860a387efc16d600",
+  "evidence": "analysis/release-0.2.0-installation/result.json",
+  "source_result_sha256": "5b7c982d74da3e06906e61e6ff1011dcb60f808cd23e2fa09ce145fcfa0a2d43",
+  "gui_and_cli_shortcuts_validated": true
+}

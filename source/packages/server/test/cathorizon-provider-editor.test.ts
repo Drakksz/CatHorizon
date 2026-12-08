@@ -1,16 +1,30 @@
 import fs from "node:fs/promises"
+import os from "node:os"
 import path from "node:path"
 import { expect } from "bun:test"
 import { CathorizonProviderCredentials } from "@opencode/core/cathorizon-provider-credentials"
 import { Credential } from "@opencode/core/credential"
 import { GambiarraCustomProviders } from "@opencode/core/gambiarra-custom-providers"
 import { Integration } from "@opencode/core/integration"
+import { Global } from "@opencode/util/global"
 import { Effect, Layer } from "effect"
 import { HttpRouter, HttpServer } from "effect/http"
 import { testEffect } from "../../core/test/lib/effect"
 import { withEnv } from "../../core/test/fixture/env"
 import { PluginTestLayer } from "../../core/test/plugin/fixture"
 import { GambiarraMarketplaceLayer } from "../src/handlers/gambiarra-marketplace"
+
+const tempRoot = path.resolve(os.tmpdir())
+const resolvedConfig = path.resolve(Global.Path.config)
+const resolvedData = path.resolve(Global.Path.data)
+if (
+  !process.env.XDG_CONFIG_HOME ||
+  !process.env.XDG_DATA_HOME ||
+  !resolvedConfig.startsWith(tempRoot + path.sep) ||
+  !resolvedData.startsWith(tempRoot + path.sep)
+) {
+  throw new Error("Provider editor HTTP tests require isolated temporary XDG_CONFIG_HOME and XDG_DATA_HOME")
+}
 
 const it = testEffect(PluginTestLayer)
 

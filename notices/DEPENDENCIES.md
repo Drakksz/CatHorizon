@@ -43,6 +43,31 @@ da base GeoIP IPFire, distribuída sob CC BY-SA 4.0. A URL, o tamanho e o hash
 ficam em `../analysis/tor-license.json`. O aviso não comprova a revisão de
 build de todas as bibliotecas estáticas do executável Windows fornecido.
 
+## OpenNexus
+
+Parte dos recursos introduzidos no CatHorizon `0.2.0` adapta conceitos, fluxos e
+catálogos do projeto OpenNexus (`https://github.com/RyanNXZ9/OpenNexus`),
+distribuído sob licença MIT. O aviso integral foi preservado byte a byte em
+`OpenNexus-LICENSE` (`Copyright (c) 2026 RyanNXZ9 — OpenNexus`, 1.079 bytes,
+SHA-256 `037484464db3fbf6914d7fe57b7b168df7081a57859cdd33b8efd2f95244e785`).
+
+Escopo das adaptações no CatHorizon `0.2.0`:
+
+- cenas ASCII procedurais, Estúdio de Aparência (temas, borda prismática e
+  conceitos de mascotes);
+- scanner estático offline;
+- heatmap de uso de tokens;
+- manifestos de backup nomeados;
+- failover e higiene de contexto do gateway local;
+- experiência de catálogo curado benigno (skills, MCPs e repositórios);
+- fluxos de diagnóstico, verificação de vazamento WARP, exclusão de nós de saída
+  Tor e verificador de atualizações.
+
+O CatHorizon reimplementa esses recursos nativamente em TypeScript, JavaScript e
+Rust sem empacotar executáveis Python nem bibliotecas vendored de terceiros do
+OpenNexus. A atribuição MIT cobre exclusivamente os componentes derivados do
+OpenNexus e não reclassifica material recuperado do V5 (`NOASSERTION`).
+
 ## Outras dependências
 
 As dependências do motor compilado estão declaradas no `package.json` e no

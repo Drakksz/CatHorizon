@@ -82,3 +82,31 @@ test("V5 update confirmation wraps the actual native answer in an ok object", as
     assert.equal(result.ok, answer);
   }
 });
+
+test("launchVerifiedInstaller sends strict version IPC envelope from native and electron aliases", async () => {
+  const { window, messages } = context();
+  const p1 = window.__CATHORIZON_NATIVE__.launchVerifiedInstaller("0.2.0");
+  const req1 = messages.shift();
+  assert.equal(req1.method, "launchVerifiedInstaller");
+  assert.deepEqual(req1.params, { version: "0.2.0" });
+  assert.equal(req1.token, "private-window-capability");
+  window.__catHorizonIpcResolve({ id: req1.id, ok: true, result: { ok: true, version: "0.2.0" }, error: null });
+  assert.deepEqual(await p1, { ok: true, version: "0.2.0" });
+
+  const p2 = window.electron.larpcode.launchVerifiedInstaller("0.2.1");
+  const req2 = messages.shift();
+  assert.equal(req2.method, "launchVerifiedInstaller");
+  assert.deepEqual(req2.params, { version: "0.2.1" });
+  window.__catHorizonIpcResolve({ id: req2.id, ok: false, result: null, error: "SHA-256 mismatch" });
+  await assert.rejects(p2, /SHA-256 mismatch/);
+});
+
+test("openWebsite opens Drakksz/CatHorizon GitHub repository", async () => {
+  const { window, messages } = context();
+  const promise = window.electron.larpcode.openWebsite();
+  const request = messages.shift();
+  assert.equal(request.method, "openExternal");
+  assert.deepEqual(request.params, { url: "https://github.com/Drakksz/CatHorizon" });
+  window.__catHorizonIpcResolve({ id: request.id, ok: true, result: { ok: true }, error: null });
+  assert.deepEqual(await promise, { ok: true });
+});

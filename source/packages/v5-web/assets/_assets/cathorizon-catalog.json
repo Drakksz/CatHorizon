@@ -1,0 +1,874 @@
+{
+  "schema": 1,
+  "product": "CatHorizon Curated Dev Catalog",
+  "skills": 45,
+  "mcps": 14,
+  "entries": [
+    {
+      "id": "skill:cpp-core",
+      "kind": "skill",
+      "slug": "cpp-core",
+      "name": "C++ Core (C++20/MSVC)",
+      "category": "Desenvolvimento",
+      "description": "Padrões modernos de C++20/23: RAII, ownership explícito, CMake e MSVC x64.",
+      "tags": [
+        "cpp",
+        "raii",
+        "cmake"
+      ]
+    },
+    {
+      "id": "skill:rust-systems",
+      "kind": "skill",
+      "slug": "rust-systems",
+      "name": "Rust Systems",
+      "category": "Desenvolvimento",
+      "description": "Rust idiomático e seguro: ownership, anyhow/thiserror, FFI seguro e Cargo workspaces.",
+      "tags": [
+        "rust",
+        "systems",
+        "cargo"
+      ]
+    },
+    {
+      "id": "skill:typescript-strict",
+      "kind": "skill",
+      "slug": "typescript-strict",
+      "name": "TypeScript Strict & Effect",
+      "category": "Desenvolvimento",
+      "description": "Tipagem estrita, uniões discriminadas, validação de schema e runtime Bun/Node.",
+      "tags": [
+        "typescript",
+        "bun",
+        "effect"
+      ]
+    },
+    {
+      "id": "skill:csharp-dotnet",
+      "kind": "skill",
+      "slug": "csharp-dotnet",
+      "name": "C# & .NET Moderno",
+      "category": "Desenvolvimento",
+      "description": "Records, pattern matching, Span<T>, async/await com CancellationToken e DI limpa.",
+      "tags": [
+        "csharp",
+        "dotnet"
+      ]
+    },
+    {
+      "id": "skill:python-engineering",
+      "kind": "skill",
+      "slug": "python-engineering",
+      "name": "Python Engineering",
+      "category": "Desenvolvimento",
+      "description": "Python 3.11+ tipado: pathlib, dataclasses, subprocess seguro sem shell=True e pytest.",
+      "tags": [
+        "python",
+        "pytest"
+      ]
+    },
+    {
+      "id": "skill:go-services",
+      "kind": "skill",
+      "slug": "go-services",
+      "name": "Go Services",
+      "category": "Desenvolvimento",
+      "description": "Concorrência limpa com context, erros encapsulados (%w) e serviços HTTP resilientes.",
+      "tags": [
+        "go",
+        "http",
+        "concurrency"
+      ]
+    },
+    {
+      "id": "skill:sql-optimization",
+      "kind": "skill",
+      "slug": "sql-optimization",
+      "name": "SQL & SQLite Optimization",
+      "category": "Desenvolvimento",
+      "description": "Índices compostos, EXPLAIN QUERY PLAN, WAL mode e migrações reversíveis.",
+      "tags": [
+        "sql",
+        "sqlite",
+        "postgres"
+      ]
+    },
+    {
+      "id": "skill:windows-internals",
+      "kind": "skill",
+      "slug": "windows-internals",
+      "name": "Windows Internals & Desktop",
+      "category": "Desenvolvimento",
+      "description": "Win32, handles, processos sem console, WebView2, caminhos longos e instaladores.",
+      "tags": [
+        "windows",
+        "win32",
+        "webview2"
+      ]
+    },
+    {
+      "id": "skill:git-workflow",
+      "kind": "skill",
+      "slug": "git-workflow",
+      "name": "Git Workflow & Hygiene",
+      "category": "Desenvolvimento",
+      "description": "Commits atômicos, bisect, worktrees e diffs limpos sem artefatos locais.",
+      "tags": [
+        "git",
+        "workflow"
+      ]
+    },
+    {
+      "id": "skill:api-contract-design",
+      "kind": "skill",
+      "slug": "api-contract-design",
+      "name": "API Contract Design",
+      "category": "Desenvolvimento",
+      "description": "Design de APIs HTTP/SSE/JSON-RPC: códigos de status exatos, erros claros e idempotência.",
+      "tags": [
+        "api",
+        "http",
+        "sse"
+      ]
+    },
+    {
+      "id": "skill:simplify-code",
+      "kind": "skill",
+      "slug": "simplify-code",
+      "name": "Safe Code Refactor",
+      "category": "Desenvolvimento",
+      "description": "Refatoração incremental preservando comportamento externo com verificação antes e depois.",
+      "tags": [
+        "refactor",
+        "clean-code"
+      ]
+    },
+    {
+      "id": "skill:architecture-diagram",
+      "kind": "skill",
+      "slug": "architecture-diagram",
+      "name": "Architecture Diagrams",
+      "category": "Desenvolvimento",
+      "description": "Diagramas claros de fluxo, sequência e fronteiras de módulo em Mermaid ou SVG.",
+      "tags": [
+        "architecture",
+        "mermaid",
+        "svg"
+      ]
+    },
+    {
+      "id": "skill:codebase-inspection",
+      "kind": "skill",
+      "slug": "codebase-inspection",
+      "name": "Codebase Inspection",
+      "category": "Desenvolvimento",
+      "description": "Mapeamento rápido de repositórios desconhecidos: entrypoints, rotas, build e testes.",
+      "tags": [
+        "exploration",
+        "codebase"
+      ]
+    },
+    {
+      "id": "skill:spike-prototype",
+      "kind": "skill",
+      "slug": "spike-prototype",
+      "name": "Spike Prototype",
+      "category": "Desenvolvimento",
+      "description": "Experimentos descartáveis com hipótese clara, critério de sucesso e descarte limpo.",
+      "tags": [
+        "prototype",
+        "spike"
+      ]
+    },
+    {
+      "id": "skill:mcp-authoring",
+      "kind": "skill",
+      "slug": "mcp-authoring",
+      "name": "MCP Server Authoring",
+      "category": "Desenvolvimento",
+      "description": "Criação de servidores MCP confiáveis via stdio/HTTP com schemas estritos e timeouts.",
+      "tags": [
+        "mcp",
+        "jsonrpc",
+        "tools"
+      ]
+    },
+    {
+      "id": "skill:skill-authoring",
+      "kind": "skill",
+      "slug": "skill-authoring",
+      "name": "Skill Authoring",
+      "category": "Desenvolvimento",
+      "description": "Estruturação de arquivos SKILL.md objetivos, com frontmatter YAML e escopo verificável.",
+      "tags": [
+        "skills",
+        "markdown"
+      ]
+    },
+    {
+      "id": "skill:systematic-debugging",
+      "kind": "skill",
+      "slug": "systematic-debugging",
+      "name": "Systematic Debugging",
+      "category": "Debugging & QA",
+      "description": "Depuração em 4 fases: reproduzir, isolar causa raiz, corrigir na camada certa e provar regressão.",
+      "tags": [
+        "debugging",
+        "root-cause"
+      ]
+    },
+    {
+      "id": "skill:test-driven-development",
+      "kind": "skill",
+      "slug": "test-driven-development",
+      "name": "Test-Driven Development",
+      "category": "Debugging & QA",
+      "description": "Ciclo RED-GREEN-REFACTOR com fixtures isoladas e foco em invariantes reais.",
+      "tags": [
+        "tdd",
+        "testing"
+      ]
+    },
+    {
+      "id": "skill:node-inspect-debugger",
+      "kind": "skill",
+      "slug": "node-inspect-debugger",
+      "name": "Node/Bun Inspect Debugger",
+      "category": "Debugging & QA",
+      "description": "Uso de --inspect, breakpoints, heap snapshots e perfis de CPU em Node.js e Bun.",
+      "tags": [
+        "nodejs",
+        "bun",
+        "profiler"
+      ]
+    },
+    {
+      "id": "skill:python-debugpy",
+      "kind": "skill",
+      "slug": "python-debugpy",
+      "name": "Python Debugpy & PDB",
+      "category": "Debugging & QA",
+      "description": "Depuração interativa de scripts Python com pdb, faulthandler e debugpy.",
+      "tags": [
+        "python",
+        "debugpy"
+      ]
+    },
+    {
+      "id": "skill:playwright-qa",
+      "kind": "skill",
+      "slug": "playwright-qa",
+      "name": "Playwright & WebView2 QA",
+      "category": "Debugging & QA",
+      "description": "Verificação visual e funcional via Playwright/CDP: zero pageerror, seletores estáveis e screenshots.",
+      "tags": [
+        "playwright",
+        "qa",
+        "webview2"
+      ]
+    },
+    {
+      "id": "skill:requesting-code-review",
+      "kind": "skill",
+      "slug": "requesting-code-review",
+      "name": "Code Review Checklist",
+      "category": "Debugging & QA",
+      "description": "Revisão independente focada em bugs sutis, segurança, vazamentos e cobertura de testes.",
+      "tags": [
+        "review",
+        "quality"
+      ]
+    },
+    {
+      "id": "skill:performance-profiling",
+      "kind": "skill",
+      "slug": "performance-profiling",
+      "name": "Performance Profiling",
+      "category": "Debugging & QA",
+      "description": "Medição rigorosa de latência, TTFT, CPU e RAM com baseline comparável.",
+      "tags": [
+        "performance",
+        "benchmark"
+      ]
+    },
+    {
+      "id": "skill:defensive-code-audit",
+      "kind": "skill",
+      "slug": "defensive-code-audit",
+      "name": "Defensive Code Audit",
+      "category": "Debugging & QA",
+      "description": "Auditoria defensiva de path traversal, command injection, XSS, CSP e exposição de segredos.",
+      "tags": [
+        "security",
+        "defensive",
+        "audit"
+      ]
+    },
+    {
+      "id": "skill:supply-chain-review",
+      "kind": "skill",
+      "slug": "supply-chain-review",
+      "name": "Supply-Chain Review",
+      "category": "Debugging & QA",
+      "description": "Revisão de dependências, lockfiles congelados, scripts de build e integridade SHA-256.",
+      "tags": [
+        "supply-chain",
+        "sha256",
+        "lockfile"
+      ]
+    },
+    {
+      "id": "skill:ghidra-analysis",
+      "kind": "skill",
+      "slug": "ghidra-analysis",
+      "name": "Ghidra Static Analysis",
+      "category": "Engenharia Reversa",
+      "description": "Fluxo estruturado no Ghidra: recuperação de tipos, assinaturas, xrefs e notas auditáveis.",
+      "tags": [
+        "ghidra",
+        "re",
+        "static"
+      ]
+    },
+    {
+      "id": "skill:ida-pro-workflow",
+      "kind": "skill",
+      "slug": "ida-pro-workflow",
+      "name": "IDA Pro Workflow",
+      "category": "Engenharia Reversa",
+      "description": "Análise estática com IDA: RTTI, vtables, estruturas C e exportação limpa de achados.",
+      "tags": [
+        "ida",
+        "re",
+        "vtables"
+      ]
+    },
+    {
+      "id": "skill:radare2-rizin",
+      "kind": "skill",
+      "slug": "radare2-rizin",
+      "name": "Radare2 / Rizin Triage",
+      "category": "Engenharia Reversa",
+      "description": "Triagem rápida em linha de comando: seções, imports, strings, xrefs e comparação binária.",
+      "tags": [
+        "radare2",
+        "rizin",
+        "re"
+      ]
+    },
+    {
+      "id": "skill:assembly-x64",
+      "kind": "skill",
+      "slug": "assembly-x64",
+      "name": "x86-64 Assembly Reading",
+      "category": "Engenharia Reversa",
+      "description": "Leitura fluente de assembly x64 (MSVC/Clang/GCC): registradores, stack frames, SSE e jump tables.",
+      "tags": [
+        "x64",
+        "assembly",
+        "re"
+      ]
+    },
+    {
+      "id": "skill:pe-binary-triage",
+      "kind": "skill",
+      "slug": "pe-binary-triage",
+      "name": "PE Binary Triage",
+      "category": "Engenharia Reversa",
+      "description": "Inspeção defensiva de binários PE: headers, seções, entropia, packers e assinatura Authenticode.",
+      "tags": [
+        "pe",
+        "windows",
+        "triage"
+      ]
+    },
+    {
+      "id": "skill:protocol-analysis",
+      "kind": "skill",
+      "slug": "protocol-analysis",
+      "name": "Protocol Analysis",
+      "category": "Engenharia Reversa",
+      "description": "Análise defensiva de protocolos HTTP/WS/binários via Wireshark e capturas locais.",
+      "tags": [
+        "protocol",
+        "wireshark",
+        "network"
+      ]
+    },
+    {
+      "id": "skill:save-format-analysis",
+      "kind": "skill",
+      "slug": "save-format-analysis",
+      "name": "Save Format Analysis",
+      "category": "Engenharia Reversa",
+      "description": "Documentação segura de formatos de save/config: versão, checksums, backup e round-trip.",
+      "tags": [
+        "saves",
+        "binary",
+        "checksum"
+      ]
+    },
+    {
+      "id": "skill:ui-design-systems",
+      "kind": "skill",
+      "slug": "ui-design-systems",
+      "name": "UI Design Systems",
+      "category": "Design & Mídia",
+      "description": "Tipografia, tokens semânticos dark/light, vidro fosco legível e hierarquia limpa.",
+      "tags": [
+        "ui",
+        "css",
+        "design"
+      ]
+    },
+    {
+      "id": "skill:design-md-spec",
+      "kind": "skill",
+      "slug": "design-md-spec",
+      "name": "DESIGN.md Specification",
+      "category": "Design & Mídia",
+      "description": "Documentação portátil de tokens de cor, tipografia, espaçamento e estados interativos.",
+      "tags": [
+        "design-tokens",
+        "spec"
+      ]
+    },
+    {
+      "id": "skill:canvas-shaders-p5",
+      "kind": "skill",
+      "slug": "canvas-shaders-p5",
+      "name": "Canvas 2D & Motion Guards",
+      "category": "Design & Mídia",
+      "description": "Animações Canvas 2D suaves com controle de FPS, atlas de sprites e pausa automática ao perder foco.",
+      "tags": [
+        "canvas",
+        "animation",
+        "performance"
+      ]
+    },
+    {
+      "id": "skill:ascii-generative-art",
+      "kind": "skill",
+      "slug": "ascii-generative-art",
+      "name": "Procedural ASCII Art",
+      "category": "Design & Mídia",
+      "description": "Campos procedurais de caracteres com rampas ASCII/Braille/Blocos/Katakana e cache de atlas.",
+      "tags": [
+        "ascii",
+        "generative",
+        "canvas"
+      ]
+    },
+    {
+      "id": "skill:infographic-layouts",
+      "kind": "skill",
+      "slug": "infographic-layouts",
+      "name": "Data & KPI Layouts",
+      "category": "Design & Mídia",
+      "description": "Cards de métricas, heatmaps diários e barras comparativas claras em espaço compacto.",
+      "tags": [
+        "dataviz",
+        "ui",
+        "kpi"
+      ]
+    },
+    {
+      "id": "skill:accessibility-a11y",
+      "kind": "skill",
+      "slug": "accessibility-a11y",
+      "name": "Accessibility (A11y)",
+      "category": "Design & Mídia",
+      "description": "HTML semântico, ARIA, foco por teclado, alvos clicáveis e suporte a reduced-motion.",
+      "tags": [
+        "a11y",
+        "aria",
+        "ux"
+      ]
+    },
+    {
+      "id": "skill:docs-technical-writing",
+      "kind": "skill",
+      "slug": "docs-technical-writing",
+      "name": "Technical Writing",
+      "category": "Produtividade & Docs",
+      "description": "Documentação clara, direta e verificável para READMEs, guias de uso e notas de release.",
+      "tags": [
+        "docs",
+        "writing"
+      ]
+    },
+    {
+      "id": "skill:document-action-items",
+      "kind": "skill",
+      "slug": "document-action-items",
+      "name": "Document to Action Items",
+      "category": "Produtividade & Docs",
+      "description": "Extração de tarefas, responsáveis, dependências e riscos a partir de especificações.",
+      "tags": [
+        "planning",
+        "tasks"
+      ]
+    },
+    {
+      "id": "skill:pdf-docx-workflows",
+      "kind": "skill",
+      "slug": "pdf-docx-workflows",
+      "name": "PDF, DOCX & XLSX Workflows",
+      "category": "Produtividade & Docs",
+      "description": "Geração, leitura e validação programática de documentos PDF, Word e planilhas.",
+      "tags": [
+        "pdf",
+        "docx",
+        "xlsx"
+      ]
+    },
+    {
+      "id": "skill:obsidian-knowledge-base",
+      "kind": "skill",
+      "slug": "obsidian-knowledge-base",
+      "name": "Markdown Knowledge Base",
+      "category": "Produtividade & Docs",
+      "description": "Organização de notas técnicas em Markdown interligado com índice e metadados limpos.",
+      "tags": [
+        "markdown",
+        "notes",
+        "obsidian"
+      ]
+    },
+    {
+      "id": "skill:github-cli-ops",
+      "kind": "skill",
+      "slug": "github-cli-ops",
+      "name": "GitHub CLI Operations",
+      "category": "Produtividade & Docs",
+      "description": "Fluxos seguros com gh CLI: PRs, issues, releases versionadas e conferência de hashes.",
+      "tags": [
+        "github",
+        "gh",
+        "release"
+      ]
+    },
+    {
+      "id": "skill:arxiv-research-digest",
+      "kind": "skill",
+      "slug": "arxiv-research-digest",
+      "name": "Research Digest & Citations",
+      "category": "Produtividade & Docs",
+      "description": "Síntese técnica de artigos científicos com citações verificáveis e limites metodológicos.",
+      "tags": [
+        "research",
+        "arxiv",
+        "citations"
+      ]
+    },
+    {
+      "id": "skill:weekly-engineering-review",
+      "kind": "skill",
+      "slug": "weekly-engineering-review",
+      "name": "Weekly Engineering Review",
+      "category": "Produtividade & Docs",
+      "description": "Revisão semanal objetiva: entregas concluídas, pendências, dívidas técnicas e próximos passos.",
+      "tags": [
+        "review",
+        "engineering"
+      ]
+    },
+    {
+      "id": "mcp:filesystem-mcp",
+      "kind": "mcp",
+      "name": "filesystem-mcp",
+      "repo": "modelcontextprotocol/servers",
+      "category": "Core & Dev",
+      "description": "Acesso controlado a diretórios locais via MCP oficial de referência.",
+      "tags": [
+        "files",
+        "local",
+        "official"
+      ],
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem@latest",
+        "<DIRETORIO_PERMITIDO>"
+      ],
+      "environment": {},
+      "notes": "Substitua <DIRETORIO_PERMITIDO> pelo caminho da pasta de trabalho desejada. Requer Node.js 18+."
+    },
+    {
+      "id": "mcp:memory-mcp",
+      "kind": "mcp",
+      "name": "memory-mcp",
+      "repo": "modelcontextprotocol/servers",
+      "category": "Core & Dev",
+      "description": "Grafo de memória persistente local entre sessões usando o servidor MCP oficial.",
+      "tags": [
+        "memory",
+        "knowledge-graph",
+        "official"
+      ],
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-memory@latest"
+      ],
+      "environment": {},
+      "notes": "Pronto para uso imediato com Node.js 18+ sem credenciais externas."
+    },
+    {
+      "id": "mcp:github-mcp",
+      "kind": "mcp",
+      "name": "github-mcp",
+      "repo": "github/github-mcp-server",
+      "category": "Core & Dev",
+      "description": "Integração oficial com repositórios, issues, pull requests e releases do GitHub.",
+      "tags": [
+        "github",
+        "git",
+        "prs"
+      ],
+      "command": [
+        "docker",
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "environment": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": ""
+      },
+      "notes": "Requer Docker e um Personal Access Token configurado em GITHUB_PERSONAL_ACCESS_TOKEN."
+    },
+    {
+      "id": "mcp:ghidra-mcp",
+      "kind": "mcp",
+      "name": "ghidra-mcp",
+      "repo": "LaurieWired/GhidraMCP",
+      "category": "Engenharia Reversa",
+      "description": "Ponte MCP para análise estática, decompilação e renomeação de símbolos no Ghidra.",
+      "tags": [
+        "ghidra",
+        "re",
+        "decompiler"
+      ],
+      "command": [
+        "uvx",
+        "--from",
+        "git+https://github.com/LaurieWired/GhidraMCP",
+        "ghidra-mcp",
+        "--ghidra-server",
+        "http://127.0.0.1:8080/"
+      ],
+      "environment": {},
+      "notes": "Requer uv/uvx e o plugin GhidraMCP ativo na sessão local do Ghidra."
+    },
+    {
+      "id": "mcp:radare2-mcp",
+      "kind": "mcp",
+      "name": "radare2-mcp",
+      "repo": "radareorg/radare2-mcp",
+      "category": "Engenharia Reversa",
+      "description": "Servidor MCP oficial do radare2 para desmontagem, funções, strings e xrefs.",
+      "tags": [
+        "radare2",
+        "re",
+        "disassembly"
+      ],
+      "command": [
+        "r2pm",
+        "-r",
+        "r2mcp"
+      ],
+      "environment": {},
+      "notes": "Requer radare2 e o pacote r2mcp instalado via r2pm."
+    },
+    {
+      "id": "mcp:wireshark-mcp",
+      "kind": "mcp",
+      "name": "wireshark-mcp",
+      "repo": "bx33661/Wireshark-MCP",
+      "category": "Engenharia Reversa",
+      "description": "Inspeção defensiva de capturas .pcap/.pcapng e filtros de protocolo via tshark.",
+      "tags": [
+        "wireshark",
+        "pcap",
+        "network"
+      ],
+      "command": [
+        "uvx",
+        "wireshark-mcp"
+      ],
+      "environment": {},
+      "notes": "Requer Wireshark/tshark no PATH e uvx."
+    },
+    {
+      "id": "mcp:virustotal-mcp",
+      "kind": "mcp",
+      "name": "virustotal-mcp",
+      "repo": "VirusTotal/virustotal-mcp",
+      "category": "Segurança Defensiva",
+      "description": "Consulta defensiva de hashes SHA-256, domínios e relatórios de ameaças no VirusTotal.",
+      "tags": [
+        "virustotal",
+        "defensive",
+        "threat-intel"
+      ],
+      "command": [
+        "uvx",
+        "vt-mcp==0.9.9"
+      ],
+      "environment": {
+        "VTAI_TOKEN": ""
+      },
+      "notes": "Requer uvx e chave pessoal do VirusTotal em VTAI_TOKEN."
+    },
+    {
+      "id": "mcp:semgrep-mcp",
+      "kind": "mcp",
+      "name": "semgrep-mcp",
+      "repo": "semgrep/mcp",
+      "category": "Segurança Defensiva",
+      "description": "Análise estática SAST com Semgrep para detectar bugs de segurança no código-fonte.",
+      "tags": [
+        "sast",
+        "semgrep",
+        "defensive"
+      ],
+      "command": [
+        "uvx",
+        "semgrep-mcp"
+      ],
+      "environment": {},
+      "notes": "Requer uvx. Executa regras SAST defensivas localmente no workspace."
+    },
+    {
+      "id": "mcp:codeql-mcp",
+      "kind": "mcp",
+      "name": "codeql-mcp",
+      "repo": "JordyZomer/codeql-mcp",
+      "category": "Segurança Defensiva",
+      "description": "Consultas CodeQL em bancos de código para auditoria estática de fluxo de dados.",
+      "tags": [
+        "sast",
+        "codeql",
+        "defensive"
+      ],
+      "command": [
+        "uv",
+        "--directory",
+        "<DIRETORIO_CODEQL_MCP>",
+        "run",
+        "mcp",
+        "run",
+        "server.py"
+      ],
+      "environment": {},
+      "notes": "Substitua <DIRETORIO_CODEQL_MCP> pela pasta local clonada do servidor CodeQL MCP."
+    },
+    {
+      "id": "mcp:kubernetes-mcp",
+      "kind": "mcp",
+      "name": "kubernetes-mcp",
+      "repo": "containers/kubernetes-mcp-server",
+      "category": "Cloud & Infra",
+      "description": "Inspeção e diagnóstico de clusters Kubernetes usando seu kubeconfig local.",
+      "tags": [
+        "k8s",
+        "kubernetes",
+        "cloud"
+      ],
+      "command": [
+        "npx",
+        "-y",
+        "kubernetes-mcp-server@latest"
+      ],
+      "environment": {},
+      "notes": "Usa o contexto do ~/.kube/config local. Requer Node.js 18+."
+    },
+    {
+      "id": "mcp:aws-mcp",
+      "kind": "mcp",
+      "name": "aws-mcp",
+      "repo": "awslabs/mcp",
+      "category": "Cloud & Infra",
+      "description": "Proxy MCP oficial da AWS Labs para documentação e serviços AWS configurados.",
+      "tags": [
+        "aws",
+        "cloud",
+        "infra"
+      ],
+      "command": [
+        "uvx",
+        "mcp-proxy-for-aws@latest",
+        "https://aws-mcp.us-east-1.api.aws/mcp"
+      ],
+      "environment": {},
+      "notes": "Usa credenciais AWS padrão configuradas localmente (AWS CLI / perfil)."
+    },
+    {
+      "id": "mcp:azure-mcp",
+      "kind": "mcp",
+      "name": "azure-mcp",
+      "repo": "microsoft/mcp",
+      "category": "Cloud & Infra",
+      "description": "Servidor MCP oficial da Microsoft para recursos e diagnósticos Azure.",
+      "tags": [
+        "azure",
+        "cloud",
+        "microsoft"
+      ],
+      "command": [
+        "npx",
+        "-y",
+        "@azure/mcp@latest",
+        "server",
+        "start"
+      ],
+      "environment": {},
+      "notes": "Usa Azure CLI (az login) / DefaultAzureCredential. Requer Node.js LTS."
+    },
+    {
+      "id": "mcp:gcp-mcp",
+      "kind": "mcp",
+      "name": "gcp-mcp",
+      "repo": "googleapis/gcloud-mcp",
+      "category": "Cloud & Infra",
+      "description": "Servidor MCP oficial do Google Cloud para operações com gcloud CLI.",
+      "tags": [
+        "gcp",
+        "cloud",
+        "google"
+      ],
+      "command": [
+        "npx",
+        "-y",
+        "@google-cloud/gcloud-mcp"
+      ],
+      "environment": {},
+      "notes": "Requer gcloud CLI autenticado localmente e Node.js LTS."
+    },
+    {
+      "id": "mcp:qemu-mcp",
+      "kind": "mcp",
+      "name": "qemu-mcp",
+      "repo": "cnitlrt/qemu-kernel-mcp",
+      "category": "Engenharia Reversa",
+      "description": "Controle de máquinas virtuais QEMU e depuração de firmware/kernel em laboratório isolado.",
+      "tags": [
+        "qemu",
+        "vm",
+        "debugging"
+      ],
+      "command": [
+        "uv",
+        "--directory",
+        "<DIRETORIO_QEMU_MCP>",
+        "run",
+        "qemu-kernel-mcp"
+      ],
+      "environment": {},
+      "notes": "Substitua <DIRETORIO_QEMU_MCP> pelo diretório local do servidor QEMU MCP."
+    }
+  ]
+}

@@ -1,4 +1,6 @@
+import fs from "node:fs"
 import http from "node:http"
+import path from "node:path"
 import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto"
 import {
   ai,
@@ -12,6 +14,7 @@ import {
 } from "@opencode/ai/effect"
 import { LarpcodeAbliterated } from "@opencode/core/larpcode-abliterated"
 import { App } from "@opencode/core/app"
+import { CathorizonGatewayContext } from "@opencode/core/cathorizon-gateway-context"
 import { CathorizonGatewayRequest } from "@opencode/core/cathorizon-gateway-request"
 import { PluginHooks } from "@opencode/core/plugin/hooks"
 import * as LarpcodeFast from "@opencode/core/larpcode-fast"
@@ -33,6 +36,23 @@ export type GatewayModelEntry = {
   name: string
 }
 
+export type GatewayCooldownEntry = {
+  key: string
+  until: number
+  reason: string
+}
+
+export type GatewayTelemetry = {
+  requests: number
+  streamRequests: number
+  failovers: number
+  errors: number
+  lastModel: string
+  lastStatus: number
+  uptimeSeconds: number
+  cooldowns: GatewayCooldownEntry[]
+}
+
 export type GatewayStatus = {
   enabled: boolean
   running: boolean
@@ -42,6 +62,11 @@ export type GatewayStatus = {
   apiKey: string
   defaultModel: string
   excludedProviders: string[]
+  failover: boolean
+  cooldownSec: number
+  maxAttempts: number
+  contextSanitize: boolean
+  telemetry: GatewayTelemetry
   error?: string
 }
 
@@ -62,7 +87,7 @@ type GatewayToolDef = {
   inputSchema: JsonSchema.JsonSchema
 }
 
-type RuntimeBridge = {
+export type RuntimeBridge = {
   listModels: () => Promise<GatewayModelEntry[]>
   streamChat: (input: {
     model?: string
@@ -85,10 +110,158 @@ type RuntimeBridge = {
 let server: http.Server | undefined
 let activePort = 4199
 let running = false
+let startedAt = 0
 let lastError: string | undefined
 let activeBridge: RuntimeBridge | undefined
 
+const telemetryStats = {
+  requests: 0,
+  streamRequests: 0,
+  failovers: 0,
+  errors: 0,
+  lastModel: "",
+  lastStatus: 0,
+}
+
+type CooldownRecord = {
+  until: number
+  reason: string
+}
+
+const cooldowns = new Map<string, CooldownRecord>()
+let cooldownStateLoadedFrom: string | undefined
+
+const DAILY_LIMIT_RE = /daily|24\s*h|quota\s+exceeded|reset\s+tomorrow|free\s*usage\s*limit/i
+const RETRYABLE_MSG_RE =
+  /\b(?:429|502|503)\b|rate[\s_-]?limit|too\s+many\s+requests|service\s+unavailable|bad\s+gateway|overloaded|quota|temporarily\s+unavailable|first[\s_-]?chunk/i
+
 export const excludedGatewayProviders = ["xingchi", "freegg", "agentrouter", "agentrouter-gemini"] as const
+
+function activeDataDir(): string {
+  return process.env.XDG_DATA_HOME ? path.join(process.env.XDG_DATA_HOME, "opencode") : Global.Path.data
+}
+
+export function gatewayStateFilePath(): string {
+  return path.join(activeDataDir(), "cathorizon-gateway-state.json")
+}
+
+function loadCooldownsFromDisk(): void {
+  const file = gatewayStateFilePath()
+  if (cooldownStateLoadedFrom === file) return
+  cooldownStateLoadedFrom = file
+  cooldowns.clear()
+  const now = Date.now()
+  try {
+    if (!fs.existsSync(file)) return
+    const raw = JSON.parse(fs.readFileSync(file, "utf8")) as unknown
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return
+    const list = (raw as { cooldowns?: unknown }).cooldowns
+    if (Array.isArray(list)) {
+      for (const item of list) {
+        if (!item || typeof item !== "object") continue
+        const rec = item as { key?: unknown; until?: unknown; reason?: unknown }
+        if (typeof rec.key === "string" && typeof rec.until === "number" && rec.until > now) {
+          cooldowns.set(rec.key, {
+            until: rec.until,
+            reason: typeof rec.reason === "string" ? rec.reason : "cooldown",
+          })
+        }
+      }
+    }
+  } catch {
+    /* ignore corrupt state file */
+  }
+}
+
+function saveCooldownsToDisk(): void {
+  const file = gatewayStateFilePath()
+  const now = Date.now()
+  const active: GatewayCooldownEntry[] = []
+  for (const [key, rec] of cooldowns.entries()) {
+    if (rec.until <= now) {
+      cooldowns.delete(key)
+    } else {
+      active.push({ key, until: rec.until, reason: rec.reason })
+    }
+  }
+  try {
+    const dir = path.dirname(file)
+    fs.mkdirSync(dir, { recursive: true })
+    const tmp = path.join(dir, `.gwstate-${process.pid}-${randomBytes(4).toString("hex")}.tmp`)
+    const payload = JSON.stringify({ cooldowns: active, updatedAt: now }, null, 2) + "\n"
+    fs.writeFileSync(tmp, payload, "utf8")
+    fs.renameSync(tmp, file)
+  } catch {
+    /* cooldown persistence is best-effort */
+  }
+}
+
+function isInCooldown(key: string): boolean {
+  loadCooldownsFromDisk()
+  const rec = cooldowns.get(key)
+  if (!rec) return false
+  if (rec.until <= Date.now()) {
+    cooldowns.delete(key)
+    return false
+  }
+  return true
+}
+
+function markCooldown(key: string, seconds: number, reason: string): void {
+  loadCooldownsFromDisk()
+  const clampedSec = Math.max(5, Math.min(3600, Math.floor(seconds) || 45))
+  cooldowns.set(key, {
+    until: Date.now() + clampedSec * 1000,
+    reason: reason.slice(0, 200),
+  })
+  saveCooldownsToDisk()
+}
+
+export function clearCooldowns(): { cleared: number } {
+  loadCooldownsFromDisk()
+  const cleared = cooldowns.size
+  cooldowns.clear()
+  saveCooldownsToDisk()
+  return { cleared }
+}
+
+export function getGatewayTelemetry(): GatewayTelemetry {
+  loadCooldownsFromDisk()
+  const now = Date.now()
+  const activeCooldowns: GatewayCooldownEntry[] = []
+  for (const [key, rec] of cooldowns.entries()) {
+    if (rec.until <= now) {
+      cooldowns.delete(key)
+    } else {
+      activeCooldowns.push({ key, until: rec.until, reason: rec.reason })
+    }
+  }
+  return {
+    requests: telemetryStats.requests,
+    streamRequests: telemetryStats.streamRequests,
+    failovers: telemetryStats.failovers,
+    errors: telemetryStats.errors,
+    lastModel: telemetryStats.lastModel,
+    lastStatus: telemetryStats.lastStatus,
+    uptimeSeconds: running && startedAt > 0 ? Math.max(0, Math.floor((now - startedAt) / 1000)) : 0,
+    cooldowns: activeCooldowns.sort((a, b) => a.key.localeCompare(b.key)),
+  }
+}
+
+export function resetGatewayTelemetryForTesting(): void {
+  telemetryStats.requests = 0
+  telemetryStats.streamRequests = 0
+  telemetryStats.failovers = 0
+  telemetryStats.errors = 0
+  telemetryStats.lastModel = ""
+  telemetryStats.lastStatus = 0
+  cooldowns.clear()
+  cooldownStateLoadedFrom = undefined
+}
+
+export function setGatewayBridgeForTesting(bridge: RuntimeBridge | undefined): void {
+  activeBridge = bridge
+}
 
 /** Keep private connections and routes back into either local server outside this catalog. */
 export function gatewayModelAllowed(providerID: string, baseURL?: string, port = activePort) {
@@ -99,10 +272,18 @@ export function gatewayModelAllowed(providerID: string, baseURL?: string, port =
     const url = new URL(baseURL)
     if (!["http:", "https:"].includes(url.protocol)) return false
     const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "")
-    const loopback = host === "localhost" || host === "::1" || /^127\./.test(host) ||
+    const loopback =
+      host === "localhost" ||
+      host === "::1" ||
+      /^127\./.test(host) ||
       /^::ffff:(?:127\.|7f[0-9a-f]{2}:)/.test(host)
-    if (loopback &&
-      [port, LarpcodeSettings.resolved().localGatewayPort, 8787].includes(Number(url.port || (url.protocol === "https:" ? 443 : 80)))) return false
+    if (
+      loopback &&
+      [port, LarpcodeSettings.resolved().localGatewayPort, 8787].includes(
+        Number(url.port || (url.protocol === "https:" ? 443 : 80)),
+      )
+    )
+      return false
   } catch {
     return false
   }
@@ -111,11 +292,15 @@ export function gatewayModelAllowed(providerID: string, baseURL?: string, port =
 
 function authorized(req: http.IncomingMessage) {
   const header = req.headers.authorization
-  const supplied = typeof header === "string" && /^Bearer\s+/i.test(header)
-    ? header.replace(/^Bearer\s+/i, "").trim()
-    : typeof req.headers["x-api-key"] === "string" ? req.headers["x-api-key"] : ""
+  const supplied =
+    typeof header === "string" && /^Bearer\s+/i.test(header)
+      ? header.replace(/^Bearer\s+/i, "").trim()
+      : typeof req.headers["x-api-key"] === "string"
+        ? req.headers["x-api-key"]
+        : ""
   const expected = LarpcodeSettings.resolved().localGatewayApiKey
-  const candidate = Buffer.from(supplied), secret = Buffer.from(expected)
+  const candidate = Buffer.from(supplied)
+  const secret = Buffer.from(expected)
   return secret.length > 0 && candidate.length === secret.length && timingSafeEqual(candidate, secret)
 }
 
@@ -167,6 +352,161 @@ function extractText(content: unknown): string {
   return ""
 }
 
+function parseUpstreamError(
+  cause: unknown,
+  defaultCooldownSec: number,
+): { status: number; message: string; retryable: boolean; cooldownSec: number; reason: string } {
+  const message = cause instanceof Error ? cause.message : String(cause)
+  let status = 500
+  let retryAfterHeader = ""
+
+  if (cause && typeof cause === "object") {
+    const obj = cause as Record<string, unknown>
+    const nested = obj.cause && typeof obj.cause === "object" ? (obj.cause as Record<string, unknown>) : undefined
+    const resp = obj.response && typeof obj.response === "object" ? (obj.response as Record<string, unknown>) : undefined
+    for (const candidate of [obj.status, obj.statusCode, resp?.status, nested?.status, nested?.statusCode]) {
+      if (typeof candidate === "number" && Number.isFinite(candidate) && candidate >= 100 && candidate <= 599) {
+        status = Math.floor(candidate)
+        break
+      }
+    }
+    const headersObj = obj.headers ?? obj.responseHeaders ?? resp?.headers ?? nested?.headers
+    if (headersObj instanceof Headers) {
+      retryAfterHeader = headersObj.get("retry-after") ?? ""
+    } else if (headersObj && typeof headersObj === "object") {
+      for (const [k, v] of Object.entries(headersObj as Record<string, unknown>)) {
+        if (k.toLowerCase() === "retry-after" && (typeof v === "string" || typeof v === "number")) {
+          retryAfterHeader = String(v)
+          break
+        }
+      }
+    }
+  }
+
+  if (status === 500) {
+    if (/\b429\b/.test(message)) status = 429
+    else if (/\b503\b/.test(message)) status = 503
+    else if (/\b502\b/.test(message)) status = 502
+    else if (/not found/i.test(message)) status = 404
+  }
+
+  const retryable = status === 429 || status === 502 || status === 503 || RETRYABLE_MSG_RE.test(message)
+
+  let cooldownSec = defaultCooldownSec
+  const parsedRetryAfter = Number(retryAfterHeader.trim())
+  if (retryAfterHeader.trim() && Number.isFinite(parsedRetryAfter) && parsedRetryAfter > 0) {
+    cooldownSec = Math.max(5, Math.min(3600, Math.floor(parsedRetryAfter)))
+  } else if (DAILY_LIMIT_RE.test(message)) {
+    cooldownSec = 3600
+  }
+
+  const reason = status === 429 || status === 502 || status === 503 ? `HTTP ${status}: ${message}` : message
+  return { status, message, retryable, cooldownSec, reason }
+}
+
+function parseChatInputs(payload: Record<string, unknown>): {
+  system: string[]
+  messages: GatewayMessage[]
+  parsedTools: GatewayToolDef[]
+  toolChoice: ToolChoice | undefined
+  temperature: number | undefined
+  maxTokens: number | undefined
+} {
+  const rawMessages = Array.isArray(payload.messages) ? payload.messages : []
+  const system: string[] = []
+  const messages: GatewayMessage[] = []
+  const toolNameById = new Map<string, string>()
+
+  for (const item of rawMessages) {
+    if (!item || typeof item !== "object") continue
+    const msg = item as {
+      role?: unknown
+      content?: unknown
+      tool_call_id?: unknown
+      name?: unknown
+      tool_calls?: unknown
+    }
+    const role = typeof msg.role === "string" ? msg.role.toLowerCase() : "user"
+    const text = extractText(msg.content)
+
+    if (role === "system" || role === "developer") {
+      if (text) system.push(text)
+    } else if (role === "assistant") {
+      const parsedCalls: GatewayToolCall[] = []
+      if (Array.isArray(msg.tool_calls)) {
+        for (const rawCall of msg.tool_calls) {
+          if (!rawCall || typeof rawCall !== "object") continue
+          const call = rawCall as { id?: unknown; function?: { name?: unknown; arguments?: unknown } }
+          const fnName = typeof call.function?.name === "string" ? call.function.name.trim() : ""
+          if (!fnName) continue
+          const id = typeof call.id === "string" && call.id ? call.id : `call_${randomUUID().slice(0, 12)}`
+          const args =
+            typeof call.function?.arguments === "string"
+              ? call.function.arguments
+              : JSON.stringify(call.function?.arguments ?? {})
+          toolNameById.set(id, fnName)
+          parsedCalls.push({ id, name: fnName, arguments: args })
+        }
+      }
+      if (text || parsedCalls.length > 0) {
+        messages.push({ role: "assistant", text, ...(parsedCalls.length > 0 ? { toolCalls: parsedCalls } : {}) })
+      }
+    } else if (role === "tool") {
+      const toolCallId =
+        typeof msg.tool_call_id === "string" && msg.tool_call_id
+          ? msg.tool_call_id
+          : `call_${randomUUID().slice(0, 8)}`
+      const toolName = (typeof msg.name === "string" && msg.name.trim()) || toolNameById.get(toolCallId) || "tool"
+      messages.push({ role: "tool", toolCallId, name: toolName, text: text || "{}" })
+    } else if (text) {
+      messages.push({ role: "user", text })
+    }
+  }
+  if (messages.length === 0) {
+    messages.push({ role: "user", text: "Hello" })
+  }
+
+  const parsedTools: GatewayToolDef[] = []
+  if (Array.isArray(payload.tools)) {
+    for (const rawTool of payload.tools) {
+      if (!rawTool || typeof rawTool !== "object") continue
+      const fn = (rawTool as { function?: unknown }).function
+      if (!fn || typeof fn !== "object") continue
+      const fnObj = fn as { name?: unknown; description?: unknown; parameters?: unknown }
+      const name = typeof fnObj.name === "string" ? fnObj.name.trim() : ""
+      if (!name) continue
+      const description = typeof fnObj.description === "string" ? fnObj.description : ""
+      const inputSchema =
+        fnObj.parameters && typeof fnObj.parameters === "object" && !Array.isArray(fnObj.parameters)
+          ? (fnObj.parameters as JsonSchema.JsonSchema)
+          : ({ type: "object", properties: {} } as JsonSchema.JsonSchema)
+      parsedTools.push({ name, description, inputSchema })
+    }
+  }
+
+  let toolChoice: ToolChoice | undefined
+  if (typeof payload.tool_choice === "string") {
+    if (payload.tool_choice === "auto" || payload.tool_choice === "none" || payload.tool_choice === "required") {
+      toolChoice = ToolChoice.make(payload.tool_choice)
+    }
+  } else if (payload.tool_choice && typeof payload.tool_choice === "object") {
+    const fnName = (payload.tool_choice as { function?: { name?: unknown } }).function?.name
+    if (typeof fnName === "string" && fnName.trim()) {
+      toolChoice = ToolChoice.named(fnName.trim())
+    }
+  }
+
+  const temperature = typeof payload.temperature === "number" ? payload.temperature : undefined
+  const maxTokens =
+    typeof payload.max_completion_tokens === "number"
+      ? payload.max_completion_tokens
+      : typeof payload.max_tokens === "number"
+        ? payload.max_tokens
+        : undefined
+
+  return { system, messages, parsedTools, toolChoice, temperature, maxTokens }
+}
+
 async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse) {
   setCors(res)
   if (req.method === "OPTIONS") {
@@ -185,7 +525,14 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
   const pathname = url.pathname.replace(/\/+$/, "") || "/"
 
   if (req.method === "GET" && (pathname === "/" || pathname === "/health")) {
-    sendJson(res, 200, { ok: true, service: "CatHorizon Local OpenAI Gateway", baseURL: `http://127.0.0.1:${activePort}/v1` })
+    sendJson(res, 200, {
+      ok: true,
+      service: "CatHorizon Local OpenAI Gateway",
+      baseURL: `http://127.0.0.1:${activePort}/v1`,
+      running,
+      port: activePort,
+      telemetry: getGatewayTelemetry(),
+    })
     return
   }
 
@@ -196,7 +543,7 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
 
   if (req.method === "GET" && (pathname === "/v1/models" || pathname === "/models")) {
     try {
-      const models = await bridge.listModels()
+      const models = (await bridge.listModels()).filter((m) => gatewayModelAllowed(m.providerID))
       const created = Math.floor(Date.now() / 1000)
       sendJson(res, 200, {
         object: "list",
@@ -215,7 +562,7 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
   }
 
   if (req.method === "POST" && (pathname === "/v1/chat/completions" || pathname === "/chat/completions")) {
-    let payload: Record<string, unknown>
+    let rawPayload: Record<string, unknown>
     try {
       const raw = await readBody(req)
       const parsed = JSON.parse(raw) as unknown
@@ -223,246 +570,276 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
         sendJson(res, 400, { error: { message: "JSON object required", type: "invalid_request_error" } })
         return
       }
-      payload = parsed as Record<string, unknown>
+      rawPayload = parsed as Record<string, unknown>
     } catch (cause) {
       sendJson(res, 400, { error: { message: `Invalid JSON: ${String(cause)}`, type: "invalid_request_error" } })
       return
     }
 
-    const rawMessages = Array.isArray(payload.messages) ? payload.messages : []
-    const system: string[] = []
-    const messages: GatewayMessage[] = []
-    const toolNameById = new Map<string, string>()
-
-    for (const item of rawMessages) {
-      if (!item || typeof item !== "object") continue
-      const msg = item as {
-        role?: unknown
-        content?: unknown
-        tool_call_id?: unknown
-        name?: unknown
-        tool_calls?: unknown
-      }
-      const role = typeof msg.role === "string" ? msg.role.toLowerCase() : "user"
-      const text = extractText(msg.content)
-
-      if (role === "system" || role === "developer") {
-        if (text) system.push(text)
-      } else if (role === "assistant") {
-        const parsedCalls: GatewayToolCall[] = []
-        if (Array.isArray(msg.tool_calls)) {
-          for (const rawCall of msg.tool_calls) {
-            if (!rawCall || typeof rawCall !== "object") continue
-            const call = rawCall as { id?: unknown; function?: { name?: unknown; arguments?: unknown } }
-            const fnName = typeof call.function?.name === "string" ? call.function.name.trim() : ""
-            if (!fnName) continue
-            const id = typeof call.id === "string" && call.id ? call.id : `call_${randomUUID().slice(0, 12)}`
-            const args =
-              typeof call.function?.arguments === "string"
-                ? call.function.arguments
-                : JSON.stringify(call.function?.arguments ?? {})
-            toolNameById.set(id, fnName)
-            parsedCalls.push({ id, name: fnName, arguments: args })
-          }
-        }
-        if (text || parsedCalls.length > 0) {
-          messages.push({ role: "assistant", text, ...(parsedCalls.length > 0 ? { toolCalls: parsedCalls } : {}) })
-        }
-      } else if (role === "tool") {
-        const toolCallId =
-          typeof msg.tool_call_id === "string" && msg.tool_call_id ? msg.tool_call_id : `call_${randomUUID().slice(0, 8)}`
-        const toolName =
-          (typeof msg.name === "string" && msg.name.trim()) || toolNameById.get(toolCallId) || "tool"
-        messages.push({ role: "tool", toolCallId, name: toolName, text: text || "{}" })
-      } else if (text) {
-        messages.push({ role: "user", text })
-      }
-    }
-    if (messages.length === 0) {
-      messages.push({ role: "user", text: "Hello" })
-    }
-
-    const parsedTools: GatewayToolDef[] = []
-    if (Array.isArray(payload.tools)) {
-      for (const rawTool of payload.tools) {
-        if (!rawTool || typeof rawTool !== "object") continue
-        const fn = (rawTool as { function?: unknown }).function
-        if (!fn || typeof fn !== "object") continue
-        const fnObj = fn as { name?: unknown; description?: unknown; parameters?: unknown }
-        const name = typeof fnObj.name === "string" ? fnObj.name.trim() : ""
-        if (!name) continue
-        const description = typeof fnObj.description === "string" ? fnObj.description : ""
-        const inputSchema =
-          fnObj.parameters && typeof fnObj.parameters === "object" && !Array.isArray(fnObj.parameters)
-            ? (fnObj.parameters as JsonSchema.JsonSchema)
-            : ({ type: "object", properties: {} } as JsonSchema.JsonSchema)
-        parsedTools.push({ name, description, inputSchema })
-      }
-    }
-
-    let toolChoice: ToolChoice | undefined
-    if (typeof payload.tool_choice === "string") {
-      if (payload.tool_choice === "auto" || payload.tool_choice === "none" || payload.tool_choice === "required") {
-        toolChoice = ToolChoice.make(payload.tool_choice)
-      }
-    } else if (payload.tool_choice && typeof payload.tool_choice === "object") {
-      const fnName = (payload.tool_choice as { function?: { name?: unknown } }).function?.name
-      if (typeof fnName === "string" && fnName.trim()) {
-        toolChoice = ToolChoice.named(fnName.trim())
-      }
-    }
+    const cfg = LarpcodeSettings.resolved()
+    const payload = cfg.localGatewayContextSanitize
+      ? CathorizonGatewayContext.sanitizeGatewayPayload(rawPayload)
+      : rawPayload
 
     const requested = typeof payload.model === "string" ? payload.model.trim() : ""
-    let requestedModel: string
+    const isExplicitModel = Boolean(requested && requested !== "auto")
+
+    // Defense-in-depth: explicit excluded provider prefix is rejected immediately before SSE.
+    if (isExplicitModel && requested.includes("/")) {
+      const explicitProvider = requested.slice(0, requested.indexOf("/")).trim()
+      if (!gatewayModelAllowed(explicitProvider)) {
+        sendJson(res, 404, {
+          error: {
+            message: `Model is outside the CatHorizon server catalog: ${requested}`,
+            type: "model_not_found",
+          },
+        })
+        return
+      }
+    }
+
+    let available: GatewayModelEntry[]
+    let primaryModel: GatewayModelEntry
     try {
-      const available = await bridge.listModels()
-      const selected = requested && requested !== "auto" ? requested : LarpcodeSettings.resolved().localGatewayModel
+      // Only allowed gateway models can ever enter selection or failover plans.
+      available = (await bridge.listModels()).filter((item) => gatewayModelAllowed(item.providerID))
+      const selected = isExplicitModel ? requested : cfg.localGatewayModel
       const model = selected
         ? available.find((item) => item.id === selected || item.modelID === selected)
         : available.find((item) => item.providerID === "opencode" && item.modelID.endsWith("-free")) ?? available[0]
       if (!model) {
-        sendJson(res, selected ? 404 : 503, { error: { message: selected
-          ? `Model is outside the CatHorizon server catalog: ${selected}`
-          : "No model is available in the CatHorizon server catalog", type: "model_not_found" } })
+        sendJson(res, selected ? 404 : 503, {
+          error: {
+            message: selected
+              ? `Model is outside the CatHorizon server catalog: ${selected}`
+              : "No model is available in the CatHorizon server catalog",
+            type: "model_not_found",
+          },
+        })
         return
       }
-      requestedModel = model.id
+      primaryModel = model
     } catch {
-      sendJson(res, 503, { error: { message: "The CatHorizon server catalog is unavailable", type: "service_unavailable" } })
+      sendJson(res, 503, {
+        error: { message: "The CatHorizon server catalog is unavailable", type: "service_unavailable" },
+      })
       return
     }
+
+    // Build attempt plan: strictly single-model when failover is off; when opt-in failover is enabled,
+    // walk uncooled ALLOWED models only (never excluded providers, never 8787, never self-loopback).
+    const attemptModels: string[] = []
+    if (!cfg.localGatewayFailover) {
+      attemptModels.push(primaryModel.id)
+    } else {
+      const maxAttempts = Math.max(1, Math.min(8, cfg.localGatewayMaxAttempts))
+      if (!isInCooldown(primaryModel.id)) {
+        attemptModels.push(primaryModel.id)
+      }
+      for (const candidate of available) {
+        if (attemptModels.length >= maxAttempts) break
+        if (candidate.id === primaryModel.id) continue
+        if (isInCooldown(candidate.id)) continue
+        attemptModels.push(candidate.id)
+      }
+      // If every allowed model is currently cooled down, still try primaryModel once rather than empty plan.
+      if (attemptModels.length === 0) {
+        attemptModels.push(primaryModel.id)
+      }
+    }
+
     const stream = payload.stream === true
-    const temperature = typeof payload.temperature === "number" ? payload.temperature : undefined
-    const maxTokens =
-      typeof payload.max_completion_tokens === "number"
-        ? payload.max_completion_tokens
-        : typeof payload.max_tokens === "number"
-          ? payload.max_tokens
-          : undefined
+    telemetryStats.requests += 1
+    if (stream) telemetryStats.streamRequests += 1
 
     const completionId = `chatcmpl-${randomUUID().replace(/-/g, "").slice(0, 24)}`
     const created = Math.floor(Date.now() / 1000)
 
-    if (stream) {
-      setCors(res)
-      res.writeHead(200, {
-        "content-type": "text/event-stream; charset=utf-8",
-        "cache-control": "no-cache, no-transform",
-        connection: "keep-alive",
-      })
-      const writeChunk = (modelId: string, delta: Record<string, unknown>, finishReason: string | null = null) => {
-        if (res.writableEnded) return
-        res.write(
-          `data: ${JSON.stringify({
-            id: completionId,
-            object: "chat.completion.chunk",
-            created,
-            model: modelId,
-            choices: [{ index: 0, delta, finish_reason: finishReason }],
-          })}\n\n`,
-        )
+    let lastStatus = 500
+    let lastMessage = "All upstream gateway attempts failed"
+
+    for (let attemptIndex = 0; attemptIndex < attemptModels.length; attemptIndex++) {
+      const candidateModel = attemptModels[attemptIndex]!
+      if (attemptIndex > 0) {
+        telemetryStats.failovers += 1
       }
-      let modelLabel = requestedModel
-      let toolIndex = 0
-      writeChunk(modelLabel, { role: "assistant" })
+
+      const stepPayload =
+        attemptIndex > 0 ? CathorizonGatewayContext.degradeImages(payload) : payload
+      const { system, messages, parsedTools, toolChoice, temperature, maxTokens } = parseChatInputs(stepPayload)
+
+      if (stream) {
+        let headersSent = false
+        let modelLabel = candidateModel
+        let toolIndex = 0
+
+        const writeChunk = (modelId: string, delta: Record<string, unknown>, finishReason: string | null = null) => {
+          if (res.writableEnded) return
+          res.write(
+            `data: ${JSON.stringify({
+              id: completionId,
+              object: "chat.completion.chunk",
+              created,
+              model: modelId,
+              choices: [{ index: 0, delta, finish_reason: finishReason }],
+            })}\n\n`,
+          )
+        }
+
+        const ensureStreamHeaders = () => {
+          if (headersSent || res.writableEnded) return
+          headersSent = true
+          setCors(res)
+          res.writeHead(200, {
+            "content-type": "text/event-stream; charset=utf-8",
+            "cache-control": "no-cache, no-transform",
+            connection: "keep-alive",
+          })
+          writeChunk(modelLabel, { role: "assistant" })
+        }
+
+        try {
+          const result = await bridge.streamChat({
+            model: candidateModel,
+            system,
+            messages,
+            ...(parsedTools.length > 0 ? { tools: parsedTools } : {}),
+            ...(toolChoice ? { toolChoice } : {}),
+            temperature,
+            maxTokens,
+            onDelta: (chunk) => {
+              if (!chunk.reasoning && !chunk.content && !chunk.toolCall) return
+              ensureStreamHeaders()
+              if (chunk.reasoning) writeChunk(modelLabel, { reasoning_content: chunk.reasoning })
+              if (chunk.content) writeChunk(modelLabel, { content: chunk.content })
+              if (chunk.toolCall) {
+                writeChunk(modelLabel, {
+                  tool_calls: [
+                    {
+                      index: toolIndex++,
+                      id: chunk.toolCall.id,
+                      type: "function",
+                      function: {
+                        name: chunk.toolCall.name,
+                        arguments: chunk.toolCall.arguments,
+                      },
+                    },
+                  ],
+                })
+              }
+            },
+          })
+          modelLabel = result.model
+          ensureStreamHeaders()
+          writeChunk(
+            modelLabel,
+            {},
+            result.toolCalls.length > 0 ? "tool_calls" : result.finishReason || "stop",
+          )
+          if (!res.writableEnded) {
+            res.write("data: [DONE]\n\n")
+            res.end()
+          }
+          telemetryStats.lastModel = result.model
+          telemetryStats.lastStatus = 200
+          return
+        } catch (cause) {
+          const errInfo = parseUpstreamError(cause, cfg.localGatewayCooldownSec)
+          lastStatus = errInfo.status
+          lastMessage = errInfo.message
+
+          // If headers were already committed mid-stream, we cannot fail over cleanly.
+          if (headersSent) {
+            telemetryStats.errors += 1
+            telemetryStats.lastStatus = errInfo.status
+            if (!res.writableEnded) {
+              res.write(`data: ${JSON.stringify({ error: { message: errInfo.message } })}\n\n`)
+              res.write("data: [DONE]\n\n")
+              res.end()
+            }
+            return
+          }
+
+          if (cfg.localGatewayFailover && errInfo.retryable) {
+            markCooldown(candidateModel, errInfo.cooldownSec, errInfo.reason)
+            if (attemptIndex + 1 < attemptModels.length) {
+              continue
+            }
+          }
+
+          telemetryStats.errors += 1
+          telemetryStats.lastStatus = errInfo.status
+          sendJson(res, errInfo.status, { error: { message: errInfo.message, type: "api_error" } })
+          return
+        }
+      }
+
+      // Non-streaming path
       try {
         const result = await bridge.streamChat({
-          model: requestedModel,
+          model: candidateModel,
           system,
           messages,
           ...(parsedTools.length > 0 ? { tools: parsedTools } : {}),
           ...(toolChoice ? { toolChoice } : {}),
           temperature,
           maxTokens,
-          onDelta: (chunk) => {
-            if (chunk.reasoning) writeChunk(modelLabel, { reasoning_content: chunk.reasoning })
-            if (chunk.content) writeChunk(modelLabel, { content: chunk.content })
-            if (chunk.toolCall) {
-              writeChunk(modelLabel, {
-                tool_calls: [
-                  {
-                    index: toolIndex++,
-                    id: chunk.toolCall.id,
-                    type: "function",
-                    function: {
-                      name: chunk.toolCall.name,
-                      arguments: chunk.toolCall.arguments,
-                    },
-                  },
-                ],
-              })
-            }
+          onDelta: () => {},
+        })
+        telemetryStats.lastModel = result.model
+        telemetryStats.lastStatus = 200
+        sendJson(res, 200, {
+          id: completionId,
+          object: "chat.completion",
+          created,
+          model: result.model,
+          choices: [
+            {
+              index: 0,
+              message: {
+                role: "assistant",
+                content: result.fullText || (result.toolCalls.length > 0 ? null : ""),
+                ...(result.reasoningText ? { reasoning_content: result.reasoningText } : {}),
+                ...(result.toolCalls.length > 0
+                  ? {
+                      tool_calls: result.toolCalls.map((tc) => ({
+                        id: tc.id,
+                        type: "function",
+                        function: { name: tc.name, arguments: tc.arguments },
+                      })),
+                    }
+                  : {}),
+              },
+              finish_reason: result.toolCalls.length > 0 ? "tool_calls" : result.finishReason || "stop",
+            },
+          ],
+          usage: {
+            prompt_tokens: 0,
+            completion_tokens: 0,
+            total_tokens: 0,
           },
         })
-        modelLabel = result.model
-        writeChunk(
-          modelLabel,
-          {},
-          result.toolCalls.length > 0 ? "tool_calls" : result.finishReason || "stop",
-        )
-        if (!res.writableEnded) {
-          res.write("data: [DONE]\n\n")
-          res.end()
-        }
+        return
       } catch (cause) {
-        if (!res.writableEnded) {
-          res.write(
-            `data: ${JSON.stringify({ error: { message: cause instanceof Error ? cause.message : String(cause) } })}\n\n`,
-          )
-          res.write("data: [DONE]\n\n")
-          res.end()
+        const errInfo = parseUpstreamError(cause, cfg.localGatewayCooldownSec)
+        lastStatus = errInfo.status
+        lastMessage = errInfo.message
+        if (cfg.localGatewayFailover && errInfo.retryable) {
+          markCooldown(candidateModel, errInfo.cooldownSec, errInfo.reason)
+          if (attemptIndex + 1 < attemptModels.length) {
+            continue
+          }
         }
+        telemetryStats.errors += 1
+        telemetryStats.lastStatus = errInfo.status
+        sendJson(res, errInfo.status, { error: { message: errInfo.message, type: "api_error" } })
+        return
       }
-      return
     }
 
-    try {
-      const result = await bridge.streamChat({
-        model: requestedModel,
-        system,
-        messages,
-        ...(parsedTools.length > 0 ? { tools: parsedTools } : {}),
-        ...(toolChoice ? { toolChoice } : {}),
-        temperature,
-        maxTokens,
-        onDelta: () => {},
-      })
-      sendJson(res, 200, {
-        id: completionId,
-        object: "chat.completion",
-        created,
-        model: result.model,
-        choices: [
-          {
-            index: 0,
-            message: {
-              role: "assistant",
-              content: result.fullText || (result.toolCalls.length > 0 ? null : ""),
-              ...(result.reasoningText ? { reasoning_content: result.reasoningText } : {}),
-              ...(result.toolCalls.length > 0
-                ? {
-                    tool_calls: result.toolCalls.map((tc) => ({
-                      id: tc.id,
-                      type: "function",
-                      function: { name: tc.name, arguments: tc.arguments },
-                    })),
-                  }
-                : {}),
-            },
-            finish_reason: result.toolCalls.length > 0 ? "tool_calls" : result.finishReason || "stop",
-          },
-        ],
-        usage: {
-          prompt_tokens: 0,
-          completion_tokens: 0,
-          total_tokens: 0,
-        },
-      })
-    } catch (cause) {
-      const message = cause instanceof Error ? cause.message : String(cause)
-      const status = /not found/i.test(message) ? 404 : 500
-      sendJson(res, status, { error: { message, type: "api_error" } })
-    }
+    telemetryStats.errors += 1
+    telemetryStats.lastStatus = lastStatus
+    sendJson(res, lastStatus, { error: { message: lastMessage, type: "api_error" } })
     return
   }
 
@@ -473,6 +850,7 @@ export async function stopGateway(): Promise<void> {
   const current = server
   server = undefined
   running = false
+  startedAt = 0
   if (!current) return
   await new Promise<void>((resolve) => {
     current.close(() => resolve())
@@ -483,6 +861,7 @@ export async function startGateway(port = LarpcodeSettings.resolved().localGatew
   await stopGateway()
   if (!LarpcodeSettings.resolved().localGatewayApiKey)
     LarpcodeSettings.set({ localGatewayApiKey: `cathorizon-${randomBytes(24).toString("hex")}` })
+  loadCooldownsFromDisk()
   lastError = undefined
   activePort = port
   const next = http.createServer((req, res) => {
@@ -491,12 +870,14 @@ export async function startGateway(port = LarpcodeSettings.resolved().localGatew
   return new Promise((resolve) => {
     next.once("error", (err) => {
       running = false
+      startedAt = 0
       lastError = err.message
       resolve(getGatewayStatus())
     })
     next.listen(port, "127.0.0.1", () => {
       server = next
       running = true
+      startedAt = Date.now()
       lastError = undefined
       resolve(getGatewayStatus())
     })
@@ -527,13 +908,21 @@ export function getGatewayStatus(): GatewayStatus {
     apiKey: cfg.localGatewayApiKey,
     defaultModel: cfg.localGatewayModel,
     excludedProviders: [...excludedGatewayProviders],
+    failover: cfg.localGatewayFailover,
+    cooldownSec: cfg.localGatewayCooldownSec,
+    maxAttempts: cfg.localGatewayMaxAttempts,
+    contextSanitize: cfg.localGatewayContextSanitize,
+    telemetry: getGatewayTelemetry(),
     error: lastError,
   }
 }
 
 export async function listGatewayModels(): Promise<GatewayModelEntry[]> {
   if (!activeBridge) return []
-  return activeBridge.listModels().catch(() => [])
+  return activeBridge
+    .listModels()
+    .then((list) => list.filter((m) => gatewayModelAllowed(m.providerID)))
+    .catch(() => [])
 }
 
 /**
@@ -548,19 +937,22 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
     const app = yield* App.Service
     const locServices = locations.get(Location.Ref.make({ directory: AbsolutePath.make(global.config) }))
 
-    const runInLocation = <A, E>(eff: Effect.Effect<A, E, Model.Service | ModelResolver.Service | Provider.Service | PluginHooks.Service>) =>
-      Effect.runPromise(eff.pipe(Effect.provide(locServices)))
+    const runInLocation = <A, E>(
+      eff: Effect.Effect<A, E, Model.Service | ModelResolver.Service | Provider.Service | PluginHooks.Service>,
+    ) => Effect.runPromise(eff.pipe(Effect.provide(locServices)))
 
     const availableModels = Effect.gen(function* () {
       const models = yield* Model.Service
       const providers = yield* Provider.Service
       const available = yield* models.available(["chat"])
-      return yield* Effect.filter(available, (model) => Effect.gen(function* () {
-        if (!gatewayModelAllowed(model.providerID)) return false
-        const provider = yield* providers.get(model.providerID)
-        const baseURL = model.settings?.baseURL ?? provider?.settings?.baseURL
-        return gatewayModelAllowed(model.providerID, typeof baseURL === "string" ? baseURL : undefined)
-      }))
+      return yield* Effect.filter(available, (model) =>
+        Effect.gen(function* () {
+          if (!gatewayModelAllowed(model.providerID)) return false
+          const provider = yield* providers.get(model.providerID)
+          const baseURL = model.settings?.baseURL ?? provider?.settings?.baseURL
+          return gatewayModelAllowed(model.providerID, typeof baseURL === "string" ? baseURL : undefined)
+        }),
+      )
     })
 
     activeBridge = {
@@ -670,7 +1062,7 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
             let reasoningText = ""
             const toolCalls: GatewayToolCall[] = []
             let finishReason = "stop"
-            const startedAt = Date.now()
+            const startedAtMs = Date.now()
 
             yield* llm.stream(prepared.request, prepared.options).pipe(
               Stream.runForEach((event) => {
@@ -705,7 +1097,7 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
               LarpcodeFast.record(
                 `${resolved.ref.providerID}/${resolved.ref.id}`.toLowerCase(),
                 fullText.length,
-                Date.now() - startedAt,
+                Date.now() - startedAtMs,
               )
             } catch {
               /* measurement must never affect a reply */

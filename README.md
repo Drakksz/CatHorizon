@@ -1,53 +1,83 @@
-# CatHorizon 0.1.3
+# CatHorizon 0.2.0
 
 <p align="center"><img src="assets/cathorizon-cat.png" width="220" alt="Gato CatHorizon com óculos pixelados" /></p>
 
 Aplicativo de programação com IA para Windows x64, com CLI, Auto JB, Auto WARP,
-sessões, agentes, extensões, imagem e transcrição local Whisper.
+sessões, agentes, CatHorizon Studio, scanner estático offline, extensões, imagem
+e transcrição local Whisper.
 
 **[Baixar instalador](https://github.com/Drakksz/CatHorizon/releases/latest/download/CatHorizon-Setup.exe)**
 · **[Todas as releases](https://github.com/Drakksz/CatHorizon/releases)**
 
 Reconstrução de GambiarraInfinite 5.0.0 a partir da base pública, dos textos
-armazenados no motor e de recursos recuperados. Os hosts Windows são
-implementações independentes. A equivalência integral de comportamento com
-o V5 original ainda não foi demonstrada.
+armazenados no motor e de recursos recuperados, expandida na `0.2.0` com
+melhorias seguras inspiradas no OpenNexus (licença MIT, ver `notices/OpenNexus-LICENSE`).
+Os hosts Windows são implementações independentes. A equivalência integral de
+comportamento com o V5 original ainda não foi demonstrada.
 
-Uso do instalador, pacote sem instalação e opções de rede: `USO.md`.
+Uso do instalador, pacote sem instalação, CatHorizon Studio e opções de rede: `USO.md`.
 Orientações para agentes e uso de skills: `AGENTS.md`.
 
-CatHorizon `0.1.3` corrige a abertura pelos atalhos gráficos para iniciar sem
-janela de console. O atalho de terminal continua aberto para uso da CLI, e o
-desinstalador reconhece os atalhos antigos e os novos.
-A inicialização também corrige o reconhecimento do estado conectado do WARP
-e a espera pelo launcher do proxy local, sem aguardar o serviço persistente.
-Quando WARP está selecionado, o launcher não inicia Tor apenas por ele ter
-sido habilitado na instalação. A verificação de integridade e a preparação
-da rede ocorrem em paralelo, ambas antes de iniciar o motor.
+CatHorizon `0.2.0` preserva integralmente Auto JB, `/jb`, `autojb`, Marketplace
+público de Jailbreaks, marca própria de gato, Infinite restrito aos nove
+provedores originais, exclusões do gateway local (`127.0.0.1:4199/v1`), leitura
+somente leitura do `opencode.jsonc` e proteções de segurança da `0.1.3`,
+acrescentando:
 
-As correções de segurança impedem a repetição direta dos pedidos selecionados
-para Tor após falha nos caminhos corrigidos, retiram dados sensíveis dos
-diagnósticos revistos e limitam a remoção de skills à entrada do inventário.
-O modo DEFAULT de esforço preserva o limite de saída recebido, mantendo os
-orçamentos das escolhas explícitas. A validação Xingchi confirmou o limite
-corrigido no pedido da instalação final, sem reduzir reasoning/effort.
+- **CatHorizon Studio (6 abas CSP `'self'` em `v5-web`):**
+  - **Aparência:** 53 wallpapers ASCII procedurais animados (com pausa automática
+    ao ocultar/perder foco e vidro fosco), paletas curadas + construtor de tema
+    personalizado, wallpaper imagem/GIF (até 25 MiB com validação de magic bytes),
+    borda prismática no composer e mascotes pixel-art com o gato CatHorizon como
+    padrão.
+  - **Uso & Handoff:** painel de tokens e heatmap de atividade de 84 dias lido
+    em modo somente leitura do banco local, status/uso local do Claude Code CLI
+    e gerador de handoff de sessão em 1 clique.
+  - **Auto JB+ & Backups:** verificação de carregamento de Auto JB no banco
+    local, sincronização opcional (opt-in) em bloco delimitado no `AGENTS.md`
+    do projeto (`<!-- CatHorizon:jb:start/end -->`) com trava de revisão e
+    linha do tempo de backups nomeados com manifesto SHA-256 e restauração em 1
+    clique.
+  - **Catálogo Dev:** 59 itens curados e auditados (45 skills offline de
+    desenvolvimento/QA/RE/docs + 14 templates MCP benignos), filtro **Instalados**,
+    carrinho em lote, barra de progresso ao vivo e testador JSON-RPC stdio de
+    MCPs com mascaramento de segredos.
+  - **Scanner Estático Offline:** analisador local read-only para pastas, `.zip`,
+    `.exe`, `.dll` e scripts (hooks de build MSBuild/CMake/npm, PE disfarçado,
+    entropia/packers/Authenticode, webhooks Discord/Telegram, PowerShell
+    ofuscado, zip-slip/symlink rejeitados, SHA-256).
+  - **Sistema, Gateway & Updates:** controles opt-in de failover/cooldown e
+    higienização de contexto no gateway `4199` (preservando HTTP 404 pré-SSE e
+    exclusões), diagnósticos unificados + reparos seguros e verificador/downloader
+    de atualizações fixado exclusivamente em `Drakksz/CatHorizon` com validação
+    cruzada de `release.json` + `SHA256SUMS` + checagem PE32+ x64 e SHA-256 no
+    host Rust antes de abrir `CatHorizon-Setup.exe` (`asInvoker`).
+- **Mídia local GSMTC:** popover compacto de controle Spotify/SoundCloud na barra
+  superior (via PowerShell oculto sob demanda, sem janela de console).
+- **Rede, Host Rust e CLI:** detecção de vazamento silencioso WARP (`warp=off` no
+  `/cdn-cgi/trace`), fallback condicional `MASQUE` no setup de rede, parser
+  completo de Tor Control + `SETCONF ExcludeExitNodes` em memória (sem `SAVECONF`),
+  `cathorizon doctor --json`, AppUserModelID (`CatHorizon.Desktop`), barra de
+  título escura DWM, trim de memória ao minimizar e persistência de geometria da
+  janela.
 
-A revisão `20261207-072223-8bf0ed` passou em instalação e reinstalação, ambas
-em 100%, com 38 arquivos por execução e preferências Auto JB preservadas.
-No motor final passaram cinco contratos da API, 56 do gateway e 56 do editor,
-usando fixtures locais. O aplicativo instalado passou em 18 verificações,
-sem erros JavaScript; a GUI do gateway passou em 23. A identificação dos binários está em
-`analysis/release-0.1.3-build.json`; resultados e limites estão na validação técnica.
-Os comparativos da abertura e do Xingchi instalado estão disponíveis, com
-uma amostra por modo/cliente e condições de cache distintas entre rodadas;
-não garantem paridade de velocidade nem isolam a causa das diferenças.
+A revisão `20261208-063904-492b34` passou em `16/16` verificações de conformidade
+`0.2.0` (`0` hits proibidos), `5/5` contratos da API, `56/56` do gateway,
+`56/56` do editor, `25+1` hooks Auto JB V5, `25/25` do CatHorizon Studio (HTTP +
+Playwright, `page_errors: []`, `console_errors: []`), `23/23` da GUI do gateway,
+`26/26` testes Rust do desktop, `10/10` do instalador, `61/61` de rede offline,
+instalação e reinstalação reais em `100%` (`39` arquivos por execução, Auto JB
+preservado) e `16/16` verificações no aplicativo instalado com `opencode.jsonc`
+importado e preservado. Identificação dos binários em
+`analysis/release-0.2.0-build.json`; validação completa e limites (incluindo
+ausência de inferência remota e de varredura antivírus nesta rodada) em
+`analysis/version-0.2.0-validation.md`.
 
-A release `v0.1.3` usa `dist/release-0.1.3`, com identificação e hashes em
+A release `v0.2.0` usa `dist/release-0.2.0`, com identificação e hashes em
 `release.json` e `SHA256SUMS`. O destino de entrega é
-`%USERPROFILE%\Desktop\CatHorizon-0.1.3`. A auditoria de segurança e as medições
-de abertura desta revisão são registradas em `analysis/version-0.1.3-validation.md`.
-Os resultados publicados da `0.1.2` permanecem em
-`analysis/version-0.1.2-validation.md`, com suas versões e hashes originais.
+`%USERPROFILE%\Desktop\CatHorizon-0.2.0`. Os resultados históricos publicados
+das versões `0.1.2` e `0.1.3` permanecem em `analysis/version-0.1.2-validation.md`
+e `analysis/version-0.1.3-validation.md`, com suas versões e hashes originais.
 
 ## Instalar e testar
 
@@ -204,8 +234,7 @@ Bun 1.4.4, Rust e MSVC disponíveis:
 
 ```powershell
 bun install --cwd source --frozen-lockfile --ignore-scripts
-Expand-Archive .\dist\release-0.1.2\CatHorizon-Payload.zip .\runtime-0.1.2
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.1.3 -BunPath C:\caminho\bun.exe -EngineDependencies .\runtime-0.1.2\engine\deps -OutputDirectory .\dist\release-0.1.3
+powershell -NoProfile -File tools\build_release.ps1 -Version 0.2.0 -BunPath C:\caminho\bun.exe -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.2.0
 ```
 
 O runtime Bun, as bibliotecas nativas e o modelo Whisper continuam dependências
@@ -223,8 +252,8 @@ identificados; não são instalados ou conectados pelo build.
 o fluxo e preserva resultados anteriores para diagnóstico. Gerar esses
 arquivos não declara paridade funcional com o V5; consulte os relatórios de
 validação e suas limitações.
-A tag desta entrega é `v0.1.3`; a captura usa o nome
-`CatHorizon-0.1.3.png`. A versão deve coincidir entre CLI, API, interface,
+A tag desta entrega é `v0.2.0`; a captura usa o nome
+`CatHorizon-0.2.0.png`. A versão deve coincidir entre CLI, API, interface,
 desktop, setup e manifestos antes da publicação.
 
 CLI e desktop usam o mesmo perfil em `%LOCALAPPDATA%\CatHorizon`. O comando
@@ -253,6 +282,8 @@ continuam sendo dependências de runtime identificadas pelos manifestos.
 ## Licenças e atribuição
 
 Preserve `source/LICENSE`, avisos de direitos autorais e licenças de
-dependências. A licença do fork público não comprova licença do binário V5,
-de recursos recuperados ou de qualquer terceiro. `notices/RECOVERED-SOURCE.md`
-e `notices/ASSETS.md` identificam o material cuja licença não foi comprovada.
+dependências, incluindo `notices/OpenNexus-LICENSE` (MIT) para os conceitos,
+cenas ASCII procedurais e fluxos seguros adaptados do OpenNexus na `0.2.0`. A
+licença do fork público não comprova licença do binário V5, de recursos
+recuperados ou de qualquer terceiro. `notices/RECOVERED-SOURCE.md` e
+`notices/ASSETS.md` identificam o material cuja licença não foi comprovada.

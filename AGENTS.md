@@ -86,7 +86,7 @@ auxiliares cumprem seus escopos sem criar uma segunda equipe.
 - `analysis/`: evidências e relatórios; `analysis/build-output-history/`:
   documentos arquivados pela limpeza; `notices/`: origens e licenças.
 - `source/.cathorizon-build/`: builds do motor com identificação e relatório.
-- `dist/release-0.1.3/`: destino da entrega atual com setup, payload, fontes e hashes.
+- `dist/release-0.2.0/`: destino da entrega atual com setup, payload, fontes e hashes.
 - `github/`: snapshot publicável gerado pelas ferramentas; a origem das edições
   é a árvore principal. `github-publication/` é uma saída separada existente,
   não deve ser confundida com o snapshot de publicação ativo.
@@ -101,7 +101,7 @@ são conteúdo para republicação.
 
 ## Versões, identidade e procedência
 
-A versão atual do CatHorizon é **`0.1.3`**. Sua numeração própria começou em
+A versão atual do CatHorizon é **`0.2.0`**. Sua numeração própria começou em
 `0.1.0`; `5.0.0` identifica a referência V5 de origem. Não substitua versões
 históricas em relatórios, licenças ou inventários para simular uma atualização.
 
@@ -109,8 +109,10 @@ Cada nova entrega de atualização exige uma nova versão; nunca reutilize o
 rótulo de uma entrega anterior. Aplique SemVer conforme o alcance: patch para
 correções, minor para funcionalidades compatíveis e major para mudanças
 incompatíveis. O coordenador avalia e registra a escolha. A entrega em curso é
-`0.1.3`, correção compatível posterior à `0.1.2` publicada. Edições internas da mesma revisão não
-exigem um incremento a cada arquivo ou etapa.
+`0.2.0`, evolução minor compatível posterior à `0.1.3` publicada, integrando
+melhorias seguras inspiradas no OpenNexus (MIT) com preservação integral de
+Auto JB, marca de gato, Infinite restrito e exclusões do gateway. Edições
+internas da mesma revisão não exigem um incremento a cada arquivo ou etapa.
 
 Atualize **sempre este `AGENTS.md` junto com a versão**, o escopo da entrega e
 o estado da validação. Atualize também os documentos, comandos, caminhos,
@@ -217,7 +219,7 @@ Mantenha a mesma equipe de cinco auxiliares.
 A versão de compatibilidade enviada no protocolo é distinta da versão comercial.
 O `WIRE_VERSION` em `source/packages/core/src/app.ts` é atualmente `2.3.0`.
 Preserve o contrato de `App.useragent` e os cabeçalhos canônicos; não troque essa
-versão por `0.1.3` apenas para igualar os rótulos do produto.
+versão por `0.2.0` apenas para igualar os rótulos do produto.
 
 Ao alterar um asset incorporado, atualize seu SHA-256 e tamanho no manifesto web.
 Ao alterar uma adaptação inventariada, atualize seu hash de integração. Preserve
@@ -405,12 +407,12 @@ criados pelo teste e seus descendentes identificados.
 Use Bun `1.4.4`, dependências do lockfile e Rust/MSVC x64. A partir da raiz:
 
 ```powershell
-bun install --cwd source --frozen-lockfile --ignore-scripts
-Expand-Archive .\dist\release-0.1.2\CatHorizon-Payload.zip .\runtime-0.1.2
-powershell -NoProfile -File tools\build_source.ps1 -Target Cli -Version 0.1.3
+$bun = "$env:LOCALAPPDATA\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe"
+& $bun install --cwd source --frozen-lockfile --ignore-scripts
+powershell -NoProfile -File tools\build_source.ps1 -Target Cli -Version 0.2.0 -BunPath $bun
 powershell -NoProfile -File tools\build_native_desktop.ps1 -Configuration Release
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.1.3 -EngineDependencies .\runtime-0.1.2\engine\deps -OutputDirectory .\dist\release-0.1.3
-python -B tools\verify_release.py dist\release-0.1.3
+powershell -NoProfile -File tools\build_release.ps1 -Version 0.2.0 -BunPath $bun -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.2.0
+python -B tools\verify_release.py dist\release-0.2.0
 ```
 
 Após a limpeza de `node_modules`, targets Cargo e do package extraído, reinstale
@@ -424,7 +426,7 @@ preserve o build final anterior até validar sua substituição.
 Para reconstruir somente o instalador a partir de um payload validado:
 
 ```powershell
-powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.1.3\CatHorizon-Payload.zip -OutputPath .\dist\CatHorizon-Setup.exe
+powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.2.0\CatHorizon-Payload.zip -OutputPath .\dist\CatHorizon-Setup.exe
 ```
 
 Rode testes proporcionais às mudanças e as verificações exigidas pelo componente,
@@ -476,8 +478,8 @@ Após validar o snapshot, faça commit e push no repositório de publicação
 `https://github.com/Drakksz/CatHorizon`, preservando alterações alheias. Atualize
 a release correspondente à versão atual com os artefatos finais e os documentos
 pertinentes, conferindo `release.json`, `SHA256SUMS`, o setup, o payload e o ZIP
-de fontes. A tag atual deve ser `v0.1.3`; a captura PNG publicada deve se chamar
-`CatHorizon-0.1.3.png`. Confirme a release apresentada como atual e confira os hashes dos
+de fontes. A tag atual deve ser `v0.2.0`; a captura PNG publicada deve se chamar
+`CatHorizon-0.2.0.png`. Confirme a release apresentada como atual e confira os hashes dos
 arquivos publicados contra os locais. Uma atualização apenas local, um commit
 sem push ou um upload não conferido deve ser relatado como pendente.
 
@@ -487,7 +489,7 @@ Use `tools/clean_build_outputs.py` para selecionar builds e releases antigos por
 seus manifestos e relatórios. Comece sempre pelo plano sem exclusão:
 
 ```powershell
-python -B tools\clean_build_outputs.py --keep-builds 2 --keep-release release-0.1.3 --keep-release release-0.1.2
+python -B tools\clean_build_outputs.py --keep-builds 2 --keep-release release-0.2.0 --keep-release release-0.1.3
 ```
 
 Confira os candidatos e, quando a limpeza fizer parte do trabalho solicitado,
@@ -723,7 +725,108 @@ Identidade final:
   `a0309ade82fda3596ccbef29f8c28cad401ce2f3ff65650ad38f411d114a07ab`;
 - procedência: 3.009 entradas e 3.014 inputs sem divergência.
 
-### 4. Matriz de evidências 0.1.3
+#### 3.5 Versão 0.2.0
+
+A `0.2.0` é evolução minor compatível posterior à `0.1.3`, incorporando
+melhorias seguras inspiradas no OpenNexus (licença MIT em
+`notices/OpenNexus-LICENSE`) sem remover nem degradar qualquer funcionalidade
+existente do Auto JB, `/jb`, `autojb`, Marketplace público, Infinite restrito
+aos 9 provedores, exclusões do gateway local, leitura somente leitura do
+`opencode.jsonc`, marca de gato ou proteções Tor/logs/skills da `0.1.3`.
+Conteúdos ofensivos, exploits (FodHelper UAC bypass, Hyper-V EoP), cheats,
+drivers anti-cheat, spoofers, sites inseguros de prompts, botões Discord e
+tomada de marca Bloub/OpenNexus foram estritamente excluídos (`16/16` em
+`tools/check_020_compliance.py`).
+
+Escopo implementado pelos cinco agentes auxiliares:
+
+- **Agente 1 (Compatibilidade e Provedores):** failover opt-in (`429`/`502`/`503`)
+  com cooldown persistido, SSE diferido e higienização de contexto no gateway
+  `127.0.0.1:4199/v1` (preservando HTTP 404 pré-SSE para modelos excluídos ou
+  desconhecidos); gerenciador atômico de backups nomeados com manifesto SHA-256
+  e restauração contida; analytics e heatmap de uso de 84 dias; handoff de sessão;
+  status/uso local do Claude Code CLI; e Auto JB+ aditivo (verificação no banco
+  local + sincronização opt-in em bloco delimitado `<!-- CatHorizon:jb:start/end -->`
+  em `AGENTS.md` com backup automático). `26/26` novos testes (`300` asserções) e
+  `92` regressões aprovadas em Bun `1.4.4`.
+- **Agente 2 (Produto, IA e Marketplace):** CatHorizon Studio em `v5-web` (CSP
+  `'self'`, zero mutação nos chunks SolidJS recuperados): 53 wallpapers ASCII
+  procedurais animados com pausa ao ocultar/perder foco e vidro fosco, 9 paletas
+  curadas + construtor de tema, wallpaper imagem/GIF (até 25 MiB, magic bytes),
+  borda prismática e mascotes pixel-art (gato CatHorizon padrão), widget GSMTC
+  Spotify/SoundCloud sob demanda, catálogo curado de 45 skills offline + 14 MCPs
+  benignos com carrinho, barra de progresso e testador stdio, e scanner estático
+  offline read-only. `14/14` testes (`135` asserções) + 4 polimentos visuais.
+- **Agente 3 (Host, Instalador e Rede):** detecção de vazamento WARP (`warp=off`
+  no `/cdn-cgi/trace`) + `tunnel endpoint reset`, fallback condicional `MASQUE` em
+  `network.ps1` (`61/61` testes), parser completo de Tor Control + `SETCONF
+  ExcludeExitNodes` em memória (sem `SAVECONF`), `cathorizon doctor --json` e
+  reparos seguros, atualizador verificado fixado em `Drakksz/CatHorizon`
+  (`release.json` + `SHA256SUMS` + validação PE32+ x64 e SHA-256 no Rust via IPC
+  `launchVerifiedInstaller` `asInvoker`), AppUserModelID, DWM dark titlebar,
+  trim ao minimizar e geometria persistida (`26/26` Rust desktop, `7/7`
+  `bridge.cjs`, `10/10` Rust instalador, `19/19` TS, `12/12` CLI updater), além
+  da instalação/reinstalação real WebView2 (`100%`, `39/39` arquivos) e `16/16`
+  verificações no app instalado.
+- **Agente 4 (Validação e Revisão):** criação e execução de
+  `tools/check_020_compliance.py` (`16/16`) e `tools/check_studio_020.py`
+  (`25/25`, `page_errors: []`, `console_errors: []`), execução das 7 suítes
+  isoladas no motor final (`5/5` contratos, `56/56` gateway, `56/56` editor,
+  `25+1` Auto JB V5, `23/23` Gateway UI), revisão das 9 capturas e redação de
+  `analysis/version-0.2.0-validation.md`.
+- **Agente 5 (Publicação e Armazenamento):** criação de `notices/OpenNexus-LICENSE`
+  e atualizações de `notices/{README,DEPENDENCIES}.md`, criação de
+  `tools/sync_020_provenance.py`, bump de versão `0.2.0`, procedência (`2.882`
+  assets web, `3.035` inputs V5) e build final verificado (`verify_release.py`
+  PASS). Na Fase 4B, o subagente `188b42d2-...` falhou por erro de backend
+  (`unknown model key MODEL_PLACEHOLDER_M535`), e o Coordenador assumiu a
+  finalização de documentação, Source ZIP, entrega Desktop e publicação GitHub.
+
+Identidade final `0.2.0` (`20261208-063904-492b34`):
+
+- revisão: `20261208-063904-492b34`;
+- engine: 289.260.544 bytes,
+  `85573649b3617ab8cb6a47beb4c3be32238f157632477f5afb00259467a55567`;
+- host: 2.107.904 bytes,
+  `cc82cca4d3c81ecdcaf56a5526e2fb577c1c45c59b202bc0860a387efc16d600`;
+- payload: 345.754.528 bytes, `39` arquivos,
+  `64fad474d36163a049d6aab35377c77e0144167ba2b910ed94d7561af474a17d`;
+- setup: 347.553.280 bytes,
+  `3b2a72a66e234625f2149d22c34114d311d2622a16091ea95e4ea865de9f994c`;
+- captura: `analysis/CatHorizon-0.2.0.png`,
+  `b83ae091b982013e73d43abdeb0d2a2ee710730858e6c8b4ee6dec16fa7b0c4c`;
+- procedência: `2.882` assets web e `3.035` inputs V5 sem divergências.
+
+Correção de teste na rodada `0.2.0`: `source/packages/server/test/cathorizon-provider-editor.test.ts`
+recebeu guarda obrigatória exigindo `XDG_CONFIG_HOME`/`XDG_DATA_HOME` temporários
+após uma execução não isolada ter sobrescrito `~/.config/opencode/opencode.jsonc`;
+o arquivo do operador foi restaurado do backup e conferido intacto e importado no
+app instalado (`release-0.2.0-app.json`).
+
+Limites explícitos da `0.2.0`: `runtimeParityVerified: false`, sem inferência
+remota em provedores externos e sem varredura antivírus nesta rodada; em
+`verify_originals.py` (`18/19`), o binário irmão externo
+`..\GambiarraInfinite\GambiarraInfinite.exe` mudou externamente em
+`2026-12-07 21:36:24-03:00` sem interferência do CatHorizon. Detalhes completos:
+`analysis/version-0.2.0-validation.md`.
+
+### 4. Matriz de evidências 0.2.0 (e histórico 0.1.3 preservado)
+
+| Evidência (`0.2.0`) | Resultado | Escopo/limite |
+| --- | --- | --- |
+| `release-0.2.0-build.json` | build `20261208-063904-492b34`, 39 files, 3.035 inputs | build não prova instalação |
+| `release-0.2.0-compliance.json` | 16/16 PASS, 0 hits proibidos | leitura estática; 103 legados upstream em baseline |
+| `release-0.2.0-contracts.json` | 5/5 PASS | fixtures locais, motor `85573649...` |
+| `release-0.2.0-gateway.json` | 56/56 PASS | fixtures locais, 404 pré-SSE confirmado |
+| `release-0.2.0-editor-contracts.json` | 56/56 PASS, 6 rodadas | fixtures locais, sem provedor externo |
+| `release-0.2.0-autojb-v5.json` | 25/25 hooks + 1/1 reload | guarda offline, 253 módulos reais |
+| `release-0.2.0-studio.json` | 25/25 PASS, `page_errors:[]`, `console_errors:[]`, 9 PNGs | perfil isolado, sem chamadas remotas |
+| `release-0.2.0-gateway-ui.json` | 23/23 PASS, 2 rotações | perfil/fixture local, sem modelo remoto |
+| `release-0.2.0-native-validation.json` | 26 Rust desktop, 7 bridge, 10 installer, 61 rede, 22 egress | harnesses legados `smoke_installer_ui`/`smoke_native` anotados |
+| `release-0.2.0-installation.json` | 2 instalações reais WebView2, 100%, 39/39 arquivos | sem inferência de modelo |
+| `release-0.2.0-app.json` | 16/16 PASS, `page_errors:[]`, JSONC restaurado preservado | GUI real + CLI `doctor --json` 16/16, sem inferência remota |
+
+Matriz histórica da `0.1.3` preservada abaixo:
 
 | Evidência | Resultado | Escopo/limite |
 | --- | --- | --- |
@@ -826,5 +929,14 @@ Diferencie sempre:
 - **0.1.3 — 2026-12-07:** documentados launcher VBS, correções de startup/WARP,
   privacidade Tor/logs/skills, DEFAULT, hashes finais, instalação, auditoria,
   publicação, entrega Desktop e limpeza final.
-- **Estado atual:** documento consolidado após a publicação `v0.1.3`; alterações
-  futuras devem criar nova versão conforme o escopo e atualizar este changelog.
+- **0.2.0 — 2026-12-08:** documentados CatHorizon Studio (6 abas CSP `'self'`),
+  53 cenas ASCII, wallpaper imagem/GIF, borda prismática, mascote gato, heatmap
+  de 84 dias, handoff, Auto JB+ (`AGENTS.md` delimitado + verificação no DB),
+  backups nomeados, catálogo curado (45 skills + 14 MCPs), scanner estático
+  offline, failover/sanitização opt-in no gateway, WARP leak/MASQUE, Tor
+  `ExcludeExitNodes`, `cathorizon doctor`, updater verificado `Drakksz/CatHorizon`,
+  polish do host Rust, guarda XDG em `cathorizon-provider-editor.test.ts` e
+  atribuição MIT OpenNexus.
+- **Estado atual:** versão `0.2.0` (`20261208-063904-492b34`) validada e em
+  publicação `v0.2.0`; alterações futuras devem criar nova versão conforme o
+  escopo e atualizar este changelog.

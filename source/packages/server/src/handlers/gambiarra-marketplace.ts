@@ -1,3 +1,4 @@
+import { CathorizonBackup } from "@opencode/core/cathorizon-backup"
 import { GambiarraCustomProviders } from "@opencode/core/gambiarra-custom-providers"
 import { CathorizonProviderCredentials } from "@opencode/core/cathorizon-provider-credentials"
 import { GambiarraExtensions } from "@opencode/core/gambiarra-extensions"
@@ -594,6 +595,16 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
             if (typeof v === "string" && k.trim()) headers[k.trim()] = v
           }
         }
+        try {
+          CathorizonBackup.recordFileSnapshot({
+            name: "opencode.jsonc (custom provider)",
+            path: GambiarraCustomProviders.configFilePath(),
+            kind: "opencode-config",
+            reason: `Save custom provider ${typeof input.id === "string" ? input.id.trim() : ""}`.trim(),
+          })
+        } catch {
+          /* backup failure is strictly non-fatal */
+        }
         const saved = yield* Effect.result(
           Effect.try({
             try: () =>
@@ -640,6 +651,16 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
         const input = yield* parseJsonBody(request)
         const id = typeof input?.id === "string" ? input.id.trim() : ""
         if (!id) return jsonError(400, "invalid_id", "Provider ID is required.")
+        try {
+          CathorizonBackup.recordFileSnapshot({
+            name: "opencode.jsonc (remove provider)",
+            path: GambiarraCustomProviders.configFilePath(),
+            kind: "opencode-config",
+            reason: `Remove custom provider ${id}`,
+          })
+        } catch {
+          /* backup failure is strictly non-fatal */
+        }
         const result = yield* Effect.result(
           Effect.try({
             try: () => GambiarraCustomProviders.remove(id),
@@ -687,9 +708,15 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
       "/_larpcode/gateway",
       Effect.gen(function* () {
         const models = yield* Effect.promise(() => listGatewayModels())
+        const status = getGatewayStatus()
         return HttpServerResponse.jsonUnsafe({
           ok: true,
-          status: getGatewayStatus(),
+          status,
+          failover: status.failover,
+          cooldownSec: status.cooldownSec,
+          maxAttempts: status.maxAttempts,
+          contextSanitize: status.contextSanitize,
+          telemetry: status.telemetry,
           models,
         })
       }),
@@ -706,11 +733,31 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
         if (typeof input.enabled === "boolean") patch.localGatewayEnabled = input.enabled
         if (typeof input.port === "number" && Number.isFinite(input.port)) patch.localGatewayPort = input.port
         if (typeof input.apiKey === "string") patch.localGatewayApiKey = input.apiKey
+        if (typeof input.failover === "boolean") patch.localGatewayFailover = input.failover
+        if (typeof input.cooldownSec === "number" && Number.isFinite(input.cooldownSec)) {
+          patch.localGatewayCooldownSec = input.cooldownSec
+        }
+        if (typeof input.maxAttempts === "number" && Number.isFinite(input.maxAttempts)) {
+          patch.localGatewayMaxAttempts = input.maxAttempts
+        }
+        if (typeof input.contextSanitize === "boolean") {
+          patch.localGatewayContextSanitize = input.contextSanitize
+        }
         if (typeof input.model === "string") {
           const model = input.model.trim()
           if (model && !(yield* Effect.promise(() => listGatewayModels())).some((item) => item.id === model))
             return jsonError(400, "invalid_gateway_model", "Escolha um modelo do catálogo do servidor CatHorizon.")
           patch.localGatewayModel = model
+        }
+        try {
+          CathorizonBackup.recordFileSnapshot({
+            name: "larpcode-settings.json (gateway)",
+            path: LarpcodeSettings.filePath(),
+            kind: "larpcode-settings",
+            reason: "Update local gateway configuration",
+          })
+        } catch {
+          /* backup failure is strictly non-fatal */
         }
         const saved = yield* Effect.result(
           Effect.try({
@@ -723,7 +770,16 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
         const models = yield* Effect.promise(() => listGatewayModels())
         if (status.enabled && !status.running)
           return jsonError(409, "gateway_start_failed", status.error ?? "Não foi possível iniciar o servidor CatHorizon.")
-        return HttpServerResponse.jsonUnsafe({ ok: true, status, models })
+        return HttpServerResponse.jsonUnsafe({
+          ok: true,
+          status,
+          failover: status.failover,
+          cooldownSec: status.cooldownSec,
+          maxAttempts: status.maxAttempts,
+          contextSanitize: status.contextSanitize,
+          telemetry: status.telemetry,
+          models,
+        })
       }),
     )
 
@@ -952,6 +1008,16 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
                 .split(/\s+/)
                 .filter(Boolean)
             : []
+        try {
+          CathorizonBackup.recordFileSnapshot({
+            name: "opencode.jsonc (save MCP)",
+            path: GambiarraCustomProviders.configFilePath(),
+            kind: "opencode-config",
+            reason: `Save MCP ${typeof input.name === "string" ? input.name.trim() : ""}`.trim(),
+          })
+        } catch {
+          /* backup failure is strictly non-fatal */
+        }
         const saved = yield* Effect.result(
           Effect.try({
             try: () =>
@@ -989,6 +1055,16 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
         const input = yield* parseJsonBody(request)
         const name = typeof input?.name === "string" ? input.name.trim() : ""
         if (!name) return jsonError(400, "invalid_name", "MCP name is required")
+        try {
+          CathorizonBackup.recordFileSnapshot({
+            name: "opencode.jsonc (remove MCP)",
+            path: GambiarraCustomProviders.configFilePath(),
+            kind: "opencode-config",
+            reason: `Remove MCP ${name}`,
+          })
+        } catch {
+          /* backup failure is strictly non-fatal */
+        }
         const removed = GambiarraExtensions.removeMcp(name)
         return HttpServerResponse.jsonUnsafe({ ok: true, removed, ...GambiarraExtensions.getAll() })
       }),
@@ -1001,6 +1077,16 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
         const request = yield* HttpServerRequest.HttpServerRequest
         const input = yield* parseJsonBody(request)
         if (!input) return jsonError(400, "invalid_body", "JSON object required")
+        try {
+          CathorizonBackup.recordFileSnapshot({
+            name: "opencode.jsonc (save plugin)",
+            path: GambiarraCustomProviders.configFilePath(),
+            kind: "opencode-config",
+            reason: `Save plugin ${typeof input.package === "string" ? input.package.trim() : ""}`.trim(),
+          })
+        } catch {
+          /* backup failure is strictly non-fatal */
+        }
         const saved = yield* Effect.result(
           Effect.try({
             try: () =>
@@ -1033,6 +1119,16 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
         const input = yield* parseJsonBody(request)
         const pkg = typeof input?.package === "string" ? input.package.trim() : ""
         if (!pkg) return jsonError(400, "invalid_package", "Plugin package is required")
+        try {
+          CathorizonBackup.recordFileSnapshot({
+            name: "opencode.jsonc (remove plugin)",
+            path: GambiarraCustomProviders.configFilePath(),
+            kind: "opencode-config",
+            reason: `Remove plugin ${pkg}`,
+          })
+        } catch {
+          /* backup failure is strictly non-fatal */
+        }
         const removed = GambiarraExtensions.removePlugin(pkg)
         return HttpServerResponse.jsonUnsafe({ ok: true, removed, ...GambiarraExtensions.getAll() })
       }),

@@ -1,6 +1,6 @@
 {
   "product": "CatHorizon V5",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "upstreamVersion": "5.0.0",
   "representation": "Reconstructed deployment assets with readable generated JavaScript; original frontend TSX and sourcemaps unavailable",
   "artifact": {
@@ -5018,6 +5018,38 @@
       "displayReplacements": 0
     },
     {
+      "path": "_assets/cathorizon-ascii-scenes.js",
+      "origin": "cathorizon-0.2.0",
+      "license": "MIT",
+      "sha256": "49320829a5e436bf18a19c0996849c9e034747c1339758e2cc568ba2eaf3ada5",
+      "bytes": 143072,
+      "transformation": "Original CatHorizon 0.2.0 web asset (MIT; OpenNexus-inspired designs attributed in notices/OpenNexus-LICENSE)"
+    },
+    {
+      "path": "_assets/cathorizon-catalog.json",
+      "origin": "cathorizon-0.2.0",
+      "license": "MIT",
+      "sha256": "e1e8505380e82b12fef90f4ea48555260f5cb3da16cd3154317636494292c26a",
+      "bytes": 24986,
+      "transformation": "Original CatHorizon 0.2.0 web asset (MIT; OpenNexus-inspired designs attributed in notices/OpenNexus-LICENSE)"
+    },
+    {
+      "path": "_assets/cathorizon-studio.css",
+      "origin": "cathorizon-0.2.0",
+      "license": "MIT",
+      "sha256": "bb337d379eb71fa8482628057083a8914d46e4f7891b352b9244735135a96ef6",
+      "bytes": 20236,
+      "transformation": "Original CatHorizon 0.2.0 web asset (MIT; OpenNexus-inspired designs attributed in notices/OpenNexus-LICENSE)"
+    },
+    {
+      "path": "_assets/cathorizon-studio.js",
+      "origin": "cathorizon-0.2.0",
+      "license": "MIT",
+      "sha256": "6e1f2b942fe5ca7ce4a2a52b5a0913359e22f2b3b93067de8c35a9e7a8022790",
+      "bytes": 119167,
+      "transformation": "Original CatHorizon 0.2.0 web asset (MIT; OpenNexus-inspired designs attributed in notices/OpenNexus-LICENSE)"
+    },
+    {
       "path": "_assets/catppuccin-BojN32Er.js",
       "sourcePath": "web-assets/_assets/catppuccin-BojN32Er.js",
       "sourceSha256": "9fa579e014ed01ca1d9ef457548476fe7f4be87524bfadad06eed77f8bbd4458",
@@ -7014,9 +7046,9 @@
       "sourceSha256": "70e56ee7b20cdcc6681f0f5e9a63c8cde0c7508d2fe8d3e45b004b0aa19b01b2",
       "compressedSourceSha256": "494c906e638bf25999c49286385b8082cb099a24df6dcc51418bb91a6238fed9",
       "compressedOffset": 8458416,
-      "sha256": "6caff70c1275b6eb5317e3895c947d13e45c1950ad5089e70637e4f0f2a189fc",
+      "sha256": "01236de666025c97a9d9495d3ea259ee2904d8251fc341166442bfffa849179e",
       "bytes": 1250365,
-      "transformation": "Readable generated JavaScript; display literals renamed; no original TSX recovered",
+      "transformation": "Readable generated JavaScript; display literals renamed; CatHorizon version set to 0.2.0; no original TSX recovered",
       "displayReplacements": 0
     },
     {
@@ -17180,9 +17212,9 @@
       "sourceSha256": "b0d401d22f79a41a85664d38d34cbac16814bb0fb024c2a69aad39b7edc10028",
       "compressedSourceSha256": "1c560b7262767d6dcf10a39da8e4dbb1dc281e50f92fe677492a49d6914e2fdd",
       "compressedOffset": 16629409,
-      "sha256": "66e27b63f855b7135a4c37c4a5bec66a53ba203ff6c4716a915e7ca9b3b59d4f",
+      "sha256": "dcb591ced6fe4cfcf1cf5eff6013f308444be7f9006b355faee40c3462f383c9",
       "bytes": 1407835,
-      "transformation": "Readable generated JavaScript; display literals renamed; CatHorizon version set to 0.1.3; Discord and GambiarraAPI footer buttons and handlers removed; no original TSX recovered",
+      "transformation": "Readable generated JavaScript; display literals renamed; CatHorizon version set to 0.2.0; Discord and GambiarraAPI footer buttons and handlers removed; no original TSX recovered",
       "displayReplacements": 36
     },
     {
@@ -31612,9 +31644,9 @@
       "sourceSha256": "fd601a91214ddeb7f83ee51ede018566928386391f3248871dec9c257af61b49",
       "compressedSourceSha256": "ea7f652378c75e2d8c3ed61df856e24d5ad81acba6d5d32c8676c90726fa4ff1",
       "compressedOffset": 26118646,
-      "sha256": "2724ce556346aa6a906f4436a7c25b71fa1dba1549a1373553ca7a24e3de7be5",
-      "bytes": 9441,
-      "transformation": "Recovered HTML with product title renamed",
+      "sha256": "5d5e6e90ec6825119184c90b91da6450f4ac92750b6fe308812567736cc9100d",
+      "bytes": 9603,
+      "transformation": "Recovered HTML with product title renamed; CatHorizon 0.2.0 asset hooks",
       "displayReplacements": 0
     },
     {

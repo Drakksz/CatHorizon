@@ -1,0 +1,320 @@
+{
+  "success": true,
+  "stage": "engine-bytes-preserved",
+  "profile_isolated": true,
+  "scripted_api_fixture": true,
+  "real_credentials_used": false,
+  "checks": [
+    {
+      "contract": "approved-engine-sha256",
+      "passed": true
+    },
+    {
+      "contract": "fixture-port-private",
+      "passed": true
+    },
+    {
+      "contract": "control-anonymous-401:GET",
+      "passed": true
+    },
+    {
+      "contract": "control-anonymous-401:POST",
+      "passed": true
+    },
+    {
+      "contract": "gateway-initially-disabled",
+      "passed": true
+    },
+    {
+      "contract": "catalog-private-and-recursive-models-excluded",
+      "passed": true
+    },
+    {
+      "contract": "private-global-default-still-available",
+      "passed": true
+    },
+    {
+      "contract": "gateway-status-contract",
+      "passed": true
+    },
+    {
+      "contract": "owned-gateway-started",
+      "passed": true
+    },
+    {
+      "contract": "public-health-ready",
+      "passed": true
+    },
+    {
+      "contract": "data-authentication-401:/v1/models:missing",
+      "passed": true
+    },
+    {
+      "contract": "data-authentication-401:/v1/models:provider-key",
+      "passed": true
+    },
+    {
+      "contract": "data-authentication-401:/v1/chat/completions:missing",
+      "passed": true
+    },
+    {
+      "contract": "data-authentication-401:/v1/chat/completions:provider-key",
+      "passed": true
+    },
+    {
+      "contract": "x-api-key-accepted",
+      "passed": true
+    },
+    {
+      "contract": "public-catalog-matches-filtered-control",
+      "passed": true
+    },
+    {
+      "contract": "gateway-listens-only-owned-loopback",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:xingchi/private-model:False",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:xingchi/private-model:True",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:freegg/private-model:False",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:freegg/private-model:True",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:agentrouter/private-model:False",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:agentrouter/private-model:True",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:agentrouter-gemini/private-model:False",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:agentrouter-gemini/private-model:True",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:cathorizon-local/private-model:False",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:cathorizon-local/private-model:True",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:alias-private/private-model:False",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:alias-private/private-model:True",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:alias-self/private-model:False",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:alias-self/private-model:True",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:missing/model:False",
+      "passed": true
+    },
+    {
+      "contract": "excluded-model-pre-stream-404:missing/model:True",
+      "passed": true
+    },
+    {
+      "contract": "json-content-and-own-default:auto",
+      "passed": true
+    },
+    {
+      "contract": "json-content-and-own-default:auto",
+      "passed": true
+    },
+    {
+      "contract": "json-content-and-own-default:cathorizon-fixture/fixtureA",
+      "passed": true
+    },
+    {
+      "contract": "json-content-and-own-default:cathorizon-fixture/fixtureB",
+      "passed": true
+    },
+    {
+      "contract": "sse-frames-content-and-done:fixtureA",
+      "passed": true
+    },
+    {
+      "contract": "sse-frames-content-and-done:fixtureB",
+      "passed": true
+    },
+    {
+      "contract": "tool-call-forwarded",
+      "passed": true
+    },
+    {
+      "contract": "tool-result-roundtrip",
+      "passed": true
+    },
+    {
+      "contract": "rotate-own-key-and-select-model",
+      "passed": true
+    },
+    {
+      "contract": "updated-default-used",
+      "passed": true
+    },
+    {
+      "contract": "first-owned-model-without-global-fallback",
+      "passed": true
+    },
+    {
+      "contract": "own-key-and-model-persisted",
+      "passed": true
+    },
+    {
+      "contract": "reset-own-key-while-running",
+      "passed": true
+    },
+    {
+      "contract": "disable-stops-listener",
+      "passed": true
+    },
+    {
+      "contract": "disabled-port-closed",
+      "passed": true
+    },
+    {
+      "contract": "reenable-own-port",
+      "passed": true
+    },
+    {
+      "contract": "busy-port-is-not-success",
+      "passed": true
+    },
+    {
+      "contract": "recover-own-port",
+      "passed": true
+    },
+    {
+      "contract": "fixture-native-chat-and-responses-auth",
+      "passed": true
+    },
+    {
+      "contract": "no-unexpected-proxy-or-sentinel-requests",
+      "passed": true
+    },
+    {
+      "contract": "global-provider-settings-preserved",
+      "passed": true
+    },
+    {
+      "contract": "no-credentials-registered",
+      "passed": true
+    },
+    {
+      "contract": "engine-bytes-preserved",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Application-level proxy containment; no OS packet capture.",
+    "Chat Completions ingress; Responses is tested as an upstream adapter."
+  ],
+  "engine_sha256": "85573649b3617ab8cb6a47beb4c3be32238f157632477f5afb00259467a55567",
+  "key_reset": {
+    "requested_empty_key": true,
+    "listener_was_active": true,
+    "listener_still_active": true,
+    "new_key_nonempty": true,
+    "new_key_differs_from_previous": true,
+    "local_value_nonempty": true,
+    "local_value_matches_new_key": true,
+    "previous_key_rejected": true,
+    "new_key_accepted": true
+  },
+  "cleanup": {
+    "tree_termination_confirmed": true
+  },
+  "owned_process_exited": true,
+  "fixture_calls": [
+    {
+      "provider": "cathorizon-fixture",
+      "path": "/chat/v1/chat/completions",
+      "key_matches": true,
+      "model_matches": true
+    },
+    {
+      "provider": "cathorizon-fixture",
+      "path": "/chat/v1/chat/completions",
+      "key_matches": true,
+      "model_matches": true
+    },
+    {
+      "provider": "cathorizon-fixture",
+      "path": "/chat/v1/chat/completions",
+      "key_matches": true,
+      "model_matches": true
+    },
+    {
+      "provider": "cathorizon-fixture",
+      "path": "/responses/v1/responses",
+      "key_matches": true,
+      "model_matches": true
+    },
+    {
+      "provider": "cathorizon-fixture",
+      "path": "/chat/v1/chat/completions",
+      "key_matches": true,
+      "model_matches": true
+    },
+    {
+      "provider": "cathorizon-fixture",
+      "path": "/responses/v1/responses",
+      "key_matches": true,
+      "model_matches": true
+    },
+    {
+      "provider": "cathorizon-fixture",
+      "path": "/tools/v1/chat/completions",
+      "key_matches": true,
+      "model_matches": true,
+      "tool_result_received": false,
+      "tool_result_json_encoded": false
+    },
+    {
+      "provider": "cathorizon-fixture",
+      "path": "/tools/v1/chat/completions",
+      "key_matches": true,
+      "model_matches": true,
+      "tool_result_received": true,
+      "tool_result_json_encoded": true
+    },
+    {
+      "provider": "cathorizon-fixture",
+      "path": "/responses/v1/responses",
+      "key_matches": true,
+      "model_matches": true
+    },
+    {
+      "provider": "cathorizon-fixture",
+      "path": "/chat/v1/chat/completions",
+      "key_matches": true,
+      "model_matches": true
+    }
+  ],
+  "unexpected_fixture_routes": 0
+}

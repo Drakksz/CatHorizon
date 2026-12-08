@@ -50,7 +50,10 @@ export function torBinaryPath(): string | null {
   const extraCandidates = [
     pathResolve(import.meta.dir, "..", "..", "..", "installer", "deps", "tor", binName),
     process.env.LOCALAPPDATA
-      ? pathJoin(process.env.LOCALAPPDATA, "Programs", "GambiarraCode", "deps", "tor", binName)
+      ? pathJoin(process.env.LOCALAPPDATA, "Programs", "CatHorizon", "engine", "deps", "tor", binName)
+      : "",
+    process.env.LOCALAPPDATA
+      ? pathJoin(process.env.LOCALAPPDATA, "Programs", "CatHorizon", "deps", "tor", binName)
       : "",
   ].filter(Boolean)
   for (const candidate of extraCandidates) {
@@ -113,7 +116,7 @@ let state: TorState | null = null
 // Probe whether something is already listening on the control port. If a
 // prior sidecar run left a tor process behind (Electron hard-killed, OS
 // crash recovery), reusing it beats spawning a second one on the same ports.
-async function isControlPortOpen(timeoutMs = 300): Promise<boolean> {
+export async function isTorControlOpen(timeoutMs = 300): Promise<boolean> {
   return new Promise<boolean>((resolve) => {
     const sock = netConnect({ host: "127.0.0.1", port: TOR_CONTROL_PORT })
     const t = setTimeout(() => {
@@ -130,6 +133,34 @@ async function isControlPortOpen(timeoutMs = 300): Promise<boolean> {
       resolve(false)
     })
   })
+}
+
+// Verify the local Tor SOCKS5 listener answers a no-auth SOCKS5 greeting.
+export async function isTorSocksOpen(timeoutMs = 1000): Promise<boolean> {
+  return new Promise<boolean>((resolve) => {
+    const sock = netConnect({ host: "127.0.0.1", port: TOR_SOCKS_PORT })
+    let settled = false
+    let buf = Buffer.alloc(0)
+    const finish = (ok: boolean) => {
+      if (settled) return
+      settled = true
+      clearTimeout(t)
+      sock.destroy()
+      resolve(ok)
+    }
+    const t = setTimeout(() => finish(false), timeoutMs)
+    sock.once("connect", () => sock.write(Buffer.from([0x05, 0x01, 0x00])))
+    sock.on("data", (chunk) => {
+      buf = Buffer.concat([buf, chunk])
+      if (buf.length >= 2) finish(buf[0] === 0x05 && buf[1] === 0x00)
+    })
+    sock.once("error", () => finish(false))
+    sock.once("close", () => finish(false))
+  })
+}
+
+async function isControlPortOpen(timeoutMs = 300): Promise<boolean> {
+  return isTorControlOpen(timeoutMs)
 }
 
 export async function ensureTor(): Promise<EnsureTorResult> {
@@ -213,36 +244,147 @@ function readAuthCookie(): string | null {
   }
 }
 
-// Send a sequence of control commands and return the raw response text.
-async function sendControl(commands: string[], timeoutMs = 5000): Promise<string> {
-  return new Promise<string>((resolve, reject) => {
-    const sock = netConnect({ host: "127.0.0.1", port: TOR_CONTROL_PORT })
-    let out = ""
-    const t = setTimeout(() => {
+export const TOR_EXCLUDE_MAX = 200
+const MAX_CONTROL_BUFFER = 1_000_000
+
+export type TorControlReply = {
+  code: number
+  lines: string[]
+  ok: boolean
+}
+
+// Parse one complete Tor Control protocol reply from a UTF-8 buffer.
+// Supports single-line (`250 OK\r\n`), multi-line continuations (`250-...\r\n`),
+// and multi-line data replies (`250+...\r\n...\r\n.\r\n`), plus non-250 errors.
+export function parseTorControlReply(raw: string): { reply: TorControlReply; rest: string } | null {
+  let cursor = 0
+  let inData = false
+  const lines: string[] = []
+  let code = 0
+
+  while (cursor < raw.length) {
+    const nl = raw.indexOf("\r\n", cursor)
+    if (nl === -1) return null
+    const line = raw.slice(cursor, nl)
+    cursor = nl + 2
+
+    if (inData) {
+      if (line === ".") {
+        inData = false
+      } else {
+        // Dot-unstuff per Tor control-spec section 2.2.
+        lines.push(line.startsWith("..") ? line.slice(1) : line)
+      }
+      continue
+    }
+
+    if (line.length < 4 || !/^\d{3}$/.test(line.slice(0, 3))) {
+      return {
+        reply: { code: 0, lines: [...lines, line], ok: false },
+        rest: raw.slice(cursor),
+      }
+    }
+
+    code = Number(line.slice(0, 3))
+    const sep = line[3]
+    lines.push(line.slice(4))
+    if (sep === "+") {
+      inData = true
+    } else if (sep === " ") {
+      return {
+        reply: { code, lines, ok: code >= 200 && code < 300 },
+        rest: raw.slice(cursor),
+      }
+    } else if (sep !== "-") {
+      return {
+        reply: { code, lines, ok: false },
+        rest: raw.slice(cursor),
+      }
+    }
+  }
+
+  return null
+}
+
+// Send a sequence of control commands sequentially and parse each protocol reply.
+export async function sendControlCommands(
+  commands: readonly string[],
+  options?: { port?: number; timeoutMs?: number },
+): Promise<TorControlReply[]> {
+  for (const command of commands) {
+    if (command.includes("\r") || command.includes("\n") || command.includes("\0")) {
+      throw new Error("invalid tor control command")
+    }
+  }
+  const port = options?.port ?? TOR_CONTROL_PORT
+  const timeoutMs = options?.timeoutMs ?? 5000
+
+  return new Promise<TorControlReply[]>((resolve, reject) => {
+    const sock = netConnect({ host: "127.0.0.1", port })
+    let buf = ""
+    let idx = 0
+    const replies: TorControlReply[] = []
+    let settled = false
+
+    const finish = (err: Error | null) => {
+      if (settled) return
+      settled = true
+      clearTimeout(t)
       sock.destroy()
-      reject(new Error("tor control timeout"))
-    }, timeoutMs)
+      if (err) reject(err)
+      else resolve(replies)
+    }
+
+    const sendNext = () => {
+      if (idx >= commands.length) {
+        finish(null)
+        return
+      }
+      sock.write(commands[idx] + "\r\n")
+    }
+
+    const t = setTimeout(() => finish(new Error("tor control timeout")), timeoutMs)
     sock.setEncoding("utf8")
     sock.on("connect", () => {
-      for (const c of commands) sock.write(c + "\r\n")
+      if (commands.length === 0) finish(null)
+      else sendNext()
     })
-    sock.on("data", (chunk) => {
-      out += chunk
-      // Any 250 OK response is enough to know we're done; wait a short
-      // moment for trailing frames then close.
-      if (out.includes("250 closing connection") || out.split("\n").length > commands.length + 1) {
-        setTimeout(() => sock.destroy(), 100)
+    sock.on("data", (chunk: string) => {
+      buf += chunk
+      if (buf.length > MAX_CONTROL_BUFFER) {
+        finish(new Error("tor control reply too large"))
+        return
+      }
+      while (idx < commands.length) {
+        const parsed = parseTorControlReply(buf)
+        if (!parsed) break
+        buf = parsed.rest
+        replies.push(parsed.reply)
+        idx += 1
+        if (idx >= commands.length) {
+          finish(null)
+          return
+        }
+        sendNext()
       }
     })
     sock.on("close", () => {
-      clearTimeout(t)
-      resolve(out)
+      if (settled) return
+      if (idx >= commands.length || (commands[idx] === "QUIT" && replies.length === commands.length - 1)) {
+        finish(null)
+      } else {
+        finish(new Error("tor closed the control connection early"))
+      }
     })
-    sock.on("error", (e) => {
-      clearTimeout(t)
-      reject(e)
-    })
+    sock.on("error", (e) => finish(e))
   })
+}
+
+async function sendControl(commands: string[], timeoutMs = 5000): Promise<{ ok: boolean; replies: TorControlReply[]; raw: string }> {
+  const replies = await sendControlCommands(commands, { timeoutMs })
+  const raw = replies.map((r) => r.lines.map((line) => `${r.code} ${line}`).join("\n")).join("\n")
+  const ok = replies.length > 0 && replies.every((r) => r.ok)
+  return { ok, replies, raw }
 }
 
 export async function signalNewNym(): Promise<{ ok: boolean; response: string }> {
@@ -250,11 +392,130 @@ export async function signalNewNym(): Promise<{ ok: boolean; response: string }>
   if (!cookie) return { ok: false, response: "no control auth cookie" }
   try {
     const res = await sendControl([`AUTHENTICATE ${cookie}`, "SIGNAL NEWNYM", "QUIT"])
-    const ok = /250 OK/.test(res)
-    return { ok, response: res }
+    const ok = res.replies.length >= 2 && res.replies[0].code === 250 && res.replies[1].code === 250
+    return { ok, response: res.raw }
   } catch (e) {
     return { ok: false, response: (e as Error).message }
   }
+}
+
+export function validateIpv4(value: string): string | null {
+  const trimmed = value.trim()
+  if (!/^\d{1,3}(?:\.\d{1,3}){3}$/.test(trimmed)) return null
+  const parts = trimmed.split(".")
+  if (parts.some((part) => (part.length > 1 && part.startsWith("0")) || Number(part) > 255)) return null
+  return trimmed
+}
+
+function utcDayKey(now: Date = new Date()): string {
+  return now.toISOString().slice(0, 10)
+}
+
+let excludedExitsDay = utcDayKey()
+let excludedExits: string[] = []
+
+function rollExcludedDay(now: Date = new Date()): boolean {
+  const today = utcDayKey(now)
+  if (today !== excludedExitsDay) {
+    excludedExitsDay = today
+    excludedExits = []
+    return true
+  }
+  return false
+}
+
+export function getExcludedTorExits(now: Date = new Date()): string[] {
+  rollExcludedDay(now)
+  return [...excludedExits]
+}
+
+export function resetExcludedTorExitsMemory(now: Date = new Date()): void {
+  excludedExitsDay = utcDayKey(now)
+  excludedExits = []
+}
+
+export function recordSpentTorExit(address: string, now: Date = new Date()): string[] {
+  rollExcludedDay(now)
+  const ip = validateIpv4(address)
+  if (!ip) return [...excludedExits]
+  const existing = excludedExits.indexOf(ip)
+  if (existing !== -1) excludedExits.splice(existing, 1)
+  excludedExits.push(ip)
+  if (excludedExits.length > TOR_EXCLUDE_MAX) {
+    excludedExits = excludedExits.slice(-TOR_EXCLUDE_MAX)
+  }
+  return [...excludedExits]
+}
+
+export type ControlSender = (commands: readonly string[]) => Promise<TorControlReply[]>
+
+// Apply in-memory ExcludeExitNodes to CatHorizon's own cookie-authenticated Tor
+// instance. Never calls SAVECONF. On UTC rollover or rejection, issues RESETCONF
+// so Tor never stays in a broken state.
+export async function applyExcludedTorExits(
+  addresses?: readonly string[],
+  options?: {
+    cookie?: string | null
+    send?: ControlSender
+    now?: Date
+  },
+): Promise<{ ok: boolean; count: number; reset: boolean; reason?: string }> {
+  const rolled = rollExcludedDay(options?.now)
+  const cookie = options && "cookie" in options ? options.cookie : readAuthCookie()
+  if (!cookie) return { ok: false, count: 0, reset: false, reason: "no control auth cookie" }
+
+  const send: ControlSender = options?.send ?? ((cmds) => sendControlCommands(cmds))
+  const source = addresses ?? excludedExits
+  const clean: string[] = []
+  for (const item of source) {
+    const ip = validateIpv4(item)
+    if (!ip) continue
+    const idx = clean.indexOf(ip)
+    if (idx !== -1) clean.splice(idx, 1)
+    clean.push(ip)
+  }
+  const bounded = clean.slice(-TOR_EXCLUDE_MAX)
+
+  if (bounded.length === 0) {
+    try {
+      const replies = await send([`AUTHENTICATE ${cookie}`, "RESETCONF ExcludeExitNodes", "QUIT"])
+      const ok = replies.length >= 2 && replies[0].code === 250 && replies[1].code === 250
+      return { ok, count: 0, reset: ok || rolled }
+    } catch (e) {
+      return { ok: false, count: 0, reset: rolled, reason: (e as Error).message }
+    }
+  }
+
+  try {
+    const replies = await send([
+      `AUTHENTICATE ${cookie}`,
+      `SETCONF ExcludeExitNodes="${bounded.join(",")}"`,
+      "QUIT",
+    ])
+    const ok = replies.length >= 2 && replies[0].code === 250 && replies[1].code === 250
+    if (ok) return { ok: true, count: bounded.length, reset: false }
+  } catch {
+    /* fall through to safe RESETCONF below */
+  }
+
+  // Tor rejected ExcludeExitNodes: reset it in memory so circuits still build.
+  try {
+    const resetReplies = await send([`AUTHENTICATE ${cookie}`, "RESETCONF ExcludeExitNodes", "QUIT"])
+    const resetOk = resetReplies.length >= 2 && resetReplies[0].code === 250 && resetReplies[1].code === 250
+    return { ok: false, count: 0, reset: resetOk, reason: "SETCONF ExcludeExitNodes rejected" }
+  } catch (e) {
+    return { ok: false, count: 0, reset: false, reason: (e as Error).message }
+  }
+}
+
+export async function clearExcludedTorExits(options?: {
+  cookie?: string | null
+  send?: ControlSender
+  now?: Date
+}): Promise<boolean> {
+  resetExcludedTorExitsMemory(options?.now)
+  const result = await applyExcludedTorExits([], options)
+  return result.ok
 }
 
 // GET api.ipify.org via the local SOCKS5 proxy. Returns the trimmed IP or

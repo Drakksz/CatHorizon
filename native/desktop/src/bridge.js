@@ -39,6 +39,7 @@
     themeGet: () => invoke("themeGet"),
     themeSet: id => invoke("themeSet", { id }),
     toggleFullscreen: () => invoke("toggleFullscreen"),
+    launchVerifiedInstaller: version => invoke("launchVerifiedInstaller", { version }),
   });
   Object.defineProperty(window, "__CATHORIZON_NATIVE__", { value: native });
   // Historical names are compatibility aliases, not claims about recovered metadata.
@@ -50,10 +51,11 @@
     backdropLuminance: () => Promise.resolve(0.06),
     updateStatus: () => Promise.resolve({ ready: false }),
     installUpdate: () => Promise.resolve({ ok: false }),
+    launchVerifiedInstaller: native.launchVerifiedInstaller,
     confirmUpdate: info => invoke("confirmDialog", { title: "CatHorizon", message: `Atualizar para v${info?.version || ""}?` }).then(ok => ({ ok })),
     onUpdateReady: () => () => {},
     appVersion: () => Promise.resolve(config.version),
-    openWebsite: () => native.openExternal("https://gambiarraapi.cloud"),
+    openWebsite: () => native.openExternal("https://github.com/Drakksz/CatHorizon"),
   });
   window.addEventListener("keydown", event => {
     if (event.key === "F11" && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey) {

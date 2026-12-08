@@ -3,12 +3,13 @@ use crate::{
     paths::{reject_links, AppPaths},
     sidecar::{Connection, Sidecar, Status},
 };
-use anyhow::{ensure, Context, Result};
+use anyhow::{bail, ensure, Context, Result};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::{
-    fs,
-    path::PathBuf,
+    fs::{self, File},
+    io::{Read, Write},
+    path::{Path, PathBuf},
     sync::{
         atomic::{AtomicBool, Ordering},
         mpsc, Arc,
@@ -20,7 +21,7 @@ use tao::{
     dpi::LogicalSize,
     event::{Event, WindowEvent},
     event_loop::{ControlFlow, EventLoopBuilder},
-    platform::run_return::EventLoopExtRunReturn,
+    platform::{run_return::EventLoopExtRunReturn, windows::WindowExtWindows},
     window::{Fullscreen, Icon, Window, WindowBuilder},
 };
 use wry::{PageLoadEvent, WebContext, WebView, WebViewBuilder};
@@ -30,6 +31,172 @@ const SPLASH: &str = include_str!("../ui/splash.html");
 // analysis/native-desktop.md. The recovered asset's license remains NOASSERTION.
 const WINDOW_ICON_RGBA: &[u8; 32 * 32 * 4] = include_bytes!("../ui/window-icon.rgba");
 const BRIDGE: &str = include_str!("bridge.js");
+
+const APP_USER_MODEL_ID: &str = "CatHorizon.Desktop";
+const EXPECTED_INSTALLER_FILE: &str = "CatHorizon-Setup.exe";
+const EXPECTED_UPDATE_REPO: &str = "Drakksz/CatHorizon";
+const MIN_INSTALLER_BYTES: u64 = 1024;
+const MAX_INSTALLER_BYTES: u64 = 1024 * 1024 * 1024;
+const MIN_WINDOW_WIDTH: f64 = 640.0;
+const MAX_WINDOW_WIDTH: f64 = 7680.0;
+const MIN_WINDOW_HEIGHT: f64 = 480.0;
+const MAX_WINDOW_HEIGHT: f64 = 4320.0;
+const DEFAULT_WINDOW_WIDTH: f64 = 1280.0;
+const DEFAULT_WINDOW_HEIGHT: f64 = 800.0;
+
+#[derive(Debug, Clone, Copy, PartialEq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct WindowGeometry {
+    pub width: f64,
+    pub height: f64,
+    #[serde(default)]
+    pub maximized: bool,
+}
+
+impl Default for WindowGeometry {
+    fn default() -> Self {
+        Self {
+            width: DEFAULT_WINDOW_WIDTH,
+            height: DEFAULT_WINDOW_HEIGHT,
+            maximized: false,
+        }
+    }
+}
+
+impl WindowGeometry {
+    pub fn sanitized(self) -> Self {
+        let width = if self.width.is_finite() {
+            self.width.clamp(MIN_WINDOW_WIDTH, MAX_WINDOW_WIDTH)
+        } else {
+            DEFAULT_WINDOW_WIDTH
+        };
+        let height = if self.height.is_finite() {
+            self.height.clamp(MIN_WINDOW_HEIGHT, MAX_WINDOW_HEIGHT)
+        } else {
+            DEFAULT_WINDOW_HEIGHT
+        };
+        Self {
+            width,
+            height,
+            maximized: self.maximized,
+        }
+    }
+}
+
+pub fn load_window_geometry(config_dir: &Path) -> WindowGeometry {
+    let path = config_dir.join("window.json");
+    if reject_links(&path).is_err() {
+        return WindowGeometry::default();
+    }
+    let Ok(bytes) = fs::read(&path) else {
+        return WindowGeometry::default();
+    };
+    if bytes.len() > 4096 {
+        return WindowGeometry::default();
+    }
+    serde_json::from_slice::<WindowGeometry>(&bytes)
+        .map(WindowGeometry::sanitized)
+        .unwrap_or_default()
+}
+
+pub fn save_window_geometry(config_dir: &Path, geometry: WindowGeometry) -> Result<()> {
+    reject_links(config_dir)?;
+    fs::create_dir_all(config_dir)?;
+    let path = config_dir.join("window.json");
+    reject_links(&path)?;
+    let mut file = tempfile::NamedTempFile::new_in(config_dir)?;
+    file.write_all(&serde_json::to_vec(&geometry.sanitized())?)?;
+    file.as_file().sync_all()?;
+    file.persist(path).context("Persist window geometry")?;
+    Ok(())
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct VerifiedUpdateMetadata {
+    version: String,
+    file: String,
+    sha256: String,
+    size: u64,
+    repo: String,
+    #[serde(rename = "verifiedAt")]
+    verified_at: String,
+}
+
+/// Independently verifies a staged `CatHorizon-Setup.exe` against `verified.json`,
+/// re-computes full SHA-256 + byte length, rejects symlinks/junctions, and validates
+/// the PE32+ AMD64 executable header right in Rust before launching.
+pub fn verify_staged_installer(paths: &AppPaths, version: &str) -> Result<PathBuf> {
+    ipc::update_version(version)?;
+    reject_links(&paths.cache)?;
+
+    let mut staged_dir = None;
+    for updates_root in [
+        paths.cache.join("updates"),
+        paths.cache.join("opencode").join("updates"),
+    ] {
+        reject_links(&updates_root)?;
+        let candidate = updates_root.join(version);
+        reject_links(&candidate)?;
+        if candidate.join("verified.json").exists() {
+            staged_dir = Some(candidate);
+            break;
+        }
+    }
+    let dir =
+        staged_dir.with_context(|| format!("Staged update for version {version} was not found"))?;
+    let verified_path = dir.join("verified.json");
+    let installer_path = dir.join(EXPECTED_INSTALLER_FILE);
+    reject_links(&verified_path)?;
+    reject_links(&installer_path)?;
+
+    let mut metadata_bytes = Vec::new();
+    File::open(&verified_path)
+        .with_context(|| format!("Open {}", verified_path.display()))?
+        .take(65537)
+        .read_to_end(&mut metadata_bytes)?;
+    ensure!(metadata_bytes.len() <= 65536, "verified.json is too large");
+    let meta: VerifiedUpdateMetadata =
+        serde_json::from_slice(&metadata_bytes).context("Invalid verified.json metadata")?;
+    ensure!(meta.version == version, "verified.json version mismatch");
+    ensure!(
+        meta.file == EXPECTED_INSTALLER_FILE,
+        "Unexpected installer file in verified.json"
+    );
+    ensure!(
+        meta.repo.eq_ignore_ascii_case(EXPECTED_UPDATE_REPO),
+        "Untrusted update repository in verified.json"
+    );
+    ensure!(
+        !meta.verified_at.is_empty() && meta.verified_at.len() <= 64,
+        "Invalid verifiedAt timestamp in verified.json"
+    );
+    ensure!(
+        meta.sha256.len() == 64 && meta.sha256.bytes().all(|c| c.is_ascii_hexdigit()),
+        "Invalid SHA-256 in verified.json"
+    );
+    ensure!(
+        (MIN_INSTALLER_BYTES..=MAX_INSTALLER_BYTES).contains(&meta.size),
+        "Installer size in verified.json is out of bounds"
+    );
+
+    let stat = fs::metadata(&installer_path)
+        .with_context(|| format!("Staged installer missing: {}", installer_path.display()))?;
+    ensure!(
+        stat.is_file() && stat.len() == meta.size,
+        "Staged installer byte length mismatch"
+    );
+    let (actual_size, actual_sha256) = crate::manifest::digest(&installer_path)?;
+    ensure!(
+        actual_size == meta.size && actual_sha256.eq_ignore_ascii_case(&meta.sha256),
+        "Staged installer SHA-256 verification failed"
+    );
+    crate::platform::validate_pe64(&installer_path)?;
+    if !installer_path.starts_with(&paths.cache) {
+        bail!("Resolved installer escaped cache root");
+    }
+    Ok(installer_path)
+}
 
 #[derive(Debug)]
 enum HostEvent {
@@ -53,14 +220,21 @@ struct Theme {
 
 pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
     paths.create()?;
+    crate::platform::set_app_user_model_id(APP_USER_MODEL_ID);
     let mut event_loop = EventLoopBuilder::<HostEvent>::with_user_event().build();
     let icon = Icon::from_rgba(WINDOW_ICON_RGBA.to_vec(), 32, 32)
         .context("Invalid embedded CatHorizon window icon")?;
+    let initial_geometry = load_window_geometry(&paths.config);
     let window = WindowBuilder::new()
         .with_title("CatHorizon")
         .with_window_icon(Some(icon))
-        .with_inner_size(LogicalSize::new(1280.0, 800.0))
+        .with_inner_size(LogicalSize::new(
+            initial_geometry.width,
+            initial_geometry.height,
+        ))
+        .with_maximized(initial_geometry.maximized)
         .build(&event_loop)?;
+    crate::platform::apply_dark_titlebar(window.hwnd());
     let connection = Connection::allocate()?;
     let origin = connection.origin.clone();
     let token = crate::random_hex(32)?;
@@ -127,12 +301,40 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
         }
     });
     let mut restart = false;
+    let mut pending_installer: Option<PathBuf> = None;
     let mut fatal_error: Option<String> = None;
     let mut frontend = FrontendState::Splash;
+    let mut last_geometry = initial_geometry;
+    let mut was_minimized = window.is_minimized();
     event_loop.run_return(|event, _, control_flow| {
         *control_flow = ControlFlow::WaitUntil(Instant::now() + Duration::from_millis(100));
         match event {
-            Event::WindowEvent { event: WindowEvent::CloseRequested, .. } => { stop.store(true, Ordering::Release); *control_flow = ControlFlow::Exit; }
+            Event::WindowEvent { event: WindowEvent::Resized(_), .. } => {
+                let minimized = window.is_minimized();
+                if minimized && !was_minimized {
+                    crate::platform::trim_working_set();
+                }
+                was_minimized = minimized;
+                if !minimized {
+                    let maximized = window.is_maximized();
+                    last_geometry.maximized = maximized;
+                    if !maximized && window.fullscreen().is_none() {
+                        let logical = window.inner_size().to_logical::<f64>(window.scale_factor());
+                        if logical.width >= MIN_WINDOW_WIDTH && logical.height >= MIN_WINDOW_HEIGHT {
+                            last_geometry.width = logical.width;
+                            last_geometry.height = logical.height;
+                        }
+                    }
+                }
+            }
+            Event::WindowEvent { event: WindowEvent::CloseRequested, .. } => {
+                if !window.is_minimized() {
+                    last_geometry.maximized = window.is_maximized();
+                }
+                let _ = save_window_geometry(&paths.config, last_geometry);
+                stop.store(true, Ordering::Release);
+                *control_flow = ControlFlow::Exit;
+            }
             Event::UserEvent(HostEvent::External(value)) => {
                 if let Ok(url) = ipc::external_url(&value) { let _ = crate::platform::open(std::ffi::OsStr::new(url.as_str())); }
             }
@@ -150,12 +352,19 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
                         let id = request.id.clone();
                         let result = if same_origin(&source, &origin) && request.token == token {
                             let is_restart = matches!(request.method, Method::Restart);
-                            let result = handle(request, &paths, &window);
+                            let result = handle(request, &paths, &window, &mut pending_installer);
                             if is_restart && result.is_ok() { restart = true; }
                             result
                         } else { Err(anyhow::anyhow!("Untrusted IPC origin or capability")) };
                         let _ = resolve(&webview, Response::from_result(id, result));
-                        if restart { stop.store(true, Ordering::Release); *control_flow = ControlFlow::Exit; }
+                        if restart || pending_installer.is_some() {
+                            if !window.is_minimized() {
+                                last_geometry.maximized = window.is_maximized();
+                            }
+                            let _ = save_window_geometry(&paths.config, last_geometry);
+                            stop.store(true, Ordering::Release);
+                            *control_flow = ControlFlow::Exit;
+                        }
                     }
                     Err(error) => {
                         // Recover only a syntactically valid ID; never execute any part of an invalid request.
@@ -203,7 +412,9 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
     drop(webview);
     drop(web_context);
     drop(window);
-    if restart {
+    if let Some(installer) = pending_installer {
+        crate::platform::spawn_as_invoker(&installer)?;
+    } else if restart {
         let exe = std::env::current_exe()?;
         std::process::Command::new(exe)
             .spawn()
@@ -359,7 +570,12 @@ fn dialog(options: &ipc::DialogOptions, window: &Window) -> Result<rfd::FileDial
     Ok(dialog)
 }
 
-fn handle(request: Request, paths: &AppPaths, window: &Window) -> Result<Value> {
+fn handle(
+    request: Request,
+    paths: &AppPaths,
+    window: &Window,
+    pending_installer: &mut Option<PathBuf>,
+) -> Result<Value> {
     match request.method {
         Method::OpenExternal => {
             let argument: ipc::UrlArgument = serde_json::from_value(request.params)?;
@@ -430,7 +646,6 @@ fn handle(request: Request, paths: &AppPaths, window: &Window) -> Result<Value> 
             let path = paths.config.join("theme.json");
             reject_links(&path)?;
             let mut file = tempfile::NamedTempFile::new_in(&paths.config)?;
-            use std::io::Write;
             file.write_all(&serde_json::to_vec(&Theme {
                 id: Some(argument.id),
             })?)?;
@@ -470,6 +685,12 @@ fn handle(request: Request, paths: &AppPaths, window: &Window) -> Result<Value> 
         Method::Restart => {
             ipc::no_arguments(request.params)?;
             Ok(json!({"ok":true}))
+        }
+        Method::LaunchVerifiedInstaller => {
+            let argument: ipc::VerifiedInstallerArgument = serde_json::from_value(request.params)?;
+            let installer = verify_staged_installer(paths, &argument.version)?;
+            *pending_installer = Some(installer);
+            Ok(json!({"ok":true,"version":argument.version}))
         }
     }
 }

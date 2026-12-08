@@ -71,6 +71,7 @@ function Invoke-Scenario([string] $Operation, [hashtable] $Options = @{}, [hasht
                 'registration new'=@{ExitCode=0;Text='Success'}
                 'settings'=@(@{ExitCode=0;Text='Mode: Warp'},@{ExitCode=0;Text='Mode: WarpProxy on port 40000'})
                 'mode proxy'=@{ExitCode=0;Text='Success'}
+                'tunnel protocol set MASQUE'=@{ExitCode=0;Text='Success'}
                 'proxy port 40000'=@{ExitCode=0;Text='Success'}
                 'connect'=@{ExitCode=0;Text='Success'}
                 'status'=@(@{ExitCode=0;Text='Status update: Disconnected'},@{ExitCode=0;Text='Status update: Connected'})
@@ -384,6 +385,21 @@ try {
         $evidence=Assert-Scenario $result ($order[0..7]+@(1..30|ForEach-Object{'status'})) 'Porta 40000 não é proxy SOCKS5'
         Assert-Check ($result.ProxyCalls -eq 30 -and $result.SleepCalls -eq 30) 'Probe não foi exigido.'
         $evidence
+    }
+    Test-Case 'mode-proxy-masque-fallback-succeeds' {
+        $masqueOrder=@('--version','registration show','settings','mode proxy','tunnel protocol set MASQUE','mode proxy','proxy port 40000','settings','status','connect','status')
+        $result=Invoke-Scenario 'connect' @{} @{'mode proxy'=@(@{ExitCode=1;Text='Error: Proxy mode only supports MASQUE (currently WireGuard)'},@{ExitCode=0;Text='Success'})}
+        $evidence=Assert-Scenario $result $masqueOrder
+        Assert-Check ($result.Output[0].connected -and $result.Output[0].proxy_ready) 'Fallback MASQUE não confirmou conexão.'
+        $evidence
+    }
+    Test-Case 'mode-proxy-masque-fallback-protocol-failure-blocks' {
+        $result=Invoke-Scenario 'connect' @{} @{'mode proxy'=@{ExitCode=1;Text='Proxy mode only supports MASQUE'};'tunnel protocol set MASQUE'=@{ExitCode=5;Text='Denied'}}
+        Assert-Scenario $result @('--version','registration show','settings','mode proxy','tunnel protocol set MASQUE') 'tunnel protocol set MASQUE falhou'
+    }
+    Test-Case 'mode-proxy-masque-fallback-retry-still-fails' {
+        $result=Invoke-Scenario 'connect' @{} @{'mode proxy'=@(@{ExitCode=1;Text='WireGuard protocol not supported in proxy mode'},@{ExitCode=2;Text='Still rejected'})}
+        Assert-Scenario $result @('--version','registration show','settings','mode proxy','tunnel protocol set MASQUE','mode proxy') 'mode proxy falhou'
     }
 } finally {
     $stopwatch.Stop()

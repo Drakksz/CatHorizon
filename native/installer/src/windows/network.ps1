@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = New-Object Text.UTF8Encoding($false)
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -218,10 +218,15 @@ function Connect-Warp {
         $settings = Invoke-Warp $cli @('settings')
         if ($settings.ExitCode -ne 0) { throw 'warp-cli settings indisponível; não é possível confirmar compatibilidade do modo proxy.' }
         if (-not (Test-WarpProxySettings $settings.Text)) {
-            foreach ($arguments in @(@('mode','proxy'), @('proxy','port','40000'))) {
-                $result = Invoke-Warp $cli $arguments
-                if ($result.ExitCode -ne 0) { throw "warp-cli $($arguments -join ' ') falhou (exit=$($result.ExitCode)); registro preservado." }
+            $modeResult = Invoke-Warp $cli @('mode', 'proxy')
+            if ($modeResult.ExitCode -ne 0 -and $modeResult.Text -match '(?i)MASQUE|WireGuard|protocol') {
+                $protoResult = Invoke-Warp $cli @('tunnel', 'protocol', 'set', 'MASQUE')
+                if ($protoResult.ExitCode -ne 0) { throw "warp-cli tunnel protocol set MASQUE falhou (exit=$($protoResult.ExitCode)); registro preservado." }
+                $modeResult = Invoke-Warp $cli @('mode', 'proxy')
             }
+            if ($modeResult.ExitCode -ne 0) { throw "warp-cli mode proxy falhou (exit=$($modeResult.ExitCode)); registro preservado." }
+            $portResult = Invoke-Warp $cli @('proxy', 'port', '40000')
+            if ($portResult.ExitCode -ne 0) { throw "warp-cli proxy port 40000 falhou (exit=$($portResult.ExitCode)); registro preservado." }
             $settings = Invoke-Warp $cli @('settings')
             if ($settings.ExitCode -ne 0 -or -not (Test-WarpProxySettings $settings.Text)) { throw 'WARP não confirmou WarpProxy na porta 40000; política existente preservada.' }
         }

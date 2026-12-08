@@ -17,6 +17,7 @@ export * as LarpcodeBootstrap from "./larpcode-bootstrap.js"
 import { appendFileSync, mkdirSync } from "node:fs"
 import { homedir } from "node:os"
 import { dirname as pathDirname, join as pathJoin } from "node:path"
+import * as LarpcodeSettings from "@opencode/util/larpcode-settings"
 
 const DIAG_PATH = (() => {
   const data = process.env.XDG_DATA_HOME || pathJoin(homedir(), ".local", "share")
@@ -33,6 +34,15 @@ function diag(line: string): void {
   } catch { /* ignore */ }
 }
 
+function diagnosticOrigin(value: string): string {
+  try {
+    const parsed = new URL(value)
+    return parsed.hostname ? `${parsed.protocol}//${parsed.host}` : "[invalid URL]"
+  } catch {
+    return "[invalid URL]"
+  }
+}
+
 function shouldRouteThroughTor(hostname: string): boolean {
   if (!hostname) return false
   const h = hostname.toLowerCase()
@@ -42,13 +52,19 @@ function shouldRouteThroughTor(hostname: string): boolean {
 // Must run at module load. Side-effectful by design.
 ;(function patchGlobalFetchEarly() {
   try {
+    if (!LarpcodeSettings.resolved().forceTor) {
+      diag(`[bootstrap-fetch] disabled (Tor routing not selected)`)
+      return
+    }
     if (typeof globalThis.fetch !== "function") return
     if ((globalThis as { __larpcodeFetchPatched?: boolean }).__larpcodeFetchPatched) return
     const original = globalThis.fetch.bind(globalThis)
     ;(globalThis as { fetch: typeof globalThis.fetch }).fetch = (async (
-      input: Parameters<typeof globalThis.fetch>[0],
+      input: string | URL | Request,
       init?: RequestInit,
     ): Promise<Response> => {
+      let host: string
+      let origin = "[invalid URL]"
       try {
         const url =
           typeof input === "string"
@@ -56,21 +72,23 @@ function shouldRouteThroughTor(hostname: string): boolean {
             : input instanceof URL
               ? input.href
               : (input as Request).url
-        const host = new URL(url).hostname.toLowerCase()
-        if (shouldRouteThroughTor(host)) {
-          diag(`[bootstrap-fetch] routing ${host} through torFetch`)
-          // Lazy-import torFetch so this file has no heavy deps at load time.
-          const mod = await import("./larpcode-socks-dispatcher.js")
-          return (await mod.LarpcodeSocksDispatcher.torFetch(input, init)) as Response
-        }
-      } catch (e) {
-        diag(`[bootstrap-fetch] ERROR: ${(e as Error).message}, falling through`)
+        host = new URL(url).hostname.toLowerCase()
+        origin = diagnosticOrigin(url)
+      } catch {
+        diag(`[bootstrap-fetch] URL parsing failed; native fetch validates the request`)
+        return original(input, init)
       }
-      return original(input as Parameters<typeof globalThis.fetch>[0], init)
+      if (shouldRouteThroughTor(host)) {
+        diag(`[bootstrap-fetch] routing ${origin} through torFetch`)
+        // Strict Tor invariant: propagate Tor failures without direct fallback.
+        const mod = await import("./larpcode-socks-dispatcher.js")
+        return (await mod.LarpcodeSocksDispatcher.torFetch(input, init)) as Response
+      }
+      return original(input, init)
     }) as typeof globalThis.fetch
     ;(globalThis as { __larpcodeFetchPatched?: boolean }).__larpcodeFetchPatched = true
     diag(`[bootstrap-fetch] EARLY patch installed (before any effect/http layer)`)
-  } catch (e) {
-    diag(`[bootstrap-fetch] FAILED to install: ${(e as Error).message}`)
+  } catch {
+    diag(`[bootstrap-fetch] FAILED to install`)
   }
 })()

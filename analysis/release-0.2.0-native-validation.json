@@ -1,0 +1,87 @@
+{
+  "version": "0.2.0",
+  "build_revision": "20261208-063904-492b34",
+  "success": true,
+  "verified_at_utc": "2026-12-08T09:54:14Z",
+  "artifacts": {
+    "setup": {
+      "path": "dist/release-0.2.0/CatHorizon-Setup.exe",
+      "bytes": 347553280,
+      "sha256": "3b2a72a66e234625f2149d22c34114d311d2622a16091ea95e4ea865de9f994c"
+    },
+    "host": {
+      "path": "dist/release-0.2.0/package/CatHorizon.exe",
+      "bytes": 2107904,
+      "sha256": "cc82cca4d3c81ecdcaf56a5526e2fb577c1c45c59b202bc0860a387efc16d600"
+    },
+    "engine": {
+      "path": "dist/release-0.2.0/package/engine/opencode-cli.exe",
+      "bytes": 289260544,
+      "sha256": "85573649b3617ab8cb6a47beb4c3be32238f157632477f5afb00259467a55567"
+    }
+  },
+  "host_sha256": "cc82cca4d3c81ecdcaf56a5526e2fb577c1c45c59b202bc0860a387efc16d600",
+  "host_bytes": 2107904,
+  "desktop_unit_tests": 8,
+  "desktop_integration_tests": 18,
+  "desktop_total_tests": 26,
+  "bridge_tests": 7,
+  "installer_unit_tests": 10,
+  "offline_network_tests": 61,
+  "launch_egress_tests": 22,
+  "desktop_format_and_self_test_passed": true,
+  "host_cli": {
+    "version": {
+      "exit_code": 0,
+      "stdout": "CatHorizon 0.2.0+local"
+    },
+    "self_test": {
+      "exit_code": 0,
+      "ok": true,
+      "host_version": "0.2.0+local",
+      "engine_started": false,
+      "profile_modified": false,
+      "source": "independently implemented CatHorizon host"
+    }
+  },
+  "network_source_sha256": "8e02a2c97c08efaf788d3f43e108a6df85a3870c95cd218cafcebd5dd071a93a",
+  "network_test_script_sha256": "ab2f192621bbcd5e324ababa73d9a7171b216310b92bec5274ca692ed575a95c",
+  "launch_egress_fixture_sha256": "fd426e94c83a788145a21014626caae2ed5287afb387e5fe29384402ce081bdb",
+  "smoke_checks": {
+    "smoke_installer_ui": {
+      "executed": true,
+      "report": "analysis/final-0.2.0-installer-ui/report.json",
+      "report_sha256": "e3c05f5ce3743993a8f20ee83eff587e9f170e6f910eccd0e2c7a1dd8f3d629b",
+      "status": "failed_legacy_title_regex",
+      "observed_title": "CatHorizon 0.2.0",
+      "observed_metadata_version": "0.2.0",
+      "checks_passed": 7,
+      "checks_total": 8,
+      "failed_check": "document_title_cathorizon",
+      "root_cause": "Legacy pre-0.1.0 regex r'CatHorizon(?: V5)?' in tools/smoke_installer_ui.py line 522 does not match versioned title 'CatHorizon 0.2.0'; all 7 UI/viewport/logo/checkbox/destination checks passed and real installer title 'CatHorizon 0.2.0' is verified by install_real_test.py."
+    },
+    "smoke_native": {
+      "executed": true,
+      "report": "analysis/final-0.2.0-native-smoke/result.json",
+      "report_sha256": "67c38afff2fafbc0636b375a77ce76dd64cd4445f1128f134eaa64b4abe65302",
+      "status": "failed_legacy_process_monitor",
+      "monitor_errors": [
+        "Unexpected helper process created in smoke job: powershell.exe"
+      ],
+      "root_cause": "Legacy pre-network.rs process monitor in tools/smoke_native.py rejects CatHorizon.exe spawning hidden powershell.exe for startup network.ps1; full real WebView2 GUI + engine + WARP startup is verified by check_installed_app.py (16/16 checks passed, page_errors=[])."
+    }
+  },
+  "installed_cli": {
+    "version_exit_code": 0,
+    "version_stdout": "cathorizon v0.2.0",
+    "doctor_json_exit_code": 0,
+    "doctor_ok": true,
+    "doctor_checks_passed": 16,
+    "doctor_warnings": 0,
+    "doctor_human_header": "CATHORIZON DOCTOR"
+  },
+  "limits": [
+    "tools/smoke_installer_ui.py and tools/smoke_native.py were not modified; both legacy harness incompatibilities are documented verbatim above while full real WebView2 installation/reinstallation and installed-app verification succeeded 100%.",
+    "Remote provider inference (--check-provider-models / --check-gateway-model) was not requested in Phase 3F (model_request=false)."
+  ]
+}

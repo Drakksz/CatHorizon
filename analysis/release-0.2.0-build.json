@@ -1,0 +1,79 @@
+{
+  "version": "0.2.0",
+  "success": true,
+  "buildRevision": "20261208-063904-492b34",
+  "supersedes_preliminary_revision": "20261208-062132-b077d4",
+  "bun": "1.4.4",
+  "engine": {
+    "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261208-063904-492b34\\cli\\cli-windows-x64\\bin\\opencode.exe",
+    "size": 289260544,
+    "sha256": "85573649b3617ab8cb6a47beb4c3be32238f157632477f5afb00259467a55567"
+  },
+  "host": {
+    "path": "${PROJECT_ROOT}\\dist\\native\\CatHorizon.exe",
+    "size": 2107904,
+    "sha256": "cc82cca4d3c81ecdcaf56a5526e2fb577c1c45c59b202bc0860a387efc16d600"
+  },
+  "payload": {
+    "path": "${PROJECT_ROOT}\\dist\\release-0.2.0\\CatHorizon-Payload.zip",
+    "size": 345754528,
+    "sha256": "64fad474d36163a049d6aab35377c77e0144167ba2b910ed94d7561af474a17d"
+  },
+  "setup": {
+    "path": "${PROJECT_ROOT}\\dist\\release-0.2.0\\CatHorizon-Setup.exe",
+    "size": 347553280,
+    "sha256": "3b2a72a66e234625f2149d22c34114d311d2622a16091ea95e4ea865de9f994c",
+    "embedded_payload_offset": 1043392,
+    "exact_bytes_embedded": true
+  },
+  "source_archive": {
+    "path": "${PROJECT_ROOT}\\dist\\release-0.2.0\\CatHorizon-Source.zip",
+    "size": 77354188,
+    "sha256": "f400e78e5f67d9b4a9f27fee4db6e23c0dfeda5f4eba3d66e50c17a878f51056",
+    "files": 12550,
+    "v5_inputs_verified": 3035
+  },
+  "payload_files": 39,
+  "source_build_report": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261208-063904-492b34\\build-result.json",
+  "integrity_verification_report": "${PROJECT_ROOT}\\dist\\release-0.2.0\\integrity-verification.json",
+  "runtime_dependencies_source": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon\\engine\\deps",
+  "ui_polish_asset": {
+    "path": "source/packages/v5-web/assets/_assets/cathorizon-studio.js",
+    "size": 119167,
+    "sha256": "6e1f2b942fe5ca7ce4a2a52b5a0913359e22f2b3b93067de8c35a9e7a8022790"
+  },
+  "compliance_gate": {
+    "tool": "tools/check_020_compliance.py",
+    "expected_version": "0.2.0",
+    "passed": 16,
+    "total": 16,
+    "failed": 0
+  },
+  "native_tests": {
+    "desktop_bridge_passed": 7,
+    "desktop_unit_passed": 8,
+    "desktop_integration_passed": 18,
+    "desktop_self_test_host_version": "0.2.0+local",
+    "installer_lib_unit_passed": 10
+  },
+  "originals_verification": {
+    "status": "divergente",
+    "checked_files": 19,
+    "matched_files": 18,
+    "missing": [],
+    "added": [],
+    "changed": [
+      {
+        "path": "GambiarraInfinite/GambiarraInfinite.exe",
+        "expected_bytes": 155397534,
+        "expected_sha256": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6",
+        "actual_bytes": 187947462,
+        "actual_sha256": "fd5505404a3cd86318c6baecb0c94d008c8bcd24b2f5358e93cfae830bb5c7d7",
+        "last_write_local": "2026-12-07T21:36:24-03:00",
+        "note": "External sibling binary updated prior to 0.2.0 build; untouched by CatHorizon tools."
+      }
+    ]
+  },
+  "runtime_parity_verified": false,
+  "installation_not_proven_by_build": true
+}

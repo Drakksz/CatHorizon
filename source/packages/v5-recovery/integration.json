@@ -1,7 +1,7 @@
 {
-  "version": "0.1.3",
+  "version": "0.2.0",
   "upstreamVersion": "5.0.0",
-  "buildRevision": "20261207-072223-8bf0ed",
+  "buildRevision": "20261208-063904-492b34",
   "sourceModules": [
     {
       "path": "packages/util/src/larpcode-settings.ts",
@@ -63,7 +63,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "8a80614435c824be2e61d9797fb6dd8f1aaf8567e70bd933e2a67658bfea2fcd"
+      "finalSha256": "2c907c66c6a71d3bab887e2805b6f5f80a2278266ccb8bb423af23e720493a68"
     },
     {
       "path": "packages/util/src/larpcode-discord-rpc.ts",
@@ -334,7 +334,7 @@
         "FunctionDeclaration",
         "FunctionDeclaration"
       ],
-      "finalSha256": "4e576f22749bca0c561b9910a51100c6176945eb7399907ab7115251bc452256"
+      "finalSha256": "721e1f11654eaeb6762e35e9d0359a65b4456a0d056adc5294bd867e7ed0eca1"
     },
     {
       "path": "packages/util/src/larpcode-impersonate-fetch.ts",
@@ -1227,7 +1227,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "0a8288b2310a7a076900142f5f35971bcaf6ad9af638d3f2fe256963fa13aad2"
+      "finalSha256": "45c12df1628b49ff70d96435ffe0692117f46f945554e009048c276969b2ebc6"
     },
     {
       "path": "packages/core/src/larpcode-socks-dispatcher.ts",
@@ -2669,7 +2669,7 @@
         "ExportNamedDeclaration",
         "ExpressionStatement"
       ],
-      "finalSha256": "13f67deae00661587409dfeed0ed0df67aa477f12e94ed7c8a3383bc0ed245c6"
+      "finalSha256": "003c41edd6fcb1b91b4a6c75ab55841d50815260c64f1274a3ba8c3b82822715"
     },
     {
       "path": "packages/util/src/larpcode-warp.ts",
@@ -2724,7 +2724,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "1b36013357fb0a31c708129e0861fd853d4dcdb2c67ec490dbd52abf791a7dfc"
+      "finalSha256": "6ec0aec687879e03f66d9d4281d9ce65e7125a8df9234d69e7aeef4fabe340f0"
     },
     {
       "path": "packages/core/src/plugin/models-dev.ts",
@@ -4007,7 +4007,7 @@
         "FunctionDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "a1a3d86b0eadf8bbdb0618599acf81a8525b25ea98b2c55c9be1d604406f428b"
+      "finalSha256": "c111d33fa83a989196ad107049e336e879d59464c49e9e4556c0370c8a16845e"
     },
     {
       "path": "packages/core/src/gambiarra-custom-providers.ts",
@@ -4227,7 +4227,7 @@
         "ExportNamedDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "03001bd3b3fd9eec8bc10d8efdc09a9f692d0deea202fd1f5d93a88046117d5e"
+      "finalSha256": "85ffdc3b8c4e618b05ba976b569afdb00ccdabe3ab53344ebe6e09af54c9fce1"
     },
     {
       "path": "packages/server/src/larpcode-agent-export.ts",
@@ -4345,7 +4345,7 @@
         "FunctionDeclaration",
         "ExportNamedDeclaration"
       ],
-      "finalSha256": "61ac58e7af18fd99336e5334bda372d60bef8d4f311510d4cf01bddc22501fc0"
+      "finalSha256": "e161264e75e76c68fd1cc3160f8f3fb8d26768eccc3bf50a36cace0e06723e9a"
     },
     {
       "path": "packages/server/src/routes.ts",
@@ -4492,7 +4492,7 @@
         "ExportNamedDeclaration",
         "FunctionDeclaration"
       ],
-      "finalSha256": "82bac2bba31da98abd6d9710ffdce8e492a7e5c03f4e464199ed06203c94c632"
+      "finalSha256": "8df6dc0b255fbb5c852b1decea3f140a9563c6b4948ccc4156187e87fbec817b"
     },
     {
       "path": "packages/ai/src/protocols/openai-chat.ts",
@@ -4958,13 +4958,98 @@
     },
     {
       "path": "packages/cli/script/v5-web-assets.ts",
-      "sha256": "f5b78c85ac09c3d3226a63dfb19c3c198742743b2937101d7f704baea3b2a145",
+      "sha256": "3bba44757f55efc0414d07339a198d0ac8e06af578e3ee928412bdc9eeebc335",
       "reason": "Build, branding, workspace dependency or original-source layout adaptation"
     },
     {
       "path": "packages/util/src/larpcode-bootstrap.ts",
       "sha256": "ac3f9d890231b3b865831a502ff7d174c38359bf50da925444f2aca8a3edf8c0",
       "reason": "CatHorizon 0.1.3: redact diagnostic URLs and propagate selected Tor transport failures without direct replay"
+    },
+    {
+      "path": "packages/core/src/cathorizon-backup.ts",
+      "sha256": "1f355180b2eb2fd5411dbd2d943a40e01c6b77b56003a9576c239a61f59ba8a5",
+      "reason": "CatHorizon 0.2.0: named backup snapshots with SHA-256 manifests and safe rollback"
+    },
+    {
+      "path": "packages/core/src/cathorizon-diagnostics.ts",
+      "sha256": "2a669dd97f48c24527070c2e688fd95dcc78825d860193503f53c842763b02d8",
+      "reason": "CatHorizon 0.2.0: local diagnostics, WARP leak probe, and Tor/egress health checks"
+    },
+    {
+      "path": "packages/core/src/cathorizon-gateway-context.ts",
+      "sha256": "0292424aa74cc0323f24490215426c5dd385582091ac3e21a6517faa32172e3b",
+      "reason": "CatHorizon 0.2.0: local gateway context hygiene and persona anchor utilities"
+    },
+    {
+      "path": "packages/core/src/cathorizon-handoff.ts",
+      "sha256": "d0d9cd269563142e26c2a6b984e04530941f5ae46409314a4fd1a77ea15bfa1d",
+      "reason": "CatHorizon 0.2.0: cross-session handoff summary persistence"
+    },
+    {
+      "path": "packages/core/src/cathorizon-jb-enhancements.ts",
+      "sha256": "b5a6143a8c661eccb0bf02c9a1a3e675de9a0e88045fbfe087e19b0bbaa6f626",
+      "reason": "CatHorizon 0.2.0: Auto JB profile export, diff, and template composition helpers"
+    },
+    {
+      "path": "packages/core/src/cathorizon-scanner.ts",
+      "sha256": "e84cf1a19ba016792095288a11b2b01265503f6a413a55be7a345d5a2aa2e670",
+      "reason": "CatHorizon 0.2.0: offline static security and credential scanner"
+    },
+    {
+      "path": "packages/core/src/cathorizon-studio-catalog.ts",
+      "sha256": "ac48365b366ab872d42ad7fa2a1df220f422565897fc4c90700fcb7899cff632",
+      "reason": "CatHorizon 0.2.0: benign curated catalog (skills, MCPs, repositories) service"
+    },
+    {
+      "path": "packages/core/src/cathorizon-studio-media.ts",
+      "sha256": "0134689552cd834db1e3c4463128f430e06c4253adce97909aec6ded419495fc",
+      "reason": "CatHorizon 0.2.0: custom wallpaper media validation and local serving"
+    },
+    {
+      "path": "packages/core/src/cathorizon-studio-state.ts",
+      "sha256": "5422de3512ffc2bac5d90409d9ae197cad0189efa6227a72a994a335d28ef75c",
+      "reason": "CatHorizon 0.2.0: Appearance Studio theme, ASCII scene, prismatic border, and mascot state"
+    },
+    {
+      "path": "packages/core/src/cathorizon-updater.ts",
+      "sha256": "cccff20d5000cfe83774991e3a6730526ef7da5b8364e211bf70b7f6c2ad343e",
+      "reason": "CatHorizon 0.2.0: Drakksz/CatHorizon GitHub release update checker"
+    },
+    {
+      "path": "packages/core/src/cathorizon-usage-analytics.ts",
+      "sha256": "637f11cce62ba966cddb385ade8243b2bfe3aef13a776989329ad41c71ded76f",
+      "reason": "CatHorizon 0.2.0: 84-day token usage analytics and activity heatmap"
+    },
+    {
+      "path": "packages/server/src/cathorizon-claude-status.ts",
+      "sha256": "ac93c1ee46a24eb33bfc29a04038ec0cc2f3727ae1440fd289ca10007fbbf414",
+      "reason": "CatHorizon 0.2.0: local Claude/provider service status aggregator"
+    },
+    {
+      "path": "packages/server/src/handlers/cathorizon-extensions-api.ts",
+      "sha256": "03e0b0b40282eab8e6312121a6bc817a16e08a492205bb6f96f8ffbdcde0c3d8",
+      "reason": "CatHorizon 0.2.0: HTTP API handlers for scanner, backups, handoff, and catalog extensions"
+    },
+    {
+      "path": "packages/server/src/handlers/cathorizon-studio.ts",
+      "sha256": "c5cc3588b5e2a679bd522f60d3d8c0d004989ecafb8eec50d053691baeaa6223",
+      "reason": "CatHorizon 0.2.0: HTTP API handlers for Appearance Studio state, media, and usage heatmap"
+    },
+    {
+      "path": "packages/server/src/handlers/cathorizon-system.ts",
+      "sha256": "b77243b933e4eab9df4552834c77a56a1427cb60c9c78c068c42bbbc944b99dd",
+      "reason": "CatHorizon 0.2.0: HTTP API handlers for diagnostics, WARP/Tor controls, and updater"
+    },
+    {
+      "path": "packages/cli/src/services/updater.ts",
+      "sha256": "cdaac7ad39702ec846c7540608b9315553601076dc9d1c93e315981c6c7d161b",
+      "reason": "CatHorizon 0.2.0: point CLI updater to Drakksz/CatHorizon releases"
+    },
+    {
+      "path": "packages/core/src/larpcode-bootstrap.ts",
+      "sha256": "1d4bc8f4f7d47f7fb62fec21b5b23558019fbf4599f7cd6347235373116884ae",
+      "reason": "CatHorizon 0.2.0: bootstrap wiring for egress diagnostics and Tor controls"
     }
   ],
   "comparison": {
@@ -4979,7 +5064,7 @@
     ]
   },
   "sourceArchive": {
-    "requiredInputFiles": 3014,
+    "requiredInputFiles": 3035,
     "missingOrExcluded": [],
     "externalRecoveredTreeRequiredForBuild": false
   },

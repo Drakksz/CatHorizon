@@ -1,3 +1,4 @@
+import { CathorizonBackup } from "@opencode/core/cathorizon-backup"
 import { LarpcodeAbliterated } from "@opencode/core/larpcode-abliterated"
 import * as LarpcodeFast from "@opencode/core/larpcode-fast"
 import { ensureEgress } from "@opencode/core/larpcode-egress"
@@ -121,6 +122,18 @@ export const LarpcodeSettingsLayer = HttpRouter.use((router) =>
         }
         if (Object.keys(patch).length === 0)
           return HttpServerResponse.jsonUnsafe({ ok: false, error: "no settings supplied" }, { status: 400 })
+
+        try {
+          CathorizonBackup.recordFileSnapshot({
+            name: "larpcode-settings.json",
+            path: LarpcodeSettings.filePath(),
+            kind: "larpcode-settings",
+            reason: "Update settings via /_larpcode/settings",
+            changes: Object.keys(patch).map((key) => `Updated ${key}`),
+          })
+        } catch {
+          /* backup failure is strictly non-fatal */
+        }
 
         const result = yield* Effect.result(
           Effect.try({
