@@ -1,0 +1,33 @@
+{
+  "version": "0.3.0",
+  "stable_for_native_build": true,
+  "sync_writes_versions": false,
+  "files": [
+    {
+      "path": "source/VERSION",
+      "sha256": "d915cc95d6ca8f47ae297713ed46d4e5c5d99ddd29fc3c61e263bdf305f2b5b0",
+      "bytes": 6
+    },
+    {
+      "path": "native/desktop/Cargo.toml",
+      "sha256": "a9ae399d3f05944b7aa0f321a681e3045d93e1110abfd3e2f9702a5cccd63d30",
+      "bytes": 1025
+    },
+    {
+      "path": "native/desktop/Cargo.lock",
+      "sha256": "99fc5a393bd85b0469d91f4c03dc08aa9ee3626ab9a5163a91001e9994cb6d42",
+      "bytes": 84847
+    },
+    {
+      "path": "native/installer/Cargo.toml",
+      "sha256": "57624cda8f5324177f2edede1b263ddef8d5c7ec086cd2c0423566ee39c4b241",
+      "bytes": 1020
+    },
+    {
+      "path": "native/installer/Cargo.lock",
+      "sha256": "f57233926109906e7c54c23f7d10efb5a312c4b7df7a48679c5b3ecdc9a01405",
+      "bytes": 83058
+    }
+  ],
+  "native_build_executed_by_auxiliary5": false
+}

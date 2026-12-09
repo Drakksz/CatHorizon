@@ -1,0 +1,17 @@
+{
+  "scope": "Existing release verifier regression fixtures only; no real artifact build, install or execution.",
+  "command": [
+    "python",
+    "-B",
+    "tools/test_verify_release.py"
+  ],
+  "executed_result": {
+    "tests": 6,
+    "passed": 6,
+    "failures": 0,
+    "errors": 0
+  },
+  "verifier_sha256": "ba35adc204ac93b8daff633636aa9f08d8039a3d456e6b545294be9693929cf8",
+  "sync_fixture_script": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\test_cathorizon030_provenance.py",
+  "sync_fixture_script_sha256": "f158d17d0ef9f33a8211e12e9206d01e15957ba6f98ae29fd330c1fc23ac8fcf"
+}

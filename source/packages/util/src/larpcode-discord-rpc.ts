@@ -1,6 +1,6 @@
 export const DISCORD_RPC_DEFAULT_CLIENT_ID = "1575683780587560970"
-export const DISCORD_RPC_TITLE_NORMAL = "CatHorizon"
-export const DISCORD_RPC_TITLE_SEM_CENSURA = "CatHorizon ( Sem Censura )"
+export const DISCORD_RPC_TITLE_NORMAL = "Gambiarra Infinite"
+export const DISCORD_RPC_TITLE_SEM_CENSURA = "Gambiarra Infinite ( Sem Censura )"
 export const DISCORD_RPC_ASSET_DEFAULT = "7caa7c31-a51e-4ec5-a4eb-54cd51dd2e66"
 export const DISCORD_RPC_ASSET_SEM_CENSURA = "a6a01b2e-5efd-4f49-be75-02b665dc99b7"
 export const DISCORD_RPC_FALLBACK_IMAGE_URL =

@@ -1,6 +1,6 @@
 # Auto WARP — regressão offline do fluxo automático
 
-Resultado: **61 passaram; 0 falharam**. Tempo: 1423 ms.
+Resultado: **61 passaram; 0 falharam**. Tempo: 2050 ms.
 
 Nenhum WARP, MSI, engine ou HTTP externo foi executado. Perfil real e registro não foram alterados.
 

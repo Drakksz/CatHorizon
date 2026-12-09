@@ -243,6 +243,30 @@ const initialState: MockState = {
 }
 
 describe("ModelsDev Service", () => {
+  it.live("upgrades the previous official cache without replacing published model data or later catalog removals", () =>
+    Effect.gen(function* () {
+      const cache = makeCache()
+      const beam = "reflection/beam-contributor"
+      const flint = "recursive/flint-v1.1:free"
+      const providers = {
+        kilo: { id: "kilo", name: "Kilo", env: ["KILO_API_KEY"], models: { [beam]: sourceModel(beam, { name: "Live Beam" }) } },
+        openrouter: { id: "openrouter", name: "OpenRouter", env: ["OPENROUTER_API_KEY"], models: { previous: sourceModel("previous") } },
+      }
+      writeCache(cache, providers)
+      const state = yield* Ref.make({ ...initialState, body: JSON.stringify(providers) })
+      yield* provided(state, cache, Effect.gen(function* () {
+        const service = yield* ModelsDev.Service
+        const before = yield* service.get()
+        expect(before.find((p) => p.info.id === "kilo")?.models.find((m) => m.id === beam)?.name).toBe("Live Beam")
+        for (const p of before) expect(p.models.some((m) => m.id === flint)).toBe(true)
+        yield* service.refresh(true)
+        const after = yield* service.get()
+        for (const p of after) expect(p.models.some((m) => m.id === flint)).toBe(false)
+        expect(after.find((p) => p.info.id === "kilo")?.models.find((m) => m.id === beam)?.name).toBe("Live Beam")
+      }))
+    }),
+  )
+
   it.live("get() returns normalized snapshots from KV when a cache entry exists", () =>
     Effect.gen(function* () {
       const cache = makeCache()
@@ -753,6 +777,17 @@ describe("ModelsDev Service", () => {
       expect(result.length).toBeGreaterThan(0)
       const anthropic = result.find((snapshot) => snapshot.info.id === "anthropic")
       expect(anthropic?.environment).toContain("ANTHROPIC_API_KEY")
+      for (const [provider, ids] of [
+        ["kilo", ["reflection/beam-contributor", "recursive/flint-v1.1:free"]],
+        ["openrouter", ["recursive/flint-v1.1:free"]],
+      ] as const) {
+        const entry = result.find((snapshot) => snapshot.info.id === provider)
+        for (const id of ids) {
+          const model = entry?.models.find((model) => model.id === id)
+          expect(model).toMatchObject({ id, status: "active", type: "chat" })
+          expect(model?.limit.context).toBeGreaterThan(0)
+        }
+      }
       const final = yield* Ref.get(state)
       expect(final.calls).toEqual([])
     }),

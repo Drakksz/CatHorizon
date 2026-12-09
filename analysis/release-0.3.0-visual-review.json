@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-09",
+  "scope": "Somente inspeção visual dos 10 PNGs listados; leitura direta das imagens, sem iniciar app ou repetir testes.",
+  "result": {
+    "clear_visual_findings": 0,
+    "findings": [
+      {
+        "severity": "minor",
+        "area": "composer workspace breadcrumb",
+        "detail": "Workspace path is small and low-contrast over the animated dotted background, reducing legibility in all three composer captures.",
+        "images": ["analysis/release-0.3.0-composer-ui-candidate-2/01-real-workspace-composer-0.3.0.png", "analysis/release-0.3.0-composer-ui-candidate-2/06-shortcut-applied-fixture-0.3.0.png", "analysis/release-0.3.0-composer-ui-candidate-2/08-youtube-bridge-fixture-complete-0.3.0.png"]
+      }
+    ],
+    "observations": [
+      {
+        "type": "coverage_limit",
+        "detail": "13-current-pets-off mostra a aba Sistema do Studio, não o composer; a captura não demonstra visualmente que o pet sumiu.",
+        "image": "analysis/release-0.3.0-studio-candidate-1/13-current-pets-off.png"
+      },
+      {
+        "type": "coverage_limit",
+        "detail": "14-current-prompt-preview usa #raw e mostra a prévia inalterada; não demonstra uma transformação do prompt.",
+        "image": "analysis/release-0.3.0-studio-candidate-1/14-current-prompt-preview.png"
+      },
+      {
+        "type": "fixture_interpretation",
+        "detail": "O toast 'YouTube aberto' aparece após o mock headless da bridge. Não significa que YouTube foi aberto no navegador ou no sistema operacional.",
+        "image": "analysis/release-0.3.0-composer-ui-candidate-2/08-youtube-bridge-fixture-complete-0.3.0.png"
+      }
+    ]
+  },
+  "states_and_tabs": {
+    "release-0.3.0-studio-candidate-1": {
+      "existing_report_sha256": "fff8396d702ea880477fb6ad73f132f4d2fda4646b680a1bd2bdaa77917b01a5",
+      "reported_checks": {"passed": 35, "failed": 0},
+      "reported_studio_tabs": ["Aparência", "Uso & Handoff", "Auto JB+ & Backups", "Catálogo Dev", "Scanner Estático", "Sistema, Gateway & Updates"],
+      "screenshot_states": ["cachorro idle", "cachorro caminhando durante digitação", "gato", "dupla gato+cachorro", "aba Sistema com pet-off não visível", "prévia #raw inalterada"]
+    },
+    "release-0.3.0-composer-ui-candidate-2": {
+      "existing_report_sha256": "b350afccf5c9a3d1a612a1183e606de4d32c25c17657f351724fdadf43972bf2",
+      "reported_checks": {"passed": 21, "failed": 0, "not_executed": 0},
+      "screenshot_states": ["composer no workspace temporário", "rascunho original com resultado da fixture local", "rascunho limpo e toast da bridge mockada"]
+    },
+    "release-0.3.0-native-smoke-candidate-2": {
+      "screenshot_state": "Janela nativa CatHorizon v0.3.0+local antes do fechamento do WM; captura única."
+    }
+  },
+  "images": [
+    {"path": "analysis/release-0.3.0-studio-candidate-1/09-current-dog.png", "sha256": "450212389a4bd381ab712680ba221a5d63be98e4bac069b39cd08afd34b035fc", "bytes": 862888, "dimensions": "1440x900", "state": "cachorro idle acima do composer; marca CatHorizon visível"},
+    {"path": "analysis/release-0.3.0-studio-candidate-1/10-current-dog-walking.png", "sha256": "dc843a0050aa84cfeb34c1b9ff65940f2afba41415a33b91411059a5300562e3", "bytes": 857212, "dimensions": "1440x900", "state": "cachorro caminhando; texto temporário de teste visível no rascunho"},
+    {"path": "analysis/release-0.3.0-studio-candidate-1/11-current-cat.png", "sha256": "3afdf517b8cf5a3c4abf52cdc085f07c922f61c90343865738e6f261877386e4", "bytes": 866821, "dimensions": "1440x900", "state": "sprite de gato acima do composer"},
+    {"path": "analysis/release-0.3.0-studio-candidate-1/12-current-duo.png", "sha256": "8d06db804203b76b5498bfe8ea381437049fcfbac88d8309c889aae71d22696f", "bytes": 859500, "dimensions": "1440x900", "state": "gato e cachorro lado a lado acima do composer"},
+    {"path": "analysis/release-0.3.0-studio-candidate-1/13-current-pets-off.png", "sha256": "85700dce579003a39c951a2f4f0fde5f230f4bb09dfcaf45cd61627ae362b76f", "bytes": 888057, "dimensions": "1440x900", "state": "Studio na aba Sistema; estado pet-off não aparece no quadro"},
+    {"path": "analysis/release-0.3.0-studio-candidate-1/14-current-prompt-preview.png", "sha256": "603d1f7a3e17fc64ef12ce5f44da9a5eb05ff6b6120830baa4d8306134712b70", "bytes": 159687, "dimensions": "1440x900", "state": "Studio Sistema; enhancer em modo Depuração e prévia #raw inalterada"},
+    {"path": "analysis/release-0.3.0-composer-ui-candidate-2/01-real-workspace-composer-0.3.0.png", "sha256": "51f1ef0863e19d534cbda640cf772ac705ad958ad7e6e8d0ed525862bd05e379", "bytes": 145010, "dimensions": "1440x1000", "state": "composer real em workspace temporário; rascunho vazio"},
+    {"path": "analysis/release-0.3.0-composer-ui-candidate-2/06-shortcut-applied-fixture-0.3.0.png", "sha256": "4cfb48fe4d3037b13184c11d8d9fb53d47d5c71ca7cce3f32def38e29eff9840", "bytes": 157092, "dimensions": "1440x1000", "state": "rascunho original e texto aprimorado por fixture local; não é resposta de modelo"},
+    {"path": "analysis/release-0.3.0-composer-ui-candidate-2/08-youtube-bridge-fixture-complete-0.3.0.png", "sha256": "431de0840d34a3b442c040c2ab708e0abf58392a2d7c6b17bd41a8a54c97c2a5", "bytes": 137479, "dimensions": "1440x1000", "state": "rascunho limpo e toast; openExternal somente mock headless"},
+    {"path": "analysis/release-0.3.0-native-smoke-candidate-2/ready-before-wm-close.png", "sha256": "2301c48880cb098c9adef995be0f179e1050665e4ddeb26da1b991356de5615b", "bytes": 31396, "dimensions": "1280x800", "state": "janela nativa pronta antes de WM close; home visível"}
+  ],
+  "limits": ["Inspecionados somente estes 10 PNGs reais; nenhum outro viewport ou quadro.", "Sem novas execuções ou inferência; model_calls: 0.", "Capturas de fixture não comprovam modelo remoto nem abertura real do YouTube.", "Nenhuma evidência anterior, fonte ou harness foi alterado."]
+}

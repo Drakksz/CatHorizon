@@ -1,18 +1,18 @@
-import { createSimpleContext } from "./helper"
-import type { PromptRef } from "../component/prompt"
-
-export const { use: usePromptRef, provider: PromptRefProvider } = createSimpleContext({
+import { createSimpleContext } from "./helper";
+export const {
+  use: usePromptRef,
+  provider: PromptRefProvider
+} = createSimpleContext({
   name: "PromptRef",
   init: () => {
-    let current: PromptRef | undefined
-
+    let current;
     return {
       get current() {
-        return current
+        return current;
       },
-      set(ref: PromptRef | undefined) {
-        current = ref
-      },
-    }
-  },
-})
+      set(ref) {
+        current = ref;
+      }
+    };
+  }
+});

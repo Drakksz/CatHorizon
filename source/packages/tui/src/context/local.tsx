@@ -1,615 +1,518 @@
-import { createStore } from "solid-js/store"
-import { dedupeWith } from "effect/Array"
-import { createSimpleContext } from "./helper"
-import { batch, createMemo, onCleanup } from "solid-js"
-import { useEvent } from "./event"
-import path from "path"
-import { useTuiPaths } from "./runtime"
-import { useArgs } from "./args"
-import { RGBA } from "@opentui/core"
-import { readJson, writeJsonAtomic } from "../util/persistence"
-import {
-  createModelPreferenceRepository,
-  cycleModelVariant,
-  favoriteModels,
-  modelPreferenceKey,
-  normalizeModelVariant,
-  recentModels,
-  type ModelPreference,
-  type ModelPreferenceModel,
-} from "../model-preference"
-import { useTheme } from "./theme"
-import { useNewDesigns } from "../config"
-import { useToast } from "../ui/toast"
-import { useRoute } from "./route"
-import { useData } from "./data"
-import { usePermission } from "./permission"
-import { useLocation } from "./location"
-import { parse } from "../util/model"
-
-export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
+import { createStore } from "solid-js/store";
+import { dedupeWith } from "effect/Array";
+import { createSimpleContext } from "./helper";
+import { batch, createMemo, onCleanup } from "solid-js";
+import { useEvent } from "./event";
+import path from "path";
+import { useTuiPaths } from "./runtime";
+import { useArgs } from "./args";
+import { RGBA } from "@opentui/core";
+import { readJson, writeJsonAtomic } from "../util/persistence";
+import { createModelPreferenceRepository, cycleModelVariant, favoriteModels, modelPreferenceKey, normalizeModelVariant, recentModels } from "../model-preference";
+import { useTheme } from "./theme";
+import { useNewDesigns } from "../config";
+import { useToast } from "../ui/toast";
+import { useRoute } from "./route";
+import { useData } from "./data";
+import { usePermission } from "./permission";
+import { useLocation } from "./location";
+import { parse } from "../util/model";
+export const {
+  use: useLocal,
+  provider: LocalProvider
+} = createSimpleContext({
   name: "Local",
   init: () => {
-    const data = useData()
-    const toast = useToast()
-    const theme = useTheme()
-    const newDesigns = useNewDesigns()
-    const route = useRoute()
-    const paths = useTuiPaths()
-    const args = useArgs()
-    const event = useEvent()
-    const permission = usePermission()
-    const location = useLocation()
-
-    const models = () => data.location.model.list(location.ref)
-    const providers = () => data.location.provider.list(location.ref)
-
-    function isModelValid(model: ModelPreferenceModel) {
-      return !!models()?.some((item) => item.providerID === model.providerID && item.id === model.modelID)
+    const data = useData();
+    const toast = useToast();
+    const theme = useTheme();
+    const newDesigns = useNewDesigns();
+    const route = useRoute();
+    const paths = useTuiPaths();
+    const args = useArgs();
+    const event = useEvent();
+    const permission = usePermission();
+    const location = useLocation();
+    const models = () => data.location.model.list(location.ref);
+    const providers = () => data.location.provider.list(location.ref);
+    function isModelValid(model) {
+      return !!models()?.some(item => item.providerID === model.providerID && item.id === model.modelID);
     }
-
-    function getFirstValidModel(...modelFns: (() => ModelPreferenceModel | undefined)[]) {
+    function getFirstValidModel(...modelFns) {
       for (const modelFn of modelFns) {
-        const model = modelFn()
-        if (model && isModelValid(model)) return model
+        const model = modelFn();
+        if (model && isModelValid(model)) return model;
       }
     }
-
     function createAgent() {
-      const agents = createMemo(() =>
-        (data.location.agent.list(location.ref) ?? []).filter((agent) => agent.mode !== "subagent" && !agent.hidden),
-      )
-      const visibleAgents = createMemo(() =>
-        (data.location.agent.list(location.ref) ?? []).filter((agent) => !agent.hidden),
-      )
+      const agents = createMemo(() => (data.location.agent.list(location.ref) ?? []).filter(agent => agent.mode !== "subagent" && !agent.hidden));
+      const visibleAgents = createMemo(() => (data.location.agent.list(location.ref) ?? []).filter(agent => !agent.hidden));
       const [agentStore, setAgentStore] = createStore({
-        current: undefined as string | undefined,
-        draftBySession: {} as Record<string, { agent?: string } | undefined>,
-      })
-      onCleanup(event.on("session.deleted", (evt) => setAgentStore("draftBySession", evt.data.sessionID, undefined)))
-      onCleanup(
-        event.on("session.agent.selected", (evt) => {
-          // Keep an entry after acknowledgment: CLI defaults must not override a user's later choice.
-          if (agentStore.draftBySession[evt.data.sessionID]?.agent === evt.data.agent)
-            setAgentStore("draftBySession", evt.data.sessionID, { agent: undefined })
-        }),
-      )
+        current: undefined,
+        draftBySession: {}
+      });
+      onCleanup(event.on("session.deleted", evt => setAgentStore("draftBySession", evt.data.sessionID, undefined)));
+      onCleanup(event.on("session.agent.selected", evt => {
+        // Keep an entry after acknowledgment: CLI defaults must not override a user's later choice.
+        if (agentStore.draftBySession[evt.data.sessionID]?.agent === evt.data.agent) setAgentStore("draftBySession", evt.data.sessionID, {
+          agent: undefined
+        });
+      }));
       const colors = createMemo(() => {
         // The new designs palette keeps its vivid accent at 400; 200 there is a muted tint.
-        const step = newDesigns() ? 400 : 200
-        return dedupeWith(
-          theme.categorical.map((scale) => scale[step]),
-          (first, second) => first.equals(second),
-        )
-      })
+        const step = newDesigns() ? 400 : 200;
+        return dedupeWith(theme.categorical.map(scale => scale[step]), (first, second) => first.equals(second));
+      });
       return {
         list() {
-          return agents()
+          return agents();
         },
         current() {
-          const draft = route.data.type === "session" ? agentStore.draftBySession[route.data.sessionID] : undefined
-          const selected =
-            route.data.type === "session"
-              ? (draft?.agent ??
-                (draft ? undefined : args.agent) ??
-                data.session.get(route.data.sessionID)?.agent ??
-                agentStore.current)
-              : agentStore.current
-          return agents().find((agent) => agent.id === selected) ?? agents().at(0)
+          const draft = route.data.type === "session" ? agentStore.draftBySession[route.data.sessionID] : undefined;
+          const selected = route.data.type === "session" ? draft?.agent ?? (draft ? undefined : args.agent) ?? data.session.get(route.data.sessionID)?.agent ?? agentStore.current : agentStore.current;
+          return agents().find(agent => agent.id === selected) ?? agents().at(0);
         },
-        set(id: string) {
-          if (!agents().some((agent) => agent.id === id))
-            return toast.show({
-              variant: "warning",
-              message: `Agent not found: ${id}`,
-              duration: 3000,
-            })
+        set(id) {
+          if (!agents().some(agent => agent.id === id)) return toast.show({
+            variant: "warning",
+            message: `Agent not found: ${id}`,
+            duration: 3000
+          });
           batch(() => {
-            const changed = this.current()?.id !== id
-            if (changed) model.remember()
-            setAgentStore("current", id)
-            if (route.data.type === "session") setAgentStore("draftBySession", route.data.sessionID, { agent: id })
+            const changed = this.current()?.id !== id;
+            if (changed) model.remember();
+            setAgentStore("current", id);
+            if (route.data.type === "session") setAgentStore("draftBySession", route.data.sessionID, {
+              agent: id
+            });
             // Retain both selections while agent and model commits arrive separately.
-            const selected = changed && route.data.type === "session" ? model.current() : undefined
-            if (selected) model.set(selected)
-          })
+            const selected = changed && route.data.type === "session" ? model.current() : undefined;
+            if (selected) model.set(selected);
+          });
         },
-        move(direction: 1 | -1) {
+        move(direction) {
           batch(() => {
-            const current = this.current()
-            if (!current) return
-            let next = agents().findIndex((agent) => agent.id === current.id) + direction
-            if (next < 0) next = agents().length - 1
-            if (next >= agents().length) next = 0
-            const value = agents()[next]
-            this.set(value.id)
-          })
+            const current = this.current();
+            if (!current) return;
+            let next = agents().findIndex(agent => agent.id === current.id) + direction;
+            if (next < 0) next = agents().length - 1;
+            if (next >= agents().length) next = 0;
+            const value = agents()[next];
+            this.set(value.id);
+          });
         },
-        color(id: string) {
-          const index = visibleAgents().findIndex((agent) => agent.id === id)
-          if (index === -1) return colors()[0]
-          const agent = visibleAgents()[index]
-
-          if (agent?.color) return RGBA.fromHex(agent.color)
-          return colors()[index % colors().length]
-        },
-      }
+        color(id) {
+          const index = visibleAgents().findIndex(agent => agent.id === id);
+          if (index === -1) return colors()[0];
+          const agent = visibleAgents()[index];
+          if (agent?.color) return RGBA.fromHex(agent.color);
+          return colors()[index % colors().length];
+        }
+      };
     }
-
-    const agent = createAgent()
-
+    const agent = createAgent();
     function createModel() {
-      type ModelSelection = ModelPreferenceModel & { variant?: string }
-      const [preferences, setPreferences] = createStore<ModelPreference & { ready: boolean }>({
+      const [preferences, setPreferences] = createStore({
         ready: false,
         recent: [],
         favorite: [],
-        variant: {},
-      })
-      const [selectionState, setSelectionState] = createStore<{
-        newSessionModelByLocationAgent: Record<string, ModelPreferenceModel | undefined>
-        selectionBySessionAgent: Record<string, Record<string, ModelSelection | undefined> | undefined>
-      }>({
+        variant: {}
+      });
+      const [selectionState, setSelectionState] = createStore({
         newSessionModelByLocationAgent: {},
-        selectionBySessionAgent: {},
-      })
-
-      const repository = createModelPreferenceRepository(path.join(paths.state, "model.json"))
-      const pendingSelectionCommits = new Map<string, { agentID: string; selection: string }>()
-      const selectionKey = (value: ModelSelection) =>
-        `${modelPreferenceKey(value)}:${normalizeModelVariant(value.variant) ?? "default"}`
-
-      function applyPreferences(value: ModelPreference) {
+        selectionBySessionAgent: {}
+      });
+      const repository = createModelPreferenceRepository(path.join(paths.state, "model.json"));
+      const pendingSelectionCommits = new Map();
+      const selectionKey = value => `${modelPreferenceKey(value)}:${normalizeModelVariant(value.variant) ?? "default"}`;
+      function applyPreferences(value) {
         batch(() => {
-          setPreferences("recent", value.recent)
-          setPreferences("favorite", value.favorite)
-          setPreferences("variant", value.variant)
-          setPreferences("ready", true)
-        })
+          setPreferences("recent", value.recent);
+          setPreferences("favorite", value.favorite);
+          setPreferences("variant", value.variant);
+          setPreferences("ready", true);
+        });
       }
-
-      onCleanup(repository.subscribe(applyPreferences))
-
+      onCleanup(repository.subscribe(applyPreferences));
       const configuredModel = createMemo(() => {
-        const entry = data.location.config
-          .list(location.ref)
-          ?.findLast((entry) => entry.type === "document" && entry.info.model !== undefined)
-        const configured = entry?.type === "document" ? entry.info.model : undefined
-        if (!configured) return
-        return typeof configured === "string"
-          ? { ...parse(configured), variant: undefined }
-          : { providerID: configured.providerID, modelID: configured.model, variant: configured.variant }
-      })
-
+        const entry = data.location.config.list(location.ref)?.findLast(entry => entry.type === "document" && entry.info.model !== undefined);
+        const configured = entry?.type === "document" ? entry.info.model : undefined;
+        if (!configured) return;
+        return typeof configured === "string" ? {
+          ...parse(configured),
+          variant: undefined
+        } : {
+          providerID: configured.providerID,
+          modelID: configured.model,
+          variant: configured.variant
+        };
+      });
       const fallbackModel = createMemo(() => {
         if (args.model) {
-          const { providerID, modelID } = parse(args.model)
-          if (isModelValid({ providerID, modelID })) {
+          const {
+            providerID,
+            modelID
+          } = parse(args.model);
+          if (isModelValid({
+            providerID,
+            modelID
+          })) {
             return {
               providerID,
-              modelID,
-            }
+              modelID
+            };
           }
         }
-
-        const configured = configuredModel()
-        if (configured && isModelValid(configured)) return configured
-
+        const configured = configuredModel();
+        if (configured && isModelValid(configured)) return configured;
         for (const item of preferences.recent) {
           if (isModelValid(item)) {
-            return item
+            return item;
           }
         }
-
-        const model = models()?.[0]
-        if (!model) return undefined
+        const model = models()?.[0];
+        if (!model) return undefined;
         return {
           providerID: model.providerID,
-          modelID: model.id,
-        }
-      })
-
+          modelID: model.id
+        };
+      });
       const newSessionModel = createMemo(() => {
-        const a = agent.current()
-        return getFirstValidModel(
-          () => a && selectionState.newSessionModelByLocationAgent[locationAgentKey(a.id)],
-          () => a?.model && { providerID: a.model.providerID, modelID: a.model.id },
-          fallbackModel,
-        )
-      })
-
-      const currentSelection = createMemo<ModelSelection | undefined>(() => {
-        if (route.data.type === "session") return sessionSelection(route.data.sessionID)
-        const model = newSessionModel()
-        if (!model) return
-        return preferredSelection(model)
-      })
-
+        const a = agent.current();
+        return getFirstValidModel(() => a && selectionState.newSessionModelByLocationAgent[locationAgentKey(a.id)], () => a?.model && {
+          providerID: a.model.providerID,
+          modelID: a.model.id
+        }, fallbackModel);
+      });
+      const currentSelection = createMemo(() => {
+        if (route.data.type === "session") return sessionSelection(route.data.sessionID);
+        const model = newSessionModel();
+        if (!model) return;
+        return preferredSelection(model);
+      });
       const currentModel = createMemo(() => {
-        const selection = currentSelection()
-        if (!selection) return
-        return { providerID: selection.providerID, modelID: selection.modelID }
-      })
-
-      function locationAgentKey(agentID: string) {
-        const ref = location.ref ?? data.location.default()
-        return `${JSON.stringify([ref.directory, ref.workspaceID])}:${agentID}`
+        const selection = currentSelection();
+        if (!selection) return;
+        return {
+          providerID: selection.providerID,
+          modelID: selection.modelID
+        };
+      });
+      function locationAgentKey(agentID) {
+        const ref = location.ref ?? data.location.default();
+        return `${JSON.stringify([ref.directory, ref.workspaceID])}:${agentID}`;
       }
-
-      function preferredSelection(model: ModelPreferenceModel): ModelSelection {
-        const configured = agent.current()?.model
-        const fallback = configuredModel()
-        const preferred = preferences.variant[modelPreferenceKey(model)]
-        const variant = normalizeModelVariant(
-          preferred ??
-            (configured?.providerID === model.providerID && configured.id === model.modelID
-              ? configured.variant
-              : undefined) ??
-            (fallback?.providerID === model.providerID && fallback.modelID === model.modelID
-              ? fallback.variant
-              : undefined),
-        )
-        const info = models()?.find((item) => item.providerID === model.providerID && item.id === model.modelID)
-        return { ...model, variant: info?.variants.some((item) => item.id === variant) ? variant : undefined }
+      function preferredSelection(model) {
+        const configured = agent.current()?.model;
+        const fallback = configuredModel();
+        const preferred = preferences.variant[modelPreferenceKey(model)];
+        const variant = normalizeModelVariant(preferred ?? (configured?.providerID === model.providerID && configured.id === model.modelID ? configured.variant : undefined) ?? (fallback?.providerID === model.providerID && fallback.modelID === model.modelID ? fallback.variant : undefined));
+        const info = models()?.find(item => item.providerID === model.providerID && item.id === model.modelID);
+        return {
+          ...model,
+          variant: info?.variants.some(item => item.id === variant) ? variant : undefined
+        };
       }
-
-      function durableSelection(sessionID: string): ModelSelection | undefined {
-        const model = data.session.get(sessionID)?.model
-        if (!model) return
+      function durableSelection(sessionID) {
+        const model = data.session.get(sessionID)?.model;
+        if (!model) return;
         return {
           providerID: model.providerID,
           modelID: model.id,
-          variant: normalizeModelVariant(model.variant),
-        }
+          variant: normalizeModelVariant(model.variant)
+        };
       }
-
-      function sessionSelection(sessionID: string) {
-        const current = agent.current()
-        if (!current) return
-        const session = data.session.get(sessionID)
-        const selected =
-          selectionState.selectionBySessionAgent[sessionID]?.[current.id] ??
-          (!session?.agent || session.agent === current.id ? durableSelection(sessionID) : undefined)
+      function sessionSelection(sessionID) {
+        const current = agent.current();
+        if (!current) return;
+        const session = data.session.get(sessionID);
+        const selected = selectionState.selectionBySessionAgent[sessionID]?.[current.id] ?? (!session?.agent || session.agent === current.id ? durableSelection(sessionID) : undefined);
         if (selected) {
-          const info = models()?.find((item) => item.providerID === selected.providerID && item.id === selected.modelID)
+          const info = models()?.find(item => item.providerID === selected.providerID && item.id === selected.modelID);
           return {
             ...selected,
-            variant:
-              !info || info.variants.some((variant) => variant.id === selected.variant) ? selected.variant : undefined,
-          }
+            variant: !info || info.variants.some(variant => variant.id === selected.variant) ? selected.variant : undefined
+          };
         }
-        const model = newSessionModel()
-        return model && preferredSelection(model)
+        const model = newSessionModel();
+        return model && preferredSelection(model);
       }
-
-      function setSessionSelection(sessionID: string, agentID: string, selection: ModelSelection | undefined) {
+      function setSessionSelection(sessionID, agentID, selection) {
         setSelectionState("selectionBySessionAgent", sessionID, {
           ...selectionState.selectionBySessionAgent[sessionID],
-          [agentID]: selection,
-        })
+          [agentID]: selection
+        });
       }
-
-      function setSessionDraft(sessionID: string, selection: ModelSelection) {
-        const current = agent.current()
-        if (!current) return
-        const durable = durableSelection(sessionID)
-        const session = data.session.get(sessionID)
-        setSessionSelection(
-          sessionID,
-          current.id,
-          (!session?.agent || session.agent === current.id) &&
-            durable &&
-            selectionKey(durable) === selectionKey(selection)
-            ? undefined
-            : selection,
-        )
+      function setSessionDraft(sessionID, selection) {
+        const current = agent.current();
+        if (!current) return;
+        const durable = durableSelection(sessionID);
+        const session = data.session.get(sessionID);
+        setSessionSelection(sessionID, current.id, (!session?.agent || session.agent === current.id) && durable && selectionKey(durable) === selectionKey(selection) ? undefined : selection);
       }
-
-      function selectModel(model: ModelPreferenceModel) {
+      function selectModel(model) {
         if (route.data.type === "session") {
-          const sessionID = route.data.sessionID
-          const current = sessionSelection(sessionID)
-          setSessionDraft(
-            sessionID,
-            current?.providerID === model.providerID && current.modelID === model.modelID
-              ? current
-              : preferredSelection(model),
-          )
-          return true
+          const sessionID = route.data.sessionID;
+          const current = sessionSelection(sessionID);
+          setSessionDraft(sessionID, current?.providerID === model.providerID && current.modelID === model.modelID ? current : preferredSelection(model));
+          return true;
         }
-        const current = agent.current()
-        if (!current) return false
-        setSelectionState("newSessionModelByLocationAgent", locationAgentKey(current.id), model)
-        return true
+        const current = agent.current();
+        if (!current) return false;
+        setSelectionState("newSessionModelByLocationAgent", locationAgentKey(current.id), model);
+        return true;
       }
-
-      function reconcileSessionSelection(sessionID: string) {
-        const expected = pendingSelectionCommits.get(sessionID)
-        const durable = durableSelection(sessionID)
-        if (!expected || !durable || data.session.get(sessionID)?.agent !== expected.agentID) return
-        if (selectionKey(durable) !== expected.selection) return
-        pendingSelectionCommits.delete(sessionID)
+      function reconcileSessionSelection(sessionID) {
+        const expected = pendingSelectionCommits.get(sessionID);
+        const durable = durableSelection(sessionID);
+        if (!expected || !durable || data.session.get(sessionID)?.agent !== expected.agentID) return;
+        if (selectionKey(durable) !== expected.selection) return;
+        pendingSelectionCommits.delete(sessionID);
         // Inactive agents keep their remembered choices after another agent commits.
-        if (
-          route.data.type !== "session" ||
-          route.data.sessionID !== sessionID ||
-          agent.current()?.id !== expected.agentID
-        )
-          return
-        const draft = selectionState.selectionBySessionAgent[sessionID]?.[expected.agentID]
-        if (draft && selectionKey(draft) === expected.selection)
-          setSessionSelection(sessionID, expected.agentID, undefined)
+        if (route.data.type !== "session" || route.data.sessionID !== sessionID || agent.current()?.id !== expected.agentID) return;
+        const draft = selectionState.selectionBySessionAgent[sessionID]?.[expected.agentID];
+        if (draft && selectionKey(draft) === expected.selection) setSessionSelection(sessionID, expected.agentID, undefined);
       }
-
-      onCleanup(event.on("session.model.selected", (evt) => reconcileSessionSelection(evt.data.sessionID)))
-      onCleanup(event.on("session.agent.selected", (evt) => reconcileSessionSelection(evt.data.sessionID)))
-
-      onCleanup(
-        event.on("session.deleted", (evt) => {
-          pendingSelectionCommits.delete(evt.data.sessionID)
-          setSelectionState("selectionBySessionAgent", evt.data.sessionID, undefined)
-        }),
-      )
-
+      onCleanup(event.on("session.model.selected", evt => reconcileSessionSelection(evt.data.sessionID)));
+      onCleanup(event.on("session.agent.selected", evt => reconcileSessionSelection(evt.data.sessionID)));
+      onCleanup(event.on("session.deleted", evt => {
+        pendingSelectionCommits.delete(evt.data.sessionID);
+        setSelectionState("selectionBySessionAgent", evt.data.sessionID, undefined);
+      }));
       return {
         current: currentModel,
         selection: currentSelection,
         remember() {
-          const current = agent.current()
-          const selection = currentSelection()
-          if (route.data.type !== "session" || !current || !selection) return
-          setSessionSelection(route.data.sessionID, current.id, { ...selection })
+          const current = agent.current();
+          const selection = currentSelection();
+          if (route.data.type !== "session" || !current || !selection) return;
+          setSessionSelection(route.data.sessionID, current.id, {
+            ...selection
+          });
         },
         available(model = currentModel()) {
-          return model ? isModelValid(model) : false
+          return model ? isModelValid(model) : false;
         },
-        trackSessionCommit(
-          sessionID: string,
-          value: {
-            providerID: string
-            id: string
-            variant?: string
-          },
-          agentID: string,
-        ) {
+        trackSessionCommit(sessionID, value, agentID) {
           const committed = {
             agentID,
-            selection: selectionKey({ providerID: value.providerID, modelID: value.id, variant: value.variant }),
-          }
-          pendingSelectionCommits.set(sessionID, committed)
+            selection: selectionKey({
+              providerID: value.providerID,
+              modelID: value.id,
+              variant: value.variant
+            })
+          };
+          pendingSelectionCommits.set(sessionID, committed);
           // An unchanged model emits no event; the agent may be the only durable change.
-          reconcileSessionSelection(sessionID)
+          reconcileSessionSelection(sessionID);
           return () => {
-            if (pendingSelectionCommits.get(sessionID) === committed) pendingSelectionCommits.delete(sessionID)
-          }
+            if (pendingSelectionCommits.get(sessionID) === committed) pendingSelectionCommits.delete(sessionID);
+          };
         },
         get ready() {
-          return preferences.ready
+          return preferences.ready;
         },
         get catalogReady() {
-          return models() !== undefined
+          return models() !== undefined;
         },
         recent() {
-          return preferences.recent
+          return preferences.recent;
         },
         favorite() {
-          return preferences.favorite
+          return preferences.favorite;
         },
         parsed: createMemo(() => {
-          const value = currentSelection()
+          const value = currentSelection();
           if (!value) {
             return {
               provider: "Connect a provider",
               model: "No provider selected",
-              reasoning: false,
-            }
+              reasoning: false
+            };
           }
-          const provider = providers()?.find((item) => item.id === value.providerID)
-          const info = models()?.find((item) => item.providerID === value.providerID && item.id === value.modelID)
+          const provider = providers()?.find(item => item.id === value.providerID);
+          const info = models()?.find(item => item.providerID === value.providerID && item.id === value.modelID);
           return {
             provider: provider?.name ?? value.providerID,
             model: info?.name ?? `${value.modelID} (unavailable)`,
-            reasoning: (info?.variants?.length ?? 0) !== 0,
-          }
+            reasoning: (info?.variants?.length ?? 0) !== 0
+          };
         }),
-        cycle(direction: 1 | -1) {
-          const current = currentSelection()
-          if (!current) return
-          const recent = preferences.recent.filter(isModelValid)
-          const index = recent.findIndex((x) => x.providerID === current.providerID && x.modelID === current.modelID)
-          let next = index === -1 ? (direction === 1 ? 0 : recent.length - 1) : index + direction
-          if (next < 0) next = recent.length - 1
-          if (next >= recent.length) next = 0
-          const val = recent[next]
-          if (!val) return
-          selectModel({ ...val })
+        cycle(direction) {
+          const current = currentSelection();
+          if (!current) return;
+          const recent = preferences.recent.filter(isModelValid);
+          const index = recent.findIndex(x => x.providerID === current.providerID && x.modelID === current.modelID);
+          let next = index === -1 ? direction === 1 ? 0 : recent.length - 1 : index + direction;
+          if (next < 0) next = recent.length - 1;
+          if (next >= recent.length) next = 0;
+          const val = recent[next];
+          if (!val) return;
+          selectModel({
+            ...val
+          });
         },
-        cycleFavorite(direction: 1 | -1) {
-          const favorites = preferences.favorite.filter((item) => isModelValid(item))
+        cycleFavorite(direction) {
+          const favorites = preferences.favorite.filter(item => isModelValid(item));
           if (!favorites.length) {
             toast.show({
               variant: "info",
               message: "Add a favorite model to use this shortcut",
-              duration: 3000,
-            })
-            return
+              duration: 3000
+            });
+            return;
           }
-          const current = currentSelection()
-          let index = -1
+          const current = currentSelection();
+          let index = -1;
           if (current) {
-            index = favorites.findIndex((x) => x.providerID === current.providerID && x.modelID === current.modelID)
+            index = favorites.findIndex(x => x.providerID === current.providerID && x.modelID === current.modelID);
           }
           if (index === -1) {
-            index = direction === 1 ? 0 : favorites.length - 1
+            index = direction === 1 ? 0 : favorites.length - 1;
           } else {
-            index += direction
-            if (index < 0) index = favorites.length - 1
-            if (index >= favorites.length) index = 0
+            index += direction;
+            if (index < 0) index = favorites.length - 1;
+            if (index >= favorites.length) index = 0;
           }
-          const next = favorites[index]
-          if (!next) return
-          if (!selectModel({ ...next })) return
-          setPreferences("recent", recentModels(next, preferences.recent))
-          void repository.addRecent(next).catch(() => undefined)
+          const next = favorites[index];
+          if (!next) return;
+          if (!selectModel({
+            ...next
+          })) return;
+          setPreferences("recent", recentModels(next, preferences.recent));
+          void repository.addRecent(next).catch(() => undefined);
         },
-        set(model: { providerID: string; modelID: string }, options?: { recent?: boolean }) {
+        set(model, options) {
           batch(() => {
-            if (!isModelValid(model)) return
-            if (!selectModel(model)) return
+            if (!isModelValid(model)) return;
+            if (!selectModel(model)) return;
             if (options?.recent) {
-              setPreferences("recent", recentModels(model, preferences.recent))
-              void repository.addRecent(model).catch(() => undefined)
+              setPreferences("recent", recentModels(model, preferences.recent));
+              void repository.addRecent(model).catch(() => undefined);
             }
-          })
+          });
         },
-        toggleFavorite(model: { providerID: string; modelID: string }) {
+        toggleFavorite(model) {
           batch(() => {
-            if (!isModelValid(model)) return
-            const exists = preferences.favorite.some(
-              (x) => x.providerID === model.providerID && x.modelID === model.modelID,
-            )
-            setPreferences("favorite", favoriteModels(model, preferences.favorite, !exists))
-            void repository.setFavorite(model, !exists).catch(() => undefined)
-          })
+            if (!isModelValid(model)) return;
+            const exists = preferences.favorite.some(x => x.providerID === model.providerID && x.modelID === model.modelID);
+            setPreferences("favorite", favoriteModels(model, preferences.favorite, !exists));
+            void repository.setFavorite(model, !exists).catch(() => undefined);
+          });
         },
         variant: {
           selected() {
-            return currentSelection()?.variant
+            return currentSelection()?.variant;
           },
           current() {
-            return this.selected()
+            return this.selected();
           },
           list() {
-            const m = currentSelection()
-            if (!m) return []
-            const info = models()?.find((item) => item.providerID === m.providerID && item.id === m.modelID)
-            return info?.variants?.map((variant) => variant.id) ?? []
+            const m = currentSelection();
+            if (!m) return [];
+            const info = models()?.find(item => item.providerID === m.providerID && item.id === m.modelID);
+            return info?.variants?.map(variant => variant.id) ?? [];
           },
-          set(value: string | undefined) {
-            const m = currentSelection()
-            if (!m) return
+          set(value) {
+            const m = currentSelection();
+            if (!m) return;
             if (route.data.type === "session") {
-              setSessionDraft(route.data.sessionID, { ...m, variant: normalizeModelVariant(value) })
+              setSessionDraft(route.data.sessionID, {
+                ...m,
+                variant: normalizeModelVariant(value)
+              });
             }
-            setPreferences("variant", modelPreferenceKey(m), value ?? "default")
-            void repository.saveVariant(m, value).catch(() => undefined)
+            setPreferences("variant", modelPreferenceKey(m), value ?? "default");
+            void repository.saveVariant(m, value).catch(() => undefined);
           },
           cycle() {
-            const variants = this.list()
-            if (variants.length === 0) return
-            this.set(cycleModelVariant(this.current(), variants))
-          },
-        },
-      }
+            const variants = this.list();
+            if (variants.length === 0) return;
+            this.set(cycleModelVariant(this.current(), variants));
+          }
+        }
+      };
     }
-
-    const model = createModel()
-
+    const model = createModel();
     function createSession() {
-      const [sessionStore, setSessionStore] = createStore<{
-        ready: boolean
-        pinned: string[]
-      }>({
+      const [sessionStore, setSessionStore] = createStore({
         ready: false,
-        pinned: [],
-      })
-
-      const filePath = path.join(paths.state, "session.json")
+        pinned: []
+      });
+      const filePath = path.join(paths.state, "session.json");
       const state = {
-        pending: false,
-      }
-
+        pending: false
+      };
       function save() {
         if (!sessionStore.ready) {
-          state.pending = true
-          return
+          state.pending = true;
+          return;
         }
-        state.pending = false
+        state.pending = false;
         void writeJsonAtomic(filePath, {
-          pinned: sessionStore.pinned,
-        })
+          pinned: sessionStore.pinned
+        });
       }
-
-      readJson<unknown>(filePath)
-        .then((x) => {
-          if (!x || typeof x !== "object") return
-          const pinned = (x as Record<string, unknown>).pinned
-          if (Array.isArray(pinned))
-            setSessionStore(
-              "pinned",
-              pinned.filter((item): item is string => typeof item === "string"),
-            )
-        })
-        .catch(() => {})
-        .finally(() => {
-          setSessionStore("ready", true)
-          if (state.pending) save()
-        })
-
+      readJson(filePath).then(x => {
+        if (!x || typeof x !== "object") return;
+        const pinned = x.pinned;
+        if (Array.isArray(pinned)) setSessionStore("pinned", pinned.filter(item => typeof item === "string"));
+      }).catch(() => {}).finally(() => {
+        setSessionStore("ready", true);
+        if (state.pending) save();
+      });
       const slots = createMemo(() => {
-        const existing = new Set(
-          data.session
-            .list()
-            .filter((x) => x.parentID === undefined)
-            .map((x) => x.id),
-        )
-        return sessionStore.pinned.filter((id) => existing.has(id)).slice(0, 9)
-      })
-
-      function prune(sessionID: string) {
+        const existing = new Set(data.session.list().filter(x => x.parentID === undefined).map(x => x.id));
+        return sessionStore.pinned.filter(id => existing.has(id)).slice(0, 9);
+      });
+      function prune(sessionID) {
         batch(() => {
           if (sessionStore.pinned.includes(sessionID)) {
-            setSessionStore(
-              "pinned",
-              sessionStore.pinned.filter((x) => x !== sessionID),
-            )
+            setSessionStore("pinned", sessionStore.pinned.filter(x => x !== sessionID));
           }
-          save()
-        })
+          save();
+        });
       }
-
-      event.on("session.deleted", (evt) => {
-        prune(evt.data.sessionID)
-      })
-
+      event.on("session.deleted", evt => {
+        prune(evt.data.sessionID);
+      });
       return {
         get ready() {
-          return sessionStore.ready
+          return sessionStore.ready;
         },
         pinned() {
-          return sessionStore.pinned
+          return sessionStore.pinned;
         },
         slots,
-        isPinned(sessionID: string) {
-          return sessionStore.pinned.includes(sessionID)
+        isPinned(sessionID) {
+          return sessionStore.pinned.includes(sessionID);
         },
-        togglePin(sessionID: string) {
+        togglePin(sessionID) {
           batch(() => {
-            const exists = sessionStore.pinned.includes(sessionID)
-            const next = exists
-              ? sessionStore.pinned.filter((x) => x !== sessionID)
-              : [...sessionStore.pinned, sessionID]
-            setSessionStore("pinned", next)
-            save()
-          })
+            const exists = sessionStore.pinned.includes(sessionID);
+            const next = exists ? sessionStore.pinned.filter(x => x !== sessionID) : [...sessionStore.pinned, sessionID];
+            setSessionStore("pinned", next);
+            save();
+          });
         },
-        quickSwitch(slot: number) {
-          const target = slots()[slot - 1]
-          if (!target) return
-          if (route.data.type === "session" && route.data.sessionID === target) return
-          route.navigate({ type: "session", sessionID: target })
-        },
-      }
+        quickSwitch(slot) {
+          const target = slots()[slot - 1];
+          if (!target) return;
+          if (route.data.type === "session" && route.data.sessionID === target) return;
+          route.navigate({
+            type: "session",
+            sessionID: target
+          });
+        }
+      };
     }
-
-    const session = createSession()
-
+    const session = createSession();
     const result = {
       model,
       agent,
       session,
-      permission,
-    }
-    return result
-  },
-})
+      permission
+    };
+    return result;
+  }
+});

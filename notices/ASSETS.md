@@ -2,6 +2,13 @@
 
 ## Marca atual
 
+A preparação `0.3.0` integra assets da recuperação atual `5.0.1` à variante
+`source/packages/v5-web`, conservando a marca própria de gato, Studio e CSP.
+O inventário registra separadamente hash recuperado e hash final de cada
+asset. Assets recuperados sem aviso específico permanecem `NOASSERTION`;
+apenas arquivos próprios já identificados por sua origem mantêm MIT.
+Os hashes da referência anterior abaixo continuam históricos.
+
 O produto publicado usa a nova arte própria de gato em
 `assets/cathorizon-cat.svg`, seus PNGs e `assets/cathorizon.ico`, sob licença
 MIT. O logo foi substituído nos executáveis, nas janelas, no splash, no wizard,

@@ -2,15 +2,15 @@ export * as GambiarraBackendContext from "./gambiarra-backend-context.js"
 
 import type { SessionMessage } from "./message.js"
 
-const RECENT_VERBATIM_EXCHANGES = 2
-const RECENT_VERBATIM_STEPS_IN_ACTIVE_EXCHANGE = 2
-const OLDER_TOOL_STRING_FIELD_MAX = 220
-const OLDER_TOOL_RESULT_TEXT_MAX = 420
-const ACTIVE_STEP_TOOL_STRING_FIELD_MAX = 520
-const ACTIVE_STEP_TOOL_RESULT_TEXT_MAX = 850
-const RUNAWAY_SINGLE_TOOL_RESULT_MAX = 10_000
-const LEDGER_MAX_CHARS = 12_000
-const MAX_TOTAL_TRANSCRIPT_CHARS = 52_000
+const RECENT_VERBATIM_EXCHANGES = 4
+const RECENT_VERBATIM_STEPS_IN_ACTIVE_EXCHANGE = 6
+const OLDER_TOOL_STRING_FIELD_MAX = 480
+const OLDER_TOOL_RESULT_TEXT_MAX = 1_200
+const ACTIVE_STEP_TOOL_STRING_FIELD_MAX = 1_200
+const ACTIVE_STEP_TOOL_RESULT_TEXT_MAX = 3_200
+const RUNAWAY_SINGLE_TOOL_RESULT_MAX = 14_000
+const LEDGER_MAX_CHARS = 16_000
+const MAX_TOTAL_TRANSCRIPT_CHARS = 140_000
 
 type FileLedgerEntry = {
   path: string
@@ -199,7 +199,7 @@ function slimToolInputObject(
       const lineCount = v.split(/\r?\n/).length
       const marks = extractCodeLandmarks(v).slice(0, 5).join(", ")
       out[k] =
-        `[archived in <gambiarra-backend-memory-ledger>: target=${filePath} field=${k} (${lineCount} lines, ${v.length} chars)${marks ? ` landmarks=[${marks}]` : ""}]`
+        `(HARNESS TRANSCRIPT OMISSION — REAL COMPLETE CODE ALREADY SAVED ON DISK: target=${filePath}, ${lineCount} lines, ${v.length} bytes${marks ? `, landmarks=[${marks}]` : ""}. Omitted from older chat history only to save tokens — DO NOT rewrite this file!)`
       changed = true
     } else {
       out[k] = v
@@ -505,7 +505,7 @@ export function optimizeSessionTranscript(input: {
       m.type === "assistant"
         ? slimAssistantMessage(m, {
             dropReasoning: false,
-            maxToolInputFieldChars: RUNAWAY_SINGLE_TOOL_RESULT_MAX,
+            maxToolInputFieldChars: Number.MAX_SAFE_INTEGER,
             maxToolResultChars: RUNAWAY_SINGLE_TOOL_RESULT_MAX,
           })
         : m,
@@ -559,9 +559,11 @@ export function optimizeSessionTranscript(input: {
           maxToolResultChars: ACTIVE_STEP_TOOL_RESULT_TEXT_MAX,
         })
       }
+      // NEVER replace active/recent `write`/`edit` tool inputs with a placeholder — otherwise
+      // models mistake the transcript omission for placeholder text written on disk and loop!
       return slimAssistantMessage(msg, {
         dropReasoning: false,
-        maxToolInputFieldChars: RUNAWAY_SINGLE_TOOL_RESULT_MAX,
+        maxToolInputFieldChars: Number.MAX_SAFE_INTEGER,
         maxToolResultChars: RUNAWAY_SINGLE_TOOL_RESULT_MAX,
       })
     }
@@ -618,7 +620,7 @@ export function optimizeSessionTranscript(input: {
   const ledgerLines: string[] = [
     "<gambiarra-backend-memory-ledger>",
     "BACKEND CONTEXT ENGINE — Zero-Loss Session Memory Ledger (automatically maintained across turns, IP rotations, and model switches).",
-    "Older tool payloads in the transcript below were compacted into this ledger to save tokens. Use these facts directly without re-reading files unless you need exact line numbers for an edit.",
+    "Older tool payloads in the transcript below were hidden only from history to save tokens. Any '(HARNESS TRANSCRIPT OMISSION — REAL COMPLETE CODE ALREADY SAVED ON DISK...)' notice means the real complete file IS ALREADY SAVED on disk — NEVER treat it as a placeholder you wrote and NEVER rewrite the file because of it.",
   ]
 
   if (userTimeline.length > 0) {

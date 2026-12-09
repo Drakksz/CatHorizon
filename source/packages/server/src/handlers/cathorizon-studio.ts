@@ -2,6 +2,7 @@ import { CatHorizonScanner } from "@opencode/core/cathorizon-scanner"
 import { CatHorizonStudioCatalog } from "@opencode/core/cathorizon-studio-catalog"
 import { CatHorizonStudioMedia } from "@opencode/core/cathorizon-studio-media"
 import { CatHorizonStudioState } from "@opencode/core/cathorizon-studio-state"
+import { enhancePrompt } from "@opencode/core/cathorizon-prompt-enhancer"
 import { Effect } from "effect"
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"
 import { larpcodePreflight } from "./larpcode-reset"
@@ -24,6 +25,7 @@ export const CatHorizonStudioLayer = HttpRouter.use((router) =>
   Effect.gen(function* () {
     const routes = [
       "/_larpcode/studio/state",
+      "/_larpcode/studio/prompts/preview",
       "/_larpcode/studio/wallpaper",
       "/_larpcode/studio/scanner/scan",
       "/_larpcode/studio/media",
@@ -72,6 +74,21 @@ export const CatHorizonStudioLayer = HttpRouter.use((router) =>
           return jsonError(400, "studio_state_error", msg)
         }
         return HttpServerResponse.jsonUnsafe({ ok: true, state: saved.success })
+      }),
+    )
+
+    yield* router.add(
+      "POST",
+      "/_larpcode/studio/prompts/preview",
+      Effect.gen(function* () {
+        const request = yield* HttpServerRequest.HttpServerRequest
+        const body = yield* parseJsonBody(request)
+        if (typeof body?.text !== "string" || !body.text.trim() || body.text.length > 16000)
+          return jsonError(400, "invalid_text", "Informe um texto de até 16.000 caracteres.")
+        const mode = body.mode ?? CatHorizonStudioState.getState().promptEnhancer.mode
+        if (mode !== "auto" && mode !== "architect" && mode !== "surgical" && mode !== "ultra")
+          return jsonError(400, "invalid_mode", "Modo de aprimoramento desconhecido.")
+        return HttpServerResponse.jsonUnsafe({ ok: true, text: enhancePrompt(body.text, { enabled: true, mode }) })
       }),
     )
 

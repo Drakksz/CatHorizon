@@ -2560,6 +2560,8 @@ const cathorizonProviderPresets = [{
   id: `freegg`, name: `FreeGG`, baseURL: `http://127.0.0.1:8787/freegg/v1`
 }, {
   id: `agentrouter`, name: `AgentRouter`, baseURL: `http://127.0.0.1:8787/agentrouter/v1`
+}, {
+  id: `aihorde`, name: `AI Horde`, baseURL: `https://oai.aihorde.net/v1`, package: `@opencode/ai/providers/openai-compatible`
 }];
 const cathorizonProviderPresetsTemplate = g(`<div class="flex flex-col gap-2" data-cathorizon-provider-presets><span class="text-[12px] text-v2-text-text-muted">Preencher conexão:</span><div class="flex flex-wrap gap-2"></div><p class="text-[11px] text-v2-text-text-muted">Os atalhos só preenchem este formulário. A configuração muda ao salvar.</p></div>`);
 const cathorizonProviderNoticeTemplate = g(`<p class="text-[12px] text-v2-text-text-muted" data-cathorizon-provider-import-note>`);
@@ -2625,7 +2627,7 @@ var sa = e => {
       selectPreset = preset => {
         if (e.editing || O() || E()) return;
         a(preset.name), d(preset.id), p(!0), g(preset.baseURL), b(``);
-        C(`@opencode/ai/providers/openai/responses`), M(void 0), P(void 0);
+        C(preset.package ?? `@opencode/ai/providers/openai/responses`), M(void 0), P(void 0);
       },
       addModel = () => {
         const id = newModelID().trim();
@@ -2662,11 +2664,16 @@ var sa = e => {
               }),
               n = await t.json().catch(() => ({}));
             if (!t.ok || !n.ok) throw Error(n.error?.message ?? `HTTP ${t.status}`);
-            let i = (n.models ?? []).map(e => e.id);
+            const discovered = n.models ?? [];
+            let i = discovered.map(model => model.id);
             if (i.length === 0) {
               P(`Endpoint respondeu, mas não retornou modelos em /models.`);
               return;
             }
+            setModelDetails(current => ({
+              ...Object.fromEntries(discovered.map(({ id, ...details }) => [id, details])),
+              ...current
+            }));
             let a = w().split(/[\n,]+/).map(e => e.trim()).filter(Boolean),
               o = Array.from(new Set([...a, ...i]));
             T(o.join(`

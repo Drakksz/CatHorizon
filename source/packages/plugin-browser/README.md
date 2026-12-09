@@ -36,7 +36,7 @@ performance and memory, and recovery after failures. It lists every operation
 from `Browser.Operations`. Like the tools, it is hidden until a desktop browser
 attaches to the session.
 
-The plugin entrypoint only composes its two owners: `connection.ts` manages
+The plugin entrypoint composes its owners: `connection.ts` manages
 desktop attachments and pending RPC requests; `tools.ts` runs the tool workflow.
 Server-local file IO stays in `files.ts`. The public `rpc.ts` entrypoint remains
 pure and does not load any of these runtime modules.
@@ -124,8 +124,55 @@ File errors distinguish server-local upload paths from desktop capture files.
 Pending/failed downloads and unavailable response bodies are not empty files.
 Oversized output requires a smaller request or capture, not an identical retry.
 
-Per-URL and server-file permission checks belong to the final permission layer
-(#46530). This base plugin layer intentionally does not enforce those rules.
+Tool execution checks `ctx.permission.assert` with the canonical invocation's
+session, agent, message and tool-call IDs. Page actions inspect target metadata,
+authorize its resources, and compare the approved target again before execution.
+Uploads require `read` permission on canonical server paths and, when outside
+the workspace, `external_directory` permission. Denials are propagated without
+retrying through another transport. Whole-tool visibility remains separate from
+execution authorization.
+
+## CatHorizon Rust host
+
+`browser/main.ts` in `gui-plugins` requires the Electron main-process plugin host,
+`WebContentsView`, `webContents.debugger`, partitions and embeds. The existing
+Rust JSON window bridge does not implement those objects or MessagePort RPC.
+
+`external/` supplies an independent transport for the canonical browser tools.
+The Rust sidecar selects it through `OPENCODE_CLIENT=CatHorizon` on Windows.
+`CATHORIZON_BROWSER=external` selects it explicitly; `off` disables this adapter.
+An existing Electron attachment keeps its own implementation. This adapter opens
+a separate visible installed Edge/Chrome with a temporary dedicated profile,
+private CDP pipes, and no personal-profile import or remote debugging listener.
+`CATHORIZON_BROWSER_EXECUTABLE` can select the installed executable.
+
+Planning `target()` and metadata inspection never start a browser. `tabs.list`
+returns an empty inventory without launching one. Only an authorized `request()`
+can launch it. Every page operation carries the Effect cancellation signal through
+the session driver to CDP. A cancellation can stop waiting but cannot undo a click
+or submission already accepted by the page; inspect before repeating it.
+
+Preview, Lighthouse and browser downloads are unavailable in this adapter.
+The tool descriptions identify unsupported operations, which return an explicit
+error. Downloads are denied in Chromium. `files.list/get` still return retained
+screenshots and profiling captures. No Electron functionality is removed.
+Page navigation supports HTTP, HTTPS and `about:blank`, not local file URLs.
+
+Proxy selection honors the explicit browser/process proxy and saved Tor/WARP
+choice. An unavailable explicit proxy fails before launch with no direct retry.
+The browser uses the sidecar machine's network; it does not emulate the remote
+Electron pane's RPC tunnel. Tests use a deny-by-default loopback proxy and local
+fixtures only.
+
+Session movement, deletion, plugin disposal or browser disconnect release the
+owned session. Graceful shutdown uses CDP `Browser.close`. The Windows forced
+fallback targets only the spawned root PID and its descendants with
+`taskkill /PID <pid> /T /F`. It does not kill the root first or kill by process name.
+Node alone cannot guarantee reclamation after the root crashes and descendants
+are reparented. A host-owned Windows Job Object is required for that guarantee;
+the adapter does not claim it. Temporary profile removal errors remain visible.
+Upload storage is bounded and released on tab close. Server capture exports keep
+the existing host temporary-file lifetime described above.
 
 Disable through normal configuration:
 

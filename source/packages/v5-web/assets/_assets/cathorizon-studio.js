@@ -56,6 +56,7 @@
       glow: true,
     },
     hud: { enabled: false, showHomeCard: false },
+    promptEnhancer: { enabled: false, mode: "auto" },
     media: { enabled: true, source: "auto" },
   };
 
@@ -72,7 +73,8 @@
   ];
 
   const MASCOT_OPTIONS = [
-    { id: "cat", label: "CatHorizon Cat" },
+    { id: "cat", label: "Gato CatHorizon" },
+    { id: "dog", label: "Cachorro" },
     { id: "dragon", label: "Dragon" },
     { id: "whale", label: "Whale" },
     { id: "wizard", label: "Wizard" },
@@ -83,6 +85,7 @@
 
   const PET_PALS = {
     cat:    { "#": "#a78bfa", s: "#7c3aed", o: "#141413", a: "#f472b6", h: "#e9d5ff" },
+    dog: { "#": "#d6b28a", s: "#8d6145", o: "#141413", a: "#f472b6", h: "#f5e6cf" },
     dragon: { "#": "#cbd5e1", s: "#8fa1c0", o: "#1e1936", a: "#38bdf8", h: "#a855f7" },
     whale:  { "#": "#4e8cff", s: "#2f63d6", o: "#141413", a: "#bae6fd", h: "#38bdf8" },
     wizard: { "#": "#8a74cf", s: "#654ea8", o: "#141413", a: "#fde047", h: "#4c1d95" },
@@ -214,7 +217,7 @@
     const next = structuredClone(base);
     if (!patch || typeof patch !== "object") return next;
     if (typeof patch.theme === "string") next.theme = patch.theme;
-    for (const k of ["customTheme", "ascii", "wallpaper", "prism", "mascot", "hud", "media"]) {
+    for (const k of ["customTheme", "ascii", "wallpaper", "prism", "mascot", "hud", "media", "promptEnhancer"]) {
       if (patch[k] && typeof patch[k] === "object") Object.assign(next[k], patch[k]);
     }
     return next;
@@ -572,6 +575,9 @@
       g[0][2] = "s"; g[0][13] = "s";
       g[6][14] = "#"; g[5][15] = "#"; g[4][15] = "a";
       g[7][0] = "."; g[7][1] = "."; g[8][0] = "."; g[8][1] = ".";
+    } else if (kind === "dog") {
+      for (let y=1;y<=5;y++) { g[y][1]="s"; g[y][2]="s"; g[y][13]="s"; g[y][14]="s"; }
+      g[6][7]="o"; g[6][8]="o"; g[7][7]="a"; g[5][15]="#";
     } else if (kind === "dragon") {
       g[0][3] = "h"; g[1][3] = "h"; g[0][12] = "h"; g[1][12] = "h";
       g[6][5] = "a"; g[6][6] = "a"; g[6][9] = "a"; g[6][10] = "a";
@@ -661,6 +667,7 @@
       mascotDock.style.display = "none";
       return;
     }
+    if (!state.mascot.duo && ["cat", "dog"].includes(state.mascot.primary) && comp.closest("[data-cathorizon-pet-host]")?.querySelector(".gb-dog-pet-stage")) { mascotDock.style.display = "none"; return; }
     const r = comp.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0 || r.bottom < 0 || r.top > window.innerHeight) {
       mascotDock.style.display = "none";
@@ -693,7 +700,7 @@
       clearMascotDock();
       mascotDock.dataset.sig = sig;
       desired.forEach((kind, idx) => {
-        const cv = el("canvas");
+        const cv = el("canvas", { "data-cathorizon-pet": kind });
         const wrap = el("div", {
           className: "ch-pr-pet",
           dataset: { glow: state.mascot.glow ? "1" : "0" },
@@ -967,6 +974,7 @@
     syncAsciiBackground();
     syncComposerRim();
     syncMascots();
+    window.dispatchEvent(new CustomEvent("cathorizon:pet-changed"));
     renderHudPill();
     syncHomeUsageCard();
     mediaTrigger.style.display = state.media.enabled ? "inline-flex" : "none";
@@ -1608,39 +1616,39 @@
       ),
       el("div", { className: "ch-st-row" },
         el("label", { className: "ch-st-toggle" },
-          el("input", { type: "checkbox", checked: state.mascot.enabled, onChange: async (e) => { await patchStudioState({ mascot: { enabled: e.target.checked } }); renderAppearanceTab(); } }),
+          el("input", { type: "checkbox", "aria-label": "Ativar pet", "data-cathorizon-pet-control": "enabled", checked: state.mascot.enabled, onChange: async (e) => { await patchStudioState({ mascot: { enabled: e.target.checked } }); renderAppearanceTab(); } }),
           "Ativar mascote pixel-art no composer",
         ),
         el("label", { className: "ch-st-toggle" },
-          el("input", { type: "checkbox", checked: state.mascot.duo, onChange: async (e) => { await patchStudioState({ mascot: { duo: e.target.checked, secondary: e.target.checked && !state.mascot.secondary ? "dragon" : state.mascot.secondary } }); renderAppearanceTab(); } }),
+          el("input", { type: "checkbox", "aria-label": "Dupla de pets", "data-cathorizon-pet-control": "duo", checked: state.mascot.duo, onChange: async (e) => { await patchStudioState({ mascot: { duo: e.target.checked, secondary: e.target.checked && !state.mascot.secondary ? "dragon" : state.mascot.secondary } }); renderAppearanceTab(); } }),
           "Modo dupla",
         ),
         el("label", { className: "ch-st-toggle" },
-          el("input", { type: "checkbox", checked: state.mascot.glow, onChange: (e) => patchStudioState({ mascot: { glow: e.target.checked } }) }),
+          el("input", { type: "checkbox", "aria-label": "Aura do pet", "data-cathorizon-pet-control": "glow", checked: state.mascot.glow, onChange: (e) => patchStudioState({ mascot: { glow: e.target.checked } }) }),
           "Aura suave",
         ),
       ),
       el("div", { className: "ch-st-row" },
         el("label", { className: "ch-st-field" }, "Principal",
-          el("select", { className: "ch-st-select", onChange: (e) => patchStudioState({ mascot: { primary: e.target.value } }) },
+          el("select", { className: "ch-st-select", "aria-label": "Pet principal", "data-cathorizon-pet-control": "primary", onChange: (e) => patchStudioState({ mascot: { primary: e.target.value } }) },
             MASCOT_OPTIONS.map((m) => el("option", { value: m.id, selected: state.mascot.primary === m.id }, m.label)),
           ),
         ),
         el("label", { className: "ch-st-field" }, "Secundário",
-          el("select", { className: "ch-st-select", disabled: !state.mascot.duo, onChange: (e) => patchStudioState({ mascot: { secondary: e.target.value } }) },
+          el("select", { className: "ch-st-select", "aria-label": "Pet secundário", "data-cathorizon-pet-control": "secondary", disabled: !state.mascot.duo, onChange: (e) => patchStudioState({ mascot: { secondary: e.target.value } }) },
             el("option", { value: "", selected: !state.mascot.secondary }, "Nenhum"),
             MASCOT_OPTIONS.map((m) => el("option", { value: m.id, selected: state.mascot.secondary === m.id }, m.label)),
           ),
         ),
         el("label", { className: "ch-st-field" }, "Posição",
-          el("select", { className: "ch-st-select", onChange: (e) => patchStudioState({ mascot: { position: e.target.value } }) },
+          el("select", { className: "ch-st-select", "aria-label": "Posição do pet", "data-cathorizon-pet-control": "position", onChange: (e) => patchStudioState({ mascot: { position: e.target.value } }) },
             [["right", "Direita"], ["center", "Centro"], ["left", "Esquerda"]].map(([v, l]) =>
               el("option", { value: v, selected: state.mascot.position === v }, l),
             ),
           ),
         ),
         el("label", { className: "ch-st-field" }, `Escala: ${state.mascot.scale}x`,
-          el("input", { type: "range", min: "0.7", max: "1.5", step: "0.1", value: String(state.mascot.scale), onChange: (e) => { patchStudioState({ mascot: { scale: Number(e.target.value) } }); renderAppearanceTab(); } }),
+          el("input", { type: "range", "aria-label": "Escala do pet", "data-cathorizon-pet-control": "scale", min: "0.7", max: "1.5", step: "0.1", value: String(state.mascot.scale), onChange: (e) => { patchStudioState({ mascot: { scale: Number(e.target.value) } }); renderAppearanceTab(); } }),
         ),
       ),
     ));
@@ -2363,6 +2371,64 @@
   }
 
   // ===================== TAB 6: SISTEMA, GATEWAY & UPDATES =====================
+  function promptEnhancerCard() {
+    const choice = state.promptEnhancer;
+    const message = el("span", { className: "ch-st-muted", role: "status" });
+    const enabled = el("input", { type: "checkbox", checked: choice.enabled, onChange: save });
+    const mode = el("select", { className: "ch-st-select", "aria-label": "Modo de aprimoramento", onChange: save },
+      ...[["auto", "Automático"], ["architect", "Arquitetura"], ["surgical", "Depuração"], ["ultra", "Detalhado"]]
+        .map(([value, label]) => el("option", { value, selected: value === choice.mode }, label)));
+    const sample = el("textarea", { className: "ch-st-textarea", rows: 2, maxlength: 16000, "aria-label": "Texto para prévia", placeholder: "Digite um pedido para ver como será enviado." });
+    const result = el("pre", { className: "ch-st-pre", "aria-live": "polite", hidden: true, style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } });
+    const preview = el("button", { type: "button", className: "ch-st-btn", onClick: showPreview }, "Ver prévia");
+
+    async function save() {
+      const preference = { enabled: enabled.checked, mode: mode.value };
+      enabled.disabled = mode.disabled = true;
+      try {
+        const reply = await apiJson("/_larpcode/studio/state", { method: "POST", body: JSON.stringify({ promptEnhancer: preference }) });
+        if (!reply.ok || !reply.data?.state?.promptEnhancer) throw new Error("Não foi possível salvar.");
+        state.promptEnhancer = reply.data.state.promptEnhancer;
+        applyVisualState();
+        message.textContent = "Preferência salva.";
+      } catch {
+        enabled.checked = state.promptEnhancer.enabled;
+        mode.value = state.promptEnhancer.mode;
+        message.textContent = "Não foi possível salvar a preferência.";
+      } finally {
+        enabled.disabled = mode.disabled = false;
+      }
+    }
+
+    async function showPreview() {
+      if (!sample.value.trim()) { sample.focus(); return; }
+      const text = sample.value;
+      const selected = mode.value;
+      preview.disabled = true;
+      result.hidden = true;
+      try {
+        const reply = await apiJson("/_larpcode/studio/prompts/preview", { method: "POST", body: JSON.stringify({ text, mode: selected }) });
+        if (!reply.ok || typeof reply.data?.text !== "string") throw new Error("Prévia indisponível.");
+        if (sample.value === text && mode.value === selected) {
+          result.textContent = reply.data.text;
+          result.hidden = false;
+        }
+      } catch {
+        message.textContent = "Não foi possível carregar a prévia.";
+      } finally {
+        preview.disabled = false;
+      }
+    }
+    sample.addEventListener("input", () => { result.hidden = true; });
+    mode.addEventListener("change", () => { result.hidden = true; });
+    return el("section", { className: "ch-st-card" },
+      el("h3", { className: "ch-st-card-title" }, "Aprimoramento de prompts"),
+      el("div", { className: "ch-st-row" },
+        el("label", { className: "ch-st-toggle" }, enabled, "Aprimorar ao enviar"), mode, message),
+      el("p", { className: "ch-st-muted" }, "Ajusta pedidos de texto no próprio CatHorizon. Use #raw em uma mensagem para enviar o original."),
+      sample, preview, result);
+  }
+
   function renderSystemTab() {
     modalBody.replaceChildren();
     const gwBox = el("div", null, el("span", { className: "ch-st-muted" }, "Carregando status do Gateway…"));
@@ -2457,17 +2523,17 @@
       }
       const u = res.data;
       const stMsg = el("div", { className: "ch-st-status-line" });
-      const downloadedPath = u.downloadedPath || u.installerPath || "";
-      const downloadedSha = u.downloadedSha256 || u.sha256 || "";
+      const downloadedPath = u.stagedPath || u.downloadedPath || u.installerPath || "";
+      const updateAvailable = u.available ?? u.updateAvailable;
       setChildren(
         updBox,
         el("div", { className: "ch-st-row" },
-          el("span", { className: "ch-st-badge", dataset: { tone: u.updateAvailable ? "warn" : "ok" } }, u.updateAvailable ? `Nova versão: ${u.latestVersion || u.latest}` : `Atualizado (${u.currentVersion || "0.2.0"})`),
+          el("span", { className: "ch-st-badge", dataset: { tone: updateAvailable ? "warn" : "ok" } }, updateAvailable ? `Nova versão: ${u.latestVersion || u.latest}` : `Atualizado (${u.currentVersion || "0.2.0"})`),
           u.repo ? el("span", { className: "ch-st-muted" }, String(u.repo)) : null,
         ),
         el("div", { className: "ch-st-row", style: { marginTop: "8px" } },
           el("button", { type: "button", className: "ch-st-btn", onClick: () => loadUpdates(true) }, "Verificar Atualizações"),
-          u.updateAvailable
+          updateAvailable
             ? el("button", {
                 type: "button",
                 className: "ch-st-btn ch-st-btn-primary",
@@ -2487,7 +2553,7 @@
                 onClick: async () => {
                   if (window.__CATHORIZON_NATIVE__ && typeof window.__CATHORIZON_NATIVE__.launchVerifiedInstaller === "function") {
                     try {
-                      await window.__CATHORIZON_NATIVE__.launchVerifiedInstaller({ path: downloadedPath, sha256: downloadedSha });
+                      await window.__CATHORIZON_NATIVE__.launchVerifiedInstaller(u.latestVersion || u.verified?.version);
                       stMsg.textContent = "Instalador verificado iniciado.";
                     } catch (err) {
                       stMsg.textContent = String(err);
@@ -2512,6 +2578,7 @@
         ),
         gwBox,
       ),
+      promptEnhancerCard(),
       el("div", { className: "ch-st-card" },
         el("div", { className: "ch-st-card-head" },
           el("h3", { className: "ch-st-card-title" }, "Diagnóstico Unificado & Reparos Seguros"),

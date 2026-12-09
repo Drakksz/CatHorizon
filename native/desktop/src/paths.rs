@@ -98,3 +98,9 @@ pub fn local_existing_path(value: &str) -> Result<PathBuf> {
     anyhow::ensure!(path.exists(), "Path does not exist");
     Ok(path)
 }
+
+pub fn local_existing_directory(value: &str) -> Result<PathBuf> {
+    let path = local_existing_path(value)?;
+    anyhow::ensure!(path.is_dir(), "O caminho indicado precisa ser uma pasta.");
+    Ok(path)
+}

@@ -11,9 +11,17 @@ import { larpcodePreflight } from "./larpcode-reset"
 
 function payload(model?: LarpcodeAbliterated.ModelRef) {
   const report = inspect()
+  const rawSettings = LarpcodeSettings.resolved()
+  const accountSessionToken = (rawSettings as { accountSessionToken?: string }).accountSessionToken
   return {
     ok: true,
-    settings: LarpcodeSettings.resolved(),
+    settings: {
+      ...rawSettings,
+      accountSessionToken: "",
+      marketplaceApiKey: "",
+      hasAccountSession: Boolean(accountSessionToken),
+      hasMarketplaceKey: Boolean(rawSettings.marketplaceApiKey),
+    },
     sources: LarpcodeSettings.sources(),
     settingsPath: LarpcodeSettings.filePath(),
     autoJb: {

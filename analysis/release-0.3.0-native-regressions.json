@@ -1,0 +1,37 @@
+{
+  "scope": "Existing bridge and offline network regression suites; no installer or WARP connection executed",
+  "commands": [
+    "node --test tests/bridge.cjs",
+    "powershell -NoProfile -File tools/test_installer_network.ps1"
+  ],
+  "bridge": {
+    "tests": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "network": {
+    "tests": 61,
+    "passed": 61,
+    "failed": 0,
+    "source_unchanged": true,
+    "live_warp_connected": false
+  },
+  "inputs": [
+    {
+      "path": "native/desktop/src/ipc.rs",
+      "sha256": "4fb3a2664a2b84f67ccdbf503def32948db23e79418a38cfc3b200ca46ff3fb5"
+    },
+    {
+      "path": "native/desktop/tests/bridge.cjs",
+      "sha256": "3bc7bc50966396a942c04b7f17b3b6250af51245bc17e6cf4af2cc2a35ed7ae0"
+    },
+    {
+      "path": "native/installer/src/windows/network.ps1",
+      "sha256": "8e02a2c97c08efaf788d3f43e108a6df85a3870c95cd218cafcebd5dd071a93a"
+    },
+    {
+      "path": "tools/test_installer_network.ps1",
+      "sha256": "ab2f192621bbcd5e324ababa73d9a7171b216310b92bec5274ca692ed575a95c"
+    }
+  ]
+}

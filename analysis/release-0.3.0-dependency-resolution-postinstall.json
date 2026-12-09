@@ -1,0 +1,102 @@
+{
+  "success": true,
+  "scope": "Read-only resolver/package metadata checks; no application or dependency module executed",
+  "runtime": {
+    "node": "v26.13.1",
+    "bun": null
+  },
+  "lockSha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+  "expectedProvider": "3.0.19",
+  "lockedProvider": "3.0.19",
+  "expectedEffect": "4.1.0",
+  "effectSharedIdentity": true,
+  "providerSharedIdentity": true,
+  "resolutions": [
+    {
+      "owner": "ai",
+      "specifier": "effect",
+      "entry": "${PROJECT_ROOT}\\source\\node_modules\\.bun\\effect@4.1.0\\node_modules\\effect\\dist\\index.js",
+      "packagePath": "${PROJECT_ROOT}\\source\\node_modules\\.bun\\effect@4.1.0\\node_modules\\effect\\package.json",
+      "version": "4.1.0",
+      "entrySha256": "656bed08750f75b3a36dcf47b4d25e23ebf4c4a5b250e7ca472e2ae4b1bc3c76",
+      "expectedVersion": "4.1.0",
+      "passed": true
+    },
+    {
+      "owner": "core",
+      "specifier": "effect",
+      "entry": "${PROJECT_ROOT}\\source\\node_modules\\.bun\\effect@4.1.0\\node_modules\\effect\\dist\\index.js",
+      "packagePath": "${PROJECT_ROOT}\\source\\node_modules\\.bun\\effect@4.1.0\\node_modules\\effect\\package.json",
+      "version": "4.1.0",
+      "entrySha256": "656bed08750f75b3a36dcf47b4d25e23ebf4c4a5b250e7ca472e2ae4b1bc3c76",
+      "expectedVersion": "4.1.0",
+      "passed": true
+    },
+    {
+      "owner": "cli",
+      "specifier": "effect",
+      "entry": "${PROJECT_ROOT}\\source\\node_modules\\.bun\\effect@4.1.0\\node_modules\\effect\\dist\\index.js",
+      "packagePath": "${PROJECT_ROOT}\\source\\node_modules\\.bun\\effect@4.1.0\\node_modules\\effect\\package.json",
+      "version": "4.1.0",
+      "entrySha256": "656bed08750f75b3a36dcf47b4d25e23ebf4c4a5b250e7ca472e2ae4b1bc3c76",
+      "expectedVersion": "4.1.0",
+      "passed": true
+    },
+    {
+      "owner": "plugin",
+      "specifier": "effect",
+      "entry": "${PROJECT_ROOT}\\source\\node_modules\\.bun\\effect@4.1.0\\node_modules\\effect\\dist\\index.js",
+      "packagePath": "${PROJECT_ROOT}\\source\\node_modules\\.bun\\effect@4.1.0\\node_modules\\effect\\package.json",
+      "version": "4.1.0",
+      "entrySha256": "656bed08750f75b3a36dcf47b4d25e23ebf4c4a5b250e7ca472e2ae4b1bc3c76",
+      "expectedVersion": "4.1.0",
+      "passed": true
+    },
+    {
+      "owner": "core",
+      "specifier": "@ai-sdk/provider",
+      "entry": "${PROJECT_ROOT}\\source\\node_modules\\.bun\\@ai-sdk+provider@3.0.19\\node_modules\\@ai-sdk\\provider\\dist\\index.js",
+      "packagePath": "${PROJECT_ROOT}\\source\\node_modules\\.bun\\@ai-sdk+provider@3.0.19\\node_modules\\@ai-sdk\\provider\\package.json",
+      "version": "3.0.19",
+      "entrySha256": "0a8a33f7105d8c9d145188e744c4d372c5b3a942aa31c0e506aad55e5c00c8e3",
+      "expectedVersion": "3.0.19",
+      "passed": true
+    },
+    {
+      "owner": "plugin",
+      "specifier": "@ai-sdk/provider",
+      "entry": "${PROJECT_ROOT}\\source\\node_modules\\.bun\\@ai-sdk+provider@3.0.19\\node_modules\\@ai-sdk\\provider\\dist\\index.js",
+      "packagePath": "${PROJECT_ROOT}\\source\\node_modules\\.bun\\@ai-sdk+provider@3.0.19\\node_modules\\@ai-sdk\\provider\\package.json",
+      "version": "3.0.19",
+      "entrySha256": "0a8a33f7105d8c9d145188e744c4d372c5b3a942aa31c0e506aad55e5c00c8e3",
+      "expectedVersion": "3.0.19",
+      "passed": true
+    },
+    {
+      "owner": "core",
+      "specifier": "@opencode/plugin/effect",
+      "entry": "${PROJECT_ROOT}\\source\\packages\\plugin\\src\\effect\\index.ts",
+      "packagePath": "${PROJECT_ROOT}\\source\\packages\\plugin\\package.json",
+      "version": "2.3.0",
+      "entrySha256": "dcdea22c9b71fa094ffcd4655c32353937d9cf8cb38678eb99722aafc0759621",
+      "expectedVersion": "2.3.0",
+      "passed": true,
+      "workspaceIdentity": true
+    },
+    {
+      "owner": "cli",
+      "specifier": "@opencode/plugin/effect",
+      "entry": "${PROJECT_ROOT}\\source\\packages\\plugin\\src\\effect\\index.ts",
+      "packagePath": "${PROJECT_ROOT}\\source\\packages\\plugin\\package.json",
+      "version": "2.3.0",
+      "entrySha256": "dcdea22c9b71fa094ffcd4655c32353937d9cf8cb38678eb99722aafc0759621",
+      "expectedVersion": "2.3.0",
+      "passed": true,
+      "workspaceIdentity": true
+    }
+  ],
+  "failures": [],
+  "dependenciesInstalled": false,
+  "productStarted": false,
+  "networkAccessed": false
+}

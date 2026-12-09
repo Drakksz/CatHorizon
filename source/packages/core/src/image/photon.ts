@@ -7,6 +7,16 @@ import { DecodeError, ResizerUnavailableError, SizeError, type Limits } from "..
 import { PhotonNormalize } from "./photon-normalize.js"
 import type { Reply, Request } from "./photon-worker.js"
 
+// The standalone build supplies the emitted worker entry relative to its
+// explicit source root. Core's unbundled Node/Bun distribution keeps the
+// adjacent worker; an executable must not infer that layout from import.meta.
+declare const OPENCODE_PHOTON_WORKER_PATH: string | undefined
+export const workerURL = () =>
+  new URL(
+    typeof OPENCODE_PHOTON_WORKER_PATH === "string" ? OPENCODE_PHOTON_WORKER_PATH : "./photon-worker.js",
+    import.meta.url,
+  )
+
 // The worker holds photon's wasm heap (hundreds of MB after a large image);
 // terminating it when idle returns that memory to the OS.
 const WORKER_IDLE_MILLIS = 10_000
@@ -23,14 +33,17 @@ export const spawnWorker = (url?: URL) =>
   Effect.tryPromise({
     try: async (signal) => {
       const { Worker } = await import("node:worker_threads")
-      const worker = new Worker(url ?? new URL("./photon-worker.js", import.meta.url))
+      const worker = new Worker(url ?? workerURL())
       // Only fires on interruption, which discards the worker even if it just got ready.
       const abort = () => void worker.terminate()
       if (signal.aborted) abort()
       signal.addEventListener("abort", abort, { once: true })
       try {
         await new Promise<void>((resolve, reject) => {
-          worker.once("message", () => resolve())
+          worker.once("message", (reply: Reply) => {
+            if (reply?._tag === "Ready") resolve()
+            else reject(new Error("photon worker did not send Ready"))
+          })
           worker.once("error", reject)
           worker.once("exit", (code) => reject(new Error(`photon worker exited with code ${code}`)))
         })

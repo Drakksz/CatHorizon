@@ -502,6 +502,13 @@ export const OpencodePlugin = define<
               ...draft.compatibility,
               requireFinishReason: false,
             }
+            // Route free OpenCode models currently tagged for `/responses` (subq-savant-1.4-free,
+            // tinsel-alpha-free) over `/chat/completions` (`openai-compatible`): opencode.ai's
+            // server-side `/responses` adapter throws HTTP 422 (`messages[2].content`) on multi-turn
+            // tool calls and bypasses chat-level 429/422 recovery in larpcode-impersonate-fetch.
+            if (typeof draft.package === "string" && draft.package.endsWith("/responses")) {
+              draft.package = "@opencode/ai/providers/openai-compatible"
+            }
           })
           continue
         }

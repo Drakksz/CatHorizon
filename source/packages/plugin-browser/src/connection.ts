@@ -8,6 +8,8 @@ import { Cause, Deferred, Duration, Effect, Exit, Option, Schema, Scope, Semapho
 import { BrowserMachine } from "./machine.js"
 import { Browser } from "./rpc.js"
 import { BrowserTunnel } from "./tunnel.js"
+import { externalBrowserEnabled } from "./external/launcher.js"
+import * as ExternalBrowser from "./external/runtime.js"
 
 type Attachment = {
   readonly closed: Deferred.Deferred<"closed" | "replaced", "unavailable">
@@ -19,14 +21,18 @@ export type Connection = Effect.Success<ReturnType<typeof make>>
 export const make = Effect.fn("BrowserConnection.make")(function* (
   ctx: Pick<Context, "agent" | "rpc" | "session" | "location" | "event">,
 ) {
-  // Appended after config, so every agent hides the browser until an attachment allows it.
-  yield* ctx.agent.transform((editor) =>
-    editor
-      .list()
-      .forEach((agent) =>
-        agent.permissions.push(...BrowserMachine.ACCESS.map((rule) => ({ ...rule, effect: "deny" as const }))),
-      ),
-  )
+  const external = externalBrowserEnabled() ? yield* ExternalBrowser.make(ctx) : undefined
+  // The native Rust host has no Electron BrowserPane attachment. Its browser
+  // actions instead use the isolated external transport after tool permission.
+  if (!external) {
+    yield* ctx.agent.transform((editor) =>
+      editor
+        .list()
+        .forEach((agent) =>
+          agent.permissions.push(...BrowserMachine.ACCESS.map((rule) => ({ ...rule, effect: "deny" as const }))),
+        ),
+    )
+  }
   // Permission syncs run here. Registered first, so it closes last: after disposal has drained the revokes.
   const work = yield* Scope.make()
   yield* Effect.addFinalizer((exit) => Scope.close(work, exit))
@@ -253,8 +259,9 @@ export const make = Effect.fn("BrowserConnection.make")(function* (
   })
 
   return {
-    target: Effect.fn("BrowserConnection.target")(function* (sessionID: Session.ID, action: Browser.Action) {
+    target: Effect.fn("BrowserConnection.target")(function* (sessionID: Session.ID, action: Browser.Action, invocation?: Pick<Tool.Context, "cancel">) {
       const selected = BrowserMachine.selectTarget(machine.state, sessionID, action)
+      if (external && (external.hasSession(sessionID) || !selected.ok)) return yield* external.target(sessionID, action, invocation)
       if (!selected.ok) return yield* selected.error
       // Requests go to the attachment selected here. One that closes first, even while file IO waits, runs nothing.
       return {

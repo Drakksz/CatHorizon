@@ -1,0 +1,31 @@
+{
+  "scope": "Operator configuration file fingerprints only; no values retained",
+  "success": true,
+  "checks": [
+    {
+      "path": "${USER_HOME}\\.config\\opencode\\opencode.jsonc",
+      "exists_before": true,
+      "exists_after": true,
+      "unchanged": true
+    },
+    {
+      "path": "${USER_HOME}\\AppData\\Local\\CatHorizon\\integrations.json",
+      "exists_before": true,
+      "exists_after": true,
+      "unchanged": true
+    },
+    {
+      "path": "${USER_HOME}\\AppData\\Local\\CatHorizon\\data\\opencode\\larpcode-settings.json",
+      "exists_before": true,
+      "exists_after": true,
+      "unchanged": true
+    },
+    {
+      "path": "${USER_HOME}\\AppData\\Local\\CatHorizon\\config\\opencode\\opencode.json",
+      "exists_before": false,
+      "exists_after": false,
+      "unchanged": true
+    }
+  ],
+  "baseline_sha256": "886b98b258d7c680b66e19f2bf817477b743f90e57fbc743850951381d6e23f0"
+}

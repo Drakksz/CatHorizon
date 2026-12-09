@@ -12,7 +12,7 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import stat
 import subprocess
@@ -23,19 +23,26 @@ import zipfile
 
 ROOT = Path(__file__).absolute().parents[1]
 BLOCK_SIZE = 1024 * 1024
-EXCLUDED_DIRECTORIES = {".git", "node_modules", "target", "dist", "out", "__pycache__", ".cache", ".cathorizon-build"}
+EXCLUDED_DIRECTORIES = {".git", "node_modules", "target", "dist", "out", "__pycache__", ".cache", ".cathorizon-build", ".current-build"}
 REPARSE_POINT = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
 
 
-def public_report_content(name: str, content: bytes) -> bytes:
+def public_report_content(name: str, content: bytes, *, root: Path | None = None) -> bytes:
     """Preserva os relatórios locais e anonimiza seus caminhos nos dois exportadores."""
     if not name.startswith("analysis/") or Path(name).suffix.lower() not in {".json", ".md"}:
         return content
     text = content.decode("utf-8-sig")
-    for base, label in ((ROOT, "${PROJECT_ROOT}"), (Path.home(), "${USER_HOME}")):
+    for base, label in ((ROOT if root is None else root, "${PROJECT_ROOT}"), (Path.home(), "${USER_HOME}")):
         components = re.split(r"[\\/]+", str(base))
         pattern = r"[\\/]+".join(re.escape(component) for component in components)
         text = re.sub(pattern + r"(?=$|[\\/\s\"'])", lambda _: label, text, flags=re.IGNORECASE)
+    # Historical failure messages can name a different build user's profile.
+    # Keep the diagnostic suffix while removing that profile's identifier.
+    text = re.sub(r"(?i)\b[A-Z]:[\\/]+Users[\\/]+[^\\/\r\n\"']+(?=[\\/])",
+                  "${REFERENCE_USER_HOME}", text)
+    # HOMEPATH in isolated native reports omits the drive letter.
+    text = re.sub(r"(?i)(?<![A-Za-z0-9_])[\\/]+Users[\\/]+[^\\/\r\n\"']+(?=[\\/])",
+                  "${REFERENCE_USER_HOME}", text)
     if Path(name).suffix.lower() == ".json":
         json.loads(text)
     return content if text == content.decode("utf-8-sig") else text.encode("utf-8")
@@ -99,6 +106,71 @@ def git(*arguments: str) -> bytes:
     ).stdout
 
 
+def delivery_path_parts(name: str) -> tuple[str, ...]:
+    """Validate a canonical public tool/report path without filesystem traversal."""
+    if (not isinstance(name, str) or not name or "\\" in name
+            or not name.startswith(("analysis/", "tools/"))
+            or any(part in {"", ".", ".."} or ":" in part or any(ord(char) < 32 for char in part)
+                   for part in name.split("/"))):
+        raise ValueError(f"Unsafe deliveryInputs path: {name!r}.")
+    parts = PurePosixPath(name).parts
+    if (any(part.casefold() in EXCLUDED_DIRECTORIES for part in parts)
+            or any(re.search(r"(?:^|[-_])(backup|backups|before|preimage|preimages)(?:$|[-_])", part, re.IGNORECASE)
+                   for part in parts[:-1])):
+        raise ValueError(f"Private backup or build path refused in deliveryInputs: {name}.")
+    if parts[0] == "analysis" and PurePosixPath(name).suffix.lower() not in {".json", ".md"}:
+        raise ValueError(f"Expected a bounded report in deliveryInputs: {name}.")
+    return parts
+
+
+def explicit_delivery_files() -> list[tuple[str, Path]]:
+    """Select only analysis/tools files named by integration.deliveryInputs."""
+    manifest = ROOT / "source/packages/v5-recovery/integration.json"
+    checked_file(manifest)
+    document = json.loads(manifest.read_text(encoding="utf-8-sig"))
+    rows = document.get("deliveryInputs")
+    if not isinstance(rows, list) or not rows:
+        version = document.get("version", "")
+        version_file = ROOT / "source/VERSION"
+        product_version = version_file.read_text(encoding="utf-8-sig").strip() if version_file.is_file() else version
+        if re.fullmatch(r"0\.[12]\.\d+", version) and product_version == version:
+            # Historical 0.1/0.2 exports retain their original top-level reports.
+            reports = ROOT / "analysis"
+            if not reports.exists():
+                return []
+            checked_directory(reports)
+            selected = []
+            for path in reports.iterdir():
+                if path.suffix.lower() in {".json", ".md"}:
+                    checked_file(path)
+                    selected.append((path.relative_to(ROOT).as_posix(), path))
+            return sorted(selected)
+        raise ValueError("integration.json lacks deliveryInputs.")
+    selected: dict[str, Path] = {}
+    folded: set[str] = set()
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("path"), str):
+            raise ValueError("Invalid deliveryInputs entry.")
+        name = row["path"]
+        parts = delivery_path_parts(name)
+        if name.casefold() in folded:
+            raise ValueError(f"Duplicate deliveryInputs path: {name}.")
+        folded.add(name.casefold())
+        path = ROOT.joinpath(*parts)
+        checked_file(path)
+        raw = path.read_bytes()
+        exported = public_report_content(name, raw, root=ROOT)
+        public_match = (hashlib.sha256(raw).hexdigest() == row.get("sha256") and len(raw) == row.get("bytes"))
+        local_match = (hashlib.sha256(raw).hexdigest() == row.get("localSha256", row.get("sha256"))
+                       and len(raw) == row.get("localBytes", row.get("bytes")))
+        if not (local_match or public_match):
+            raise ValueError(f"Delivery input changed after provenance synchronization: {name}.")
+        if hashlib.sha256(exported).hexdigest() != row.get("sha256") or len(exported) != row.get("bytes"):
+            raise ValueError(f"Public delivery input differs from its declared bytes: {name}.")
+        selected[name] = path
+    return sorted(selected.items())
+
+
 def source_files() -> list[tuple[str, Path]]:
     selected: dict[str, Path] = {}
     checked_directory(ROOT / "source")
@@ -153,14 +225,29 @@ def source_files() -> list[tuple[str, Path]]:
         if document.exists():
             checked_file(document)
             selected[name] = document
+    # Reports are opt-in. Never walk analysis/ recursively: backups, preimages,
+    # private fixtures and nested evidence enter only when deliveryInputs names
+    # their exact regular-file path.
+    for name, path in explicit_delivery_files():
+        selected[name] = path
+    # Root reports retain the established export behavior. Nested directories
+    # still enter only through their explicit deliveryInputs paths.
     reports = ROOT / "analysis"
     if reports.exists():
         checked_directory(reports)
         for path in reports.iterdir():
-            if path.suffix.casefold() not in {".md", ".json"}:
-                continue
-            checked_file(path)
-            selected[path.relative_to(ROOT).as_posix()] = path
+            if path.suffix.lower() in {".json", ".md"}:
+                checked_file(path)
+                selected[path.relative_to(ROOT).as_posix()] = path
+    integration = ROOT / "source/packages/v5-recovery/integration.json"
+    metadata = json.loads(integration.read_bytes())
+    if metadata.get("sourceArchive", {}).get("compiledInputManifest"):
+        name = metadata["sourceArchive"]["compiledInputManifest"]
+        if name != "analysis/release-0.3.0-engine-inputs.json":
+            raise ValueError("Unexpected generated engine input manifest path.")
+        path = ROOT / name
+        checked_file(path)
+        selected[name] = path
     folded: set[str] = set()
     for name in selected:
         if name.casefold() in folded:
@@ -193,7 +280,7 @@ def archive(output: Path) -> dict:
                     if name.startswith("analysis/"):
                         original = incoming.read()
                         count = len(original)
-                        exported = public_report_content(name, original)
+                        exported = public_report_content(name, original, root=ROOT)
                         outgoing.write(exported)
                         digest.update(exported)
                         exported_size = len(exported)

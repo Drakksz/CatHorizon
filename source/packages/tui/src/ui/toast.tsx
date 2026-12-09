@@ -1,222 +1,277 @@
-import { createContext, createSignal, onCleanup, useContext, type ParentProps, Show } from "solid-js"
-import { createStore } from "solid-js/store"
-import { useTheme } from "../context/theme"
-import { useRenderer, useTerminalDimensions } from "@opentui/solid"
-import { SplitBorder } from "./border"
-import { TextAttributes } from "@opentui/core"
-import { errorMessage } from "../util/error"
-export type ToastOptions = {
-  title?: string
-  message: string
-  variant: "info" | "success" | "warning" | "error"
-  duration: number
-  action?: {
-    label: string
-    run: () => void
-  }
+import { createTextNode as _$createTextNode } from "@opentui/solid";
+import { createComponent as _$createComponent } from "@opentui/solid";
+import { insertNode as _$insertNode } from "@opentui/solid";
+import { effect as _$effect } from "@opentui/solid";
+import { insert as _$insert } from "@opentui/solid";
+import { memo as _$memo } from "@opentui/solid";
+import { setProp as _$setProp } from "@opentui/solid";
+import { createElement as _$createElement } from "@opentui/solid";
+import { createContext, createSignal, onCleanup, useContext, Show } from "solid-js";
+import { createStore } from "solid-js/store";
+import { useTheme } from "../context/theme";
+import { useRenderer, useTerminalDimensions } from "@opentui/solid";
+import { SplitBorder } from "./border";
+import { TextAttributes } from "@opentui/core";
+import { errorMessage } from "../util/error";
+function ToastSurface(props) {
+  const theme = useTheme();
+  const dimensions = useTerminalDimensions();
+  const renderer = useRenderer();
+  const [hovered, setHovered] = createSignal(false);
+  const hover = value => {
+    setHovered(value);
+    props.onHover?.(value);
+  };
+  const affordance = () => (() => {
+    var _el$ = _$createElement("text");
+    _$setProp(_el$, "flexShrink", 0);
+    _$setProp(_el$, "marginLeft", 2);
+    _$setProp(_el$, "wrapMode", "none");
+    _$insert(_el$, (() => {
+      var _c$ = _$memo(() => !!props.toast.action);
+      return () => _c$() ? `› ${props.toast.action.label}` : "x";
+    })());
+    _$effect(_p$ => {
+      var _v$ = hovered() && props.toast.action ? TextAttributes.BOLD : undefined,
+        _v$2 = hovered() ? theme.text.action.primary.base : theme.text.muted;
+      _v$ !== _p$.e && (_p$.e = _$setProp(_el$, "attributes", _v$, _p$.e));
+      _v$2 !== _p$.t && (_p$.t = _$setProp(_el$, "fg", _v$2, _p$.t));
+      return _p$;
+    }, {
+      e: undefined,
+      t: undefined
+    });
+    return _el$;
+  })();
+  return (() => {
+    var _el$2 = _$createElement("box"),
+      _el$3 = _$createElement("box");
+    _$insertNode(_el$2, _el$3);
+    _$setProp(_el$2, "position", "absolute");
+    _$setProp(_el$2, "top", 1);
+    _$setProp(_el$2, "right", 2);
+    _$setProp(_el$2, "justifyContent", "center");
+    _$setProp(_el$2, "alignItems", "flex-start");
+    _$setProp(_el$2, "border", ["left", "right"]);
+    _$setProp(_el$2, "renderAfter", function () {
+      // The host terminal draws its cursor above TUI cells, regardless of paint order.
+      const cursor = renderer.getCursorState();
+      const x = cursor.x - 1;
+      const y = cursor.y - 1;
+      if (!cursor.visible || x < this.x || x >= this.x + this.width || y < this.y || y >= this.y + this.height) return;
+      renderer.setCursorPosition(cursor.x, cursor.y, false);
+    });
+    _$setProp(_el$2, "onMouseOver", () => hover(true));
+    _$setProp(_el$2, "onMouseOut", () => hover(false));
+    _$setProp(_el$2, "onMouseUp", () => {
+      if (renderer.getSelection()?.getSelectedText()) return;
+      props.onActivate();
+    });
+    _$setProp(_el$3, "width", "100%");
+    _$setProp(_el$3, "paddingLeft", 2);
+    _$setProp(_el$3, "paddingRight", 2);
+    _$setProp(_el$3, "paddingTop", 1);
+    _$setProp(_el$3, "paddingBottom", 1);
+    _$insert(_el$3, _$createComponent(Show, {
+      get when() {
+        return props.toast.title;
+      },
+      get fallback() {
+        return (() => {
+          var _el$1 = _$createElement("box"),
+            _el$10 = _$createElement("text");
+          _$insertNode(_el$1, _el$10);
+          _$setProp(_el$1, "flexDirection", "row");
+          _$setProp(_el$1, "width", "100%");
+          _$setProp(_el$10, "wrapMode", "word");
+          _$setProp(_el$10, "flexGrow", 1);
+          _$insert(_el$10, () => props.toast.message);
+          _$insert(_el$1, affordance, null);
+          _$effect(_$p => _$setProp(_el$10, "fg", theme.text.base, _$p));
+          return _el$1;
+        })();
+      },
+      get children() {
+        return [(() => {
+          var _el$4 = _$createElement("box"),
+            _el$5 = _$createElement("text"),
+            _el$6 = _$createElement("box");
+          _$insertNode(_el$4, _el$5);
+          _$insertNode(_el$4, _el$6);
+          _$setProp(_el$4, "flexDirection", "row");
+          _$setProp(_el$4, "width", "100%");
+          _$setProp(_el$4, "marginBottom", 1);
+          _$insert(_el$5, () => props.toast.title);
+          _$setProp(_el$6, "flexGrow", 1);
+          _$insert(_el$4, affordance, null);
+          _$effect(_p$ => {
+            var _v$3 = TextAttributes.BOLD,
+              _v$4 = theme.text.base;
+            _v$3 !== _p$.e && (_p$.e = _$setProp(_el$5, "attributes", _v$3, _p$.e));
+            _v$4 !== _p$.t && (_p$.t = _$setProp(_el$5, "fg", _v$4, _p$.t));
+            return _p$;
+          }, {
+            e: undefined,
+            t: undefined
+          });
+          return _el$4;
+        })(), (() => {
+          var _el$7 = _$createElement("text");
+          _$setProp(_el$7, "wrapMode", "word");
+          _$setProp(_el$7, "width", "100%");
+          _$insert(_el$7, () => props.toast.message);
+          _$effect(_$p => _$setProp(_el$7, "fg", theme.text.base, _$p));
+          return _el$7;
+        })()];
+      }
+    }), null);
+    _$insert(_el$3, _$createComponent(Show, {
+      get when() {
+        return props.pending;
+      },
+      get children() {
+        var _el$8 = _$createElement("text"),
+          _el$9 = _$createTextNode(`+`),
+          _el$0 = _$createTextNode(` more`);
+        _$insertNode(_el$8, _el$9);
+        _$insertNode(_el$8, _el$0);
+        _$setProp(_el$8, "marginTop", 1);
+        _$insert(_el$8, () => props.pending, _el$0);
+        _$effect(_$p => _$setProp(_el$8, "fg", theme.text.muted, _$p));
+        return _el$8;
+      }
+    }), null);
+    _$effect(_p$ => {
+      var _v$5 = Math.min(60, dimensions().width - 6),
+        _v$6 = theme.text.feedback[props.toast.variant].base,
+        _v$7 = SplitBorder.customBorderChars,
+        _v$8 = theme.background.raised.high;
+      _v$5 !== _p$.e && (_p$.e = _$setProp(_el$2, "maxWidth", _v$5, _p$.e));
+      _v$6 !== _p$.t && (_p$.t = _$setProp(_el$2, "borderColor", _v$6, _p$.t));
+      _v$7 !== _p$.a && (_p$.a = _$setProp(_el$2, "customBorderChars", _v$7, _p$.a));
+      _v$8 !== _p$.o && (_p$.o = _$setProp(_el$3, "backgroundColor", _v$8, _p$.o));
+      return _p$;
+    }, {
+      e: undefined,
+      t: undefined,
+      a: undefined,
+      o: undefined
+    });
+    return _el$2;
+  })();
 }
-type ToastInput = Omit<ToastOptions, "duration"> & { duration?: number }
-
-function ToastSurface(props: {
-  toast: ToastOptions
-  pending?: number
-  onHover?: (hovered: boolean) => void
-  onActivate: () => void
-}) {
-  const theme = useTheme()
-  const dimensions = useTerminalDimensions()
-  const renderer = useRenderer()
-  const [hovered, setHovered] = createSignal(false)
-  const hover = (value: boolean) => {
-    setHovered(value)
-    props.onHover?.(value)
-  }
-  const affordance = () => (
-    <text
-      flexShrink={0}
-      marginLeft={2}
-      wrapMode="none"
-      attributes={hovered() && props.toast.action ? TextAttributes.BOLD : undefined}
-      fg={hovered() ? theme.text.action.primary.base : theme.text.muted}
-    >
-      {props.toast.action ? `› ${props.toast.action.label}` : "x"}
-    </text>
-  )
-
-  return (
-    <box
-      position="absolute"
-      top={1}
-      right={2}
-      maxWidth={Math.min(60, dimensions().width - 6)}
-      justifyContent="center"
-      alignItems="flex-start"
-      borderColor={theme.text.feedback[props.toast.variant].base}
-      border={["left", "right"]}
-      customBorderChars={SplitBorder.customBorderChars}
-      renderAfter={function () {
-        // The host terminal draws its cursor above TUI cells, regardless of paint order.
-        const cursor = renderer.getCursorState()
-        const x = cursor.x - 1
-        const y = cursor.y - 1
-        if (!cursor.visible || x < this.x || x >= this.x + this.width || y < this.y || y >= this.y + this.height) return
-        renderer.setCursorPosition(cursor.x, cursor.y, false)
-      }}
-      onMouseOver={() => hover(true)}
-      onMouseOut={() => hover(false)}
-      onMouseUp={() => {
-        if (renderer.getSelection()?.getSelectedText()) return
-        props.onActivate()
-      }}
-    >
-      <box
-        width="100%"
-        paddingLeft={2}
-        paddingRight={2}
-        paddingTop={1}
-        paddingBottom={1}
-        backgroundColor={theme.background.raised.high}
-      >
-        <Show
-          when={props.toast.title}
-          fallback={
-            <box flexDirection="row" width="100%">
-              <text fg={theme.text.base} wrapMode="word" flexGrow={1}>
-                {props.toast.message}
-              </text>
-              {affordance()}
-            </box>
-          }
-        >
-          <box flexDirection="row" width="100%" marginBottom={1}>
-            <text attributes={TextAttributes.BOLD} fg={theme.text.base}>
-              {props.toast.title}
-            </text>
-            <box flexGrow={1} />
-            {affordance()}
-          </box>
-          <text fg={theme.text.base} wrapMode="word" width="100%">
-            {props.toast.message}
-          </text>
-        </Show>
-        <Show when={props.pending}>
-          <text fg={theme.text.muted} marginTop={1}>
-            +{props.pending} more
-          </text>
-        </Show>
-      </box>
-    </box>
-  )
-}
-
 export function Toast() {
-  const toast = useToast()
-
-  return (
-    <Show when={toast.currentToast}>
-      {(current) => (
-        <ToastSurface
-          toast={current()}
-          pending={toast.pending}
-          onHover={(hovered) => (hovered ? toast.pause() : toast.resume())}
-          onActivate={toast.activate}
-        />
-      )}
-    </Show>
-  )
+  const toast = useToast();
+  return _$createComponent(Show, {
+    get when() {
+      return toast.currentToast;
+    },
+    children: current => _$createComponent(ToastSurface, {
+      get toast() {
+        return current();
+      },
+      get pending() {
+        return toast.pending;
+      },
+      onHover: hovered => hovered ? toast.pause() : toast.resume(),
+      get onActivate() {
+        return toast.activate;
+      }
+    })
+  });
 }
-
 function init() {
   const [store, setStore] = createStore({
-    currentToast: null as ToastOptions | null,
-    queue: [] as ToastOptions[],
-  })
-
-  let timeoutHandle: NodeJS.Timeout | null = null
-  let startedAt = 0
-  let remaining = 0
-  let paused = false
-
+    currentToast: null,
+    queue: []
+  });
+  let timeoutHandle = null;
+  let startedAt = 0;
+  let remaining = 0;
+  let paused = false;
   const clear = () => {
-    if (!timeoutHandle) return
-    clearTimeout(timeoutHandle)
-    timeoutHandle = null
-  }
-
-  const start = (duration: number) => {
-    clear()
-    remaining = duration
-    startedAt = Date.now()
-    timeoutHandle = setTimeout(() => dismiss(), duration).unref()
-  }
-
+    if (!timeoutHandle) return;
+    clearTimeout(timeoutHandle);
+    timeoutHandle = null;
+  };
+  const start = duration => {
+    clear();
+    remaining = duration;
+    startedAt = Date.now();
+    timeoutHandle = setTimeout(() => dismiss(), duration).unref();
+  };
   const dismiss = () => {
-    clear()
-    const next = store.queue[0]
-    setStore("queue", (queue) => queue.slice(1))
-    setStore("currentToast", next ?? null)
+    clear();
+    const next = store.queue[0];
+    setStore("queue", queue => queue.slice(1));
+    setStore("currentToast", next ?? null);
     if (!next) {
-      paused = false
-      return
+      paused = false;
+      return;
     }
-    remaining = next.duration
-    if (!paused) start(next.duration)
-  }
-
+    remaining = next.duration;
+    if (!paused) start(next.duration);
+  };
   const toast = {
-    show(options: ToastInput) {
-      const toastOptions = { ...options, duration: options.duration ?? 5000 }
+    show(options) {
+      const toastOptions = {
+        ...options,
+        duration: options.duration ?? 5000
+      };
       if (store.currentToast && (paused || store.queue.length > 0)) {
-        setStore("queue", (queue) => [...queue, toastOptions])
-        return
+        setStore("queue", queue => [...queue, toastOptions]);
+        return;
       }
-      setStore("currentToast", toastOptions)
-      start(toastOptions.duration)
+      setStore("currentToast", toastOptions);
+      start(toastOptions.duration);
     },
-    error: (err: unknown) => {
-      toast.show({ variant: "error", message: errorMessage(err) })
+    error: err => {
+      toast.show({
+        variant: "error",
+        message: errorMessage(err)
+      });
     },
     pause() {
-      if (!store.currentToast || paused) return
-      paused = true
-      remaining = Math.max(0, remaining - (Date.now() - startedAt))
-      clear()
+      if (!store.currentToast || paused) return;
+      paused = true;
+      remaining = Math.max(0, remaining - (Date.now() - startedAt));
+      clear();
     },
     resume() {
-      if (!store.currentToast || !paused) return
-      paused = false
-      start(remaining)
+      if (!store.currentToast || !paused) return;
+      paused = false;
+      start(remaining);
     },
     dismiss,
     activate() {
-      const action = store.currentToast?.action
-      dismiss()
-      action?.run()
+      const action = store.currentToast?.action;
+      dismiss();
+      action?.run();
     },
-    get currentToast(): ToastOptions | null {
-      return store.currentToast
+    get currentToast() {
+      return store.currentToast;
     },
     get pending() {
-      return store.queue.length
-    },
-  }
-  onCleanup(clear)
-  return toast
+      return store.queue.length;
+    }
+  };
+  onCleanup(clear);
+  return toast;
 }
-
-export type ToastContext = ReturnType<typeof init>
-
-const ctx = createContext<ToastContext>()
-
-export function ToastProvider(props: ParentProps) {
-  const value = init()
-  return <ctx.Provider value={value}>{props.children}</ctx.Provider>
+const ctx = createContext();
+export function ToastProvider(props) {
+  const value = init();
+  return _$createComponent(ctx.Provider, {
+    value: value,
+    get children() {
+      return props.children;
+    }
+  });
 }
-
 export function useToast() {
-  const value = useContext(ctx)
+  const value = useContext(ctx);
   if (!value) {
-    throw new Error("useToast must be used within a ToastProvider")
+    throw new Error("useToast must be used within a ToastProvider");
   }
-  return value
+  return value;
 }

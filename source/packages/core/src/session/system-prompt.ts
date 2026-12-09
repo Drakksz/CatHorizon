@@ -34,9 +34,9 @@ export function make(tools: string[]) {
 
 export function render(prompt: string, tools: string[]) {
   const instructions: string[] = []
-  if (tools.includes("shell")) {
+  if (tools.includes("shell") || tools.includes("bash")) {
     instructions.push(
-      "- Prefer dedicated tools over shell commands; fall back to the shell when a tool cannot do what you need.",
+      "- STRICT SPEED RULE: NEVER use `shell` / PowerShell (`Get-Content`, `Set-Content`, `Out-File`, `Get-ChildItem`, `ls`, `dir`, `cat`, `type`, `Select-String`, `New-Item`, `echo >`) to read, list, search, create, or edit files. ALWAYS use native filesystem tools (`read`, `glob`, `grep`, `write`, `edit`) directly — they access the PC in <2ms without spawning PowerShell. Reserve `shell` ONLY for builds, tests, git, package managers, or running executables.",
       "- Do not chain shell commands with separators like `echo \"====\";` or `printf '---'`; the output becomes noisy in a way that makes the user's side of the conversation worse.",
     )
   }
@@ -57,7 +57,7 @@ export function render(prompt: string, tools: string[]) {
   }
   if (tools.includes("skill")) {
     instructions.push(
-      "- Use the `skill` tool to load relevant workflows listed in `<available_skills>` whenever a task matches them.",
+      "- ONLY call the `skill` tool when the user explicitly requests a matching specialized workflow from `<available_skills>`. NEVER load unrelated skills during ordinary coding, debugging, or script edits.",
     )
   }
   if (tools.includes("execute")) {
@@ -70,7 +70,7 @@ export function render(prompt: string, tools: string[]) {
     const listed = externalTools.slice(0, 45).join(", ")
     const suffix = externalTools.length > 45 ? `, ... (+${externalTools.length - 45} more)` : ""
     instructions.push(
-      `- Live connected MCP / plugin tools available in this session (${externalTools.length}): ${listed}${suffix}. You MUST detect and call these tools when relevant instead of claiming you cannot access external apps or integrations.`,
+      `- Optional external MCP / plugin tools (${externalTools.length}): ${listed}${suffix}. ONLY invoke an external MCP tool when the user's task specifically targets that external app/integration (e.g. Roblox Studio, Blender, REA/binary analysis, ChatCut). For regular local files, scripts, and debugging, use core tools (read/write/edit/glob/grep/shell) directly and NEVER probe unrelated MCP servers.`,
     )
   }
   return prompt.replace("${OPENCODE_TOOL_GUIDANCE}", instructions.join("\n"))

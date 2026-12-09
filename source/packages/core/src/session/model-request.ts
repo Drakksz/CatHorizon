@@ -42,6 +42,7 @@ import { QuestionTool } from "../tool/plugin/question.js"
 import { Tool } from "../tool.js"
 import { SessionAffinity } from "./affinity.js"
 import { GambiarraBackendContext } from "./gambiarra-backend-context.js"
+import { GambiarraVisionBridge } from "./gambiarra-vision-bridge.js"
 import { LarpcodeJbEnforce } from "../larpcode-jb-enforce-access.js"
 import { SessionModelTransport } from "./model-transport.js"
 import { SessionRunnerModel } from "./runner/model.js"
@@ -126,11 +127,11 @@ export type EffortExecutionBudget = {
 }
 
 export const EFFORT_EXECUTION_BUDGETS: Record<EffortTier, EffortExecutionBudget> = {
-  fast: { maxSteps: 14, maxShellCalls: 3, maxReadOnlyStreak: 2, maxOutputTokens: 4_096 },
-  low: { maxSteps: 28, maxShellCalls: 6, maxReadOnlyStreak: 3, maxOutputTokens: 8_192 },
-  default: { maxSteps: 50, maxShellCalls: 12, maxReadOnlyStreak: 5, maxOutputTokens: 16_384 },
-  high: { maxSteps: 80, maxShellCalls: 20, maxReadOnlyStreak: 7, maxOutputTokens: 24_576 },
-  ultra_max: { maxSteps: 140, maxShellCalls: 35, maxReadOnlyStreak: 10, maxOutputTokens: 32_768 },
+  fast: { maxSteps: 14, maxShellCalls: 5, maxReadOnlyStreak: 2, maxOutputTokens: 4_096 },
+  low: { maxSteps: 28, maxShellCalls: 10, maxReadOnlyStreak: 3, maxOutputTokens: 8_192 },
+  default: { maxSteps: 50, maxShellCalls: 20, maxReadOnlyStreak: 5, maxOutputTokens: 16_384 },
+  high: { maxSteps: 80, maxShellCalls: 35, maxReadOnlyStreak: 7, maxOutputTokens: 24_576 },
+  ultra_max: { maxSteps: 140, maxShellCalls: 60, maxReadOnlyStreak: 10, maxOutputTokens: 32_768 },
 }
 
 export const effortExecutionBudget = (variant: string | undefined): EffortExecutionBudget =>
@@ -225,7 +226,7 @@ const unsupportedMedia = (
       ? mime
       : undefined
   if (!unsupported) return
-  return `ERROR: Cannot read ${name ? `"${name}"` : modality} (this model does not support ${unsupported} input). Inform the user.`
+  return `ERROR: Cannot read ${name ? `"${name}"` : modality} (this model does not support ${unsupported} input). Inform the user. This is an inline chat attachment, not a workspace file; do not search the disk for it.`
 }
 
 // The inline budget counts base64 characters, which are ASCII, so a string's length is its size without scanning it.
@@ -478,6 +479,17 @@ export const layer = Layer.effect(
       const providerOptions = Object.fromEntries(entries.filter(([k]) => !GENERATION_KEYS.has(k)))
       const affinity = SessionAffinity.get(session)
       const cfAttempt = kind === "primary" ? LarpcodeJbEnforce.contentFilterAttemptFor(session.id) : 0
+      const strippedMetaMessages = shaped.messages.map((message) => {
+        const { metadata, ...rest } = message
+        return metadata === undefined ? message : Message.make(rest)
+      })
+      const visionBridgedMessages = yield* Effect.tryPromise(() =>
+        GambiarraVisionBridge.resolveUnsupportedImagesWithVision(
+          strippedMetaMessages,
+          model.capabilities,
+          model.model.provider,
+        ),
+      ).pipe(Effect.catch(() => Effect.succeed(strippedMetaMessages)))
       const base = ai.request({
         model: model.model,
         headers: {
@@ -499,10 +511,7 @@ export const layer = Layer.effect(
         // Strip the stored metadata hooks could read, so it never reaches the provider.
         messages: boundImages(
           unsupportedParts(
-            shaped.messages.map((message) => {
-              const { metadata, ...rest } = message
-              return metadata === undefined ? message : Message.make(rest)
-            }),
+            visionBridgedMessages,
             model.capabilities,
             model.model.provider,
           ),

@@ -6,6 +6,7 @@ import {
   ai,
   LLMClient,
   LLMEvent,
+  Media,
   Message,
   SystemPart,
   ToolCallPart,
@@ -77,7 +78,7 @@ type GatewayToolCall = {
 }
 
 type GatewayMessage =
-  | { role: "user"; text: string }
+  | { role: "user"; text: string; images?: Array<{ mimeType: string; base64: string; filename: string }> }
   | { role: "assistant"; text: string; toolCalls?: GatewayToolCall[] }
   | { role: "tool"; toolCallId: string; name: string; text: string }
 
@@ -97,6 +98,8 @@ export type RuntimeBridge = {
     toolChoice?: ToolChoice
     temperature?: number
     maxTokens?: number
+    reasoningEffort?: string
+    signal?: AbortSignal
     onDelta: (chunk: { content?: string; reasoning?: string; toolCall?: GatewayToolCall }) => void
   }) => Promise<{
     model: string
@@ -104,7 +107,266 @@ export type RuntimeBridge = {
     reasoningText: string
     toolCalls: GatewayToolCall[]
     finishReason: string
+    usage?: { promptTokens: number; completionTokens: number; totalTokens: number }
   }>
+}
+
+export type GatewayProtocol = "chat" | "messages" | "responses"
+type GatewayResult = Awaited<ReturnType<RuntimeBridge["streamChat"]>>
+
+/** Normalize the public wire formats before the existing catalog and failover gates. */
+export function normalizeGatewayPayload(payload: Record<string, unknown>, protocol: GatewayProtocol): Record<string, unknown> {
+  if (protocol === "chat") return payload
+  const messages: Array<Record<string, unknown>> = []
+  const toolNames = new Map<string, string>()
+  const system = protocol === "messages" ? extractText(payload.system) : extractText(payload.instructions)
+  if (system) messages.push({ role: "system", content: system })
+  const list = protocol === "responses" ? payload.input : payload.messages
+  if (typeof list === "string") messages.push({ role: "user", content: list })
+  if (Array.isArray(list)) {
+    for (const entry of list) {
+      if (typeof entry === "string") { messages.push({ role: "user", content: entry }); continue }
+      if (!entry || typeof entry !== "object") continue
+      const item = entry as Record<string, unknown>
+      if (item.type === "function_call") {
+        const id = typeof item.call_id === "string" ? item.call_id : `call_${randomUUID()}`
+        const name = typeof item.name === "string" ? item.name : "tool"
+        toolNames.set(id, name)
+        messages.push({ role: "assistant", content: "", tool_calls: [{
+          id, type: "function", function: { name, arguments: typeof item.arguments === "string" ? item.arguments : JSON.stringify(item.arguments ?? {}) },
+        }] })
+      } else if (item.type === "function_call_output") {
+        const id = String(item.call_id ?? "")
+        messages.push({ role: "tool", tool_call_id: id, name: toolNames.get(id) ?? "tool",
+          content: typeof item.output === "string" ? item.output : JSON.stringify(item.output ?? {}) })
+      } else if (protocol === "messages" && Array.isArray(item.content)) {
+        const pending: unknown[] = []
+        const calls: unknown[] = []
+        const flush = () => {
+          if (pending.length || calls.length) messages.push({
+            role: item.role === "assistant" ? "assistant" : "user",
+            content: pending.splice(0),
+            ...(calls.length ? { tool_calls: calls.splice(0) } : {}),
+          })
+        }
+        for (const raw of item.content) {
+          if (!raw || typeof raw !== "object") continue
+          const block = raw as Record<string, unknown>
+          if (block.type === "tool_use") {
+            const id = typeof block.id === "string" ? block.id : `call_${randomUUID()}`
+            const name = typeof block.name === "string" ? block.name : "tool"
+            toolNames.set(id, name)
+            calls.push({ id, type: "function", function: { name, arguments: JSON.stringify(block.input ?? {}) } })
+          } else if (block.type === "tool_result") {
+            flush()
+            const id = String(block.tool_use_id ?? "")
+            messages.push({ role: "tool", tool_call_id: id, name: toolNames.get(id) ?? "tool", content: extractText(block.content) })
+          } else pending.push(block)
+        }
+        flush()
+      } else messages.push({ role: item.role ?? "user", content: item.content })
+    }
+  }
+  const tools = Array.isArray(payload.tools) ? payload.tools.map((raw) => {
+    if (!raw || typeof raw !== "object") return raw
+    const tool = raw as Record<string, unknown>
+    if (tool.function) return tool
+    return { type: "function", function: {
+      name: tool.name, description: tool.description, parameters: tool.input_schema ?? tool.parameters,
+    } }
+  }) : undefined
+  const choice = payload.tool_choice
+  const toolChoice = choice && typeof choice === "object" ? (() => {
+    const value = choice as { type?: string; name?: string }
+    return value.type === "auto" || value.type === "none" ? value.type
+      : value.type === "any" ? "required"
+      : value.name ? { type: "function", function: { name: value.name } } : choice
+  })() : choice
+  return {
+    ...payload, messages, tools, tool_choice: toolChoice,
+    max_tokens: payload.max_output_tokens ?? payload.max_tokens,
+  }
+}
+
+function gatewayUsage(result: GatewayResult) {
+  return result.usage ?? { promptTokens: 0, completionTokens: 0, totalTokens: 0 }
+}
+
+function parseToolArguments(text: string): unknown {
+  try { return JSON.parse(text || "{}") } catch { return { raw: text } }
+}
+
+function anthropicStop(result: GatewayResult) {
+  return result.toolCalls.length ? "tool_use" : /length|max.tokens/.test(result.finishReason) ? "max_tokens" : "end_turn"
+}
+
+export function gatewayCompletionBody(protocol: GatewayProtocol, id: string, created: number, result: GatewayResult) {
+  const usage = gatewayUsage(result)
+  if (protocol === "messages") return {
+    id, type: "message", role: "assistant", model: result.model,
+    content: [
+      ...(result.reasoningText ? [{ type: "thinking", thinking: result.reasoningText }] : []),
+      ...(result.fullText ? [{ type: "text", text: result.fullText }] : []),
+      ...result.toolCalls.map((call) => ({ type: "tool_use", id: call.id, name: call.name, input: parseToolArguments(call.arguments) })),
+    ],
+    stop_reason: anthropicStop(result), stop_sequence: null,
+    usage: { input_tokens: usage.promptTokens, output_tokens: usage.completionTokens },
+  }
+  if (protocol === "responses") return {
+    id, object: "response", created_at: created, model: result.model,
+    status: /length|max.tokens/.test(result.finishReason) ? "incomplete" : "completed",
+    error: null,
+    incomplete_details: /length|max.tokens/.test(result.finishReason) ? { reason: "max_output_tokens" } : null,
+    output: [
+      ...(result.reasoningText ? [{ id: `${id}_reasoning`, type: "reasoning", summary: [{ type: "summary_text", text: result.reasoningText }] }] : []),
+      ...(result.fullText ? [{ id: `${id}_message`, type: "message", status: "completed", role: "assistant",
+        content: [{ type: "output_text", text: result.fullText, annotations: [] }] }] : []),
+      ...result.toolCalls.map((call) => ({ id: `${id}_${call.id}`, type: "function_call", status: "completed", call_id: call.id, name: call.name, arguments: call.arguments })),
+    ],
+    output_text: result.fullText,
+    usage: { input_tokens: usage.promptTokens, output_tokens: usage.completionTokens, total_tokens: usage.totalTokens },
+  }
+  return {
+    id, object: "chat.completion", created, model: result.model,
+    choices: [{ index: 0, message: {
+      role: "assistant", content: result.fullText || (result.toolCalls.length ? null : ""),
+      ...(result.reasoningText ? { reasoning_content: result.reasoningText } : {}),
+      ...(result.toolCalls.length ? { tool_calls: result.toolCalls.map((call) => ({
+        id: call.id, type: "function", function: { name: call.name, arguments: call.arguments },
+      })) } : {}),
+    }, finish_reason: result.toolCalls.length ? "tool_calls" : result.finishReason || "stop" }],
+    usage: { prompt_tokens: usage.promptTokens, completion_tokens: usage.completionTokens, total_tokens: usage.totalTokens },
+  }
+}
+
+function makeGatewayStream(res: http.ServerResponse, protocol: GatewayProtocol, id: string, created: number, model: string, includeUsage: boolean) {
+  let started = false
+  let sequence = 0
+  let index = 0
+  let block: { kind: string; index: number; id: string; text: string } | undefined
+  const outputItems: Array<Record<string, unknown>> = []
+  const event = (type: string, data: Record<string, unknown>) => {
+    if (!res.writableEnded) res.write(`event: ${type}\ndata: ${JSON.stringify({ type, ...data,
+      ...(protocol === "responses" ? { sequence_number: sequence++ } : {}) })}\n\n`)
+  }
+  const chat = (delta: Record<string, unknown>, finish_reason: string | null = null, usage?: Record<string, number>) => {
+    if (!res.writableEnded) res.write(`data: ${JSON.stringify({ id, object: "chat.completion.chunk", created, model,
+      choices: usage ? [] : [{ index: 0, delta, finish_reason }], ...(usage ? { usage } : {}) })}\n\n`)
+  }
+  const start = () => {
+    if (started || res.writableEnded) return
+    started = true
+    res.writeHead(200, { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache, no-transform", connection: "keep-alive" })
+    if (protocol === "chat") chat({ role: "assistant" })
+    else if (protocol === "messages") event("message_start", { message: { id, type: "message", role: "assistant", content: [], model,
+      stop_reason: null, stop_sequence: null, usage: { input_tokens: 0, output_tokens: 0 } } })
+    else {
+      const response = { id, object: "response", created_at: created, status: "in_progress", model, output: [] }
+      event("response.created", { response })
+      event("response.in_progress", { response })
+    }
+  }
+  const closeBlock = () => {
+    if (!block) return
+    if (protocol === "messages") event("content_block_stop", { index: block.index })
+    else if (protocol === "responses") {
+      const item = block.kind === "text"
+        ? { id: block.id, type: "message", status: "completed", role: "assistant", content: [{ type: "output_text", text: block.text, annotations: [] }] }
+        : { id: block.id, type: "reasoning", summary: [{ type: "summary_text", text: block.text }] }
+      if (block.kind === "text") {
+        event("response.output_text.done", { item_id: block.id, output_index: block.index, content_index: 0, text: block.text })
+        event("response.content_part.done", { item_id: block.id, output_index: block.index, content_index: 0, part: { type: "output_text", text: block.text, annotations: [] } })
+      } else {
+        event("response.reasoning_summary_text.done", { item_id: block.id, output_index: block.index, summary_index: 0, text: block.text })
+        event("response.reasoning_summary_part.done", { item_id: block.id, output_index: block.index, summary_index: 0, part: { type: "summary_text", text: block.text } })
+      }
+      event("response.output_item.done", { output_index: block.index, item })
+      outputItems.push(item)
+    }
+    block = undefined
+  }
+  const textDelta = (kind: "text" | "thinking", text: string) => {
+    if (protocol === "chat") { chat({ [kind === "text" ? "content" : "reasoning_content"]: text }); return }
+    if (block?.kind !== kind) {
+      closeBlock()
+      block = { kind, index: index++, id: `${id}_${kind}_${index}`, text: "" }
+      if (protocol === "messages") event("content_block_start", { index: block.index,
+        content_block: kind === "text" ? { type: "text", text: "" } : { type: "thinking", thinking: "" } })
+      else {
+        event("response.output_item.added", { output_index: block.index, item: kind === "text"
+          ? { id: block.id, type: "message", status: "in_progress", role: "assistant", content: [] }
+          : { id: block.id, type: "reasoning", summary: [] } })
+        event(kind === "text" ? "response.content_part.added" : "response.reasoning_summary_part.added", {
+          item_id: block.id, output_index: block.index,
+          ...(kind === "text" ? { content_index: 0, part: { type: "output_text", text: "", annotations: [] } }
+            : { summary_index: 0, part: { type: "summary_text", text: "" } }),
+        })
+      }
+    }
+    block!.text += text
+    if (protocol === "messages") event("content_block_delta", { index: block!.index,
+      delta: kind === "text" ? { type: "text_delta", text } : { type: "thinking_delta", thinking: text } })
+    else event(kind === "text" ? "response.output_text.delta" : "response.reasoning_summary_text.delta", {
+      item_id: block!.id, output_index: block!.index,
+      ...(kind === "text" ? { content_index: 0 } : { summary_index: 0 }), delta: text,
+    })
+  }
+  const tool = (call: GatewayToolCall) => {
+    if (protocol === "chat") { chat({ tool_calls: [{ index: index++, id: call.id, type: "function", function: { name: call.name, arguments: call.arguments } }] }); return }
+    closeBlock()
+    const output_index = index++
+    if (protocol === "messages") {
+      event("content_block_start", { index: output_index, content_block: { type: "tool_use", id: call.id, name: call.name, input: {} } })
+      event("content_block_delta", { index: output_index, delta: { type: "input_json_delta", partial_json: call.arguments } })
+      event("content_block_stop", { index: output_index })
+    } else {
+      const item = { id: `${id}_${call.id}`, type: "function_call", status: "in_progress", call_id: call.id, name: call.name, arguments: "" }
+      event("response.output_item.added", { output_index, item })
+      event("response.function_call_arguments.delta", { output_index, item_id: item.id, delta: call.arguments })
+      event("response.function_call_arguments.done", { output_index, item_id: item.id, arguments: call.arguments })
+      const done = { ...item, status: "completed", arguments: call.arguments }
+      event("response.output_item.done", { output_index, item: done })
+      outputItems.push(done)
+    }
+  }
+  return {
+    started: () => started,
+    delta: (chunk: Parameters<Parameters<RuntimeBridge["streamChat"]>[0]["onDelta"]>[0]) => {
+      if (!chunk.content && !chunk.reasoning && !chunk.toolCall) return
+      start()
+      if (chunk.reasoning) textDelta("thinking", chunk.reasoning)
+      if (chunk.content) textDelta("text", chunk.content)
+      if (chunk.toolCall) tool(chunk.toolCall)
+    },
+    finish: (result: GatewayResult) => {
+      const wasStarted = started
+      start()
+      if (!wasStarted) {
+        if (result.reasoningText) textDelta("thinking", result.reasoningText)
+        if (result.fullText) textDelta("text", result.fullText)
+        result.toolCalls.forEach(tool)
+      }
+      closeBlock()
+      const usage = gatewayUsage(result)
+      if (protocol === "chat") {
+        chat({}, result.toolCalls.length ? "tool_calls" : result.finishReason || "stop")
+        if (includeUsage) chat({}, null, { prompt_tokens: usage.promptTokens, completion_tokens: usage.completionTokens, total_tokens: usage.totalTokens })
+        if (!res.writableEnded) res.write("data: [DONE]\n\n")
+      } else if (protocol === "messages") {
+        event("message_delta", { delta: { stop_reason: anthropicStop(result), stop_sequence: null }, usage: { output_tokens: usage.completionTokens } })
+        event("message_stop", {})
+      } else event(/length|max.tokens/.test(result.finishReason) ? "response.incomplete" : "response.completed", {
+        response: { ...gatewayCompletionBody(protocol, id, created, result), output: outputItems },
+      })
+      if (!res.writableEnded) res.end()
+    },
+    error: (message: string) => {
+      if (protocol === "chat") {
+        if (!res.writableEnded) res.write(`data: ${JSON.stringify({ error: { message } })}\n\ndata: [DONE]\n\n`)
+      } else event("error", { error: { type: "api_error", message } })
+      if (!res.writableEnded) res.end()
+    },
+  }
 }
 
 let server: http.Server | undefined
@@ -307,7 +569,7 @@ function authorized(req: http.IncomingMessage) {
 function setCors(res: http.ServerResponse) {
   res.setHeader("access-control-allow-origin", "*")
   res.setHeader("access-control-allow-methods", "GET, POST, OPTIONS")
-  res.setHeader("access-control-allow-headers", "authorization, content-type, x-api-key")
+  res.setHeader("access-control-allow-headers", "authorization, content-type, x-api-key, anthropic-version, anthropic-beta, openai-beta, x-session-id, x-opencode-session, x-title, http-referer, x-stainless-lang, x-stainless-package-version, x-stainless-os, x-stainless-arch, x-stainless-runtime, x-stainless-runtime-version, x-stainless-retry-count, x-stainless-timeout")
   res.setHeader("access-control-max-age", "86400")
 }
 
@@ -350,6 +612,30 @@ function extractText(content: unknown): string {
       .join("\n")
   }
   return ""
+}
+
+function extractImages(content: unknown): NonNullable<Extract<GatewayMessage, { role: "user" }>["images"]> {
+  if (!Array.isArray(content)) return []
+  const images: NonNullable<Extract<GatewayMessage, { role: "user" }>["images"]> = []
+  for (const raw of content) {
+    if (!raw || typeof raw !== "object") continue
+    const part = raw as {
+      type?: string; image_url?: string | { url?: string }; url?: string
+      source?: { type?: string; media_type?: string; data?: string }
+    }
+    const value = typeof part.image_url === "string" ? part.image_url : part.image_url?.url ?? part.url ??
+      (part.type === "image" && part.source?.type === "base64" && typeof part.source.data === "string"
+        ? `data:${part.source.media_type ?? "image/png"};base64,${part.source.data}` : undefined)
+    if (typeof value !== "string") continue
+    const match = /^data:(image\/[a-z0-9.+-]+);base64,([a-z0-9+/=\s]+)$/i.exec(value.trim())
+    if (!match) throw new Error("Gateway images must use inline base64 data URLs")
+    const base64 = match[2]!.replace(/\s/g, "")
+    const bytes = Buffer.from(base64, "base64")
+    if (!bytes.length || bytes.toString("base64") !== base64) throw new Error("Invalid base64 image")
+    const mimeType = match[1]!.toLowerCase()
+    images.push({ mimeType, base64, filename: `image_${images.length + 1}.${mimeType.slice(6).replace(/[^a-z0-9]/g, "")}` })
+  }
+  return images
 }
 
 function parseUpstreamError(
@@ -411,6 +697,7 @@ function parseChatInputs(payload: Record<string, unknown>): {
   toolChoice: ToolChoice | undefined
   temperature: number | undefined
   maxTokens: number | undefined
+  reasoningEffort: string | undefined
 } {
   const rawMessages = Array.isArray(payload.messages) ? payload.messages : []
   const system: string[] = []
@@ -428,6 +715,7 @@ function parseChatInputs(payload: Record<string, unknown>): {
     }
     const role = typeof msg.role === "string" ? msg.role.toLowerCase() : "user"
     const text = extractText(msg.content)
+    const images = role === "user" ? extractImages(msg.content) : []
 
     if (role === "system" || role === "developer") {
       if (text) system.push(text)
@@ -458,8 +746,8 @@ function parseChatInputs(payload: Record<string, unknown>): {
           : `call_${randomUUID().slice(0, 8)}`
       const toolName = (typeof msg.name === "string" && msg.name.trim()) || toolNameById.get(toolCallId) || "tool"
       messages.push({ role: "tool", toolCallId, name: toolName, text: text || "{}" })
-    } else if (text) {
-      messages.push({ role: "user", text })
+    } else if (text || images.length) {
+      messages.push({ role: "user", text, ...(images.length ? { images } : {}) })
     }
   }
   if (messages.length === 0) {
@@ -503,8 +791,13 @@ function parseChatInputs(payload: Record<string, unknown>): {
       : typeof payload.max_tokens === "number"
         ? payload.max_tokens
         : undefined
+  const explicitReasoning = payload.reasoning_effort ?? (payload.reasoning as { effort?: unknown } | undefined)?.effort
+  const thinking = payload.thinking as { type?: unknown } | undefined
+  const reasoningEffort = typeof explicitReasoning === "string" && explicitReasoning.trim()
+    ? explicitReasoning.trim()
+    : thinking?.type === "disabled" ? "none" : thinking?.type === "enabled" ? "high" : undefined
 
-  return { system, messages, parsedTools, toolChoice, temperature, maxTokens }
+  return { system, messages, parsedTools, toolChoice, temperature, maxTokens, reasoningEffort }
 }
 
 async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse) {
@@ -561,7 +854,24 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
     return
   }
 
-  if (req.method === "POST" && (pathname === "/v1/chat/completions" || pathname === "/chat/completions")) {
+  if (req.method === "GET" && (pathname.startsWith("/v1/models/") || pathname.startsWith("/models/"))) {
+    try {
+      const id = decodeURIComponent(pathname.replace(/^\/(?:v1\/)?models\//, ""))
+      const models = (await bridge.listModels()).filter((model) => gatewayModelAllowed(model.providerID))
+      const model = models.find((item) => item.id === id || item.modelID === id)
+      sendJson(res, model ? 200 : 404, model ? {
+        id: model.id, object: "model", created: Math.floor(Date.now() / 1000), owned_by: model.providerID, name: model.name,
+      } : { error: { type: "model_not_found", message: `Model is outside the CatHorizon server catalog: ${id}` } })
+    } catch {
+      sendJson(res, 503, { error: { type: "service_unavailable", message: "The CatHorizon server catalog is unavailable" } })
+    }
+    return
+  }
+
+  const protocol: GatewayProtocol | undefined = /^(?:\/v1)?\/chat\/completions$/.test(pathname) ? "chat"
+    : /^(?:\/v1)?\/messages$/.test(pathname) ? "messages"
+    : /^(?:\/v1)?\/responses$/.test(pathname) ? "responses" : undefined
+  if (req.method === "POST" && protocol) {
     let rawPayload: Record<string, unknown>
     try {
       const raw = await readBody(req)
@@ -570,7 +880,7 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
         sendJson(res, 400, { error: { message: "JSON object required", type: "invalid_request_error" } })
         return
       }
-      rawPayload = parsed as Record<string, unknown>
+      rawPayload = normalizeGatewayPayload(parsed as Record<string, unknown>, protocol)
     } catch (cause) {
       sendJson(res, 400, { error: { message: `Invalid JSON: ${String(cause)}`, type: "invalid_request_error" } })
       return
@@ -653,12 +963,18 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
     if (stream) telemetryStats.streamRequests += 1
 
     const completionId = `chatcmpl-${randomUUID().replace(/-/g, "").slice(0, 24)}`
+      .replace(/^chatcmpl-/, protocol === "messages" ? "msg_" : protocol === "responses" ? "resp_" : "chatcmpl-")
     const created = Math.floor(Date.now() / 1000)
+    const controller = new AbortController()
+    const disconnect = () => { if (!res.writableEnded) controller.abort() }
+    res.once("close", disconnect)
+    res.once("finish", () => res.off("close", disconnect))
 
     let lastStatus = 500
     let lastMessage = "All upstream gateway attempts failed"
 
     for (let attemptIndex = 0; attemptIndex < attemptModels.length; attemptIndex++) {
+      if (controller.signal.aborted) return
       const candidateModel = attemptModels[attemptIndex]!
       if (attemptIndex > 0) {
         telemetryStats.failovers += 1
@@ -666,37 +982,18 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
 
       const stepPayload =
         attemptIndex > 0 ? CathorizonGatewayContext.degradeImages(payload) : payload
-      const { system, messages, parsedTools, toolChoice, temperature, maxTokens } = parseChatInputs(stepPayload)
+      let parsed: ReturnType<typeof parseChatInputs>
+      try {
+        parsed = parseChatInputs(stepPayload)
+      } catch (error) {
+        sendJson(res, 400, { error: { type: "invalid_request_error", message: error instanceof Error ? error.message : "Invalid messages" } })
+        return
+      }
+      const { system, messages, parsedTools, toolChoice, temperature, maxTokens, reasoningEffort } = parsed
 
       if (stream) {
-        let headersSent = false
-        let modelLabel = candidateModel
-        let toolIndex = 0
-
-        const writeChunk = (modelId: string, delta: Record<string, unknown>, finishReason: string | null = null) => {
-          if (res.writableEnded) return
-          res.write(
-            `data: ${JSON.stringify({
-              id: completionId,
-              object: "chat.completion.chunk",
-              created,
-              model: modelId,
-              choices: [{ index: 0, delta, finish_reason: finishReason }],
-            })}\n\n`,
-          )
-        }
-
-        const ensureStreamHeaders = () => {
-          if (headersSent || res.writableEnded) return
-          headersSent = true
-          setCors(res)
-          res.writeHead(200, {
-            "content-type": "text/event-stream; charset=utf-8",
-            "cache-control": "no-cache, no-transform",
-            connection: "keep-alive",
-          })
-          writeChunk(modelLabel, { role: "assistant" })
-        }
+        const output = makeGatewayStream(res, protocol, completionId, created, candidateModel,
+          (payload.stream_options as { include_usage?: unknown } | undefined)?.include_usage === true)
 
         try {
           const result = await bridge.streamChat({
@@ -707,56 +1004,26 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
             ...(toolChoice ? { toolChoice } : {}),
             temperature,
             maxTokens,
-            onDelta: (chunk) => {
-              if (!chunk.reasoning && !chunk.content && !chunk.toolCall) return
-              ensureStreamHeaders()
-              if (chunk.reasoning) writeChunk(modelLabel, { reasoning_content: chunk.reasoning })
-              if (chunk.content) writeChunk(modelLabel, { content: chunk.content })
-              if (chunk.toolCall) {
-                writeChunk(modelLabel, {
-                  tool_calls: [
-                    {
-                      index: toolIndex++,
-                      id: chunk.toolCall.id,
-                      type: "function",
-                      function: {
-                        name: chunk.toolCall.name,
-                        arguments: chunk.toolCall.arguments,
-                      },
-                    },
-                  ],
-                })
-              }
-            },
+            reasoningEffort,
+            signal: controller.signal,
+            onDelta: output.delta,
           })
-          modelLabel = result.model
-          ensureStreamHeaders()
-          writeChunk(
-            modelLabel,
-            {},
-            result.toolCalls.length > 0 ? "tool_calls" : result.finishReason || "stop",
-          )
-          if (!res.writableEnded) {
-            res.write("data: [DONE]\n\n")
-            res.end()
-          }
+          if (controller.signal.aborted) return
+          output.finish(result)
           telemetryStats.lastModel = result.model
           telemetryStats.lastStatus = 200
           return
         } catch (cause) {
+          if (controller.signal.aborted) return
           const errInfo = parseUpstreamError(cause, cfg.localGatewayCooldownSec)
           lastStatus = errInfo.status
           lastMessage = errInfo.message
 
           // If headers were already committed mid-stream, we cannot fail over cleanly.
-          if (headersSent) {
+          if (output.started()) {
             telemetryStats.errors += 1
             telemetryStats.lastStatus = errInfo.status
-            if (!res.writableEnded) {
-              res.write(`data: ${JSON.stringify({ error: { message: errInfo.message } })}\n\n`)
-              res.write("data: [DONE]\n\n")
-              res.end()
-            }
+            output.error(errInfo.message)
             return
           }
 
@@ -784,43 +1051,17 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
           ...(toolChoice ? { toolChoice } : {}),
           temperature,
           maxTokens,
+          reasoningEffort,
+          signal: controller.signal,
           onDelta: () => {},
         })
+        if (controller.signal.aborted) return
         telemetryStats.lastModel = result.model
         telemetryStats.lastStatus = 200
-        sendJson(res, 200, {
-          id: completionId,
-          object: "chat.completion",
-          created,
-          model: result.model,
-          choices: [
-            {
-              index: 0,
-              message: {
-                role: "assistant",
-                content: result.fullText || (result.toolCalls.length > 0 ? null : ""),
-                ...(result.reasoningText ? { reasoning_content: result.reasoningText } : {}),
-                ...(result.toolCalls.length > 0
-                  ? {
-                      tool_calls: result.toolCalls.map((tc) => ({
-                        id: tc.id,
-                        type: "function",
-                        function: { name: tc.name, arguments: tc.arguments },
-                      })),
-                    }
-                  : {}),
-              },
-              finish_reason: result.toolCalls.length > 0 ? "tool_calls" : result.finishReason || "stop",
-            },
-          ],
-          usage: {
-            prompt_tokens: 0,
-            completion_tokens: 0,
-            total_tokens: 0,
-          },
-        })
+        sendJson(res, 200, gatewayCompletionBody(protocol, completionId, created, result))
         return
       } catch (cause) {
+        if (controller.signal.aborted) return
         const errInfo = parseUpstreamError(cause, cfg.localGatewayCooldownSec)
         lastStatus = errInfo.status
         lastMessage = errInfo.message
@@ -939,7 +1180,8 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
 
     const runInLocation = <A, E>(
       eff: Effect.Effect<A, E, Model.Service | ModelResolver.Service | Provider.Service | PluginHooks.Service>,
-    ) => Effect.runPromise(eff.pipe(Effect.provide(locServices)))
+      signal?: AbortSignal,
+    ) => Effect.runPromise(eff.pipe(Effect.provide(locServices)), { signal })
 
     const availableModels = Effect.gen(function* () {
       const models = yield* Model.Service
@@ -1024,7 +1266,11 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
                 }
                 return Message.assistant(parts)
               }
-              return Message.user(m.text)
+              return Message.user(m.images?.length ? [
+                ...(m.text ? [Message.text(m.text)] : []),
+                ...m.images.map((image) => ({ type: "media" as const,
+                  media: Media.base64(image.base64, image.mimeType), filename: image.filename })),
+              ] : m.text)
             })
 
             const toolDefs =
@@ -1047,6 +1293,7 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
               ...(input.toolChoice ? { toolChoice: input.toolChoice } : {}),
               ...(input.temperature !== undefined ? { temperature: input.temperature } : {}),
               ...(input.maxTokens !== undefined ? { maxOutputTokens: input.maxTokens } : {}),
+              ...(input.reasoningEffort !== undefined ? { providerOptions: { reasoningEffort: input.reasoningEffort } } : {}),
               headers: {
                 "x-opencode-session": sessionID,
                 "User-Agent": App.useragent(app),
@@ -1062,6 +1309,8 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
             let reasoningText = ""
             const toolCalls: GatewayToolCall[] = []
             let finishReason = "stop"
+            let promptTokens = 0
+            let completionTokens = 0
             const startedAtMs = Date.now()
 
             yield* llm.stream(prepared.request, prepared.options).pipe(
@@ -1085,6 +1334,8 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
                   if (event.reason?.normalized) {
                     finishReason = event.reason.normalized === "tool-calls" ? "tool_calls" : event.reason.normalized
                   }
+                  promptTokens += event.usage?.inputTokens ?? 0
+                  completionTokens += event.usage?.outputTokens ?? 0
                 }
                 return Effect.void
               }),
@@ -1109,8 +1360,10 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
               reasoningText,
               toolCalls,
               finishReason,
+              usage: { promptTokens, completionTokens, totalTokens: promptTokens + completionTokens },
             }
           }),
+          input.signal,
         )
       },
     }

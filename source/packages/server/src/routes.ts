@@ -49,6 +49,10 @@ import { handlers } from "./handlers"
 import { LarpcodeResetLayer } from "./handlers/larpcode-reset"
 import { LarpcodeSettingsLayer } from "./handlers/larpcode-settings"
 import { GambiarraMarketplaceLayer } from "./handlers/gambiarra-marketplace"
+import { GambiarraWebModelsLayer } from "./handlers/gambiarra-web-models"
+import { GambiarraPromptEnhancerLayer } from "./handlers/gambiarra-prompt-enhancer"
+import { GambiarraUpdatesLayer } from "./handlers/gambiarra-updates"
+import { GambiarraPrereleaseLayer } from "./handlers/gambiarra-prerelease"
 import { CatHorizonExtensionsApiLayer } from "./handlers/cathorizon-extensions-api"
 import { CatHorizonStudioLayer } from "./handlers/cathorizon-studio"
 import { CatHorizonSystemLayer } from "./handlers/cathorizon-system"
@@ -190,7 +194,7 @@ function makeRoutes<AuthError, AuthServices>(
     Layer.flatMap((context) => {
       const services = Layer.succeedContext(context)
       const bus = Context.get(context, Bus.Service)
-      const requestServices = Layer.merge(
+      const requestServices = Layer.mergeAll(
         Layer.succeedContext(
           Context.pick(
             Database.Service,
@@ -202,12 +206,17 @@ function makeRoutes<AuthError, AuthServices>(
           )(context),
         ),
         ServerInfo.layer(serviceURLs, Context.get(context, Global.Service).tmp, options.app),
+        Layer.succeed(CorsConfig, options),
       )
       const api = Layer.mergeAll(
         HttpApiBuilder.layer(Api, { openapiPath: "/openapi.json" }),
         LarpcodeResetLayer,
         LarpcodeSettingsLayer,
         GambiarraMarketplaceLayer,
+        GambiarraWebModelsLayer,
+        GambiarraPromptEnhancerLayer,
+        GambiarraUpdatesLayer,
+        GambiarraPrereleaseLayer,
         CatHorizonExtensionsApiLayer,
         CatHorizonStudioLayer,
         CatHorizonSystemLayer,
@@ -234,6 +243,7 @@ function makeRoutes<AuthError, AuthServices>(
         Layer.provide(authorizationLayer),
         Layer.provide(schemaErrorLayer),
         Layer.provide(auth),
+        Layer.provide(Layer.succeed(CorsConfig, options)),
         HttpRouter.provideRequest(requestServices),
         Layer.provideMerge(services),
         Layer.provideMerge(HttpRouter.layer),

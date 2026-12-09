@@ -39,10 +39,10 @@ const OS =
         : process.platform
 const description = (shell?: string, autoBackground = false) =>
   [
-    "Execute a shell command and return its output.",
+    "Execute a shell command ONLY for builds, tests, git, package managers, or running programs.",
+    "NEVER use shell/PowerShell for reading files (`Get-Content`/`cat` -> use `read`), listing folders (`Get-ChildItem`/`dir`/`ls` -> use `read` or `glob`), searching text (`Select-String`/`findstr` -> use `grep`), or creating/editing files (`Set-Content`/`Out-File`/`New-Item`/`echo >` -> use `write` or `edit`). Native tools access the filesystem directly and are 100x faster.",
     ...(shell ? [`Commands run on ${OS} using ${shell}.`] : []),
     "Quote file paths containing spaces or special characters.",
-    "Prefer dedicated tools over shell commands when possible.",
     "When output is large, the full result is saved to a file and a truncated preview is returned.",
     "Rely on automatic truncation unless filtering the output is more useful.",
     autoBackground

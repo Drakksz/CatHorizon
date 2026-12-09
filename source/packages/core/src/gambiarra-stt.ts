@@ -20,8 +20,8 @@ function resolveWhisperPaths(): { dir: string; cli: string; server: string | nul
     path.join(path.dirname(process.execPath), "..", "deps", "whisper"),
     path.join(path.dirname(process.execPath), "deps", "whisper"),
     path.join(localAppData, "Programs", "GambiarraCode", "deps", "whisper"),
-    path.join(localAppData, "Programs", "CatHorizon", "deps", "whisper"),
-    path.join(localAppData, "Programs", "CatHorizon", "deps", "whisper"),
+    path.join(localAppData, "Programs", "GambiarraInfinite", "deps", "whisper"),
+    path.join(localAppData, "Programs", "LarpCode", "deps", "whisper"),
   ]
   for (const dir of candidates) {
     if (!dir) continue
@@ -294,7 +294,7 @@ const TECH_PHONETIC_RULES: Array<[RegExp, string]> = [
   [/\b(?:open\s*ai|open\s*ia|openai)\b/gi, "OpenAI"],
   [/\b(?:geminai|gêmini|gemini)\b/gi, "Gemini"],
   [/\b(?:dip\s*sik|deep\s*seek|dipsik)\b/gi, "DeepSeek"],
-  [/\b(?:gambiarra\s+infinit[eiy]|gambiarra\s+infinte)\b/gi, "CatHorizon"],
+  [/\b(?:gambiarra\s+infinit[eiy]|gambiarra\s+infinte)\b/gi, "Gambiarra Infinite"],
 
   // Programming & Dev keywords (create, script, build, etc.)
   [/\b(?:crieite|crieit|criate|krieit|crie-te|criei-te|crie\s+ti|criei\s+ti|crie\s+it)\b/gi, "create"],

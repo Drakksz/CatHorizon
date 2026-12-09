@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.3.0",
+  "reviewed_at_utc": "2026-12-09T04:50:48.114341+00:00",
+  "owner": "Auxiliar 4 da equipe existente, sem subdelegação",
+  "status": "independent_review_completed_with_limits",
+  "scope": "Revisão independente dos relatórios existentes e dos pacotes locais; leitura de JSON, código dos exportadores, inventários, hashes e capturas já produzidas.",
+  "activity": {
+    "tests_rerun": false,
+    "product_or_fixture_started": false,
+    "build_sync_install_or_publication_executed": false,
+    "sources_assets_manifests_or_harnesses_edited": false,
+    "personal_profiles_or_real_credentials_read": false,
+    "only_created_file": "analysis/release-0.3.0-final-review-candidate-1.json",
+    "verification_cli_rerun": false
+  },
+  "decision": {
+    "runtime_validation_status": "runtime_validation_passed",
+    "applies_only_to": "Contratos efetivamente registrados nas execuções identificadas abaixo, com fixtures e opções de isolamento correspondentes.",
+    "package_identity_review": "passed",
+    "export_review": "passed_with_stated_scan_limits",
+    "blocking_findings_in_reviewed_scope": [],
+    "release_acceptance_claimed": false,
+    "installation_or_reinstallation_verified": false,
+    "publication_verified": false,
+    "runtime_parity_verified": false
+  },
+  "artifact_identity": {
+    "build_revision": "20261208-234406-26cff4",
+    "bun": "1.4.4",
+    "engine": {
+      "sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+      "bytes": 309039104,
+      "build_path": "source/.cathorizon-build/20261208-234406-26cff4/cli/cli-windows-x64/bin/opencode.exe",
+      "payload_path": "engine/opencode-cli.exe",
+      "build_file_stage_file_and_payload_entry_match": true,
+      "runtime_reports_reference_same_hash": true,
+      "reported_api_version": "0.3.0",
+      "native_host_version_display": "0.3.0+local"
+    },
+    "host": {
+      "payload_path": "CatHorizon.exe",
+      "sha256": "fa9d6f749bc48b7980f45dbc0771e40bf3aaf1595c128b2c0ccc75bf0b82f910",
+      "bytes": 2108416,
+      "payload_entry_matches_native_candidate_2": true
+    },
+    "artifacts": [
+      {
+        "path": "dist/release-0.3.0/CatHorizon-Payload.zip",
+        "bytes": 352650468,
+        "sha256": "a68fe4a60e6bbaee1db8de936bfcce427eccd2145ad36708c12b48d0578b30f4"
+      },
+      {
+        "path": "dist/release-0.3.0/CatHorizon-Setup.exe",
+        "bytes": 354449408,
+        "sha256": "1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e"
+      },
+      {
+        "path": "dist/release-0.3.0/CatHorizon-Source.zip",
+        "bytes": 82722075,
+        "sha256": "119621e697d35509655981e0f3846494458da7f7c1cd5b14479ae9398003cbd9"
+      }
+    ],
+    "artifact_hashes_and_sizes_match_release_integrity_report_and_sha256sums": true,
+    "compiled_inputs": {
+      "path": "analysis/release-0.3.0-engine-inputs.json",
+      "bytes": 885403,
+      "sha256": "286d94da648a9c8718650d711d81ca02e0c1aca5b898e694f8b582bcdb6a488d",
+      "source_root": "source",
+      "source_inputs": 1811,
+      "web_inputs": 2963,
+      "mismatches_against_source_zip_inventory": [],
+      "binding_to_release_payload_engine": true
+    },
+    "existing_integrity_verification": {
+      "path": "dist/release-0.3.0/integrity-verification.json",
+      "sha256": "4c8121ab49dc7fdc308dc445a6e38f3131087f60925586637153f87ea77c8bde",
+      "reported_success": true,
+      "payload_files": 39,
+      "source_files": 12762,
+      "v5_inputs_verified": 4604,
+      "exact_payload_embedding_reported": true,
+      "setup_payload_offset": 1043392,
+      "scope": "Resultado existente de verify_release; esta revisão reconferiu identidade dos artefatos e vínculos de inventário, sem repetir a suíte completa."
+    }
+  },
+  "evidence": [
+    {
+      "id": "source_final_v2",
+      "path": "analysis/release-0.3.0-source-tests-final-v2.json",
+      "local_sha256": "9ece7d2cb0eedc3fc1db355d0ee43de6b8aad9e988e01f62bf43bca5b48440c9",
+      "public_sha256": "4a86e2b43d90d2e520d8c530cbf78372490b20858156a23b6acdda893a6538b4",
+      "status": "passed_source_contracts",
+      "executed_passed": 10,
+      "executed_failed": 0,
+      "families": { "HTTP": 3, "PET": 7 },
+      "historical_passes_referenced_without_rerun": 30,
+      "harness_files_checked_against_report_and_source_zip": 9,
+      "harness_hash_mismatches": [],
+      "unique_loaded_modules_recorded": 0,
+      "limit": "Não equivale a 40 contratos reexecutados sobre o motor final; a auditoria de imports registrada está vazia."
+    },
+    {
+      "id": "source_coverage",
+      "path": "analysis/release-0.3.0-source-tests-final-v2-coverage.json",
+      "local_sha256": "d0df93c1aba5d41be59a69650051b91cd6906edff095eaf95e25d325c7adfaa5",
+      "public_sha256": "d0df93c1aba5d41be59a69650051b91cd6906edff095eaf95e25d325c7adfaa5",
+      "scope": "Snapshot estático anterior ao freeze final; não comprova inferência, registro funcional ou comportamento compilado.",
+      "compared_recovered_source_records": 1539,
+      "same_as_captured_build_inputs": 1535,
+      "changed_before_final_build": [
+        "packages/plugin-browser/src/connection.ts",
+        "packages/plugin-browser/src/skill.ts",
+        "packages/plugin-browser/src/tools.ts"
+      ],
+      "outside_captured_source_input_list": ["packages/util/src/gambiarra-native-shield.ts"],
+      "reference_web_records_matching_captured_build_inputs": 2878,
+      "note": "Ausência da lista de inputs observados não estabelece, por si só, perda de funcionalidade. O freeze final do browser foi conferido separadamente."
+    },
+    {
+      "id": "contracts_candidate_2",
+      "path": "analysis/release-0.3.0-contracts-candidate-2/result.json",
+      "local_sha256": "20c20320bbd5b523f7315415ed301a7763d857de70375be36c942d1bfaba5a81",
+      "public_sha256": "5fd8854013d4513c1be61990e6f4947aba9269900ebc5ab22175bf598b12fe5f",
+      "passed": 5,
+      "failed": 0,
+      "covers": ["PID próprio e readiness autenticado", "Recusa anônima", "HTML e módulos incorporados", "Geração local Auto JB, persistência e validação", "Pairing e cookie de sessão"],
+      "model_request": false,
+      "owned_process_stopped": true,
+      "tree_termination_confirmed": true
+    },
+    {
+      "id": "studio_candidate_1",
+      "path": "analysis/release-0.3.0-studio-candidate-1.json",
+      "local_sha256": "fff8396d702ea880477fb6ad73f132f4d2fda4646b680a1bd2bdaa77917b01a5",
+      "public_sha256": "73293383057238dbd8e128064d765a520f09242895ebbf7671294cd56d277334",
+      "passed": 35,
+      "failed": 0,
+      "engine_pid": 42340,
+      "screenshots_referenced_and_present": 15,
+      "page_errors": 0,
+      "console_errors": 0,
+      "covers": ["Seis abas do Studio", "Cachorro visível e movimento ao digitar", "Troca para gato e dupla", "Persistência após reload e OFF", "Prévia do enhancer por bypass #raw", "Fechamento do modal retido"],
+      "cleanup": { "tree_termination_confirmed": true, "exited": true }
+    },
+    {
+      "id": "composer_candidate_2",
+      "path": "analysis/release-0.3.0-composer-ui-candidate-2.json",
+      "local_sha256": "b350afccf5c9a3d1a612a1183e606de4d32c25c17657f351724fdadf43972bf2",
+      "public_sha256": "3b5ccd9540dcc5e82b41034103fc9ba06f1de22bcf12789409ce2a2405529e6c",
+      "passed": 21,
+      "failed": 0,
+      "engine_pid": 44260,
+      "screenshots_referenced_and_present": 12,
+      "page_errors": 0,
+      "console_403_messages": 6,
+      "blocked_out_of_scope_fixture_mutations": 6,
+      "covers": ["Composer real em workspace temporário", "Quatro modos e regras personalizadas persistidas", "Texto original entregue ao atalho e resultado da fixture aplicado", "Ação YouTube encaminhada somente à bridge mock"],
+      "remote_inference_verified": false,
+      "real_os_opener_called": false,
+      "cleanup": { "tree_termination_confirmed": true, "exited": true }
+    },
+    {
+      "id": "native_candidate_2",
+      "path": "analysis/release-0.3.0-native-smoke-candidate-2/result.json",
+      "local_sha256": "df2f90b6eed0b1c51994c83eb1e16025e1959c4c8e729a1b0f933bd6b1cc8b10",
+      "public_sha256": "dca069dea5606f4fc131655c32677c160d8ffbea3a8346660cc9c67d1f8e93e7",
+      "status": "passed",
+      "passed": 7,
+      "failed": 0,
+      "host_pid": 47824,
+      "engine_pid": 30748,
+      "mode": "matched_window_close_only",
+      "total_close_seconds": 0.507,
+      "host_exit_code": 0,
+      "remaining_job_pids": [],
+      "remaining_owned_listeners": [],
+      "forced_job_termination_used": false,
+      "qa_only_disabled_plugins": ["larpcode.provider.public-chat-bridge", "larpcode.provider.web-models"],
+      "limit": "Prova de WebView2 pronto e fechamento normal no perfil QA configurado. Não valida startup padrão com esses dois plugins ativos nem substitui a suíte completa do candidate1."
+    },
+    {
+      "id": "runtime_candidate_1",
+      "path": "analysis/release-0.3.0-runtime-candidate-1.json",
+      "local_sha256": "4924d33e33db0457e6950973004d60dd1eb9af8db367213703546bdfaaf52300",
+      "public_sha256": "4924d33e33db0457e6950973004d60dd1eb9af8db367213703546bdfaaf52300",
+      "passed": 24,
+      "failed": 0,
+      "scope": "Configuração dos quatro modos e regras, autenticação global, bypasses, vazio recusado, escolha OFF e pairing; sem aprimoramento por modelo remoto.",
+      "cleanup": { "tree_termination_confirmed": true, "exited": true }
+    },
+    {
+      "id": "gateway_protocols_candidate_1",
+      "path": "analysis/release-0.3.0-gateway-protocols-candidate-1.json",
+      "local_sha256": "3366055d17ab51d8fc22154fbf423b678439e357151ae370a65bb5ad6c68ed0d",
+      "public_sha256": "3366055d17ab51d8fc22154fbf423b678439e357151ae370a65bb5ad6c68ed0d",
+      "baseline_passed": 56,
+      "additional_checks_passed": 54,
+      "failed": 0,
+      "scope": "Entradas Chat, Messages e Responses com upstreams Chat/Responses locais; JSON, SSE, ferramentas, chave própria, exclusões e 404 pré-SSE.",
+      "unexpected_fixture_routes": 0,
+      "owned_process_exited": true,
+      "tree_termination_confirmed": true,
+      "remote_inference_verified": false
+    },
+    {
+      "id": "browser_source_smoke",
+      "path": "analysis/release-0.3.0-browser-final-smoke.json",
+      "local_sha256": "28cf22e138d04a607a56898fc55eef7bd2b202e1c9718ae209f4a21203f09d49",
+      "public_sha256": "28cf22e138d04a607a56898fc55eef7bd2b202e1c9718ae209f4a21203f09d49",
+      "status": "pass",
+      "checks_passed": 11,
+      "assertions": 17,
+      "freeze_manifest": "analysis/integration-0.3.0/agent3-browser-freeze.json",
+      "freeze_manifest_sha256": "a57bb8a29d84eb5da9d442dae7ef52f30c5c68eabf819687cd43e734637d5a65",
+      "archive_and_current_frozen_files_checked": 11,
+      "frozen_files_also_in_compiled_source_input_manifest": 8,
+      "hash_mismatches": [],
+      "remaining_owned_processes_reported": [],
+      "limit": "Smoke real Edge/CDP dos fontes congelados; não é prova do executor browser dentro do motor final."
+    }
+  ],
+  "export_review": {
+    "reviewed_archive": "dist/release-0.3.0/CatHorizon-Source.zip",
+    "text_entries_scanned": 10128,
+    "analysis_reports_scanned": 344,
+    "unsafe_member_paths": [],
+    "symlink_entries": [],
+    "private_profile_database_log_or_build_path_candidates": [],
+    "analysis_reports_retaining_personal_user_paths": [],
+    "delivery_inputs": 54,
+    "nested_analysis_reports": 9,
+    "nested_reports_match_exact_declared_set": true,
+    "delivery_hash_or_size_mismatches": [],
+    "sanitized_delivery_reports": 14,
+    "local_and_public_report_identities_consistent": true,
+    "secret_marker_findings_after_fixture_triage": [],
+    "triaged_candidates": [
+      { "path": "analysis/provider-editing-investigation.json", "classification": "Seletor de campo da interface, não valor de chave" },
+      { "path": "analysis/stt-integration.json", "classification": "Descrição explícita de senha aleatória omitida; confere com o gerador do relatório" },
+      { "path": "source/packages/http-recorder/test/redaction.test.ts", "classification": "String de formato Google usada como entrada de teste de redação, ao lado de example.test; nenhuma chave foi enviada a serviço" }
+    ],
+    "export_tools_match_archived_bytes": [
+      { "path": "tools/make_source_archive.py", "sha256": "1301518d587f331b255a6590745cf353aa20e3c5de06079ba3452b2a88abad59" },
+      { "path": "tools/prepare_github.py", "sha256": "805da05e45863d14b33cd8012bc4caf35f8ae1a0b99c0cb54a2c9555351c693c" },
+      { "path": "tools/verify_release.py", "sha256": "95fcece4d54be9e9e813083295cc7f6912367a3a0a5eebff860f89224f4573a8" }
+    ],
+    "observed_controls": [
+      "Caminhos de deliveryInputs canônicos, sem travessia, duplicação por casefold, links ou diretórios de backup/preimage.",
+      "Relatórios aninhados entram somente pelo caminho explícito; não há percurso recursivo de analysis.",
+      "Hashes públicos correspondem à saída sanitizada; localSha256/localBytes conservam identidade dos relatórios locais.",
+      "Source ZIP e snapshot GitHub usam a mesma função de anonimização de caminhos."
+    ],
+    "limits": [
+      "public_report_content anonimiza caminhos em relatórios JSON/MD; não é redator geral de credenciais.",
+      "A busca textual cobriu marcadores GitHub, chaves privadas, AWS, formatos OpenAI/Anthropic/Google, JWT e campos sensíveis em relatórios; não certifica ausência universal de segredos ou malware.",
+      "Esta revisão verifica o ZIP existente, sem executar os exportadores ou publicar o snapshot."
+    ]
+  },
+  "findings": [
+    {
+      "id": "QA-EVIDENCE-01",
+      "severity": "medium",
+      "category": "evidence_limit",
+      "release_blocker": false,
+      "location": "analysis/release-0.3.0-source-tests-final-v2.json:baseline_evidence/source_integrity",
+      "finding": "Os 30 contratos reaproveitados registram loaded_source_hashes_verified=0; os dois runs novos também têm imports vazios. A alegação de identidade de todas as dependências carregadas não é sustentada pelo relatório.",
+      "impact": "O PASS demonstra 10 contratos focados naquela rodada e referencia 30 passes históricos. Não comprova 40 execuções ou estabilidade de todos os módulos até o build final.",
+      "disposition": "Preservar a evidência e limitar a descrição. A identidade do build final é sustentada pelo manifesto compilado e pelos escopos runtime separados. Nenhuma alteração ou repetição de testes nesta revisão."
+    },
+    {
+      "id": "QA-EVIDENCE-02",
+      "severity": "info",
+      "category": "scope_limit",
+      "release_blocker": false,
+      "location": "analysis/release-0.3.0-native-smoke-candidate-2/result.json",
+      "finding": "O fechamento normal passou após opções QA desativarem dois plugins. O candidate2 usa close-only e não repete o percurso funcional que falhou no candidate1.",
+      "disposition": "Aceitar somente readiness e fechamento com essa configuração; não declarar startup padrão ou todos os fluxos nativos aprovados."
+    },
+    {
+      "id": "QA-EVIDENCE-03",
+      "severity": "info",
+      "category": "recorded_console_output",
+      "release_blocker": false,
+      "location": "analysis/release-0.3.0-composer-ui-candidate-2.json:ui",
+      "finding": "O composer tem zero page_errors, mas seis mensagens de recurso HTTP 403. A fixture registra seis mutações recusadas de warmup STT/worktree e seu guard devolve 403.",
+      "disposition": "Não afirmar console sem erros. As mutações recusadas e a ausência de inferência permanecem limites explícitos do harness."
+    }
+  ],
+  "prior_attempts": [
+    {
+      "path": "analysis/release-0.3.0-source-tests-final.json",
+      "status": "failed_or_incomplete",
+      "explanation": "Falhas HTTP/PET preservadas; final-v2 documenta correções e 10 contratos focados. O relatório anterior não foi reclassificado como aprovação."
+    },
+    {
+      "path": "analysis/release-0.3.0-composer-ui-candidate-1.json",
+      "status": "failed",
+      "explanation": "O editor deixou de ser encontrado após reload. Candidate2 registra reabertura real do rascunho e passou os 21 checks no mesmo motor; não comprova persistência automática de rascunho em todos os fluxos."
+    },
+    {
+      "path": "analysis/release-0.3.0-native-smoke-candidate-1/result.json",
+      "status": "failed",
+      "explanation": "autojb_visible=false e fechamento do contexto interromperam o percurso. Candidate2 tem escopo menor, com opções QA; a falha anterior permanece histórica, sem atribuição causal adicional nesta revisão."
+    },
+    {
+      "path": "analysis/release-0.3.0-installer-ui-candidate-1/report.json",
+      "sha256": "86277b61371caa99853cc8941390bd74f39f4e0a5b12508f18e921ad8d2b767a",
+      "status": "failed",
+      "failed_check": "document_title_cathorizon",
+      "other_recorded_checks_passed": 7,
+      "explanation": "Falha de expectativa de título do harness conforme coordenação; auxiliar 3 responsável pela correção. Não demonstra falha do instalador nem instalação/reinstalação aprovada."
+    },
+    {
+      "paths": ["analysis/release-0.3.0-package-build.stderr.log", "analysis/release-0.3.0-package-build-candidate-2.stderr.log"],
+      "status": "historical_failed_attempts_preserved",
+      "explanation": "Tentativas anteriores registraram bloqueio do manifesto de inputs e delivery input alterado. O aceite estático atual refere-se aos três hashes efetivamente presentes e ao integrity-verification.json correspondente; não à existência isolada de um setup ou a logs antigos."
+    }
+  ],
+  "overall_limits": [
+    "Sem inferência remota comprovada. Auto JB local, bypass do enhancer, fixture de reescrita e upstreams locais não equivalem a resposta de modelo externo.",
+    "YouTube no composer usa bridge mock; nenhuma abertura real do Windows ou autonomia ampla do PC é aprovada por essa prova.",
+    "Rust usa browser externo Edge/Chrome, sem ReviewPane Electron. Preview, Lighthouse e downloads não estão disponíveis nesse adapter externo.",
+    "Pets são overlays dentro da janela da aplicação; não são pets nativos na área de trabalho.",
+    "A medição nativa de 0.507 segundo é uma execução de fechamento normal após readiness; não é benchmark geral nem prova de crash cleanup.",
+    "Guards JavaScript, proxy de fixture e interceptação CDP não constituem sandbox de rede do sistema operacional.",
+    "Integridade estática do setup/payload não comprova instalação, reinstalação, inferência, antivírus ou publicação.",
+    "Documentação pendente pertence ao auxiliar 5 e não é classificada como novo blocker nesta revisão.",
+    "Este relatório foi criado após o Source ZIP identificado acima e ainda não integra seus bytes; nenhuma saída existente foi reempacotada."
+  ],
+  "review_commands": [
+    { "command": "python -B -I -", "purpose": "Leitura dos relatórios JSON existentes, contagem dos checks, hashes e comparação de identidades locais/públicas; scripts enviados pela entrada padrão.", "read_only": true },
+    { "command": "python -B -I -", "purpose": "hashlib/zipfile sobre os três pacotes existentes, inventários de payload e Source ZIP, compiled inputs e deliveryInputs; sem extração ou execução do produto.", "read_only": true },
+    { "command": "python -B -I -", "purpose": "Busca de marcadores e triagem de campos sensíveis no Source ZIP; nenhuma credencial candidata foi exibida ou usada.", "read_only": true },
+    { "tool": "functions.read/functions.grep", "purpose": "Inspeção do código de seleção, anonimização e verificação dos exportadores, além dos relatórios e capturas existentes.", "read_only": true }
+  ],
+  "screenshots_visually_reviewed": [
+    "analysis/release-0.3.0-studio-candidate-1/12-current-duo.png",
+    "analysis/release-0.3.0-native-smoke-candidate-2/ready-before-wm-close.png",
+    "analysis/release-0.3.0-composer-ui-candidate-2/06-shortcut-applied-fixture-0.3.0.png"
+  ]
+}

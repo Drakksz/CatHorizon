@@ -1,0 +1,17 @@
+{
+  "scope": "Full read-only verification of the sealed reference recovery after source integration",
+  "command": "python -B tools/verify_delivery.py --final --revision 5.0.1-recovered.2",
+  "passed": true,
+  "error_count": 0,
+  "verified": {
+    "originals": 18,
+    "vault": 6,
+    "web_assets": 2878,
+    "resources": 50,
+    "delivery_manifest": 34311,
+    "delivery_checksums": 34312,
+    "compiled_source_inputs": 12217
+  },
+  "reference_modified": false,
+  "product_runtime_verified": false
+}

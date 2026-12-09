@@ -26,6 +26,8 @@
   },
   "include": [
     "src",
+    "../v5-web/assets/cathorizon-local-actions.js",
+    "../v5-web/assets/_assets/cathorizon-composer-actions.js",
     "component-tests",
     "playwright.components.config.ts",
     "../stories/playwright/*.ts",

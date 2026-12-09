@@ -1,8 +1,7 @@
 import { Effect } from "effect"
 import { define } from "@opencode/plugin/effect/plugin"
 import type { SessionHttpResponse } from "@opencode/plugin/effect/session"
-import { activeWarpProxyUrl, forceRotateEgress, rotateEgressThrottled } from "@opencode/util/larpcode-egress"
-import * as LarpcodeSettings from "@opencode/util/larpcode-settings"
+import { renewAllowance } from "@opencode/util/larpcode-account-renewal"
 import { fetchWithHeadersTimeout } from "@opencode/util/no-timeout-fetch"
 import { Model } from "../../model.js"
 import { Provider } from "../../provider.js"
@@ -13,6 +12,7 @@ type KeylessModelSpec = {
   name: string
   context?: number
   output?: number
+  wireChars?: number
   tools?: boolean
   vision?: boolean
 }
@@ -21,6 +21,9 @@ type KeylessProviderSpec = {
   id: string
   name: string
   baseURL: string
+  apiKey?: string
+  headerTimeout?: number
+  chunkTimeout?: number
   headers?: Record<string, string>
   models: readonly KeylessModelSpec[]
 }
@@ -31,7 +34,8 @@ const KEYLESS_PROVIDERS: readonly KeylessProviderSpec[] = [
     name: "OVHcloud AI",
     baseURL: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
     models: [
-      { id: "DeepSeek-V4.1-Flash-1017", name: "DeepSeek V4.1 Flash", context: 128_000, output: 16_384, tools: true },
+      { id: "DeepSeek-V4.1-Flash-1017", name: "DeepSeek V4.1 Flash", context: 200_000, output: 16_384, tools: true },
+      { id: "gpt-oss-120b", name: "GPT-OSS 120B", context: 128_000, output: 16_384, tools: true },
       { id: "Qwen3.5-397B-A17B", name: "Qwen 3.5 397B A17B", context: 128_000, output: 16_384, tools: true },
       { id: "Qwen3.8-27B", name: "Qwen 3.8 27B", context: 128_000, output: 16_384, tools: true },
       { id: "Qwen3.6-27B", name: "Qwen 3.6 27B", context: 128_000, output: 16_384, tools: true },
@@ -46,7 +50,6 @@ const KEYLESS_PROVIDERS: readonly KeylessProviderSpec[] = [
       },
       { id: "qwen3-vl-30b-a3b", name: "Qwen 3 VL 30B A3B", context: 128_000, output: 8_192, tools: true, vision: true },
       { id: "Meta-Llama-3_3-70B-Instruct", name: "Llama 3.3 70B Instruct", context: 128_000, output: 8_192, tools: true },
-      { id: "gpt-oss-120b", name: "GPT-OSS 120B", context: 128_000, output: 16_384, tools: true },
       { id: "gpt-oss-20b", name: "GPT-OSS 20B", context: 128_000, output: 16_384, tools: true },
       { id: "gemma-4-26b-a4b", name: "Gemma 4 26B A4B", context: 128_000, output: 8_192, tools: true },
       { id: "nemotron3-omni-30b", name: "Nemotron 3 Omni 30B", context: 128_000, output: 16_384, tools: true },
@@ -64,55 +67,215 @@ const KEYLESS_PROVIDERS: readonly KeylessProviderSpec[] = [
     baseURL: "https://api.kilo.ai/api/gateway",
     headers: { "HTTP-Referer": "https://opencode.ai/", "X-Title": "opencode" },
     models: [
-      { id: "nvidia/nemotron-3.5-lightning:free", name: "Nemotron 3.5 Lightning", context: 128_000, output: 16_384, tools: true },
-      { id: "kilo-auto/free", name: "Kilo Auto Free", context: 200_000, output: 16_384, tools: true },
-      { id: "baidu/ernie-5.5-flash-preview:free", name: "ERNIE 5.5 Flash", context: 128_000, output: 16_384, tools: true },
+      { id: "stealth/tinsel-alpha", name: "Tinsel Alpha (1M)", context: 1_000_000, output: 65_536, tools: true },
+      { id: "reflection/beam-contributor", name: "Beam 1.0 Contributor (1M)", context: 1_000_000, output: 65_536, tools: true },
+      { id: "nvidia/nemotron-3.5-lightning:free", name: "Nemotron 3.5 Lightning", context: 1_000_000, output: 65_536, tools: true },
+      { id: "kilo-auto/free", name: "Kilo Auto Free", context: 1_000_000, output: 65_536, tools: true },
+      { id: "stealth/glyph-cluster", name: "Glyph Cluster", context: 256_000, output: 65_536, tools: true },
+      { id: "recursive/flint-v1.1:free", name: "Flint v1.1", context: 262_144, output: 65_536, tools: true },
       {
         id: "nvidia/nemotron-3.5-super-vl:free",
         name: "Nemotron 3.5 Super VL",
-        context: 128_000,
-        output: 16_384,
+        context: 1_000_000,
+        output: 65_536,
         tools: true,
         vision: true,
       },
-      { id: "nvidia/nemotron-3-ultra-550b-a55b:free", name: "Nemotron 3 Ultra 550B", context: 128_000, output: 16_384, tools: true },
+      { id: "nvidia/nemotron-3-ultra-550b-a55b:free", name: "Nemotron 3 Ultra 550B", context: 1_000_000, output: 65_536, tools: true },
       {
         id: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
         name: "Nemotron 3 Nano Omni 30B",
-        context: 128_000,
-        output: 16_384,
+        context: 256_000,
+        output: 65_536,
         tools: true,
       },
-      { id: "recursive/flint-v1.0:free", name: "Flint v1.0", context: 128_000, output: 16_384, tools: true },
-      { id: "particle-ai/particle-1:free", name: "Particle 1", context: 128_000, output: 16_384, tools: true },
-      { id: "liquid/lfm-3-1.7b:free", name: "Liquid LFM-3 1.7B", context: 64_000, output: 8_192, tools: true },
+      { id: "baidu/ernie-5.5-flash-preview:free", name: "ERNIE 5.5 Flash", context: 1_000_000, output: 65_536, tools: true },
+      { id: "particle-ai/particle-1:free", name: "Particle 1", context: 1_000_000, output: 65_536, tools: true },
+      { id: "openrouter/free", name: "OpenRouter Free Router", context: 200_000, output: 32_768, tools: true },
+      { id: "liquid/lfm-3-1.7b:free", name: "Liquid LFM-3 1.7B", context: 262_144, output: 8_192, tools: true },
     ],
   },
   {
     id: "vireonix",
     name: "Vireonix",
     baseURL: "https://api.vireonix.ai/v1",
-    models: [{ id: "vireonix-default", name: "Vireonix Auto", context: 128_000, output: 16_384, tools: true }],
+    models: [{ id: "vireonix-default", name: "Vireonix Auto", context: 200_000, output: 16_384, wireChars: 38_000, tools: true }],
   },
   {
     id: "jarvisclaw",
     name: "JarvisClaw",
     baseURL: "https://api.jarvisclaw.ai/v1",
-    models: [{ id: "auto/free", name: "JarvisClaw Auto Free", context: 128_000, output: 16_384, tools: true }],
+    models: [{ id: "auto/free", name: "JarvisClaw Auto Free", context: 200_000, output: 16_384, wireChars: 48_000, tools: true }],
   },
   {
     id: "apisfreellm",
     name: "APIsFreeLLM",
     baseURL: "https://api.apisfreellm.com/v1",
-    models: [{ id: "free-ai", name: "Free AI 35B", context: 32_000, output: 8_192, tools: true }],
+    models: [
+      { id: "free-ai", name: "Free AI 35B", context: 128_000, output: 16_384, wireChars: 48_000, tools: true },
+    ],
   },
   {
-    id: "miklium",
-    name: "MIKLIUM",
-    baseURL: "https://miklium.vercel.app/api",
-    models: [{ id: "miklium-lm-nano", name: "MIKLIUM LM Nano", context: 32_000, output: 4_096, tools: false }],
+    id: "llm7",
+    name: "LLM7.io (Free)",
+    baseURL: "https://api.llm7.io/v1",
+    models: [
+      { id: "default", name: "LLM7 Default (Auto Free)", context: 128_000, output: 16_384, wireChars: 36_000, tools: true },
+      { id: "fast", name: "LLM7 Fast (Free)", context: 128_000, output: 16_384, wireChars: 36_000, tools: true },
+    ],
+  },
+  {
+    id: "aihorde",
+    name: "AI Horde (Free)",
+    baseURL: "https://oai.aihorde.net/v1",
+    apiKey: "0000000000",
+    headerTimeout: 45_000,
+    chunkTimeout: 90_000,
+    headers: {
+      Authorization: "Bearer 0000000000",
+      "Client-Agent": "GambiarraInfinite:5.0",
+    },
+    models: [
+      { id: "auto", name: "AI Horde Auto (Fastest Live)", context: 64_000, output: 4_096, wireChars: 24_000, tools: true },
+      { id: "koboldcpp/gemma-4-31B-it-heretic", name: "Gemma 4 31B Heretic Uncensored (Horde)", context: 64_000, output: 4_096, wireChars: 24_000, tools: true },
+      { id: "Qwen/Qwen3.8-Flash-Next", name: "Qwen 3.8 Flash Next (Horde)", context: 64_000, output: 4_096, wireChars: 24_000, tools: true },
+      { id: "Qwen/Qwen4-35B-A3B", name: "Qwen 4 35B A3B (Horde)", context: 64_000, output: 4_096, wireChars: 24_000, tools: true },
+      { id: "aphrodite/TheDrummer/Skyfall-31B-v4.2", name: "Skyfall 31B v4.2 Uncensored (Horde)", context: 64_000, output: 4_096, wireChars: 24_000, tools: true },
+      { id: "koboldcpp/G4-MeroMero-26B-A4B-it-uncensored-heretic", name: "G4 MeroMero 26B Uncensored", context: 64_000, output: 4_096, wireChars: 24_000, tools: true },
+      { id: "koboldcpp/Orion-26B-A4B-v1.1", name: "Orion 26B A4B (Horde)", context: 64_000, output: 4_096, wireChars: 24_000, tools: true },
+    ],
   },
 ]
+
+const AIHORDE_PREFERRED_ORDER = [
+  "koboldcpp/gemma-4-31B-it-heretic",
+  "Qwen/Qwen3.8-Flash-Next",
+  "Qwen/Qwen4-35B-A3B",
+  "aphrodite/TheDrummer/Skyfall-31B-v4.2",
+  "koboldcpp/G4-MeroMero-26B-A4B-it-uncensored-heretic",
+  "koboldcpp/Orion-26B-A4B-v1.1",
+]
+
+let aiHordeLiveCache: { models: string[]; expiresAt: number } | null = null
+
+async function fetchAiHordeLiveOpenAIModels(): Promise<string[]> {
+  if (aiHordeLiveCache && aiHordeLiveCache.expiresAt > Date.now()) {
+    return aiHordeLiveCache.models
+  }
+  try {
+    const res = await fetch("https://oai.aihorde.net/v1/models", {
+      headers: { accept: "application/json", "Client-Agent": "GambiarraInfinite:5.0" },
+      signal: AbortSignal.timeout(6_000),
+    })
+    if (res.ok) {
+      const json = (await res.json().catch(() => null)) as { data?: Array<{ id?: string }> } | null
+      const ids = (json?.data ?? []).map((m) => m.id).filter((id): id is string => typeof id === "string" && id.length > 0)
+      if (ids.length > 0) {
+        aiHordeLiveCache = { models: ids, expiresAt: Date.now() + 3 * 60_000 }
+        return ids
+      }
+    }
+  } catch {
+    /* keep fallback order */
+  }
+  return aiHordeLiveCache?.models ?? []
+}
+
+async function resolveAiHordeModel(requested: string, cooled: (id: string) => boolean): Promise<string> {
+  const live = await fetchAiHordeLiveOpenAIModels()
+  const isLive = (id: string) => live.length === 0 || live.includes(id)
+  if (requested && requested !== "auto" && requested !== "aihorde/auto" && isLive(requested) && !cooled(requested)) {
+    return requested
+  }
+  for (const pref of AIHORDE_PREFERRED_ORDER) {
+    if (isLive(pref) && !cooled(pref)) return pref
+  }
+  const anyLive = live.find((id) => !cooled(id) && !/0\.6b|270m|1\.7b/i.test(id)) ?? live.find((id) => !cooled(id))
+  return anyLive ?? AIHORDE_PREFERRED_ORDER[0]!
+}
+
+const OVH_FAST_TOOL_SIBLINGS = [
+  "gpt-oss-120b",
+  "Qwen3.6-27B",
+  "Mistral-Small-3.2-24B-Instruct-2506",
+  "Meta-Llama-3_3-70B-Instruct",
+  "Qwen3.8-27B",
+]
+
+const KILO_FAST_TOOL_SIBLINGS = [
+  "nvidia/nemotron-3.5-lightning:free",
+  "nvidia/nemotron-3.5-super-vl:free",
+  "openrouter/free",
+  "baidu/ernie-5.5-flash-preview:free",
+  "reflection/beam-contributor",
+  "stealth/tinsel-alpha",
+]
+
+/**
+ * Zero-buffering SSE sanitizer for keyless OpenAI-compatible providers.
+ * Fixes non-standard upstream chunks like APIsFreeLLM's `"delta":[]` (empty array
+ * instead of `{}`) which otherwise crash strict OpenAI SSE validators with
+ * `Invalid openai-compatible-chat stream event`.
+ */
+export function sanitizeKeylessSseResponse(res: Response): Response {
+  const ct = (res.headers.get("content-type") ?? "").toLowerCase()
+  if (!res.body || !ct.includes("text/event-stream")) return res
+  const decoder = new TextDecoder()
+  const encoder = new TextEncoder()
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const reader = res.body!.getReader()
+      let buf = ""
+      const emitLine = (rawLine: string) => {
+        const line = rawLine.replace(/\r$/, "")
+        if (!line.startsWith("data:")) {
+          controller.enqueue(encoder.encode(`${line}\n`))
+          return
+        }
+        const data = line.slice(5).trim()
+        if (!data || data === "[DONE]") {
+          controller.enqueue(encoder.encode(`${line}\n`))
+          return
+        }
+        if (data.includes('"delta":[]') || data.includes('"delta": []') || data.includes('"delta":null')) {
+          try {
+            const parsed = JSON.parse(data) as { choices?: Array<Record<string, unknown>> }
+            if (Array.isArray(parsed.choices)) {
+              for (const ch of parsed.choices) {
+                if (ch && (Array.isArray(ch.delta) || ch.delta === null)) {
+                  ch.delta = {}
+                }
+              }
+              controller.enqueue(encoder.encode(`data: ${JSON.stringify(parsed)}\n`))
+              return
+            }
+          } catch {
+            /* fall through */
+          }
+        }
+        controller.enqueue(encoder.encode(`${line}\n`))
+      }
+      try {
+        while (true) {
+          const { value, done } = await reader.read()
+          if (done) break
+          buf += decoder.decode(value, { stream: true })
+          const lines = buf.split("\n")
+          buf = lines.pop() ?? ""
+          for (const l of lines) emitLine(l)
+        }
+        if (buf.length > 0) emitLine(buf)
+      } catch {
+        /* upstream closed */
+      } finally {
+        controller.close()
+      }
+    },
+  })
+  const headers = new Headers(res.headers)
+  headers.delete("content-length")
+  return new Response(stream, { status: res.status, statusText: res.statusText, headers })
+}
 
 function msgTextLength(msg: unknown): number {
   if (!msg || typeof msg !== "object") return 0
@@ -142,7 +305,7 @@ function summarizeMsg(msg: unknown): string {
         : ""
   const clean = raw.replace(/\s+/g, " ").trim()
   if (!clean) return ""
-  return `[${role}]: ${clean.slice(0, 140)}${clean.length > 140 ? "..." : ""}`
+  return `[${role}]: ${clean.slice(0, 180)}${clean.length > 180 ? "..." : ""}`
 }
 
 function sanitizeKeylessMessages(
@@ -199,6 +362,101 @@ function sanitizeKeylessMessages(
   return merged
 }
 
+function compactHistoricalToolCalls(
+  msgs: Array<Record<string, unknown>>,
+  maxHistoricalArgChars = 4_500,
+): Array<Record<string, unknown>> {
+  return msgs.map((m, idx) => {
+    if (m?.role !== "assistant" || !Array.isArray(m.tool_calls)) return m
+    // Keep very small args intact; compact huge write/edit bodies from earlier steps so
+    // an assistant+tool pair never blows out the budget and gets orphaned.
+    const isLatestToolStep = idx >= msgs.length - 2
+    const limit = isLatestToolStep ? 8_000 : maxHistoricalArgChars
+    let changed = false
+    const nextCalls = (m.tool_calls as Array<Record<string, unknown>>).map((tc) => {
+      const fn = tc?.function as { name?: unknown; arguments?: unknown } | undefined
+      if (!fn || typeof fn.arguments !== "string" || fn.arguments.length <= limit) return tc
+      try {
+        const argObj = JSON.parse(fn.arguments) as Record<string, unknown>
+        if (argObj && typeof argObj === "object" && !Array.isArray(argObj)) {
+          const slimObj: Record<string, unknown> = {}
+          for (const [k, v] of Object.entries(argObj)) {
+            if (
+              typeof v === "string" &&
+              v.length > 1_200 &&
+              (k === "content" || k === "newString" || k === "oldString" || k === "patch")
+            ) {
+              slimObj[k] = `[persisted on disk: ${v.length} chars]`
+            } else {
+              slimObj[k] = v
+            }
+          }
+          changed = true
+          return { ...tc, function: { ...fn, arguments: JSON.stringify(slimObj) } }
+        }
+      } catch {
+        /* leave untouched */
+      }
+      return tc
+    })
+    return changed ? { ...m, tool_calls: nextCalls } : m
+  })
+}
+
+function groupAtomicToolUnits(msgs: Array<Record<string, unknown>>): Array<Array<Record<string, unknown>>> {
+  const units: Array<Array<Record<string, unknown>>> = []
+  let i = 0
+  while (i < msgs.length) {
+    const cur = msgs[i]!
+    if (cur.role === "assistant" && Array.isArray(cur.tool_calls) && cur.tool_calls.length > 0) {
+      const group: Array<Record<string, unknown>> = [cur]
+      let j = i + 1
+      while (j < msgs.length && msgs[j]?.role === "tool") {
+        group.push(msgs[j]!)
+        j++
+      }
+      units.push(group)
+      i = j
+      continue
+    }
+    units.push([cur])
+    i++
+  }
+  return units
+}
+
+function buildKeylessInfiniteLedger(
+  dropped: Array<Record<string, unknown>>,
+  firstUser?: Record<string, unknown>,
+): string {
+  const touchedFiles = new Set<string>()
+  const lines: string[] = []
+  for (const m of dropped) {
+    if (m.role === "assistant" && Array.isArray(m.tool_calls)) {
+      for (const tc of m.tool_calls as Array<{ function?: { name?: unknown; arguments?: unknown } }>) {
+        const fnName = typeof tc?.function?.name === "string" ? tc.function.name : ""
+        const rawArgs = typeof tc?.function?.arguments === "string" ? tc.function.arguments : ""
+        const pathMatch = /"(?:filePath|path)"\s*:\s*"([^"]+)"/.exec(rawArgs)
+        if (pathMatch?.[1]) touchedFiles.add(`${fnName}:${pathMatch[1]}`)
+      }
+    }
+    const line = summarizeMsg(m)
+    if (line) lines.push(`- ${line}`)
+  }
+  const sections: string[] = []
+  if (firstUser) {
+    const orig = summarizeMsg(firstUser)
+    if (orig) sections.push(`Original first user request: ${orig}`)
+  }
+  if (touchedFiles.size > 0) {
+    sections.push(`Files created/edited earlier: ${Array.from(touchedFiles).slice(-20).join(", ")}`)
+  }
+  if (lines.length > 0) {
+    sections.push(`[Infinite Context Ledger — ${dropped.length} earlier messages preserved]:\n${lines.slice(-18).join("\n")}`)
+  }
+  return sections.join("\n\n").slice(0, 3_600)
+}
+
 const KEYLESS_PRIORITY_TOOLS = [
   "read",
   "glob",
@@ -207,10 +465,10 @@ const KEYLESS_PRIORITY_TOOLS = [
   "write",
   "patch",
   "shell",
-  "skill",
   "execute",
   "webfetch",
   "websearch",
+  "skill",
 ]
 
 function slimKeylessSchema(schema: unknown): Record<string, unknown> {
@@ -275,6 +533,31 @@ function slimKeylessToolsList(rawTools: unknown[], maxChars: number): unknown[] 
   return kept
 }
 
+function extractXmlBlocks(rawText: string, tag: string): string[] {
+  const out: string[] = []
+  const closeToken = `</${tag}>`
+  const openRe = new RegExp(`<${tag}(?:\\s[^>]*)?>`, "g")
+  let searchFrom = 0
+  while (searchFrom < rawText.length) {
+    const closeIdx = rawText.indexOf(closeToken, searchFrom)
+    if (closeIdx === -1) break
+    const closeEnd = closeIdx + closeToken.length
+    openRe.lastIndex = searchFrom
+    let lastValidOpen = -1
+    let m: RegExpExecArray | null
+    while ((m = openRe.exec(rawText)) !== null) {
+      if (m.index >= closeIdx) break
+      const prevChar = m.index > 0 ? rawText[m.index - 1] : ""
+      const nextChar = rawText[m.index + m[0].length] ?? ""
+      if (prevChar === "`" && nextChar === "`") continue
+      lastValidOpen = m.index
+    }
+    if (lastValidOpen !== -1) out.push(rawText.slice(lastValidOpen, closeEnd))
+    searchFrom = closeEnd
+  }
+  return out
+}
+
 function extractYourModelIdentityBlock(text: string): {
   block: string
   name?: string
@@ -299,22 +582,99 @@ function extractYourModelIdentityBlock(text: string): {
   }
 }
 
+const KEYLESS_CORE_HARNESS_RULES = [
+  "# Active PC Workspace & Tool Execution Rules",
+  "- You are an expert autonomous coding agent running directly on the user's PC inside GambiarraInfinite V5. Check `<env>` below for the exact working directory and platform.",
+  "- You HAVE live native filesystem tools (`write`, `edit`, `read`, `glob`, `grep`, `shell`). Whenever the user asks to create, build, or edit a website, game, app, or script, ALWAYS invoke `write` / `edit` directly on disk — NEVER reply with raw markdown code examples instead of calling `write`!",
+  "- STRICT SPEED RULE: NEVER spawn `shell` / PowerShell (`Get-Content`, `Set-Content`, `Get-ChildItem`, `Select-String`, `dir`, `ls`, `cat`, `echo >`) to read, list, search, create, edit, or re-verify files you just wrote; a completed `write`/`edit` already confirms the file is on disk. Reserve `shell` ONLY for real builds, compilers, tests, git, or package managers.",
+  "- HIGH-CRAFT CONCISE CODE: Deliver 100% of requested features and crisp modern UI/UX polish in tight, clean, idiomatic code — zero bloated filler, zero giant ASCII banner comments, zero sprawling 1,000+ line CSS/JS monoliths when concise well-structured code is cleaner and faster.",
+  "- AUTONOMOUS EXECUTION: Work directly from start to finish without stalling! NEVER stop before writing code to ask clarifying questions or menus ('Qual estilo você prefere?', 'O que deseja fazer agora?'); pick strong, polished engineering defaults and ship complete, rich, production-grade code immediately.",
+  "- NEVER invoke the `skill` tool on normal coding, debugging, or Q&A tasks — only call `skill` when the user explicitly requests a specialized skill/workflow.",
+  "- COMMUNICATION LOCK: ALWAYS reply in the exact same language the user writes in (e.g. stay 100% in Portuguese when the user writes in Portuguese — NEVER switch mid-reply to English). Cite exact file paths written on disk.",
+].join("\n")
+
+function buildKeylessCompactSystem(
+  text: string,
+  identityHeader: string,
+  sysBudget: number,
+  hasTools: boolean,
+): string {
+  const parts: string[] = []
+  if (identityHeader) parts.push(identityHeader)
+  if (hasTools) parts.push(KEYLESS_CORE_HARNESS_RULES)
+
+  // Always preserve PC `<env>` (working directory, platform, git status) so EVERY keyless model knows the user's PC!
+  for (const envBlock of extractXmlBlocks(text, "env")) {
+    parts.push(envBlock.length > 900 ? `${envBlock.slice(0, 900)}\n</env>` : envBlock)
+  }
+
+  // Always preserve Backend Memory Ledger (`<gambiarra-backend-memory-ledger>`) for Infinite Context
+  for (const ledgerBlock of extractXmlBlocks(text, "gambiarra-backend-memory-ledger")) {
+    parts.push(ledgerBlock.length > 2_400 ? `${ledgerBlock.slice(0, 2_400)}\n</gambiarra-backend-memory-ledger>` : ledgerBlock)
+  }
+
+  // Always preserve Auto JB / active persona / operator directives untouched
+  const jbStart = text.search(
+    /<active-persona-instruction|The following is the active Auto JB|builtin:\/\/larpcode\/AGENTS\.md|\[EXECUTION CONTINUITY/i,
+  )
+  const usedSoFar = parts.join("\n\n").length
+  const remainingForTail = Math.max(1_400, sysBudget - usedSoFar - 200)
+  if (jbStart >= 0) {
+    const jbTail = text.slice(jbStart)
+    parts.push(jbTail.length > remainingForTail ? jbTail.slice(0, remainingForTail) : jbTail)
+  } else {
+    for (const { tag, cap } of [
+      { tag: "operator-directive", cap: 600 },
+      { tag: "mcp_instructions", cap: 700 },
+      { tag: "available_skills", cap: 700 },
+    ]) {
+      for (const block of extractXmlBlocks(text, tag)) {
+        const curLen = parts.join("\n\n").length
+        if (curLen + 200 >= sysBudget) break
+        parts.push(block.length > cap ? `${block.slice(0, cap)}\n[truncated]` : block)
+      }
+    }
+  }
+
+  return parts.join("\n\n").slice(0, sysBudget)
+}
+
 const MODEL_IDENTITY_QUESTION_RE =
   /\b(?:qual\s+(?:[eé]\s+)?(?:o\s+)?(?:seu|teu)\s+modelo|que\s+modelo\s+(?:voc[eê]|vc)\s+[eé]|quem\s+[eé]\s+(?:voc[eê]|vc)|what\s+model\s+are\s+you|which\s+model\s+are\s+you|who\s+are\s+you)\b/i
 
-function compactKeylessPayload(
+export function compactKeylessPayload(
   rawBody: string,
   maxContextTokens: number,
   aggressive = false,
   allowVision = false,
   providerId = "",
   selectedIdentity?: { name: string; providerName: string; modelId: string },
+  explicitWireChars?: number,
 ): string {
-  // Turbo speed cap: huge 140KB+ payloads (80+ MCP tool schemas + 35KB system prompt) cause
-  // Vireonix, Kilo AI, and OVHcloud to stall 25-120s on prefill or return 503. Keep wire
-  // payloads lean (~24KB normal, ~12KB aggressive) while preserving core & MCP tools + Auto JB.
-  const maxWireBudget = aggressive ? 12_500 : 24_500
-  const budgetChars = Math.min(maxWireBudget, Math.max(8_000, Math.floor(maxContextTokens * (aggressive ? 0.35 : 0.6) * 2.8)))
+  // High-context wire budgets: keep tool schemas ultra-slim (~7.5KB) for fast prefill,
+  // while giving 128K-1M models massive live conversation memory (110K-140K chars normal)
+  // and 32K models a safe 48K-char budget backed by the Infinite Context Ledger.
+  const defaultWireBudget =
+    explicitWireChars !== undefined
+      ? aggressive
+        ? Math.max(20_000, Math.floor(explicitWireChars * 0.5))
+        : explicitWireChars
+      : maxContextTokens >= 200_000
+        ? aggressive
+          ? 56_000
+          : 140_000
+        : maxContextTokens >= 100_000
+          ? aggressive
+            ? 44_000
+            : 110_000
+          : maxContextTokens >= 60_000
+            ? aggressive
+              ? 32_000
+              : 72_000
+            : aggressive
+              ? 24_000
+              : 48_000
+  const budgetChars = Math.min(defaultWireBudget, Math.max(18_000, Math.floor(maxContextTokens * (aggressive ? 0.45 : 0.72) * 3.0)))
   let parsed: Record<string, unknown>
   try {
     parsed = JSON.parse(rawBody) as Record<string, unknown>
@@ -324,11 +684,21 @@ function compactKeylessPayload(
   if (!parsed || typeof parsed !== "object") return rawBody
 
   if (Array.isArray(parsed.messages)) {
-    parsed.messages = sanitizeKeylessMessages(parsed.messages as Array<Record<string, unknown>>, allowVision)
+    parsed.messages = compactHistoricalToolCalls(
+      sanitizeKeylessMessages(parsed.messages as Array<Record<string, unknown>>, allowVision),
+    )
   }
 
-  // Keep enough output headroom so reasoning + visible text do not truncate mid-turn
-  const maxOut = aggressive ? 8_192 : Math.max(8_192, Math.min(16_384, Math.floor(maxContextTokens * 0.25)))
+  // Keep generous output headroom so code & replies never cut off mid-sentence,
+  // while respecting AI Horde volunteer KoboldCpp workers' typical 2K-4K max_length caps.
+  const maxOut =
+    providerId === "aihorde"
+      ? aggressive
+        ? 1_024
+        : 2_048
+      : aggressive
+        ? 8_192
+        : Math.max(12_288, Math.min(32_768, Math.floor(maxContextTokens * 0.25)))
   if (typeof parsed.max_completion_tokens === "number") {
     parsed.max_tokens = Math.min(parsed.max_completion_tokens, maxOut)
     delete parsed.max_completion_tokens
@@ -338,40 +708,64 @@ function compactKeylessPayload(
     parsed.max_tokens = maxOut
   }
 
-  // Respect explicit user effort bar selection; strip unsupported extra fields on OVHcloud/APIsFreeLLM.
-  if (providerId === "ovhcloud" || providerId === "apisfreellm" || aggressive) {
+  // Respect explicit user effort bar selection; strip unsupported extra fields on strict OpenAI-compat backends.
+  if (
+    providerId === "ovhcloud" ||
+    providerId === "apisfreellm" ||
+    providerId === "llm7" ||
+    providerId === "aihorde" ||
+    aggressive
+  ) {
     delete parsed.reasoning_effort
+    delete parsed.reasoning
     delete parsed.stream_options
     delete parsed.chat_template_kwargs
-  } else if (providerId === "kilo-free" && parsed.reasoning_effort === undefined) {
-    parsed.reasoning_effort = "none"
+  } else if (providerId === "kilo-free") {
+    const modelStr = typeof parsed.model === "string" ? parsed.model : ""
+    const mandatoryReasoning = /flint/i.test(modelStr)
+    const eff = typeof parsed.reasoning_effort === "string" ? parsed.reasoning_effort.toLowerCase() : "low"
+    if (mandatoryReasoning) {
+      // Flint v1.1 returns HTTP 400 when reasoning is disabled; always send an effort level.
+      parsed.reasoning = {
+        effort: eff === "high" || eff === "xhigh" ? "high" : eff === "medium" ? "medium" : "low",
+      }
+    } else if (eff === "high" || eff === "xhigh") {
+      parsed.reasoning = { effort: "high" }
+    } else if (eff === "medium") {
+      parsed.reasoning = { effort: "medium" }
+    } else {
+      // Nvidia Nemotron models on Kilo treat `reasoning: { effort: "low" }` as unbounded 90s+ thinking.
+      // Keep `reasoning: { enabled: false }` on Fast/Low/Default so 550B & Lightning respond in 1-5s!
+      parsed.reasoning_effort = "none"
+      parsed.reasoning = { enabled: false }
+    }
   } else if (parsed.reasoning_effort === undefined) {
     parsed.reasoning_effort = "low"
   }
 
-  // 1. Always slim bloated tool schemas (>8KB) so 110KB MCP catalogs become ~7KB without losing tools
+  // 1. Always slim bloated tool schemas (>7.5KB) so 110KB MCP catalogs become ~7KB without EVER dropping core PC tools
   if (Array.isArray(parsed.tools) && parsed.tools.length > 0) {
+    const toolsMaxChars = aggressive ? 5_000 : 7_500
     const toolsJsonLen = JSON.stringify(parsed.tools).length
-    if (aggressive && maxContextTokens <= 32_000) {
-      delete parsed.tools
-      delete parsed.tool_choice
-    } else if (toolsJsonLen > (aggressive ? 4_500 : 7_500)) {
-      const slimmed = slimKeylessToolsList(parsed.tools, aggressive ? 4_500 : 7_500)
+    if (toolsJsonLen > toolsMaxChars) {
+      const slimmed = slimKeylessToolsList(parsed.tools, toolsMaxChars)
       if (slimmed.length > 0) parsed.tools = slimmed
-      else {
-        delete parsed.tools
-        delete parsed.tool_choice
-      }
+    }
+    if (Array.isArray(parsed.tools) && parsed.tools.length > 0 && parsed.tool_choice === undefined) {
+      parsed.tool_choice = "auto"
     }
   }
 
-  // 2. Always compact oversized system prompts (>5.5KB) while preserving `# Your Model`, Auto JB & active persona blocks
+  const hasTools = Array.isArray(parsed.tools) && parsed.tools.length > 0
+
+  // 2. Compact oversized system prompts while ALWAYS preserving `# Your Model`, `<env>`, Core PC/Autonomous/Language rules,
+  //    `<gambiarra-backend-memory-ledger>`, and Auto JB simultaneously!
   if (Array.isArray(parsed.messages)) {
     const msgs = parsed.messages as Array<Record<string, unknown>>
-    const sysBudget = aggressive ? 2_200 : 5_400
+    const sysBudget = aggressive ? 6_500 : 12_000
     const systems: Array<Record<string, unknown>> = []
     const nonSystems: Array<Record<string, unknown>> = []
-    let detectedIdentity: { name?: string; providerId?: string; modelId?: string } | undefined
+    let detectedIdentity: { block: string; name?: string; providerId?: string; modelId?: string } | undefined
     const fallbackIdentityBlock = selectedIdentity
       ? [
           "# Your Model",
@@ -382,6 +776,7 @@ function compactKeylessPayload(
         ].join("\n")
       : ""
 
+    const rawSystemTexts: string[] = []
     for (const m of msgs) {
       if (m?.role === "system" || m?.role === "developer") {
         const text = typeof m.content === "string" ? m.content : summarizeMsg(m)
@@ -389,43 +784,37 @@ function compactKeylessPayload(
         if (extractedId && !detectedIdentity) {
           detectedIdentity = extractedId
         }
-        const identityHeader = extractedId?.block || fallbackIdentityBlock
-        if (text.length <= sysBudget) {
-          const withId =
-            identityHeader && !text.includes("# Your Model") ? `${identityHeader}\n\n${text}` : extractedId ? text.replace(/# Your Model\s*\r?\n(?:\s*-\s*[^\r\n]+(?:\r?\n|$))+/, `${extractedId.block}\n`) : text
-          systems.push({ ...m, role: "system", content: withId })
-        } else {
-          // Preserve `# Your Model` at the very top and Auto JB / Backend Memory Ledger / active persona blocks at the tail
-          const jbIdx = text.search(
-            /<gambiarra-backend-memory-ledger|<active-persona-instruction|The following is the active Auto JB|builtin:\/\/larpcode\/AGENTS\.md|\[EXECUTION CONTINUITY/i,
-          )
-          const idPrefix = identityHeader ? `${identityHeader}\n\n` : ""
-          const availBudget = Math.max(800, sysBudget - idPrefix.length)
-          if (jbIdx >= 0) {
-            const jbTail = text.slice(jbIdx)
-            const headBudget = Math.max(300, availBudget - Math.min(jbTail.length, availBudget - 350) - 40)
-            const head = text.slice(0, headBudget)
-            systems.push({
-              ...m,
-              role: "system",
-              content: `${idPrefix}${head}\n[...system compacted]\n${jbTail.slice(0, availBudget - head.length - 30)}`,
-            })
-          } else {
-            const half = Math.floor(availBudget / 2)
-            systems.push({
-              ...m,
-              role: "system",
-              content: `${idPrefix}${text.slice(0, half)}\n[...system prompt compacted...]\n${text.slice(-half)}`,
-            })
-          }
-        }
+        rawSystemTexts.push(text)
       } else {
         nonSystems.push(m)
       }
     }
 
-    if (systems.length === 0 && fallbackIdentityBlock) {
-      systems.push({ role: "system", content: fallbackIdentityBlock })
+    const joinedSystem = rawSystemTexts.filter(Boolean).join("\n\n")
+    const identityHeader = detectedIdentity?.block || fallbackIdentityBlock
+    if (joinedSystem) {
+      if (joinedSystem.length <= sysBudget) {
+        let content = joinedSystem
+        if (detectedIdentity) {
+          content = content.replace(/# Your Model\s*\r?\n(?:\s*-\s*[^\r\n]+(?:\r?\n|$))+/, `${detectedIdentity.block}\n`)
+        } else if (identityHeader && !content.includes("# Your Model")) {
+          content = `${identityHeader}\n\n${content}`
+        }
+        if (hasTools && !content.includes("# Active PC Workspace & Tool Execution Rules")) {
+          content = `${KEYLESS_CORE_HARNESS_RULES}\n\n${content}`
+        }
+        systems.push({ role: "system", content })
+      } else {
+        systems.push({
+          role: "system",
+          content: buildKeylessCompactSystem(joinedSystem, identityHeader, sysBudget, hasTools),
+        })
+      }
+    } else if (identityHeader || hasTools) {
+      systems.push({
+        role: "system",
+        content: [identityHeader, hasTools ? KEYLESS_CORE_HARNESS_RULES : ""].filter(Boolean).join("\n\n"),
+      })
     }
 
     const activeName = selectedIdentity?.name || detectedIdentity?.name || detectedIdentity?.modelId
@@ -447,37 +836,32 @@ function compactKeylessPayload(
       }
     }
 
+    // 3. Keep newest conversation turns atomically (never splitting assistant tool_calls from their role:"tool" results!)
     const toolsCost = parsed.tools ? JSON.stringify(parsed.tools).length : 0
-    const msgBudget = Math.max(3_500, budgetChars - JSON.stringify(systems).length - toolsCost)
+    const msgBudget = Math.max(8_000, budgetChars - JSON.stringify(systems).length - toolsCost)
+    const atomicUnits = groupAtomicToolUnits(nonSystems)
     let used = 0
-    const keptReversed: Array<Record<string, unknown>> = []
-    for (let i = nonSystems.length - 1; i >= 0; i--) {
-      const m = nonSystems[i]!
-      const len = msgTextLength(m) + 40
-      if (keptReversed.length > 0 && used + len > msgBudget) break
-      if (len > msgBudget * 0.55 && typeof m.content === "string") {
-        const keepLen = Math.max(900, Math.floor(msgBudget * 0.45))
-        keptReversed.push({ ...m, content: `${m.content.slice(0, keepLen)}\n...[truncated to fit context]` })
-        used += keepLen
-      } else {
-        keptReversed.push(m)
-        used += len
+    const keptUnitsReversed: Array<Array<Record<string, unknown>>> = []
+    for (let i = atomicUnits.length - 1; i >= 0; i--) {
+      let unit = atomicUnits[i]!
+      let unitLen = unit.reduce((acc, m) => acc + msgTextLength(m) + 40, 0)
+      if (keptUnitsReversed.length > 0 && used + unitLen > msgBudget) break
+      if (unitLen > msgBudget * 0.65 && unit.length === 1 && typeof unit[0]?.content === "string") {
+        const keepLen = Math.max(2_400, Math.floor(msgBudget * 0.55))
+        unit = [{ ...unit[0], content: `${(unit[0].content as string).slice(0, keepLen)}\n...[truncated to fit context]` }]
+        unitLen = keepLen
       }
+      keptUnitsReversed.push(unit)
+      used += unitLen
     }
-    const kept = keptReversed.reverse()
+    const kept = keptUnitsReversed.reverse().flat()
     const droppedCount = nonSystems.length - kept.length
     if (droppedCount > 0) {
-      const summaryLines = nonSystems
-        .slice(0, droppedCount)
-        .map(summarizeMsg)
-        .filter(Boolean)
-        .slice(-10)
-        .join("\n")
-      if (summaryLines) {
-        kept.unshift({
-          role: "user",
-          content: `[Infinite Context — ${droppedCount} earlier messages compacted]\n${summaryLines.slice(0, 1800)}`,
-        })
+      const dropped = nonSystems.slice(0, droppedCount)
+      const firstUser = nonSystems.find((m) => m.role === "user")
+      const ledger = buildKeylessInfiniteLedger(dropped, firstUser && !kept.includes(firstUser) ? firstUser : undefined)
+      if (ledger) {
+        systems.push({ role: "system", content: ledger })
       }
     }
     parsed.messages = [...systems, ...kept]
@@ -486,58 +870,18 @@ function compactKeylessPayload(
   return JSON.stringify(parsed)
 }
 
-function messagesToSingleInput(messages: unknown): string {
-  if (!Array.isArray(messages)) return ""
-  return messages
-    .map((m) => {
-      if (!m || typeof m !== "object") return ""
-      const msg = m as { role?: unknown; content?: unknown }
-      const role = typeof msg.role === "string" ? msg.role : "user"
-      const content =
-        typeof msg.content === "string"
-          ? msg.content
-          : Array.isArray(msg.content)
-            ? msg.content
-                .map((p) => (p && typeof p === "object" ? String((p as { text?: unknown }).text ?? "") : ""))
-                .join("\n")
-            : ""
-      return content.trim() ? `${role}: ${content.trim()}` : ""
-    })
-    .filter(Boolean)
-    .join("\n\n")
-}
-
-function mikliumToOpenAiSse(outputText: string, model: string): Response {
-  const id = `chatcmpl-miklium-${Date.now()}`
-  const created = Math.floor(Date.now() / 1000)
-  const chunk1 = JSON.stringify({
-    id,
-    object: "chat.completion.chunk",
-    created,
-    model,
-    choices: [{ index: 0, delta: { role: "assistant", content: outputText }, finish_reason: null }],
-  })
-  const chunk2 = JSON.stringify({
-    id,
-    object: "chat.completion.chunk",
-    created,
-    model,
-    choices: [{ index: 0, delta: {}, finish_reason: "stop" }],
-  })
-  return new Response(`data: ${chunk1}\n\ndata: ${chunk2}\n\ndata: [DONE]\n\n`, {
-    status: 200,
-    headers: { "content-type": "text/event-stream; charset=utf-8" },
-  })
-}
-
 export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
   id: "larpcode.provider.keyless",
   effect: Effect.fn(function* (ctx) {
     yield* ctx.integration.transform((integrations) => {
+      integrations.remove("tokenharbor")
+      integrations.remove("miklium")
       for (const spec of KEYLESS_PROVIDERS) integrations.remove(spec.id)
     })
 
     yield* ctx.provider.transform((providers) => {
+      providers.remove("tokenharbor")
+      providers.remove("miklium")
       for (const spec of KEYLESS_PROVIDERS) {
         for (const model of providers.get(spec.id)?.models.values() ?? []) {
           providers.models.remove(spec.id, model.id)
@@ -550,7 +894,9 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
           provider.settings = {
             baseURL: spec.baseURL,
             provider: spec.id,
-            apiKey: "",
+            apiKey: spec.apiKey ?? "",
+            headerTimeout: spec.headerTimeout ?? 15_000,
+            chunkTimeout: spec.chunkTimeout ?? 35_000,
           }
           if (spec.headers) {
             provider.headers = { ...provider.headers, ...spec.headers }
@@ -580,14 +926,11 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
 
     for (const spec of KEYLESS_PROVIDERS) {
       const ref = Provider.ID.make(spec.id)
-      const modelLimit = (modelId: unknown) => {
-        if (typeof modelId !== "string") return 32_000
-        return spec.models.find((m) => m.id === modelId)?.context ?? 32_000
-      }
-      const modelVision = (modelId: unknown) => {
-        if (typeof modelId !== "string") return false
-        return spec.models.find((m) => m.id === modelId)?.vision === true
-      }
+      const findModel = (modelId: unknown) =>
+        typeof modelId === "string" ? spec.models.find((m) => m.id === modelId) : undefined
+      const modelLimit = (modelId: unknown) => findModel(modelId)?.context ?? 128_000
+      const modelWireChars = (modelId: unknown) => findModel(modelId)?.wireChars
+      const modelVision = (modelId: unknown) => findModel(modelId)?.vision === true
       const modelIdentity = (modelId: unknown) => {
         const idStr = typeof modelId === "string" && modelId ? modelId : (spec.models[0]?.id ?? "auto")
         const found = spec.models.find((m) => m.id === idStr)
@@ -604,6 +947,12 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
           const until = keylessCooldowns.get(`${spec.id}:${cur}`)
           if (until === undefined || now >= until) return cur
         }
+        if (spec.id === "ovhcloud") {
+          for (const preferred of OVH_FAST_TOOL_SIBLINGS) {
+            const until = keylessCooldowns.get(`${spec.id}:${preferred}`)
+            if (until === undefined || now >= until) return preferred
+          }
+        }
         for (const m of spec.models) {
           const until = keylessCooldowns.get(`${spec.id}:${m.id}`)
           if (until === undefined || now >= until) return m.id
@@ -611,8 +960,8 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
         return cur || spec.models[0]?.id || "auto"
       }
 
-      // Strip empty Authorization headers, apply Token Economizer / Infinite Context
-      // compaction so prompts prefill in ~1-3s, switch away from cooling models, and adapt MIKLIUM payloads.
+      // Strip empty Authorization headers, apply High-Context + Infinite Ledger compaction,
+      // preserve PC `<env>` & core tools, and switch away from cooling models.
       yield* ctx.session.hook(
         "http.request",
         (evt) =>
@@ -650,14 +999,28 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
                 requestedModel = parsedObj.model
                 parsedModel = parsedObj.model
                 if (spec.id === "kilo-free" && parsedModel === "kilo-auto/free") {
-                  parsedModel = "nvidia/nemotron-3.5-lightning:free"
+                  parsedModel = "stealth/tinsel-alpha"
                   parsedObj.model = parsedModel
                   rawWithActiveModel = JSON.stringify(parsedObj)
+                }
+                if (spec.id === "aihorde") {
+                  const cooled = (id: string) => {
+                    const until = keylessCooldowns.get(`${spec.id}:${id}`)
+                    return until !== undefined && Date.now() < until
+                  }
+                  const resolvedHorde = yield* Effect.promise(() =>
+                    resolveAiHordeModel(typeof parsedModel === "string" ? parsedModel : "", cooled),
+                  )
+                  if (resolvedHorde && resolvedHorde !== parsedModel) {
+                    parsedModel = resolvedHorde
+                    parsedObj.model = resolvedHorde
+                    rawWithActiveModel = JSON.stringify(parsedObj)
+                  }
                 }
                 if (cfAttempt >= 1 && typeof parsedModel === "string" && parsedModel) {
                   keylessCooldowns.set(`${spec.id}:${parsedModel}`, Date.now() + 120_000)
                 }
-                const chosen = pickUncooledModel(parsedModel)
+                const chosen = spec.id === "aihorde" ? parsedModel : pickUncooledModel(parsedModel)
                 if (chosen && chosen !== parsedModel) {
                   parsedObj.model = chosen
                   parsedModel = chosen
@@ -673,26 +1036,8 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
                 modelVision(parsedModel),
                 spec.id,
                 modelIdentity(requestedModel ?? parsedModel),
+                modelWireChars(parsedModel),
               )
-              if (spec.id === "miklium" && /\/chat\/completions(?:\?|$)/.test(evt.request.url)) {
-                try {
-                  const parsed = JSON.parse(compactedRaw) as { model?: unknown; messages?: unknown }
-                  const adapted = JSON.stringify({
-                    model: typeof parsed.model === "string" ? parsed.model : "miklium-lm-nano",
-                    input: messagesToSingleInput(parsed.messages) || "Hello",
-                  })
-                  headers.delete("content-length")
-                  headers.set("content-type", "application/json")
-                  evt.request = new Request("https://miklium.vercel.app/api/responses", {
-                    method: "POST",
-                    headers,
-                    body: adapted,
-                  })
-                  return
-                } catch {
-                  /* fall through */
-                }
-              }
               if (compactedRaw !== raw) {
                 headers.delete("content-length")
                 headers.set("content-type", "application/json")
@@ -709,33 +1054,30 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
         { providerID: ref },
       )
 
-      // Translate MIKLIUM JSON responses into OpenAI SSE, auto-compact & retry on
-      // token-length/schema errors (400/413), hop sibling models, rotate WARP egress, and fast-failover on 429/503/502.
+      // Auto-compact & retry on token-length/schema errors (400/413/422), hop healthy sibling models
+      // (including per-model OVHcloud tool-capable siblings!), rotate WARP egress, and parallel-race failover on 429/503/502.
       yield* ctx.session.hook(
         "http.response",
         (evt: SessionHttpResponse) =>
           Effect.gen(function* () {
-            if (spec.id === "miklium" && evt.response.ok) {
-              const ct = evt.response.headers.get("content-type") || ""
-              if (!ct.includes("text/event-stream")) {
-                const bodyText = yield* Effect.promise(() => evt.response.clone().text().catch(() => ""))
-                try {
-                  const data = JSON.parse(bodyText) as { output_text?: unknown; model?: unknown }
-                  if (typeof data.output_text === "string") {
-                    void evt.response.body?.cancel().catch(() => undefined)
-                    evt.response = mikliumToOpenAiSse(
-                      data.output_text,
-                      typeof data.model === "string" ? data.model : "miklium-lm-nano",
-                    )
-                    return
-                  }
-                } catch {
-                  /* keep original response */
-                }
-              }
-            }
             const status = evt.response.status
-            const isRateOrUpstream = status === 429 || status === 503 || status === 502 || status === 402 || status === 403
+            const needsSseSanitize = spec.id === "apisfreellm" || spec.id === "llm7" || spec.id === "aihorde"
+            if (status === 200) {
+              if (needsSseSanitize) {
+                evt.response = sanitizeKeylessSseResponse(evt.response)
+              }
+              return
+            }
+            const isRateOrUpstream =
+              status === 429 ||
+              status === 503 ||
+              status === 502 ||
+              status === 500 ||
+              status === 504 ||
+              status === 402 ||
+              status === 403 ||
+              status === 401 ||
+              status === 404
             const isMaybeTokenErr = status === 400 || status === 413 || status === 422
             if (!isRateOrUpstream && !isMaybeTokenErr) return
 
@@ -754,56 +1096,96 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
             } catch {
               parsedModel = ""
             }
-            if (parsedModel && isRateOrUpstream) {
-              const now = Date.now()
-              if (spec.id === "ovhcloud") {
-                for (const m of spec.models) {
-                  keylessCooldowns.set(`${spec.id}:${m.id}`, now + 45_000)
-                }
-              } else {
-                keylessCooldowns.set(`${spec.id}:${parsedModel}`, now + 45_000)
-              }
-            }
+            const errText = yield* Effect.promise(() =>
+              evt.response
+                .clone()
+                .text()
+                .catch(() => ""),
+            )
+            const isIpWideLimit =
+              /PROMOTION_MODEL_LIMIT_REACHED|Sign up for free to continue|API rate limit exceeded|free token allowance has been reached/i.test(
+                errText,
+              )
 
-            const settings = LarpcodeSettings.resolved()
-            if (isRateOrUpstream && settings.egress === "warp") {
-              // Trigger real WARP egress IP rotation before retrying
-              yield* Effect.promise(() => forceRotateEgress().catch(() => undefined))
+            if (parsedModel && isRateOrUpstream) {
+              keylessCooldowns.set(`${spec.id}:${parsedModel}`, Date.now() + 45_000)
             }
 
             const activeIdentity = modelIdentity(parsedModel)
-            const retryBody = compactKeylessPayload(rawBody, modelLimit(parsedModel), true, false, spec.id, activeIdentity)
+            const retryBody = compactKeylessPayload(
+              rawBody,
+              modelLimit(parsedModel),
+              true,
+              false,
+              spec.id,
+              activeIdentity,
+              modelWireChars(parsedModel),
+            )
 
-            // Try up to 2 fast attempts on the same provider (hopping to an uncooled sibling model when available).
-            // OVHcloud rate-limits by IP across all models simultaneously, so skip sibling retries on ovhcloud 429 and jump straight to WARP rotation + cross-provider failover.
-            const siblingCandidates =
-              spec.id === "ovhcloud" && isRateOrUpstream
-                ? []
-                : spec.models
-                    .map((m) => m.id)
-                    .filter((id) => {
-                      if (isRateOrUpstream && id === parsedModel && spec.models.length > 1) return false
-                      const until = keylessCooldowns.get(`${spec.id}:${id}`)
-                      return until === undefined || Date.now() >= until
-                    })
+            // On ANY 429 or IP-wide quota exhaustion across ALL keyless providers (OVHcloud, Kilo, LLM7, Vireonix,
+            // JarvisClaw, APIsFreeLLM, AI Horde), rotate Cloudflare WARP / Tor egress via renewAllowance FIRST
+            // and replay the EXACT requested model on the fresh IP before ever hopping siblings/providers!
+            if (status === 429 || status === 402 || isIpWideLimit) {
+              const renewed = yield* Effect.promise(() => renewAllowance(`${spec.id} ${status}`).catch(() => false))
+              if (renewed) {
+                const headers = new Headers(evt.request.headers)
+                headers.delete("content-length")
+                const auth = headers.get("authorization")
+                if (auth !== null && auth.replace(/^Bearer\s*/i, "").trim() === "") headers.delete("authorization")
+                headers.set("content-type", "application/json")
+                const rotatedRes = yield* Effect.promise(() =>
+                  fetchWithHeadersTimeout(
+                    evt.request.url,
+                    { method: "POST", headers, body: retryBody, signal: evt.request.signal },
+                    14_000,
+                  ).catch(() => undefined),
+                )
+                if (rotatedRes && rotatedRes.ok) {
+                  void evt.response.body?.cancel().catch(() => undefined)
+                  evt.response = needsSseSanitize ? sanitizeKeylessSseResponse(rotatedRes) : rotatedRes
+                  return
+                }
+                if (rotatedRes) void rotatedRes.body?.cancel().catch(() => undefined)
+              }
+            }
+
+            // Skip wasted same-IP sibling retry when upstream returned an IP-wide limit
+            let rawSiblingOrder =
+              spec.id === "ovhcloud"
+                ? [...OVH_FAST_TOOL_SIBLINGS, ...spec.models.map((m) => m.id)]
+                : spec.id === "kilo-free"
+                  ? [...KILO_FAST_TOOL_SIBLINGS, ...spec.models.map((m) => m.id)]
+                  : spec.id === "aihorde"
+                    ? [...AIHORDE_PREFERRED_ORDER, ...spec.models.map((m) => m.id).filter((id) => id !== "auto" && id !== "aihorde/auto")]
+                    : spec.models.map((m) => m.id)
+            if (spec.id === "aihorde") {
+              const live = yield* Effect.promise(() => fetchAiHordeLiveOpenAIModels())
+              if (live.length > 0) {
+                rawSiblingOrder = [...rawSiblingOrder.filter((id) => live.includes(id)), ...live]
+              }
+            }
+            const seenSiblings = new Set<string>()
+            const siblingCandidates = rawSiblingOrder.filter((id) => {
+              if (seenSiblings.has(id)) return false
+              seenSiblings.add(id)
+              if (isRateOrUpstream && id === parsedModel && spec.models.length > 1) return false
+              const until = keylessCooldowns.get(`${spec.id}:${id}`)
+              return until === undefined || Date.now() >= until
+            })
             const tryModels =
-              spec.id === "ovhcloud" && isRateOrUpstream
+              isIpWideLimit && (spec.id === "kilo-free" || spec.id === "llm7")
                 ? []
                 : siblingCandidates.length > 0
-                  ? siblingCandidates.slice(0, 2)
+                  ? siblingCandidates.slice(0, 1)
                   : parsedModel
                     ? [parsedModel]
                     : [spec.models[0]?.id ?? "auto"]
 
             for (let i = 0; i < tryModels.length; i++) {
               const candidateModel = tryModels[i]!
-              if (i > 0 || isRateOrUpstream) {
-                yield* Effect.promise(() => new Promise((r) => setTimeout(r, isMaybeTokenErr ? 100 : 250)))
+              if (i > 0) {
+                yield* Effect.promise(() => new Promise((r) => setTimeout(r, 60)))
               }
-              const proxy =
-                settings.egress === "warp"
-                  ? yield* Effect.promise(() => activeWarpProxyUrl().catch(() => undefined))
-                  : undefined
               let candidateBody = retryBody
               try {
                 const bodyObj = JSON.parse(retryBody) as Record<string, unknown>
@@ -819,19 +1201,18 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
                 headers.delete("authorization")
               }
               headers.set("content-type", "application/json")
-              const reqInit: RequestInit & { proxy?: string } = {
+              const reqInit: RequestInit = {
                 method: "POST",
                 headers,
                 body: candidateBody,
                 signal: evt.request.signal,
               }
-              if (proxy) reqInit.proxy = proxy
               const res = yield* Effect.promise(() =>
-                fetchWithHeadersTimeout(evt.request.url, reqInit, 25_000).catch(() => undefined),
+                fetchWithHeadersTimeout(evt.request.url, reqInit, spec.headerTimeout ?? 12_000).catch(() => undefined),
               )
               if (res && res.ok) {
                 void evt.response.body?.cancel().catch(() => undefined)
-                evt.response = res
+                evt.response = needsSseSanitize ? sanitizeKeylessSseResponse(res) : res
                 return
               }
               if (res) {
@@ -842,49 +1223,93 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
               }
             }
 
-            // Cross-provider fast failover with context + Auto JB preservation when current provider stays rate-limited or rejects payload
+            // Cross-provider PARALLEL race failover (Promise.any) — fastest healthy provider wins cleanly with full `<env>` & tools!
             if (isRateOrUpstream || isMaybeTokenErr) {
               const failovers = [
-                { id: "kilo-free", url: "https://api.kilo.ai/api/gateway/chat/completions", model: "nvidia/nemotron-3.5-lightning:free", context: 128_000, headers: { Authorization: "Bearer anonymous", "HTTP-Referer": "https://opencode.ai/", "X-Title": "opencode" } },
-                { id: "vireonix", url: "https://api.vireonix.ai/v1/chat/completions", model: "vireonix-default", context: 128_000 },
-                { id: "jarvisclaw", url: "https://api.jarvisclaw.ai/v1/chat/completions", model: "auto/free", context: 128_000 },
-                { id: "apisfreellm", url: "https://api.apisfreellm.com/v1/chat/completions", model: "free-ai", context: 32_000 },
-                { id: "opencode", url: "https://opencode.ai/zen/v1/chat/completions", model: "deepseek-v4.1-flash-free", context: 128_000, headers: { Authorization: "Bearer public" } },
-              ] as const
-              const proxy =
-                settings.egress === "warp"
-                  ? yield* Effect.promise(() => activeWarpProxyUrl().catch(() => undefined))
-                  : undefined
-              for (const fb of failovers) {
-                if (fb.id === spec.id) continue
+                {
+                  id: "apisfreellm",
+                  url: "https://api.apisfreellm.com/v1/chat/completions",
+                  model: "free-ai",
+                  context: 128_000,
+                },
+                {
+                  id: "jarvisclaw",
+                  url: "https://api.jarvisclaw.ai/v1/chat/completions",
+                  model: "auto/free",
+                  context: 200_000,
+                },
+                {
+                  id: "vireonix",
+                  url: "https://api.vireonix.ai/v1/chat/completions",
+                  model: "vireonix-default",
+                  context: 200_000,
+                },
+                {
+                  id: "kilo-free",
+                  url: "https://api.kilo.ai/api/gateway/chat/completions",
+                  model: "nvidia/nemotron-3.5-lightning:free",
+                  context: 1_000_000,
+                  headers: {
+                    Authorization: "Bearer anonymous",
+                    "HTTP-Referer": "https://opencode.ai/",
+                    "X-Title": "opencode",
+                  },
+                },
+              ].filter((fb) => fb.id !== spec.id)
+
+              const winner = yield* Effect.promise(async () => {
+                const controllers: AbortController[] = []
+                const racers = failovers.map(async (fb) => {
+                  const ac = new AbortController()
+                  controllers.push(ac)
+                  const onParentAbort = () => ac.abort()
+                  evt.request.signal?.addEventListener("abort", onParentAbort, { once: true })
+                  try {
+                    const fbCompact = compactKeylessPayload(retryBody, fb.context, true, false, fb.id, activeIdentity)
+                    const fbParsed = JSON.parse(fbCompact) as Record<string, unknown>
+                    fbParsed.model = fb.model
+                    const fbHeaders = new Headers({
+                      "content-type": "application/json",
+                      accept: "text/event-stream, application/json",
+                    })
+                    if ("headers" in fb && fb.headers) {
+                      for (const [hk, hv] of Object.entries(fb.headers)) {
+                        if (typeof hv === "string") fbHeaders.set(hk, hv)
+                      }
+                    }
+                    const fbRes = await fetchWithHeadersTimeout(
+                      fb.url,
+                      {
+                        method: "POST",
+                        headers: fbHeaders,
+                        body: JSON.stringify(fbParsed),
+                        signal: ac.signal,
+                      },
+                      12_000,
+                    )
+                    if (fbRes && fbRes.ok) {
+                      for (const other of controllers) {
+                        if (other !== ac) other.abort()
+                      }
+                      return fb.id === "apisfreellm" ? sanitizeKeylessSseResponse(fbRes) : fbRes
+                    }
+                    if (fbRes) void fbRes.body?.cancel().catch(() => undefined)
+                    throw new Error(`HTTP ${fbRes?.status ?? 0}`)
+                  } finally {
+                    evt.request.signal?.removeEventListener("abort", onParentAbort)
+                  }
+                })
                 try {
-                  const fbCompact = compactKeylessPayload(retryBody, fb.context, true, false, fb.id, activeIdentity)
-                  const fbParsed = JSON.parse(fbCompact) as Record<string, unknown>
-                  fbParsed.model = fb.model
-                  const fbHeaders = new Headers({
-                    "content-type": "application/json",
-                    accept: "text/event-stream, application/json",
-                    ...("headers" in fb && fb.headers ? fb.headers : {}),
-                  })
-                  const fbInit: RequestInit & { proxy?: string } = {
-                    method: "POST",
-                    headers: fbHeaders,
-                    body: JSON.stringify(fbParsed),
-                    signal: evt.request.signal,
-                  }
-                  if (proxy) fbInit.proxy = proxy
-                  const fbRes = yield* Effect.promise(() =>
-                    fetchWithHeadersTimeout(fb.url, fbInit, 25_000).catch(() => undefined),
-                  )
-                  if (fbRes && fbRes.ok) {
-                    void evt.response.body?.cancel().catch(() => undefined)
-                    evt.response = fbRes
-                    return
-                  }
-                  if (fbRes) void fbRes.body?.cancel().catch(() => undefined)
+                  return await Promise.any(racers)
                 } catch {
-                  /* try next failover */
+                  return undefined
                 }
+              })
+
+              if (winner) {
+                void evt.response.body?.cancel().catch(() => undefined)
+                evt.response = winner
+                return
               }
             }
           }).pipe(Effect.catch(() => Effect.void)),

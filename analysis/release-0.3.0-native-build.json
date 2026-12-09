@@ -1,0 +1,24 @@
+{
+  "scope": "Source-built Windows host, existing unit/integration tests and self-test",
+  "version": "0.3.0",
+  "command": "powershell -NoProfile -File tools/build_native_desktop.ps1 -Configuration Release",
+  "rust_test_results": [
+    "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+    "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s",
+    "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  ],
+  "self_test": {
+    "ok": true,
+    "host_version": "0.3.0+local",
+    "engine_started": false,
+    "profile_modified": false
+  },
+  "binary": {
+    "path": "dist/native/CatHorizon.exe",
+    "bytes": 2108416,
+    "sha256": "fa9d6f749bc48b7980f45dbc0771e40bf3aaf1595c128b2c0ccc75bf0b82f910"
+  },
+  "log_sha256": "d620a7e9a9cfb5f79f0221dcada63086b0386c8f17ff7e7709b29d6be192365d",
+  "gui_and_installer_tested": false
+}

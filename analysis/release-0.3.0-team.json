@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.3.0",
+  "scope": "Integrate the 5.0.1-recovered.2 source improvements, including Auto JB, prompt enhancement and PC autonomy, excluding Discord login.",
+  "reference_read_only": true,
+  "coordinator": {
+    "ownership": ["source import", "CLI builder", "compiled Photon integration", "final integration and artifact verification"],
+    "source_import_report": "analysis/integration-0.3.0/source-import.json",
+    "native_build_report": "analysis/release-0.3.0-native-build.json",
+    "dependency_resolution_report": "analysis/release-0.3.0-dependency-resolution-postinstall.json",
+    "reference_preservation_report": "analysis/release-0.3.0-reference-preservation.json",
+    "candidate_integrity_report": "dist/release-0.3.0/integrity-verification.json",
+    "installer_ui_report": "analysis/release-0.3.0-installer-ui-candidate-2/report.json",
+    "validation_report": "analysis/version-0.3.0-validation.md"
+  },
+  "helpers": [
+    {
+      "session": "ses_da7d7d84dffeRXh2HSclUZzC89",
+      "role": "Core, sessions, tool registration, API routes and manual merge of product adaptations",
+      "status": "final_read_only_review_completed_sources_frozen",
+      "timesheet": {"session_started_at_utc": "2026-12-09T00:15:59.388745Z", "resumption_requested_at_utc": "2026-12-09T04:32:35.565580Z", "completion_time_recorded": false},
+      "report": "analysis/release-0.3.0-core-integration.md",
+      "prompt_intent_validation": {"tests": 3, "assertions": 100, "failed": 0},
+      "reported_coverage": {"reference_model_ids": 8787, "preserved_reference_model_ids": 8787, "target_model_ids": 8790, "embedded_jb_profiles": 3},
+      "verification": "Isolated source contracts and final read-only review reported by the coordinator; 1811 source inputs and 2963 web inputs unchanged, 8787 reference model definitions and 3 embedded JBs byte-identical, Infinite limited to 9 providers, WIRE_VERSION 2.3.0 and compaction preserved, Discord OAuth 404 and HTTP03 passed. The absolute PTY comment in the core report is historical; the current resolver uses createRequire. No personal profile or remote model calls"
+    },
+    {
+      "session": "ses_da7d7d84cffedspO2LACR0Kgcq",
+      "role": "Complete current web asset integration, CatHorizon branding, Studio preservation and TUI",
+      "status": "compiled_ui_and_ten_png_review_completed_sources_frozen",
+      "timesheet": {"session_started_at_utc": "2026-12-09T00:15:59.539383Z", "resumption_requested_at_utc": "2026-12-09T04:32:41.980093Z", "completion_time_recorded": false},
+      "report": "analysis/current-web-integration/report.json",
+      "pet_component_report": "analysis/current-web-integration/pet-contracts.json",
+      "reported_validation": {"reference_assets": 2878, "prepared_assets": 2963, "pet_component_contracts_passed": 6, "pet_state_tests_passed": 6, "tui_tests_passed": 7},
+      "visual_review_report": "analysis/release-0.3.0-visual-review.json",
+      "compiled_studio_report": "analysis/release-0.3.0-studio-candidate-1.json",
+      "compiled_composer_report": "analysis/release-0.3.0-composer-ui-candidate-2.json",
+      "selected_png": {"source": "analysis/release-0.3.0-studio-candidate-1/09-current-dog.png", "copy": "analysis/CatHorizon-0.3.0.png", "release_copy": "dist/release-0.3.0/CatHorizon-0.3.0.png", "sha256": "450212389a4bd381ab712680ba221a5d63be98e4bac069b39cd08afd34b035fc", "copied_by": "coordinator"},
+      "verification": "Recorded source patches, compiled Studio 35/35 and composer 21/21, then review of 10 existing PNGs; dog, cat and duo inside the app. OFF persistence is covered by checks, while its PNG shows Studio and does not visually prove the composer without the pet. One minor workspace breadcrumb contrast finding retained; YouTube opener mocked, no remote inference or installed-app proof"
+    },
+    {
+      "session": "ses_da7d7d75affercgNCS7T0r6nZU",
+      "role": "PC automation, browser and YouTube review; settings, network and diagnostics merge",
+      "status": "browser_sources_and_corrected_installer_ui_harness_frozen",
+      "timesheet": {"session_started_at_utc": "2026-12-09T00:15:59.881130Z", "resumption_requested_at_utc": "2026-12-09T04:32:52.896943Z", "completion_time_recorded": false},
+      "report": "analysis/integration-0.3.0/agent3-network-host.json",
+      "browser_report": "analysis/integration-0.3.0/agent3-browser-freeze.json",
+      "reported_validation": {"existing_tests_passed": 114, "historical_failures": 1, "dedicated_contracts_passed": 19},
+      "browser_final_smoke": "analysis/release-0.3.0-browser-final-smoke.json",
+      "installer_ui_harness": {"path": "tools/smoke_installer_ui.py", "sha256": "3f8ff56bf38ec385f887c04ca39d8fce7ba0c03ce73d987b973f532bf8736977", "syntax_passed_reported": true, "synthetic_checks_passed_reported": 33, "product_modified": false},
+      "verification": "External Edge smoke 11/11 on loopback fixtures, not the integrated executable. Corrected harness requires title/version/brand against the embedded payload and Windows metadata. Coordinator separately ran installer UI candidate 2: 13/13, complete, no errors, IPC restored, root stopped, installation_executed false and product_modified false; the failed candidate 1 remains preserved"
+    },
+    {
+      "session": "ses_da7d7d75affdz97PfAUmDAREzB",
+      "role": "Independent review, meaningful regression tests and coverage evidence",
+      "status": "final_candidate_review_completed_no_blockers_within_reviewed_scope",
+      "timesheet": {"session_started_at_utc": "2026-12-09T00:15:59.696182Z", "resumption_requested_at_utc": "2026-12-09T04:33:24.010600Z", "completion_time_recorded": false},
+      "report": "analysis/release-0.3.0-source-tests-final-v2.json",
+      "final_review_report": "analysis/release-0.3.0-final-review-candidate-1.json",
+      "source_follow_up": {"executed_contracts": 10, "http_passed": 3, "pet_passed": 7, "previous_passes_referenced_without_rerun": 30, "imports_audited_by_guard": 0},
+      "verification": "Bun 1.4.4 with temporary application roots and no personal credentials; final review reported no blockers within the reviewed hashes/inventories/bounded export scope. Source final-v2 ran 10 contracts and only referenced 30 prior passes, with guard.imports empty. Native candidate 2 disabled two catalog plugins only in its QA profile. Installation and publication were not approved"
+    },
+    {
+      "session": "ses_da7d7d6daffeHAN8OycagSKcR1",
+      "role": "Product version, documentation, complete source provenance and archive verification",
+      "status": "candidate_documentation_completed_frozen_for_coordinator_packaging",
+      "timesheet": {"session_started_at_utc": "2026-12-09T00:16:00.034028Z", "resumption_requested_at_utc": "2026-12-09T04:33:31.266582Z", "completion_time_recorded": false},
+      "report": "analysis/version-0.3.0-provenance-preparation.md",
+      "current_documents": ["AGENTS.md", "README.md", "USO.md", "ENTREGA.md", "analysis/release-0.3.0-team.json"],
+      "validation_report": "analysis/version-0.3.0-validation.md",
+      "validation_report_owner": "coordinator",
+      "verification": "Final round changes documentation only; preserves compiled sources, tools, provenance inventories, engine inputs, release artifacts, SHA256SUMS, screenshots and user/Desktop state. No build, sync, installation, publication, commit or push. Reports the verified prior Source ZIP distinctly from the pending repackaging"
+    }
+  ],
+  "timesheet_basis": "Actual session-start and resumption-request timestamps read from ai-memory lifecycle observations; completion clock times and continuous work durations were not recorded and are not inferred. The coordinator reported final deliveries for helpers 1-4; helper 5 records its documentation freeze here.",
+  "candidate_status": {
+    "engine_build_revision": "20261208-234406-26cff4",
+    "engine_sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+    "compiled_source_inputs": 1811,
+    "compiled_web_inputs": 2963,
+    "prior_candidate_package_integrity": "passed",
+    "payload_sha256": "a68fe4a60e6bbaee1db8de936bfcce427eccd2145ad36708c12b48d0578b30f4",
+    "setup_sha256": "1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e",
+    "prior_candidate_source_zip_sha256": "119621e697d35509655981e0f3846494458da7f7c1cd5b14479ae9398003cbd9",
+     "source_repackaging_status": "final_docs_and_harness_frozen_outcome_in_external_final_delivery_report",
+    "installer_ui_candidate_2": {"passed": 13, "failed": 0, "installation_executed": false, "product_modified": false, "executed_by": "coordinator"},
+    "currently_installed_version_reported": "0.2.0",
+    "installation_030": "pending_not_executed_to_preserve_hkcu_path_shortcuts_and_profile",
+    "reinstallation_030": "pending",
+    "desktop_delivery_030": "pending",
+    "latest_github_release_reported_by_coordinator": "v0.2.0",
+    "github_release_030_readable_reported": false,
+    "remote_inference_executed": false,
+    "runtime_parity_verified": false
+  },
+   "results_finalized": true,
+  "builds_serialized": true,
+   "publication_status": "prerelease_distribution_result_recorded_separately_in_publication_verification_json"
+}

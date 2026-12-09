@@ -1,0 +1,151 @@
+{
+  "owner": "auxiliar 2",
+  "files": [
+    {
+      "path": "source/packages/tui/src/app.tsx",
+      "sha256": "db8f75631d2877c6839d8335949aaafa4859cb21f22ffbe1340a087556cda251",
+      "bytes": 68357,
+      "beforeSha256": "fa9724f75cd3b18126241f7813a7ff8eb952bca5da994bf099607f64f0367034"
+    },
+    {
+      "path": "source/packages/tui/src/attention.ts",
+      "sha256": "66db1b6bc1299e7d6d2bf9ebf6fdbbac8f1f9f0dd1d77c485dba90254c5c0c4a",
+      "bytes": 6302,
+      "beforeSha256": "32fe8d51356076d7f6bcf266a116dafd629c72d40c2a373c6fbb61c3d86cd08b"
+    },
+    {
+      "path": "source/packages/tui/src/component/dialog-credential-import.tsx",
+      "sha256": "43a7838d93d63f93ad36403abb3f13680f5f88dc862004bdb31df55fd1c665b9",
+      "bytes": 5544,
+      "beforeSha256": "da6fd4e9f6342875fd22016b6c2e92c206e10c1e580696378393113679f57609"
+    },
+    {
+      "path": "source/packages/tui/src/component/dialog-larpcode-settings.tsx",
+      "sha256": "998cef5b16ad2656e25ee6a4180ccd2048e2ab3d2ea31274742630c11baf0eb9",
+      "bytes": 22253,
+      "beforeSha256": "82284c614febf730739c13c8f6e4b93f2ebe45cca6fb3f569a45890a84daa1d1"
+    },
+    {
+      "path": "source/packages/tui/src/component/dialog-update.tsx",
+      "sha256": "eff70a803b84da587955fce687d69de34c1d21281c14b2f5e2b4ee65429fc057",
+      "bytes": 8018,
+      "beforeSha256": "50415f215ade0f7200936ad3fad780eb34e2c10540d2276d0ff640f2f9424238"
+    },
+    {
+      "path": "source/packages/tui/src/component/error-component.tsx",
+      "sha256": "7b5363b111a70f43c53c71e05aa3996b0543796d8692ee9ef589ff97becf979e",
+      "bytes": 13415,
+      "beforeSha256": "9b66c6e204cf2e85ea8f581bf6a76645025bb3d11c5efbeb77e5670729be9dab"
+    },
+    {
+      "path": "source/packages/tui/src/feature-plugins/sidebar/footer.tsx",
+      "sha256": "d65af9ae271552fff433f0cddaa03c23fbba9ec9bf2012d16b0bdd2be1986eb3",
+      "bytes": 8050,
+      "beforeSha256": "7c17bf1af4db92d50c4546039b5bc3582c4011883406537be6e12fe161c6afa3"
+    },
+    {
+      "path": "source/packages/tui/src/feature-plugins/system/stats.tsx",
+      "sha256": "539a7cee18ce6135377a01a0ecf6f1a3076ed92b95c6dd520500286b019b36ae",
+      "bytes": 13469,
+      "beforeSha256": "bb5cc10b197739b9ce69703c44da0e1979af4a967a20c1122315df3d6aa9856c"
+    },
+    {
+      "path": "source/packages/tui/src/logo.ts",
+      "sha256": "a6cd9335d30a76affdb53985ec85da5b45a88abc8c1a5a042a08d9f487c02121",
+      "bytes": 1442,
+      "beforeSha256": "756e004c7472ee1f38d041dc5a8742fb6114e7ebbceed000ddf5c803c5809c78"
+    },
+    {
+      "path": "source/packages/tui/src/mini/footer.permission.tsx",
+      "sha256": "d48e54aa0e96f897f5fde092d496d8aa461fbca58cf16446eaccc2a8b95b82e9",
+      "bytes": 36121,
+      "beforeSha256": "16eabbee6afd76fadd3f8f2079cc55ef022300da3086a1f031f981a7529bed9f"
+    },
+    {
+      "path": "source/packages/tui/src/mini/footer.prompt.tsx",
+      "sha256": "702e7af12bcd410f818a63c85781a7fc3cc24177088da2a7775fcd3d59d3396e",
+      "bytes": 42245,
+      "beforeSha256": "2622651df896e49ddfcc738fe52063fdf32ee5f5c7b38c3d65848ff81800e8d6"
+    },
+    {
+      "path": "source/packages/tui/src/routes/session/index.tsx",
+      "sha256": "8635db8e48dafd3d987e44b18033a123015ebc6e07bdc7b916b7745bfa328fe2",
+      "bytes": 193072,
+      "beforeSha256": "b1ce26363ee36d37de00f3d3adae6969f52aa1071113b304009305a8125c55b0"
+    },
+    {
+      "path": "source/packages/tui/src/routes/session/permission.tsx",
+      "sha256": "c7db8a345eef3c7ac6df6e02960ab8165e50d8c0b3d585c33bc6e32aa6de9a00",
+      "bytes": 35511,
+      "beforeSha256": "2f7c53d2037f7799c338cb9cbe55fe01d2eee96000207579fcee8a315a183c3a"
+    },
+    {
+      "path": "source/packages/tui/src/util/error-details.ts",
+      "sha256": "c23eea606ee6ba6ac3db173835da48f3052c1f3bc02b28f3766f7e71c5f0d7ec",
+      "bytes": 1049,
+      "beforeSha256": "eda45d8c99073907ad7577208acf22dc1ac51c07896d79fd2d7366e2d52c360f"
+    },
+    {
+      "path": "source/packages/tui/src/util/presentation.ts",
+      "sha256": "f10ab6202542b25d24214927a0398bb62bbb4d9af4a783f2a35335ce6b2af2f9",
+      "bytes": 1518,
+      "beforeSha256": "d69ad61a4a11cdf99fa7bd8bc1f99cc345806af6282027001a3431c1bf0f942d"
+    },
+    {
+      "path": "source/packages/tui/test/logo.test.ts",
+      "sha256": "47a2de31d9e3e0852a749f37e41d9aed3f3cbec156a1ef7ec24b146e2014e9d6",
+      "bytes": 1126,
+      "beforeSha256": "2bf531bdc2e6db4a00a7d83032f2bdc8ee45ca9a8a560f23e9d9905bda550443"
+    },
+    {
+      "path": "source/packages/tui/test/util/presentation.test.ts",
+      "sha256": "006859177d20c12680ec4f8a2cc8675f7b71f55cc4a8b481ee71a298a9751552",
+      "bytes": 1073,
+      "beforeSha256": "0a156108acf9f2ac60dc060eeb726d5734d7d069d17444117833af379715c7cf"
+    },
+    {
+      "path": "source/packages/core/src/cathorizon-studio-state.ts",
+      "sha256": "52830889645621c329af0d06c30399ffa736b0717584415b1c90b3514a8d4b97",
+      "bytes": 19643,
+      "beforeSha256": "5d0c2977e4437602c7c1fc359d5490541cb15fc8dedcb291b88ca553da214165"
+    },
+    {
+      "path": "source/packages/core/test/cathorizon-studio-state.test.ts",
+      "sha256": "c7be9a511be11d007c221166a002c0c26bf7ad39c2f650d74b00aab20f7680ab",
+      "bytes": 7982,
+      "beforeSha256": "494029f2edba526fc3f740eff13ba666a2993bdfdea33b584fe1b2446d4a3de5"
+    }
+  ],
+  "tuiTests": {
+    "pass": 7,
+    "fail": 0,
+    "assertions": 21,
+    "bun": "1.4.4",
+    "isolatedProfile": true
+  },
+  "petStateTests": {
+    "pass": 6,
+    "fail": 0,
+    "assertions": 52,
+    "includesNewDogCatRoundTrip": true,
+    "isolatedProfile": true
+  },
+  "syntax": {
+    "tuiSourceFiles": 307,
+    "failures": [],
+    "generatedNoLiteralJsx": 135,
+    "literalJsxFiles": [
+      {
+        "file": "packages/cli/src/services/update-preflight.tsx",
+        "jsx": 22
+      }
+    ],
+    "excludeFromTsLoader": [
+      "packages/cli/src/services/update-preflight.tsx"
+    ]
+  },
+  "preflightUnmodified": true,
+  "applicationStarted": false,
+  "referenceModified": false,
+  "screenshotsPendingLead": true
+}

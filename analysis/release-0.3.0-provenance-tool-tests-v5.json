@@ -1,0 +1,55 @@
+{
+  "success": true,
+  "scope": "Synthetic sources and three assets in a disposable fixture; sealed reference read only. No actual manifest synchronization, build, install, service, model or network.",
+  "checks": [
+    "dry_run_is_read_only",
+    "full_origin_counts",
+    "initial_decisions_and_preimages_preserved",
+    "recovered_material_is_noassertion",
+    "lead_build_and_preexisting_prompt_adaptations_registered",
+    "final_sync_writes_only_five_inventories",
+    "stale_product_version_rejected_without_rewrite",
+    "new_photon_tools_and_evidence_in_inventory",
+    "public_report_hashes_match_archive_sanitization",
+    "builder_source_manifest_contract_registered",
+    "historical_evidence_retained",
+    "web_license_origin_preserved",
+    "concurrent_input_rejected",
+    "apply_preserves_exact_preimage",
+    "sync_is_idempotent",
+    "complete_current_inventory_verifies",
+    "omitted_current_source_rejected",
+    "changed_current_source_rejected",
+    "omitted_current_tool_rejected",
+    "changed_current_tool_rejected",
+    "current_build_outputs_excluded",
+    "apply_without_freeze_rejected_before_planning",
+    "real_manifests_locks_and_historical_report_unchanged"
+  ],
+  "passed": 23,
+  "protected_sha256_before": {
+    "source/bun.lock": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+    "source/packages/v5-recovery/provenance.json": "d278fc4ea032930bf0bba2946fd3099fb5b5e1aad94a27de889655e2ce8b86d7",
+    "source/packages/v5-recovery/integration.json": "33d9c587a18c8bab6b3b015fc3ff2f79289701bec25252f237326c3de1887a1f",
+    "source/packages/v5-recovery/resources.json": "51bfdb2d882f6bb0849317316809621259634420f97807c06d9ec956dea4a745",
+    "source/packages/v5-recovery/current-integration.json": "0e70a8253abe5c2752ef90944e98907ab9f9b45ac00e18e899861d029b5ecf37",
+    "source/packages/v5-web/provenance.json": "bc678b09c53c7fd11ca3ce51aba5911516623988de5863ec307fa4f642f273a9",
+    "tools/sync_020_provenance.py": "e566f0a7f6ed60026e48818787c4a28763ba21c20a4c34ae56f9863ee21aa01c",
+    "analysis/integration-0.3.0/source-import.json": "0e70a8253abe5c2752ef90944e98907ab9f9b45ac00e18e899861d029b5ecf37"
+  },
+  "protected_sha256_after": {
+    "source/bun.lock": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+    "source/packages/v5-recovery/provenance.json": "d278fc4ea032930bf0bba2946fd3099fb5b5e1aad94a27de889655e2ce8b86d7",
+    "source/packages/v5-recovery/integration.json": "33d9c587a18c8bab6b3b015fc3ff2f79289701bec25252f237326c3de1887a1f",
+    "source/packages/v5-recovery/resources.json": "51bfdb2d882f6bb0849317316809621259634420f97807c06d9ec956dea4a745",
+    "source/packages/v5-recovery/current-integration.json": "0e70a8253abe5c2752ef90944e98907ab9f9b45ac00e18e899861d029b5ecf37",
+    "source/packages/v5-web/provenance.json": "bc678b09c53c7fd11ca3ce51aba5911516623988de5863ec307fa4f642f273a9",
+    "tools/sync_020_provenance.py": "e566f0a7f6ed60026e48818787c4a28763ba21c20a4c34ae56f9863ee21aa01c",
+    "analysis/integration-0.3.0/source-import.json": "0e70a8253abe5c2752ef90944e98907ab9f9b45ac00e18e899861d029b5ecf37"
+  },
+  "subjects_sha256": {
+    "tools/sync_030_provenance.py": "939c94027c9ae917c719728f58898f09c2ffaf071589a4ffa6604277b75f6a20",
+    "tools/verify_release.py": "82539c77857060bc8fff4366b5dc13dea52c482df0858f9d4c91b894bfb40f67",
+    "tools/make_source_archive.py": "35d77f10efdfff1f60eb7d757e89e63dafceef618252768dd2ddda19c04e2d52"
+  }
+}

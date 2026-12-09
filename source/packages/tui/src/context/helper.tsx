@@ -1,26 +1,32 @@
-import { createContext, Show, useContext, type ParentProps } from "solid-js"
-
-export function createSimpleContext<T, Props extends Record<string, any>>(input: {
-  name: string
-  init: ((input: Props) => T) | (() => T)
-}) {
-  const ctx = createContext<T>()
-
+import { createComponent as _$createComponent } from "@opentui/solid";
+import { memo as _$memo } from "@opentui/solid";
+import { createContext, Show, useContext } from "solid-js";
+export function createSimpleContext(input) {
+  const ctx = createContext();
   return {
     context: ctx,
-    provider: (props: ParentProps<Props>) => {
-      const init = input.init(props)
-      return (
-        // @ts-expect-error
-        <Show when={init.ready === undefined || init.ready === true}>
-          <ctx.Provider value={init}>{props.children}</ctx.Provider>
-        </Show>
-      )
+    provider: props => {
+      const init = input.init(props);
+      return (// @ts-expect-error
+        _$createComponent(Show, {
+          get when() {
+            return init.ready === undefined || init.ready === true;
+          },
+          get children() {
+            return _$createComponent(ctx.Provider, {
+              value: init,
+              get children() {
+                return props.children;
+              }
+            });
+          }
+        })
+      );
     },
     use() {
-      const value = useContext(ctx)
-      if (!value) throw new Error(`${input.name} context must be used within a context provider`)
-      return value
-    },
-  }
+      const value = useContext(ctx);
+      if (!value) throw new Error(`${input.name} context must be used within a context provider`);
+      return value;
+    }
+  };
 }

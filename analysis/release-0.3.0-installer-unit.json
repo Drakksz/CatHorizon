@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "version": "0.3.0",
+  "command": "cargo test --locked --offline --no-default-features --lib",
+  "passed": 10,
+  "failed": 0,
+  "installation_executed": false,
+  "network_components_started": false,
+  "log_sha256": "79678cc1e321972b1ab2e80aa2734aad5fa2a7ad7a04ab6ae58554d4dc6e9215",
+  "source_inputs": [
+    {
+      "path": "native/installer/Cargo.toml",
+      "sha256": "57624cda8f5324177f2edede1b263ddef8d5c7ec086cd2c0423566ee39c4b241"
+    },
+    {
+      "path": "native/installer/src/lib.rs",
+      "sha256": "7935d6d584fd1a611fc8654f3edf4e144db649c063283c21a505ae3b6e802826"
+    },
+    {
+      "path": "native/installer/src/package.rs",
+      "sha256": "09cc51bcc9af868e2b7c67d46d26de78572089e6c2deb375214951e14045072c"
+    },
+    {
+      "path": "native/installer/src/protocol.rs",
+      "sha256": "e719e580618ae99696cc6e36d86fef1ff5ce2bca6cd8ea5ec20ee927f6aca25c"
+    }
+  ]
+}

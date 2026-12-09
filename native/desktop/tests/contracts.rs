@@ -181,6 +181,31 @@ fn junction_destination_is_refused_without_touching_its_target() {
 }
 
 #[test]
+fn recognizes_the_directory_only_ipc_method() {
+    let request = r#"{"id":"ch_folder","method":"openDirectory","params":{"path":"C:\\Projetos"}}"#;
+    assert!(ipc::parse(request).is_ok());
+}
+
+#[cfg(windows)]
+#[test]
+fn open_directory_accepts_existing_folders_and_rejects_files_and_missing_paths() {
+    use cathorizon_desktop::paths::local_existing_directory;
+
+    let temp = tempfile::tempdir().unwrap();
+    let folder = temp.path().join("Pasta com espaços");
+    let file = temp.path().join("notas.txt");
+    fs::create_dir(&folder).unwrap();
+    fs::write(&file, b"test").unwrap();
+    assert_eq!(
+        local_existing_directory(folder.to_str().unwrap()).unwrap(),
+        folder
+    );
+    assert!(local_existing_directory(file.to_str().unwrap()).is_err());
+    assert!(local_existing_directory(temp.path().join("ausente").to_str().unwrap()).is_err());
+    assert!(local_existing_directory(r"\\servidor\pasta").is_err());
+}
+
+#[test]
 fn ipc_allowlist_and_envelope_are_strict() {
     assert!(
         ipc::parse(r#"{"id":"ch_1","method":"themeGet","params":{},"token":"private"}"#).is_ok()

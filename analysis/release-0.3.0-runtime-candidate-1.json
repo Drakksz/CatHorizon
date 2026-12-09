@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-12-09T02:45:42.035684+00:00",
+  "engine_sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+  "isolated_profile": true,
+  "remote_model_calls": 0,
+  "real_pc_actions": 0,
+  "checks": [
+    {
+      "name": "engine_own_pid_and_version",
+      "passed": true
+    },
+    {
+      "name": "prompt_settings_require_authentication",
+      "passed": true
+    },
+    {
+      "name": "prompt_enhancer_http_200",
+      "passed": true
+    },
+    {
+      "name": "all_four_modes_available",
+      "passed": true
+    },
+    {
+      "name": "prompt_enhancer_http_200",
+      "passed": true
+    },
+    {
+      "name": "prompt_enhancer_http_200",
+      "passed": true
+    },
+    {
+      "name": "mode_and_custom_rules_roundtrip_auto",
+      "passed": true
+    },
+    {
+      "name": "prompt_enhancer_http_200",
+      "passed": true
+    },
+    {
+      "name": "prompt_enhancer_http_200",
+      "passed": true
+    },
+    {
+      "name": "mode_and_custom_rules_roundtrip_architect",
+      "passed": true
+    },
+    {
+      "name": "prompt_enhancer_http_200",
+      "passed": true
+    },
+    {
+      "name": "prompt_enhancer_http_200",
+      "passed": true
+    },
+    {
+      "name": "mode_and_custom_rules_roundtrip_surgical",
+      "passed": true
+    },
+    {
+      "name": "prompt_enhancer_http_200",
+      "passed": true
+    },
+    {
+      "name": "prompt_enhancer_http_200",
+      "passed": true
+    },
+    {
+      "name": "mode_and_custom_rules_roundtrip_ultra",
+      "passed": true
+    },
+    {
+      "name": "bypass_preserves_authored_text_raw",
+      "passed": true,
+      "detail": {
+        "engine": "bypass",
+        "skipped": true
+      }
+    },
+    {
+      "name": "bypass_preserves_authored_text_noenhance",
+      "passed": true,
+      "detail": {
+        "engine": "bypass",
+        "skipped": true
+      }
+    },
+    {
+      "name": "bypass_preserves_authored_text_trivial",
+      "passed": true,
+      "detail": {
+        "engine": "bypass",
+        "skipped": true
+      }
+    },
+    {
+      "name": "empty_prompt_rejected",
+      "passed": true
+    },
+    {
+      "name": "prompt_enhancer_http_200",
+      "passed": true
+    },
+    {
+      "name": "prompt_enhancer_http_200",
+      "passed": true
+    },
+    {
+      "name": "disabled_choice_roundtrip",
+      "passed": true
+    },
+    {
+      "name": "local_pairing_preserved",
+      "passed": true
+    }
+  ],
+  "success": true,
+  "cleanup": {
+    "tree_termination_confirmed": true,
+    "exited": true
+  }
+}

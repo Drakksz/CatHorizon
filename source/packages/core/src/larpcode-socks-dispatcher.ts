@@ -58,12 +58,20 @@ const TOR_ROUTED_HOSTS = new Set([
   "api.apisfreellm.com",
   "miklium.vercel.app",
   "oai.endpoints.kepler.ai.cloud.ovh.net",
+  "api.kilo.ai",
   "ai-gateway.kilo.ai",
   "vireonix.ai",
   "api.vireonix.ai",
   "api.jarvisclaw.ai",
   "text.pollinations.ai",
   "gen.pollinations.ai",
+  "image.pollinations.ai",
+  "api.llm7.io",
+  "oai.aihorde.net",
+  "aihorde.net",
+  "api.binjie.fun",
+  "api.deepai.org",
+  "ch.at",
 ])
 
 function shouldRouteThroughTor(hostname: string): boolean {

@@ -10,6 +10,7 @@ import { rotateEgress } from "@opencode/core/larpcode-egress"
 import { LarpcodeAbliterated } from "@opencode/core/larpcode-abliterated"
 import * as LarpcodeImpersonateFetch from "@opencode/util/larpcode-impersonate-fetch"
 import { refreshDiscordRichPresence } from "../larpcode-discord-rpc"
+import { CorsConfig, isAllowedCorsOrigin } from "../cors"
 
 // LarpCode: side-channel routes the Reset button and the Abliterated setting
 // call. There is no license, activation or signed-directive layer here: the
@@ -48,12 +49,14 @@ const PREFLIGHT_HEADERS = {
 const preflight = Effect.gen(function* () {
   const request = yield* HttpServerRequest.HttpServerRequest
   const origin = request.headers.origin
+  const cors = yield* CorsConfig
+  const allowedOrigin = origin && isAllowedCorsOrigin(origin, cors) ? origin : undefined
   return HttpServerResponse.empty({
     status: 204,
-    headers: origin
+    headers: allowedOrigin
       ? {
           ...PREFLIGHT_HEADERS,
-          "access-control-allow-origin": origin,
+          "access-control-allow-origin": allowedOrigin,
           vary: "origin",
         }
       : PREFLIGHT_HEADERS,

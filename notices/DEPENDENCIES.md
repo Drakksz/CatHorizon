@@ -70,6 +70,25 @@ OpenNexus e não reclassifica material recuperado do V5 (`NOASSERTION`).
 
 ## Outras dependências
 
+Na preparação `0.3.0`, o manifesto `source/packages/plugin/package.json`
+coincide com a recuperação `.2` e declara `@ai-sdk/provider@3.0.19`. O lock
+CatHorizon foi reconciliado por dois hunks: versão do workspace `3.0.19` e
+remoção da entrada aninhada exclusiva `@opencode/plugin/@ai-sdk/provider@3.0.8`.
+O hash final coincide com a referência selada:
+`814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2`.
+As demais linhas de conteúdo e cópias transitivas legítimas foram preservadas;
+preimages e comparação ficam em `analysis/release-0.3.0-dependency-lock-reconciliation.json`.
+A instalação antiga resolveu `3.0.8` no plugin antes da atualização congelada
+serial pelo coordenador. O checker posterior passou, com provider `3.0.19`,
+Effect `4.1.0` e identidades compartilhadas, conforme
+`analysis/release-0.3.0-dependency-resolution-postinstall.json`. A sincronização
+de procedência não modifica locks nem instala pacotes.
+
+As dependências reconciliadas na investigação `5.0.1-recovered.2` têm provas
+delimitadas a cinco candidatos, incluindo quatro falsos positivos refutados
+e um contrato de tipos alinhado. Esses resultados não certificam todas as
+dependências, plugins ou o novo binário CatHorizon.
+
 As dependências do motor compilado estão declaradas no `package.json` e no
 lockfile da base pública. Os hosts Rust mantêm seus arquivos `Cargo.toml` e
 `Cargo.lock`. Avisos recuperados, fontes públicas e código novo mantêm origens

@@ -25,7 +25,7 @@ type StandaloneInstall = {
 function standaloneInstall(home: string): StandaloneInstall | undefined {
   if (process.platform !== "win32") return undefined
   const local = process.env.LOCALAPPDATA || path.join(home, "AppData", "Local")
-  const root = path.resolve(local, "Programs", "CatHorizon CLI")
+  const root = path.resolve(local, "Programs", "LarpCode CLI")
   const executable = path.resolve(process.execPath)
   const bin = path.dirname(executable)
   if (path.basename(executable).toLowerCase() !== "larpcode.exe") return undefined
@@ -89,7 +89,7 @@ function scheduleStandaloneRemoval(install: StandaloneInstall) {
 export default Runtime.handler(
   Commands.commands.uninstall,
   Effect.fn("cli.uninstall")(function* (input) {
-    intro("Uninstall CatHorizon")
+    intro("Uninstall GambiarraInfinite V4.3")
     const fs = yield* FileSystem.FileSystem
     const global = yield* Global.Service
     const updater = yield* Updater.Service
@@ -105,7 +105,7 @@ export default Runtime.handler(
     const standalone = method === "standalone" ? standaloneInstall(global.home) : undefined
 
     log.info(`Installation method: ${method ?? "unknown"}`)
-    log.message("The following global files will be removed (shared by CatHorizon versions and channels):")
+    log.message("The following global files will be removed (shared by GambiarraInfinite V4.3 versions and channels):")
     if (yield* fs.exists(global.cache)) log.info(`  Cache: ${global.cache}`)
     services.forEach((name) =>
       log.info(`  Stop background service and persistent terminals: ${path.join(global.state, name)}`),
@@ -208,7 +208,7 @@ export default Runtime.handler(
         log.info("The CLI, its PATH entry, and its command shim will be removed when this process exits.")
       } else {
         errors.push(`CLI removal: ${removalError}`)
-        log.message("Close every CatHorizon window, then remove the CLI manually:")
+        log.message("Close every GambiarraInfinite V4.3 window, then remove the CLI manually:")
         log.info(`  Remove-Item -LiteralPath ${psQuote(standalone.root)} -Recurse -Force`)
         log.info(`  Remove-Item -LiteralPath ${psQuote(standalone.bin)} -Force`)
       }

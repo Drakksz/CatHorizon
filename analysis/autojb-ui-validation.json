@@ -1338,7 +1338,7 @@
     "USERPROFILE": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
     "HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
     "HOMEDRIVE": "C:",
-    "HOMEPATH": "\\Users\\Drakksz\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
+    "HOMEPATH": "${REFERENCE_USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
     "OPENCODE_TEST_HOME": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user",
     "LOCALAPPDATA": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Local",
     "APPDATA": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\autojb-ui-v5-9dojd5u4\\sandbox\\user\\AppData\\Roaming",

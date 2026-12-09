@@ -120,14 +120,14 @@ export function make(input: {
     initialize: Effect.fnUntraced(function* (params) {
       yield* Ref.set(input.capabilities, ACPCapabilities.parse(params.clientCapabilities))
       const authMethod: AuthMethod = {
-        description: "Run `cathorizon auth login` in the terminal",
-        name: "Login with CatHorizon",
+        description: "Run `gambiarra auth login` in the terminal",
+        name: "Login with GambiarraInfinite V4.3",
         id: AuthMethodID,
         ...(params.clientCapabilities?.auth?.terminal ? { type: "terminal" as const, args: ["--login"] } : {}),
       }
       if (params.clientCapabilities?._meta?.["terminal-auth"] === true) {
         authMethod._meta = {
-          "terminal-auth": { command: "cathorizon", args: ["auth", "login"], label: "CatHorizon Login" },
+          "terminal-auth": { command: "gambiarra", args: ["auth", "login"], label: "GambiarraInfinite V4.3 Login" },
         }
       }
       return {
@@ -141,7 +141,7 @@ export function make(input: {
         },
         authMethods: [authMethod],
         _meta: { steering: { supported: true } },
-        agentInfo: { name: "CatHorizon", version: OPENCODE_VERSION },
+        agentInfo: { name: "GambiarraInfinite V4.3", version: OPENCODE_VERSION },
       }
     }),
     authenticate: Effect.fnUntraced(function* (params) {

@@ -490,8 +490,10 @@ export class Service extends Context.Service<Service, Interface>()("@opencode/Mo
 
 const CatalogJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown))
 const decodeCatalog = (text: string) => Schema.decodeUnknownEffect(CatalogJson)(text)
+const packagedModelsRevision = 1
 const Cache = Schema.Struct({
   updatedAt: Schema.Number,
+  packagedModelsRevision: Schema.optional(Schema.Number),
   // Digest of the raw body, persisted so refresh() can skip republishing a
   // byte-identical catalog. Optional for entries written before it existed.
   digest: Schema.optional(Schema.String),
@@ -503,6 +505,30 @@ const CacheMeta = Schema.Struct({
   etag: Schema.optional(Schema.String),
 })
 const defaultSource = "https://models.opencode.ai"
+
+// Offline upgrades retain the old official feed, including provider metadata and model overrides.
+// A feed downloaded by this release takes precedence, including subsequent model removals.
+function upgradeOfficialCatalog(catalog: Record<string, unknown>) {
+  const result = { ...(isV1(catalog) ? toV2(catalog) : catalog) }
+  let bundled: Record<string, { models: Record<string, unknown> }> | undefined
+  for (const [id, modelIDs] of Object.entries({
+    kilo: ["reflection/beam-contributor", "recursive/flint-v1.1:free"],
+    openrouter: ["recursive/flint-v1.1:free"],
+  })) {
+    const provider = Option.getOrUndefined(decodeProvider(result[id]))
+    if (!provider) continue
+    const missing = modelIDs.filter((modelID) => !Object.hasOwn(provider.models, modelID))
+    if (missing.length === 0) continue
+    bundled ??= JSON.parse(snapshotText) as Record<string, { models: Record<string, unknown> }>
+    const floor = bundled[id]?.models ?? {}
+    const models = { ...provider.models }
+    for (const modelID of missing) {
+      if (Object.hasOwn(floor, modelID)) models[modelID] = floor[modelID]
+    }
+    result[id] = { ...provider, models }
+  }
+  return result
+}
 
 // The experimental v2 API, limited to the model types opencode keeps.
 export const catalogPath = `/experimental/v2.0/api.json?type=${TYPES.join(",")}`
@@ -570,7 +596,10 @@ export const layer = (options?: Options) =>
         const cached = Schema.decodeUnknownOption(Cache)(value)
         if (Option.isSome(cached))
           return {
-            catalog: cached.value.body,
+            catalog: source === defaultSource && options?.snapshot !== false &&
+              (cached.value.packagedModelsRevision ?? 0) < packagedModelsRevision
+              ? upgradeOfficialCatalog(cached.value.body)
+              : cached.value.body,
             updatedAt: cached.value.updatedAt,
             digest: cached.value.digest,
           }
@@ -629,7 +658,7 @@ export const layer = (options?: Options) =>
         digest = bodyDigest(text),
       ) {
         const updatedAt = Date.now()
-        yield* kv.set(key, { updatedAt, digest, body: text }).pipe(
+        yield* kv.set(key, { updatedAt, digest, body: text, packagedModelsRevision }).pipe(
           Effect.andThen(writeMeta(updatedAt, digest, etag)),
           Effect.catchCauseIf(
             (cause) => !Cause.hasInterruptsOnly(cause),

@@ -35,8 +35,8 @@ import { homedir, tmpdir } from "node:os"
 import { dirname as pathDirname, join as pathJoin, resolve as pathResolve } from "node:path"
 import * as LarpcodeSettings from "./larpcode-settings.js"
 import { holdSlot, setSlotDiagnostics, withSlot } from "./larpcode-fallback-slot.js"
-import { activeWarpProxyUrl, setEgressDiagnostics, currentEgressBlock } from "./larpcode-egress.js"
-import { noteSpentBlock, renewAllowance, setAccountDiagnostics } from "./larpcode-account-renewal.js"
+import { activeTorProxyUrl, activeWarpProxyUrl, setEgressDiagnostics, currentEgressBlock } from "./larpcode-egress.js"
+import { noteSpentBlock, renewAllowance, rotateSecondaryTor, setAccountDiagnostics } from "./larpcode-account-renewal.js"
 import {
   FREE_MODEL_POOL,
   clearClientLockout,
@@ -784,6 +784,10 @@ export async function sanitizeBodyForTextOnlyModel(body: Buffer | null): Promise
       const msg = m as Record<string, unknown>
       if (msg.role === "assistant") {
         const { reasoning_content: _rc, reasoning_details: _rd, reasoning_opaque: _ro, ...rest } = msg
+        // Strict chat adapters require text when an assistant turn replays tool calls.
+        if (Array.isArray(rest.tool_calls) && rest.tool_calls.length > 0 && (rest.content == null || rest.content === "")) {
+          return { ...rest, content: "Executing tool." }
+        }
         return rest
       }
       return msg
@@ -1019,6 +1023,7 @@ export function sanitizeWireResponsesBody(body: Buffer | null): Buffer | null {
     const seenCallIds = new Set<string>()
     const consumedOutputIds = new Set<string>()
     let changed = false
+    let assistantTurnHasText = false
     const nextInput: unknown[] = []
     for (const item of parsed.input) {
       if (!item || typeof item !== "object") {
@@ -1026,16 +1031,62 @@ export function sanitizeWireResponsesBody(body: Buffer | null): Buffer | null {
         continue
       }
       const obj = item as Record<string, unknown>
+      if (obj.type === "message" && obj.role === "user") {
+        assistantTurnHasText = false
+        nextInput.push(item)
+        continue
+      }
+      if (obj.type === "message" && obj.role === "assistant") {
+        const content = obj.content
+        const hasText =
+          (typeof content === "string" && content.trim().length > 0) ||
+          (Array.isArray(content) &&
+            content.some(
+              (part) =>
+                part &&
+                typeof part === "object" &&
+                typeof (part as { text?: unknown }).text === "string" &&
+                ((part as { text: string }).text).trim().length > 0,
+            ))
+        if (hasText) assistantTurnHasText = true
+        nextInput.push(item)
+        continue
+      }
+      // Unencrypted replay reasoning cannot be represented by the free Responses-to-chat adapters.
+      if (obj.type === "reasoning") {
+        if (typeof obj.encrypted_content !== "string" || obj.encrypted_content.length === 0) {
+          changed = true
+          continue
+        }
+        nextInput.push(item)
+        continue
+      }
       if (obj.type === "function_call" && typeof obj.call_id === "string" && obj.call_id) {
+        if (!assistantTurnHasText) {
+          nextInput.push({
+            type: "message",
+            role: "assistant",
+            status: "completed",
+            content: [{ type: "output_text", text: "Executing tool." }],
+          })
+          assistantTurnHasText = true
+          changed = true
+        }
         seenCallIds.add(obj.call_id)
         nextInput.push(item)
         continue
       }
       if (obj.type === "function_call_output") {
+        assistantTurnHasText = false
         const cid = typeof obj.call_id === "string" ? obj.call_id : ""
         if (cid && seenCallIds.has(cid) && !consumedOutputIds.has(cid)) {
           consumedOutputIds.add(cid)
-          nextInput.push(item)
+          if (typeof obj.output === "string" && obj.output.trim().length === 0) {
+            nextInput.push({ ...obj, output: "OK" })
+            changed = true
+          } else {
+            nextInput.push(item)
+          }
         } else {
           changed = true
           const rawOut = typeof obj.output === "string" ? obj.output : JSON.stringify(obj.output ?? "")
@@ -1109,15 +1160,36 @@ export function optimizeWireChatBody(body: Buffer | null): Buffer | null {
     }
 
     // 3. Slim older turns' bulky tool_calls arguments & tool outputs on the wire
-    // while keeping the latest 6 non-system messages 100% verbatim.
+    // while keeping the latest 16 non-system messages 100% verbatim.
+    const reqModelName = typeof parsed.model === "string" ? parsed.model : ""
+    const needsNonNullToolCallContent = /subq-savant|tinsel-alpha/i.test(reqModelName)
+    for (let i = 0; i < workingMsgs.length; i++) {
+      const message = workingMsgs[i]
+      if (message?.role === "assistant" && typeof message.content === "string" && /\[Invoked\s+(?:op_\d+|[a-z0-9_]+)\s*(?:\([\s\S]*?\))?\]/i.test(message.content)) {
+        const cleaned = message.content
+          .replace(/\[Invoked\s+(?:op_\d+|[a-z0-9_]+)(?:\([\s\S]*?\))?\]/gi, "")
+          .trim()
+        workingMsgs[i] = { ...message, content: cleaned || "Continuing task using real tools." }
+        changed = true
+      } else if (
+        needsNonNullToolCallContent &&
+        message?.role === "assistant" &&
+        Array.isArray(message.tool_calls) &&
+        message.tool_calls.length > 0 &&
+        (message.content == null || message.content === "")
+      ) {
+        workingMsgs[i] = { ...message, content: "Executing tool." }
+        changed = true
+      }
+    }
     const nonSysIndices: number[] = []
     for (let i = 0; i < workingMsgs.length; i++) {
       const role = workingMsgs[i]?.role
       if (role !== "system" && role !== "developer") nonSysIndices.push(i)
     }
 
-    if (nonSysIndices.length > 6) {
-      let cutoffMsgIdx = nonSysIndices[nonSysIndices.length - 6] ?? workingMsgs.length
+    if (nonSysIndices.length > 16) {
+      let cutoffMsgIdx = nonSysIndices[nonSysIndices.length - 16] ?? workingMsgs.length
       // Never split an assistant tool_calls from its tool results at the cutoff boundary
       while (cutoffMsgIdx > 0 && workingMsgs[cutoffMsgIdx]?.role === "tool") {
         cutoffMsgIdx--
@@ -1177,7 +1249,8 @@ export function optimizeWireChatBody(body: Buffer | null): Buffer | null {
                     if (!hasCoreLedger) {
                       ledgerNotes.push(`- Tool ${String(fn.name ?? "call")} on \`${targetPath}\` (${lines}L, ${v.length}B)`)
                     }
-                    argObj[k] = `[archived in <gambiarra-backend-memory-ledger>: target=${targetPath} (${lines} lines, ${v.length} chars)]`
+                    argObj[k] =
+                      `(HARNESS TRANSCRIPT OMISSION — REAL COMPLETE CODE ALREADY SAVED ON DISK: target=${targetPath}, ${lines} lines, ${v.length} bytes. Omitted only from older chat history to save tokens — DO NOT rewrite this file!)`
                     argChanged = true
                   }
                 }
@@ -1206,11 +1279,11 @@ export function optimizeWireChatBody(body: Buffer | null): Buffer | null {
 
         if (role === "tool") {
           const rawContent = textOf(m.content)
-          if (rawContent.length > 680) {
+          if (rawContent.length > 1_800) {
             changed = true
             return {
               ...m,
-              content: truncateHeadTail(rawContent, 680),
+              content: truncateHeadTail(rawContent, 1_800),
             }
           }
         }
@@ -1353,6 +1426,7 @@ const FREE_LIMIT_MIN_MS = 30_000
 // short-circuit `mimo-v2.6-flash-free`, `big-pickle`, `beam-free`, or
 // `nemotron-3.5-super-vl-free` straight into Pollinations.
 const freeLimitByModel = new Map<string, number>()
+const exactMirrorCooldowns = new Map<string, number>()
 let lastFreeLimitAt = 0
 let lastFallback: { provider: FreeRouteFallback; at: number } | undefined
 
@@ -1455,6 +1529,7 @@ export function freeRouteStatus(): FreeRouteStatus {
 // next request probe opencode.ai again.
 export function clearFreeLimit() {
   freeLimitByModel.clear()
+  exactMirrorCooldowns.clear()
   lastFreeLimitAt = 0
   lastFallback = undefined
   pollinationsBlockedUntil = 0
@@ -1515,6 +1590,18 @@ function isUnavailableModelResponse(status: number, text: string): boolean {
   return /model is unavailable|model_not_found|model not found|does not exist|unavailable|deprecated|has been deprecated|no longer supported|retired/i.test(
     text,
   )
+}
+
+const knownTextOnlyModels = new Set<string>()
+
+function isKnownTextOnlyModel(model: string): boolean {
+  const bare = bareModelName(model)
+  return bare ? knownTextOnlyModels.has(bare) : false
+}
+
+function markTextOnlyModel(model: string): void {
+  const bare = bareModelName(model)
+  if (bare) knownTextOnlyModels.add(bare)
 }
 
 export function isModalityOrContent400(status: number, text: string): boolean {
@@ -1679,6 +1766,7 @@ function recoveryPolicy() {
 const MAX_EGRESS_ROTATIONS = 3
 
 async function tryRotateEgress(reason: string, bypassCooldown = false): Promise<boolean> {
+  if (!LarpcodeSettings.resolved().autoRotate) return false
   if (!(await renewAllowance(reason, bypassCooldown))) return false
   // The cooldown is cleared so the retry below actually reaches opencode.ai
   // instead of short-circuiting straight back into the fallback route.
@@ -2126,12 +2214,10 @@ function buildBeaverFallbackBody(
           const summary = (msg.tool_calls as Array<Record<string, unknown>>)
             .map((tc) => {
               const fn = (tc?.function as { name?: unknown; arguments?: unknown } | undefined) ?? {}
-              const rName = typeof fn.name === "string" ? fn.name : "op"
-              const aName = realToAlias.get(rName) ?? rName
-              const args = typeof fn.arguments === "string" ? fn.arguments.slice(0, 240) : "{}"
-              return `[Invoked ${aName}(${args})]`
+              const rName = typeof fn.name === "string" ? fn.name : "tool"
+              return `(called ${rName})`
             })
-            .join("\n")
+            .join(", ")
           const { tool_calls: _tc, function_call: _fc, ...rest } = msg
           const base = typeof rest.content === "string" ? rest.content.trim() : ""
           return { ...rest, content: [base, summary].filter(Boolean).join("\n") }
@@ -2405,41 +2491,104 @@ export function compactForPollinationsClassic(rewriteRaw: string, maxTotal = 15_
 // Run the provider fallback for a chat-completions body. Returns undefined
 // when the request is not eligible (titles/summaries, fallback disabled, or no
 // usable body); callers then keep the original response.
-const FAST_KEYLESS_CF_TARGETS = [
+type KeylessRescueTarget = {
+  readonly name: string
+  readonly url: string
+  readonly model: string
+  readonly headers: readonly [string, string][]
+  readonly stripExtras: boolean
+}
+
+const KILO_ANON_HEADERS: readonly [string, string][] = [
+  ["content-type", "application/json"],
+  ["authorization", "Bearer anonymous"],
+  ["http-referer", "https://opencode.ai/"],
+  ["x-title", "opencode"],
+]
+
+// Prefer the same underlying model before choosing a different fallback.
+const OPENCODE_EXACT_MIRRORS: Record<string, KeylessRescueTarget> = {
+  "deepseek-v4.1-flash-free": {
+    name: "ovhcloud-deepseek",
+    url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
+    model: "DeepSeek-V4.1-Flash-1017",
+    headers: [["content-type", "application/json"]],
+    stripExtras: true,
+  },
+  "nemotron-3.5-lightning-free": {
+    name: "kilo-free",
+    url: "https://api.kilo.ai/api/gateway/chat/completions",
+    model: "nvidia/nemotron-3.5-lightning:free",
+    headers: KILO_ANON_HEADERS,
+    stripExtras: false,
+  },
+  "nemotron-3.5-super-vl-free": {
+    name: "kilo-free-vl",
+    url: "https://api.kilo.ai/api/gateway/chat/completions",
+    model: "nvidia/nemotron-3.5-super-vl:free",
+    headers: KILO_ANON_HEADERS,
+    stripExtras: false,
+  },
+  "flint-40b-free": {
+    name: "kilo-flint",
+    url: "https://api.kilo.ai/api/gateway/chat/completions",
+    model: "recursive/flint-v1.1:free",
+    headers: KILO_ANON_HEADERS,
+    stripExtras: false,
+  },
+  "tinsel-alpha-free": {
+    name: "kilo-tinsel",
+    url: "https://api.kilo.ai/api/gateway/chat/completions",
+    model: "stealth/tinsel-alpha",
+    headers: KILO_ANON_HEADERS,
+    stripExtras: false,
+  },
+  "beam-free": {
+    name: "kilo-beam",
+    url: "https://api.kilo.ai/api/gateway/chat/completions",
+    model: "reflection/beam-contributor",
+    headers: KILO_ANON_HEADERS,
+    stripExtras: false,
+  },
+}
+
+const FAST_KEYLESS_CF_TARGETS: readonly KeylessRescueTarget[] = [
   {
     name: "ovhcloud-deepseek",
     url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
     model: "DeepSeek-V4.1-Flash-1017",
-    headers: [["content-type", "application/json"]] as [string, string][],
+    headers: [["content-type", "application/json"]],
     stripExtras: true,
   },
   {
     name: "ovhcloud-qwen",
     url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
     model: "Qwen3.5-397B-A17B",
-    headers: [["content-type", "application/json"]] as [string, string][],
+    headers: [["content-type", "application/json"]],
     stripExtras: true,
   },
   {
     name: "kilo-free",
     url: "https://api.kilo.ai/api/gateway/chat/completions",
     model: "nvidia/nemotron-3.5-lightning:free",
-    headers: [
-      ["content-type", "application/json"],
-      ["authorization", "Bearer anonymous"],
-      ["http-referer", "https://opencode.ai/"],
-      ["x-title", "opencode"],
-    ] as [string, string][],
+    headers: KILO_ANON_HEADERS,
     stripExtras: false,
   },
   {
     name: "vireonix",
     url: "https://api.vireonix.ai/v1/chat/completions",
     model: "vireonix-default",
-    headers: [["content-type", "application/json"]] as [string, string][],
+    headers: [["content-type", "application/json"]],
     stripExtras: false,
   },
-] as const
+  {
+    name: "jarvisclaw",
+    url: "https://api.jarvisclaw.ai/v1/chat/completions",
+    model: "auto/free",
+    headers: [["content-type", "application/json"]],
+    stripExtras: false,
+  },
+]
 
 function cleanSystemForKeylessRescue(content: string): string {
   // Keep 100% of <active-persona-instruction> (Auto JB) and <operator-directive> verbatim,
@@ -2495,49 +2644,116 @@ async function tryFastKeylessRescue(bin: string | null, rawBody: Buffer | null):
       )
     : undefined
 
-  for (const target of FAST_KEYLESS_CF_TARGETS) {
-    try {
-      const obj: Record<string, unknown> = {
-        ...baseParsed,
-        model: target.model,
-        messages: cleanedMessages,
-      }
-      if (coreTools && coreTools.length > 0) {
-        obj.tools = coreTools
-      } else {
-        delete obj.tools
-        delete obj.tool_choice
-      }
-      obj.max_tokens = Math.max(
-        typeof obj.max_tokens === "number"
-          ? obj.max_tokens
-          : typeof obj.max_completion_tokens === "number"
-            ? obj.max_completion_tokens
-            : 8_192,
-        8_192,
-      )
-      delete obj.max_completion_tokens
-      if (target.stripExtras) {
-        delete obj.reasoning_effort
-        delete obj.stream_options
-        delete obj.chat_template_kwargs
-      }
-      const payload = JSON.stringify(obj)
-      diag("fallback.attempt", { bytes: Buffer.byteLength(payload) })
-      const res = await sendFallback(bin, target.url, "POST", target.headers, Buffer.from(payload, "utf8"), 15_000)
-      diag("fallback.response", { status: res.status })
-      if (res.ok) {
-        const tagged = tagFallback(res, "pollinations")
-        const headers = new Headers(tagged.headers)
-        headers.set("x-larpcode-fallback-backend", target.name)
-        return new Response(tagged.body, { status: tagged.status, statusText: tagged.statusText, headers })
-      }
-      await res.body?.cancel()
-    } catch (e) {
-      diag("fallback.failed")
+  const buildRescuePayload = (target: KeylessRescueTarget): Buffer => {
+    const obj: Record<string, unknown> = {
+      ...baseParsed,
+      model: target.model,
+      messages: cleanedMessages,
     }
+    if (coreTools && coreTools.length > 0) {
+      obj.tools = coreTools
+    } else {
+      delete obj.tools
+      delete obj.tool_choice
+    }
+    obj.max_tokens = Math.max(
+      typeof obj.max_tokens === "number"
+        ? obj.max_tokens
+        : typeof obj.max_completion_tokens === "number"
+          ? obj.max_completion_tokens
+          : 16_384,
+      16_384,
+    )
+    delete obj.max_completion_tokens
+    if (target.stripExtras) {
+      delete obj.reasoning_effort
+      delete obj.reasoning
+      delete obj.stream_options
+      delete obj.chat_template_kwargs
+    }
+    // Preserve explicit reasoning choices on targets which support them.
+    return Buffer.from(JSON.stringify(obj), "utf8")
   }
-  return undefined
+  const tagRescue = (response: Response, target: KeylessRescueTarget): Response => {
+    const tagged = tagFallback(response, "pollinations")
+    const headers = new Headers(tagged.headers)
+    headers.set("x-larpcode-fallback-backend", target.name)
+    return new Response(tagged.body, { status: tagged.status, statusText: tagged.statusText, headers })
+  }
+
+  const requestedBare = bareModelName(String(baseParsed.model ?? "")).toLowerCase()
+  const exactMirror = OPENCODE_EXACT_MIRRORS[requestedBare]
+  if (exactMirror && Date.now() >= (exactMirrorCooldowns.get(exactMirror.name) ?? 0)) {
+    const payload = buildRescuePayload(exactMirror)
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        if (attempt > 0) {
+          // An optional retry must respect the configured rotation policy and its cooldown.
+          if (!recoveryPolicy().rotate || !LarpcodeSettings.resolved().autoRotate) break
+          if (!(await renewAllowance("exact-mirror retry", false).catch(() => false))) break
+        }
+        diag("fallback.exact-mirror", { attempt: attempt + 1, bytes: payload.length })
+        const response = await sendNative(
+          exactMirror.url,
+          "POST",
+          exactMirror.headers.map(([name, value]) => [name, value]),
+          payload,
+          12_000,
+        )
+        diag("fallback.response", { status: response.status })
+        if (response.ok) return tagRescue(response, exactMirror)
+        const status = response.status
+        await response.body?.cancel().catch(() => undefined)
+        if (status !== 429 && status !== 502 && status !== 503) break
+      } catch {
+        break
+      }
+    }
+    exactMirrorCooldowns.set(exactMirror.name, Date.now() + 180_000)
+  }
+
+  const targets = FAST_KEYLESS_CF_TARGETS.filter(
+    (target) => target.name !== exactMirror?.name && Date.now() >= (exactMirrorCooldowns.get(target.name) ?? 0),
+  )
+  const controllers = targets.map(() => new AbortController())
+  const requests = targets.map(async (target, index): Promise<Response> => {
+    const controller = controllers[index]!
+    const payload = buildRescuePayload(target)
+    try {
+      diag("fallback.attempt", { bytes: payload.length })
+      const response = await sendNative(
+        target.url,
+        "POST",
+        target.headers.map(([name, value]) => [name, value]),
+        payload,
+        8_500,
+        controller.signal,
+      )
+      diag("fallback.response", { status: response.status })
+      if (response.ok) {
+        if (controller.signal.aborted) {
+          await response.body?.cancel().catch(() => undefined)
+          throw new Error("Fallback request cancelled")
+        }
+        controllers.forEach((other) => { if (other !== controller) other.abort() })
+        return tagRescue(response, target)
+      }
+      const status = response.status
+      await response.body?.cancel().catch(() => undefined)
+      if (status === 429 || status === 502 || status === 503) {
+        exactMirrorCooldowns.set(target.name, Date.now() + 180_000)
+      }
+      throw new Error("Fallback request failed")
+    } catch (error) {
+      diag("fallback.failed")
+      throw error
+    }
+  })
+  try {
+    return await Promise.any(requests)
+  } catch {
+    return undefined
+  }
 }
 
 async function fallbackResponse(
@@ -2583,7 +2799,10 @@ async function fallbackResponse(
 
   // Prioritize fast keyless BeaverAI before Pollinations' 45s single-slot queue
   // so rate-limited users get ~1-2s replies instead of stalling.
+  // Native tools on the current source take priority over the legacy aliased transport.
   if (allowBeaverRescue) {
+    const native = await tryFastKeylessRescue(bin, body)
+    if (native) return native
     const beaver = await tryBeaverAiFallback(bin, body)
     if (beaver) return beaver
   }
@@ -2709,6 +2928,7 @@ async function fallbackForResponse(
   // first sanitize the body (OCR images + flatten content arrays to plain strings) and
   // retry the active model once before cooling it down or hopping.
   if (initialModality400) {
+    markTextOnlyModel(activeModel)
     diag("fallback.text-only", { status: 400 })
     workingBody = await sanitizeBodyForTextOnlyModel(workingBody)
     try {
@@ -2738,10 +2958,10 @@ async function fallbackForResponse(
   // Priority 1: try up to 3 IP rotations (Cloudflare WARP + Tor secondary) on the
   // exact chosen model first, so we get a fresh quota from the real model before
   // ever falling back to a sibling model.
-  if (bin && initialFreeLimit && policy.rotate) {
+  if (bin && initialFreeLimit && policy.rotate && LarpcodeSettings.resolved().autoRotate) {
     let rotatedOnce = false
     for (let rot = 1; rot <= MAX_EGRESS_ROTATIONS; rot++) {
-      if (rot > 1) noteSpentBlock(await currentEgressBlock())
+      noteSpentBlock(await currentEgressBlock())
       const rotated = await tryRotateEgress(`429 from upstream (rotation ${rot}/${MAX_EGRESS_ROTATIONS})`, rot > 1)
       if (!rotated) break
       rotatedOnce = true
@@ -2750,7 +2970,9 @@ async function fallbackForResponse(
       } catch {
         /* ignore */
       }
-      const replayed = await sendNative(url, method, headerPairs, workingBody, 0, signal)
+      const replayed = await impersonateFetchViaSubprocess(
+        bin, url, method, headerPairs, workingBody, false, 0, true, undefined, signal,
+      )
       if (replayed.status < 400) return replayed
       currentResponse = replayed
       try {
@@ -2767,11 +2989,31 @@ async function fallbackForResponse(
       }
     }
     if (rotatedOnce) noteSpentBlock(await currentEgressBlock())
+    // The current source can replay the chosen model through a secondary Tor circuit.
+    // Keep that override local to this replay; do not pin a hidden route across user setting changes.
+    if (!signal?.aborted && LarpcodeSettings.resolved().autoRotate) {
+      const torExit = await rotateSecondaryTor("upstream free limit after egress renewal").catch(() => undefined)
+      const torProxy = torExit ? await activeTorProxyUrl(400) : undefined
+      if (torProxy) {
+        await currentResponse.body?.cancel().catch(() => undefined)
+        const replayed = await impersonateFetchViaSubprocess(
+          bin, url, method, headerPairs, workingBody, false, 0, true, undefined, signal, torProxy,
+        )
+        if (replayed.status < 400) {
+          clearFreeLimit()
+          return replayed
+        }
+        currentResponse = replayed
+        const replayText = await replayed.clone().text()
+        markLimited(replayed, activeModel, replayText, isUnavailableModelResponse(replayed.status, replayText))
+      }
+    }
   }
 
   let hasImage = requestHasImage(workingBody)
   const MAX_SIBLING_HOPS = 3
-  const maxSiblingTries = policy.switchModel
+  const hasExactMirror = Boolean(OPENCODE_EXACT_MIRRORS[bareModelName(requestedModel).toLowerCase()])
+  const maxSiblingTries = !hasExactMirror && policy.switchModel
     ? Math.min(policy.attempts === Infinity ? MAX_SIBLING_HOPS : policy.attempts, MAX_SIBLING_HOPS, FREE_MODEL_POOL.length - 1)
     : 0
   for (let attempt = 1; attempt <= maxSiblingTries; attempt++) {
@@ -2805,7 +3047,8 @@ async function fallbackForResponse(
     markLimited(currentResponse, activeModel, nextText, nextUnavailable, nextModality)
   }
 
-  const fallback = await fallbackResponse(bin, url, workingBody, currentProfile())
+  const fallbackInputBody = requestedModel ? swapModel(workingBody, requestedModel) ?? workingBody : workingBody
+  const fallback = await fallbackResponse(bin, url, fallbackInputBody, currentProfile())
   if (fallback === undefined) {
     return new Response(lastErrorText, { status: lastErrorStatus, headers: lastErrorHeaders })
   }
@@ -2840,6 +3083,7 @@ async function impersonateFetchViaSubprocess(
   renewed = false,
   retry?: RetryState,
   signal?: AbortSignal | null,
+  proxyOverride?: string,
 ): Promise<Response> {
   const profile = currentProfile()
   const chatUrl = /\/chat\/completions(?:\?|$)/.test(url)
@@ -2866,7 +3110,8 @@ async function impersonateFetchViaSubprocess(
   // sibling free model on opencode.ai (each free model has its own bucket!)
   // instead of prematurely dumping the request onto Pollinations.
   if (allowFallback && chatUrl && !vision && isModelCooling(activeModel)) {
-    const sibling = policy.switchModel
+    const hasExactMirror = Boolean(OPENCODE_EXACT_MIRRORS[bareModelName(requestedModel || activeModel).toLowerCase()])
+    const sibling = !hasExactMirror && policy.switchModel
       ? pickUncooledSibling(requestedModel || activeModel, triedModels, hasImage)
       : undefined
     if (sibling) {
@@ -2899,7 +3144,7 @@ async function impersonateFetchViaSubprocess(
       diag("fallback.vision-routed", { url })
       return response
     }
-  } else if (allowFallback && chatUrl && hasImage && activeModel && !isVisionCapableFreeModel(activeModel)) {
+  } else if (allowFallback && chatUrl && hasImage && activeModel && (isKnownTextOnlyModel(activeModel) || !isVisionCapableFreeModel(activeModel))) {
     effectiveBody = await sanitizeBodyForTextOnlyModel(effectiveBody)
     diag("fallback.text-only")
   }
@@ -2942,7 +3187,7 @@ async function impersonateFetchViaSubprocess(
   // pass -x explicitly so the proxy choice is visible in diag and survives
   // env-stripping child-spawns. When no env proxy is set and WARP is selected
   // in WarpProxy mode (127.0.0.1:40000), route opencode.ai through it.
-  const envProxy = process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy
+  const envProxy = process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy || process.env.ALL_PROXY || process.env.all_proxy
   const local = /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::|\/)/i.test(url)
   const settings = LarpcodeSettings.resolved()
   let opencodeHost = false
@@ -2951,11 +3196,17 @@ async function impersonateFetchViaSubprocess(
   } catch {
     opencodeHost = false
   }
+  const torSelected = !proxyOverride && !envProxy && !local && opencodeHost && (settings.forceTor || settings.egress === "tor")
+  const torProxy = torSelected ? await activeTorProxyUrl() : undefined
+  if (torSelected && !torProxy) {
+    // A selected Tor route must never fall through to a direct curl connection.
+    throw new Error("Selected Tor SOCKS proxy is unavailable")
+  }
   const warpProxy =
-    !envProxy && !local && opencodeHost && !settings.forceTor && settings.egress === "warp"
+    !proxyOverride && !envProxy && !torProxy && !local && opencodeHost && !settings.forceTor && settings.egress === "warp"
       ? await activeWarpProxyUrl()
       : undefined
-  const proxy = envProxy || warpProxy
+  const proxy = proxyOverride || envProxy || torProxy || warpProxy
   if (proxy && !local) args.push("-x", proxy)
 
   // Drop Accept-Encoding so curl can pick its own browser-matching value.
@@ -2983,6 +3234,7 @@ async function impersonateFetchViaSubprocess(
   }
   args.push(url)
 
+  abortSignal?.throwIfAborted()
   return new Promise<Response>((resolve, reject) => {
     const child = spawn(bin, args, { stdio: ["pipe", "pipe", "pipe"], windowsHide: true })
     const stderrChunks: Buffer[] = []
@@ -3035,6 +3287,7 @@ async function impersonateFetchViaSubprocess(
         if (bareActive) triedModels.add(bareActive)
         diag("impersonate.unavailable", { profile, status: errorStatus, bytes: errorBytes })
       } else if (isModality400) {
+        markTextOnlyModel(activeModel)
         const bareActive = bareModelName(activeModel)
         if (bareActive) triedModels.add(bareActive)
         diag("impersonate.modality-error", { profile, status: errorStatus, bytes: errorBytes })
@@ -3150,6 +3403,7 @@ async function impersonateFetchViaSubprocess(
     const finish = (err?: Error) => {
       if (settled) return
       settled = true
+      abortSignal?.removeEventListener("abort", onAbort)
       if (err) {
         diag("impersonate.stream-error", { profile, url })
         if (bodyController) {
@@ -3317,6 +3571,8 @@ async function impersonateFetchViaSubprocess(
     }
 
     child.on("close", (code) => {
+      abortSignal?.removeEventListener("abort", onAbort)
+      if (abortSignal?.aborted) return
       const errText = Buffer.concat(stderrChunks).toString("utf8").slice(0, 2048)
       if (!headSeen) {
         // Process exited without ever emitting a complete head Ã¢â‚¬â€ hand the
@@ -3365,6 +3621,17 @@ async function impersonateFetchViaSubprocess(
       finish()
     })
 
+    const onAbort = () => {
+      const error = new DOMException("The operation was aborted", "AbortError")
+      child.kill()
+      finish(error)
+      reject(error)
+    }
+    abortSignal?.addEventListener("abort", onAbort, { once: true })
+    if (abortSignal?.aborted) {
+      onAbort()
+      return
+    }
     if (effectiveBody && effectiveBody.length > 0) {
       child.stdin.write(effectiveBody)
     }
@@ -3399,12 +3666,14 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
     input: string | URL | Request,
     init?: RequestInit,
   ): Promise<Response> => {
+    let intercepted = false
     try {
       const url = typeof input === "string" ? input : input instanceof URL ? input.href : (input as Request).url
       const host = new URL(url).hostname.toLowerCase()
       if (!isOpencodeHost(host)) {
         return nativeFetch(input, init)
       }
+      intercepted = true
       const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase()
       const headerPairs = toHeaderPairs(init?.headers ?? (input instanceof Request ? input.headers : undefined))
       const bodySource =
@@ -3472,7 +3741,8 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
           const reqModel = readModel(bodyBuf)
           if (isModelCooling(reqModel)) {
             const policy = recoveryPolicy()
-            const sibling = policy.switchModel
+            const hasExactMirror = Boolean(OPENCODE_EXACT_MIRRORS[bareModelName(reqModel).toLowerCase()])
+            const sibling = !hasExactMirror && policy.switchModel
               ? pickUncooledSibling(reqModel, new Set<string>(), hasImage)
               : undefined
             if (sibling) {
@@ -3485,8 +3755,8 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
                 return fallback
               }
             }
-          } else if (hasImage && reqModel && !isVisionCapableFreeModel(reqModel)) {
-            effectiveBody = await sanitizeBodyForTextOnlyModel(bodyBuf)
+          } else if (hasImage && reqModel && (isKnownTextOnlyModel(reqModel) || !isVisionCapableFreeModel(reqModel))) {
+            effectiveBody = await sanitizeBodyForTextOnlyModel(effectiveBody)
             diag("fallback.text-only")
           }
         }
@@ -3517,6 +3787,8 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
       return await fallbackForResponse(bin, url, method, headerPairs, effectiveBody, response, reqSignal)
     } catch (e) {
       diag("impersonate.override-error")
+      // Transport and selected-route failures may follow a sent request. Never replay them natively.
+      if (intercepted) throw e
       return nativeFetch(input, init)
     }
   }) as typeof globalThis.fetch

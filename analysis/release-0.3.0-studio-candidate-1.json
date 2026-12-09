@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "tool": "tools/check_studio_020.py",
+  "timestamp_utc": "2026-12-09T02:45:42.182203+00:00",
+  "engine": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261208-234406-26cff4\\cli\\cli-windows-x64\\bin\\opencode.exe",
+  "engine_sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+  "origin": "http://127.0.0.1:51484",
+  "gateway_port": 51485,
+  "isolated_profile": true,
+  "skip_ui": false,
+  "success": true,
+  "checks": [
+    {
+      "check": "engine_readiness_own_pid",
+      "passed": true,
+      "detail": {
+        "pid": 42340,
+        "version": "0.3.0",
+        "last_error": null
+      }
+    },
+    {
+      "check": "api_anonymous_rejected_401",
+      "passed": true,
+      "detail": {
+        "http": 401
+      }
+    },
+    {
+      "check": "studio_state_default_cathorizon",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "theme": "default",
+        "mascot_primary": "cat"
+      }
+    },
+    {
+      "check": "studio_state_post_and_persist",
+      "passed": true,
+      "detail": {
+        "post_http": 200,
+        "get_http": 200,
+        "theme": "cathorizon-obsidian"
+      }
+    },
+    {
+      "check": "studio_state_reset_default",
+      "passed": true,
+      "detail": {
+        "post_http": 200,
+        "get_http": 200,
+        "theme": "default"
+      }
+    },
+    {
+      "check": "scanner_clean_dir",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "verdict": "clean",
+        "score": 0,
+        "findings": 0
+      }
+    },
+    {
+      "check": "scanner_synthetic_threats_detected",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "verdict": "danger",
+        "score": 75,
+        "findings_count": 4,
+        "detected_build_hook": true,
+        "detected_webhook": true,
+        "detected_disguised_pe": true
+      }
+    },
+    {
+      "check": "scanner_zip_slip_safe",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "ok": true,
+        "escaped_files": []
+      }
+    },
+    {
+      "check": "studio_catalog_curated_safe",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "count": 59,
+        "prohibited_hits": []
+      }
+    },
+    {
+      "check": "studio_catalog_install_benign_skill",
+      "passed": true,
+      "detail": {
+        "skill_id": "skill:cpp-core",
+        "install_http": 200,
+        "job_done": true,
+        "job_failed": false,
+        "installed_confirmed": true
+      }
+    },
+    {
+      "check": "usage_analytics_84_days",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "heatmap_len": 84,
+        "has_totals": true,
+        "has_streak": true,
+        "has_models": true
+      }
+    },
+    {
+      "check": "backups_snapshot_list_and_restore",
+      "passed": true,
+      "detail": {
+        "snapshot_http": 200,
+        "backup_id": "20261208-234544-bd04d8e6",
+        "listed": true,
+        "restore_http": 200,
+        "restored_speed": "balanced"
+      }
+    },
+    {
+      "check": "autojb_verify_loaded",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "ok": true,
+        "autoJbEnabled": false
+      }
+    },
+    {
+      "check": "autojb_agents_sync_apply_clear_and_backup",
+      "passed": true,
+      "detail": {
+        "apply_http": 200,
+        "clear_http": 200,
+        "apply_backup_id": "20261208-234544-deabe59a",
+        "outside_preserved_during_apply": true,
+        "backup_created": true,
+        "exact_bytes_restored_after_clear": true,
+        "before_len": 114,
+        "after_clear_len": 114
+      }
+    },
+    {
+      "check": "diagnostics_contract",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "egress": "warp",
+        "profile_status": "ok",
+        "database_status": "ok",
+        "profileWritable": true,
+        "dbOk": true
+      }
+    },
+    {
+      "check": "updates_status_cathorizon_repo",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "repo": "Drakksz/CatHorizon"
+      }
+    },
+    {
+      "check": "gateway_failover_settings_persisted",
+      "passed": true,
+      "detail": {
+        "post_http": 200,
+        "get_http": 200,
+        "running": true,
+        "failover": true,
+        "cooldownSec": 45,
+        "maxAttempts": 3,
+        "contextSanitize": true
+      }
+    },
+    {
+      "check": "gateway_excluded_and_unknown_404_pre_sse",
+      "passed": true,
+      "detail": {
+        "tested_cases": 10,
+        "failures": []
+      }
+    },
+    {
+      "check": "ui_existing_cathorizon_intact",
+      "passed": true,
+      "detail": {
+        "title": "CatHorizon",
+        "promoCount": 0,
+        "autoJbVisible": true,
+        "autoJbApiOk": true,
+        "studioScript": true
+      }
+    },
+    {
+      "check": "ui_studio_drawer_opens",
+      "passed": true,
+      "detail": {
+        "trigger_found": true
+      }
+    },
+    {
+      "check": "ui_studio_all_6_tabs_visited",
+      "passed": true,
+      "detail": {
+        "visited_count": 6,
+        "visited": [
+          "Aparência",
+          "Uso & Handoff",
+          "Auto JB+ & Backups",
+          "Catálogo Dev",
+          "Scanner Estático",
+          "Sistema, Gateway & Updates"
+        ],
+        "matched_keys": [
+          "appearance",
+          "autojb_backups",
+          "catalog",
+          "scanner",
+          "system",
+          "usage"
+        ]
+      }
+    },
+    {
+      "check": "ui_appearance_ascii_prism_mascot_active",
+      "passed": true,
+      "detail": {
+        "apiOk": true,
+        "theme": "cathorizon-obsidian",
+        "dataChTheme": "cathorizon-obsidian",
+        "dataChBgActive": "1",
+        "asciiEnabled": true,
+        "prismEnabled": true,
+        "mascotEnabled": true,
+        "mascotPrimary": "cat",
+        "hasCanvas": true,
+        "hasMascotDock": true,
+        "hasThemeStyle": true
+      }
+    },
+    {
+      "check": "ui_current_pet_controls_present",
+      "passed": true,
+      "detail": {
+        "owner": "auxiliar 2",
+        "route": "/_larpcode/studio/state",
+        "selectors": {
+          "enabled": "[data-cathorizon-pet-control=\"enabled\"]",
+          "duo": "[data-cathorizon-pet-control=\"duo\"]",
+          "glow": "[data-cathorizon-pet-control=\"glow\"]",
+          "primary": "[data-cathorizon-pet-control=\"primary\"]",
+          "secondary": "[data-cathorizon-pet-control=\"secondary\"]",
+          "position": "[data-cathorizon-pet-control=\"position\"]",
+          "scale": "[data-cathorizon-pet-control=\"scale\"]"
+        },
+        "counts": {
+          "enabled": 1,
+          "duo": 1,
+          "glow": 1,
+          "primary": 1,
+          "secondary": 1,
+          "position": 1,
+          "scale": 1
+        }
+      }
+    },
+    {
+      "check": "ui_current_dog_visible",
+      "passed": true,
+      "detail": {
+        "kind": "dog",
+        "mode": "idle",
+        "visible": true
+      }
+    },
+    {
+      "check": "ui_current_dog_walks_while_typing",
+      "passed": true,
+      "detail": {
+        "mode": "walking",
+        "before": "translateX(0px)",
+        "after": "translateX(-36px)"
+      }
+    },
+    {
+      "check": "ui_current_dog_persists_after_reload",
+      "passed": true,
+      "detail": {
+        "route": "/_larpcode/studio/state"
+      }
+    },
+    {
+      "check": "ui_current_cat_replaces_dog",
+      "passed": true,
+      "detail": {
+        "kind": "cat",
+        "different_sprite": true
+      }
+    },
+    {
+      "check": "ui_current_cat_dog_duo",
+      "passed": true
+    },
+    {
+      "check": "ui_current_studio_close_hides_retained_dialog",
+      "passed": true
+    },
+    {
+      "check": "ui_current_pet_off_persists_after_reload",
+      "passed": true
+    },
+    {
+      "check": "ui_current_prompt_enhancer_clicked_and_previewed",
+      "passed": true,
+      "detail": {
+        "settings_route": "/_larpcode/studio/state",
+        "preview_route": "/_larpcode/studio/prompts/preview",
+        "bypass": "#raw"
+      }
+    },
+    {
+      "check": "ui_current_prompt_controls_persist_after_reload",
+      "passed": true
+    },
+    {
+      "check": "ui_appearance_reset_default",
+      "passed": true,
+      "detail": {
+        "apiOk": true,
+        "theme": "default",
+        "dataChTheme": null,
+        "asciiEnabled": false,
+        "prismEnabled": false,
+        "mascotEnabled": false,
+        "mascotPrimary": "cat"
+      }
+    },
+    {
+      "check": "ui_zero_page_errors",
+      "passed": true,
+      "detail": {
+        "page_errors": [],
+        "console_errors_count": 0
+      }
+    },
+    {
+      "check": "owned_engine_stopped_cleanly",
+      "passed": true,
+      "detail": {
+        "tree_termination_confirmed": true,
+        "exited": true
+      }
+    }
+  ],
+  "version": "0.3.0",
+  "ui": {
+    "page_errors": [],
+    "console_errors": [],
+    "blocked_external_requests": [],
+    "screenshots": [
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\00-home.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\01-tab-apar-ncia.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\02-tab-uso-handoff.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\03-tab-auto-jb-backups.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\04-tab-cat-logo-dev.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\05-tab-scanner-est-tico.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\06-tab-sistema-gateway-updates.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\07-appearance-active.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\09-current-dog.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\10-current-dog-walking.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\11-current-cat.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\12-current-duo.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\13-current-pets-off.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\14-current-prompt-preview.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-studio-candidate-1\\08-appearance-reset.png"
+    ]
+  },
+  "cleanup": {
+    "tree_termination_confirmed": true,
+    "exited": true
+  },
+  "summary": {
+    "total_checks": 35,
+    "passed": 35,
+    "failed": 0,
+    "failed_checks": []
+  }
+}

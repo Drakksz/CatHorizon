@@ -1,0 +1,37 @@
+{
+  "source": "Isolated CatHorizon 0.3.0 native host validation; no installed profile or model requests.",
+  "environment": {
+    "OPENCODE_DISABLE_MODELS_FETCH": "1",
+    "OPENCODE_DISABLE_AUTOUPDATE": "1",
+    "OPENCODE_CONFIG_PROJECT_DISABLE": "1",
+    "OPENCODE_DISABLE_CLAUDE_CODE": "1",
+    "OPENCODE_DISABLE_FILEWATCHER": "1",
+    "OPENCODE_DISABLE_FFF": "1",
+    "LARPCODE_AUTO_ROTATE": "0",
+    "LARPCODE_WARP_ROTATE": "0",
+    "LARPCODE_FREE_FALLBACK": "0",
+    "LARPCODE_FORCE_TOR": "0",
+    "LARPCODE_CURL_IMPERSONATE": "none",
+    "LARPCODE_REQUIRE_PROXY": "0",
+    "GAMBIARRA_GATEWAY_ENABLED": "0",
+    "GAMBIARRA_NATIVE_RUST": "1",
+    "LARPCODE_RICH_PRESENCE": "0",
+    "CATHORIZON_WARP_AUTOSTART": "0",
+    "CATHORIZON_LOCAL_PROXY_AUTOSTART": "0",
+    "DO_NOT_TRACK": "1"
+  },
+  "configuration": {
+    "plugins": [
+      "-larpcode.spoof.user-agent",
+      "-opencode.provider.ollama",
+      "-opencode.provider.lmstudio",
+      "-opencode.provider.vllm",
+      "-gambiarra.provider.beaverai",
+      "-larpcode.provider.puter",
+      "-larpcode.provider.public-chat-bridge",
+      "-larpcode.provider.web-models"
+    ]
+  },
+  "whisper_dependencies_in_smoke_staging": false,
+  "distribution_features_changed": false
+}

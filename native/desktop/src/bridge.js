@@ -30,6 +30,7 @@
     implementation: "independent-cathorizon-host",
     engine: "rust-webview2",
     openExternal: url => invoke("openExternal", { url }),
+    openDirectory: path => invoke("openDirectory", { path }),
     openPath: path => invoke("openPath", { path }),
     revealPath: path => invoke("revealPath", { path }),
     pickDirectory: opts => invoke("pickDirectory", opts || {}),

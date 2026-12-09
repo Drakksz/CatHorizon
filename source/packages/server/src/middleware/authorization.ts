@@ -62,6 +62,16 @@ export function authorizedRequest(request: HttpServerRequest.HttpServerRequest, 
   )
 }
 
+export function requestHasValidAuthTokenQuery(
+  request: HttpServerRequest.HttpServerRequest,
+  config: ServerAuth.Info,
+): Effect.Effect<boolean> {
+  const url = new URL(request.url, "http://localhost")
+  const token = url.searchParams.get(AUTH_TOKEN_QUERY)
+  if (!token) return Effect.succeed(false)
+  return decodeCredential(token).pipe(Effect.map((credential) => ServerAuth.authorized(credential, config)))
+}
+
 function authorizedSessionCookie(request: HttpServerRequest.HttpServerRequest, config: ServerAuth.Info) {
   const token = request.cookies[ServerAuth.sessionCookieName(request.headers.host)]
   if (!token) return false

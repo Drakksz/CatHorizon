@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "scope": "Precisely ported two content hunks; every other content line retained. Four context line endings and the version line ending changed locally during patch application. No install or module execution.",
+  "before_sha256": "3add077026a16214483cc63e6f012a55e512999f6a1241a8e8bc304de7312fe4",
+  "after_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+  "reference_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+  "after_equals_reference_bytes": true,
+  "plugin_manifest_unchanged": true,
+  "workspace_version_changes": 1,
+  "nested_plugin_provider_entries_removed": 1,
+  "unrelated_content_lines_preserved": true,
+  "eol_only_context_changes": [
+    {
+      "old_line": 476,
+      "new_line": 476
+    },
+    {
+      "old_line": 477,
+      "new_line": 477
+    },
+    {
+      "old_line": 478,
+      "new_line": 478
+    },
+    {
+      "old_line": 479,
+      "new_line": 479
+    }
+  ],
+  "diff": [
+    "--- \n",
+    "+++ \n",
+    "@@ -478,5 +478,5 @@\n",
+    "       \"version\": \"2.3.0\",",
+    "       \"dependencies\": {",
+    "-        \"@ai-sdk/provider\": \"3.0.8\",",
+    "+        \"@ai-sdk/provider\": \"3.0.19\",",
+    "         \"@opencode/ai\": \"workspace:*\",",
+    "         \"@opencode/client\": \"workspace:*\",",
+    "@@ -4612,6 +4612,4 @@\n",
+    "     \"@opencode/gui-plugins/vite\": [\"vite@7.3.7\", \"\", { \"dependencies\": { \"esbuild\": \"^0.27.0 || ^0.28.0\", \"fdir\": \"^6.5.0\", \"picomatch\": \"^4.0.3\", \"postcss\": \"^8.5.6\", \"rollup\": \"^4.43.0\", \"tinyglobby\": \"^0.2.15\" }, \"optionalDependencies\": { \"fsevents\": \"~2.3.3\" }, \"peerDependencies\": { \"@types/node\": \"^20.19.0 || >=22.12.0\", \"jiti\": \">=1.21.0\", \"less\": \"^4.0.0\", \"lightningcss\": \"^1.21.0\", \"sass\": \"^1.70.0\", \"sass-embedded\": \"^1.70.0\", \"stylus\": \">=0.54.8\", \"sugarss\": \"^5.0.0\", \"terser\": \"^5.16.0\", \"tsx\": \"^4.8.1\", \"yaml\": \"^2.4.2\" }, \"optionalPeers\": [\"@types/node\", \"jiti\", \"less\", \"lightningcss\", \"sass\", \"sass-embedded\", \"stylus\", \"sugarss\", \"terser\", \"tsx\", \"yaml\"], \"bin\": { \"vite\": \"bin/vite.js\" } }, \"sha512-AHEzTORMbi7/7aXp7w7KZ5+DCUdSeLsJz0grY8xHpc9DHdYb0vQu6DqJfm2tOw3gDExNgPgnJTXxM6syYFHaCA==\"],",
+    " ",
+    "-    \"@opencode/plugin/@ai-sdk/provider\": [\"@ai-sdk/provider@3.0.8\", \"\", { \"dependencies\": { \"json-schema\": \"^0.4.0\" } }, \"sha512-oGMAgGoQdBXbZqNG0Ze56CHjDZ1IDYOwGYxYjO5KLSlz5HiNQ9udIXsPZ61VWaHGZ5XW/jyjmr6t2xz2jGVwbQ==\"],",
+    "-",
+    "     \"@opencode/plugin/vite\": [\"vite@7.3.7\", \"\", { \"dependencies\": { \"esbuild\": \"^0.27.0 || ^0.28.0\", \"fdir\": \"^6.5.0\", \"picomatch\": \"^4.0.3\", \"postcss\": \"^8.5.6\", \"rollup\": \"^4.43.0\", \"tinyglobby\": \"^0.2.15\" }, \"optionalDependencies\": { \"fsevents\": \"~2.3.3\" }, \"peerDependencies\": { \"@types/node\": \"^20.19.0 || >=22.12.0\", \"jiti\": \">=1.21.0\", \"less\": \"^4.0.0\", \"lightningcss\": \"^1.21.0\", \"sass\": \"^1.70.0\", \"sass-embedded\": \"^1.70.0\", \"stylus\": \">=0.54.8\", \"sugarss\": \"^5.0.0\", \"terser\": \"^5.16.0\", \"tsx\": \"^4.8.1\", \"yaml\": \"^2.4.2\" }, \"optionalPeers\": [\"@types/node\", \"jiti\", \"less\", \"lightningcss\", \"sass\", \"sass-embedded\", \"stylus\", \"sugarss\", \"terser\", \"tsx\", \"yaml\"], \"bin\": { \"vite\": \"bin/vite.js\" } }, \"sha512-AHEzTORMbi7/7aXp7w7KZ5+DCUdSeLsJz0grY8xHpc9DHdYb0vQu6DqJfm2tOw3gDExNgPgnJTXxM6syYFHaCA==\"],",
+    " "
+  ],
+  "backup": "analysis/integration-0.3.0/dependency-lock-before",
+  "dependencies_installed": false
+}

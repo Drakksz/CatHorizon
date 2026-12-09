@@ -9,6 +9,50 @@ import { ConfigNormalize } from "./config/normalize.js"
 
 const CONFIG_NAMES = ["opencode.json", "opencode.jsonc"] as const
 const PROVIDER_ID_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/i
+const keyPoolListeners = new Set<(providerId: string) => void>()
+
+export function onKeyPoolChanged(listener: (providerId: string) => void): () => void {
+  keyPoolListeners.add(listener)
+  return () => { keyPoolListeners.delete(listener) }
+}
+
+export function parseApiKeys(input?: string | readonly string[] | null): string[] {
+  const values = typeof input === "string" ? input.split(/\r?\n/) : Array.isArray(input) ? input : []
+  return [...new Set(values.filter((value): value is string => typeof value === "string")
+    .map((value) => value.trim()).filter(Boolean))]
+}
+
+function readKeyPool(): Record<string, string[]> {
+  try {
+    const file = path.join(Global.Path.data, "custom-provider-keys.json")
+    if (!fs.existsSync(file)) return Object.create(null)
+    const parsed = JSON.parse(fs.readFileSync(file, "utf8"))
+    const pool: Record<string, string[]> = Object.create(null)
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return pool
+    for (const [id, keys] of Object.entries(parsed)) {
+      if (PROVIDER_ID_RE.test(id) && Array.isArray(keys)) pool[id.toLowerCase()] = parseApiKeys(keys)
+    }
+    return pool
+  } catch {
+    return Object.create(null)
+  }
+}
+
+function writeKeyPool(pool: Record<string, string[]>) {
+  const file = path.join(Global.Path.data, "custom-provider-keys.json")
+  writeRawConfig(file, JSON.stringify(pool, null, 2))
+}
+
+function notifyKeyPoolChanged(id: string) {
+  for (const listener of keyPoolListeners) {
+    try { listener(id) } catch { /* A listener cannot invalidate a completed settings write. */ }
+  }
+}
+
+/** Only an explicitly saved pool participates in rotation; inherited keys and references retain canonical resolution. */
+export function getApiKeys(providerId: string): string[] {
+  return readKeyPool()[providerId.trim().toLowerCase()] ?? []
+}
 
 export type CustomProviderModelInput = {
   id: string
@@ -25,6 +69,7 @@ export type CustomProviderRecord = {
   name: string
   baseURL: string
   apiKey: string
+  apiKeys?: string[]
   package: string
   headers?: Record<string, string>
   models: CustomProviderModelInput[]
@@ -173,16 +218,26 @@ function parseProviderEntry(id: string, raw: unknown): CustomProviderRecord | un
 export function list(): { configPath: string; providers: CustomProviderRecord[] } {
   const { filepath, localProviders, inherited, providers } = configurations()
   const out = new Map<string, CustomProviderRecord>()
+  const pools = readKeyPool()
 
   for (const [id, raw] of Object.entries(providers)) {
     const parsed = parseProviderEntry(id, raw)
-    if (parsed) out.set(id, { ...parsed, imported: Object.hasOwn(inherited, id), overridden: Object.hasOwn(localProviders, id) })
+    if (parsed) out.set(id, {
+      ...parsed,
+      ...(pools[id.toLowerCase()]?.length ? { apiKeys: pools[id.toLowerCase()] } : {}),
+      imported: Object.hasOwn(inherited, id), overridden: Object.hasOwn(localProviders, id),
+    })
   }
 
   return { configPath: filepath, providers: Array.from(out.values()) }
 }
 
 export function upsert(input: CustomProviderRecord): { configPath: string; provider: CustomProviderRecord } {
+  const keys = input.apiKeys === undefined ? undefined : parseApiKeys(input.apiKeys)
+  if (keys?.some((key) => /\{(?:env|file):/.test(key))) {
+    throw new Error("Multi-key pools accept literal keys only; keep environment and file references in the single-key field.")
+  }
+  if (keys?.length) input = { ...input, apiKey: keys[0]! }
   const id = input.id.trim().toLowerCase()
   if (!PROVIDER_ID_RE.test(id)) {
     throw new Error("Provider ID must use letters, numbers, dashes, dots, or underscores.")
@@ -293,6 +348,16 @@ export function upsert(input: CustomProviderRecord): { configPath: string; provi
   })
   const updated = applyEdits(text, edits)
   writeRawConfig(filepath, updated)
+  const pool = readKeyPool()
+  if (keys !== undefined) {
+    if (keys.length) pool[id] = keys
+    else delete pool[id]
+    writeKeyPool(pool)
+  } else if (pool[id]?.length && pool[id][0] !== input.apiKey) {
+    delete pool[id]
+    writeKeyPool(pool)
+  }
+  notifyKeyPoolChanged(id)
 
   return {
     configPath: filepath,
@@ -301,6 +366,7 @@ export function upsert(input: CustomProviderRecord): { configPath: string; provi
       name,
       baseURL,
       apiKey: input.apiKey ?? "",
+      ...(pool[id]?.length ? { apiKeys: pool[id] } : {}),
       package: pkg,
       headers: input.headers,
       models: cleanedModels,
@@ -330,13 +396,23 @@ export function remove(id: string): { configPath: string; removed: boolean } {
   }
 
   if (removed) writeRawConfig(filepath, nextText)
+  const pool = readKeyPool()
+  if (Object.hasOwn(pool, safe.toLowerCase())) {
+    delete pool[safe.toLowerCase()]
+    writeKeyPool(pool)
+  }
+  notifyKeyPoolChanged(safe.toLowerCase())
   return { configPath: filepath, removed }
+}
+
+function tokenLimit(value: unknown): number | undefined {
+  return typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : undefined
 }
 
 export async function probeModels(
   baseURL: string,
   apiKey?: string,
-): Promise<Array<{ id: string; name?: string; context?: number }>> {
+): Promise<CustomProviderModelInput[]> {
   const cleaned = baseURL.trim().replace(/\/+$/, "")
   if (!cleaned || !URL.canParse(cleaned)) throw new Error("Invalid Base URL")
   const url = new URL(cleaned)
@@ -358,13 +434,13 @@ export async function probeModels(
         const id = typeof item.id === "string" ? item.id.trim() : ""
         if (!id) return []
         const name = typeof item.name === "string" && item.name.trim() ? item.name.trim() : undefined
-        const context =
-          typeof item.context_length === "number"
-            ? item.context_length
-            : typeof item.max_model_len === "number"
-              ? item.max_model_len
-              : undefined
-        return [{ id, name, context }]
+        const top = object(item.top_provider)
+        const context = tokenLimit(item.context_length) ?? tokenLimit(top.context_length) ?? tokenLimit(item.max_model_len)
+        const output = tokenLimit(top.max_completion_tokens)
+        const inputs = object(item.architecture).input_modalities
+        const vision = Array.isArray(inputs) ? inputs.includes("image") : undefined
+        const tools = Array.isArray(item.supported_parameters) ? item.supported_parameters.includes("tools") : undefined
+        return [{ id, name, context, output, tools, vision }]
       })
       .sort((a, b) => a.id.localeCompare(b.id))
   } finally {

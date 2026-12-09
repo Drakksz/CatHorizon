@@ -1,0 +1,80 @@
+{
+  "success": true,
+  "engine_sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+  "engine_bytes": 309039104,
+  "evidence_id": "ev_85e9ae7ed14c69ad0cc5e809ca5812762948d8e1bd61507804b0863f2ae310d3",
+  "evidence_file": "release-0.3.0-engine-rea-candidate-1.json",
+  "evidence_sha256": "fb94e567bef32836c2c2a3747a411696f66383d6a7338d51a77ecb5c7b1e29c8",
+  "format": {
+    "carrier": "pe-section",
+    "compile_exec_argv": "--smol --user-agent=larpcode/local/0.3.0/cli --use-system-ca --no-warnings --",
+    "compile_exec_argv_hex": null,
+    "entry_point_id": 64,
+    "entry_point_logical_path": "bun-modules/64",
+    "entry_point_source_name": "B:/~BUN/root/opencode",
+    "flags": 3059,
+    "kind": "bun-standalone",
+    "layout_revision": "bun-1.3.9",
+    "module_count": 717,
+    "payload_length": 193978374,
+    "payload_offset": 115060232
+  },
+  "pe_x64_verified": true,
+  "modules": 717,
+  "verified_regions": 2034,
+  "all_module_region_digests_verified": true,
+  "worker": {
+    "index": 67,
+    "source_name": "B:/~BUN/root/packages/cli/src/photon-worker.js",
+    "regions": [
+      {
+        "kind": "contents",
+        "offset": 209711652,
+        "bytes": 308,
+        "sha256": "9058c4567f8e09c4bf3b551ad74cfaf9274fabd2a95de8d319bd67fcedce2d5b"
+      },
+      {
+        "kind": "sourcemap",
+        "offset": 188674720,
+        "bytes": 745,
+        "sha256": "f0bb5af4e91fe874cea73e405ab4c18d4f8a5b5e0908790cb40cf16d7a26e094"
+      },
+      {
+        "kind": "bytecode",
+        "offset": 142921856,
+        "bytes": 1072,
+        "sha256": "a731f70ed7914257cbde60f4e05907952e597cc2a6fe527b89ff57aed2a9dfcc"
+      }
+    ]
+  },
+  "photon_wasm": [
+    {
+      "index": 693,
+      "source_name": "B:/~BUN/root/photon_rs_bg-bq08arze.wasm",
+      "regions": [
+        {
+          "kind": "contents",
+          "offset": 272569503,
+          "bytes": 1881634,
+          "sha256": "10468181565c56004c867f3a4af96f89a0ef5a63a72f2b5fb12c1f1992a3615c"
+        }
+      ]
+    }
+  ],
+  "web_archives": [
+    {
+      "index": 691,
+      "source_name": "B:/~BUN/root/bun-app-archive-ga2fqrsy.bin",
+      "regions": [
+        {
+          "kind": "contents",
+          "offset": 243873556,
+          "bytes": 28177801,
+          "sha256": "ff841cce6e57e091fee14377edc3bc56eb99abb3530bd5cf39e43fa3466238c9"
+        }
+      ]
+    }
+  ],
+  "engine_executed": false,
+  "runtime_parity_verified": false
+}

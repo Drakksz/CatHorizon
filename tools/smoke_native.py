@@ -50,7 +50,8 @@ REQUIRED_PLUGINS = {
     "-opencode.provider.lmstudio", "-opencode.provider.vllm",
     "-gambiarra.provider.beaverai", "-larpcode.provider.puter",
 }
-OPTIONAL_PLUGINS = {"-larpcode.provider.keyless", "-larpcode.provider.pollinations"}
+OPTIONAL_PLUGINS = {"-larpcode.provider.keyless", "-larpcode.provider.pollinations",
+                    "-larpcode.provider.public-chat-bridge", "-larpcode.provider.web-models"}
 ORIGINAL_HASHES = {
     "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6",
     "e8d90cdf2eaa2a3a8586b7eaaccbcd1b8bbd43484d59a3fa26e3b7c55c2bb503",
@@ -126,7 +127,8 @@ def check_plan(path):
     require(isinstance(environment, dict), "Smoke plan must provide environment gates")
     require(all(environment.get(key) == value for key, value in REQUIRED_ENV.items()),
             "Smoke plan lacks a required V5 gate or changes its reviewed value")
-    extras = {"CI": "1", "NO_PROXY": "127.0.0.1,localhost,::1", "no_proxy": "127.0.0.1,localhost,::1"}
+    extras = {"CI": "1", "NO_PROXY": "127.0.0.1,localhost,::1", "no_proxy": "127.0.0.1,localhost,::1",
+              "CATHORIZON_WARP_AUTOSTART": "0", "CATHORIZON_LOCAL_PROXY_AUTOSTART": "0"}
     require(all(key in REQUIRED_ENV or extras.get(key) == value for key, value in environment.items()),
             "Unreviewed environment override in smoke plan")
     configuration = plan.get("configuration")
@@ -534,7 +536,7 @@ def cdp_version(port):
     return endpoint
 
 
-async def run_ui(run, environment, staged_host, staged_engine, port, output, report, timeout, close_only=False):
+async def run_ui(run, environment, staged_host, staged_engine, port, output, report, timeout, close_only=False, expected_engine_version="5.0.0"):
     from playwright.async_api import async_playwright
 
     evidence = Evidence(output)
@@ -565,6 +567,10 @@ async def run_ui(run, environment, staged_host, staged_engine, port, output, rep
                         continue
                     name = Path(image).name.lower()
                     expected = [str(staged_host).lower(), str(staged_engine).lower()]
+                    if environment.get("CATHORIZON_WARP_AUTOSTART") == "0":
+                        # The verified host still runs its bounded startup script
+                        # to read the disabled setting. It is inside this job only.
+                        expected.append(str(Path(environment["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe").lower())
                     require(image.lower() in expected or name in ["msedgewebview2.exe", "conhost.exe"],
                             f"Unexpected helper process created in smoke job: {name}")
                     seen[pid] = {"pid": pid, "image": image}
@@ -744,7 +750,8 @@ async def run_ui(run, environment, staged_host, staged_engine, port, output, rep
             require(api.get("status") == 200 and api.get("pid") in run.pids()
                     and (run.image(api["pid"]) or "").lower() == str(staged_engine).lower(),
                     "Readiness PID is not the staged engine process")
-            require(api.get("version", "").split("+")[0] == "5.0.0", "Final V5 engine version is not 5.0.0")
+            require(api.get("version", "").split("+")[0] == expected_engine_version,
+                    f"Engine version differs from expected {expected_engine_version}")
             report["engine_identity"] = api
             if close_only:
                 snapshot = await capture(page, output, "ready-before-wm-close")
@@ -921,6 +928,7 @@ def main():
     parser.add_argument("--engine-sha256", required=True)
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="New evidence directory; never removed by this tool")
+    parser.add_argument("--expected-engine-version", default="5.0.0", help="Expected API product version; defaults to historical V5 smoke target")
     parser.add_argument("--prepare-only", action="store_true", help="Prepare snapshots/profile only; do not start binaries or CDP")
     parser.add_argument("--close-only", action="store_true", help="Validate one ready UI and matched top-level Tao WM_CLOSE within 30 seconds; do not repeat route suite")
     parser.add_argument("--timeout", type=int, default=120, help="CDP/frontend startup timeout, 10..180 seconds")
@@ -942,7 +950,8 @@ def main():
         report["runtime_executed"] = True; report["host_pid"] = run.pid
         report["mode"] = "matched_window_close_only" if args.close_only else "ui_routes"
         asyncio.run(asyncio.wait_for(run_ui(run, environment, stage / "CatHorizon.exe",
-                                           stage / "engine/opencode-cli.exe", port, output, report, args.timeout, args.close_only),
+                                           stage / "engine/opencode-cli.exe", port, output, report, args.timeout, args.close_only,
+                                           args.expected_engine_version),
                                     timeout=args.timeout + 240))
         report["status"] = "passed"
     except (Exception, KeyboardInterrupt) as error:

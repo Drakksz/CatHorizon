@@ -49,6 +49,41 @@ export function warpCli(): string | undefined {
   return cliCache ?? undefined
 }
 
+export function torProxyUrl(): string {
+  return process.env.LARPCODE_TOR_PROXY || "socks5h://127.0.0.1:9150"
+}
+
+/**
+ * Return `torProxyUrl()` (`socks5h://127.0.0.1:9150`) when the bundled Tor
+ * SOCKS5 listener is accepting TCP connections, or `undefined` when Tor is down.
+ */
+export async function activeTorProxyUrl(timeoutMs = 150): Promise<string | undefined> {
+  const proxy = torProxyUrl()
+  let host = "127.0.0.1"
+  let port = 9150
+  try {
+    const parsed = new URL(proxy)
+    host = parsed.hostname || "127.0.0.1"
+    port = Number(parsed.port || 9150)
+  } catch {
+    /* defaults */
+  }
+  return new Promise((resolve) => {
+    const socket = net.connect({ host, port })
+    let settled = false
+    const finish = (up: boolean) => {
+      if (settled) return
+      settled = true
+      socket.destroy()
+      resolve(up ? proxy : undefined)
+    }
+    socket.setTimeout(timeoutMs)
+    socket.once("connect", () => finish(true))
+    socket.once("timeout", () => finish(false))
+    socket.once("error", () => finish(false))
+  })
+}
+
 export function warpProxyUrl(): string | undefined {
   return process.env.LARPCODE_WARP_PROXY || "http://127.0.0.1:40000"
 }
@@ -105,15 +140,35 @@ function run(args: string[], timeoutMs: number): Promise<{ code: number; out: st
 }
 
 /**
- * The first two hextets and the interface id are stable across a rotation; the
- * middle hextets are the part that changes and the part the allowance follows.
- * Comparing the full address would treat a new interface id within the same
- * block as a new block, which it is not.
+ * Normalize an IPv6 address (including `::` zero-compression such as Cloudflare
+ * WARP's `2a09:bac5:ca5:305a::4d1:24`) into its exact `/64` block (first 4
+ * hextets). Previously `parts.length < 8` missed every `::`-compressed WARP
+ * address, causing rotations on the same `/64` to look "fresh".
  */
 function blockOf(address: string): string {
-  const parts = address.trim().split(":")
-  if (parts.length < 8 || !address.includes(":")) return address.trim()
-  return parts.slice(0, 4).join(":")
+  const trimmed = address.trim().toLowerCase()
+  if (!trimmed.includes(":")) return trimmed
+  const halves = trimmed.split("::")
+  if (halves.length === 2) {
+    const left = halves[0] ? halves[0].split(":").filter(Boolean) : []
+    const right = halves[1] ? halves[1].split(":").filter(Boolean) : []
+    const missing = Math.max(0, 8 - left.length - right.length)
+    const full = [...left, ...Array.from({ length: missing }, () => "0"), ...right]
+    if (full.length >= 4) {
+      return full
+        .slice(0, 4)
+        .map((h) => h.padStart(4, "0"))
+        .join(":")
+    }
+  }
+  const parts = trimmed.split(":").filter(Boolean)
+  if (parts.length >= 4) {
+    return parts
+      .slice(0, 4)
+      .map((h) => h.padStart(4, "0"))
+      .join(":")
+  }
+  return trimmed
 }
 
 /** Address reported by the WARP proxy, or undefined when the tunnel is down. */
@@ -206,16 +261,16 @@ export async function rotateEgress(): Promise<string | undefined> {
 
   for (let attempt = 1; attempt <= ROTATE_ATTEMPTS; attempt++) {
     diag(`[egress] rotate attempt ${attempt}/${ROTATE_ATTEMPTS} (spent=${spentBlocks.size})`)
-    // Renew the key pair so Cloudflare assigns a different client block.
-    await run(["tunnel", "rotate-keys"], 20_000)
-    await run(["disconnect"], 20_000)
-    await new Promise((resolve) => setTimeout(resolve, 800))
-    await run(["connect"], 20_000)
+    // Renew the key pair so Cloudflare assigns a different client /64 block.
+    await run(["tunnel", "rotate-keys"], 15_000)
+    await run(["disconnect"], 15_000)
+    await new Promise((resolve) => setTimeout(resolve, 450))
+    await run(["connect"], 15_000)
     // Poll rather than sleep once: the address appears a moment after connect,
     // and reading it early reports the previous block as if it were the new one.
     let after: string | undefined
     for (let poll = 0; poll < 5; poll++) {
-      await new Promise((resolve) => setTimeout(resolve, SETTLE_MS))
+      await new Promise((resolve) => setTimeout(resolve, Math.min(SETTLE_MS, 1_200)))
       after = await egressAddress(proxy)
       if (after && !spentBlocks.has(blockOf(after))) break
     }

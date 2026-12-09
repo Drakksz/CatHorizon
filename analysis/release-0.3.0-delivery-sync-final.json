@@ -1,0 +1,32 @@
+﻿{
+  "ok": true,
+  "version": "0.3.0",
+  "upstreamVersion": "5.0.1",
+  "build_revision": "030-integration-candidate-1",
+  "scope": "delivery-only",
+  "captured_source_inputs_verified": 1811,
+  "captured_web_inputs_verified": 2963,
+  "compiled_manifest_sha256": "286d94da648a9c8718650d711d81ca02e0c1aca5b898e694f8b582bcdb6a488d",
+  "engine": {
+    "sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+    "bytes": 309039104
+  },
+  "dependency_alignment": {
+    "plugin_provider": "3.0.19",
+    "locked_plugin_provider": "3.0.19",
+    "aligned": true,
+    "lock_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+    "lock_modified_by_sync": false,
+    "dependencies_installed_by_sync": false
+  },
+  "delivery_inputs": 56,
+  "required_inputs": 4606,
+  "planned_writes": [
+    "source/packages/v5-recovery/integration.json"
+  ],
+  "captured_inputs_modified": false,
+  "source_or_asset_files_modified": false,
+  "runtime_parity_verified": false,
+  "mode": "apply",
+  "preimage_backup": "analysis/provenance-0.3.0-preimage-20261209-045854-f09a40"
+}

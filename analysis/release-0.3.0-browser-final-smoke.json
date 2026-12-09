@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.3.0",
+  "owner": "auxiliar 3, equipe existente, sem subdelegação",
+  "status": "pass",
+  "started_at": "2026-12-09T02:43:22.222923+00:00",
+  "finished_at": "2026-12-09T02:43:25.149582+00:00",
+  "scope": "Execução exclusiva do smoke dedicado existente external-live.test.ts sobre os fontes congelados; fixture HTTP loopback e proxy local que recusa outros destinos.",
+  "applies_to_frozen_source": true,
+  "freeze_manifest": "analysis/integration-0.3.0/agent3-browser-freeze.json",
+  "freeze_manifest_sha256": "a57bb8a29d84eb5da9d442dae7ef52f30c5c68eabf819687cd43e734637d5a65",
+  "freeze_manifest_unchanged": true,
+  "frozen_files_checked": 11,
+  "before_mismatches": [],
+  "after_mismatches": [],
+  "source_changes_during_smoke": [],
+  "hashes": [
+    {
+      "path": "source/packages/plugin-browser/src/external/analysis.ts",
+      "bytes_before": 6997,
+      "bytes_after": 6997,
+      "sha256_before": "72695663aed28844b4b819fc657eb17744a9ce0a6376e6248360c5d1fdd95f33",
+      "sha256_after": "72695663aed28844b4b819fc657eb17744a9ce0a6376e6248360c5d1fdd95f33",
+      "before_matches_frozen": true,
+      "after_matches_frozen": true
+    },
+    {
+      "path": "source/packages/plugin-browser/src/external/cdp.ts",
+      "bytes_before": 4567,
+      "bytes_after": 4567,
+      "sha256_before": "123d682e3b4a39c6406a46f213eef8c480db5c62bfbed942489b71a3edb42e59",
+      "sha256_after": "123d682e3b4a39c6406a46f213eef8c480db5c62bfbed942489b71a3edb42e59",
+      "before_matches_frozen": true,
+      "after_matches_frozen": true
+    },
+    {
+      "path": "source/packages/plugin-browser/src/external/launcher.ts",
+      "bytes_before": 9015,
+      "bytes_after": 9015,
+      "sha256_before": "a5dac5d7f3e132da8dca5d6edd0133f415e6c78d8298603084486a67dab8bf9a",
+      "sha256_after": "a5dac5d7f3e132da8dca5d6edd0133f415e6c78d8298603084486a67dab8bf9a",
+      "before_matches_frozen": true,
+      "after_matches_frozen": true
+    },
+    {
+      "path": "source/packages/plugin-browser/src/external/page.ts",
+      "bytes_before": 41505,
+      "bytes_after": 41505,
+      "sha256_before": "f05bcc858b3e8e045e60e1fe52c42e9f7db40e2610285efb642f828157bcecbf",
+      "sha256_after": "f05bcc858b3e8e045e60e1fe52c42e9f7db40e2610285efb642f828157bcecbf",
+      "before_matches_frozen": true,
+      "after_matches_frozen": true
+    },
+    {
+      "path": "source/packages/plugin-browser/src/external/runtime.ts",
+      "bytes_before": 13929,
+      "bytes_after": 13929,
+      "sha256_before": "823b126fbc367c29420ebd6ccd122470758894d0d0b6fa013ec27a2fad551fab",
+      "sha256_after": "823b126fbc367c29420ebd6ccd122470758894d0d0b6fa013ec27a2fad551fab",
+      "before_matches_frozen": true,
+      "after_matches_frozen": true
+    },
+    {
+      "path": "source/packages/plugin-browser/src/connection.ts",
+      "bytes_before": 13442,
+      "bytes_after": 13442,
+      "sha256_before": "ab93fa431e25d3f8f7ad8d4f1f6bbd328aef6e0761c62b19aecf5b339e4a5888",
+      "sha256_after": "ab93fa431e25d3f8f7ad8d4f1f6bbd328aef6e0761c62b19aecf5b339e4a5888",
+      "before_matches_frozen": true,
+      "after_matches_frozen": true
+    },
+    {
+      "path": "source/packages/plugin-browser/src/tools.ts",
+      "bytes_before": 9368,
+      "bytes_after": 9368,
+      "sha256_before": "8a5ea3df18982417397f45f712fe3a066cb72e6ad789b7bc96aa876f0849ec7d",
+      "sha256_after": "8a5ea3df18982417397f45f712fe3a066cb72e6ad789b7bc96aa876f0849ec7d",
+      "before_matches_frozen": true,
+      "after_matches_frozen": true
+    },
+    {
+      "path": "source/packages/plugin-browser/src/skill.ts",
+      "bytes_before": 6792,
+      "bytes_after": 6792,
+      "sha256_before": "4ddaeffa169c66675e439c6a3979d8429be08b0dc87fe6117301e858ce96bdbe",
+      "sha256_after": "4ddaeffa169c66675e439c6a3979d8429be08b0dc87fe6117301e858ce96bdbe",
+      "before_matches_frozen": true,
+      "after_matches_frozen": true
+    },
+    {
+      "path": "source/packages/plugin-browser/README.md",
+      "bytes_before": 10357,
+      "bytes_after": 10357,
+      "sha256_before": "8f9e98336f4aed48d65204f68dcddd8fa9c50361b372dd3d056f96dc3c374f76",
+      "sha256_after": "8f9e98336f4aed48d65204f68dcddd8fa9c50361b372dd3d056f96dc3c374f76",
+      "before_matches_frozen": true,
+      "after_matches_frozen": true
+    },
+    {
+      "path": "source/packages/plugin-browser/test/external-runtime.test.ts",
+      "bytes_before": 7401,
+      "bytes_after": 7401,
+      "sha256_before": "10f317456ac730aedf1367f9678ae93887f02fbee456d3c235fee096e7686209",
+      "sha256_after": "10f317456ac730aedf1367f9678ae93887f02fbee456d3c235fee096e7686209",
+      "before_matches_frozen": true,
+      "after_matches_frozen": true
+    },
+    {
+      "path": "source/packages/plugin-browser/test/external-live.test.ts",
+      "bytes_before": 10110,
+      "bytes_after": 10110,
+      "sha256_before": "2b0dd59014360365a92e4472aa80be8e66a8104b8661e5a5853bc83d58585bbc",
+      "sha256_after": "2b0dd59014360365a92e4472aa80be8e66a8104b8661e5a5853bc83d58585bbc",
+      "before_matches_frozen": true,
+      "after_matches_frozen": true
+    }
+  ],
+  "execution": {
+    "command": "bun test ./test/external-live.test.ts",
+    "cwd": "source/packages/plugin-browser",
+    "runtime": "Bun 1.4.4 (38afee6c8)",
+    "browser_executable": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    "environment": {
+      "CATHORIZON_BROWSER_SMOKE": "1",
+      "CATHORIZON_BROWSER": "external",
+      "CATHORIZON_BROWSER_EXECUTABLE": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+      "OPENCODE_DISABLE_EXTERNAL_RULES": "1",
+      "run_root": "%LOCALAPPDATA%/Temp/opencode/cathorizon-browser-final-smoke-2wyn2n1p",
+      "XDG_CONFIG_HOME": "<run_root>/config",
+      "XDG_DATA_HOME": "<run_root>/data",
+      "XDG_STATE_HOME": "<run_root>/state",
+      "XDG_CACHE_HOME": "<run_root>/cache",
+      "OPENCODE_CONFIG_DIR": "<run_root>/config/opencode",
+      "OPENCODE_CONFIG": "<run_root>/config/opencode/empty.json",
+      "TEMP": "<run_root>",
+      "TMP": "<run_root>",
+      "TMPDIR": "<run_root>",
+      "note": "O helper existente cria uma segunda raiz exclusiva para seu perfil e usa proxy loopback próprio que permite somente a origem HTTP da fixture."
+    },
+    "external_deadline_seconds": 60,
+    "external_supervisor": "Python subprocess.communicate(timeout=60), com encerramento somente da árvore do PID Bun criado em caso de timeout.",
+    "bun_pid": 47812,
+    "elapsed_seconds": 2.921,
+    "timed_out": false,
+    "exit_code": 0,
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "assertions": 17,
+    "checks_passed": 11,
+    "checks_failed": 0,
+    "log_tail": "1 pass; 0 fail; 17 expect() calls; Ran 1 test across 1 file. [2.90s]"
+  },
+  "checks": [
+    { "name": "denied executor creates no browser profile", "passed": true },
+    { "name": "empty tab inventory does not launch", "passed": true },
+    { "name": "tabs.open navigates a visible dedicated browser", "passed": true },
+    { "name": "accessibility snapshot returns a live textbox ref", "passed": true },
+    { "name": "fill changes the real page input", "passed": true },
+    { "name": "screenshot returns a valid PNG through the canonical executor", "passed": true },
+    { "name": "navigate replaces the document and refreshes refs", "passed": true },
+    { "name": "popup receives its own session tabID", "passed": true },
+    { "name": "Tool.Context cancellation reaches CDP evaluation", "passed": true },
+    { "name": "tabs.close releases only owned tabs", "passed": true },
+    { "name": "scope disposal removes the dedicated profile and observed processes", "passed": true }
+  ],
+  "cleanup": {
+    "browser_root_pid": 19232,
+    "owned_processes_observed_during": 15,
+    "owned_pids_observed_during": [19232, 51872, 2712, 49528, 47072, 42636, 51968, 30496, 12440, 43848, 47656, 50340, 46476, 15876, 19112],
+    "owned_processes_observed_after": [],
+    "dedicated_browser_profile_removed": true,
+    "method": "Fechamento normal das abas e finalizer do plugin; helper verificou ausência do diretório cathorizon-browser-* e de processos identificados pelo caminho exclusivo da fixture.",
+    "forced_termination_exercised": false,
+    "processes_killed_by_name": false
+  },
+  "network": {
+    "fixture": "loopback-only",
+    "external_requests_forwarded": 0,
+    "external_attempts_blocked_by_local_proxy": 11,
+    "models_started": false,
+    "youtube_or_remote_pages_opened": false
+  },
+  "evidence": {
+    "supervisor": "%LOCALAPPDATA%/Temp/opencode/cathorizon-browser-final-smoke-2wyn2n1p/supervisor.json",
+    "raw_smoke": "%LOCALAPPDATA%/Temp/opencode/cathorizon-browser-final-smoke-2wyn2n1p/raw-smoke.json",
+    "raw_smoke_sha256": "b6854882581bcf77202b482c6c2b83496c3c4867ba528f4017e4fc2a42c6a135",
+    "stdout": "%LOCALAPPDATA%/Temp/opencode/cathorizon-browser-final-smoke-2wyn2n1p/stdout.log",
+    "stderr": "%LOCALAPPDATA%/Temp/opencode/cathorizon-browser-final-smoke-2wyn2n1p/stderr.log",
+    "screenshot": "%LOCALAPPDATA%/Temp/opencode/cathorizon-external-live-1llioZ/smoke.png"
+  },
+  "limits": [
+    "Este smoke usa fontes congelados e o plugin canônico, com navegador real e autorização de fixture controlada; não valida o executável integrado ou a interface Rust instalada.",
+    "A coordenação informa Job Object herdado do Sidecar em produção. O smoke standalone não executou esse host nem comprovou seu contrato de Job Object.",
+    "Ausência de processos refere-se ao fechamento normal observado; não foi provocado crash da raiz nem exercitado taskkill forçado.",
+    "Preview, Lighthouse e downloads continuam indisponíveis neste adapter externo, conforme o manifesto congelado.",
+    "Não foram executados typecheck, refatoração, testes adicionais, build do produto, instalação, inferência remota ou publicação nesta rodada."
+  ],
+  "frozen_sources_edited": false,
+  "native_or_ui_files_edited": false,
+  "private_profiles_accessed": false,
+  "reference_modified": false,
+  "publication_performed": false,
+  "runtime_parity_verified": false
+}

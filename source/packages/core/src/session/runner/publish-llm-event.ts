@@ -107,7 +107,7 @@ const hostedContent = (result: ToolResultValue): NonEmptyContent => {
  * and consumers fold by id/ordinal rather than global position.
  */
 export const createLLMEventPublisher = (bus: Pick<Bus.Interface, "publish">, input: Input) => {
-  const deltaBatchInterval = 100
+  const deltaBatchInterval = 24
   type ToolState = {
     readonly name: string
     called: boolean

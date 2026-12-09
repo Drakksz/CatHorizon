@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "runtime_executed": true,
+  "tool_sha256": "9decdafc489659c66a9f16830ae95702eeca5728b247b833a3b04a931fe1fec9",
+  "plan_input": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-execution-plan.json",
+  "plan_sha256": "834c8249fbaac6de837e8a0041911a0dfcb57067da1f278039c6cb19a7860c6b",
+  "output": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1",
+  "inputs": {
+    "host": {
+      "input": "${PROJECT_ROOT}\\dist\\native\\CatHorizon.exe",
+      "snapshot": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\stage\\app\\CatHorizon.exe",
+      "size": 2108416,
+      "sha256": "fa9d6f749bc48b7980f45dbc0771e40bf3aaf1595c128b2c0ccc75bf0b82f910",
+      "input_unchanged_after_run": true
+    },
+    "engine": {
+      "input": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261208-234406-26cff4\\cli\\cli-windows-x64\\bin\\opencode.exe",
+      "snapshot": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\stage\\app\\engine\\opencode-cli.exe",
+      "size": 309039104,
+      "sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+      "input_unchanged_after_run": true
+    }
+  },
+  "limitations": [
+    "Only attached CDP renderer traffic is intercepted; application gates are not a system network sandbox.",
+    "No UI action selects models, generates, probes, resets, imports, exports or records audio.",
+    "No source/recovered program is imported by this tool; only supplied verified snapshots may run."
+  ],
+  "engine_manifest": {
+    "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\stage\\app\\engine\\manifest.json",
+    "sha256": "1de7bda188917a344ef30472276db017bebb09c80ea7007e74abb35be8aca04c"
+  },
+  "configuration": {
+    "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\config\\opencode\\opencode.json",
+    "sha256": "c79290791f0bef08613140a685981cfbaf93f26cd42248a82a96860295263485",
+    "written_before_boot": true
+  },
+  "planned_environment": {
+    "SystemRoot": "C:\\Windows",
+    "WINDIR": "C:\\Windows",
+    "SystemDrive": "C:",
+    "ComSpec": "C:\\Windows\\System32\\cmd.exe",
+    "PATH": "C:\\Windows\\System32;C:\\Windows",
+    "USERPROFILE": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user",
+    "HOME": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user",
+    "HOMEDRIVE": "C:",
+    "HOMEPATH": "${REFERENCE_USER_HOME}\\Desktop\\Nova pasta (6)\\CatHorizon\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user",
+    "OPENCODE_TEST_HOME": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user",
+    "LOCALAPPDATA": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Local",
+    "APPDATA": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Roaming",
+    "PROGRAMDATA": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\ProgramData",
+    "TEMP": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\temp",
+    "TMP": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\temp",
+    "XDG_CONFIG_HOME": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\config",
+    "XDG_DATA_HOME": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\data",
+    "XDG_STATE_HOME": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\state",
+    "XDG_CACHE_HOME": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\cache",
+    "OPENCODE_CONFIG_DIR": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\config\\opencode",
+    "GAMBIARRA_WHISPER_DIR": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\empty-whisper",
+    "CI": "1",
+    "NO_PROXY": "127.0.0.1,localhost,::1",
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
+    "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS": "--remote-debugging-port=49555 --remote-debugging-address=127.0.0.1 --disable-background-networking --disable-component-update --disable-sync --disable-domain-reliability --dns-prefetch-disable --no-first-run --mute-audio --proxy-server=http://127.0.0.1:49564 --proxy-bypass-list=127.0.0.1;localhost;[::1] --host-resolver-rules=\"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost\" --dns-over-https-mode=off --disable-quic",
+    "OPENCODE_DISABLE_MODELS_FETCH": "1",
+    "OPENCODE_DISABLE_AUTOUPDATE": "1",
+    "OPENCODE_CONFIG_PROJECT_DISABLE": "1",
+    "OPENCODE_DISABLE_CLAUDE_CODE": "1",
+    "OPENCODE_DISABLE_FILEWATCHER": "1",
+    "OPENCODE_DISABLE_FFF": "1",
+    "LARPCODE_AUTO_ROTATE": "0",
+    "LARPCODE_WARP_ROTATE": "0",
+    "LARPCODE_FREE_FALLBACK": "0",
+    "LARPCODE_FORCE_TOR": "0",
+    "LARPCODE_CURL_IMPERSONATE": "none",
+    "LARPCODE_REQUIRE_PROXY": "0",
+    "GAMBIARRA_GATEWAY_ENABLED": "0",
+    "GAMBIARRA_NATIVE_RUST": "1",
+    "LARPCODE_RICH_PRESENCE": "0",
+    "CATHORIZON_WARP_AUTOSTART": "0",
+    "CATHORIZON_LOCAL_PROXY_AUTOSTART": "0",
+    "DO_NOT_TRACK": "1"
+  },
+  "whisper_candidates": [
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\empty-whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\installer\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\stage\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\stage\\app\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\stage\\app\\engine\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Local\\Programs\\GambiarraCode\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Local\\Programs\\GambiarraInfinite\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Local\\Programs\\LarpCode\\deps\\whisper",
+      "absent_or_empty": true
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\user\\AppData\\Local\\Programs\\CatHorizon\\deps\\whisper",
+      "absent_or_empty": true
+    }
+  ],
+  "stage_contains_only_host_and_cli": true,
+  "playwright_version": "1.55.0",
+  "host_pid": 43812,
+  "mode": "matched_window_close_only",
+  "cdp": {
+    "origin": "http://127.0.0.1:49555",
+    "owner_pids": [
+      33860
+    ]
+  },
+  "origin": "http://127.0.0.1:49569",
+  "first_observed_page": "about:blank",
+  "native_window_titles": [
+    "CatHorizon",
+    "Default IME",
+    "MSCTFIME UI"
+  ],
+  "checks": {
+    "native_window_title": true,
+    "autojb_visible": false
+  },
+  "observed_processes": [
+    {
+      "pid": 43812,
+      "image": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\stage\\app\\CatHorizon.exe"
+    },
+    {
+      "pid": 46020,
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+    },
+    {
+      "pid": 33860,
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+    },
+    {
+      "pid": 24000,
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+    },
+    {
+      "pid": 37172,
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+    },
+    {
+      "pid": 10344,
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+    },
+    {
+      "pid": 27860,
+      "image": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe"
+    },
+    {
+      "pid": 4840,
+      "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    {
+      "pid": 33608,
+      "image": "C:\\Windows\\System32\\conhost.exe"
+    },
+    {
+      "pid": 33300,
+      "image": "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\stage\\app\\engine\\opencode-cli.exe"
+    },
+    {
+      "pid": 31228,
+      "image": "C:\\Windows\\System32\\conhost.exe"
+    }
+  ],
+  "observed_tcp": [
+    {
+      "pid": 33860,
+      "state": 2,
+      "local_address": "127.0.0.1",
+      "local_port": 49555,
+      "remote_address": "0.0.0.0",
+      "remote_port": 0
+    },
+    {
+      "pid": 33860,
+      "state": 5,
+      "local_address": "127.0.0.1",
+      "local_port": 49555,
+      "remote_address": "127.0.0.1",
+      "remote_port": 49632
+    },
+    {
+      "pid": 43812,
+      "state": 3,
+      "local_address": "127.0.0.1",
+      "local_port": 61422,
+      "remote_address": "127.0.0.1",
+      "remote_port": 49569
+    },
+    {
+      "pid": 33300,
+      "state": 2,
+      "local_address": "127.0.0.1",
+      "local_port": 49569,
+      "remote_address": "0.0.0.0",
+      "remote_port": 0
+    },
+    {
+      "pid": 33300,
+      "state": 5,
+      "local_address": "127.0.0.1",
+      "local_port": 49569,
+      "remote_address": "127.0.0.1",
+      "remote_port": 50326
+    },
+    {
+      "pid": 33300,
+      "state": 5,
+      "local_address": "127.0.0.1",
+      "local_port": 49569,
+      "remote_address": "127.0.0.1",
+      "remote_port": 64619
+    },
+    {
+      "pid": 24000,
+      "state": 5,
+      "local_address": "127.0.0.1",
+      "local_port": 50326,
+      "remote_address": "127.0.0.1",
+      "remote_port": 49569
+    },
+    {
+      "pid": 24000,
+      "state": 5,
+      "local_address": "127.0.0.1",
+      "local_port": 64619,
+      "remote_address": "127.0.0.1",
+      "remote_port": 49569
+    },
+    {
+      "pid": 33300,
+      "state": 5,
+      "local_address": "127.0.0.1",
+      "local_port": 49569,
+      "remote_address": "127.0.0.1",
+      "remote_port": 50596
+    },
+    {
+      "pid": 33300,
+      "state": 5,
+      "local_address": "127.0.0.1",
+      "local_port": 49569,
+      "remote_address": "127.0.0.1",
+      "remote_port": 56840
+    },
+    {
+      "pid": 33300,
+      "state": 5,
+      "local_address": "127.0.0.1",
+      "local_port": 49569,
+      "remote_address": "127.0.0.1",
+      "remote_port": 61414
+    },
+    {
+      "pid": 33300,
+      "state": 5,
+      "local_address": "127.0.0.1",
+      "local_port": 49569,
+      "remote_address": "127.0.0.1",
+      "remote_port": 55391
+    },
+    {
+      "pid": 24000,
+      "state": 5,
+      "local_address": "127.0.0.1",
+      "local_port": 50596,
+      "remote_address": "127.0.0.1",
+      "remote_port": 49569
+    },
+    {
+      "pid": 24000,
+      "state": 5,
+      "local_address": "127.0.0.1",
+      "local_port": 55391,
+      "remote_address": "127.0.0.1",
+      "remote_port": 49569
+    },
+    {
+      "pid": 24000,
+      "state": 5,
+      "local_address": "127.0.0.1",
+      "local_port": 56840,
+      "remote_address": "127.0.0.1",
+      "remote_port": 49569
+    },
+    {
+      "pid": 24000,
+      "state": 5,
+      "local_address": "127.0.0.1",
+      "local_port": 61414,
+      "remote_address": "127.0.0.1",
+      "remote_port": 49569
+    }
+  ],
+  "monitor_errors": [
+    "Unexpected second engine listener (gateway or helper)"
+  ],
+  "blocked_external_requests": [],
+  "page_errors": [],
+  "asset_errors": [],
+  "network_scope": "CDP context aborts outside the exact engine origin after attachment; process TCP ownership is sampled. This is not an OS firewall or a complete DNS/UDP/pre-attachment audit. No Windows security policy was changed.",
+  "error": "Page.evaluate: Target page, context or browser has been closed",
+  "cleanup": {
+    "owned_pids_before_cleanup": [],
+    "host_closed_gracefully": false,
+    "terminate_job_called": false,
+    "close_request": null,
+    "remaining_job_pids_at_close": [],
+    "scope": "only the suspended-start smoke job; host job handles its engine; no process-name termination"
+  },
+  "evidence_artifacts": [
+    {
+      "path": "events.jsonl",
+      "size": 17112,
+      "sha256": "9ffe72e5a9036e4bed6692c0ef744ec21782e9dccf1f931f8f35d1f66887913a"
+    },
+    {
+      "path": "execution-plan.snapshot.json",
+      "size": 1148,
+      "sha256": "834c8249fbaac6de837e8a0041911a0dfcb57067da1f278039c6cb19a7860c6b"
+    },
+    {
+      "path": "preparation.json",
+      "size": 8676,
+      "sha256": "8a12c4096904fb2dd86b0c99f89ff02954094151c9b8a61a91188a653a4641e0"
+    },
+    {
+      "path": "smoke_native.snapshot.py",
+      "size": 55131,
+      "sha256": "9decdafc489659c66a9f16830ae95702eeca5728b247b833a3b04a931fe1fec9"
+    }
+  ]
+}

@@ -59,7 +59,25 @@ export const MetaPlugin = make("opencode.prompt.meta", (model) => {
   return PROMPT_META.replaceAll("{{MODEL_NAME}}", model.name)
 })
 
-export const Plugins = [OpenAIPlugin, AnthropicPlugin, KimiPlugin, ArceePlugin, MetaPlugin] as const
+const PROMPT_DEEPSEEK_EXECUTION = [
+  "# DeepSeek Execution & Engineering Density Rules",
+  "- ONE WRITE PER FILE: NEVER emit two `write` tool calls for the same file path in the same turn (a second `write` overwrites and destroys the first half). Always emit each complete file in ONE single `write` call.",
+  "- HIGH-CRAFT CONCISE CODE (NO BLOAT): Deliver 100% of requested features with strong modern visual/UX polish in tight, clean, idiomatic code. For typical web apps, keep each file crisp and well-engineered (roughly ~100-180 lines HTML, ~180-320 lines CSS, ~200-350 lines JS) — ZERO giant ASCII comment banners (`/* ==== */`), ZERO verbose redundant CSS rules, ZERO 50-line repetitive `getElementById` lists (use a tiny `$ = id => document.getElementById(id)` helper). Every line must carry real functionality or visual craft.",
+  "- ZERO POINTLESS SHELL / POWERSHELL: A successful `write` or `edit` call already guarantees the file is saved on disk. NEVER invoke `shell` / PowerShell (`Get-ChildItem`, `dir`, `ls`, `Select-String`, `Get-Content`, `cat`, `Test-Path`) just to confirm files exist or search strings in files you just wrote. For static HTML/CSS/JS projects with no build script, finish directly once all files are written cleanly.",
+  "- PARALLEL CLEAN WRITES: When creating 2-3 independent files from scratch (e.g. `index.html`, `style.css`, `app.js`), write them cleanly in 1-2 turns max without wasted exploration or self-verification loops.",
+].join("\n")
+
+export const DeepSeekPlugin = make(
+  "opencode.prompt.deepseek",
+  (model) => {
+    const id = `${model.id} ${model.modelID} ${model.family ?? ""}`.toLowerCase()
+    if (!id.includes("deepseek")) return undefined
+    return PROMPT_DEEPSEEK_EXECUTION
+  },
+  "append",
+)
+
+export const Plugins = [OpenAIPlugin, AnthropicPlugin, KimiPlugin, ArceePlugin, MetaPlugin, DeepSeekPlugin] as const
 
 const models = new WeakMap<SessionHooks["context"], Model.Info>()
 

@@ -1,0 +1,1500 @@
+{
+  "schema_version": 1,
+  "version": "0.3.0",
+  "status": "passed_source_contracts",
+  "started": "2026-12-09T02:30:02.600195+00:00",
+  "finished": "2026-12-09T02:30:10.641656+00:00",
+  "temporary_root": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-current-s1q1n5p0",
+  "bun": {
+    "path": "${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+    "version": "1.4.4",
+    "sha256": "cb1d8e6564e655e49d30cead359750a1cbbd12f42651caa4b62244d7bd93c244"
+  },
+  "runs": [
+    {
+      "test_file": "source/packages/core/test/cathorizon-current-http.test.ts",
+      "test_sha256": "66b1d6ec20209c7113b573225f129c67cab4bd0b112e138aa0fbf8bbfaacc275",
+      "command_argv": [
+        "${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+        "test",
+        "--no-env-file",
+        "--no-install",
+        "--timeout=15000",
+        "--preload",
+        "${PROJECT_ROOT}\\tools\\test_current_integration.preload.ts",
+        "./test/cathorizon-current-http.test.ts"
+      ],
+      "cwd": "${PROJECT_ROOT}\\source\\packages\\core",
+      "exit_code": 0,
+      "elapsed_seconds": 2.802,
+      "summary": {
+        "pass": 3,
+        "fail": 0,
+        "skip": 0
+      },
+      "contracts": [
+        {
+          "id": "HTTP01",
+          "name": "real HTTP settings round-trip all modes and retain the saved disabled choice",
+          "status": "passed",
+          "elapsed_ms": 28.402
+        },
+        {
+          "id": "HTTP02",
+          "name": "HTTP enhance rejects malformed requests, accepts mark-only, and dispatches a rewrite through fixture fetch",
+          "status": "passed",
+          "elapsed_ms": 6.133
+        },
+        {
+          "id": "HTTP03",
+          "name": "Discord OAuth login routes return 404 while public JB and local compatibility routes remain available",
+          "status": "passed",
+          "elapsed_ms": 1385.02
+        }
+      ],
+      "guard": {
+        "installed": [
+          "fetch",
+          "fetch.preconnect",
+          "WebSocket",
+          "Worker",
+          "node:net.connect",
+          "node:net.createConnection",
+          "node:net.createServer",
+          "node:tls.connect",
+          "node:tls.createServer",
+          "node:http.request",
+          "node:http.get",
+          "node:http.createServer",
+          "node:https.request",
+          "node:https.get",
+          "node:https.createServer",
+          "node:http2.connect",
+          "node:http2.createServer",
+          "node:http2.createSecureServer",
+          "node:dgram.createSocket",
+          "node:child_process.spawn",
+          "node:child_process.spawnSync",
+          "node:child_process.exec",
+          "node:child_process.execSync",
+          "node:child_process.execFile",
+          "node:child_process.execFileSync",
+          "node:child_process.fork",
+          "node:worker_threads.Worker",
+          "net.Socket.connect",
+          "net.Server.listen",
+          "dns.lookup",
+          "dns.promises.lookup",
+          "dns.lookupService",
+          "dns.promises.lookupService",
+          "dns.resolve",
+          "dns.promises.resolve",
+          "dns.resolve4",
+          "dns.promises.resolve4",
+          "dns.resolve6",
+          "dns.promises.resolve6",
+          "dns.resolveAny",
+          "dns.promises.resolveAny",
+          "dns.reverse",
+          "dns.promises.reverse",
+          "Bun.spawn",
+          "Bun.spawnSync",
+          "Bun.$",
+          "Bun.connect",
+          "Bun.listen",
+          "Bun.serve",
+          "Bun.udpSocket",
+          "process.kill"
+        ],
+        "blocked": [],
+        "imports": {},
+        "limitations": [
+          "JavaScript API interception, not an OS sandbox",
+          "Bun.fetch and Bun.dns are not instrumented"
+        ]
+      },
+      "changed_loaded_sources": [],
+      "temporary_root": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-current-s1q1n5p0\\cathorizon-current-http.test",
+      "stdout_sha256": "da28ddc6fdb45fb66212418e885b4c693b9de64a08908c0473d9e4fd5d5fa67c",
+      "stderr_sha256": "e1dc7054de26647531fde69edcf5c84e6b5f3470d5431b4ff280952c87bd1abb",
+      "failure_tail": null
+    },
+    {
+      "test_file": "source/packages/core/test/cathorizon-current-pet.test.ts",
+      "test_sha256": "e4212a64ef7103a7ce889d4d1e415314ad9384f1bb3fab1e69366434166c36de",
+      "command_argv": [
+        "${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+        "test",
+        "--no-env-file",
+        "--no-install",
+        "--timeout=15000",
+        "--preload",
+        "${PROJECT_ROOT}\\tools\\test_current_integration.preload.ts",
+        "./test/cathorizon-current-pet.test.ts"
+      ],
+      "cwd": "${PROJECT_ROOT}\\source\\packages\\core",
+      "exit_code": 0,
+      "elapsed_seconds": 1.863,
+      "summary": {
+        "pass": 7,
+        "fail": 0,
+        "skip": 0
+      },
+      "contracts": [
+        {
+          "id": "PET01",
+          "name": "UI2 mascot state keeps dog/cat selection, six settings plus scale, and disk reload",
+          "status": "passed",
+          "elapsed_ms": 9.381
+        },
+        {
+          "id": "PET02",
+          "name": "frozen Studio overlay exposes the exact pet controls, state route and cleanup hooks",
+          "status": "passed",
+          "elapsed_ms": 0.77
+        },
+        {
+          "id": "PET03",
+          "name": "Studio cleanup hides the overlay and the frozen UI offers an optional prompt-enhancer surface only when present",
+          "status": "passed",
+          "elapsed_ms": 1.748
+        },
+        {
+          "id": "PET04",
+          "name": "independent frozen component contracts are tied to the integrated image asset, not sprite text alone",
+          "status": "passed",
+          "elapsed_ms": 1.505
+        },
+        {
+          "id": "PET05",
+          "name": "production dog component renders idle and moves its walker after typing",
+          "status": "passed",
+          "elapsed_ms": 1103.239
+        },
+        {
+          "id": "PET06",
+          "name": "working selects sleep and dog-to-cat preference changes placement, scale and aura",
+          "status": "passed",
+          "elapsed_ms": 54.745
+        },
+        {
+          "id": "PET07",
+          "name": "Auto JB transformation remains visible and saved OFF hides the production overlay",
+          "status": "passed",
+          "elapsed_ms": 50.298
+        }
+      ],
+      "guard": {
+        "installed": [
+          "fetch",
+          "fetch.preconnect",
+          "WebSocket",
+          "Worker",
+          "node:net.connect",
+          "node:net.createConnection",
+          "node:net.createServer",
+          "node:tls.connect",
+          "node:tls.createServer",
+          "node:http.request",
+          "node:http.get",
+          "node:http.createServer",
+          "node:https.request",
+          "node:https.get",
+          "node:https.createServer",
+          "node:http2.connect",
+          "node:http2.createServer",
+          "node:http2.createSecureServer",
+          "node:dgram.createSocket",
+          "node:child_process.spawn",
+          "node:child_process.spawnSync",
+          "node:child_process.exec",
+          "node:child_process.execSync",
+          "node:child_process.execFile",
+          "node:child_process.execFileSync",
+          "node:child_process.fork",
+          "node:worker_threads.Worker",
+          "net.Socket.connect",
+          "net.Server.listen",
+          "dns.lookup",
+          "dns.promises.lookup",
+          "dns.lookupService",
+          "dns.promises.lookupService",
+          "dns.resolve",
+          "dns.promises.resolve",
+          "dns.resolve4",
+          "dns.promises.resolve4",
+          "dns.resolve6",
+          "dns.promises.resolve6",
+          "dns.resolveAny",
+          "dns.promises.resolveAny",
+          "dns.reverse",
+          "dns.promises.reverse",
+          "Bun.spawn",
+          "Bun.spawnSync",
+          "Bun.$",
+          "Bun.connect",
+          "Bun.listen",
+          "Bun.serve",
+          "Bun.udpSocket",
+          "process.kill"
+        ],
+        "blocked": [],
+        "imports": {},
+        "limitations": [
+          "JavaScript API interception, not an OS sandbox",
+          "Bun.fetch and Bun.dns are not instrumented"
+        ]
+      },
+      "changed_loaded_sources": [],
+      "temporary_root": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-current-s1q1n5p0\\cathorizon-current-pet.test",
+      "stdout_sha256": "75c5a2daf7ae5313ae005951ae09ce36cec47eb2493c3ce5d48bfadf5cdef7ad",
+      "stderr_sha256": "4eb731fcc993a12eaf17b9d0cc61c26fff8d7c5af3bebb036d59d1e4cde8ddf9",
+      "failure_tail": null
+    }
+  ],
+  "unique_contracts": 10,
+  "source_integration_review": {
+    "import_plan_sha256": "0e70a8253abe5c2752ef90944e98907ab9f9b45ac00e18e899861d029b5ecf37",
+    "protected_preimage_path": "analysis/integration-0.3.0/version-provenance-before/source/packages/v5-recovery/integration.json",
+    "protected_preimage_sha256": "33d9c587a18c8bab6b3b015fc3ff2f79289701bec25252f237326c3de1887a1f",
+    "current_provenance_path": "source/packages/v5-recovery/integration.json",
+    "current_provenance_sha256": "33d9c587a18c8bab6b3b015fc3ff2f79289701bec25252f237326c3de1887a1f",
+    "current_provenance_version": "0.2.0",
+    "origin_counts": {
+      "reconciled_frozen_dependency_input": 2,
+      "current_artifact_embedded_source_representation": 1517,
+      "current_artifact_text_resource_restored_to_import_path": 22
+    },
+    "action_counts": {
+      "deferred_adaptation": 32,
+      "import": 1464,
+      "identical": 45
+    },
+    "unique_casefold_paths": true,
+    "expected_origin_counts": true,
+    "protected_non_tui_overwrites": [],
+    "missing_origin_inputs": [],
+    "tui_adaptations_assigned_to_ui_owner": [
+      "packages/tui/src/app.tsx",
+      "packages/tui/src/component/dialog-credential-import.tsx",
+      "packages/tui/src/component/dialog-larpcode-settings.tsx",
+      "packages/tui/src/component/dialog-update.tsx",
+      "packages/tui/src/component/error-component.tsx",
+      "packages/tui/src/component/logo.tsx",
+      "packages/tui/src/context/larpcode.tsx",
+      "packages/tui/src/feature-plugins/sidebar/footer.tsx",
+      "packages/tui/src/feature-plugins/system/stats.tsx",
+      "packages/tui/src/logo.ts",
+      "packages/tui/src/mini/footer.permission.tsx",
+      "packages/tui/src/mini/footer.prompt.tsx",
+      "packages/tui/src/routes/home.tsx",
+      "packages/tui/src/routes/session/index.tsx",
+      "packages/tui/src/routes/session/permission.tsx",
+      "packages/tui/src/util/presentation.ts"
+    ],
+    "deferred_still_at_preimage": [
+      "packages/ai/src/provider-error.ts",
+      "packages/cli/src/commands/handlers/doctor.ts",
+      "packages/cli/src/index.ts",
+      "packages/cli/src/services/update-preflight.tsx",
+      "packages/cli/src/services/updater.ts",
+      "packages/core/src/config.ts",
+      "packages/core/src/gambiarra-extensions.ts",
+      "packages/core/src/gambiarra-jb-store.ts",
+      "packages/core/src/generate.ts",
+      "packages/core/src/larpcode-abliterated.ts",
+      "packages/core/src/larpcode-tor.ts",
+      "packages/core/src/models-dev.ts",
+      "packages/core/src/plugin/internal.ts",
+      "packages/core/src/plugin/larpcode-auto-agents.ts",
+      "packages/core/src/session/compaction.ts",
+      "packages/plugin/src/runtime-modules.ts",
+      "packages/util/src/larpcode-bootstrap.ts",
+      "packages/util/src/larpcode-warp.ts"
+    ],
+    "deferred_preimage_interpretation": "An unchanged deferred file needs an owner decision; this list alone does not prove a missing feature.",
+    "current_differences_from_reference": [
+      {
+        "path": "packages/ai/src/provider-error.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "01856eae43077b4b8ed248be058007cfa8df2cd3c5eda7592eb02fbdb7d35bf5",
+        "current_sha256": "77268925acacf064c63a1eca35274a0f2772d99da50a6bbc613017e4358d9850"
+      },
+      {
+        "path": "packages/cli/src/commands/handlers/doctor.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "e97bc3a799b649b24f45eecfd5d26e6312b3fe3d4e44665d00b3e00359ca2b3c",
+        "current_sha256": "721e1f11654eaeb6762e35e9d0359a65b4456a0d056adc5294bd867e7ed0eca1"
+      },
+      {
+        "path": "packages/cli/src/index.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "f72157784bb4c757189aef177aa96e13a3d3c7beac2a7adaad09dc79a407e7a7",
+        "current_sha256": "816a48828d0142f98ea10aba0173ed240bde7ab50b4ebbc0d98b21d84d2a5135"
+      },
+      {
+        "path": "packages/cli/src/services/update-preflight.tsx",
+        "action": "deferred_adaptation",
+        "reference_sha256": "ebfd4eaa9d0a2cac47a066fa3468943961c20b27bf2336fdfb961a427480aada",
+        "current_sha256": "c17bc79b254d9040932029421726cdbe069777bc3f97f11d6d174af464a81e36"
+      },
+      {
+        "path": "packages/cli/src/services/updater.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "8ad2186dd9eea2e42ea4513601e2aefbcfb39090a0a3ef17502b3e2366644ae1",
+        "current_sha256": "cdaac7ad39702ec846c7540608b9315553601076dc9d1c93e315981c6c7d161b"
+      },
+      {
+        "path": "packages/core/src/config.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "617d0012b6a8defc71c29805c53f8b92354100fa6cf83eb26003f1b08bccc70d",
+        "current_sha256": "7a64ecf2e6f1b67fa38845612a64f8ffdb67fb203901c64d4e351361e8755882"
+      },
+      {
+        "path": "packages/core/src/gambiarra-custom-providers.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "14677a97b6d797bc2c5d87f24905b663525fbad46b6e1a81350cda49d566a3ad",
+        "current_sha256": "8d805499ae5e8fe21ce0e1441bc154628f53e922b656cf939eeb74d910ca8495"
+      },
+      {
+        "path": "packages/core/src/gambiarra-extensions.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "2c94e31a027b77c7d0bb3e6ee408103418c50b3a9af54dc06bd9f2a0f3fa3444",
+        "current_sha256": "cb08916193e1085e65a1b9a3e6be60a2c649d2be23bcabdc30d646c57d03972c"
+      },
+      {
+        "path": "packages/core/src/gambiarra-jb-store.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "c7e9480e459cccbf18bc79d71d23b0b667d39b6eeee4258e4026a01ee9f359c3",
+        "current_sha256": "fcadeef4f7f921b2f7357870d5cc5ac7d04801752c57d1bbae23d379da49356b"
+      },
+      {
+        "path": "packages/core/src/gambiarra-prerelease.ts",
+        "action": "import",
+        "reference_sha256": "75fb9712f17914609c3232bb820c333bc8cd24efaa7d62c91a287a66dd4b0d28",
+        "current_sha256": "f9d93a5641d34f4048298971162ddb97ba00754dcebf82ff3802599ce04ddca0"
+      },
+      {
+        "path": "packages/core/src/gambiarra-prompt-enhancer.ts",
+        "action": "import",
+        "reference_sha256": "1cd6c9378bfc5dd0ba5140aa80560479a744bc5bf607acd03455a79ed9ace1cd",
+        "current_sha256": "70204db9e84ef64258d9d57d32f41849073abe0ad779638e877896f4447a50a9"
+      },
+      {
+        "path": "packages/core/src/gambiarra-updater.ts",
+        "action": "import",
+        "reference_sha256": "ff644ffdb9945269e89be171b759e5c20cf3fa10350f62f1af953e366309f862",
+        "current_sha256": "00b6a238483ae5dc667d43e0b83f0cf391f29374f179c3afde89933ff88bb909"
+      },
+      {
+        "path": "packages/core/src/generate.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "61e57f5d2b21278d260b450528527cbe4058c5f821d28be2f8d28008185f92d3",
+        "current_sha256": "910e33a7cbff263b95b7ab8c7798d8312a5952d8ad43fa39b3ac310fda45172b"
+      },
+      {
+        "path": "packages/core/src/larpcode-abliterated.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "96e9a21456af9d10dd0ae21f2c14c8c711044bdc28c8964c6627b47642960cec",
+        "current_sha256": "b68f7f683ea989233f2013542dfa1c07efad652b11f50303af6270a2ad5aa8a8"
+      },
+      {
+        "path": "packages/core/src/larpcode-egress.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "13f67deae00661587409dfeed0ed0df67aa477f12e94ed7c8a3383bc0ed245c6",
+        "current_sha256": "2dc9b3a5bdcedcf0e4b5d275e8b4561c8079a2612005b78ca49aaa773bd11d8b"
+      },
+      {
+        "path": "packages/core/src/larpcode-socks-dispatcher.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "28125882bb11a9d4b065543183650cff33e77c5e65616e8831e8357ebf25c6de",
+        "current_sha256": "55f87e7aab45b1e080575390ccef9996ac8887a1e08e9871d6445a869e4b9fb5"
+      },
+      {
+        "path": "packages/core/src/larpcode-tor.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "0a8288b2310a7a076900142f5f35971bcaf6ad9af638d3f2fe256963fa13aad2",
+        "current_sha256": "45c12df1628b49ff70d96435ffe0692117f46f945554e009048c276969b2ebc6"
+      },
+      {
+        "path": "packages/core/src/models-dev.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "4dca2504accc4aa05aa2500d18fbba73af6a4eab0188911040faadfee41e5b96",
+        "current_sha256": "4ad9509ae05a21b9690f16bc0e7f39cd428e8edcd766253c4d790e1b21ca6bf7"
+      },
+      {
+        "path": "packages/core/src/persistent-pty/pty-binding.ts",
+        "action": "import",
+        "reference_sha256": "5570cfd696e05a749bf2992a0ce48c780136af0725f6c778cd663bbf39414eca",
+        "current_sha256": "04adcbbd7f02bd8800983711e6b0d7f5d9b072d6be09a067077b681ec33e33b8"
+      },
+      {
+        "path": "packages/core/src/plugin/internal.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "0e059b4b1888b9cc849544572510811c99b8f27fa57deec01aa0d80f89d57ab2",
+        "current_sha256": "57b380c6b9992f030d3de533c370906d561b33cca457706871473e02a1ac45dc"
+      },
+      {
+        "path": "packages/core/src/plugin/larpcode-auto-agents.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "6ca78f4440b32e56c1e51c7a4cfec6cf1e24258be77c469ecabf322961b24c81",
+        "current_sha256": "b1c84b9164f89baa28a3927ef5f16609d093ac64222bb1bf2a2f958ee73b9e7c"
+      },
+      {
+        "path": "packages/core/src/session/compaction.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "ecaddbca176ed163706439e33aa0fef424672e30567bf363f8a700d61910b65e",
+        "current_sha256": "c5d3cfe1064b8134043d439e9f3ef126323e26f1de017a00f22783ce2409c1d2"
+      },
+      {
+        "path": "packages/core/src/session/model-request.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "b4b242440bd5fb86ff987e81b0b82eea66eb3e439ea4a8bf945c0f540906c61c",
+        "current_sha256": "4fa167b232d5412885b992e583a8a4288c1053ed3c2cbab08aa822d6c4dff8f4"
+      },
+      {
+        "path": "packages/core/src/session/prompt.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "c1478bfaa4191446884e4388d7a19d1dd37658787a91525241c6d8219e671878",
+        "current_sha256": "7d67208f36a7105d569a0bea113c0d3772d9151165707daf8c9fd6518af6ee66"
+      },
+      {
+        "path": "packages/plugin-browser/src/connection.ts",
+        "action": "import",
+        "reference_sha256": "4f7678072089f6e6e95fc2a1bc469bb3265f5ae0f4284fe43c5b1311503ae454",
+        "current_sha256": "697c1669944cb171bde149ecaf5c0d331325d6bb769b14d2c3c2cce57b10309b"
+      },
+      {
+        "path": "packages/plugin-browser/src/tools.ts",
+        "action": "import",
+        "reference_sha256": "84d56eb2e9d32597d0c9c0b710164eb2d07f2f26b54c58b219cbe2db631db30c",
+        "current_sha256": "21acda9e6872ce735d914963222c5265401e3a531c997683ebd20b3c29dadae8"
+      },
+      {
+        "path": "packages/plugin/src/runtime-modules.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "05bd3e6c11509b96fe61242537f12a844f71cca6dd466bf51003bf2197e18dbc",
+        "current_sha256": "275b78199a08840c4c460c71729f4b9aed447145cdda9d567fa956ffe839e21b"
+      },
+      {
+        "path": "packages/server/src/gambiarra-local-gateway.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "4a193aa354e9900c9e642b2e6c46ec470b2288a08e73a3b9a8b266dc406decc9",
+        "current_sha256": "3d2e2d521533cf0721b4b854410cb2f6da97a2bb58e5ae729f02f192c43976c0"
+      },
+      {
+        "path": "packages/server/src/handlers/gambiarra-marketplace.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "932783ed9cb9f8e98437b1fcca9aa0227a79f18c27a6f3811ec44628677d80c9",
+        "current_sha256": "d1f959c21346696926cf82651ae51c60e7af9e4d150d579a721c5be7d9867c79"
+      },
+      {
+        "path": "packages/server/src/handlers/gambiarra-prerelease.ts",
+        "action": "import",
+        "reference_sha256": "aebb37dfec25f32d4ea67c6dc1d713d00dadc912afbd40165c53728b6cbfadaf",
+        "current_sha256": "1843065576f720575bf7fe4beec154e5dfac16f609ffc62107993885aa97efc9"
+      },
+      {
+        "path": "packages/server/src/handlers/gambiarra-updates.ts",
+        "action": "import",
+        "reference_sha256": "55fc90d3dfe9fb0953aa13f0d85fe93eca484fd837c2804975aabeee1cd27005",
+        "current_sha256": "2d3698ca03bee1a84c1f73324419896891bd041d66eea9d71f5f13689f66f288"
+      },
+      {
+        "path": "packages/server/src/handlers/larpcode-reset.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "cf45356815906cf6cfc2069ff419dc8d47e56e674f2aeace70bf28458c4d2364",
+        "current_sha256": "bf41cb20feef3c32ce1418b9b5372277a5e1c7312e09e8a42d2e471388b38c94"
+      },
+      {
+        "path": "packages/server/src/handlers/larpcode-settings.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "09a2f859851d0549ff04da3bfeac3805e17812eabe8b00ab5639e73cff1556c5",
+        "current_sha256": "9053497829270d1e39080ed2b2177b3f20f7f4e5ad7d211e795b9935d97cf9bd"
+      },
+      {
+        "path": "packages/server/src/middleware/authorization.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "6dd51484cd9a3371c465b182b422f492f83caacf704bf76d1e370f56cdbaf842",
+        "current_sha256": "83a06177b3635acd368aa9d23f8caa745ec380416d3313aa9bb55aa0e2f1b23d"
+      },
+      {
+        "path": "packages/server/src/routes.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "9e26b9d2a92ec22e4ad60246f7828c0c67a55e507896640fa09c771dc4e0a195",
+        "current_sha256": "112149e77943622ef605bb12860b182b47dc432bbefc46234e254bb7d56240c5"
+      },
+      {
+        "path": "packages/tui/src/app.tsx",
+        "action": "import",
+        "reference_sha256": "fa9724f75cd3b18126241f7813a7ff8eb952bca5da994bf099607f64f0367034",
+        "current_sha256": "db8f75631d2877c6839d8335949aaafa4859cb21f22ffbe1340a087556cda251"
+      },
+      {
+        "path": "packages/tui/src/attention.ts",
+        "action": "import",
+        "reference_sha256": "32fe8d51356076d7f6bcf266a116dafd629c72d40c2a373c6fbb61c3d86cd08b",
+        "current_sha256": "66db1b6bc1299e7d6d2bf9ebf6fdbbac8f1f9f0dd1d77c485dba90254c5c0c4a"
+      },
+      {
+        "path": "packages/tui/src/component/dialog-credential-import.tsx",
+        "action": "import",
+        "reference_sha256": "da6fd4e9f6342875fd22016b6c2e92c206e10c1e580696378393113679f57609",
+        "current_sha256": "43a7838d93d63f93ad36403abb3f13680f5f88dc862004bdb31df55fd1c665b9"
+      },
+      {
+        "path": "packages/tui/src/component/dialog-larpcode-settings.tsx",
+        "action": "import",
+        "reference_sha256": "82284c614febf730739c13c8f6e4b93f2ebe45cca6fb3f569a45890a84daa1d1",
+        "current_sha256": "998cef5b16ad2656e25ee6a4180ccd2048e2ab3d2ea31274742630c11baf0eb9"
+      },
+      {
+        "path": "packages/tui/src/component/dialog-update.tsx",
+        "action": "import",
+        "reference_sha256": "50415f215ade0f7200936ad3fad780eb34e2c10540d2276d0ff640f2f9424238",
+        "current_sha256": "eff70a803b84da587955fce687d69de34c1d21281c14b2f5e2b4ee65429fc057"
+      },
+      {
+        "path": "packages/tui/src/component/error-component.tsx",
+        "action": "import",
+        "reference_sha256": "9b66c6e204cf2e85ea8f581bf6a76645025bb3d11c5efbeb77e5670729be9dab",
+        "current_sha256": "7b5363b111a70f43c53c71e05aa3996b0543796d8692ee9ef589ff97becf979e"
+      },
+      {
+        "path": "packages/tui/src/feature-plugins/sidebar/footer.tsx",
+        "action": "import",
+        "reference_sha256": "7c17bf1af4db92d50c4546039b5bc3582c4011883406537be6e12fe161c6afa3",
+        "current_sha256": "d65af9ae271552fff433f0cddaa03c23fbba9ec9bf2012d16b0bdd2be1986eb3"
+      },
+      {
+        "path": "packages/tui/src/feature-plugins/system/stats.tsx",
+        "action": "import",
+        "reference_sha256": "bb5cc10b197739b9ce69703c44da0e1979af4a967a20c1122315df3d6aa9856c",
+        "current_sha256": "539a7cee18ce6135377a01a0ecf6f1a3076ed92b95c6dd520500286b019b36ae"
+      },
+      {
+        "path": "packages/tui/src/logo.ts",
+        "action": "import",
+        "reference_sha256": "756e004c7472ee1f38d041dc5a8742fb6114e7ebbceed000ddf5c803c5809c78",
+        "current_sha256": "a6cd9335d30a76affdb53985ec85da5b45a88abc8c1a5a042a08d9f487c02121"
+      },
+      {
+        "path": "packages/tui/src/mini/footer.permission.tsx",
+        "action": "import",
+        "reference_sha256": "16eabbee6afd76fadd3f8f2079cc55ef022300da3086a1f031f981a7529bed9f",
+        "current_sha256": "d48e54aa0e96f897f5fde092d496d8aa461fbca58cf16446eaccc2a8b95b82e9"
+      },
+      {
+        "path": "packages/tui/src/mini/footer.prompt.tsx",
+        "action": "import",
+        "reference_sha256": "2622651df896e49ddfcc738fe52063fdf32ee5f5c7b38c3d65848ff81800e8d6",
+        "current_sha256": "702e7af12bcd410f818a63c85781a7fc3cc24177088da2a7775fcd3d59d3396e"
+      },
+      {
+        "path": "packages/tui/src/routes/session/index.tsx",
+        "action": "import",
+        "reference_sha256": "b1ce26363ee36d37de00f3d3adae6969f52aa1071113b304009305a8125c55b0",
+        "current_sha256": "8635db8e48dafd3d987e44b18033a123015ebc6e07bdc7b916b7745bfa328fe2"
+      },
+      {
+        "path": "packages/tui/src/routes/session/permission.tsx",
+        "action": "import",
+        "reference_sha256": "2f7c53d2037f7799c338cb9cbe55fe01d2eee96000207579fcee8a315a183c3a",
+        "current_sha256": "c7db8a345eef3c7ac6df6e02960ab8165e50d8c0b3d585c33bc6e32aa6de9a00"
+      },
+      {
+        "path": "packages/tui/src/util/error-details.ts",
+        "action": "import",
+        "reference_sha256": "eda45d8c99073907ad7577208acf22dc1ac51c07896d79fd2d7366e2d52c360f",
+        "current_sha256": "c23eea606ee6ba6ac3db173835da48f3052c1f3bc02b28f3766f7e71c5f0d7ec"
+      },
+      {
+        "path": "packages/tui/src/util/presentation.ts",
+        "action": "import",
+        "reference_sha256": "d69ad61a4a11cdf99fa7bd8bc1f99cc345806af6282027001a3431c1bf0f942d",
+        "current_sha256": "f10ab6202542b25d24214927a0398bb62bbb4d9af4a783f2a35335ce6b2af2f9"
+      },
+      {
+        "path": "packages/util/src/larpcode-bootstrap.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "185316d134b791b6d437c6e1b6595e050a58792ffdb118d5a41ad75d98f9650e",
+        "current_sha256": "ac3f9d890231b3b865831a502ff7d174c38359bf50da925444f2aca8a3edf8c0"
+      },
+      {
+        "path": "packages/util/src/larpcode-impersonate-fetch.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "544e0a194ea7859914cdef709cc4a2612dacd591fcc465711ff069588b65ba6a",
+        "current_sha256": "f6eb54c7d97ca2e71b76dff71928f43aa3f28cf3a9969eed1fff4a882f544e8b"
+      },
+      {
+        "path": "packages/util/src/larpcode-settings.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "b382d90c37b53dd4a6abaeb3ee66fff4d060aa914e2a983adfd5743316fc5574",
+        "current_sha256": "213c5147c35e25ccb8a4e555804d1037e8f576bf47ac7d9127e3221e5a320ee8"
+      },
+      {
+        "path": "packages/util/src/larpcode-warp.ts",
+        "action": "deferred_adaptation",
+        "reference_sha256": "51926b02b1bbdc501d4e01266881ae9f321fffe027818b84d2db44f8871642af",
+        "current_sha256": "6ec0aec687879e03f66d9d4281d9ce65e7125a8df9234d69e7aeef4fabe340f0"
+      }
+    ],
+    "preimage_manifest_drift": [
+      {
+        "path": "packages/util/src/larpcode-settings.ts",
+        "recorded_sha256": "2c907c66c6a71d3bab887e2805b6f5f80a2278266ccb8bb423af23e720493a68",
+        "current_sha256": "213c5147c35e25ccb8a4e555804d1037e8f576bf47ac7d9127e3221e5a320ee8"
+      },
+      {
+        "path": "packages/util/src/larpcode-discord-rpc.ts",
+        "recorded_sha256": "17136d7df22c13c69807bdd5bb911703bbc58239e9fa8de0677019425e17c22b",
+        "current_sha256": "ba2abec874a8a3f963ba75291cb58d56da98b70bdd20dfde7d20cbe5ea86d210"
+      },
+      {
+        "path": "packages/cli/src/commands/handlers/stats.ts",
+        "recorded_sha256": "ebb2540c01850f7a2e401f3b47640ecf6198d80afa4152c8b19e49ec1a2e0292",
+        "current_sha256": "49084e4d1bf8c067aea9ce2513e81800c967c3f3b6d816c4701c09af1e1b3873"
+      },
+      {
+        "path": "packages/cli/src/commands/handlers/usage.ts",
+        "recorded_sha256": "1c22adc4f495d68188c2ad8c15f1cd8bf85e3ee62e1773e8011d833289a80fde",
+        "current_sha256": "cdfc7eb41fc671630debeeee4f3e86698bb0311998879da3ca5e7652e316e4f9"
+      },
+      {
+        "path": "packages/util/src/larpcode-impersonate-fetch.ts",
+        "recorded_sha256": "464770c1c0ca817c21117c24100abeafc5d9a93ec9fc95e7c758fd1e16c8e658",
+        "current_sha256": "f6eb54c7d97ca2e71b76dff71928f43aa3f28cf3a9969eed1fff4a882f544e8b"
+      },
+      {
+        "path": "packages/util/src/larpcode-egress.ts",
+        "recorded_sha256": "3e29a0fef1a59fd0acbbe1e17dbd1ae8d809d8211745a1941d500c9092fdabe1",
+        "current_sha256": "8a4a25430f9d4481effedde99f64e1a269cf7d9bb0dfef975fc6de760f77cf4e"
+      },
+      {
+        "path": "packages/util/src/larpcode-account-renewal.ts",
+        "recorded_sha256": "b0c040d9d2190c0b9fc403fe3828b4e6abaf1981427293b1f0299065eee52821",
+        "current_sha256": "cfdd2acad11b962abfbd99aab022d6bd2629ace240d49b1e990fb934cb990993"
+      },
+      {
+        "path": "packages/cli/src/commands/handlers/uninstall.ts",
+        "recorded_sha256": "7014948aaa5f26b26e6e58932078419efa620fa32108782d941383b3579c8158",
+        "current_sha256": "9f5ab12e9a0a7329bd8bcea59cb991a1da5e00c2ce5223089def4aa8f3bcb9c7"
+      },
+      {
+        "path": "packages/cli/src/acp/error.ts",
+        "recorded_sha256": "4617664a4dfacbae7aba603f2b9374bd32e9bdd33cb166d5d1ed2f14fd9175b9",
+        "current_sha256": "17a55d768c68e53ae577cd5e092edaea7927d5b37ee30d3d77c0bcdebe5c1a9e"
+      },
+      {
+        "path": "packages/cli/src/acp/service.ts",
+        "recorded_sha256": "71bfad6e6f25840f64487a53c6c07df19391b494c769b56b344c34ea62eeb365",
+        "current_sha256": "417bc427c8a135c3845732a51be03d9afce6fc19ca51bf7756bbe6b8e703da34"
+      },
+      {
+        "path": "packages/cli/src/commands/handlers/upgrade.ts",
+        "recorded_sha256": "c834fcb773ccd96e356fa04b112f6868f17c36398583cbecc5d7fb465eab6e39",
+        "current_sha256": "3e362c044dcaa21655e6a2797db637f931e5b03eded060c314effd0d49f7d618"
+      },
+      {
+        "path": "packages/core/src/aisdk.ts",
+        "recorded_sha256": "94a8010a12aba8f052253fad0473b25c7e9c17ab540be29820cba8d73e905c1f",
+        "current_sha256": "f3fa07c7978bc1fbf8b262cfa7ff0a6276cb33fde2f1f69ba2a6ab3dc197fb9a"
+      },
+      {
+        "path": "packages/core/src/larpcode-socks-dispatcher.ts",
+        "recorded_sha256": "3f6cb985c91134f33f8b05d893c77012a0f607f7bd6343bea41e05d3624dc8ec",
+        "current_sha256": "55f87e7aab45b1e080575390ccef9996ac8887a1e08e9871d6445a869e4b9fb5"
+      },
+      {
+        "path": "packages/core/src/session/gambiarra-backend-context.ts",
+        "recorded_sha256": "38bdaefb37a50e91aa2ba1b0e07314fc156d8c406585cc81c87255103259585b",
+        "current_sha256": "024065952311dafedde335f82cc3655425dfc3d470a614df0975f99abcf63720"
+      },
+      {
+        "path": "packages/core/src/session/system-prompt.ts",
+        "recorded_sha256": "5e9bd6faf8783f8cd03e0349c3163f472c5d291943993bf561e0b5e7809614fe",
+        "current_sha256": "9d5e64d771b7aa1fc5d6c6fb6a774c2bce653f2eb1e42a33d8b6c21bdb3f2d24"
+      },
+      {
+        "path": "packages/core/src/session/model-request.ts",
+        "recorded_sha256": "9f72a69520e18e6a5ef718b5d0066e069944f66dc3b38364b83ad60b1df92056",
+        "current_sha256": "4fa167b232d5412885b992e583a8a4288c1053ed3c2cbab08aa822d6c4dff8f4"
+      },
+      {
+        "path": "packages/server/src/middleware/authorization.ts",
+        "recorded_sha256": "4bc548ca3d011a78cc0c921d5965403b55c3dbefc0fd7f80dac99a103ce209a0",
+        "current_sha256": "83a06177b3635acd368aa9d23f8caa745ec380416d3313aa9bb55aa0e2f1b23d"
+      },
+      {
+        "path": "packages/core/src/larpcode-egress.ts",
+        "recorded_sha256": "003c41edd6fcb1b91b4a6c75ab55841d50815260c64f1274a3ba8c3b82822715",
+        "current_sha256": "2dc9b3a5bdcedcf0e4b5d275e8b4561c8079a2612005b78ca49aaa773bd11d8b"
+      },
+      {
+        "path": "packages/core/src/plugin/provider/beaverai.ts",
+        "recorded_sha256": "d13775245fb544db0dc5446c29cd26d2fb5c1275918861bbb5188d5eae949458",
+        "current_sha256": "54d23950ba60df319827b50faeb59342e4170895389b7d53f61df44885f91248"
+      },
+      {
+        "path": "packages/core/src/plugin/provider/larpcode-keyless.ts",
+        "recorded_sha256": "d30022b2ebda8e36bed228ddb03ede9150320914574da794f7393fb066d904be",
+        "current_sha256": "a1d6fabc7d276ed4fd90ee68fd632ea5b58bde4ec24a9c9b30582e90593c7300"
+      },
+      {
+        "path": "packages/core/src/plugin/provider/opencode.ts",
+        "recorded_sha256": "9a74f17a89fca00b4284ee32f4de9a3b2aaf5c0ffe0b3c6f0acd54704d8cc140",
+        "current_sha256": "f8d97f51d78056c1a3142fc36151e1323ae89b2b0ff88924755818254bcfa27d"
+      },
+      {
+        "path": "packages/core/src/plugin/provider/pollinations.ts",
+        "recorded_sha256": "91e31230163ab46b8e02c4e0e8914a9fe35f86066a73601c9874c9ac4def54a3",
+        "current_sha256": "44cb4be6b20b595eda22aabfa1fbd6780bbd6852c8f0ad5cb7725cc439bd9908"
+      },
+      {
+        "path": "packages/core/src/plugin/provider.ts",
+        "recorded_sha256": "9ee33bcb1d3b59c6e1d7ab280ebcd79ff25c4ed36a0121756a21386443b34f5e",
+        "current_sha256": "8ac0b9f60f972111a4e886489064e6b3050ded0ebfd70d2b26692c118227f83a"
+      },
+      {
+        "path": "packages/core/src/session/runner/publish-llm-event.ts",
+        "recorded_sha256": "46096668cfcb9f71e25da7e917feb497a82c5bb271f6475b2e411bd1a1df613c",
+        "current_sha256": "fc24ea735cd22ca4aa71025bc9290e9993abe735f70ff7692514b72789ebf230"
+      },
+      {
+        "path": "packages/core/src/session/runner/step.ts",
+        "recorded_sha256": "93c4d9805efa94f487affb430583628c182d0d6948d60f4ca3954db5d3fd1d8e",
+        "current_sha256": "34d90eeb2f5f708102f8319e508e43871f3915c04d5bc0f9f32b3010bec1f1db"
+      },
+      {
+        "path": "packages/core/src/session/runner/llm.ts",
+        "recorded_sha256": "b4979faee0552e371f42ab57f837499676d6592c471dd424ec5aa13fe26d783d",
+        "current_sha256": "fd5ef5f42d9041130edd118b4430413e39e50bde30cf935bb36fd60c3c302c3b"
+      },
+      {
+        "path": "packages/server/src/larpcode-discord-rpc.ts",
+        "recorded_sha256": "68ed9abebb236cb485732606bbba771ab24cf358ab208b8a26ffa4bf32187846",
+        "current_sha256": "3129fa3614e98d70371b480884c7e59e47eeb9d0e3dd08b231b10b4fb93ae409"
+      },
+      {
+        "path": "packages/server/src/handlers/larpcode-reset.ts",
+        "recorded_sha256": "d47b682f458bc0a8d94f21de905dcfe5c1bd2937444fa653a2cee09262e420a3",
+        "current_sha256": "bf41cb20feef3c32ce1418b9b5372277a5e1c7312e09e8a42d2e471388b38c94"
+      },
+      {
+        "path": "packages/server/src/handlers/larpcode-settings.ts",
+        "recorded_sha256": "c111d33fa83a989196ad107049e336e879d59464c49e9e4556c0370c8a16845e",
+        "current_sha256": "9053497829270d1e39080ed2b2177b3f20f7f4e5ad7d211e795b9935d97cf9bd"
+      },
+      {
+        "path": "packages/core/src/gambiarra-custom-providers.ts",
+        "recorded_sha256": "a82b03e880c043b6fb8b611d91b30e651756fc3790e97c04919b3673e0f7b548",
+        "current_sha256": "8d805499ae5e8fe21ce0e1441bc154628f53e922b656cf939eeb74d910ca8495"
+      },
+      {
+        "path": "packages/core/src/gambiarra-image.ts",
+        "recorded_sha256": "04fd1856aa75feefd51b5bb55fdc264f1e1cfff57f2fdb583613d3cfa48e5c28",
+        "current_sha256": "ed4d42fe10deb05e23ff9f46dfd01771d8c52163181fc6fefd4160401fbeaaf6"
+      },
+      {
+        "path": "packages/core/src/gambiarra-stt.ts",
+        "recorded_sha256": "fbb8e626c8b331e67b85179f0de4026b4fb715a434cd93086659d04b1e02280e",
+        "current_sha256": "dd2a324a9435c40d5741f79bb2971fcb1f5f12f82de074c34a3f075d245e0c0e"
+      },
+      {
+        "path": "packages/server/src/gambiarra-local-gateway.ts",
+        "recorded_sha256": "85ffdc3b8c4e618b05ba976b569afdb00ccdabe3ab53344ebe6e09af54c9fce1",
+        "current_sha256": "3d2e2d521533cf0721b4b854410cb2f6da97a2bb58e5ae729f02f192c43976c0"
+      },
+      {
+        "path": "packages/server/src/handlers/gambiarra-marketplace.ts",
+        "recorded_sha256": "e161264e75e76c68fd1cc3160f8f3fb8d26768eccc3bf50a36cace0e06723e9a",
+        "current_sha256": "d1f959c21346696926cf82651ae51c60e7af9e4d150d579a721c5be7d9867c79"
+      },
+      {
+        "path": "packages/server/src/routes.ts",
+        "recorded_sha256": "8df6dc0b255fbb5c852b1decea3f140a9563c6b4948ccc4156187e87fbec817b",
+        "current_sha256": "112149e77943622ef605bb12860b182b47dc432bbefc46234e254bb7d56240c5"
+      },
+      {
+        "path": "packages/cli/src/commands/commands.ts",
+        "recorded_sha256": "604c526fe156ac80aee7c4cfbeb8c43370944f58175992cc8f4648ef608f1ca1",
+        "current_sha256": "3b5296dabb3879a530a966711e4e16b18467c9ee84f6b5bca65de3654811a92c"
+      },
+      {
+        "path": "packages/tui/src/component/logo.tsx",
+        "recorded_sha256": "4e65475f629267e750c5cfcc3ae466ceed79170cbcf3c0565b154844c8c511a0",
+        "current_sha256": "aab134216777f0e6159cff2ebd01563920bdb366752ad95e50cfcc65f5666e4c"
+      },
+      {
+        "path": "packages/tui/src/routes/session/permission.tsx",
+        "recorded_sha256": "28edcab81a1827c6b8335453c89fbfccf542e6b744275eb9c50cb1e2b84b51c5",
+        "current_sha256": "c7db8a345eef3c7ac6df6e02960ab8165e50d8c0b3d585c33bc6e32aa6de9a00"
+      },
+      {
+        "path": "packages/tui/src/app.tsx",
+        "recorded_sha256": "e936da3830aaa419139477eab36aa87ae57e15f03a8461eab84fdd574f16ae45",
+        "current_sha256": "db8f75631d2877c6839d8335949aaafa4859cb21f22ffbe1340a087556cda251"
+      },
+      {
+        "path": "packages/tui/src/component/dialog-credential-import.tsx",
+        "recorded_sha256": "51224e451ea7de8ef3a7492fa7bf39623dbe548905bfb3e25bbaf502eb099c48",
+        "current_sha256": "43a7838d93d63f93ad36403abb3f13680f5f88dc862004bdb31df55fd1c665b9"
+      },
+      {
+        "path": "packages/tui/src/component/error-component.tsx",
+        "recorded_sha256": "9ee541c7ff2d11fb61f6ff4681bc0307f5701606d639082296c71cd96b481ae5",
+        "current_sha256": "7b5363b111a70f43c53c71e05aa3996b0543796d8692ee9ef589ff97becf979e"
+      },
+      {
+        "path": "packages/tui/src/component/dialog-larpcode-settings.tsx",
+        "recorded_sha256": "998de99d03e7b75a675c1d2c9ef484e290f3ed35fea1ea9b0cdfe702d1ceccb7",
+        "current_sha256": "998cef5b16ad2656e25ee6a4180ccd2048e2ab3d2ea31274742630c11baf0eb9"
+      },
+      {
+        "path": "packages/tui/src/component/dialog-update.tsx",
+        "recorded_sha256": "75d000b73124bf1b589a34d12930a0e318f1b1b5fc01b988831d6c9fb59b66ff",
+        "current_sha256": "eff70a803b84da587955fce687d69de34c1d21281c14b2f5e2b4ee65429fc057"
+      },
+      {
+        "path": "packages/tui/src/routes/home.tsx",
+        "recorded_sha256": "e007e20772f6080d181bf8ca88595de4321cb4c2e356742ee7d08481a8dcd071",
+        "current_sha256": "0de18178ebf1857b11fc1e462d73634f76ac5df8e3b9472f521c88866a8e984d"
+      },
+      {
+        "path": "packages/tui/src/routes/session/index.tsx",
+        "recorded_sha256": "cdc759a0c6882e5f0f35c871d64e902cf15327053979707a6b307cd99212ba61",
+        "current_sha256": "8635db8e48dafd3d987e44b18033a123015ebc6e07bdc7b916b7745bfa328fe2"
+      },
+      {
+        "path": "packages/tui/src/feature-plugins/sidebar/footer.tsx",
+        "recorded_sha256": "cf4142f39be17a042cc47b2ba181eb08e5591e8ca7d1a897fe4b57b53fdf97db",
+        "current_sha256": "d65af9ae271552fff433f0cddaa03c23fbba9ec9bf2012d16b0bdd2be1986eb3"
+      },
+      {
+        "path": "packages/tui/src/feature-plugins/system/stats.tsx",
+        "recorded_sha256": "4941ecbd8ecc7548b29a4b3bb0efac9bf577f9d239a813460e329b600c06e890",
+        "current_sha256": "539a7cee18ce6135377a01a0ecf6f1a3076ed92b95c6dd520500286b019b36ae"
+      },
+      {
+        "path": "packages/tui/src/mini/footer.prompt.tsx",
+        "recorded_sha256": "433985404f3664ad839a7fe9c888fc098bcbdc8972dfad130a79c8fab012d601",
+        "current_sha256": "702e7af12bcd410f818a63c85781a7fc3cc24177088da2a7775fcd3d59d3396e"
+      },
+      {
+        "path": "packages/tui/src/mini/footer.permission.tsx",
+        "recorded_sha256": "48a2a7687a8e0c150923adb1e2963a03007efdce6384af0247927142228d1d3b",
+        "current_sha256": "d48e54aa0e96f897f5fde092d496d8aa461fbca58cf16446eaccc2a8b95b82e9"
+      },
+      {
+        "path": "packages/tui/src/logo.ts",
+        "recorded_sha256": "169153a2604ba5f4873f0b569b5f89f5941da874cc709e0b386830efdeddcb2d",
+        "current_sha256": "a6cd9335d30a76affdb53985ec85da5b45a88abc8c1a5a042a08d9f487c02121"
+      },
+      {
+        "path": "packages/tui/src/context/larpcode.tsx",
+        "recorded_sha256": "c024259cee9f79e10432b11f8ebfad41d64115a16944d3ce61f3bfaf19d4ce32",
+        "current_sha256": "ae337322dfe37483ad51e719280d649da21b458807fdb049f3038e170d7e43c3"
+      },
+      {
+        "path": "bun.lock",
+        "recorded_sha256": "3add077026a16214483cc63e6f012a55e512999f6a1241a8e8bc304de7312fe4",
+        "current_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2"
+      },
+      {
+        "path": "packages/cli/script/build.ts",
+        "recorded_sha256": "2c5cfc4ef7148aba7e4ad0153f8f66688e515a807abb9d64b7c35d78e1b2fdf7",
+        "current_sha256": "e9507d113ef9aa8ff59dd0436717abe8ebd0f786a281051d306d497d8eca4a71"
+      },
+      {
+        "path": "packages/cli/script/v5-web-assets.ts",
+        "recorded_sha256": "3bba44757f55efc0414d07339a198d0ac8e06af578e3ee928412bdc9eeebc335",
+        "current_sha256": "0fd36b0f27d29c459ef50d25598fcef828d9d3e3b16b970a3c6ec452f08939cd"
+      },
+      {
+        "path": "packages/core/src/cathorizon-studio-state.ts",
+        "recorded_sha256": "5422de3512ffc2bac5d90409d9ae197cad0189efa6227a72a994a335d28ef75c",
+        "current_sha256": "52830889645621c329af0d06c30399ffa736b0717584415b1c90b3514a8d4b97"
+      },
+      {
+        "path": "packages/server/src/handlers/cathorizon-studio.ts",
+        "recorded_sha256": "c5cc3588b5e2a679bd522f60d3d8c0d004989ecafb8eec50d053691baeaa6223",
+        "current_sha256": "bf6088480b9cb1e5ff73f233d7331e35ad0e88e6cf82443909e677789bd2beca"
+      }
+    ],
+    "current_manifest_hash_mismatches": [
+      {
+        "path": "packages/util/src/larpcode-settings.ts",
+        "recorded_sha256": "2c907c66c6a71d3bab887e2805b6f5f80a2278266ccb8bb423af23e720493a68",
+        "current_sha256": "213c5147c35e25ccb8a4e555804d1037e8f576bf47ac7d9127e3221e5a320ee8"
+      },
+      {
+        "path": "packages/util/src/larpcode-discord-rpc.ts",
+        "recorded_sha256": "17136d7df22c13c69807bdd5bb911703bbc58239e9fa8de0677019425e17c22b",
+        "current_sha256": "ba2abec874a8a3f963ba75291cb58d56da98b70bdd20dfde7d20cbe5ea86d210"
+      },
+      {
+        "path": "packages/cli/src/commands/handlers/stats.ts",
+        "recorded_sha256": "ebb2540c01850f7a2e401f3b47640ecf6198d80afa4152c8b19e49ec1a2e0292",
+        "current_sha256": "49084e4d1bf8c067aea9ce2513e81800c967c3f3b6d816c4701c09af1e1b3873"
+      },
+      {
+        "path": "packages/cli/src/commands/handlers/usage.ts",
+        "recorded_sha256": "1c22adc4f495d68188c2ad8c15f1cd8bf85e3ee62e1773e8011d833289a80fde",
+        "current_sha256": "cdfc7eb41fc671630debeeee4f3e86698bb0311998879da3ca5e7652e316e4f9"
+      },
+      {
+        "path": "packages/util/src/larpcode-impersonate-fetch.ts",
+        "recorded_sha256": "464770c1c0ca817c21117c24100abeafc5d9a93ec9fc95e7c758fd1e16c8e658",
+        "current_sha256": "f6eb54c7d97ca2e71b76dff71928f43aa3f28cf3a9969eed1fff4a882f544e8b"
+      },
+      {
+        "path": "packages/util/src/larpcode-egress.ts",
+        "recorded_sha256": "3e29a0fef1a59fd0acbbe1e17dbd1ae8d809d8211745a1941d500c9092fdabe1",
+        "current_sha256": "8a4a25430f9d4481effedde99f64e1a269cf7d9bb0dfef975fc6de760f77cf4e"
+      },
+      {
+        "path": "packages/util/src/larpcode-account-renewal.ts",
+        "recorded_sha256": "b0c040d9d2190c0b9fc403fe3828b4e6abaf1981427293b1f0299065eee52821",
+        "current_sha256": "cfdd2acad11b962abfbd99aab022d6bd2629ace240d49b1e990fb934cb990993"
+      },
+      {
+        "path": "packages/cli/src/commands/handlers/uninstall.ts",
+        "recorded_sha256": "7014948aaa5f26b26e6e58932078419efa620fa32108782d941383b3579c8158",
+        "current_sha256": "9f5ab12e9a0a7329bd8bcea59cb991a1da5e00c2ce5223089def4aa8f3bcb9c7"
+      },
+      {
+        "path": "packages/cli/src/acp/error.ts",
+        "recorded_sha256": "4617664a4dfacbae7aba603f2b9374bd32e9bdd33cb166d5d1ed2f14fd9175b9",
+        "current_sha256": "17a55d768c68e53ae577cd5e092edaea7927d5b37ee30d3d77c0bcdebe5c1a9e"
+      },
+      {
+        "path": "packages/cli/src/acp/service.ts",
+        "recorded_sha256": "71bfad6e6f25840f64487a53c6c07df19391b494c769b56b344c34ea62eeb365",
+        "current_sha256": "417bc427c8a135c3845732a51be03d9afce6fc19ca51bf7756bbe6b8e703da34"
+      },
+      {
+        "path": "packages/cli/src/commands/handlers/upgrade.ts",
+        "recorded_sha256": "c834fcb773ccd96e356fa04b112f6868f17c36398583cbecc5d7fb465eab6e39",
+        "current_sha256": "3e362c044dcaa21655e6a2797db637f931e5b03eded060c314effd0d49f7d618"
+      },
+      {
+        "path": "packages/core/src/aisdk.ts",
+        "recorded_sha256": "94a8010a12aba8f052253fad0473b25c7e9c17ab540be29820cba8d73e905c1f",
+        "current_sha256": "f3fa07c7978bc1fbf8b262cfa7ff0a6276cb33fde2f1f69ba2a6ab3dc197fb9a"
+      },
+      {
+        "path": "packages/core/src/larpcode-socks-dispatcher.ts",
+        "recorded_sha256": "3f6cb985c91134f33f8b05d893c77012a0f607f7bd6343bea41e05d3624dc8ec",
+        "current_sha256": "55f87e7aab45b1e080575390ccef9996ac8887a1e08e9871d6445a869e4b9fb5"
+      },
+      {
+        "path": "packages/core/src/session/gambiarra-backend-context.ts",
+        "recorded_sha256": "38bdaefb37a50e91aa2ba1b0e07314fc156d8c406585cc81c87255103259585b",
+        "current_sha256": "024065952311dafedde335f82cc3655425dfc3d470a614df0975f99abcf63720"
+      },
+      {
+        "path": "packages/core/src/session/system-prompt.ts",
+        "recorded_sha256": "5e9bd6faf8783f8cd03e0349c3163f472c5d291943993bf561e0b5e7809614fe",
+        "current_sha256": "9d5e64d771b7aa1fc5d6c6fb6a774c2bce653f2eb1e42a33d8b6c21bdb3f2d24"
+      },
+      {
+        "path": "packages/core/src/session/model-request.ts",
+        "recorded_sha256": "9f72a69520e18e6a5ef718b5d0066e069944f66dc3b38364b83ad60b1df92056",
+        "current_sha256": "4fa167b232d5412885b992e583a8a4288c1053ed3c2cbab08aa822d6c4dff8f4"
+      },
+      {
+        "path": "packages/server/src/middleware/authorization.ts",
+        "recorded_sha256": "4bc548ca3d011a78cc0c921d5965403b55c3dbefc0fd7f80dac99a103ce209a0",
+        "current_sha256": "83a06177b3635acd368aa9d23f8caa745ec380416d3313aa9bb55aa0e2f1b23d"
+      },
+      {
+        "path": "packages/core/src/larpcode-egress.ts",
+        "recorded_sha256": "003c41edd6fcb1b91b4a6c75ab55841d50815260c64f1274a3ba8c3b82822715",
+        "current_sha256": "2dc9b3a5bdcedcf0e4b5d275e8b4561c8079a2612005b78ca49aaa773bd11d8b"
+      },
+      {
+        "path": "packages/core/src/plugin/provider/beaverai.ts",
+        "recorded_sha256": "d13775245fb544db0dc5446c29cd26d2fb5c1275918861bbb5188d5eae949458",
+        "current_sha256": "54d23950ba60df319827b50faeb59342e4170895389b7d53f61df44885f91248"
+      },
+      {
+        "path": "packages/core/src/plugin/provider/larpcode-keyless.ts",
+        "recorded_sha256": "d30022b2ebda8e36bed228ddb03ede9150320914574da794f7393fb066d904be",
+        "current_sha256": "a1d6fabc7d276ed4fd90ee68fd632ea5b58bde4ec24a9c9b30582e90593c7300"
+      },
+      {
+        "path": "packages/core/src/plugin/provider/opencode.ts",
+        "recorded_sha256": "9a74f17a89fca00b4284ee32f4de9a3b2aaf5c0ffe0b3c6f0acd54704d8cc140",
+        "current_sha256": "f8d97f51d78056c1a3142fc36151e1323ae89b2b0ff88924755818254bcfa27d"
+      },
+      {
+        "path": "packages/core/src/plugin/provider/pollinations.ts",
+        "recorded_sha256": "91e31230163ab46b8e02c4e0e8914a9fe35f86066a73601c9874c9ac4def54a3",
+        "current_sha256": "44cb4be6b20b595eda22aabfa1fbd6780bbd6852c8f0ad5cb7725cc439bd9908"
+      },
+      {
+        "path": "packages/core/src/plugin/provider.ts",
+        "recorded_sha256": "9ee33bcb1d3b59c6e1d7ab280ebcd79ff25c4ed36a0121756a21386443b34f5e",
+        "current_sha256": "8ac0b9f60f972111a4e886489064e6b3050ded0ebfd70d2b26692c118227f83a"
+      },
+      {
+        "path": "packages/core/src/session/runner/publish-llm-event.ts",
+        "recorded_sha256": "46096668cfcb9f71e25da7e917feb497a82c5bb271f6475b2e411bd1a1df613c",
+        "current_sha256": "fc24ea735cd22ca4aa71025bc9290e9993abe735f70ff7692514b72789ebf230"
+      },
+      {
+        "path": "packages/core/src/session/runner/step.ts",
+        "recorded_sha256": "93c4d9805efa94f487affb430583628c182d0d6948d60f4ca3954db5d3fd1d8e",
+        "current_sha256": "34d90eeb2f5f708102f8319e508e43871f3915c04d5bc0f9f32b3010bec1f1db"
+      },
+      {
+        "path": "packages/core/src/session/runner/llm.ts",
+        "recorded_sha256": "b4979faee0552e371f42ab57f837499676d6592c471dd424ec5aa13fe26d783d",
+        "current_sha256": "fd5ef5f42d9041130edd118b4430413e39e50bde30cf935bb36fd60c3c302c3b"
+      },
+      {
+        "path": "packages/server/src/larpcode-discord-rpc.ts",
+        "recorded_sha256": "68ed9abebb236cb485732606bbba771ab24cf358ab208b8a26ffa4bf32187846",
+        "current_sha256": "3129fa3614e98d70371b480884c7e59e47eeb9d0e3dd08b231b10b4fb93ae409"
+      },
+      {
+        "path": "packages/server/src/handlers/larpcode-reset.ts",
+        "recorded_sha256": "d47b682f458bc0a8d94f21de905dcfe5c1bd2937444fa653a2cee09262e420a3",
+        "current_sha256": "bf41cb20feef3c32ce1418b9b5372277a5e1c7312e09e8a42d2e471388b38c94"
+      },
+      {
+        "path": "packages/server/src/handlers/larpcode-settings.ts",
+        "recorded_sha256": "c111d33fa83a989196ad107049e336e879d59464c49e9e4556c0370c8a16845e",
+        "current_sha256": "9053497829270d1e39080ed2b2177b3f20f7f4e5ad7d211e795b9935d97cf9bd"
+      },
+      {
+        "path": "packages/core/src/gambiarra-custom-providers.ts",
+        "recorded_sha256": "a82b03e880c043b6fb8b611d91b30e651756fc3790e97c04919b3673e0f7b548",
+        "current_sha256": "8d805499ae5e8fe21ce0e1441bc154628f53e922b656cf939eeb74d910ca8495"
+      },
+      {
+        "path": "packages/core/src/gambiarra-image.ts",
+        "recorded_sha256": "04fd1856aa75feefd51b5bb55fdc264f1e1cfff57f2fdb583613d3cfa48e5c28",
+        "current_sha256": "ed4d42fe10deb05e23ff9f46dfd01771d8c52163181fc6fefd4160401fbeaaf6"
+      },
+      {
+        "path": "packages/core/src/gambiarra-stt.ts",
+        "recorded_sha256": "fbb8e626c8b331e67b85179f0de4026b4fb715a434cd93086659d04b1e02280e",
+        "current_sha256": "dd2a324a9435c40d5741f79bb2971fcb1f5f12f82de074c34a3f075d245e0c0e"
+      },
+      {
+        "path": "packages/server/src/gambiarra-local-gateway.ts",
+        "recorded_sha256": "85ffdc3b8c4e618b05ba976b569afdb00ccdabe3ab53344ebe6e09af54c9fce1",
+        "current_sha256": "3d2e2d521533cf0721b4b854410cb2f6da97a2bb58e5ae729f02f192c43976c0"
+      },
+      {
+        "path": "packages/server/src/handlers/gambiarra-marketplace.ts",
+        "recorded_sha256": "e161264e75e76c68fd1cc3160f8f3fb8d26768eccc3bf50a36cace0e06723e9a",
+        "current_sha256": "d1f959c21346696926cf82651ae51c60e7af9e4d150d579a721c5be7d9867c79"
+      },
+      {
+        "path": "packages/server/src/routes.ts",
+        "recorded_sha256": "8df6dc0b255fbb5c852b1decea3f140a9563c6b4948ccc4156187e87fbec817b",
+        "current_sha256": "112149e77943622ef605bb12860b182b47dc432bbefc46234e254bb7d56240c5"
+      },
+      {
+        "path": "packages/cli/src/commands/commands.ts",
+        "recorded_sha256": "604c526fe156ac80aee7c4cfbeb8c43370944f58175992cc8f4648ef608f1ca1",
+        "current_sha256": "3b5296dabb3879a530a966711e4e16b18467c9ee84f6b5bca65de3654811a92c"
+      },
+      {
+        "path": "packages/tui/src/component/logo.tsx",
+        "recorded_sha256": "4e65475f629267e750c5cfcc3ae466ceed79170cbcf3c0565b154844c8c511a0",
+        "current_sha256": "aab134216777f0e6159cff2ebd01563920bdb366752ad95e50cfcc65f5666e4c"
+      },
+      {
+        "path": "packages/tui/src/routes/session/permission.tsx",
+        "recorded_sha256": "28edcab81a1827c6b8335453c89fbfccf542e6b744275eb9c50cb1e2b84b51c5",
+        "current_sha256": "c7db8a345eef3c7ac6df6e02960ab8165e50d8c0b3d585c33bc6e32aa6de9a00"
+      },
+      {
+        "path": "packages/tui/src/app.tsx",
+        "recorded_sha256": "e936da3830aaa419139477eab36aa87ae57e15f03a8461eab84fdd574f16ae45",
+        "current_sha256": "db8f75631d2877c6839d8335949aaafa4859cb21f22ffbe1340a087556cda251"
+      },
+      {
+        "path": "packages/tui/src/component/dialog-credential-import.tsx",
+        "recorded_sha256": "51224e451ea7de8ef3a7492fa7bf39623dbe548905bfb3e25bbaf502eb099c48",
+        "current_sha256": "43a7838d93d63f93ad36403abb3f13680f5f88dc862004bdb31df55fd1c665b9"
+      },
+      {
+        "path": "packages/tui/src/component/error-component.tsx",
+        "recorded_sha256": "9ee541c7ff2d11fb61f6ff4681bc0307f5701606d639082296c71cd96b481ae5",
+        "current_sha256": "7b5363b111a70f43c53c71e05aa3996b0543796d8692ee9ef589ff97becf979e"
+      },
+      {
+        "path": "packages/tui/src/component/dialog-larpcode-settings.tsx",
+        "recorded_sha256": "998de99d03e7b75a675c1d2c9ef484e290f3ed35fea1ea9b0cdfe702d1ceccb7",
+        "current_sha256": "998cef5b16ad2656e25ee6a4180ccd2048e2ab3d2ea31274742630c11baf0eb9"
+      },
+      {
+        "path": "packages/tui/src/component/dialog-update.tsx",
+        "recorded_sha256": "75d000b73124bf1b589a34d12930a0e318f1b1b5fc01b988831d6c9fb59b66ff",
+        "current_sha256": "eff70a803b84da587955fce687d69de34c1d21281c14b2f5e2b4ee65429fc057"
+      },
+      {
+        "path": "packages/tui/src/routes/home.tsx",
+        "recorded_sha256": "e007e20772f6080d181bf8ca88595de4321cb4c2e356742ee7d08481a8dcd071",
+        "current_sha256": "0de18178ebf1857b11fc1e462d73634f76ac5df8e3b9472f521c88866a8e984d"
+      },
+      {
+        "path": "packages/tui/src/routes/session/index.tsx",
+        "recorded_sha256": "cdc759a0c6882e5f0f35c871d64e902cf15327053979707a6b307cd99212ba61",
+        "current_sha256": "8635db8e48dafd3d987e44b18033a123015ebc6e07bdc7b916b7745bfa328fe2"
+      },
+      {
+        "path": "packages/tui/src/feature-plugins/sidebar/footer.tsx",
+        "recorded_sha256": "cf4142f39be17a042cc47b2ba181eb08e5591e8ca7d1a897fe4b57b53fdf97db",
+        "current_sha256": "d65af9ae271552fff433f0cddaa03c23fbba9ec9bf2012d16b0bdd2be1986eb3"
+      },
+      {
+        "path": "packages/tui/src/feature-plugins/system/stats.tsx",
+        "recorded_sha256": "4941ecbd8ecc7548b29a4b3bb0efac9bf577f9d239a813460e329b600c06e890",
+        "current_sha256": "539a7cee18ce6135377a01a0ecf6f1a3076ed92b95c6dd520500286b019b36ae"
+      },
+      {
+        "path": "packages/tui/src/mini/footer.prompt.tsx",
+        "recorded_sha256": "433985404f3664ad839a7fe9c888fc098bcbdc8972dfad130a79c8fab012d601",
+        "current_sha256": "702e7af12bcd410f818a63c85781a7fc3cc24177088da2a7775fcd3d59d3396e"
+      },
+      {
+        "path": "packages/tui/src/mini/footer.permission.tsx",
+        "recorded_sha256": "48a2a7687a8e0c150923adb1e2963a03007efdce6384af0247927142228d1d3b",
+        "current_sha256": "d48e54aa0e96f897f5fde092d496d8aa461fbca58cf16446eaccc2a8b95b82e9"
+      },
+      {
+        "path": "packages/tui/src/logo.ts",
+        "recorded_sha256": "169153a2604ba5f4873f0b569b5f89f5941da874cc709e0b386830efdeddcb2d",
+        "current_sha256": "a6cd9335d30a76affdb53985ec85da5b45a88abc8c1a5a042a08d9f487c02121"
+      },
+      {
+        "path": "packages/tui/src/context/larpcode.tsx",
+        "recorded_sha256": "c024259cee9f79e10432b11f8ebfad41d64115a16944d3ce61f3bfaf19d4ce32",
+        "current_sha256": "ae337322dfe37483ad51e719280d649da21b458807fdb049f3038e170d7e43c3"
+      },
+      {
+        "path": "bun.lock",
+        "recorded_sha256": "3add077026a16214483cc63e6f012a55e512999f6a1241a8e8bc304de7312fe4",
+        "current_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2"
+      },
+      {
+        "path": "packages/cli/script/build.ts",
+        "recorded_sha256": "2c5cfc4ef7148aba7e4ad0153f8f66688e515a807abb9d64b7c35d78e1b2fdf7",
+        "current_sha256": "e9507d113ef9aa8ff59dd0436717abe8ebd0f786a281051d306d497d8eca4a71"
+      },
+      {
+        "path": "packages/cli/script/v5-web-assets.ts",
+        "recorded_sha256": "3bba44757f55efc0414d07339a198d0ac8e06af578e3ee928412bdc9eeebc335",
+        "current_sha256": "0fd36b0f27d29c459ef50d25598fcef828d9d3e3b16b970a3c6ec452f08939cd"
+      },
+      {
+        "path": "packages/core/src/cathorizon-studio-state.ts",
+        "recorded_sha256": "5422de3512ffc2bac5d90409d9ae197cad0189efa6227a72a994a335d28ef75c",
+        "current_sha256": "52830889645621c329af0d06c30399ffa736b0717584415b1c90b3514a8d4b97"
+      },
+      {
+        "path": "packages/server/src/handlers/cathorizon-studio.ts",
+        "recorded_sha256": "c5cc3588b5e2a679bd522f60d3d8c0d004989ecafb8eec50d053691baeaa6223",
+        "current_sha256": "bf6088480b9cb1e5ff73f233d7331e35ad0e88e6cf82443909e677789bd2beca"
+      }
+    ],
+    "manual_adaptations_outside_origin_list": [
+      "packages/cli/script/app-assets.ts",
+      "packages/cli/script/build.ts",
+      "packages/cli/script/v5-web-assets.ts",
+      "packages/core/src/cathorizon-backup.ts",
+      "packages/core/src/cathorizon-diagnostics.ts",
+      "packages/core/src/cathorizon-gateway-context.ts",
+      "packages/core/src/cathorizon-gateway-request.ts",
+      "packages/core/src/cathorizon-handoff.ts",
+      "packages/core/src/cathorizon-infinite.ts",
+      "packages/core/src/cathorizon-jb-enhancements.ts",
+      "packages/core/src/cathorizon-provider-credentials.ts",
+      "packages/core/src/cathorizon-scanner.ts",
+      "packages/core/src/cathorizon-studio-catalog.ts",
+      "packages/core/src/cathorizon-studio-media.ts",
+      "packages/core/src/cathorizon-studio-state.ts",
+      "packages/core/src/cathorizon-updater.ts",
+      "packages/core/src/cathorizon-usage-analytics.ts",
+      "packages/core/src/gambiarra-jb-catalog.ts",
+      "packages/core/src/larpcode-bootstrap.ts",
+      "packages/core/src/tool/plugin/autojb.ts",
+      "packages/server/package.json",
+      "packages/server/src/cathorizon-claude-status.ts",
+      "packages/server/src/handlers/cathorizon-extensions-api.ts",
+      "packages/server/src/handlers/cathorizon-studio.ts",
+      "packages/server/src/handlers/cathorizon-system.ts",
+      "packages/util/src/cathorizon-config.ts"
+    ],
+    "behavioral_coverage_percentage_claimed": false
+  },
+  "static_routes_and_build": {
+    "kind": "static source inspection, not executed route or compiled-worker proof",
+    "marketplace_declared_routes": 40,
+    "discord_login_routes": [],
+    "public_jb_routes_preserved": true,
+    "build_contains_current_integration_manifest": true,
+    "build_contains_transformed_jsx_loader": true,
+    "build_contains_photon_define": true,
+    "browser_namespace_export": {
+      "consumer_imports_module_namespace": true,
+      "consumer_imports_named_namespace": false,
+      "runtime_exports_namespace": false,
+      "runtime_exports_make": true
+    },
+    "native_smoke_version_contract": {
+      "expected_engine_option": true,
+      "route_check_still_hardcodes_v5": true,
+      "lead_owns_file": true
+    },
+    "documentation_asset_inspection": {
+      "method": "TypeScript AST: only contents in returned onLoad results and their assignments, followed by exported css/javascript payloads",
+      "stub_marker_present_in_source": true,
+      "contains_emitted_stub": false,
+      "outputs": [
+        {
+          "line": 69,
+          "origin": "returned_contents_property",
+          "static_values": 0,
+          "stub_exports": []
+        },
+        {
+          "line": 125,
+          "origin": "returned_contents_property",
+          "static_values": 0,
+          "stub_exports": []
+        },
+        {
+          "line": 145,
+          "origin": "returned_contents_property",
+          "static_values": 0,
+          "stub_exports": []
+        },
+        {
+          "line": 157,
+          "origin": "returned_contents_property",
+          "static_values": 1,
+          "stub_exports": []
+        },
+        {
+          "line": 174,
+          "origin": "returned_contents_property",
+          "static_values": 1,
+          "stub_exports": []
+        },
+        {
+          "line": 199,
+          "origin": "returned_contents_property",
+          "static_values": 0,
+          "stub_exports": []
+        }
+      ],
+      "integrity_guards": {
+        "minimum_asset_size_and_stub_rejection_same_onload_guard": true,
+        "record_documentation_basename": true,
+        "require_both_complete_documentation_assets": true
+      },
+      "unresolved_contents_lines": [
+        69,
+        125,
+        145,
+        199
+      ],
+      "parse_errors": [],
+      "limitation": "Dynamic generated contents are reported unresolved; static source inspection does not prove final bundler output"
+    },
+    "documentation_ast_fixtures": [
+      {
+        "id": "DOC01",
+        "passed": true
+      },
+      {
+        "id": "DOC02",
+        "passed": true
+      },
+      {
+        "id": "DOC03",
+        "passed": true
+      },
+      {
+        "id": "DOC04",
+        "passed": true
+      },
+      {
+        "id": "DOC05",
+        "passed": true
+      },
+      {
+        "id": "DOC06",
+        "passed": true
+      },
+      {
+        "id": "DOC07_GUARDS",
+        "passed": true
+      }
+    ]
+  },
+  "current_provenance_verified": false,
+  "release_acceptance_claimed": false,
+  "baseline_evidence": {
+    "path": "analysis\\release-0.3.0-source-tests-final.json",
+    "sha256": "442b03e0afbd332ce64345bb4d2b9c87f057cd2bdf263660984225f17a238dc6",
+    "unchanged_passed_suites": [
+      {
+        "test_file": "source/packages/core/test/cathorizon-current-auth.test.ts",
+        "contracts": [
+          "AUTH01",
+          "AUTH02",
+          "AUTH03",
+          "AUTH04"
+        ],
+        "loaded_source_hashes_verified": 0,
+        "executed_again": false
+      },
+      {
+        "test_file": "source/packages/core/test/cathorizon-current-autonomy.test.ts",
+        "contracts": [
+          "AUTO01",
+          "AUTO02",
+          "AUTO03",
+          "AUTO04",
+          "AUTO05"
+        ],
+        "loaded_source_hashes_verified": 0,
+        "executed_again": false
+      },
+      {
+        "test_file": "source/packages/core/test/cathorizon-current-enhancer.test.ts",
+        "contracts": [
+          "ENH01",
+          "ENH02",
+          "ENH03",
+          "ENH04",
+          "ENH05",
+          "ENH06"
+        ],
+        "loaded_source_hashes_verified": 0,
+        "executed_again": false
+      },
+      {
+        "test_file": "source/packages/core/test/cathorizon-current-pc.test.ts",
+        "contracts": [
+          "PC01",
+          "PC02",
+          "PC03",
+          "PC04",
+          "PC05",
+          "PC06"
+        ],
+        "loaded_source_hashes_verified": 0,
+        "executed_again": false
+      },
+      {
+        "test_file": "source/packages/core/test/cathorizon-current-session.test.ts",
+        "contracts": [
+          "PREP01",
+          "PREP02",
+          "PREP03",
+          "PREP04"
+        ],
+        "loaded_source_hashes_verified": 0,
+        "executed_again": false
+      },
+      {
+        "test_file": "source/packages/core/test/cathorizon-current-webmodels.test.ts",
+        "contracts": [
+          "WEB01",
+          "WEB02",
+          "WEB03",
+          "WEB04",
+          "WEB05"
+        ],
+        "loaded_source_hashes_verified": 0,
+        "executed_again": false
+      }
+    ],
+    "not_reused": [],
+    "scope": "Historical passes with identical audited source/test bytes; not new executions"
+  },
+  "source_integrity": {
+    "unique_loaded_modules": 0,
+    "changes": []
+  },
+  "importer_guard_contracts": null,
+  "independent_photon_evidence": {
+    "path": "analysis/release-0.3.0-photon-contract.json",
+    "sha256": "a71ab32941d8b354af0471d4005006bfd39c33150ef0bee59e7b077a10159321",
+    "scope": "Dedicated compiled Photon contract; product worker, two requests, no main-thread fallback",
+    "runtime": {
+      "success": true,
+      "bun": "1.4.4",
+      "workerThreadId": 1,
+      "requests": 2,
+      "replies": 2,
+      "readyHandshakeVerified": true,
+      "productAdapterVerified": true,
+      "fallbackUsed": false,
+      "workerURL": "file:///B:/%7EBUN/root/packages/cli/src/photon-worker.js",
+      "width": 4,
+      "height": 2,
+      "inputSha256": "72244af45b69a7625175444f0036d15dbc0dc5ff639bf80f04a9b23607f26a77",
+      "outputSha256": "4b0b5a6560338ec29849a8a7f6b27bd8b345780fe2206bd641ee1d4a6d9f944b",
+      "applicationEntrypointLoaded": false,
+      "remoteModelCalls": 0
+    },
+    "fixture_adaptation": "Exact product image error classes retained without unrelated application service imports",
+    "current_input_mismatches": [],
+    "product_binary_validated": false,
+    "executed_by_this_runner": false
+  },
+  "static_coverage_audit": {
+    "exit_code": 0,
+    "command_argv": [
+      "${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+      "run",
+      "--no-env-file",
+      "--no-install",
+      "${PROJECT_ROOT}\\tools\\test_current_integration_catalog.ts",
+      "${USER_HOME}\\Desktop\\Nova pasta (6)\\gambiarra source\\source",
+      "${PROJECT_ROOT}\\source",
+      "${USER_HOME}\\Desktop\\Nova pasta (6)\\gambiarra source\\reconstruction\\source",
+      "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-current-s1q1n5p0\\static-catalog\\model-ids.json"
+    ],
+    "report": "analysis\\release-0.3.0-source-tests-final-v2-coverage.json",
+    "report_sha256": "d0df93c1aba5d41be59a69650051b91cd6906edff095eaf95e25d325c7adfaa5",
+    "error_tail": null
+  },
+  "harness_sha256": {
+    "test_current_integration.preload.ts": "6b8a78a85d2864f59b69d57e0ab23e19172f013e91224e4acac7c74b42893a32",
+    "test_current_integration.py": "ef3a135295c28fb3d3feb14448f12c4e247b75f66063fc0b34c0c1abf8241b49",
+    "test_current_integration_catalog.ts": "30b5b15c62e084fb0cb73bbefd5853285d7917bf8ec4a60ca4f84ad1481e2735",
+    "test_current_integration_coverage.py": "99e1b1567d44655f25371a3d6341e6205e03ce28b6b6c3617d8577e9775e9218",
+    "test_current_integration_docs.ts": "b363c1aaa23d68d754988d4621e8799ea023316b6d828826c37893cc7b33f93a",
+    "test_current_integration_guards.py": "e5fa9f25618a4994e6cef2f0a9879271dcf0770e37a85a1b151f9a726f3b9683",
+    "test_current_integration_pet.ts": "1a3d58a969f578c09b088bf34059bff2353fb0cbd3186aaf45e2d3bdc51f60f5",
+    "test_current_integration_support.ts": "a6bbad43b48188884666d94916f8906f63a3ed5276ffaba774b2d4c6c4a32512",
+    "test_current_integration_ui.py": "3a8781db7e0d3c2055cc3f9a8532e8ddbb6a964c11b54e3b33c2c61325fe6608"
+  },
+  "scope": {
+    "models_called": false,
+    "product_binary_executed": false,
+    "build_started": false,
+    "browser_or_youtube_opened": false,
+    "personal_config_used": false,
+    "fixtures_are_inference": false,
+    "runtime_parity_verified": false,
+    "all_features_behaviorally_tested": false
+  },
+  "limitations": [
+    "Source contracts with HTTP and synthetic-session fixtures; no remote inference or UI proof.",
+    "No compiled artifact is validated by this report.",
+    "JavaScript interception does not instrument Bun.fetch/Bun.dns or enforce an OS sandbox.",
+    "Deferred and manually changed inputs still require independent owner review and final provenance synchronization.",
+    "Native smoke host-version assertion and plugin-browser namespace export are reported as static findings; this harness does not edit either implementation."
+  ]
+}

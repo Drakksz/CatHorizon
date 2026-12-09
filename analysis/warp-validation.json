@@ -1,6 +1,6 @@
 {
     "schema_version":  2,
-    "observed_at":  "2026-12-08T09:18:31.5647757Z",
+    "observed_at":  "2026-12-09T00:36:58.8681599Z",
     "status":  "offline_validation_passed",
     "source":  {
                    "unchanged_during_run":  true,
@@ -62,7 +62,7 @@
                                  ]
                },
     "summary":  {
-                    "elapsed_ms":  1423,
+                    "elapsed_ms":  2050,
                     "failed":  0,
                     "passed":  61
                 },

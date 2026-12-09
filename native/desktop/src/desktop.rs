@@ -583,6 +583,12 @@ fn handle(
             crate::platform::open(std::ffi::OsStr::new(url.as_str()))?;
             Ok(json!({"ok":true}))
         }
+        Method::OpenDirectory => {
+            let argument: ipc::PathArgument = serde_json::from_value(request.params)?;
+            let path = crate::paths::local_existing_directory(&argument.path)?;
+            crate::platform::open_path(&path)?;
+            Ok(json!({"ok":true}))
+        }
         Method::OpenPath | Method::RevealPath => {
             let argument: ipc::PathArgument = serde_json::from_value(request.params)?;
             let path = crate::paths::local_existing_path(&argument.path)?;

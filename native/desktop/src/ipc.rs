@@ -30,6 +30,8 @@ pub enum Method {
     SaveFile,
     #[serde(rename = "openPath")]
     OpenPath,
+    #[serde(rename = "openDirectory")]
+    OpenDirectory,
     #[serde(rename = "revealPath")]
     RevealPath,
     #[serde(rename = "openExternal")]

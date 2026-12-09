@@ -21,6 +21,7 @@ import { StepFailedError } from "../error.js"
 import { SessionEvent } from "../event.js"
 import { SessionMessage } from "../message.js"
 import { SessionModelRequest } from "../model-request.js"
+import { GambiarraVisionBridge } from "../gambiarra-vision-bridge.js"
 import { SessionSchema } from "../schema.js"
 import { toSessionError } from "../to-session-error.js"
 import { SessionUsage } from "../usage.js"
@@ -193,7 +194,24 @@ export const make = Effect.gen(function* () {
     const providerStream = runProviderStream(input.prepared.request).pipe(
       Effect.catch((error) => {
         if (!publisher.record().outputStarted && isTextOnlyContentError(error)) {
-          return runProviderStream(SessionModelRequest.sanitizeRequestForStrictTextProvider(input.prepared.request))
+          return Effect.gen(function* () {
+            const bridgedMessages = SessionModelRequest.hasMedia(input.prepared.request.messages)
+              ? yield* Effect.promise(() =>
+                  GambiarraVisionBridge.resolveUnsupportedImagesWithVision(
+                    input.prepared.request.messages,
+                    input.model.capabilities,
+                    input.model.model.provider,
+                    true,
+                  ).catch(() => input.prepared.request.messages),
+                )
+              : input.prepared.request.messages
+            return yield* runProviderStream(
+              SessionModelRequest.sanitizeRequestForStrictTextProvider({
+                ...input.prepared.request,
+                messages: bridgedMessages,
+              }),
+            )
+          })
         }
         return Effect.fail(error)
       }),

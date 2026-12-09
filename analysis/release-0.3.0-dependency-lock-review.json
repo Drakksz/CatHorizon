@@ -1,0 +1,37 @@
+{
+  "scope": "Read-only lock and plugin manifest comparison; no package install or lock modification.",
+  "current_lock_sha256": "3add077026a16214483cc63e6f012a55e512999f6a1241a8e8bc304de7312fe4",
+  "reference_lock_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+  "plugin_manifest_sha256": "a790a3e95e3608aeec7e49d73daaf0b2576572de8801f05406ccf2f5f1e8087e",
+  "plugin_manifest_matches_sealed_reference": true,
+  "recommended_precise_lock_diff": [
+    "--- CatHorizon/source/bun.lock\n",
+    "+++ 5.0.1-recovered.2/source/bun.lock\n",
+    "@@ -478,5 +478,5 @@\n",
+    "       \"version\": \"2.3.0\",",
+    "       \"dependencies\": {",
+    "-        \"@ai-sdk/provider\": \"3.0.8\",",
+    "+        \"@ai-sdk/provider\": \"3.0.19\",",
+    "         \"@opencode/ai\": \"workspace:*\",",
+    "         \"@opencode/client\": \"workspace:*\",",
+    "@@ -4612,6 +4612,4 @@\n",
+    "     \"@opencode/gui-plugins/vite\": [\"vite@7.3.7\", \"\", { \"dependencies\": { \"esbuild\": \"^0.27.0 || ^0.28.0\", \"fdir\": \"^6.5.0\", \"picomatch\": \"^4.0.3\", \"postcss\": \"^8.5.6\", \"rollup\": \"^4.43.0\", \"tinyglobby\": \"^0.2.15\" }, \"optionalDependencies\": { \"fsevents\": \"~2.3.3\" }, \"peerDependencies\": { \"@types/node\": \"^20.19.0 || >=22.12.0\", \"jiti\": \">=1.21.0\", \"less\": \"^4.0.0\", \"lightningcss\": \"^1.21.0\", \"sass\": \"^1.70.0\", \"sass-embedded\": \"^1.70.0\", \"stylus\": \">=0.54.8\", \"sugarss\": \"^5.0.0\", \"terser\": \"^5.16.0\", \"tsx\": \"^4.8.1\", \"yaml\": \"^2.4.2\" }, \"optionalPeers\": [\"@types/node\", \"jiti\", \"less\", \"lightningcss\", \"sass\", \"sass-embedded\", \"stylus\", \"sugarss\", \"terser\", \"tsx\", \"yaml\"], \"bin\": { \"vite\": \"bin/vite.js\" } }, \"sha512-AHEzTORMbi7/7aXp7w7KZ5+DCUdSeLsJz0grY8xHpc9DHdYb0vQu6DqJfm2tOw3gDExNgPgnJTXxM6syYFHaCA==\"],",
+    " ",
+    "-    \"@opencode/plugin/@ai-sdk/provider\": [\"@ai-sdk/provider@3.0.8\", \"\", { \"dependencies\": { \"json-schema\": \"^0.4.0\" } }, \"sha512-oGMAgGoQdBXbZqNG0Ze56CHjDZ1IDYOwGYxYjO5KLSlz5HiNQ9udIXsPZ61VWaHGZ5XW/jyjmr6t2xz2jGVwbQ==\"],",
+    "-",
+    "     \"@opencode/plugin/vite\": [\"vite@7.3.7\", \"\", { \"dependencies\": { \"esbuild\": \"^0.27.0 || ^0.28.0\", \"fdir\": \"^6.5.0\", \"picomatch\": \"^4.0.3\", \"postcss\": \"^8.5.6\", \"rollup\": \"^4.43.0\", \"tinyglobby\": \"^0.2.15\" }, \"optionalDependencies\": { \"fsevents\": \"~2.3.3\" }, \"peerDependencies\": { \"@types/node\": \"^20.19.0 || >=22.12.0\", \"jiti\": \">=1.21.0\", \"less\": \"^4.0.0\", \"lightningcss\": \"^1.21.0\", \"sass\": \"^1.70.0\", \"sass-embedded\": \"^1.70.0\", \"stylus\": \">=0.54.8\", \"sugarss\": \"^5.0.0\", \"terser\": \"^5.16.0\", \"tsx\": \"^4.8.1\", \"yaml\": \"^2.4.2\" }, \"optionalPeers\": [\"@types/node\", \"jiti\", \"less\", \"lightningcss\", \"sass\", \"sass-embedded\", \"stylus\", \"sugarss\", \"terser\", \"tsx\", \"yaml\"], \"bin\": { \"vite\": \"bin/vite.js\" } }, \"sha512-AHEzTORMbi7/7aXp7w7KZ5+DCUdSeLsJz0grY8xHpc9DHdYb0vQu6DqJfm2tOw3gDExNgPgnJTXxM6syYFHaCA==\"],",
+    " "
+  ],
+  "two_hunk_candidate_matches_reference_bytes": false,
+  "two_hunks_match_reference_after_eol_normalization": true,
+  "line_endings": {
+    "current_crlf": 5496,
+    "reference_crlf": 5489,
+    "current_lf_total": 5506,
+    "reference_lf_total": 5504,
+    "preserve_current_line_endings_when_porting": true
+  },
+  "current_node_modules_not_validated": true,
+  "lock_written": false,
+  "packages_installed": false
+}

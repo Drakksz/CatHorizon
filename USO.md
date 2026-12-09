@@ -1,4 +1,55 @@
-# Usar CatHorizon 0.2.0
+# Usar CatHorizon 0.3.0
+
+A versão `0.3.0` integra a recuperação `5.0.1-recovered.2`, incluindo
+jailbreaks/Auto JB, Auto Melhoria de Prompt e ações locais, sem exigir login
+Discord. O pacote contém motor, host e fontes vinculados por manifesto. Consulte
+`release.json`, `SHA256SUMS` e `integrity-verification.json` junto ao setup para
+conferir a identidade e o resultado da embalagem. A distribuição é uma
+pré-release; instalação/reinstalação `0.3.0` não foram executadas pela equipe.
+A instalação `0.2.0` e o perfil atual são preservados. Os recursos mantêm as permissões existentes, e sua
+presença no inventário não comprova todos os fluxos de execução.
+
+O pet permite cachorro/gato como widget dentro da janela do aplicativo. Sua
+exibição respeita a opção OFF salva; a marca própria continua sendo o gato
+CatHorizon. O Studio passou em 35 checks no frontend servido pelo motor
+compilado, incluindo cachorro, gato, dupla, movimento e persistência após
+recarga. Em **Studio > Aparência**, os controles de pet
+permitem ativar, selecionar os animais e desligar. OFF persistiu após recarga
+nos checks; a captura de OFF mostra o Studio e não comprova visualmente o
+composer sem pet. A captura aprovada `CatHorizon-0.3.0.png` mostra o cachorro.
+
+No host Rust, as ferramentas de browser abrem uma janela externa dedicada de
+Edge/Chrome, com perfil temporário, em vez do `ReviewPane` do desktop Electron.
+A sessão continua controlando a permissão `browser`; uploads e prévias de
+arquivos mantêm também as permissões de leitura e diretório externo. O
+smoke dedicado passou em 11 checks com Edge real e fixture loopback, sem
+validar o browser no executável integrado. Preview, Lighthouse e downloads
+estão indisponíveis nesse adapter. Nenhum desses fluxos exige login Discord.
+
+O inventário estático preserva os 8.787 IDs de modelo da referência entre
+8.790 do CatHorizon e os três JBs embutidos. Isso não comprova disponibilidade
+ou inferência remota em cada modelo; o catálogo remoto do Marketplace é dinâmico.
+
+O pacote usa `dist/release-0.3.0`, com hashes em `release.json` e `SHA256SUMS`.
+O Source ZIP `119621e6…` identifica somente a tentativa anterior preservada;
+não o use como hash da embalagem atual.
+O smoke inicial do setup falhou em `document_title_cathorizon`, uma asserção
+legada que rejeitou o título observado `CatHorizon 0.3.0`. Após a correção do
+harness, a rodada GUI candidata 2 passou em 13/13 com o mesmo setup, sem
+instalação nem alteração do produto. A prova está em
+`analysis/release-0.3.0-installer-ui-candidate-2/report.json`. A coordenação
+não executará `install_real_test.py` nesta etapa, pois altera HKCU, PATH e
+atalhos reais. O destino Desktop da entrega é
+`%USERPROFILE%\Desktop\CatHorizon030`; `CatHorizon020` permanece preservado.
+Evidências e limites: `analysis/version-0.3.0-validation.md`.
+
+No composer, os 21 checks do candidato 2 exercitaram controles e persistência.
+`Ctrl+Shift+E` aplicou uma resposta HTTP de fixture ao rascunho; não houve
+inferência remota. A ação YouTube chamou somente o mock `openExternal`, sem
+abrir o navegador do sistema nem reproduzir vídeo. Autonomia e continuidade
+automática respeitam as permissões e não comprovam controle de qualquer app.
+
+## Recursos e provas herdados da 0.2.0
 
 A entrega `0.2.0` acrescenta o **CatHorizon Studio** (aparência, 53 wallpapers
 ASCII animados, wallpaper imagem/GIF, borda prismática, mascote gato, heatmap de
@@ -19,7 +70,8 @@ permanece em `analysis/version-0.1.2-validation.md` e
 
 ## Instalar
 
-Abra `CatHorizon-Setup.exe` em `dist/release-0.2.0`. O destino padrão é
+Para avaliar a pré-release, abra `CatHorizon-Setup.exe` em
+`dist/release-0.3.0`. O destino padrão é
 `%LOCALAPPDATA%\Programs\CatHorizon`; o botão **Alterar** permite outro destino.
 
 O wizard conserva as três opções do original:
@@ -42,7 +94,7 @@ watchers que mantêm somente a pasta aberta podem continuar em execução. O
 instalador preserva as entradas substituídas em uma pasta `.cathorizon-backup-*`
 ao lado da instalação e tenta restaurá-las se a publicação dos arquivos falhar.
 Preferências em `%LOCALAPPDATA%\CatHorizon` são preservadas.
-Na revisão final, instalação e reinstalação concluíram em 100%, conferindo
+Na revisão histórica `0.1.3`, instalação e reinstalação concluíram em 100%, conferindo
 38 arquivos em cada execução. Os atalhos gráficos sem console, a CLI interativa
 e os bytes das preferências Auto JB foram preservados conforme
 `analysis/release-0.1.3-installation.json`.
@@ -195,9 +247,9 @@ No histórico, `agentrouter/gpt-6.2-sol` e `agentrouter/deepseek-v4.1-flash` rec
 Os resultados dependem da conta e do modelo; o aplicativo preserva os ambientes
 existentes. Troque a chave no editor para escolher a conta desejada.
 
-Esses resultados históricos ficam em `analysis/version-0.1.2-validation.md`;
-os da revisão atual, em `analysis/version-0.1.3-validation.md`. Saúde e catálogo
-do proxy, sozinhos, não comprovam geração de texto.
+Os resultados históricos ficam em `analysis/version-0.1.2-validation.md` e
+`analysis/version-0.1.3-validation.md`. A rodada `0.3.0` não executou inferência
+remota. Saúde e catálogo do proxy, sozinhos, não comprovam geração de texto.
 
 No modo DEFAULT de esforço, o limite de saída recebido do modelo é preservado.
 As escolhas explícitas mantêm seus próprios orçamentos e opções de reasoning.
@@ -274,9 +326,14 @@ desconhecido recebe HTTP 404, também em streaming, antes de abrir SSE.
 Configure clientes compatíveis para usar `GET /v1/models` e
 `POST /v1/chat/completions`, com `Authorization: Bearer` e a chave própria.
 Chat Completions oferece respostas JSON, streaming SSE e chamadas de
-ferramentas. `/health` é público. A entrada `/v1/responses` retorna 404 e não
-deve ser escolhida para esse servidor; os protocolos nativos dos provedores
-usados por ele continuam preservados, assim como seus hooks HTTP canônicos.
+ferramentas. `/health` é público. A candidata `0.3.0` também oferece
+`POST /v1/messages` e `POST /v1/responses`, exercitados por 54 contratos
+adicionais de JSON/SSE, ferramentas, autenticação e exclusões com fixture
+local, preservando catálogo separado e failover opt-in. As 56 verificações-base
+têm seu próprio escopo. Isso não demonstra
+inferência remota; os protocolos nativos dos provedores e hooks HTTP canônicos
+continuam preservados. A resposta 404 para Responses é um limite histórico
+das versões anteriores.
 
 Salve a escolha nos controles do próprio servidor e copie sua chave para o
 cliente compatível. A validação instalada da `0.1.3` confirmou OVH HTTP 200
@@ -353,9 +410,14 @@ registram as origens e os hashes.
 `integrity-verification.json` registra a conferência dos inventários e dos
 bytes do payload embutidos no setup. Hashes verificam consistência dos
 arquivos; esta entrega não possui assinatura Authenticode própria.
-A captura da release `v0.2.0` se chama `CatHorizon-0.2.0.png`.
-O destino de entrega na Área de Trabalho é
-`%USERPROFILE%\Desktop\CatHorizon-0.2.0`.
+A captura histórica `v0.2.0` conserva o nome `CatHorizon-0.2.0.png`.
+A nova captura real aprovada está em `analysis/CatHorizon-0.3.0.png` e
+`dist/release-0.3.0/CatHorizon-0.3.0.png`, SHA-256
+`450212389a4bd381ab712680ba221a5d63be98e4bac069b39cd08afd34b035fc`.
+Ela provém do frontend compilado em QA, sem demonstrar instalação `0.3.0`.
+A entrega prevista na Área de Trabalho é `%USERPROFILE%\Desktop\CatHorizon030`;
+a cópia `CatHorizon020` permanece preservada. A leitura do GitHub relatada pela
+coordenação confirmou latest `v0.2.0`, sem release `v0.3.0` acessível.
 
 As instruções de recompilação estão em `README.md`. A licença da base
 pública, `notices/OpenNexus-LICENSE` (MIT) e os avisos de terceiros foram

@@ -1,4 +1,4 @@
-# CatHorizon 0.2.0
+# CatHorizon 0.3.0
 
 <p align="center"><img src="assets/cathorizon-cat.png" width="220" alt="Gato CatHorizon com óculos pixelados" /></p>
 
@@ -6,19 +6,86 @@ Aplicativo de programação com IA para Windows x64, com CLI, Auto JB, Auto WARP
 sessões, agentes, CatHorizon Studio, scanner estático offline, extensões, imagem
 e transcrição local Whisper.
 
-**[Baixar instalador](https://github.com/Drakksz/CatHorizon/releases/latest/download/CatHorizon-Setup.exe)**
+**[Pré-release 0.3.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.3.0)**
+· **[Instalador estável](https://github.com/Drakksz/CatHorizon/releases/latest/download/CatHorizon-Setup.exe)**
 · **[Todas as releases](https://github.com/Drakksz/CatHorizon/releases)**
 
-Reconstrução de GambiarraInfinite 5.0.0 a partir da base pública, dos textos
-armazenados no motor e de recursos recuperados, expandida na `0.2.0` com
-melhorias seguras inspiradas no OpenNexus (licença MIT, ver `notices/OpenNexus-LICENSE`).
+Integração da recuperação `5.0.1-recovered.2` sobre o CatHorizon
+`0.2.0`, preservando suas adaptações e os recursos inspirados no OpenNexus
+(licença MIT, ver `notices/OpenNexus-LICENSE`). O escopo abrange todas as
+melhorias recuperadas, jailbreaks/Auto JB, Auto Melhoria de Prompt e autonomia
+do PC, excluindo a exigência de login Discord. O inventário inicial registra
+1.517 módulos, 22 recursos textuais e dois inputs de dependências. Copiar ou
+inventariar um módulo não comprova todos os seus caminhos de execução.
 Os hosts Windows são implementações independentes. A equivalência integral de
 comportamento com o V5 original ainda não foi demonstrada.
+
+O pet oferece cachorro/gato e dupla dentro da janela do aplicativo, preservando
+a marca CatHorizon de gato. O Studio passou em 35 checks no frontend servido
+pelo motor compilado, incluindo movimento, persistência e OFF após recarga,
+com 15 capturas. A revisão visual tem limites próprios: a captura de OFF mostra
+o Studio, sem demonstrar visualmente a ausência do pet no composer. Não há pet
+independente na área de trabalho.
+
+No host Rust, o browser usa uma janela externa dedicada de Edge/Chrome, com
+perfil temporário e transporte CDP próprio. Esse caminho não usa `ReviewPane`.
+O smoke dedicado passou em 11 checks com Edge real e fixture loopback, sem
+validar o adapter no executável integrado. Preview, Lighthouse e downloads
+estão indisponíveis nesse caminho. Conexão e ferramentas conservam as
+permissões da sessão e de leitura de arquivos.
+
+Estado da `0.3.0`: motor e host compilados, com payload, setup e fontes vinculados
+por manifesto. A embalagem inclui esta documentação e a correção do harness;
+os hashes finais ficam em `release.json` e `SHA256SUMS`, junto ao setup.
+O Source ZIP `119621e6…` pertence à tentativa anterior preservada, não à
+identidade da embalagem atual. O smoke inicial do setup falhou na
+asserção legada de título, embora a janela mostrasse `CatHorizon 0.3.0`;
+essa falha permanece registrada. Após corrigir o harness, a rodada GUI
+candidata 2 passou em 13/13 com o mesmo setup, sem instalar nem alterar o
+produto (`analysis/release-0.3.0-installer-ui-candidate-2/report.json`).
+Instalação/reinstalação `0.3.0` não foram executadas. A distribuição é uma
+pré-release para avaliação; a instalação `0.2.0` e seu perfil são preservados.
+O link estável continua seguindo `releases/latest`. A conferência da publicação
+fica em `publication-verification.json`, entregue separadamente com os artefatos;
+o build e a existência deste documento não comprovam upload.
+
+Identidades, resultados e limites estão em `ENTREGA.md` e
+`analysis/version-0.3.0-validation.md`. A captura real aprovada
+`analysis/CatHorizon-0.3.0.png` mostra o cachorro e a marca CatHorizon;
+é uma cópia de uma captura do frontend compilado, não de uma instalação nova.
+
+A comparação estática do auxiliar 1 encontrou todos os 8.787 IDs de modelo da
+referência, com três extras CatHorizon, os três perfis JB embutidos, 12 entradas
+de catálogo de imagem, 76 arquivos de plugins de provedores e cinco de web models.
+O resultado e as ressalvas estão em `analysis/release-0.3.0-core-integration.md`;
+não houve inferência upstream nem inventário remoto fechado do Marketplace.
+
+Na `0.3.0`, o arquivo de fontes exige `VERSION`, o resolver PTY e o snapshot
+de modelos com hashes explícitos. O manifesto pós-build
+`analysis/release-0.3.0-engine-inputs.json` vincula o hash/tamanho do motor ao
+payload e a 1.811 fontes/2.963 assets compilados. Atualizar somente a procedência
+dos fontes não aprova um motor anterior. O motor candidato passou em 24 checks
+isolados da API, 56 do gateway e 54 adicionais de Messages/Responses; as
+contagens têm escopos próprios e não comprovam inferência externa.
+
+Os relatórios QA `release-0.3.0-source-tests-final.json` e
+`release-0.3.0-source-tests-final-coverage.json` são incluídos com seu estado
+real. O primeiro registra `failed_or_incomplete`, com falhas nas rodadas
+HTTP e pet. O follow-up `release-0.3.0-source-tests-final-v2.json` passou
+3 contratos HTTP e 7 de pets, com cobertura estática em `-v2-coverage.json`;
+refere 30 passes anteriores sem reexecutá-los. O guard registrou `imports:{}`,
+portanto zero imports auditados nessa rodada; não são 40 testes novos.
+
+O composer passou em 21 checks no candidato 2. A melhoria de prompt usa
+resposta HTTP de fixture; o botão YouTube chama um mock de `openExternal`,
+sem abrir o navegador do sistema nem reproduzir vídeo. Não houve inferência
+remota nesta revisão, comprovação de disponibilidade universal de modelos ou
+varredura antivírus. `runtimeParityVerified` permanece `false`.
 
 Uso do instalador, pacote sem instalação, CatHorizon Studio e opções de rede: `USO.md`.
 Orientações para agentes e uso de skills: `AGENTS.md`.
 
-CatHorizon `0.2.0` preserva integralmente Auto JB, `/jb`, `autojb`, Marketplace
+O conjunto herdado do CatHorizon `0.2.0` inclui Auto JB, `/jb`, `autojb`, Marketplace
 público de Jailbreaks, marca própria de gato, Infinite restrito aos nove
 provedores originais, exclusões do gateway local (`127.0.0.1:4199/v1`), leitura
 somente leitura do `opencode.jsonc` e proteções de segurança da `0.1.3`,
@@ -61,7 +128,7 @@ acrescentando:
   título escura DWM, trim de memória ao minimizar e persistência de geometria da
   janela.
 
-A revisão `20261208-063904-492b34` passou em `16/16` verificações de conformidade
+A revisão histórica `0.2.0`, `20261208-063904-492b34`, passou em `16/16` verificações de conformidade
 `0.2.0` (`0` hits proibidos), `5/5` contratos da API, `56/56` do gateway,
 `56/56` do editor, `25+1` hooks Auto JB V5, `25/25` do CatHorizon Studio (HTTP +
 Playwright, `page_errors: []`, `console_errors: []`), `23/23` da GUI do gateway,
@@ -71,11 +138,16 @@ preservado) e `16/16` verificações no aplicativo instalado com `opencode.jsonc
 importado e preservado. Identificação dos binários em
 `analysis/release-0.2.0-build.json`; validação completa e limites (incluindo
 ausência de inferência remota e de varredura antivírus nesta rodada) em
-`analysis/version-0.2.0-validation.md`.
+`analysis/version-0.2.0-validation.md`. Essas provas não validam automaticamente
+a integração `0.3.0`.
 
 A release `v0.2.0` usa `dist/release-0.2.0`, com identificação e hashes em
 `release.json` e `SHA256SUMS`. O destino de entrega é
-`%USERPROFILE%\Desktop\CatHorizon-0.2.0`. Os resultados históricos publicados
+`%USERPROFILE%\Desktop\CatHorizon-0.2.0`. Essa entrega é histórica; a cópia existente
+em `%USERPROFILE%\Desktop\CatHorizon020` também permanece preservada. A nova saída
+local é `dist/release-0.3.0`; a entrega em `%USERPROFILE%\Desktop\CatHorizon030`
+continua pendente.
+Os resultados históricos publicados
 das versões `0.1.2` e `0.1.3` permanecem em `analysis/version-0.1.2-validation.md`
 e `analysis/version-0.1.3-validation.md`, com suas versões e hashes originais.
 
@@ -164,7 +236,11 @@ destinos que apontem ao próprio servidor. As conexões continuam no composer e
 no editor. As rotinas Infinite permanecem limitadas ao grupo original dos nove;
 aceitar um modelo de chat no servidor não lhe concede Infinite. A entrada é
 `/v1/chat/completions`, com JSON, SSE e ferramentas, além de `/v1/models`;
-ambos exigem Bearer próprio. `/health` é público; `/v1/responses` retorna 404.
+ambos exigem Bearer próprio. `/health` é público. Na candidata `0.3.0`,
+`POST /v1/messages` e `POST /v1/responses` também passaram em contratos
+JSON/SSE e ferramentas com upstream de fixture local. Autenticação própria,
+catálogo separado, exclusões e failover opt-in foram preservados; o 404 de
+Responses pertence às revisões anteriores.
 Na validação instalada da `0.1.3`, o aplicativo confirmou `ovhcloud/DeepSeek-V4.1-Flash-1017` pelo
 servidor próprio, com HTTP 200, texto não vazio, catálogo separado e acesso
 anônimo recusado por 401. Para usar a rota comprovada, selecione esse OVH no
@@ -234,7 +310,7 @@ Bun 1.4.4, Rust e MSVC disponíveis:
 
 ```powershell
 bun install --cwd source --frozen-lockfile --ignore-scripts
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.2.0 -BunPath C:\caminho\bun.exe -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.2.0
+powershell -NoProfile -File tools\build_release.ps1 -Version 0.3.0 -BunPath C:\caminho\bun.exe -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.3.0
 ```
 
 O runtime Bun, as bibliotecas nativas e o modelo Whisper continuam dependências
@@ -252,9 +328,20 @@ identificados; não são instalados ou conectados pelo build.
 o fluxo e preserva resultados anteriores para diagnóstico. Gerar esses
 arquivos não declara paridade funcional com o V5; consulte os relatórios de
 validação e suas limitações.
-A tag desta entrega é `v0.2.0`; a captura usa o nome
-`CatHorizon-0.2.0.png`. A versão deve coincidir entre CLI, API, interface,
+A tag planejada desta entrega é `v0.3.0`; a captura real selecionada tem o nome
+`CatHorizon-0.3.0.png`. A versão deve coincidir entre CLI, API, interface,
 desktop, setup e manifestos antes da publicação.
+
+Para uma nova integração, o coordenador deve encerrar as edições concorrentes
+antes do selo pré-build `tools/sync_030_provenance.py --apply --frozen`.
+O candidato atual já tem motor e manifesto pós-build congelados. A atualização
+de metadados de entrega pertence à coordenação, usa `--delivery-only` com
+`--compiled-inputs` e recusa mudanças nos inputs capturados. O sincronizador
+registra 1.517 origens de módulos e 22 de textos, conserva a referência `5.0.0`
+como histórico e usa `upstreamVersion=5.0.1` no estado atual. Ele não modifica
+os fontes recuperados nem o lockfile. O contrato de tipos do plugin e o lock
+devem estar reconciliados em `@ai-sdk/provider@3.0.19` antes do selo. Não execute
+o sincronizador histórico `sync_020_provenance.py` sobre essa integração.
 
 CLI e desktop usam o mesmo perfil em `%LOCALAPPDATA%\CatHorizon`. O comando
 `cathorizon` aponta ao launcher em `bin`, separado do executável gráfico.

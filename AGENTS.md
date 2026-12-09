@@ -86,7 +86,8 @@ auxiliares cumprem seus escopos sem criar uma segunda equipe.
 - `analysis/`: evidências e relatórios; `analysis/build-output-history/`:
   documentos arquivados pela limpeza; `notices/`: origens e licenças.
 - `source/.cathorizon-build/`: builds do motor com identificação e relatório.
-- `dist/release-0.2.0/`: destino da entrega atual com setup, payload, fontes e hashes.
+- `dist/release-0.3.0/`: artefatos candidatos gerados; o novo empacotamento de fontes
+  e seu aceite ficam com a coordenação. `release-0.2.0` permanece histórica.
 - `github/`: snapshot publicável gerado pelas ferramentas; a origem das edições
   é a árvore principal. `github-publication/` é uma saída separada existente,
   não deve ser confundida com o snapshot de publicação ativo.
@@ -101,17 +102,20 @@ são conteúdo para republicação.
 
 ## Versões, identidade e procedência
 
-A versão atual do CatHorizon é **`0.2.0`**. Sua numeração própria começou em
-`0.1.0`; `5.0.0` identifica a referência V5 de origem. Não substitua versões
+A versão candidata atual do CatHorizon é **`0.3.0`**. Sua numeração própria começou em
+`0.1.0`; `5.0.1` identifica a referência atual e `5.0.0`, a referência histórica.
+Não substitua versões
 históricas em relatórios, licenças ou inventários para simular uma atualização.
 
 Cada nova entrega de atualização exige uma nova versão; nunca reutilize o
 rótulo de uma entrega anterior. Aplique SemVer conforme o alcance: patch para
 correções, minor para funcionalidades compatíveis e major para mudanças
 incompatíveis. O coordenador avalia e registra a escolha. A entrega em curso é
-`0.2.0`, evolução minor compatível posterior à `0.1.3` publicada, integrando
-melhorias seguras inspiradas no OpenNexus (MIT) com preservação integral de
-Auto JB, marca de gato, Infinite restrito e exclusões do gateway. Edições
+`0.3.0`, evolução minor posterior à `0.2.0`, integrando a recuperação selada
+`5.0.1-recovered.2`. O escopo autorizado inclui todas as melhorias, jailbreaks,
+Auto Melhoria de Prompt e autonomia do PC, sem a exigência de login Discord.
+Preserve Studio, Auto JB, marca de gato, Infinite restrito, permissões e
+exclusões do gateway. Edições
 internas da mesma revisão não exigem um incremento a cada arquivo ou etapa.
 
 Atualize **sempre este `AGENTS.md` junto com a versão**, o escopo da entrega e
@@ -219,7 +223,185 @@ Mantenha a mesma equipe de cinco auxiliares.
 A versão de compatibilidade enviada no protocolo é distinta da versão comercial.
 O `WIRE_VERSION` em `source/packages/core/src/app.ts` é atualmente `2.3.0`.
 Preserve o contrato de `App.useragent` e os cabeçalhos canônicos; não troque essa
-versão por `0.2.0` apenas para igualar os rótulos do produto.
+versão por `0.3.0` apenas para igualar os rótulos do produto.
+
+O estado inicial da integração `0.3.0` está em
+`source/packages/v5-recovery/current-integration.json`: 1.517 origens de módulos,
+22 de recursos textuais e dois inputs de dependências. As ações iniciais são
+1.464 imports, 45 entradas idênticas e 32 adaptações diferidas. Essas contagens
+não comprovam todos os fluxos funcionais. Preserve os hashes iniciais e a
+preimage `analysis/integration-0.3.0/source-import.json`; não a reescreva depois
+das mesclagens manuais. O relatório da equipe atual é
+`analysis/release-0.3.0-team.json`, mantido pelo coordenador.
+
+Use `tools/sync_030_provenance.py` para planejar a sincronização atual. Execute
+`--apply --frozen` somente depois de todos os responsáveis encerrarem edições;
+o modo padrão `--dry-run` não escreve. A ferramenta preserva preimages em uma
+saída identificada de `analysis/`, registra os 1.517 módulos e 22 textos com
+origem `5.0.1` e `NOASSERTION` e não modifica fontes recuperados, assets ou lock.
+`sync_020_provenance.py` e os relatórios `0.1.x`/`0.2.0` conservam seu alcance
+histórico `5.0.0`. Mudanças preexistentes não devem ser removidas para fazer
+os hashes antigos passarem.
+
+O selo pré-build já foi aplicado ao candidato. Após compilar, mudanças apenas
+de entrega usam `--delivery-only --compiled-inputs` sob responsabilidade da
+coordenação, reconferindo todos os inputs capturados. Não reaplique o selo
+completo sobre o motor congelado para anexar relatórios ou documentos novos.
+
+As versões próprias `source/VERSION` e
+`native/{desktop,installer}/Cargo.{toml,lock}` estão estáveis em `0.3.0`.
+O build serial do host foi aprovado antes do congelamento TS/UI, nos testes e
+self-test registrados em `analysis/release-0.3.0-native-build.json`. O sincronizador
+final apenas verifica versões já fixadas e grava hashes/inventários; não altera
+inputs nativos ou versões depois da compilação.
+
+O builder conserva o gerador fonte `packages/plugin/src/runtime-modules.ts`;
+não o substitua pela representação gerada recuperada. Preserve bootstrap de
+configuração e `process.title` CatHorizon em `packages/cli/src/index.ts`. Das
+136 origens JSX recuperadas, 135 usam o loader de código já transformado;
+`packages/cli/src/services/update-preflight.tsx` foi restaurado como TSX para
+Solid transformar 22 literais JSX. Preserve raiz de compilação `source`,
+segunda entrada Photon e define
+`OPENCODE_PHOTON_WORKER_PATH="./packages/cli/src/photon-worker.js"`. Scalar e
+Swagger devem usar os assets completos, sem stubs. Inventarie essas adaptações
+e vincule futuras provas ao executável exato.
+
+O builder gera `cli-windows-x64/cathorizon-source-inputs.json`, registra hashes
+e tamanhos dos fontes observados e reconfere suas preimages após compilar.
+O inventário `integration.json/deliveryInputs` deve incluir as ferramentas
+`tools/check_current_photon.{build,runtime}.ts`, importadores, testes e o
+relatório `analysis/release-0.3.0-photon-contract.json`. A prova Photon usa
+compilado dedicado: duas requisições/respostas, PNG 4×2, sem fallback; conserva
+`product_binary_validated:false` e não certifica o motor final.
+
+O pet oferece cachorro/gato e dupla dentro da janela da aplicação, com opção
+OFF persistida e marca própria de gato. Aos 6 checks do componente e 6 testes
+de estado/52 asserções isolados somam-se provas de escopo distinto: o Studio
+passou em 35 checks no frontend do motor compilado, com 15 capturas, movimento
+e persistência após recarga. A revisão visual registra que a captura de OFF
+mostra o Studio, sem provar a ausência do pet no composer naquele quadro.
+Não declare pet nativo na área de trabalho.
+
+No host Rust, o browser usa janela externa dedicada de Edge/Chrome, perfil
+temporário e CDP, sem `ReviewPane`. `plugin-browser/src/external/**` são fontes
+novos independentes CatHorizon sob MIT; registre cada arquivo em
+`manualAdaptations` com `origin=independent_cathorizon_implementation` e
+`licenseFile=LICENSE`. Registre também `src/connection.ts`, `src/tools.ts` e
+`README.md`, sem reclassificar como MIT os textos recuperados `NOASSERTION`.
+O README do pacote e os fontes do browser pertencem ao auxiliar 3; a área de
+procedência apenas os lê. `analysis/release-0.3.0-browser-final-smoke.json`
+passou em 11 checks com Edge real e fixture loopback, sem validar o adapter
+no executável integrado. Preview, Lighthouse e downloads estão indisponíveis
+nesse caminho externo; preserve os demais limites declarados no relatório.
+
+O exportador inclui scripts/testes novos e relatórios JSON/MD da raiz
+`analysis/`. Relatórios aninhados exigem declaração em `deliveryInputs`, inclusive
+`current-web-integration/{report,pet-contracts}.json` e
+`current-tui-integration/report.json`. Não percorra backups/preimages.
+`sha256/bytes` identificam os bytes públicos sanitizados; a identidade local
+fica em `localSha256/localBytes`. Os fontes em `source/` mantêm os bytes originais.
+
+Motor, host, payload, setup e Source ZIP candidato foram gerados. O verificador
+aprovou 39 arquivos do payload, 12.762 do Source ZIP e 4.604 inputs V5,
+vinculando 1.811 fontes/2.963 assets ao motor
+`f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4`.
+O Source ZIP `119621e6…` é a tentativa anterior à atualização dos documentos
+e à correção do harness, preservada em `dist/release-0.3.0-package-attempt-2`.
+A embalagem canônica fica em `dist/release-0.3.0`: consulte `release.json`,
+`SHA256SUMS`, `integrity-verification.json` e `final-delivery.json` para identidade
+e resultado finais. Os hashes de setup/payload descritos em `ENTREGA.md` são
+preservados. O relatório consolidado é
+`analysis/version-0.3.0-validation.md`, mantido pela coordenação; a preparação
+permanece histórica em `analysis/version-0.3.0-provenance-preparation.md`.
+
+O smoke inicial do setup falhou em `document_title_cathorizon`: a asserção
+legada rejeitou o título observado `CatHorizon 0.3.0`. A falha está preservada
+em `analysis/release-0.3.0-installer-ui-candidate-1/report.json`; a correção do
+harness foi validada pela coordenação na rodada GUI candidata 2, 13/13,
+sem instalação ou alteração do produto, em
+`analysis/release-0.3.0-installer-ui-candidate-2/report.json`. A rodada falha
+não foi reclassificada.
+Instalação/reinstalação `0.3.0` continuam pendentes. A coordenação preserva a
+instalação `0.2.0` e o perfil e não executará `install_real_test.py` nesta etapa,
+pois ele altera HKCU, PATH e atalhos reais.
+
+A captura real aprovada `analysis/CatHorizon-0.3.0.png`, também copiada pelo
+lead para `dist/release-0.3.0/CatHorizon-0.3.0.png`, tem SHA-256
+`450212389a4bd381ab712680ba221a5d63be98e4bac069b39cd08afd34b035fc`.
+Mostra o cachorro e a marca no frontend compilado, sem comprovar instalação.
+A leitura anterior ao fechamento confirmou latest `v0.2.0`. A distribuição
+`0.3.0` usa pré-release, pois instalação/reinstalação reais não foram executadas.
+Consulte `publication-verification.json` junto aos artefatos para o estado
+remoto efetivamente conferido; arquivos locais não comprovam publicação.
+Preserve `%USERPROFILE%\Desktop\CatHorizon020`; o destino da nova entrega é
+`%USERPROFILE%\Desktop\CatHorizon030`. O lead finaliza a embalagem e os relatórios
+de entrega após o freeze dos cinco auxiliares, sem alterar inputs compilados.
+
+O lead concluiu instalação congelada serial Bun `1.4.4`; o checker
+`analysis/release-0.3.0-dependency-resolution-postinstall.json` passou com
+provider `3.0.19` e Effect `4.1.0` compartilhados, sem falhas. O build nativo
+registrou 8 testes unitários, 20 de integração e self-test `0.3.0+local`, sem
+iniciar motor nem alterar perfil. A conferência somente leitura da referência
+passou em 34.311 arquivos do manifesto, zero erros, em
+`analysis/release-0.3.0-reference-preservation.json`. Essas provas não validam
+GUI, pets, instalador ou alterações posteriores da bridge.
+
+O relatório fonte do auxiliar 1 é `analysis/release-0.3.0-core-integration.md`:
+8.787/8.787 IDs de modelos da referência preservados, 8.790 no CatHorizon,
+3/3 perfis JB embutidos, 12/12 entradas de imagem, 76/76 arquivos de plugins
+de provedores e 5/5 de web models. Não houve inferência upstream nem inventário
+remoto fechado do Marketplace. QA disponibilizou também
+`analysis/release-0.3.0-source-tests-final.json` e `-final-coverage.json`.
+O primeiro permanece `failed_or_incomplete`, com falhas nas rodadas HTTP e pet;
+preserve os resultados e não interprete “final” no nome como aceite completo.
+O follow-up `analysis/release-0.3.0-source-tests-final-v2.json` passou em
+3 contratos HTTP e 7 de pets; `-v2-coverage.json` registra cobertura estática.
+O follow-up refere 30 passes anteriores sem reexecutá-los; `guard.imports:{}`
+significa zero imports auditados nessa rodada, sem alegar 40 testes novos.
+Os fontes do browser estão congelados; a revisão candidata
+de integração é `030-integration-candidate-1`.
+
+No motor candidato passaram 24 checks isolados de API, 56 do gateway e
+54 adicionais de Messages/Responses; cada suíte mantém seu próprio escopo.
+O composer candidato 2 passou em 21 checks: o enhancer usou resposta HTTP de
+fixture e YouTube chamou apenas o mock `openExternal`, sem abrir navegador do
+sistema ou reproduzir vídeo. O host real Tao/WebView2 passou no smoke candidato
+2 com fechamento `WM_CLOSE` em 0,507 s e nenhum processo/listener pertencente
+ao teste restante. O perfil isolado de QA desativou dois plugins de catálogo
+somente para o smoke nativo; o produto conserva ambas as integrações.
+REA verificou 717 módulos/2.034 regiões estaticamente; essa
+inspeção não executou o binário. Não houve inferência remota nem varredura
+antivírus nesta revisão; `runtimeParityVerified` permanece `false`.
+
+O selo deve registrar hashes de `source/VERSION`,
+`source/packages/cli/script/opencode-pty.ts` e
+`source/packages/core/src/models-dev/snapshot.txt`. A presença no Git não
+substitui esse contrato. Após compilar, copie o manifesto
+`cli-windows-x64/cathorizon-source-inputs.json` para
+`analysis/release-0.3.0-engine-inputs.json` antes de criar o Source ZIP.
+Não registre esse resultado como deliveryInput opcional antes de existir nem
+altere os inputs para anexar o resultado da própria compilação.
+
+O manifesto informa `version` cuja parte anterior a `+` coincide com `0.3.0`,
+`source_root=source`, `engine:{sha256,bytes}`, `source_inputs` e `web_inputs`.
+Todos os caminhos dos inputs são relativos a `source/`. O verificador cruza
+os hashes/tamanhos com o ZIP e a identidade do motor com o payload.
+`release.json/sourceBuildInputs` identifica o manifesto. Resselar fontes
+alterados não dispensa recompilar o motor correspondente.
+
+`build_release.ps1` aceita `-SourceBuildInputs`; quando omitido, procura
+`cathorizon-source-inputs.json` no diretório do pacote CLI, pai de `bin`.
+A cópia em `analysis/` usa criação exclusiva e preserva o registro de outro
+build, que causa falha. O manifesto candidato existente tem SHA-256
+`286d94da648a9c8718650d711d81ca02e0c1aca5b898e694f8b582bcdb6a488d`.
+Preserve seus bytes e os inputs capturados; o novo empacotamento de documentação
+e harness não autoriza alterações no motor ou no manifesto compilado.
+
+`packages/core/src/persistent-pty/pty-binding.ts` usa agora `createRequire`
+para resolver `@opencode/pty` e seu pacote de plataforma, lendo versão e hash
+dos arquivos instalados. Preserve essa adaptação do lead e a substituição por
+arquivo incorporado no builder; não restaure o caminho absoluto da máquina de
+build original. A versão anterior permanece no backup do importador.
 
 Ao alterar um asset incorporado, atualize seu SHA-256 e tamanho no manifesto web.
 Ao alterar uma adaptação inventariada, atualize seu hash de integração. Preserve
@@ -266,7 +448,7 @@ edição não solicitou alterar. Não force todos os modelos pelo mesmo endpoint
 Chamadas de chat e chamadas avulsas, incluindo geração de texto, devem usar os
 cabeçalhos canônicos correspondentes.
 
-A validação de desempenho final disponível nesta revisão mede Xingchi: tempo até
+A validação histórica de desempenho da `0.1.3` mede Xingchi: tempo até
 o primeiro delta observado no proxy local e tempo total, comparando os dois
 clientes com o mesmo modelo, prompt e opções. FreeGG e Gemini Carbon têm provas
 de inferência HTTP 200, mas não têm medição final equivalente de TTFT/tempo total
@@ -342,12 +524,15 @@ própria; vazio significa automático entre modelos permitidos, sem alterar
 `Config.model` ou o default do composer. Não reutilize chaves dos provedores ou
 do proxy externo nem altere o JSONC original ou as credenciais existentes.
 
-O contrato de entrada oferece `GET /v1/models` e
+O contrato atual `0.3.0` oferece `GET /v1/models` e
 `POST /v1/chat/completions`, com JSON, SSE e chamadas de ferramentas, usando
-`Authorization: Bearer` com a chave própria; `/health` é público. Não anuncie
-entrada por `/v1/responses`, que retorna 404 nesta revisão. Os provedores
-subjacentes conservam seus protocolos nativos, permissões e hooks HTTP
-canônicos. O servidor próprio não garante uso ilimitado remoto: quotas,
+`Authorization: Bearer` com a chave própria; `/health` é público. Também oferece
+`POST /v1/messages` e `POST /v1/responses`, validados em 54 contratos adicionais
+com fixture local em `analysis/release-0.3.0-gateway-protocols-candidate-1.json`.
+Autenticação própria, catálogo separado, exclusões e failover opt-in foram
+preservados. A resposta 404 para Responses pertence ao histórico `0.1.x`/`0.2.0`.
+Os provedores subjacentes conservam seus protocolos nativos, permissões e hooks
+HTTP canônicos. O servidor próprio não garante uso ilimitado remoto: quotas,
 autenticação e disponibilidade continuam dependendo dos serviços upstream.
 
 ## Produto, Auto JB e Marketplace
@@ -409,10 +594,10 @@ Use Bun `1.4.4`, dependências do lockfile e Rust/MSVC x64. A partir da raiz:
 ```powershell
 $bun = "$env:LOCALAPPDATA\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe"
 & $bun install --cwd source --frozen-lockfile --ignore-scripts
-powershell -NoProfile -File tools\build_source.ps1 -Target Cli -Version 0.2.0 -BunPath $bun
+powershell -NoProfile -File tools\build_source.ps1 -Target Cli -Version 0.3.0 -BunPath $bun
 powershell -NoProfile -File tools\build_native_desktop.ps1 -Configuration Release
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.2.0 -BunPath $bun -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.2.0
-python -B tools\verify_release.py dist\release-0.2.0
+powershell -NoProfile -File tools\build_release.ps1 -Version 0.3.0 -BunPath $bun -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.3.0
+python -B tools\verify_release.py dist\release-0.3.0
 ```
 
 Após a limpeza de `node_modules`, targets Cargo e do package extraído, reinstale
@@ -426,7 +611,7 @@ preserve o build final anterior até validar sua substituição.
 Para reconstruir somente o instalador a partir de um payload validado:
 
 ```powershell
-powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.2.0\CatHorizon-Payload.zip -OutputPath .\dist\CatHorizon-Setup.exe
+powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.3.0\CatHorizon-Payload.zip -OutputPath .\dist\release-0.3.0\CatHorizon-Setup.exe
 ```
 
 Rode testes proporcionais às mudanças e as verificações exigidas pelo componente,
@@ -478,8 +663,8 @@ Após validar o snapshot, faça commit e push no repositório de publicação
 `https://github.com/Drakksz/CatHorizon`, preservando alterações alheias. Atualize
 a release correspondente à versão atual com os artefatos finais e os documentos
 pertinentes, conferindo `release.json`, `SHA256SUMS`, o setup, o payload e o ZIP
-de fontes. A tag atual deve ser `v0.2.0`; a captura PNG publicada deve se chamar
-`CatHorizon-0.2.0.png`. Confirme a release apresentada como atual e confira os hashes dos
+de fontes. A tag planejada é `v0.3.0`; a captura PNG publicada deve se chamar
+`CatHorizon-0.3.0.png`. Confirme a release apresentada como atual e confira os hashes dos
 arquivos publicados contra os locais. Uma atualização apenas local, um commit
 sem push ou um upload não conferido deve ser relatado como pendente.
 
@@ -489,7 +674,7 @@ Use `tools/clean_build_outputs.py` para selecionar builds e releases antigos por
 seus manifestos e relatórios. Comece sempre pelo plano sem exclusão:
 
 ```powershell
-python -B tools\clean_build_outputs.py --keep-builds 2 --keep-release release-0.2.0 --keep-release release-0.1.3
+python -B tools\clean_build_outputs.py --keep-builds 2 --keep-release release-0.3.0 --keep-release release-0.2.0 --keep-release release-0.1.3
 ```
 
 Confira os candidatos e, quando a limpeza fizer parte do trabalho solicitado,
@@ -601,10 +786,11 @@ O servidor CatHorizon é independente:
 - chave própria: `localGatewayApiKey`, prefixo `cathorizon-`;
 - modelo próprio: `localGatewayModel`;
 - catálogo próprio, sem os provedores privados, aliases de `8787` ou autorreferência;
-- `GET /v1/models` e `POST /v1/chat/completions` autenticados;
+- `GET /v1/models`, `POST /v1/chat/completions`, `POST /v1/messages` e
+  `POST /v1/responses` autenticados na candidata `0.3.0`;
 - JSON, SSE e ferramentas suportados;
 - `/health` público;
-- `/v1/responses` não é entrada nesta revisão e retorna 404;
+- Messages/Responses com 54 contratos adicionais por fixtures locais na `0.3.0`;
 - modelo excluído/desconhecido retorna 404 antes de SSE, inclusive com `stream:true`;
 - acesso sem chave retorna 401.
 
@@ -810,6 +996,46 @@ remota em provedores externos e sem varredura antivírus nesta rodada; em
 `2026-12-07 21:36:24-03:00` sem interferência do CatHorizon. Detalhes completos:
 `analysis/version-0.2.0-validation.md`.
 
+#### 3.6 Versão 0.3.0 — integração compilada e distribuição de avaliação
+
+Integra a recuperação selada `5.0.1-recovered.2` sobre a árvore `0.2.0`,
+preservando adaptações CatHorizon e todas as melhorias solicitadas, incluindo
+jailbreaks, Auto Melhoria de Prompt e autonomia do PC, exceto login Discord.
+O importador registra 1.517 módulos, 22 textos e duas dependências. O motor
+`20261208-234406-26cff4` tem 309.039.104 bytes e SHA-256
+`f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4`.
+O manifesto pós-build vincula 1.811 fontes e 2.963 assets. O verificador aprovou
+o pacote candidato: payload `a68fe4a6…`, setup `1fa7a702…` e Source ZIP
+`119621e6…`, com hashes completos em `ENTREGA.md`. Esse Source ZIP é histórico
+da tentativa anterior. A embalagem atual inclui documentos e harness finais;
+sua identidade fica no `release.json` externo. Não atribua à `0.3.0` instalações
+ou publicações históricas.
+
+Os cinco auxiliares originais e os horários reais das sessões estão em
+`analysis/release-0.3.0-team.json`. O auxiliar 1 concluiu a revisão somente
+leitura: nenhum desvio em 1.811 fontes/2.963 assets, 8.787 definições de modelos
+iguais à referência, três JBs idênticos em bytes, Infinite nos nove provedores,
+`WIRE_VERSION=2.3.0`, compactação preservada, OAuth Discord 404 e `HTTP03`
+aprovado. A menção a PTY absoluto no relatório core descreve o histórico;
+o resolver atual usa `createRequire`. O auxiliar 2 concluiu a revisão de
+10 PNGs, com os escopos Studio 35/composer 21 e escolha da captura real
+`09-current-dog.png`; os limites e o achado menor de contraste permanecem em
+`analysis/release-0.3.0-visual-review.json`.
+
+O auxiliar 3 congelou o harness do setup após sintaxe e 33 contratos sintéticos
+aprovados, sem alterar produto. A coordenação executou a rodada GUI candidata 2:
+13/13 aprovados, título/marca/metadados/payload `0.3.0`, IPC restaurado, sem
+erros observados e raiz encerrada; `installation_executed:false` e
+`product_modified:false`. A primeira rodada falha permanece preservada.
+O auxiliar 5 concluiu os quatro documentos raiz e o relatório da equipe; o
+relatório de validação fica com o lead. QA4 concluiu
+`analysis/release-0.3.0-final-review-candidate-1.json`, sem blockers no escopo
+revisto de hashes, inventários e exportação delimitada; não aprovou instalação
+ou publicação. Instalação/reinstalação `0.3.0` não foram executadas; a distribuição
+é uma pré-release e o resultado remoto exige relatório próprio. A instalação
+`0.2.0`, perfil e atalhos reais são preservados. Não houve
+inferência remota ou nova varredura antivírus nesta rodada.
+
 ### 4. Matriz de evidências 0.2.0 (e histórico 0.1.3 preservado)
 
 | Evidência (`0.2.0`) | Resultado | Escopo/limite |
@@ -851,7 +1077,7 @@ Matriz histórica da `0.1.3` preservada abaixo:
 | `release-0.1.3-artifact-review.json` | PE/payload/38 registros | leitura estática, sem executar artefatos |
 | `release-0.1.3-acceptance.json` | `product_validation_passed` | publicação não é declarada por esse relatório |
 
-### 5. Publicação final e entrega
+### 5. Publicação e entrega históricas 0.1.3
 
 Publicação confirmada separadamente após o aceite:
 
@@ -937,6 +1163,16 @@ Diferencie sempre:
   `ExcludeExitNodes`, `cathorizon doctor`, updater verificado `Drakksz/CatHorizon`,
   polish do host Rust, guarda XDG em `cathorizon-provider-editor.test.ts` e
   atribuição MIT OpenNexus.
-- **Estado atual:** versão `0.2.0` (`20261208-063904-492b34`) validada e em
-  publicação `v0.2.0`; alterações futuras devem criar nova versão conforme o
-  escopo e atualizar este changelog.
+- **0.3.0 — 2026-12-09:** integração candidata `5.0.1-recovered.2`,
+  inventário completo de 1.517 módulos e 22 textos, preservação das adaptações
+  `0.2.0`, novo `sync_030_provenance.py`, preimages, avisos `NOASSERTION` e
+  motor compilado e pacote candidato anterior verificado, Messages/Responses
+  no gateway, pets dentro do app, browser externo do host Rust, YouTube somente
+  por mock no teste, captura real selecionada e cinco auxiliares registrados.
+  Preservada a falha inicial do harness; GUI do setup candidata 2 passou 13/13
+  sem instalação. Novo Source ZIP, entrega Desktop, snapshot e publicação
+  continuam sob coordenação; instalação/reinstalação `0.3.0` não executadas.
+- **Estado atual:** `0.3.0` compilada, com setup/payload estáveis e
+  documentação/harness finais para a distribuição de avaliação.
+  A instalada `0.2.0` (`20261208-063904-492b34`) conserva seus testes e hashes;
+  latest `v0.2.0` foi confirmado por leitura do GitHub relatada pelo lead.

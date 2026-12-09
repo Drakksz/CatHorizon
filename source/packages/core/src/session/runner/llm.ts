@@ -1,6 +1,6 @@
 export * as SessionRunnerLLM from "./llm.js"
 
-import { Message } from "@opencode/ai/effect"
+import { Message, SystemPart } from "@opencode/ai/effect"
 import { and, desc, eq, inArray, sql } from "drizzle-orm"
 import { Cause, Effect, Exit, FiberMap, Layer } from "effect"
 import { Database } from "../../database/database.js"
@@ -64,7 +64,77 @@ function isProductiveActionTool(lowerName: string): boolean {
   )
 }
 
-function inspectCurrentTurnToolUsage(messages: ReadonlyArray<{ readonly role: string; readonly content: ReadonlyArray<{ readonly type: string; readonly name?: string }> }>) {
+const CORE_NON_PREFIX_TOOLS = new Set([
+  "shell",
+  "bash",
+  "read",
+  "write",
+  "edit",
+  "patch",
+  "apply_patch",
+  "multiedit",
+  "grep",
+  "glob",
+  "list",
+  "webfetch",
+  "websearch",
+  "skill",
+  "execute",
+  "todowrite",
+  "question",
+])
+
+function extractMcpPrefix(lowerName: string): string | undefined {
+  if (CORE_NON_PREFIX_TOOLS.has(lowerName)) return undefined
+  const idx = lowerName.indexOf("_")
+  if (idx <= 1) return undefined
+  const prefix = lowerName.slice(0, idx + 1)
+  // For names like "opencode_blender_foo", group by "opencode_blender_"
+  if (prefix === "opencode_") {
+    const idx2 = lowerName.indexOf("_", idx + 1)
+    if (idx2 > idx + 1) return lowerName.slice(0, idx2 + 1)
+  }
+  return prefix
+}
+
+function toolResultText(result: unknown): string {
+  if (!result || typeof result !== "object") return ""
+  const r = result as { readonly type?: string; readonly value?: unknown }
+  if (typeof r.value === "string") return r.value
+  if (Array.isArray(r.value)) {
+    return r.value
+      .map((item) => (item && typeof item === "object" && "text" in item ? String((item as { text: unknown }).text) : ""))
+      .join("\n")
+  }
+  if (r.value !== undefined) {
+    try {
+      return JSON.stringify(r.value)
+    } catch {
+      return String(r.value)
+    }
+  }
+  return ""
+}
+
+const SKILL_INTENT_RE =
+  /\b(?:skill|habilidade|roblox|studio|blender|chatcut|edi[çc][aã]o\s+de\s+v[ií]deo|dublagem|transcri[çc][aã]o|narra[çc][aã]o|lipsync|sync\s+labial|multicam|digital\s+human|avatar\s+falante|pixel\s+processor|motion\s+graphics|mcp\s+app|workflow\s+skill|automation|agendar\s+tarefa)\b|\/[a-z0-9_-]{2,}/i
+
+export function isSkillIntentText(text: string): boolean {
+  return SKILL_INTENT_RE.test(text)
+}
+
+function inspectCurrentTurnToolUsage(
+  messages: ReadonlyArray<{
+    readonly role: string
+    readonly content: ReadonlyArray<{
+      readonly type: string
+      readonly name?: string
+      readonly text?: string
+      readonly input?: unknown
+      readonly result?: unknown
+    }>
+  }>,
+) {
   let lastUserIdx = -1
   for (let i = messages.length - 1; i >= 0; i--) {
     if (messages[i]?.role === "user") {
@@ -72,23 +142,96 @@ function inspectCurrentTurnToolUsage(messages: ReadonlyArray<{ readonly role: st
       break
     }
   }
+  const lastUserText =
+    lastUserIdx >= 0
+      ? messages[lastUserIdx]!.content
+          .map((p) => (p.type === "text" && typeof p.text === "string" ? p.text : ""))
+          .join(" ")
+      : ""
+  const userMentionsSkill = SKILL_INTENT_RE.test(lastUserText)
   const turnMessages = lastUserIdx >= 0 ? messages.slice(lastUserIdx + 1) : messages
   let shellCalls = 0
+  let skillCalls = 0
+  let totalToolFailures = 0
+  const toolFailures = new Map<string, number>()
+  const prefixHardFailures = new Map<string, number>()
+  const prefixSoftFailures = new Map<string, number>()
+  const blockedPrefixes = new Set<string>()
+  const writeCountByPath = new Map<string, number>()
   const assistantSteps: Array<{ readonly hasWrite: boolean; readonly hasReadExplore: boolean }> = []
   for (const msg of turnMessages) {
-    if (msg.role !== "assistant") continue
-    let hasWrite = false
-    let hasReadExplore = false
-    for (const part of msg.content) {
-      if (part.type !== "tool-call" || typeof part.name !== "string") continue
-      const lower = part.name.toLowerCase()
-      if (SHELL_TOOL_NAMES.has(lower)) shellCalls++
-      if (isProductiveActionTool(lower)) hasWrite = true
-      if (READ_EXPLORE_TOOL_NAMES.has(lower)) hasReadExplore = true
+    if (msg.role === "assistant") {
+      let hasWrite = false
+      let hasReadExplore = false
+      for (const part of msg.content) {
+        if (part.type !== "tool-call" || typeof part.name !== "string") continue
+        const lower = part.name.toLowerCase()
+        if (SHELL_TOOL_NAMES.has(lower)) shellCalls++
+        if (lower === "skill") skillCalls++
+        if (isProductiveActionTool(lower)) hasWrite = true
+        if (READ_EXPLORE_TOOL_NAMES.has(lower)) hasReadExplore = true
+        if (lower === "write" && part.input && typeof part.input === "object" && !Array.isArray(part.input)) {
+          const inp = part.input as Record<string, unknown>
+          const rawPath = inp.path ?? inp.filePath ?? inp.file_path
+          if (typeof rawPath === "string" && rawPath.trim()) {
+            const normPath = rawPath.trim().replaceAll("\\", "/").toLowerCase()
+            writeCountByPath.set(normPath, (writeCountByPath.get(normPath) ?? 0) + 1)
+          }
+        }
+      }
+      if (hasWrite || hasReadExplore) {
+        assistantSteps.push({ hasWrite, hasReadExplore })
+      }
+      continue
     }
-    if (hasWrite || hasReadExplore) {
-      assistantSteps.push({ hasWrite, hasReadExplore })
+    if (msg.role === "tool") {
+      for (const part of msg.content) {
+        if (part.type !== "tool-result" || typeof part.name !== "string") continue
+        const lower = part.name.toLowerCase()
+        const resObj = part.result as { readonly type?: string } | undefined
+        const text = toolResultText(part.result)
+        const isServerOffline = /mcp server\s+"[^"]+"\s+is not available/i.test(text)
+        const isHardUnavailable =
+          isServerOffline ||
+          /"retryable"\s*:\s*false/i.test(text) ||
+          /"code"\s*:\s*"(?:target_unavailable|capability_unavailable)"/i.test(text) ||
+          /"category"\s*:\s*"(?:unavailable|unsupported[^"]*)"/i.test(text) ||
+          /mcp tool\s+"[^"]+"\s+on server\s+"[^"]+"\s+failed/i.test(text) ||
+          /no app is open/i.test(text)
+        const isFailure =
+          resObj?.type === "error" ||
+          isHardUnavailable ||
+          (/^\s*\{"error"\s*:/i.test(text) && text.length < 2000) ||
+          /invalid arguments for tool/i.test(text)
+        if (!isFailure) continue
+        totalToolFailures++
+        toolFailures.set(lower, (toolFailures.get(lower) ?? 0) + 1)
+        const prefix = extractMcpPrefix(lower)
+        if (prefix) {
+          if (isServerOffline) {
+            // Offline MCP server -> immediately remove all tools for that server this turn
+            blockedPrefixes.add(prefix)
+          } else if (isHardUnavailable) {
+            prefixHardFailures.set(prefix, (prefixHardFailures.get(prefix) ?? 0) + 1)
+          } else {
+            prefixSoftFailures.set(prefix, (prefixSoftFailures.get(prefix) ?? 0) + 1)
+          }
+        }
+      }
     }
+  }
+  const blockedTools = new Set<string>()
+  for (const [name, count] of toolFailures) {
+    // Any non-core tool failing >= 2 times in one turn gets tripped off so the model stops looping on it
+    if (!CORE_NON_PREFIX_TOOLS.has(name) && count >= 2) {
+      blockedTools.add(name)
+    }
+  }
+  for (const [prefix, count] of prefixHardFailures) {
+    if (count >= 2) blockedPrefixes.add(prefix)
+  }
+  for (const [prefix, count] of prefixSoftFailures) {
+    if (count >= 4) blockedPrefixes.add(prefix)
   }
   let readOnlyStreak = 0
   for (let i = assistantSteps.length - 1; i >= 0; i--) {
@@ -96,7 +239,23 @@ function inspectCurrentTurnToolUsage(messages: ReadonlyArray<{ readonly role: st
     if (s.hasWrite) break
     if (s.hasReadExplore) readOnlyStreak++
   }
-  return { shellCalls, readOnlyStreak }
+  const repeatedWriteFiles = Array.from(writeCountByPath.entries())
+    .filter(([, count]) => count >= 3)
+    .map(([fp]) => fp)
+  // If the most recent assistant step wrote/edited code, grant a shell test pass
+  // so the model can immediately run/verify what it wrote instead of abusing Code Mode `execute`.
+  const lastStepWasWrite = assistantSteps.length > 0 && assistantSteps[assistantSteps.length - 1]!.hasWrite
+  return {
+    shellCalls,
+    skillCalls,
+    totalToolFailures,
+    readOnlyStreak,
+    lastStepWasWrite,
+    userMentionsSkill,
+    blockedTools,
+    blockedPrefixes,
+    repeatedWriteFiles,
+  }
 }
 
 type DrainInput = Parameters<Interface["drain"]>[0]
@@ -337,27 +496,53 @@ const layer = Layer.effect(
             messages: loaded.messages,
           })
           const turnUsage = inspectCurrentTurnToolUsage(transcript.messages)
-          const shellBudgetExhausted = turnUsage.shellCalls >= budget.maxShellCalls
+          const effortTier = SessionModelRequest.normalizeEffortTier(loaded.model.ref.variant)
+          const maxSkillCalls = effortTier === "fast" || effortTier === "low" ? 1 : 2
+          const shellBudgetExhausted =
+            turnUsage.shellCalls >= budget.maxShellCalls && !turnUsage.lastStepWasWrite
           const readStreakExhausted = turnUsage.readOnlyStreak >= budget.maxReadOnlyStreak
+          const skillBudgetExhausted =
+            turnUsage.skillCalls >= maxSkillCalls ||
+            turnUsage.totalToolFailures >= 1 ||
+            !turnUsage.userMentionsSkill
+          const writeLoopTripped = turnUsage.repeatedWriteFiles.length > 0
+          const hasCircuitBreaker =
+            turnUsage.blockedTools.size > 0 || turnUsage.blockedPrefixes.size > 0 || writeLoopTripped
           const effectiveTools =
-            !stepLimitReached && (shellBudgetExhausted || readStreakExhausted) && loaded.tools.definitions.length > 0
+            !stepLimitReached &&
+            (shellBudgetExhausted || readStreakExhausted || skillBudgetExhausted || hasCircuitBreaker) &&
+            loaded.tools.definitions.length > 0
               ? {
                   ...loaded.tools,
                   definitions: loaded.tools.definitions.filter((tool) => {
                     const lower = tool.name.toLowerCase()
                     if (shellBudgetExhausted && SHELL_TOOL_NAMES.has(lower)) return false
                     if (readStreakExhausted && READ_EXPLORE_TOOL_NAMES.has(lower)) return false
+                    if (skillBudgetExhausted && lower === "skill") return false
+                    if (writeLoopTripped && lower === "write") return false
+                    if (turnUsage.blockedTools.has(lower)) return false
+                    for (const prefix of turnUsage.blockedPrefixes) {
+                      if (lower.startsWith(prefix)) return false
+                    }
                     return true
                   }),
                 }
               : loaded.tools
+          const systemWithGuards = writeLoopTripped
+            ? [
+                ...transcript.system,
+                SystemPart.make(
+                  `<system-reminder>LOOP GUARD: You already wrote ${turnUsage.repeatedWriteFiles.join(", ")} 3+ times in this turn. The real complete file IS already saved on disk. Do NOT rewrite it again (neither with write nor PowerShell/shell). Use targeted edit only if a tiny bug remains, or finish now and summarize the completed files and full paths for the user.</system-reminder>`,
+                ),
+              ]
+            : transcript.system
           const prepared = yield* context.request
             .primary({
               session: loaded.session,
               agent: loaded.agent.id,
               model: loaded.model,
               tools: effectiveTools,
-              system: transcript.system,
+              system: systemWithGuards,
               messages: stepLimitReached
                 ? [...transcript.messages, Message.assistant(MAX_STEPS_PROMPT)]
                 : transcript.messages,

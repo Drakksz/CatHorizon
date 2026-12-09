@@ -4,6 +4,7 @@
 Requires Windows, Python 3.13 and the already installed Playwright package.
 Runs only when explicitly invoked. It neither builds a setup nor installs
 dependencies. A caller-supplied final distribution SHA-256 is mandatory.
+The matching CatHorizon-Payload.zip must be beside the final setup.
 """
 
 from __future__ import annotations
@@ -27,6 +28,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import zipfile
 
 
 PROJECT = Path(__file__).absolute().parents[1]
@@ -391,6 +393,7 @@ def await_cdp(api: Windows, owned: OwnedGui, port: int, deadline: float) -> tupl
 
 READ_UI = r"""() => ({
     title: document.title, heading: document.getElementById('mainHead')?.textContent,
+    brand: document.querySelector('.tb-brand span')?.textContent,
     viewport: [innerWidth, innerHeight], device_pixel_ratio: devicePixelRatio,
     checkboxes: [...document.querySelectorAll('input[type=checkbox]')].map(e=>({id:e.id,checked:e.checked})),
     destination: document.getElementById('destPath')?.textContent,
@@ -463,6 +466,37 @@ def same_windows_path(left: str, right: str) -> bool:
     return ntpath.normcase(ntpath.normpath(left)) == ntpath.normcase(ntpath.normpath(right))
 
 
+def payload_identity(setup: Path, payload: Path, metadata: dict) -> dict:
+    """Read the version only from a payload proven to be embedded in this setup."""
+    from verify_release import verify_embedded_payload
+
+    embedding = verify_embedded_payload(setup, payload)
+    with zipfile.ZipFile(payload) as archive:
+        manifests = [entry for entry in archive.infolist() if entry.filename.casefold() == "package-manifest.json"]
+        require(len(manifests) == 1 and manifests[0].filename == "package-manifest.json",
+                "Payload must contain one unambiguous root package-manifest.json.")
+        entry = manifests[0]
+        require(0 < entry.file_size <= 4 * 1024 * 1024, "Payload manifest exceeds its 4 MiB limit or is empty.")
+        with archive.open(entry) as stream:
+            body = stream.read(4 * 1024 * 1024 + 1)
+        require(len(body) == entry.file_size, "Payload manifest size mismatch.")
+    manifest = json.loads(body)
+    require(isinstance(manifest, dict) and type(manifest.get("schema_version")) is int
+            and manifest["schema_version"] == 1 and manifest.get("algorithm") == "sha256"
+            and manifest.get("name") == "CatHorizon", "Invalid branded payload manifest.")
+    version = manifest.get("version")
+    require(isinstance(version, str) and 0 < len(version) <= 128
+            and bool(re.fullmatch(r"\d+(?:\.\d+){1,3}(?:[-+][A-Za-z0-9.+-]+)?", version)),
+            "Invalid payload product version.")
+    require(version == metadata.get("ProductVersion") == metadata.get("FileVersion")
+            and metadata.get("ProductName") == manifest["name"],
+            "Payload brand/version differs from the locked setup's Windows metadata.")
+    label = f"{manifest['name']} {version}"
+    return {"name": manifest["name"], "version": version, "title": label, "brand": label,
+            "payload": str(payload), "manifest": entry.filename,
+            "manifest_sha256": hashlib.sha256(body).hexdigest(), **embedding}
+
+
 def capture_ui(api: Windows, owned: OwnedGui, endpoint: str, output: Path,
                environment: dict[str, str], timeout: float, report: dict, events: list[dict]) -> None:
     from playwright.sync_api import sync_playwright
@@ -519,7 +553,8 @@ def capture_ui(api: Windows, owned: OwnedGui, endpoint: str, output: Path,
         report["ui_observed"] = observed
         expected_destination = str(Path(environment["LOCALAPPDATA"]) / "Programs/CatHorizon")
         checks = {
-            "document_title_cathorizon": bool(re.fullmatch(r"CatHorizon(?: V5)?", observed["title"])),
+            "document_title_cathorizon": observed["title"] == report["expected_product"]["title"],
+            "brand_cathorizon_version": observed.get("brand") == report["expected_product"]["brand"],
             "heading_instalar": observed["heading"] == "Instalar.",
             "viewport_880x610_without_emulation": observed["viewport"] == [880, 610],
             "three_original_checkboxes_checked": observed["checkboxes"] == [
@@ -645,6 +680,9 @@ def run(args: argparse.Namespace) -> tuple[dict, int]:
             report["snapshot"] = {"path": str(snapshot), "sha256": expected, "windows_write_delete_denied_during_run": True}
             stack.callback(verify_image_bytes)
             report["metadata"] = api.metadata(snapshot)
+            payload = safe_path(source.with_name("CatHorizon-Payload.zip"), must_exist=True)
+            stack.enter_context(LockedImage(api, payload))
+            report["expected_product"] = payload_identity(snapshot, payload, report["metadata"])
             try:
                 import playwright.sync_api  # Existing package only. Never pip/browser install.
             except ImportError as error:

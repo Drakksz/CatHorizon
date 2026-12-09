@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.3.0",
+  "recorded_at_utc": "2026-12-09T05:00:30.730165+00:00",
+  "status": "package_and_gui_validated_installation_not_executed",
+  "distribution": "prerelease",
+  "helpers_completed": 5,
+  "source_inputs_verified": 1811,
+  "web_inputs_verified": 2963,
+  "v5_inputs_verified": 4606,
+  "installer_gui_checks_passed": 13,
+  "installer_gui_report": "analysis/release-0.3.0-installer-ui-candidate-2/report.json",
+  "desktop": "%USERPROFILE%/Desktop/CatHorizon030",
+  "desktop_files_verified": 16,
+  "files": [
+    {
+      "name": "CatHorizon-0.3.0.png",
+      "bytes": 862888,
+      "sha256": "450212389a4bd381ab712680ba221a5d63be98e4bac069b39cd08afd34b035fc"
+    },
+    {
+      "name": "CatHorizon-Payload.zip",
+      "bytes": 352650468,
+      "sha256": "a68fe4a60e6bbaee1db8de936bfcce427eccd2145ad36708c12b48d0578b30f4"
+    },
+    {
+      "name": "CatHorizon-Setup-0.3.0.png",
+      "bytes": 105792,
+      "sha256": "53ea4fe9745e3db95841962f37cd55ea291751e8a506b1c69615fba8a8de98a4"
+    },
+    {
+      "name": "CatHorizon-Setup.exe",
+      "bytes": 354449408,
+      "sha256": "1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e"
+    },
+    {
+      "name": "CatHorizon-Source.zip",
+      "bytes": 82751295,
+      "sha256": "7c34a2db59291a8fabc07947dc9b0b1b2da517719777d8d8e919b482e06ff775"
+    },
+    {
+      "name": "ENTREGA.md",
+      "bytes": 34006,
+      "sha256": "35ffd062ae85bf2fbd1d5f8c0e36096e20851499bc8c07f439c1f35f26ecfaa9"
+    },
+    {
+      "name": "EQUIPE.json",
+      "bytes": 9254,
+      "sha256": "58cfd4a132a8bdf126d075a645d504221513e665587dabdc5328465dc4b1b907"
+    },
+    {
+      "name": "integrity-verification.json",
+      "bytes": 1861,
+      "sha256": "785830554c741af2730ceded8c2a04057775d893512f73fa12078c48ef785f77"
+    },
+    {
+      "name": "README.md",
+      "bytes": 23483,
+      "sha256": "0e4a267d841ea18c359d48e05ebef3e419cdf4222be7c122044cce6f7e738a8e"
+    },
+    {
+      "name": "RELEASE-NOTES.md",
+      "bytes": 2460,
+      "sha256": "9236bd5a5714ec2a7ebe61f7c2872e428d19876b4c4a4373b5b1aa08df11f175"
+    },
+    {
+      "name": "release.json",
+      "bytes": 6523,
+      "sha256": "45fb52b2317446b6be21b1d44ef80cf007861c3a9e35d697cd490a4026b36bf5"
+    },
+    {
+      "name": "REVISAO.json",
+      "bytes": 20048,
+      "sha256": "ce732e2255bcfac2f084814fbaed2fdcdb89784c82897413ab85fa48f1883db9"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 267,
+      "sha256": "bcaa6d0352f0c0ab701db3f5a1ad11e84c6d973d9874f4966549221748ce4eb6"
+    },
+    {
+      "name": "USO.md",
+      "bytes": 25490,
+      "sha256": "a63059d2e7c44d06832f6014659626f9c9a91982c2c182aa6d7f920c5517f99b"
+    },
+    {
+      "name": "VALIDACAO.md",
+      "bytes": 9926,
+      "sha256": "0a05751f11d73da4050510cc7441525e766b1a42f0a64c2fc320cf4cb0d765c3"
+    }
+  ],
+  "report_self_excluded_from_embedded_file_list": true,
+  "installation_executed": false,
+  "reinstallation_executed": false,
+  "installed_020_host_sha256_unchanged": "cc82cca4d3c81ecdcaf56a5526e2fb577c1c45c59b202bc0860a387efc16d600",
+  "previous_desktop_020_preserved": true,
+  "remote_inference_verified": false,
+  "runtime_parity_verified": false,
+  "publication_result": "See publication-verification.json; package verification does not prove publication."
+}

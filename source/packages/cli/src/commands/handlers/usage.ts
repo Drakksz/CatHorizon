@@ -118,9 +118,7 @@ function renderUsage(
   options: { days: number; color: boolean },
 ) {
   const title = limits?.workspace.name ?? limits?.workspace.id ?? "no limits"
-  const lines = [
-    `${style("cathorizon usage", `1;${primary}`, options.color)} ${style(`· ${title}`, "2", options.color)}`,
-  ]
+  const lines = [`${style("larpcode usage", `1;${primary}`, options.color)} ${style(`· ${title}`, "2", options.color)}`]
 
   if (limits?.go) {
     lines.push(
@@ -141,7 +139,7 @@ function renderUsage(
     lines.push(
       "",
       `  ${style("no Go allowance or budgets on this workspace", "2", options.color)}`,
-      `  ${style("free models use opencode.ai's shared pool; CatHorizon falls back automatically when it refuses", "2", options.color)}`,
+      `  ${style("free models use opencode.ai's shared pool; GambiarraInfinite V4.3 falls back automatically when it refuses", "2", options.color)}`,
     )
   }
 
@@ -154,7 +152,7 @@ function renderUsage(
       `  ${metric(stats.sessions, "session", options.color)} · ${metric(stats.prompts, "prompt", options.color)} · ${metric(TokenUsage.total(stats.tokens), "token", options.color)} · ${metric(stats.activeDays, "active day", options.color)} · best streak ${style(stats.streak.toString(), `1;${primary}`, options.color)} day${stats.streak === 1 ? "" : "s"}`,
       `  ${style(sparkline(stats, options.days), primary, options.color)}`,
       "",
-      `  ${style("CatHorizon", "2", options.color)}`,
+      `  ${style("GambiarraInfinite V4.3", "2", options.color)}`,
     )
 
   return lines.join(EOL)

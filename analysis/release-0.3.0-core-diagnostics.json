@@ -1,0 +1,1058 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "release": "0.3.0",
+  "scope": "Read-only TypeScript diagnostic comparison for server project source graph; no emit; no fixes applied",
+  "compiler": "6.0.3",
+  "runtime": "Bun 1.4.4",
+  "lock_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+  "dependency_resolution_reference": "analysis/release-0.3.0-dependency-resolution-postinstall.json (resolver confirms Effect 4.1.0 shared identity and @ai-sdk/provider 3.0.19 shared identity; Bun fixture execution separately used 1.4.4)",
+  "diagnostic_variants": {
+    "merged": 48,
+    "before_manual_merge": 60,
+    "pre_import_baseline": 22,
+    "reference_sources_same_dependencies": 62
+  },
+  "merged_diagnostics_by_category": {
+    "unused_declaration": 8,
+    "type_or_inference": 18,
+    "native_build_input": 1,
+    "api_or_contract_mismatch": 21
+  },
+  "merged_diagnostics_by_file": [
+    {
+      "path": "packages/core/src/config/plugin/compatibility.ts",
+      "count": 1,
+      "codes": {
+        "6133": 1
+      },
+      "categories": {
+        "unused_declaration": 1
+      }
+    },
+    {
+      "path": "packages/core/src/gambiarra-jb-catalog.ts",
+      "count": 1,
+      "codes": {
+        "2345": 1
+      },
+      "categories": {
+        "type_or_inference": 1
+      }
+    },
+    {
+      "path": "packages/core/src/gambiarra-stt.ts",
+      "count": 3,
+      "codes": {
+        "2322": 2,
+        "7006": 1
+      },
+      "categories": {
+        "type_or_inference": 3
+      }
+    },
+    {
+      "path": "packages/core/src/persistent-pty/pty-binding.ts",
+      "count": 1,
+      "codes": {
+        "2307": 1
+      },
+      "categories": {
+        "native_build_input": 1
+      }
+    },
+    {
+      "path": "packages/core/src/plugin/provider/beaverai.ts",
+      "count": 20,
+      "codes": {
+        "2339": 14,
+        "2345": 4,
+        "6133": 2
+      },
+      "categories": {
+        "api_or_contract_mismatch": 14,
+        "type_or_inference": 4,
+        "unused_declaration": 2
+      }
+    },
+    {
+      "path": "packages/core/src/plugin/provider/larpcode-public-chat-bridge.ts",
+      "count": 1,
+      "codes": {
+        "6133": 1
+      },
+      "categories": {
+        "unused_declaration": 1
+      }
+    },
+    {
+      "path": "packages/core/src/session/gambiarra-backend-context.ts",
+      "count": 3,
+      "codes": {
+        "2322": 2,
+        "2367": 1
+      },
+      "categories": {
+        "type_or_inference": 3
+      }
+    },
+    {
+      "path": "packages/core/src/session/gambiarra-vision-bridge.ts",
+      "count": 2,
+      "codes": {
+        "2322": 2
+      },
+      "categories": {
+        "type_or_inference": 2
+      }
+    },
+    {
+      "path": "packages/core/src/session/runner/llm.ts",
+      "count": 1,
+      "codes": {
+        "2345": 1
+      },
+      "categories": {
+        "type_or_inference": 1
+      }
+    },
+    {
+      "path": "packages/core/src/tool/plugin/autojb.ts",
+      "count": 2,
+      "codes": {
+        "2322": 2
+      },
+      "categories": {
+        "type_or_inference": 2
+      }
+    },
+    {
+      "path": "packages/core/src/web-models/adapters.ts",
+      "count": 7,
+      "codes": {
+        "2339": 7
+      },
+      "categories": {
+        "api_or_contract_mismatch": 7
+      }
+    },
+    {
+      "path": "packages/core/src/web-models/manager.ts",
+      "count": 3,
+      "codes": {
+        "2322": 1,
+        "6133": 2
+      },
+      "categories": {
+        "type_or_inference": 1,
+        "unused_declaration": 2
+      }
+    },
+    {
+      "path": "packages/server/src/handlers/cathorizon-studio.ts",
+      "count": 1,
+      "codes": {
+        "2345": 1
+      },
+      "categories": {
+        "type_or_inference": 1
+      }
+    },
+    {
+      "path": "packages/util/src/larpcode-impersonate-fetch.ts",
+      "count": 2,
+      "codes": {
+        "6133": 2
+      },
+      "categories": {
+        "unused_declaration": 2
+      }
+    }
+  ],
+  "causality": {
+    "merged_count": 48,
+    "matching_before_manual_merge": 48,
+    "new_diagnostic_signatures_after_manual_merge": 0,
+    "manual_merge_owned_diagnostics_after_merge": 0,
+    "matching_pre_import_baseline": 22,
+    "matching_reference_source_overlay": 45,
+    "reference_overlay_absent_but_present_in_baseline": 3,
+    "before_manual_merge_total": 60,
+    "diagnostic_signatures_not_present_after_merge": 12,
+    "interpretation": "All 48 diagnostics in the merged target have matching file/code/message signatures in the pre-manual-merge overlay. None are newly introduced by the owned manual merges. The pre-import baseline reproduces 22; the reference overlay reproduces 45. Three target diagnostics absent from the reference overlay are already present in the pre-import baseline. Twelve signatures seen in the pre-manual overlay are absent from the merged result; this comparison does not attribute their disappearance to a specific hunk.",
+    "historical_48_detail_was_not_saved": true
+  },
+  "changed_source_exclusions": {
+    "comparison_was_captured_before_ENH06_patch": true,
+    "prompt_enhancer_before_sha256": "1cd6c9378bfc5dd0ba5140aa80560479a744bc5bf607acd03455a79ed9ace1cd",
+    "prompt_enhancer_after_sha256": "70204db9e84ef64258d9d57d32f41849073abe0ad779638e877896f4447a50a9",
+    "dependency_lock_mtime_before_diagnostic_capture": true,
+    "lock_sha256_matches_postinstall_report": true
+  },
+  "enh06_focused_verification": {
+    "scope": "Offline prompt-enhancer fallback only; no remote inference, install, or unrelated suite",
+    "bun": "1.4.4",
+    "tests_passed": 3,
+    "tests_filtered": 5,
+    "tests_failed": 0,
+    "assertions": 100,
+    "coverage": [
+      "ENH06 official contract",
+      "PT and EN explanation fallback",
+      "all four modes",
+      "pronouns and negations",
+      "workspace context and inline attachment",
+      "explanation priority over error/site tokens"
+    ],
+    "source_sha256_after": "70204db9e84ef64258d9d57d32f41849073abe0ad779638e877896f4447a50a9",
+    "loaded_sources_changed": [],
+    "remote_inference": false,
+    "source_test_owner": "assistant 4 owns ENH06; this focused fixture supplements it",
+    "fixture_result": "${USER_HOME}/AppData/Local/Temp/opencode/cathorizon-enh06-agent1-ax8av25z/enh06-result.json"
+  },
+  "paired_match_counts": {
+    "pre_manual_merge": {
+      "count": 60,
+      "matched_merged": 48
+    },
+    "before_import": {
+      "count": 22,
+      "matched_merged": 22
+    },
+    "reference_sources_same_dependencies": {
+      "count": 62,
+      "matched_merged": 45
+    }
+  },
+  "diagnostics": [
+    {
+      "id": 1,
+      "file": "packages/core/src/config/plugin/compatibility.ts",
+      "line": 93,
+      "code": 6133,
+      "category": "unused_declaration",
+      "message": "'isCompatibilitySource' is declared but its value is never read.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": true,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 2,
+      "file": "packages/core/src/gambiarra-jb-catalog.ts",
+      "line": 225,
+      "code": 2345,
+      "category": "type_or_inference",
+      "message": "Argument of type '{ body: string; source: \"marketplace\"; slug: string; title: string; models: string[]; excerpt?: string; author?: string; rating?: number | null; ratingCount?: number; views?: number; sourceUrl: string; }' is not assignable to parameter of type '{ slug?: string | undefined; title: string; body: string; author?: string | undefined; models?: string[] | undefined; rating?: number | undefined; ratingCount?: number | undefined; source?: InstalledJbSource | undefined; }'.   Types of property 'rating' are incompatible.     Type 'number | null | undefined' is not assignable to type 'number | undefined'.       Type 'null' is not assignable to type 'number | undefined'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": false
+      },
+      "same_reference_source": false,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 3,
+      "file": "packages/core/src/gambiarra-stt.ts",
+      "line": 267,
+      "code": 2322,
+      "category": "type_or_inference",
+      "message": "Type '(m: any) => any' is not assignable to type 'string'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 4,
+      "file": "packages/core/src/gambiarra-stt.ts",
+      "line": 267,
+      "code": 7006,
+      "category": "type_or_inference",
+      "message": "Parameter 'm' implicitly has an 'any' type.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 5,
+      "file": "packages/core/src/gambiarra-stt.ts",
+      "line": 407,
+      "code": 2322,
+      "category": "type_or_inference",
+      "message": "Type 'Buffer<ArrayBufferLike>' is not assignable to type 'BlobPart'.   Type 'Buffer<ArrayBufferLike>' is not assignable to type 'ArrayBufferView<ArrayBuffer>'.     Types of property 'buffer' are incompatible.       Type 'ArrayBufferLike' is not assignable to type 'ArrayBuffer'.         Type 'SharedArrayBuffer' is missing the following properties from type 'ArrayBuffer': resizable, resize, detached, transfer, transferToFixedLength",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 6,
+      "file": "packages/core/src/persistent-pty/pty-binding.ts",
+      "line": 1,
+      "code": 2307,
+      "category": "native_build_input",
+      "message": "Cannot find module '<original-build-root>/node_modules/.bun/@opencode+pty-win32-x64@0.5.2/node_modules/@opencode/pty-win32-x64/bin/opencode-pty.exe' or its corresponding type declarations.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 7,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 1,
+      "code": 6133,
+      "category": "unused_declaration",
+      "message": "'rotateEgressThrottled' is declared but its value is never read.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 8,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 400,
+      "code": 2345,
+      "category": "type_or_inference",
+      "message": "Argument of type '(input: string | URL | Request, init?: RequestInit | undefined) => Promise<Response>' is not assignable to parameter of type 'typeof fetch'.   Property 'preconnect' is missing in type '(input: string | URL | Request, init?: RequestInit | undefined) => Promise<Response>' but required in type 'typeof fetch'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 9,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 580,
+      "code": 2345,
+      "category": "type_or_inference",
+      "message": "Argument of type 'unknown' is not assignable to parameter of type 'string'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 10,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 923,
+      "code": 6133,
+      "category": "unused_declaration",
+      "message": "'realToAlias' is declared but its value is never read.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 11,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 1960,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'closed' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 12,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 1972,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'rawDsml' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 13,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 1986,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'rawDsml' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 14,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 1999,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'rawDsml' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 15,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 2002,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'rawDsml' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 16,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 2011,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'closed' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 17,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 2023,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'rawXml' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 18,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 2038,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'rawXml' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 19,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 2049,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'rawXml' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 20,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 2052,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'rawXml' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 21,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 2062,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'alias' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 22,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 2063,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'alias' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 23,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 2064,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'alias' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 24,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 2069,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'rawArgs' does not exist on type 'never'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 25,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 2470,
+      "code": 2345,
+      "category": "type_or_inference",
+      "message": "Argument of type '(input: string | URL | Request, init?: RequestInit | undefined) => Promise<Response>' is not assignable to parameter of type 'typeof fetch'.   Property 'preconnect' is missing in type '(input: string | URL | Request, init?: RequestInit | undefined) => Promise<Response>' but required in type 'typeof fetch'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 26,
+      "file": "packages/core/src/plugin/provider/beaverai.ts",
+      "line": 2547,
+      "code": 2345,
+      "category": "type_or_inference",
+      "message": "Argument of type '(input: string | URL | Request, init?: RequestInit | undefined) => Promise<Response>' is not assignable to parameter of type 'typeof fetch'.   Property 'preconnect' is missing in type '(input: string | URL | Request, init?: RequestInit | undefined) => Promise<Response>' but required in type 'typeof fetch'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 27,
+      "file": "packages/core/src/plugin/provider/larpcode-public-chat-bridge.ts",
+      "line": 476,
+      "code": 6133,
+      "category": "unused_declaration",
+      "message": "'singletonServer' is declared but its value is never read.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 28,
+      "file": "packages/core/src/session/gambiarra-backend-context.ts",
+      "line": 261,
+      "code": 2322,
+      "category": "type_or_inference",
+      "message": "Type 'unknown' is not assignable to type 'string | { readonly [x: string]: unknown; }'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 29,
+      "file": "packages/core/src/session/gambiarra-backend-context.ts",
+      "line": 262,
+      "code": 2322,
+      "category": "type_or_inference",
+      "message": "Type '({ readonly type: \"text\"; readonly text: string; } | { readonly type: \"file\"; readonly uri: string; readonly mime: string; readonly name?: string | undefined; })[]' is not assignable to type 'readonly [{ readonly type: \"text\"; readonly text: string; } | { readonly type: \"file\"; readonly uri: string; readonly mime: string; readonly name?: string | undefined; }, ...({ readonly type: \"text\"; readonly text: string; } | { ...; })[]]'.   Source provides no match for required element at position 0 in target.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 30,
+      "file": "packages/core/src/session/gambiarra-backend-context.ts",
+      "line": 266,
+      "code": 2367,
+      "category": "type_or_inference",
+      "message": "This comparison appears to be unintentional because the types '\"error\" | \"streaming\"' and '\"pending\"' have no overlap.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 31,
+      "file": "packages/core/src/session/gambiarra-vision-bridge.ts",
+      "line": 373,
+      "code": 2322,
+      "category": "type_or_inference",
+      "message": "Type '({ readonly type: \"text\"; readonly text: string; readonly cache?: CacheHint | undefined; readonly providerMetadata?: { readonly [x: string]: { readonly [x: string]: unknown; }; } | undefined; } | { readonly type: \"media\"; readonly media: Asset; readonly cache?: CacheHint | undefined; readonly filename?: string | und...' is not assignable to type 'readonly ({ readonly type: \"text\"; readonly text: string; readonly cache?: CacheHint | undefined; readonly providerMetadata?: { readonly [x: string]: { readonly [x: string]: unknown; }; } | undefined; } | { readonly type: \"media\"; readonly media: Asset; readonly cache?: CacheHint | undefined; readonly filename?: str...'.   Type '{ readonly type: \"text\"; readonly text: string; readonly cache?: import(\"<target>/source/packages/ai/src/schema/options\").CacheHint | undefined; readonly providerMetadata?: { ...; } | undefined; } | ... 5 more ... | { ...; }' is not assignable to type '{ readonly type: \"text\"; readonly text: string; readonly cache?: import(\"<target>/source/packages/ai/src/schema/options\").CacheHint | undefined; readonly providerMetadata?: { ...; } | undefined; } | { ...; }'.     Type '{ readonly id: string; readonly type: \"tool-call\"; readonly name: string; readonly input: unknown; readonly cache?: CacheHint | undefined; readonly providerMetadata?: { readonly [x: string]: { readonly [x: string]: unknown; }; } | undefined; readonly namespace?: string | undefined; readonly providerExecuted?: boolea...' is not assignable to type '{ readonly type: \"text\"; readonly text: string; readonly cache?: CacheHint | undefined; readonly providerMetadata?: { readonly [x: string]: { readonly [x: string]: unknown; }; } | undefined; } | { readonly type: \"media\"; readonly media: Asset; readonly cache?: CacheHint | undefined; readonly filename?: string | unde...'.       Property 'media' is missing in type '{ readonly id: string; readonly type: \"tool-call\"; readonly name: string; readonly input: unknown; readonly cache?: CacheHint | undefined; readonly providerMetadata?: { readonly [x: string]: { readonly [x: string]: unknown; }; } | undefined; readonly namespace?: string | undefined; readonly providerExecuted?: boolea...' but required in type '{ readonly type: \"media\"; readonly media: Asset; readonly cache?: CacheHint | undefined; readonly filename?: string | undefined; readonly providerMetadata?: { readonly [x: string]: { readonly [x: string]: unknown; }; } | undefined; }'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 32,
+      "file": "packages/core/src/session/gambiarra-vision-bridge.ts",
+      "line": 380,
+      "code": 2322,
+      "category": "type_or_inference",
+      "message": "Type '({ readonly type: \"text\"; readonly text: string; readonly cache?: CacheHint | undefined; readonly providerMetadata?: { readonly [x: string]: { readonly [x: string]: unknown; }; } | undefined; } | { readonly type: \"media\"; readonly media: Asset; readonly cache?: CacheHint | undefined; readonly filename?: string | und...' is not assignable to type 'readonly (({ readonly type: \"compaction\"; readonly provider: string & Brand<\"AI.ProviderID\">; readonly id?: string | undefined; readonly text?: string | null | undefined; readonly encrypted?: string | undefined; } & CompactionContent) | ... 4 more ... | { ...; })[]'.   Type '{ readonly type: \"text\"; readonly text: string; readonly cache?: CacheHint | undefined; readonly providerMetadata?: { readonly [x: string]: { readonly [x: string]: unknown; }; } | undefined; } | { readonly type: \"media\"; readonly media: Asset; readonly cache?: CacheHint | undefined; readonly filename?: string | unde...' is not assignable to type '({ readonly type: \"compaction\"; readonly provider: string & Brand<\"AI.ProviderID\">; readonly id?: string | undefined; readonly text?: string | null | undefined; readonly encrypted?: string | undefined; } & CompactionContent) | ... 4 more ... | { ...; }'.     Type '{ readonly type: \"effort\"; readonly previous?: ReasoningEffort | undefined; readonly effort?: ReasoningEffort | undefined; }' is not assignable to type '({ readonly type: \"compaction\"; readonly provider: string & Brand<\"AI.ProviderID\">; readonly id?: string | undefined; readonly text?: string | null | undefined; readonly encrypted?: string | undefined; } & CompactionContent) | ... 4 more ... | { ...; }'.       Type '{ readonly type: \"effort\"; readonly previous?: ReasoningEffort | undefined; readonly effort?: ReasoningEffort | undefined; }' is missing the following properties from type '{ readonly id: string; readonly type: \"tool-result\"; readonly name: string; readonly result: { readonly type: \"json\"; readonly value: unknown; } | { readonly type: \"text\"; readonly value: unknown; } | { readonly type: \"error\"; readonly value: unknown; } | { ...; }; readonly cache?: CacheHint | undefined; readonly pr...': id, name, result",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 33,
+      "file": "packages/core/src/session/runner/llm.ts",
+      "line": 498,
+      "code": 2345,
+      "category": "type_or_inference",
+      "message": "Argument of type 'SessionRequestMessage[]' is not assignable to parameter of type 'readonly { readonly role: string; readonly content: readonly { readonly type: string; readonly name?: string | undefined; readonly text?: string | undefined; readonly input?: unknown; readonly result?: unknown; }[]; }[]'.   Type 'SessionRequestMessage' is not assignable to type '{ readonly role: string; readonly content: readonly { readonly type: string; readonly name?: string | undefined; readonly text?: string | undefined; readonly input?: unknown; readonly result?: unknown; }[]; }'.     Type 'AssistantMessage & { readonly metadata?: Record<string, unknown> | undefined; }' is not assignable to type '{ readonly role: string; readonly content: readonly { readonly type: string; readonly name?: string | undefined; readonly text?: string | undefined; readonly input?: unknown; readonly result?: unknown; }[]; }'.       Types of property 'content' are incompatible.         Type 'readonly ({ readonly type: \"text\"; readonly text: string; readonly cache?: CacheHint | undefined; readonly providerMetadata?: { readonly [x: string]: { readonly [x: string]: unknown; }; } | undefined; } | { readonly type: \"media\"; readonly media: Asset; readonly cache?: CacheHint | undefined; readonly filename?: str...' is not assignable to type 'readonly { readonly type: string; readonly name?: string | undefined; readonly text?: string | undefined; readonly input?: unknown; readonly result?: unknown; }[]'.           Type '{ readonly type: \"text\"; readonly text: string; readonly cache?: CacheHint | undefined; readonly providerMetadata?: { readonly [x: string]: { readonly [x: string]: unknown; }; } | undefined; } | { readonly type: \"media\"; readonly media: Asset; readonly cache?: CacheHint | undefined; readonly filename?: string | unde...' is not assignable to type '{ readonly type: string; readonly name?: string | undefined; readonly text?: string | undefined; readonly input?: unknown; readonly result?: unknown; }'.             Type '{ readonly type: \"compaction\"; readonly provider: string & Brand<\"AI.ProviderID\">; readonly id?: string | undefined; readonly text?: string | null | undefined; readonly encrypted?: string | undefined; } & { ...; }' is not assignable to type '{ readonly type: string; readonly name?: string | undefined; readonly text?: string | undefined; readonly input?: unknown; readonly result?: unknown; }'.               Types of property 'text' are incompatible.                 Type 'string | null' is not assignable to type 'string | undefined'.                   Type 'null' is not assignable to type 'string | undefined'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 34,
+      "file": "packages/core/src/tool/plugin/autojb.ts",
+      "line": 46,
+      "code": 2322,
+      "category": "type_or_inference",
+      "message": "Type 'Effect<{ output: { action: \"create\" | \"status\" | \"activate\" | \"search\" | \"save\" | \"read\" | \"list\" | \"install\"; result: string; }; content: string; metadata: { title: string; }; }, ToolFailure | NotFoundError | Error, never>' is not assignable to type 'Effect<Result<Struct<{ readonly action: String; readonly result: String; }>>, Error, never>'.   Type 'ToolFailure | NotFoundError | Error' is not assignable to type 'Error'.     Type 'NotFoundError' is not assignable to type 'Error'.       Types of property '_tag' are incompatible.         Type '\"Session.NotFoundError\"' is not assignable to type '\"Tool.Error\"'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": false
+      },
+      "same_reference_source": false,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 35,
+      "file": "packages/core/src/tool/plugin/autojb.ts",
+      "line": 86,
+      "code": 2322,
+      "category": "type_or_inference",
+      "message": "Type 'readonly string[] | undefined' is not assignable to type 'string[] | undefined'.   The type 'readonly string[]' is 'readonly' and cannot be assigned to the mutable type 'string[]'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": false
+      },
+      "same_reference_source": false,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 36,
+      "file": "packages/core/src/web-models/adapters.ts",
+      "line": 494,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'label' does not exist on type '{ ok: boolean; label?: string | undefined; reason?: string | undefined; } | { ok: boolean; reason: string; }'.   Property 'label' does not exist on type '{ ok: boolean; reason: string; }'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 37,
+      "file": "packages/core/src/web-models/adapters.ts",
+      "line": 540,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'orgId' does not exist on type '{ ok: boolean; label?: string | undefined; tier?: string | undefined; orgId?: string | undefined; reason?: string | undefined; } | { ok: boolean; reason: string; }'.   Property 'orgId' does not exist on type '{ ok: boolean; reason: string; }'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 38,
+      "file": "packages/core/src/web-models/adapters.ts",
+      "line": 543,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'label' does not exist on type '{ ok: boolean; label?: string | undefined; tier?: string | undefined; orgId?: string | undefined; reason?: string | undefined; } | { ok: boolean; reason: string; }'.   Property 'label' does not exist on type '{ ok: boolean; reason: string; }'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 39,
+      "file": "packages/core/src/web-models/adapters.ts",
+      "line": 544,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'tier' does not exist on type '{ ok: boolean; label?: string | undefined; tier?: string | undefined; orgId?: string | undefined; reason?: string | undefined; } | { ok: boolean; reason: string; }'.   Property 'tier' does not exist on type '{ ok: boolean; reason: string; }'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 40,
+      "file": "packages/core/src/web-models/adapters.ts",
+      "line": 577,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'hasToken' does not exist on type '{ ok: boolean; label?: string | undefined; hasToken?: boolean | undefined; reason?: string | undefined; } | { ok: boolean; reason: string; }'.   Property 'hasToken' does not exist on type '{ ok: boolean; reason: string; }'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 41,
+      "file": "packages/core/src/web-models/adapters.ts",
+      "line": 580,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'label' does not exist on type '{ ok: boolean; label?: string | undefined; hasToken?: boolean | undefined; reason?: string | undefined; } | { ok: boolean; reason: string; }'.   Property 'label' does not exist on type '{ ok: boolean; reason: string; }'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 42,
+      "file": "packages/core/src/web-models/adapters.ts",
+      "line": 628,
+      "code": 2339,
+      "category": "api_or_contract_mismatch",
+      "message": "Property 'label' does not exist on type '{ ok: boolean; hasSignInBtn?: boolean | undefined; label?: string | undefined; reason?: string | undefined; } | { ok: boolean; hasSignInBtn: boolean; reason: string; }'.   Property 'label' does not exist on type '{ ok: boolean; hasSignInBtn: boolean; reason: string; }'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 43,
+      "file": "packages/core/src/web-models/manager.ts",
+      "line": 140,
+      "code": 2322,
+      "category": "type_or_inference",
+      "message": "Type 'object' is not assignable to type 'Record<string, string>'.   Index signature for type 'string' is missing in type '{}'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 44,
+      "file": "packages/core/src/web-models/manager.ts",
+      "line": 759,
+      "code": 6133,
+      "category": "unused_declaration",
+      "message": "'buildPromptFromOpenAiMessages' is declared but its value is never read.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 45,
+      "file": "packages/core/src/web-models/manager.ts",
+      "line": 982,
+      "code": 6133,
+      "category": "unused_declaration",
+      "message": "'buildOpenAiSseFrames' is declared but its value is never read.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": false,
+        "reference": true
+      },
+      "same_reference_source": true,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 46,
+      "file": "packages/server/src/handlers/cathorizon-studio.ts",
+      "line": 40,
+      "code": 2345,
+      "category": "type_or_inference",
+      "message": "Argument of type 'string' is not assignable to parameter of type 'PathInput'.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": false,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 47,
+      "file": "packages/util/src/larpcode-impersonate-fetch.ts",
+      "line": 736,
+      "code": 6133,
+      "category": "unused_declaration",
+      "message": "'isShortContinuationOrReminder' is declared but its value is never read.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": false,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    },
+    {
+      "id": 48,
+      "file": "packages/util/src/larpcode-impersonate-fetch.ts",
+      "line": 1783,
+      "code": 6133,
+      "category": "unused_declaration",
+      "message": "'pollinationsBlockedUntil' is declared but its value is never read.",
+      "owned": false,
+      "matches": {
+        "pre_manual_merge": true,
+        "before_import": true,
+        "reference": true
+      },
+      "same_reference_source": false,
+      "same_before_source": false,
+      "attribution": "already_present_before_manual_merge"
+    }
+  ],
+  "limits": [
+    "This captures source types only; it does not compile or execute the product.",
+    "The 48-count historical check had no complete per-diagnostic saved list; the paired capture is a separately timed reproduction.",
+    "The paired diagnostic run was captured before the operator declared final dependency resynchronization complete. The lock hash matched the frozen postinstall report, but the comparator did not atomically snapshot every installed package while synchronization was active.",
+    "The before-import overlay uses preserved files plus unchanged current scaffolding; installed dependencies are the current lock resolution, not a reconstructed older installation.",
+    "Reference sources run only through the compiler's read-only host with target dependencies; this is not an independent reference build.",
+    "A matching file/code/message ignores line shifts; it is evidence of prior presence, not proof of universal semantic equivalence.",
+    "The original absolute PTY path is never executed. The lead reports a build plugin replacing it through resolveOpencodePty; a final compiled test remains separate evidence.",
+    "Concurrent changes after the source text capture are not certified by this report.",
+    "The before-import overlay uses saved preimages plus existing target files for paths without saved preimages; it is not a reconstructed historical installation.",
+    "No application module or provider request was run by the diagnostic comparison.",
+    "The binary PTY path was analyzed only as text. The lead-owned build plugin statically replaces that binding; this diagnostic is not the compiled-product test."
+  ]
+}

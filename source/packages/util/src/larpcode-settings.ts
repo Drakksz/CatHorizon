@@ -69,6 +69,9 @@ export type Stored = {
   speed?: Speed
   mode?: Mode
   marketplaceApiKey?: string
+  /** Legacy account fields are preserved on disk but never used for local authorization. */
+  accountSessionToken?: string
+  accountSiteUrl?: string
   localGatewayEnabled?: boolean
   localGatewayPort?: number
   localGatewayApiKey?: string
@@ -92,6 +95,9 @@ export type Resolved = {
   speed: Speed
   mode: Mode
   marketplaceApiKey: string
+  /** Compatibility with recovered modules; Discord login stays disabled. */
+  accountSessionToken: string
+  accountSiteUrl: string
   localGatewayEnabled: boolean
   localGatewayPort: number
   localGatewayApiKey: string
@@ -117,6 +123,8 @@ export const Defaults: Resolved = {
   speed: "balanced",
   mode: "normal",
   marketplaceApiKey: "",
+  accountSessionToken: "",
+  accountSiteUrl: "",
   localGatewayEnabled: true,
   localGatewayPort: 4199,
   localGatewayApiKey: "",
@@ -231,7 +239,7 @@ function read(): Stored {
 function write(state: Stored) {
   fs.mkdirSync(path.dirname(FILE), { recursive: true })
   const temp = `${FILE}.${process.pid}.tmp`
-  fs.writeFileSync(temp, JSON.stringify(state, null, 2), "utf8")
+  fs.writeFileSync(temp, JSON.stringify(state, null, 2), { encoding: "utf8", mode: 0o600 })
   fs.renameSync(temp, FILE)
 }
 
@@ -368,6 +376,9 @@ export function resolved(): Resolved {
     mode: envMode("LARPCODE_MODE") ?? storedMode(state.mode) ?? Defaults.mode,
     marketplaceApiKey:
       envString("GAMBIARRA_API_KEY") ?? storedString(state.marketplaceApiKey) ?? Defaults.marketplaceApiKey,
+    // Keep the recovered account contract without loading tokens or enabling a login gate.
+    accountSessionToken: "",
+    accountSiteUrl: "",
     localGatewayEnabled:
       envBool("GAMBIARRA_GATEWAY_ENABLED") ??
       storedBool(state.localGatewayEnabled) ??

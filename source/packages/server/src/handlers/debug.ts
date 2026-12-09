@@ -15,6 +15,12 @@ export const DebugHandler = HttpApiBuilder.group(Api, "server.debug", (handlers)
       .handle(
         "debug.heapDump",
         Effect.fn("server.debug.heapDump")(function* (ctx) {
+          if (process.env.GAMBIARRA_NATIVE_RUST === "1") {
+            return yield* new InvalidRequestError({
+              message: "Heap snapshot export is disabled in production builds.",
+              field: "directory",
+            })
+          }
           const directory = ctx.query.directory
           if (directory !== undefined && !path.isAbsolute(directory))
             return yield* new InvalidRequestError({ message: "directory must be an absolute path", field: "directory" })

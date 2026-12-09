@@ -1,4 +1,163 @@
-# CatHorizon 0.2.0 — entrega
+# CatHorizon 0.3.0 — pacote Windows x64
+
+A `0.3.0` integra a recuperação selada `5.0.1-recovered.2` à árvore CatHorizon
+`0.2.0`. O escopo autorizado inclui todas as melhorias, jailbreaks/Auto JB,
+Auto Melhoria de Prompt e autonomia do PC, excluindo login Discord. Preserva
+Studio, marca de gato, preferências, gateway separado e proteções existentes.
+O importador inicial inventariou 1.517 módulos, 22 textos e duas dependências:
+1.464 imports, 45 entradas idênticas e 32 adaptações diferidas. Essas contagens
+descrevem decisões de importação, sem certificar integração funcional completa.
+
+Os fontes compilados estão congelados. A embalagem inclui esta documentação
+e o harness corrigido; os resultados finais ficam em `integrity-verification.json`
+e `final-delivery.json`, junto aos artefatos. O verificador cruza os 39 arquivos
+do payload, os inputs V5 e o vínculo entre fontes e motor; seu próprio escopo
+não executa o produto. O manifesto compilado conserva 1.811 fontes/2.963 assets.
+
+A tentativa anterior, preservada em `dist/release-0.3.0-package-attempt-2`,
+teve 12.762 arquivos de fontes e 4.604 inputs V5. Seu Source ZIP tinha SHA-256
+`119621e697d35509655981e0f3846494458da7f7c1cd5b14479ae9398003cbd9`.
+Esse hash não identifica a embalagem atual. Setup e payload mantêm seus bytes.
+
+| Artefato em `dist/release-0.3.0/` | Bytes | SHA-256 | Estado |
+| --- | ---: | --- | --- |
+| `CatHorizon-Payload.zip` | 352.650.468 | `a68fe4a60e6bbaee1db8de936bfcce427eccd2145ad36708c12b48d0578b30f4` | Gerado e verificado; preservado |
+| `CatHorizon-Setup.exe` | 354.449.408 | `1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e` | Gerado e verificado; instalação não comprovada |
+| `CatHorizon-Source.zip` | Ver `release.json` | Ver `release.json` e `SHA256SUMS` | Inclui documentos e harness finais; exige sua própria verificação |
+
+Instalação/reinstalação `0.3.0` não foram executadas. A instalação
+`0.2.0` e seu perfil são preservados; a coordenação não executará
+`install_real_test.py`, pois ele altera HKCU, PATH e atalhos reais. A leitura
+do GitHub anterior ao fechamento confirmou latest `v0.2.0`. A `0.3.0` é uma
+pré-release, mantendo o canal estável separado. `publication-verification.json`
+registra o resultado da publicação e a comparação dos assets; não se deduz upload
+pelo build. O destino Desktop da entrega é
+`%USERPROFILE%\Desktop\CatHorizon030`, sem sobrescrever `CatHorizon020`.
+
+O inventário `source/packages/v5-recovery/current-integration.json` conserva
+as decisões e hashes iniciais. O novo `tools/sync_030_provenance.py` completa
+os hashes finais, a origem `5.0.1` e a licença `NOASSERTION` do material
+recuperado, preservando preimages em `analysis/` antes de aplicar alterações.
+Os hashes e resultados históricos abaixo conservam suas versões originais.
+O consolidado é `analysis/version-0.3.0-validation.md`, mantido pelo lead.
+`analysis/version-0.3.0-provenance-preparation.md` conserva a preparação histórica.
+
+O pet cachorro/gato é um widget dentro da janela do aplicativo, mantendo a
+marca CatHorizon. O Studio passou em 35 checks no frontend servido pelo motor
+compilado, com 15 capturas e provas de cachorro, gato, dupla, movimento,
+persistência e OFF após recarga. A revisão visual de 10 PNGs mantém um achado
+menor de contraste no caminho do workspace e informa que a captura de OFF
+mostra o Studio, sem comprovar visualmente a ausência do pet no composer.
+
+A captura real aprovada `09-current-dog.png` foi copiada byte a byte pelo lead
+para `analysis/CatHorizon-0.3.0.png` e
+`dist/release-0.3.0/CatHorizon-0.3.0.png`: 862.888 bytes, SHA-256
+`450212389a4bd381ab712680ba221a5d63be98e4bac069b39cd08afd34b035fc`.
+Mostra cachorro e marca no frontend compilado; não é prova de instalação.
+
+O browser do host Rust usa janela externa dedicada de Edge/Chrome, sem
+`ReviewPane`, com perfil temporário, CDP e permissões canônicas. O smoke
+dedicado passou em 11 checks com Edge real e fixture loopback; não valida o
+adapter no executável integrado. Preview, Lighthouse e downloads estão
+indisponíveis nesse caminho. As demais capacidades têm cobertura parcial
+declarada no relatório, sem paridade integral do desktop Electron.
+
+O build do host concluiu com 8 testes unitários, 20 de integração e self-test
+`0.3.0+local`, sem iniciar o motor nem alterar o perfil, conforme
+`analysis/release-0.3.0-native-build.json`. O binário testado tem SHA-256
+`fa9d6f749bc48b7980f45dbc0771e40bf3aaf1595c128b2c0ccc75bf0b82f910`;
+essa prova inicial não cobre GUI, instalador ou bridge posteriormente alterada.
+O smoke nativo candidato 2 cobre separadamente o host real Tao/WebView2 e
+fechamento `WM_CLOSE` em 0,507 s, sem processos ou listeners pertencentes ao
+teste restantes; não houve instalação nessa prova. Dois plugins de catálogo
+foram desativados somente no perfil QA; o produto conserva as integrações.
+O checker `release-0.3.0-dependency-resolution-postinstall.json` passou após a
+instalação congelada serial do lead, com provider `3.0.19` e Effect `4.1.0`
+compartilhados. `release-0.3.0-reference-preservation.json` confirmou a referência
+intacta: 34.311 arquivos do manifesto e zero erros.
+
+`analysis/release-0.3.0-core-integration.md`, do auxiliar 1, registra 8.787 IDs
+de modelos da referência preservados entre 8.790 CatHorizon, 3/3 JBs embutidos,
+12/12 entradas de imagem, 76/76 arquivos de plugins de provedores e 5/5 de
+web models. A prova é estática e por fixtures; não declara inferência remota,
+disponibilidade universal dos modelos ou conclusão da bridge no executável.
+A revisão final somente leitura do auxiliar 1 confirmou 1.811 fontes e 2.963
+assets sem divergências, 8.787 definições de modelos iguais, três JBs idênticos
+em bytes, Infinite nos nove provedores, `WIRE_VERSION=2.3.0`, compactação
+preservada, OAuth Discord 404 e contrato `HTTP03` aprovado. A observação sobre
+PTY absoluto no relatório core é histórica; o resolver atual usa `createRequire`.
+
+O pacote de fontes candidato inclui `plugin-browser/src/external/**`,
+`src/connection.ts`, `src/tools.ts` e `README.md` nas adaptações manuais. Os
+arquivos novos independentes de `external/` recebem MIT da implementação
+CatHorizon; os módulos recuperados conservam `NOASSERTION` e seus avisos.
+Scripts e testes novos entram no ZIP. Relatórios JSON/MD da raiz `analysis/`
+mantêm seleção automática; os aninhados exigem caminhos declarados em
+`deliveryInputs`. Todos passam pelo mesmo sanitizador. Backups e preimages
+de subpastas permanecem excluídos.
+
+O verificador exige `source/VERSION`, `source/packages/cli/script/opencode-pty.ts`
+e `source/packages/core/src/models-dev/snapshot.txt`, com seus hashes na
+procedência atual. Também exige `analysis/release-0.3.0-engine-inputs.json`,
+gerado após compilar e copiado antes do Source ZIP. Cada `source_inputs` e
+`web_inputs` aponta a um caminho relativo a `source/`, com hash/tamanho iguais
+aos bytes arquivados. `engine:{sha256,bytes}` deve coincidir com o motor do
+payload e `release.json/sourceBuildInputs` identifica esse manifesto. Esse
+resultado pós-build não exige reescrever os fontes ou reaplicar o selo.
+
+Motor candidato: revisão `20261208-234406-26cff4`, 309.039.104 bytes, SHA-256
+`f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4`.
+O manifesto `analysis/release-0.3.0-engine-inputs.json` tem SHA-256
+`286d94da648a9c8718650d711d81ca02e0c1aca5b898e694f8b582bcdb6a488d` e
+vincula 1.811 fontes/2.963 assets. REA verificou 717 módulos e 2.034 regiões
+estaticamente; a inspeção REA não executou o binário.
+
+No motor candidato passaram 24 checks isolados de API, 56 do gateway,
+54 adicionais de Messages/Responses e cinco contratos, incluindo geração
+local Auto JB. O composer candidato 2 passou em 21 checks com controles reais
+e persistência; o enhancer recebeu resposta HTTP de fixture, e YouTube chamou
+somente o mock `openExternal`, sem abertura do navegador ou reprodução de vídeo.
+As contagens têm escopos próprios, sem soma como testes únicos da release.
+
+QA disponibilizou `release-0.3.0-source-tests-final.json` e
+`release-0.3.0-source-tests-final-coverage.json`. O primeiro registra
+`failed_or_incomplete`, incluindo rodadas HTTP e pet com falha. Esses resultados
+ficam preservados no pacote sem transformá-los em aprovação da release.
+O follow-up `release-0.3.0-source-tests-final-v2.json` passou em 3 contratos
+HTTP e 7 de pets, com cobertura estática em `-v2-coverage.json`; não representa
+reexecução integral das suítes anteriores. Os 30 passes anteriores são apenas
+referidos; o guard registrou `imports:{}`, portanto zero imports auditados
+nessa rodada. Não são 40 testes novos.
+
+O smoke inicial do setup, em
+`analysis/release-0.3.0-installer-ui-candidate-1/report.json`, falhou em
+`document_title_cathorizon`. O título observado foi `CatHorizon 0.3.0`,
+rejeitado pela asserção legada de título fixo. O auxiliar 3 corrigiu o harness
+para exigir título, versão e marca contra payload embutido e metadados Windows;
+informou sintaxe e 33 contratos sintéticos aprovados, sem mudar o produto.
+O script congelado tem SHA-256
+`3f8ff56bf38ec385f887c04ca39d8fce7ba0c03ce73d987b973f532bf8736977`.
+
+A coordenação executou a GUI candidata 2 com o mesmo setup:
+`analysis/release-0.3.0-installer-ui-candidate-2/report.json` registra 13/13,
+fase completa, sem erros, título/marca/metadados `0.3.0`, payload embutido
+conferido, captura 880×610, IPC capturado/restaurado, sem erro de console
+observado e raiz encerrada. `installation_executed:false` e
+`product_modified:false` delimitam a prova: não houve instalação. A rodada
+inicial permanece como falha histórica, sem reclassificação.
+
+Os cinco auxiliares originais, entregas e horários observados estão em
+`analysis/release-0.3.0-team.json`; os registros não são horas de trabalho
+contínuo. QA4 concluiu
+`analysis/release-0.3.0-final-review-candidate-1.json`, sem blockers no escopo
+revisto de hashes, inventários e exportação delimitada, sem aprovar instalação
+ou publicação. A rodada
+`0.3.0` não executou inferência remota nem varredura antivírus e conserva
+`runtimeParityVerified:false`. Catálogos não comprovam disponibilidade,
+quotas ou eficácia de jailbreaks. Os 48 diagnósticos históricos de tipos
+permanecem documentados, sem aprovação global do grafo de tipos.
+
+## Entrega histórica 0.2.0
 
 A entrega Windows x64 `0.2.0` expande a base estabilizada da `0.1.3` com o
 **CatHorizon Studio** (6 abas CSP `'self'` em `v5-web`: Aparência com 53 cenas
@@ -67,7 +226,7 @@ favicons e a variante vermelha do Auto JB. Arte vetorial e derivados estão em
 `assets/`, sob licença MIT; referências antigas permanecem somente na análise
 local. Os hashes de cada revisão ficam em `release.json` e `SHA256SUMS`.
 
-## Arquivos
+## Arquivos da entrega histórica 0.2.0
 
 - `CatHorizon-Setup.exe`: instalador com o payload real embutido;
 - `CatHorizon-Payload.zip`: aplicativo, CLI, modelo Whisper e helpers;
@@ -140,11 +299,16 @@ O comparativo histórico da `0.1.2` está em
 `analysis/provider-latency-comparison.json`, com n=1 por cliente/modelo. Não
 mede a abertura da `0.1.3` nem garante paridade de velocidade.
 
-O contrato de entrada inclui `/v1/models` e `/v1/chat/completions` com JSON, SSE
-e ferramentas, autenticados por Bearer próprio; `/health` é público. Modelos
-excluídos ou desconhecidos retornam 404 antes de SSE. `/v1/responses` não é uma
-entrada suportada e retorna 404. Protocolos nativos, hooks HTTP canônicos,
-permissões e configurações privadas dos provedores continuam preservados.
+O contrato atual `0.3.0` inclui `/v1/models`, `/v1/chat/completions`,
+`/v1/messages` e `/v1/responses`, com autenticação própria; `/health` é público.
+Messages/Responses passaram em 54 contratos adicionais de JSON/SSE,
+ferramentas, autenticação e exclusões com fixture local, conforme
+`analysis/release-0.3.0-gateway-protocols-candidate-1.json`. Catálogo separado,
+exclusões e failover opt-in permanecem preservados. Modelos excluídos ou
+desconhecidos retornam 404 antes de SSE; isso não torna a rota Responses
+indisponível na `0.3.0`. Protocolos nativos, hooks HTTP canônicos, permissões
+e configurações privadas dos provedores continuam preservados. As afirmações
+de Responses 404 nas seções históricas conservam o escopo daquelas versões.
 
 No histórico da `0.1.2`, revisão `20261206-205141-6a5793`, o gateway passou na chamada real:
 `ovhcloud/DeepSeek-V4.1-Flash-1017` retornou HTTP 200 e `OK` exato, com catálogo

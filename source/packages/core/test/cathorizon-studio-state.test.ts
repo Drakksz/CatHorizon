@@ -44,6 +44,16 @@ afterAll(() => {
 })
 
 describe("CatHorizonStudioState", () => {
+  test("upgrades older settings and preserves the selected prompt mode across partial writes", () => {
+    expect(CatHorizonStudioState.sanitizeState({ theme: "nebula" }).promptEnhancer).toEqual({
+      enabled: false, mode: "auto",
+    })
+    CatHorizonStudioState.updateState({ promptEnhancer: { enabled: true, mode: "surgical" } })
+    CatHorizonStudioState.updateState({ promptEnhancer: { enabled: false, mode: "unknown" } })
+    CatHorizonStudioState.updateState({ hud: { enabled: true } })
+    expect(CatHorizonStudioState.getState().promptEnhancer).toEqual({ enabled: false, mode: "surgical" })
+  })
+
   test("returns clean native CatHorizon defaults on fresh profile", () => {
     const st = CatHorizonStudioState.getState()
     expect(st.theme).toBe("default")
@@ -130,6 +140,16 @@ describe("CatHorizonStudioState", () => {
     expect(cleared.wallpaper.file).toBe("")
     expect(CatHorizonStudioState.readWallpaper()).toBeUndefined()
     expect(fs.existsSync(path.join(CatHorizonStudioState.studioDirPath(), "wallpaper.gif"))).toBe(false)
+  })
+
+  test("retains dog and cat selections, placement and scale through disk reloads and unrelated writes", () => {
+    const mascot = { enabled: true, primary: "dog", secondary: "cat", duo: true, position: "left", scale: 1.2, glow: false }
+    CatHorizonStudioState.updateState({ mascot })
+    expect(JSON.parse(fs.readFileSync(CatHorizonStudioState.stateFilePath(), "utf8")).mascot).toEqual(mascot)
+    CatHorizonStudioState.updateState({ hud: { enabled: true } })
+    expect(CatHorizonStudioState.getState().mascot).toEqual(mascot)
+    CatHorizonStudioState.updateState({ mascot: { primary: "cat", secondary: "dog" } })
+    expect(CatHorizonStudioState.getState().mascot).toEqual({ ...mascot, primary: "cat", secondary: "dog" })
   })
 
   test("resetState restores defaults and clears wallpaper files", () => {

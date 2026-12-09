@@ -1,0 +1,7 @@
+{
+    "path":  "${PROJECT_ROOT}\\dist\\release-0.3.0\\CatHorizon-Setup.exe",
+    "size":  354449408,
+    "sha256":  "1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e",
+    "payload":  "${PROJECT_ROOT}\\dist\\release-0.3.0\\CatHorizon-Payload.zip",
+    "executed":  false
+}

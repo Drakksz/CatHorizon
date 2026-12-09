@@ -1,0 +1,99 @@
+{
+    "schema_version": 1,
+    "raw_stdout_preserved": "analysis/release-0.3.0-package-build-candidate-3.stdout.log",
+    "raw_stdout_sha256": "415054fc8a815a4201fe2ba04027e4a9f379bf774384893230fd72f1c8e1635a",
+    "package_assembly": "passed",
+    "console_postprocessing": {
+        "status": "failed",
+        "error": "ConvertFrom-Json rejected multiple JSON documents in stdout",
+        "reason": "Archive summary precedes the final release object; artifact verification passed separately."
+    },
+    "archive_result": {"archive": "${PROJECT_ROOT}\\dist\\release-0.3.0\\CatHorizon-Source.zip", "files": 12762, "sha256": "119621e697d35509655981e0f3846494458da7f7c1cd5b14479ae9398003cbd9", "upstream_commit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1"},
+    "release_result": {
+    "name":  "CatHorizon",
+    "version":  "0.3.0",
+    "payload":  {
+                    "archive":  "${PROJECT_ROOT}\\dist\\release-0.3.0\\CatHorizon-Payload.zip",
+                    "artifact_type":  "application-payload",
+                    "file_count":  39,
+                    "parity_verified":  false,
+                    "sha256":  "a68fe4a60e6bbaee1db8de936bfcce427eccd2145ad36708c12b48d0578b30f4",
+                    "stage":  "${PROJECT_ROOT}\\dist\\release-0.3.0\\package",
+                    "status":  "created"
+                },
+    "engine":  "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261208-234406-26cff4\\cli\\cli-windows-x64\\bin\\opencode.exe",
+    "desktop":  "${PROJECT_ROOT}\\dist\\native\\CatHorizon.exe",
+    "sourceBuildEvidence":  {
+                                "source":  "ArthurSimin/GambiarraInfinite",
+                                "baseCommit":  "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+                                "provenance":  "Public MIT base plus recovered V5 source integration; see sourceProvenance for per-file origins.",
+                                "reconstruction":  "V5 stored-source differences with verified reconstructed web assets; not the original binary.",
+                                "buildRevision":  "20261208-234406-26cff4",
+                                "variant":  "V5",
+                                "sourceProvenance":  "${PROJECT_ROOT}\\source\\packages\\v5-recovery\\provenance.json",
+                                "webProvenance":  "${PROJECT_ROOT}\\source\\packages\\v5-web\\provenance.json",
+                                "target":  "Cli",
+                                "version":  "0.3.0",
+                                "bun":  "1.4.4",
+                                "started":  "2026-12-08T23:44:06.4813530-03:00",
+                                "finished":  "2026-12-08T23:45:15.3750335-03:00",
+                                "success":  true,
+                                "exitCode":  0,
+                                "failure":  null,
+                                "log":  "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261208-234406-26cff4\\build.log",
+                                "webOutput":  "${PROJECT_ROOT}\\source\\packages\\v5-web\\assets",
+                                "desktopOutput":  null,
+                                "artifacts":  [
+                                                  {
+                                                      "path":  "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261208-234406-26cff4\\cli\\cli-windows-x64\\bin\\cathorizon.exe",
+                                                      "sha256":  "F6C4F4F6C7BD971A8D72602AAC9C4CA6883808BA99B42C3C4A80454C9CD9A9B4",
+                                                      "bytes":  309039104
+                                                  },
+                                                  {
+                                                      "path":  "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261208-234406-26cff4\\cli\\cli-windows-x64\\bin\\opencode.exe",
+                                                      "sha256":  "F6C4F4F6C7BD971A8D72602AAC9C4CA6883808BA99B42C3C4A80454C9CD9A9B4",
+                                                      "bytes":  309039104
+                                                  }
+                                              ],
+                                "testsRun":  false,
+                                "productStarted":  false,
+                                "dependenciesInstalled":  false
+                            },
+    "sourceBuildReport":  "${PROJECT_ROOT}\\analysis\\release-0.3.0-engine-build-candidate-1.json",
+    "sourceBuildInputs":  {
+                              "path":  "analysis/release-0.3.0-engine-inputs.json",
+                              "sha256":  "286d94da648a9c8718650d711d81ca02e0c1aca5b898e694f8b582bcdb6a488d",
+                              "bytes":  885403,
+                              "engine":  {
+                                             "sha256":  "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+                                             "bytes":  309039104
+                                         },
+                              "source_inputs":  1811,
+                              "web_inputs":  2963,
+                              "success":  true
+                          },
+    "validatedInstallerInput":  "${PROJECT_ROOT}\\dist\\release-0.3.0-package-attempt-1\\CatHorizon-Setup.exe",
+    "validatedInstallerSha256":  "1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e",
+    "artifacts":  [
+                      {
+                          "path":  "${PROJECT_ROOT}\\dist\\release-0.3.0\\CatHorizon-Payload.zip",
+                          "size":  352650468,
+                          "sha256":  "a68fe4a60e6bbaee1db8de936bfcce427eccd2145ad36708c12b48d0578b30f4"
+                      },
+                      {
+                          "path":  "${PROJECT_ROOT}\\dist\\release-0.3.0\\CatHorizon-Setup.exe",
+                          "size":  354449408,
+                          "sha256":  "1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e"
+                      },
+                      {
+                          "path":  "${PROJECT_ROOT}\\dist\\release-0.3.0\\CatHorizon-Source.zip",
+                          "size":  82722075,
+                          "sha256":  "119621e697d35509655981e0f3846494458da7f7c1cd5b14479ae9398003cbd9"
+                      }
+                  ],
+    "runtimeParityVerified":  false,
+    "networkComponentsInstalledDuringBuild":  false,
+    "integrityVerified":  true,
+    "integrityReport":  "${PROJECT_ROOT}\\dist\\release-0.3.0\\integrity-verification.json"
+    }
+}

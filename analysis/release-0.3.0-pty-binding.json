@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "checks": 4,
+  "helperVersion": "0.5.2",
+  "expectedSha256": "11340688cb76d2ba827d73fa86d473164cc4a1d855e4ca912e963da3095974cc",
+  "cachedHelperTamperingRejected": true,
+  "helperExecuted": false
+}

@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "owner": "auxiliar 2",
+  "version": "0.3.0",
+  "scope": "Grafo potencial e fluxo dos callbacks, sem execução completa do aplicativo ou servidor.",
+  "graph": {
+    "entries": [
+      "_assets/index-DwT3m3xH.js",
+      "_assets/cathorizon-studio.js"
+    ],
+    "eagerModules": 69,
+    "potentialModules": 2545,
+    "preloadModules": 67,
+    "missingImports": [],
+    "unresolvedDynamicImports": [],
+    "authRoutes": [],
+    "currentChunksReachable": [
+      {
+        "file": "_assets/logo-_3Tz97HL.js",
+        "reachable": true,
+        "sha256": "b486ad7a8b6f716c9729d8a038b634031541c1eb63e00b37dc9f880b8748d96b"
+      },
+      {
+        "file": "_assets/shell-LvijhyD3.js",
+        "reachable": true,
+        "sha256": "a5282c9088d36a3a158a2253a9d152a4ebdbd3e2e0fba460c3fc7c94c75e7d62"
+      },
+      {
+        "file": "_assets/image-studio-C7X_PFT9.js",
+        "reachable": true,
+        "sha256": "a6e106058bb79dfb78fff7d00020a7837999a6029a313ad1205d3da52e84dbd9"
+      },
+      {
+        "file": "_assets/cathorizon-studio.js",
+        "reachable": true,
+        "sha256": "20f8eac3a5d1360d4737df7867df43727aa2502242d75b996fadeda37e5f5bfe"
+      },
+      {
+        "file": "_assets/cathorizon-composer-actions.js",
+        "reachable": true,
+        "sha256": "630627e523c92a0927ef1dddf05aa78129e65852a667d829de21177fb21e6d42"
+      },
+      {
+        "file": "cathorizon-local-actions.js",
+        "reachable": true,
+        "sha256": "c16fb8ccfca4e9cbfc64133a15966428d98f6f77e408a41c033308c12e7f4a1e"
+      }
+    ],
+    "preservedLegacyEntryReachable": false,
+    "interpretation": "Estáticos são avaliados com os scripts de entrada. Imports dinâmicos e tabelas Vite delimitam alcance potencial, sem alegar montagem de todos os componentes."
+  },
+  "account": {
+    "bindings": {
+      "ov": {
+        "declaration": "ov = e => S(iv.Provider, {\n  value: {\n    status: () => 'disabled',\n    profile: () => undefined,\n    siteUrl: () => '',\n    error: () => undefined,\n    syncing: () => false,\n    generatingKey: () => false,\n    refresh: async () => {},\n    syncRoles: async () => ({\n      ok: false\n    }),\n    generateMarketplaceKey: async () => ({\n      ok: false\n    }),\n    logout: async () => {},\n    startDiscordLogin: async () => ({\n      ok: false,\n      error: 'Login Discord indisponível no CatHorizon.'\n    }),\n    pollDiscordLogin: async () => ({\n      ok: false,\n      status: 'disabled'\n    })\n  },\n  get children() {\n    return e.children;\n  }\n})",
+        "line": 10508,
+        "references": [
+          {
+            "line": 41094,
+            "parent": "CallExpression"
+          }
+        ]
+      },
+      "cv": {
+        "declaration": "cv = () => null",
+        "line": 10538,
+        "references": []
+      },
+      "$X": {
+        "declaration": "$X = () => null",
+        "line": 41601,
+        "references": [
+          {
+            "line": 41720,
+            "parent": "CallExpression"
+          }
+        ]
+      },
+      "lX": {
+        "declaration": "function lX() {\n  return null;\n}",
+        "line": 41132,
+        "references": [
+          {
+            "line": 41699,
+            "parent": "CallExpression"
+          }
+        ]
+      },
+      "dX": {
+        "declaration": "function dX() {\n  return null;\n}",
+        "line": 41138,
+        "references": [
+          {
+            "line": 41699,
+            "parent": "CallExpression"
+          }
+        ]
+      },
+      "Q_": {
+        "declaration": "Q_ = M(`<button type=button class=gb-login-discord-btn><span>`)",
+        "line": 10496,
+        "references": []
+      },
+      "$_": {
+        "declaration": "$_ = M(`<div class=gb-login-gate data-testid=gambiarra-login-gate><div class=gb-login-stage><div class=gb-login-card><div class=gb-login-card-beam aria-hidden=true></div><div class=gb-login-card-inner><div class=gb-login-brand><p class=gb-login-subtitle>Conecte sua conta do Discord para liberar o motor, sincronizar seus cargos e carregar sua chave do Marketplace automaticamente.`)",
+        "line": 10497,
+        "references": []
+      },
+      "tv": {
+        "declaration": "tv = M(`<div class=gb-login-waiting><div class=gb-login-waiting-head><span class=gb-login-spinner></span><span>Aguardando autorização no navegador...</span></div><p class=gb-login-waiting-hint>Conclua o login no Discord na aba que abrimos. Assim que aprovar, o app libera sozinho.</p><div class=gb-login-waiting-actions><button type=button class=gb-login-btn-secondary>Abrir navegador novamente</button><button type=button class=gb-login-btn-secondary></button><button type=button class=gb-login-btn-ghost>Cancelar`)",
+        "line": 10499,
+        "references": []
+      },
+      "ev": {
+        "declaration": "ev = M(`<div class=gb-login-checking><span class=gb-login-spinner></span><span>Verificando sua sessão com GambiarraAPI...`)",
+        "line": 10498,
+        "references": []
+      },
+      "$Y": {
+        "declaration": "$Y = M(`<button type=button data-slot=gambiarra-discord-pill aria-label=Discord title=discord.gg/gambiarra class=\"group inline-flex h-8 cursor-pointer appearance-none items-center gap-1.5 rounded-full border border-v2-border-border-muted bg-v2-background-bg-layer-02 px-3 text-[11px] leading-4 font-[530] text-v2-text-text-muted no-underline shadow-sm transition-[background-color,border-color,color] duration-150 ease-out hover:border-v2-border-border-base hover:bg-v2-background-bg-layer-03 hover:text-v2-text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-v2-border-border-focus motion-reduce:transition-none [app-region:no-drag]\"><span class=whitespace-nowrap>Discord`)",
+        "line": 41122,
+        "references": []
+      },
+      "eX": {
+        "declaration": "eX = M(`<button type=button data-slot=larpcode-website-pill aria-label=\"Open GambiarraAPI\"title=\"Visitar GambiarraAPI\"class=\"group fixed bottom-4 left-[9.5rem] z-[9999] inline-flex h-8 cursor-pointer appearance-none items-center gap-1.5 rounded-full border border-v2-border-border-muted bg-v2-background-bg-layer-02 px-3 text-[11px] leading-4 font-[530] text-v2-text-text-muted no-underline shadow-sm transition-[background-color,border-color,color] duration-150 ease-out hover:border-v2-border-border-base hover:bg-v2-background-bg-layer-03 hover:text-v2-text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-v2-border-border-focus motion-reduce:transition-none [app-region:no-drag]\"><span class=\"flex h-4 w-4 shrink-0 items-center justify-center\"><svg xmlns=http://www.w3.org/2000/svg viewBox=\"0 0 16 16\"fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round stroke-linejoin=round class=\"h-3.5 w-3.5\"aria-hidden=true><circle cx=8 cy=8 r=6.5></circle><path d=\"M1.5 8h13\"></path><path d=\"M8 1.5c1.8 2 2.75 4.1 2.75 6.5S9.8 12.5 8 14.5\"></path><path d=\"M8 1.5c-1.8 2-2.75 4.1-2.75 6.5S6.2 12.5 8 14.5\"></path></svg></span><span class=whitespace-nowrap>GambiarraAPI`)",
+        "line": 41123,
+        "references": []
+      }
+    },
+    "settingsGroup": {
+      "declaration": "cp = []",
+      "line": 13935,
+      "references": [
+        {
+          "line": 14151,
+          "parent": "MemberExpression"
+        }
+      ]
+    },
+    "settingsComponent": {
+      "declaration": "Ys = () => null",
+      "line": 7081,
+      "references": [
+        {
+          "line": 14209,
+          "parent": "CallExpression"
+        }
+      ]
+    },
+    "forbiddenNetworkCalls": [],
+    "templatesPresentButUnmounted": true
+  },
+  "csp": {
+    "source": "source/packages/cli/src/services/web-ui.ts:100",
+    "scriptPolicy": "'self' 'wasm-unsafe-eval' e somente hash do preload inline",
+    "inlineScriptCount": 1,
+    "themeSha256Base64": "JLD71dCktQH92I2jV0DJIJ19ktJf+8mzMJXF9XLuf8I=",
+    "studioExternalScript": true,
+    "unsafeInlineScripts": false,
+    "note": "Política conferida no fonte; cabeçalho servido pelo compilado permanece validação do lead."
+  },
+  "runtimeFixtures": {
+    "checks": [
+      "Provider de conta entrega children, status disabled e nenhum sucesso fictício de autenticação.",
+      "Gate, perfil e promoções retornam null; templates Discord sem referências; grupo de conta vazio.",
+      "Os quatro modos percorrem o callback real de seleção e POST /prompt-enhancer com o mode escolhido.",
+      "Melhorar rascunho usa force:true, aplica o resultado e conserva o modo selecionado.",
+      "Regras customizadas percorrem onSave e Ctrl+Shift+E chama a melhoria manual.",
+      "O desvio real kf/le aciona YouTube, pasta, Explorer e clipboard pelo helper real, sem chamar enhancer.",
+      "Studio inicia em DOM isolado, mostra seis abas e escolha dog/cat; change envia e conserva dog na fixture de estado.",
+      "Probe real ue/image-studio repetido: seis contratos, sem sobrescrever evidência anterior."
+    ],
+    "pass": 8,
+    "fail": 0,
+    "enhancerModes": [
+      {
+        "id": "auto",
+        "name": "Auto (Inteligente)",
+        "shortName": "Auto",
+        "description": "Detecta intenção + stack do workspace automaticamente e gera o prompt ideal sem exagero."
+      },
+      {
+        "id": "architect",
+        "name": "Arquiteto / Build Pro",
+        "shortName": "Build Pro",
+        "description": "Transforma ideias de sites, apps, jogos e features em especificações completas de produção."
+      },
+      {
+        "id": "surgical",
+        "name": "Cirúrgico / Debug",
+        "shortName": "Debug",
+        "description": "Foco em causa raiz, arquivos exatos do projeto, correção mínima segura e verificação."
+      },
+      {
+        "id": "ultra",
+        "name": "Ultra / God Mode",
+        "shortName": "Ultra",
+        "description": "Especificação XML completa (<objective>, <context>, <requirements>, <constraints>, <verification>)."
+      }
+    ],
+    "requestRoutes": [
+      {
+        "route": "/_larpcode/prompt-enhancer",
+        "method": "POST",
+        "body": "{\"mode\":\"auto\"}"
+      },
+      {
+        "route": "/_larpcode/prompt-enhancer",
+        "method": "POST",
+        "body": "{\"mode\":\"architect\"}"
+      },
+      {
+        "route": "/_larpcode/prompt-enhancer",
+        "method": "POST",
+        "body": "{\"mode\":\"surgical\"}"
+      },
+      {
+        "route": "/_larpcode/prompt-enhancer",
+        "method": "POST",
+        "body": "{\"mode\":\"ultra\"}"
+      },
+      {
+        "route": "/_larpcode/prompt-enhancer/enhance",
+        "method": "POST",
+        "body": "{\"text\":\"Criar uma tela fixture\",\"mode\":\"surgical\",\"force\":true}"
+      },
+      {
+        "route": "/_larpcode/prompt-enhancer",
+        "method": "POST",
+        "body": "{\"customInstructions\":\"Regra fixture\"}"
+      }
+    ],
+    "localBridgeCalls": [
+      {
+        "method": "openExternal",
+        "value": "https://www.youtube.com/"
+      },
+      {
+        "method": "openDirectory",
+        "value": "C:\\fixture"
+      },
+      {
+        "method": "revealPath",
+        "value": "C:\\fixture\\text.txt"
+      },
+      {
+        "method": "copy",
+        "value": "texto fixture"
+      }
+    ],
+    "studioVirtualRequests": [
+      {
+        "route": "/_larpcode/studio/state",
+        "method": "GET"
+      },
+      {
+        "route": "/_larpcode/studio/state",
+        "method": "POST"
+      },
+      {
+        "route": "/_larpcode/usage/analytics",
+        "method": "GET"
+      },
+      {
+        "route": "/_larpcode/claude/status",
+        "method": "GET"
+      },
+      {
+        "route": "/_larpcode/claude/usage",
+        "method": "GET"
+      },
+      {
+        "route": "/_larpcode/sessions/recent",
+        "method": "GET"
+      },
+      {
+        "route": "/_larpcode/jb/verify-loaded",
+        "method": "GET"
+      },
+      {
+        "route": "/_larpcode/backups",
+        "method": "GET"
+      },
+      {
+        "route": "/_larpcode/studio/catalog",
+        "method": "GET"
+      },
+      {
+        "route": "/_larpcode/studio/catalog/job",
+        "method": "GET"
+      },
+      {
+        "route": "/_larpcode/gateway",
+        "method": "GET"
+      },
+      {
+        "route": "/_larpcode/updates/status",
+        "method": "GET"
+      }
+    ],
+    "pet": {
+      "pass": 6,
+      "fail": 0,
+      "checks": [
+        "dog sprite renders in idle mode",
+        "typing moves the original walker at 175 ms intervals",
+        "working session selects sleeping sprite",
+        "cat sprite, left placement, scale and aura react to Studio settings",
+        "Auto JB preserves sprite transformation and puff",
+        "saved OFF hides the pet"
+      ],
+      "component": "source/packages/v5-web/assets/_assets/image-studio-C7X_PFT9.js#ue",
+      "environment": "happy-dom + production Solid and DOM runtime, component dependency closure only",
+      "applicationStarted": false,
+      "serverStarted": false,
+      "personalProfileRead": false,
+      "screenshots": false
+    },
+    "networkAccess": false,
+    "originalExecuted": false,
+    "applicationEntryExecuted": false,
+    "serverStarted": false,
+    "personalProfilesRead": false,
+    "screenshots": false
+  },
+  "qaSelectors": {
+    "studio": {
+      "trigger": "#chStudioTrigger",
+      "dialog": "[role=\"dialog\"][aria-label=\"CatHorizon Studio\"]",
+      "tabs": ".ch-st-tabs [role=\"tab\"]",
+      "tabLabels": [
+        "Aparência",
+        "Uso & Handoff",
+        "Auto JB+ & Backups",
+        "Catálogo Dev",
+        "Scanner Estático",
+        "Sistema, Gateway & Updates"
+      ],
+      "openSystem": "window.__CATHORIZON_STUDIO__.open('system')"
+    },
+    "pet": {
+      "rendered": ".gb-dog-pet-stage[data-cathorizon-pet]",
+      "dog": ".gb-dog-pet-stage[data-cathorizon-pet=\"dog\"]",
+      "cat": ".gb-dog-pet-stage[data-cathorizon-pet=\"cat\"]",
+      "modes": "[data-pet-mode=idle], [data-pet-mode=walking], [data-pet-mode=sleeping]",
+      "walker": ".gb-dog-pet-walker",
+      "transform": ".gb-dog-pet-sprite--transforming",
+      "duo": ".ch-pr-mascot-dock .ch-pr-pet",
+      "controls": {
+        "enabled": "[data-cathorizon-pet-control=\"enabled\"]",
+        "primary": "[data-cathorizon-pet-control=\"primary\"]",
+        "secondary": "[data-cathorizon-pet-control=\"secondary\"]",
+        "position": "[data-cathorizon-pet-control=\"position\"]",
+        "scale": "[data-cathorizon-pet-control=\"scale\"]",
+        "duo": "[data-cathorizon-pet-control=\"duo\"]",
+        "glow": "[data-cathorizon-pet-control=\"glow\"]"
+      },
+      "location": "Acima do composer dentro da WebView; nenhuma janela de pet externa.",
+      "behavior": "Typing: passos de 6 px a cada 175 ms entre -58 e 0; working: sleeping; Auto JB: transformação de 650 ms. Dupla usa dock Canvas próprio."
+    },
+    "enhancer": {
+      "toggle": "[data-slot=\"gambiarra-prompt-enhancer-toggle\"]",
+      "active": "[data-slot=\"gambiarra-prompt-enhancer-toggle\"][aria-pressed=\"true\"]",
+      "modeMenu": "button[aria-label^=\"Modo do Prompt Enhancer (\"]",
+      "modeItems": ".gb-rich-menu-item",
+      "modeLabels": [
+        "Auto (Inteligente)",
+        "Arquiteto / Build Pro",
+        "Cirúrgico / Debug",
+        "Ultra / God Mode"
+      ],
+      "manualItemText": "Melhorar rascunho agora",
+      "customItemText": "Adicionar regras customizadas… / Regras customizadas (ativo)…",
+      "customDialogTitle": "Prompt Enhancer · Regras customizadas",
+      "customTextArea": "[role=\"dialog\"] textarea[rows=\"10\"]",
+      "saveText": "Salvar",
+      "keyboard": "Control+Shift+E",
+      "stage": "[data-pe-stage]",
+      "banner": ".gb-pe-banner[role=\"status\"]",
+      "editor": "[data-component=\"composer-editor\"][contenteditable=\"true\"]",
+      "submit": "button[data-action=\"composer-submit\"]",
+      "cancel": "button[title=\"Cancelar e voltar ao rascunho (Esc)\"]",
+      "edit": "button[title=\"Pausar envio para editar o prompt aprimorado (Esc)\"]",
+      "sendNow": "button[title=\"Enviar agora (Enter)\"]",
+      "submitDelayMs": 1150
+    },
+    "accountAbsent": [
+      "[data-testid=gambiarra-login-gate]",
+      ".gb-login-discord-btn",
+      "[data-slot=gambiarra-discord-pill]",
+      "[data-slot=larpcode-website-pill]",
+      ".gb-mac-profile-page:not(.gb-webmodels-page)"
+    ],
+    "workspace": {
+      "project": "[data-action=\"prompt-project\"]",
+      "branch": "[data-action=\"prompt-branch\"]",
+      "menu": ".new-session-location",
+      "workspaceRow": ".new-session-location-workspace",
+      "selected": ".new-session-location-option[aria-selected=\"true\"]",
+      "settings": "[data-testid=\"settings-screen\"]"
+    },
+    "webModels": {
+      "url": "/settings?tab=web-models",
+      "page": ".gb-webmodels-page",
+      "cards": ".gb-webmodels-card",
+      "labels": [
+        "Conectar conta (Abrir navegador)",
+        "Verificar conexão",
+        "Testar headless",
+        "Desconectar"
+      ],
+      "note": "Logins de provedores permanecem independentes do Discord. Não usar contas pessoais no smoke."
+    },
+    "youtube": {
+      "editor": "[data-component=\"composer-editor\"][contenteditable=\"true\"]",
+      "text": "abra o youtube",
+      "submit": "button[data-action=\"composer-submit\"]",
+      "expectedNativeMethod": "window.__CATHORIZON_NATIVE__.openExternal",
+      "expectedUrl": "https://www.youtube.com/",
+      "expectation": "O click chama a bridge e limpa o rascunho; não precisa de modelo nem envia ao enhancer."
+    }
+  },
+  "findings": [],
+  "limits": [
+    "DOM com happy-dom e callbacks extraídos não validam layout WebView2, CSP realmente entregue nem inferência remota.",
+    "Imports calculados são registrados; alcance potencial não equivale a execução de toda a aplicação.",
+    "Jailbreaks, autonomia e protocolos preservam os contratos do servidor; esta revisão não demonstra eficácia remota.",
+    "QA4/lead executará o compilado final e as capturas com perfil isolado."
+  ],
+  "sourceChanged": [],
+  "previousReportsUnchanged": true
+}

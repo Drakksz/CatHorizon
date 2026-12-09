@@ -3,6 +3,9 @@ export * as BrowserSkill from "./skill.js"
 import { AbsolutePath } from "@opencode/schema/schema"
 import { Skill } from "@opencode/schema/skill"
 import { Browser } from "./rpc.js"
+import { externalBrowserEnabled } from "./external/launcher.js"
+
+const external = externalBrowserEnabled()
 
 export const id = Skill.ID.make("browser")
 
@@ -11,12 +14,16 @@ export const info = Skill.Info.make({
   id,
   name: Skill.Name.make("Browser"),
   description:
-    "Use the in-app browser: open and read pages, click and fill forms, take screenshots, check console and network logs, and profile performance and memory. Load it before your first browser tool call.",
+    external
+      ? "Use the dedicated Edge/Chrome window: open pages, use snapshots and forms, take screenshots and inspect console/network. Load before a browser call. Preview, Lighthouse and downloads are unavailable in this host."
+      : "Use the in-app browser: open and read pages, click and fill forms, take screenshots, check console and network logs, and profile performance and memory. Load it before your first browser tool call.",
   path: AbsolutePath.make("skill://browser/SKILL.md"),
   content: [
     "# In-app browser",
     "",
-    "The browser tools drive a Chromium browser inside the user's OpenCode desktop app. Its tabs show in the app's Review pane, so the user sees what you do and can use the same tabs. Call the tools from code mode as `tools.browser.*`; `search({ namespace: \"browser\" })` lists their exact signatures.",
+    external
+      ? "The browser tools drive a separate visible Edge/Chrome window owned by this session. It uses a fresh temporary profile and private CDP transport. It opens after canonical browser permission succeeds. It does not use the user's browser profile or the Rust app's Review pane. Preview, Lighthouse and downloads are unavailable; never report them as completed. Call tools from Code Mode as `tools.browser.*`; search lists the canonical signatures."
+      : "The browser tools drive a Chromium browser inside the user's OpenCode desktop app. Its tabs show in the app's Review pane, so the user sees what you do and can use the same tabs. Call the tools from code mode as `tools.browser.*`; `search({ namespace: \"browser\" })` lists their exact signatures.",
     "",
     "## Basics",
     "",
@@ -29,7 +36,9 @@ export const info = Skill.Info.make({
     "",
     "## Show the user",
     "",
-    "- `tools.browser.preview({ path })` opens a file you made, such as an image, HTML, PDF, Markdown, Mermaid diagram, CSV or video, in the Review pane. Use it instead of pasting or describing the file.",
+    external
+      ? "- Local file preview is unavailable in this host. Browser navigation accepts only HTTP, HTTPS and about:blank."
+      : "- `tools.browser.preview({ path })` opens a file you made, such as an image, HTML, PDF, Markdown, Mermaid diagram, CSV or video, in the Review pane. Use it instead of pasting or describing the file.",
     "- New tabs open in front by default so the user can watch. Pass `focus: false` only when the user asked you to work in the background.",
     "- `screenshot` needs a focused tab in a visible window: call `tools.browser.tabs.focus` first. It returns the image for you to look at and a server-local file path.",
     "",
@@ -55,7 +64,7 @@ export const info = Skill.Info.make({
     "",
     "- Page load: `trace.start`, `reload`, `trace.stop`, then `trace.analyze` with the file ID `trace.stop` returned.",
     "- JavaScript hot spots: `cpu.start`, the interaction, `cpu.stop`, then `cpu.analyze`.",
-    "- Accessibility, SEO and best practices: `lighthouse`.",
+    external ? "- Lighthouse audits are unavailable in this external host." : "- Accessibility, SEO and best practices: `lighthouse`.",
     "",
     "### Find a memory leak",
     "",
@@ -63,7 +72,9 @@ export const info = Skill.Info.make({
     "",
     "### Files",
     "",
-    "`files.upload` and `files.drop` send server-local files into the page, 5 MiB in total. Downloads and captures stay in the desktop app until `files.get` copies one to the server.",
+    external
+      ? "`files.upload` and `files.drop` require canonical file read permission and accept 5 MiB per transfer. `files.list/get` return retained captures. Downloads are blocked. Capture exports use server temporary storage. Close the session's tabs to release owned upload files."
+      : "`files.upload` and `files.drop` send server-local files into the page, 5 MiB in total. Downloads and captures stay in the desktop app until `files.get` copies one to the server.",
     "",
     "## When something fails",
     "",
@@ -75,6 +86,6 @@ export const info = Skill.Info.make({
     "",
     "## Operations",
     "",
-    ...Browser.Operations.map((operation) => `- \`tools.browser.${operation.name}\`: ${operation.description}`),
+    ...Browser.Operations.map((operation) => `- \`tools.browser.${operation.name}\`: ${external && (operation.name === "preview" || operation.name === "lighthouse") ? "Unavailable in this external host." : operation.description}`),
   ].join("\n"),
 })

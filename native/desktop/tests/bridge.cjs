@@ -37,6 +37,17 @@ test("native calls carry the real request envelope and settle from response enve
   await assert.rejects(rejected, /permission denied/);
 });
 
+test("a chat folder action uses the directory-only native method", async () => {
+  const { window, messages } = context();
+  const folder = "C:\\Projetos\\Pasta com espaços";
+  const promise = window.__CATHORIZON_NATIVE__.openDirectory(folder);
+  const request = messages.shift();
+  assert.equal(request.method, "openDirectory");
+  assert.deepEqual(request.params, { path: folder });
+  window.__catHorizonIpcResolve({ id: request.id, ok: true, result: { ok: true } });
+  assert.deepEqual(await promise, { ok: true });
+});
+
 test("V5 file picker forwards extensions and preserves path arrays and cancellation", async () => {
   const { window, messages } = context();
   for (const selected of [["C:\\selected.json"], ["C:\\first.json", "C:\\second.json"], null]) {

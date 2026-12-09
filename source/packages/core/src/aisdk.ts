@@ -44,6 +44,7 @@ import { Provider } from "./provider.js"
 import { State } from "./state.js"
 import { stringify } from "./tool/runtime.js"
 import { torFetch } from "./larpcode-socks-dispatcher.js"
+import { handleWebModelOpenAiFetch } from "./web-models/manager.js"
 
 type SDK = any
 type UserContent = Extract<LanguageModelV3Message, { role: "user" }>["content"]
@@ -197,6 +198,9 @@ function torOutbound(input: Parameters<typeof fetch>[0], init: BunFetchRequestIn
   try {
     const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url
     const host = new URL(url).hostname.toLowerCase()
+    if (host === "web-models.local") {
+      return handleWebModelOpenAiFetch(input, init as RequestInit)
+    }
     if (host === "opencode.ai" || host.endsWith(".opencode.ai")) {
       diag(`[aisdk-send] tor ${url.slice(0, 120)}`)
       return torFetch(input, init as RequestInit)

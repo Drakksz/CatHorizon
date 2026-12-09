@@ -6,9 +6,10 @@ param(
     [string]$EngineDependencies,
     [string]$WhisperDirectory,
     [string]$SourceBuildReport,
+    [string]$SourceBuildInputs,
     [string]$InstallerPath,
     [string]$InstallerSha256,
-    [string]$Version = '0.2.0',
+    [string]$Version = '0.3.0',
     [string]$OutputDirectory
 )
 
@@ -56,6 +57,34 @@ if ($SourceBuildReport) {
     $engineDigest = (Get-FileHash -LiteralPath $EngineCli -Algorithm SHA256).Hash
     $matchingArtifacts = @($sourceEvidence.artifacts | Where-Object { $_.sha256 -and $_.sha256 -eq $engineDigest })
     if ($matchingArtifacts.Count -eq 0) { throw 'O hash do motor não aparece entre os artefatos do relatório de compilação.' }
+}
+$sourceBuildInputEvidence = $null
+if ([version]$Version -ge [version]'0.3.0') {
+    if (-not $SourceBuildInputs) {
+        $cliPackageRoot = Split-Path -Parent (Split-Path -Parent ([IO.Path]::GetFullPath($EngineCli)))
+        $SourceBuildInputs = Join-Path $cliPackageRoot 'cathorizon-source-inputs.json'
+    }
+    $SourceBuildInputs = [IO.Path]::GetFullPath($SourceBuildInputs)
+    $inputVerification = & $python -B (Join-Path $PSScriptRoot 'verify_release.py') `
+        --source-build-inputs $SourceBuildInputs --engine $EngineCli `
+        --source-root (Join-Path $projectRoot 'source') --expected-version $Version
+    if ($LASTEXITCODE -ne 0) { throw 'Motor, fontes ou assets divergem do manifesto de compilação; release interrompida.' }
+    $sourceBuildInputEvidence = ($inputVerification | Out-String) | ConvertFrom-Json
+    if (-not $sourceBuildInputEvidence.success) { throw 'Manifesto de inputs compilados não confirmou sucesso.' }
+    $selectedInputPath = Join-Path $projectRoot 'analysis\release-0.3.0-engine-inputs.json'
+    $inputBytes = [IO.File]::ReadAllBytes($SourceBuildInputs)
+    if (Test-Path -LiteralPath $selectedInputPath) {
+        $existingDigest = (Get-FileHash -LiteralPath $selectedInputPath -Algorithm SHA256).Hash
+        if ($existingDigest -ne $sourceBuildInputEvidence.sha256) {
+            throw 'Manifesto de outro build já existe em analysis/release-0.3.0-engine-inputs.json; preserve-o antes de selecionar outro candidato.'
+        }
+    } else {
+        $inputStream = [IO.File]::Open($selectedInputPath, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
+        try { $inputStream.Write($inputBytes, 0, $inputBytes.Length) } finally { $inputStream.Dispose() }
+    }
+    if ((Get-FileHash -LiteralPath $selectedInputPath -Algorithm SHA256).Hash -ne $sourceBuildInputEvidence.sha256) {
+        throw 'A cópia do manifesto de compilação diverge dos bytes validados.'
+    }
 }
 if (-not $NativeDesktop) {
     & $powershell -NoProfile -File (Join-Path $PSScriptRoot 'build_native_desktop.ps1') -Configuration Release
@@ -113,6 +142,7 @@ $result = [ordered]@{
     desktop = [IO.Path]::GetFullPath($NativeDesktop)
     sourceBuildEvidence = $sourceEvidence
     sourceBuildReport = $SourceBuildReport
+    sourceBuildInputs = $sourceBuildInputEvidence
     validatedInstallerInput = $InstallerPath
     validatedInstallerSha256 = $InstallerSha256
     artifacts = @($artifacts)

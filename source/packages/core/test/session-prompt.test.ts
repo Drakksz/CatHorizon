@@ -49,6 +49,8 @@ import { SessionStored } from "@opencode/core/session/stored"
 import { SessionBlob } from "@opencode/core/session/blob"
 import { SessionTransfer } from "@opencode/core/session/transfer"
 import { PromptInput } from "@opencode/schema/prompt-input"
+import { Global } from "@opencode/util/global"
+import { CatHorizonStudioState } from "../src/cathorizon-studio-state"
 
 const executionCalls: Session.ID[] = []
 const interruptCalls: Session.ID[] = []
@@ -365,6 +367,39 @@ describe("Session.prompt", () => {
         payload: { text: "Fix the failing tests" },
         delivery: "steer",
       })
+    }),
+  )
+
+  it.effect("enhances admitted prompts once and keeps the original presentation and attachments on retry", () =>
+    Effect.gen(function* () {
+      yield* setup
+      const session = yield* Session.Service
+      const fixture = yield* tmpdirScoped("cathorizon-prompt-enhancer-")
+      const previousData = Global.Path.data
+      Global.Path.data = fixture.path
+      try {
+        CatHorizonStudioState.updateState({ promptEnhancer: { enabled: true, mode: "surgical" } })
+        const original = "Refatore a leitura sem alterar o resultado."
+        const text = original + "\nAttached file: parser.ts"
+        const metadata = { displayText: original, comments: [], agent: "build" }
+        const input = {
+          id: messageID, sessionID, text, metadata, resume: false,
+          files: [{ uri: "data:text/plain;base64,eA==", name: "note.txt" }],
+        }
+        const first = yield* session.prompt(input)
+        expect(first.payload.text.startsWith(text)).toBe(true)
+        expect(first.payload.text).not.toBe(text)
+        expect(first.payload.metadata).toMatchObject(metadata)
+        expect(first.payload.files).toHaveLength(1)
+        CatHorizonStudioState.updateState({ promptEnhancer: { enabled: false } })
+        expect(yield* session.prompt(input)).toEqual(first)
+        expect(yield* admittedCount).toBe(1)
+        CatHorizonStudioState.updateState({ promptEnhancer: { enabled: true } })
+        const cli = yield* session.prompt({ sessionID, text: original, resume: false })
+        expect(cli.payload.metadata).toMatchObject({ displayText: original, comments: [] })
+      } finally {
+        Global.Path.data = previousData
+      }
     }),
   )
 

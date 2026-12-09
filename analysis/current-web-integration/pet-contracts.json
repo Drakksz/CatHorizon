@@ -1,0 +1,18 @@
+{
+  "pass": 6,
+  "fail": 0,
+  "checks": [
+    "dog sprite renders in idle mode",
+    "typing moves the original walker at 175 ms intervals",
+    "working session selects sleeping sprite",
+    "cat sprite, left placement, scale and aura react to Studio settings",
+    "Auto JB preserves sprite transformation and puff",
+    "saved OFF hides the pet"
+  ],
+  "component": "source/packages/v5-web/assets/_assets/image-studio-C7X_PFT9.js#ue",
+  "environment": "happy-dom + production Solid and DOM runtime, component dependency closure only",
+  "applicationStarted": false,
+  "serverStarted": false,
+  "personalProfileRead": false,
+  "screenshots": false
+}

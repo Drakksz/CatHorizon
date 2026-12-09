@@ -4,6 +4,7 @@ import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import { Global } from "@opencode/util/global"
+import type { PromptEnhancerConfig } from "./cathorizon-prompt-enhancer.js"
 
 export const MAX_STATE_BYTES = 64 * 1024
 export const MAX_WALLPAPER_BYTES = 25 * 1024 * 1024
@@ -42,7 +43,7 @@ export type AsciiSceneId = (typeof ASCII_SCENES)[number]
 export const WALLPAPER_FITS = ["cover", "contain", "center"] as const
 export type WallpaperFit = (typeof WALLPAPER_FITS)[number]
 
-export const MASCOT_IDS = ["cat", "dragon", "whale", "wizard", "clawd", "cowboy", "shades"] as const
+export const MASCOT_IDS = ["cat", "dog", "dragon", "whale", "wizard", "clawd", "cowboy", "shades"] as const
 export type MascotId = (typeof MASCOT_IDS)[number]
 
 export const MASCOT_POSITIONS = ["right", "left", "center"] as const
@@ -121,6 +122,7 @@ export type MediaConfig = {
 }
 
 export type StudioState = {
+  promptEnhancer: PromptEnhancerConfig
   theme: ThemePreset
   customTheme: CustomThemeConfig
   ascii: AsciiConfig
@@ -132,6 +134,7 @@ export type StudioState = {
 }
 
 export type StudioStatePatch = {
+  promptEnhancer?: unknown
   theme?: unknown
   customTheme?: unknown
   ascii?: unknown
@@ -155,6 +158,7 @@ const MIME_BY_EXT: Record<string, string> = {
 
 export function defaultState(): StudioState {
   return {
+    promptEnhancer: { enabled: false, mode: "auto" },
     theme: "default",
     customTheme: {
       scheme: "dark",
@@ -303,6 +307,9 @@ export function sanitizeState(raw: unknown, base?: StudioState): StudioState {
   const cur = base ?? defaultState()
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return structuredClone(cur)
   const obj = raw as Record<string, unknown>
+  const prompt = obj.promptEnhancer && typeof obj.promptEnhancer === "object" && !Array.isArray(obj.promptEnhancer)
+    ? obj.promptEnhancer as Record<string, unknown>
+    : {}
 
   const ctRaw = obj.customTheme && typeof obj.customTheme === "object" && !Array.isArray(obj.customTheme)
     ? (obj.customTheme as Record<string, unknown>)
@@ -398,6 +405,10 @@ export function sanitizeState(raw: unknown, base?: StudioState): StudioState {
 
   return {
     theme: pickEnum(obj.theme, THEME_PRESETS, cur.theme),
+    promptEnhancer: {
+      enabled: typeof prompt.enabled === "boolean" ? prompt.enabled : cur.promptEnhancer.enabled,
+      mode: pickEnum(prompt.mode, ["auto", "architect", "surgical", "ultra"] as const, cur.promptEnhancer.mode),
+    },
     customTheme,
     ascii,
     wallpaper,

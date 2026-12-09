@@ -7,7 +7,7 @@ export async function verifiedV5Assets() {
   const packageRoot = path.resolve(import.meta.dirname, "../../v5-web")
   const root = path.join(packageRoot, "assets")
   const manifest = await Bun.file(path.join(packageRoot, "provenance.json")).json()
-  if (manifest.product !== "CatHorizon V5" || manifest.version !== (process.env.OPENCODE_VERSION ?? "0.2.0") || !Array.isArray(manifest.files))
+  if (manifest.product !== "CatHorizon V5" || manifest.version !== (process.env.OPENCODE_VERSION ?? "0.3.0") || !Array.isArray(manifest.files))
     throw new Error("Missing or incompatible V5 web provenance; refusing source UI fallback")
   const actual = (await collectFiles(root)).map((file) => file.replaceAll(path.sep, "/")).sort()
   const expected = manifest.files.map((file: { path: string }) => file.path).sort()

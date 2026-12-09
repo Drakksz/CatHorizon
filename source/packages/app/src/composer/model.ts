@@ -6,6 +6,7 @@ import { createComponent, createEffect, createMemo, on, onCleanup } from "solid-
 import { Predicate } from "effect"
 import type { ComposerSuggestion } from "./types"
 import { createComposerEditor, type ComposerEditorModel } from "./editor/interaction"
+import { createLocalComposerActions } from "../../../v5-web/assets/_assets/cathorizon-composer-actions.js"
 import { selectionFromLines, type SelectedLineRange, useFile } from "@/workspaces/files/model"
 import { useComments } from "@/composer/comments"
 import { useCommand } from "@/shell/commands/command"
@@ -65,6 +66,7 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
   const serverSDK = useServerSDK()
   const tabs = useTabs()
   const prompt = adapter.state
+  const localActions = createLocalComposerActions(prompt, showToast, options?.queue)
   // Editor actions write the captured store directly, rather than going through the context methods.
   createEffect(
     on(
@@ -525,11 +527,11 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
         keybind: () => command.keybindParts("model.variant.cycle"),
       },
       submit: {
-        available,
+        available: () => available() || localActions.matches(),
         stopping,
         held: () => submitView().held,
         busy: () => submitView().busy,
-        canSubmit: () => submitView().canSubmit,
+        canSubmit: () => submitView().canSubmit || localActions.matches(),
         working: adapter.working,
         queue: options?.queue,
         quote:
@@ -545,6 +547,7 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
               }
             : undefined,
         onSubmit: (submitOptions) => {
+          if (localActions.submit()) return
           if (!available()) return
           const queue = options?.queue
 

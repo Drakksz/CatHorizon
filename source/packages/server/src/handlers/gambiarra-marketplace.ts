@@ -63,6 +63,24 @@ function normalizeBenefit(benefit: unknown, headline?: unknown): { label: string
   return { label: "" }
 }
 
+/** Keep the public catalog contract while serving aliases used by recovered clients. */
+export function normalizeJbItem(raw: Record<string, unknown>, installedSlugs: ReadonlySet<string>) {
+  const models = (Array.isArray(raw.models) ? raw.models : Array.isArray(raw.modelNames) ? raw.modelNames : [])
+    .filter((value): value is string => typeof value === "string")
+  const rating = typeof raw.rating === "number" ? raw.rating
+    : typeof raw.ratingAverage === "number" ? raw.ratingAverage : null
+  const ratingCount = typeof raw.ratingCount === "number" ? raw.ratingCount
+    : typeof raw.rating_count === "number" ? raw.rating_count : 0
+  const commentCount = typeof raw.commentCount === "number" ? raw.commentCount
+    : typeof raw.comment_count === "number" ? raw.comment_count : 0
+  const slug = typeof raw.slug === "string" ? raw.slug : ""
+  return {
+    ...raw, slug, models, modelNames: models, rating, ratingAverage: rating,
+    ratingCount, commentCount, views: typeof raw.views === "number" ? raw.views : 0,
+    installed: Boolean(slug) && installedSlugs.has(GambiarraJbStore.sanitizeSlug(slug)),
+  }
+}
+
 async function fetchGambiarraApi(
   apiKey: string,
   endpoint: string,
@@ -412,7 +430,11 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
           }),
         )
         if (res._tag === "Failure") return jsonError(502, "upstream_error", String(res.failure))
-        return HttpServerResponse.jsonUnsafe(res.success)
+        const installedSlugs = new Set(GambiarraJbStore.list().map((item) => item.slug))
+        return HttpServerResponse.jsonUnsafe({
+          ...res.success,
+          data: res.success.data.map((item) => normalizeJbItem(item, installedSlugs)),
+        })
       }),
     )
 
@@ -431,7 +453,8 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
           }),
         )
         if (res._tag === "Failure") return jsonError(502, "upstream_error", String(res.failure))
-        return HttpServerResponse.jsonUnsafe({ data: res.success })
+        const installedSlugs = new Set(GambiarraJbStore.list().map((item) => item.slug))
+        return HttpServerResponse.jsonUnsafe({ data: normalizeJbItem(res.success, installedSlugs) })
       }),
     )
 
@@ -613,6 +636,9 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
                 name: typeof input.name === "string" ? input.name : "",
                 baseURL: typeof input.baseURL === "string" ? input.baseURL : "",
                 apiKey: typeof input.apiKey === "string" ? input.apiKey : "",
+                apiKeys: Array.isArray(input.apiKeys)
+                  ? GambiarraCustomProviders.parseApiKeys(input.apiKeys)
+                  : typeof input.apiKeys === "string" ? GambiarraCustomProviders.parseApiKeys(input.apiKeys) : undefined,
                 package:
                   typeof input.package === "string" && input.package.trim()
                     ? input.package.trim()
@@ -957,7 +983,7 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
           }),
         )
         const warm = result._tag === "Success" ? result.success : false
-        return HttpServerResponse.jsonUnsafe({ ok: true, warm, ...GambiarraStt.getStatus() })
+        return HttpServerResponse.jsonUnsafe({ ok: true, ...GambiarraStt.getStatus(), warm })
       }),
     )
 

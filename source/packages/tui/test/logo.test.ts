@@ -15,13 +15,16 @@ const decode = (rows: readonly string[]) =>
       .join(""),
   )
 
-test("the startup wordmark reads larpcode and keeps the d ascender", () => {
+test("the CatHorizon wordmark fits wide and narrow terminals", () => {
   const left = decode(logo.left)
   const right = decode(logo.right)
 
-  expect(left).toEqual(["                   ", "█    ▄▀▀▄ █▀▀▄ █▀▀█", "█    █▀▀█ █    █  █", "▀▀▀▀ ▀▀▀▀ ▀    █▀▀▀"])
-  expect(right).toEqual(["             ▄     ", "█▀▀▀ █▀▀█ █▀▀█ █▀▀█", "█    █  █ █  █ █▀▀▀", "▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀"])
-  // The right half is "code"; the lone upper-half block marks the d ascender.
-  expect(right[0]?.trim()).toBe("▄")
-  expect(right.slice(1)).toEqual(["█▀▀▀ █▀▀█ █▀▀█ █▀▀█", "█    █  █ █  █ █▀▀▀", "▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀"])
+  expect(left).toHaveLength(4)
+  expect(right).toHaveLength(left.length)
+  expect(left.every((line) => line.length === left[0]!.length)).toBe(true)
+  expect(right.every((line) => line.length === right[0]!.length)).toBe(true)
+  expect(logo.wide).toHaveLength(7)
+  expect(logo.wide.every((line) => line.length === 90)).toBe(true)
+  expect(logo.wide.join("\n")).toContain("C A T H O R I Z O N")
+  expect(logo.wide.join("\n")).toContain("( o.o )")
 })

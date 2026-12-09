@@ -2,6 +2,7 @@ export * as ServerProcess from "./process"
 
 import { NodeHttpServer } from "@effect/platform-node"
 import { Bus } from "@opencode/core/bus"
+
 import { SessionRestart } from "@opencode/core/session/execution/restart"
 import { Schedule } from "@opencode/core/schedule"
 import { InstallationEvent } from "@opencode/schema/installation-event"
@@ -16,7 +17,7 @@ import { NetAddress } from "effect/net"
 import { createServer } from "node:http"
 import { ServerAuth } from "./auth"
 import { isAllowedCorsOrigin } from "./cors"
-import { authorizedRequest, unauthorizedResponse } from "./middleware/authorization"
+import { authorizedRequest, requestHasValidAuthTokenQuery, unauthorizedResponse } from "./middleware/authorization"
 import { withoutParentSpan } from "./request-tracing"
 import { RequestSite } from "./request-site"
 import { createRoutes } from "./routes"
@@ -38,6 +39,34 @@ type App = Effect.Effect<
 >
 
 export type Transform = (app: App) => App
+
+const securityHeadersMiddleware = HttpMiddleware.make((app) =>
+  Effect.gen(function* () {
+    if (process.env.GAMBIARRA_NATIVE_RUST === "1") {
+      const request = yield* HttpServerRequest.HttpServerRequest
+      const pathname = new URL(request.url, "http://localhost").pathname
+      if (pathname === "/openapi.json" || pathname.startsWith("/api/debug/")) {
+        return HttpServerResponse.jsonUnsafe(
+          { ok: false, message: "Not found" },
+          {
+            status: 404,
+            headers: {
+              "x-content-type-options": "nosniff",
+              "x-frame-options": "DENY",
+              "referrer-policy": "no-referrer",
+            },
+          },
+        )
+      }
+    }
+    const response = yield* app
+    return HttpServerResponse.setHeaders(response, {
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "referrer-policy": "no-referrer",
+    })
+  }),
+)
 
 const errorResponseLogger = HttpMiddleware.make((app) =>
   HttpMiddleware.logger(
@@ -73,6 +102,7 @@ export const start = Effect.fn("ServerProcess.start")(function* <E, R>(
   yield* bound.http
     .serve(
       (transform ? transform(app) : app).pipe(
+        securityHeadersMiddleware,
         RequestSite.middleware(options),
         HttpMiddleware.compression(),
         HttpMiddleware.cors({ allowedOrigins: (origin) => isAllowedCorsOrigin(origin, options), maxAge: 86_400 }),
@@ -205,8 +235,20 @@ function dispatch(
       !(yield* authorizedRequest(request, auth))
     )
       return unauthorizedResponse(request)
-    if (ready) return yield* app.value
-    return unavailable(state)
+    const shouldMintCookie = yield* requestHasValidAuthTokenQuery(request, auth)
+    const response = ready ? yield* app.value : unavailable(state)
+    if (shouldMintCookie) {
+      const session = ServerAuth.issueSession(auth)
+      if (session) {
+        const cookieName = ServerAuth.sessionCookieName(request.headers.host)
+        return HttpServerResponse.setHeader(
+          response,
+          "set-cookie",
+          `${cookieName}=${session}; Path=/; HttpOnly; SameSite=Strict`,
+        )
+      }
+    }
+    return response
   })
 }
 

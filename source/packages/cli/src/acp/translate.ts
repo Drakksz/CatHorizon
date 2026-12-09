@@ -145,7 +145,7 @@ export function failure(state: TurnState) {
   if (error?.type === "provider.auth") return new ACPError.AuthRequiredError()
   if (error && error.type !== "aborted" && error.type !== "provider.content-filter") {
     return new ACPError.ServiceFailureError({
-      safeMessage: error.message || "CatHorizon prompt failed",
+      safeMessage: error.message || "LarpCode prompt failed",
       service: "session",
       errorName: error.type,
     })

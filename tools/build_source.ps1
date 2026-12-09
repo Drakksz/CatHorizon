@@ -3,7 +3,7 @@ param(
     [ValidateSet('Cli', 'Web', 'Desktop')]
     [string]$Target = 'Cli',
     [string]$BunPath,
-    [string]$Version = '0.2.0',
+    [string]$Version = '0.3.0',
     [string]$CliPackage,
     [ValidateSet('V5', 'SourceUi')]
     [string]$Variant = 'V5'
@@ -35,7 +35,9 @@ if ($Variant -eq 'SourceUi' -and (Test-Path -LiteralPath $webRoot) -and -not (Te
     throw "Refusing to replace an existing unowned web output: $webRoot"
 }
 New-Item -ItemType Directory -Path $isolation -Force | Out-Null
-Set-Content -LiteralPath $ownership -Value 'Output owned by tools/build_source.ps1' -Encoding UTF8
+if ($Variant -eq 'SourceUi') {
+    Set-Content -LiteralPath $ownership -Value 'Output owned by tools/build_source.ps1' -Encoding UTF8
+}
 if ($Variant -eq 'V5' -and -not (Test-Path -LiteralPath (Join-Path $sourceRoot 'packages\v5-web\provenance.json'))) {
     throw 'V5 web inputs are missing from the source distribution; refusing a public-source fallback.'
 }

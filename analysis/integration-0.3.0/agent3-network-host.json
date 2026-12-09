@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "target_version": "0.3.0",
+  "owner": "auxiliar 3, rede e contratos PC/browser",
+  "status": "scoped_sources_frozen_for_build",
+  "scope": "Mesclagem de nove arquivos deferred de rede, preferências e CLI; correção adicional do executor canônico do browser.",
+  "backup_root": "analysis/integration-0.3.0/before/source",
+  "reference_read_only": true,
+  "reference_hashes_checked": 9,
+  "reference_hash_mismatches": [],
+  "source_files": [
+    {
+      "path": "source/packages/util/src/larpcode-bootstrap.ts",
+      "resolution": "preserved_cathorizon",
+      "sha256": "ac3f9d890231b3b865831a502ff7d174c38359bf50da925444f2aca8a3edf8c0",
+      "bytes": 13410,
+      "reason": "A referência não acrescenta comportamento necessário além do destino; manter falha Tor sem repetição direta e diagnóstico sem credenciais, caminhos ou queries."
+    },
+    {
+      "path": "source/packages/util/src/larpcode-settings.ts",
+      "resolution": "merged",
+      "sha256": "213c5147c35e25ccb8a4e555804d1037e8f576bf47ac7d9127e3221e5a320ee8",
+      "bytes": 21052,
+      "adaptations": [
+        "Contrato legado accountSessionToken/accountSiteUrl disponível como string vazia, sem carregar tokens nem restaurar login Discord.",
+        "Campos legados e desconhecidos já presentes no JSON permanecem preservados ao salvar outras preferências.",
+        "Novo arquivo temporário de preferências criado com mode 0600; rename e precedência de ambiente preservados.",
+        "Chave, modelo, failover, cooldown e sanitização do gateway Cat preservados."
+      ]
+    },
+    {
+      "path": "source/packages/util/src/larpcode-impersonate-fetch.ts",
+      "resolution": "merged_with_cathorizon_guards",
+      "sha256": "f6eb54c7d97ca2e71b76dff71928f43aa3f28cf3a9969eed1fff4a882f544e8b",
+      "bytes": 155426,
+      "adaptations": [
+        "Replay Responses com pares de ferramentas preservados, tratamento de conteúdo vazio e preservação de reasoning criptografado.",
+        "Contexto conserva as 16 mensagens recentes e 1800 caracteres dos resultados antigos; remove aliases textuais legados que pareciam chamadas reais.",
+        "Memória de incompatibilidade de entrada visual e normalização de replay incorporadas.",
+        "Recuperação pelo mesmo modelo, cooldown e cancelamento dos streams perdedores incorporados; preferências explícitas de reasoning e orçamento preservadas nos destinos compatíveis.",
+        "Rota curl usa Tor explicitamente quando selecionado; Tor indisponível falha antes do spawn. ALL_PROXY também é respeitado.",
+        "Replay Tor secundário delimitado à chamada; não há fixação oculta de rota por dez minutos.",
+        "Rotação automática respeita autoRotate OFF. Limites Cat de três rotações e três tentativas por modelos irmãos foram preservados.",
+        "Falha de transporte interceptado é propagada sem repetição nativa implícita.",
+        "AbortSignal cancelado impede spawn; cancelamento em voo encerra o filho pertencente à chamada.",
+        "Diagnósticos Cat continuam usando eventos fixos e metadados permitidos, sem corpos, credenciais ou valores de cabeçalhos."
+      ]
+    },
+    {
+      "path": "source/packages/util/src/larpcode-warp.ts",
+      "resolution": "preserved_cathorizon",
+      "sha256": "6ec0aec687879e03f66d9d4281d9ce65e7125a8df9234d69e7aeef4fabe340f0",
+      "bytes": 22301,
+      "reason": "Preservar parser Connected, confirmação de ausência de registro, detecção de vazamento e reparo sem apagar registro organizacional; comportamento da referência já coberto."
+    },
+    {
+      "path": "source/packages/core/src/larpcode-tor.ts",
+      "resolution": "preserved_cathorizon",
+      "sha256": "45c12df1628b49ff70d96435ffe0692117f46f945554e009048c276969b2ebc6",
+      "bytes": 22475,
+      "reason": "Preservar caminhos Cat, parser completo do Tor Control e exclusões em memória sem SAVECONF; não substituir pelo parser histórico simplificado da referência."
+    },
+    {
+      "path": "source/packages/core/src/larpcode-socks-dispatcher.ts",
+      "resolution": "merged",
+      "sha256": "55f87e7aab45b1e080575390ccef9996ac8887a1e08e9871d6445a869e4b9fb5",
+      "bytes": 17429,
+      "adaptations": [
+        "Hosts explícitos novos da referência acrescentados ao inventário Tor, conservando o host legado Cat.",
+        "Não foi acrescentado o wildcard amplo de todos os subdomínios hf.space.",
+        "Falhas Tor e de callbacks continuam sem repetição direta; diagnóstico sem amostragem de corpo preservado."
+      ]
+    },
+    {
+      "path": "source/packages/core/src/larpcode-egress.ts",
+      "resolution": "preserved_cathorizon_plus_guard",
+      "sha256": "2dc9b3a5bdcedcf0e4b5d275e8b4561c8079a2612005b78ca49aaa773bd11d8b",
+      "bytes": 9401,
+      "adaptations": [
+        "Preservar exclusões de saídas Tor e reparo explícito existentes.",
+        "Callback de rotação secundária retorna sem iniciar Tor quando autoRotate está OFF."
+      ]
+    },
+    {
+      "path": "source/packages/cli/src/commands/handlers/doctor.ts",
+      "resolution": "preserved_cathorizon",
+      "sha256": "721e1f11654eaeb6762e35e9d0359a65b4456a0d056adc5294bd867e7ed0eca1",
+      "bytes": 9520,
+      "reason": "Conservar diagnóstico unificado, identidade Cat e verificações existentes; diferença da referência não exige regressão."
+    },
+    {
+      "path": "source/packages/cli/src/services/updater.ts",
+      "resolution": "preserved_cathorizon",
+      "sha256": "cdaac7ad39702ec846c7540608b9315553601076dc9d1c93e315981c6c7d161b",
+      "bytes": 42157,
+      "reason": "Conservar feed Drakksz/CatHorizon, metadados e verificação existentes; não restaurar feed de outro produto."
+    },
+    {
+      "path": "source/packages/plugin-browser/src/tools.ts",
+      "resolution": "additional_pc_fix_announced_before_edit",
+      "sha256": "cda142ef71ac9541a9cb492667c8e3b629b4aa80a1f3e7d7998ba4b45d4ead59",
+      "bytes": 8756,
+      "adaptations": [
+        "Executor usa ctx.permission.assert com sessão, agente e origem canônica da chamada antes de agir.",
+        "Operações de página inspecionam o alvo e devolvem os mesmos metadados ao desktop para impedir execução após mudança de documento.",
+        "Uploads e prévias resolvem caminhos canônicos; acesso externo e leitura são autorizados antes de transferir bytes.",
+        "Listagem de abas permanece disponível sem inspeção de página. Não foi criada ferramenta nem autorização paralela."
+      ]
+    }
+  ],
+  "validation": {
+    "runtime": "Bun 1.4.4",
+    "final_existing_suites": {
+      "command": "bun test ./packages/plugin-browser/test ./packages/util/test/cathorizon-gateway-settings.test.ts ./packages/core/test/cathorizon-tor-control.test.ts ./packages/util/test/larpcode-impersonate-fetch.test.ts",
+      "isolated_xdg": true,
+      "files": 8,
+      "passed": 114,
+      "failed": 1,
+      "assertions": 466,
+      "failure": "larpcode-impersonate-fetch.test.ts:204: Expected < 5000; Received 12000.",
+      "baseline": "Backup anterior reproduziu essa falha e uma segunda de chamadas excedentes. A segunda passou após a mesclagem. Não alterar os testes do agente 4 nem reduzir o contexto Cat para esconder a falha histórica."
+    },
+    "dedicated_contract_probe": {
+      "path": "%LOCALAPPDATA%/Temp/opencode/cathorizon030-agent3-contracts.cjs",
+      "sha256": "19b7e7332c894e4f34733ec0a1b39a8466a5839e061312150bb9b9877364e6e4",
+      "passed": 19,
+      "failed": 0,
+      "method": "Código real de transporte transpilado em VM com efeitos externos substituídos; executor BrowserTools real registrado por Effect com política controlada e arquivos temporários próprios.",
+      "contracts": [
+        "Replay e contexto de ferramentas; preservação de reasoning criptografado e das 16 mensagens recentes.",
+        "Tor selecionado, falha antes do spawn, proxy explícito e ausência de repetição nativa após erro.",
+        "Cancelamento prévio e em voo, cancelamento de streams perdedores e preservação de opções explícitas.",
+        "autoRotate OFF bloqueia o callback secundário Tor.",
+        "Negação browser/read/external_directory impede execução ou transferência; alvo inspecionado e bytes autorizados chegam à chamada correta."
+      ],
+      "external_network_requests": 0,
+      "real_child_processes_started": 0,
+      "private_profile_access": false
+    },
+    "typescript": {
+      "syntax_files": 10,
+      "syntax_errors": 0,
+      "plugin_browser_typecheck_errors": 0,
+      "method": "TypeScript createProgram com tsconfig.test.json e getPreEmitDiagnostics; o pacote instalado não contém bin/tsc, portanto foi usada a API local do compilador."
+    },
+    "oxlint": { "changed_files": 5, "warnings": 0, "errors": 0 },
+    "prior_tor_fixtures": { "route_cases_passed": 34, "log_cases_passed": 35, "network_requests": 0 },
+    "lead_native_evidence_reused": "analysis/release-0.3.0-native-regressions.json",
+    "bridge_or_network_suites_repeated_after_lead_instruction": false
+  },
+  "pets": {
+    "finding": "O Studio do scaffold compartilhado pela referência fonte e pelo CatHorizon implementa canvas DOM dentro do aplicativo, junto ao composer. Não foi identificada janela externa de pet nos fontes desktop inspecionados. A busca na interface current-web recuperada não demonstrou pet próprio da referência 5.0.1; o widget histórico não deve ser atribuído ao launcher nativo atual.",
+    "evidence": [
+      "source/packages/v5-web/assets/_assets/cathorizon-studio.js:655: posição calculada pelo retângulo do composer; o dock é ocultado quando não existe composer visível.",
+      "source/packages/v5-web/assets/_assets/cathorizon-studio.js:684: dock anexado a document.body.",
+      "source/packages/v5-web/assets/_assets/cathorizon-studio.css:692: position fixed no documento, pointer-events seletivos.",
+      "../gambiarra source/source/packages/core/src/cathorizon-studio-state.ts:45: catálogo observado cat/dragon/whale/wizard/clawd/cowboy/shades, sem dog."
+    ],
+    "native_bridge_needed_for_observed_widget": false,
+    "native_pet_files_edited": [],
+    "dog_and_cat_ui_owner": "agente 2, conforme redistribuição do coordenador",
+    "external_desktop_pet_runtime_verified": false
+  },
+  "integration_notes": [
+    "O mismatch Studio updater objeto versus versão já foi corrigido pelo responsável da UI: chamada observada usa u.latestVersion ou u.verified.version.",
+    "README do plugin-browser, linhas 127-128, ainda descreve a camada sem permissões por URL/arquivo; coordenar a atualização documental com o responsável dos documentos.",
+    "Browser CDP da referência depende de WebContentsView/host Electron. O host Rust atual não implementa BrowserPane, MessagePort, embeds e snapshots completos. Testes de contrato não demonstram browser incorporado funcionando no Rust.",
+    "AutonomousContinue permanece importado e registrado; limite quatro, respeito a stop/question/background preservado. Não equivale a controle geral do desktop."
+  ],
+  "limits": {
+    "runtime_parity_verified": false,
+    "full_app_started": false,
+    "build_or_installer_run_by_this_agent": false,
+    "models_started": false,
+    "private_profiles_read": false,
+    "reference_modified": false,
+    "publication_performed_by_this_agent": false,
+    "source_freeze_scope": "Somente os dez arquivos source listados neste relatório; o coordenador e os demais auxiliares conservam seus próprios escopos."
+  }
+}

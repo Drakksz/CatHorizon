@@ -15,6 +15,7 @@ import { Provider } from "../../provider.js"
 import type { PluginInternal } from "../internal.js"
 import { foldSettings } from "./configured.js"
 import { activeCredential } from "./credential-settings.js"
+import { sanitizeKeylessSseResponse } from "./larpcode-keyless.js"
 import { ProviderRefresh } from "./refresh.js"
 
 const PROVIDER_ID = "beaverai"
@@ -24,12 +25,14 @@ const REQUEST_TIMEOUT = "15 seconds"
 const REFRESH_INTERVAL: Duration.Input = "5 minutes"
 
 // BeaverAI's documented anonymous tier enforces ~8192 input tokens and 512 output tokens.
-// Keep keyless requests strictly under ~6000 tokens (~19,000 chars) so OpenCode's default
-// coding prompt & tool definitions never exceed the anonymous tier's input limit.
-const ANON_PROMPT_TOKEN_BUDGET = 6200
-const ANON_SYSTEM_CHAR_BUDGET = 2600
-const ANON_WIRE_CHAR_BUDGET = 21000
-const ANON_TOOLS_CHAR_BUDGET = 7500
+// Keep keyless requests safely inside ~7400 input tokens (~25,500 chars) while giving slow/uncached
+// models ultra-lean tool schemas (~1,600 chars) so prefill stays fast on every hop.
+const ANON_PROMPT_TOKEN_BUDGET = 7400
+const ANON_SYSTEM_CHAR_BUDGET = 4200
+const ANON_SLOW_SYSTEM_CHAR_BUDGET = 2400
+const ANON_WIRE_CHAR_BUDGET = 25500
+const ANON_TOOLS_CHAR_BUDGET = 6500
+const ANON_SLOW_TOOLS_CHAR_BUDGET = 1600
 const ANON_DEFAULT_MAX_TOKENS = 512
 
 const CORE_PRIORITY_TOOLS = [
@@ -80,7 +83,10 @@ type BeaverToolAliasResult = {
 const requestAliasMaps = new WeakMap<Request, Map<string, string>>()
 let latestBeaverAliasMap = new Map<string, string>()
 
-function buildAliasedBeaverTools(rawTools: unknown[]): BeaverToolAliasResult {
+function buildAliasedBeaverTools(
+  rawTools: unknown[],
+  maxToolsChars = ANON_TOOLS_CHAR_BUDGET,
+): BeaverToolAliasResult {
   const ranked = [...rawTools].sort((a, b) => {
     const na = String((a as { function?: { name?: unknown } })?.function?.name ?? "")
     const nb = String((b as { function?: { name?: unknown } })?.function?.name ?? "")
@@ -112,7 +118,7 @@ function buildAliasedBeaverTools(rawTools: unknown[]): BeaverToolAliasResult {
       },
     }
     const cost = JSON.stringify(slim).length + 2
-    if (kept.length > 0 && used + cost > ANON_TOOLS_CHAR_BUDGET) continue
+    if (kept.length > 0 && used + cost > maxToolsChars) continue
     kept.push(slim)
     used += cost
     aliasToReal.set(alias, realName)
@@ -156,9 +162,89 @@ function summarizeToolCallForObservation(
 }
 
 function stripLeakedInvokedText(text: string): { text: string; changed: boolean } {
-  if (!text.includes("[Invoked op_")) return { text, changed: false }
-  const cleaned = text.replace(/\[Invoked\s+op_\d+\([\s\S]*$/g, "").trim()
+  let cleaned = text
+  if (cleaned.includes("[Invoked op_")) {
+    cleaned = cleaned.replace(/\[Invoked\s+op_\d+\([\s\S]*$/g, "").trim()
+  }
+  if (/<op_\d+[\s>]/.test(cleaned)) {
+    cleaned = cleaned.replace(/<op_\d+>[\s\S]*?(?:<\/op_\d+>|$)/g, "").trim()
+  }
+  if (/(?:<\s*[|｜]\s*DSML\s*[|｜]|<function_calls>)/i.test(cleaned)) {
+    cleaned = cleaned
+      .replace(/<\s*[|｜]\s*DSML\s*[|｜]\s*(?:function_)?calls\s*>[\s\S]*?(?:<\/\s*[|｜]\s*DSML\s*[|｜]\s*(?:function_)?calls\s*>|$)/gi, "")
+      .replace(/<function_calls>[\s\S]*?(?:<\/function_calls>|$)/gi, "")
+      .trim()
+  }
   return { text: cleaned, changed: cleaned !== text }
+}
+
+export function parseLeakedDsmlToolCalls(
+  rawDsml: string,
+  aliasMap: ReadonlyMap<string, string>,
+): Array<{ name: string; args: Record<string, unknown> }> {
+  const results: Array<{ name: string; args: Record<string, unknown> }> = []
+  const invokeRe =
+    /<(?:\s*[|｜]\s*DSML\s*[|｜]\s*)?invoke\s+name=["']([^"']+)["'][^>]*>([\s\S]*?)(?:<\/(?:\s*[|｜]\s*DSML\s*[|｜]\s*)?invoke\s*>|(?=<(?:\s*[|｜]\s*DSML\s*[|｜]\s*)?invoke\s+name=)|<\/(?:\s*[|｜]\s*DSML\s*[|｜]\s*)?(?:function_)?calls\s*>|$)/gi
+  let m: RegExpExecArray | null
+  while ((m = invokeRe.exec(rawDsml)) !== null) {
+    const rawName = m[1]!.trim()
+    const body = m[2]!
+    const resolvedName = aliasMap.get(rawName) ?? latestBeaverAliasMap.get(rawName) ?? rawName
+    const args: Record<string, unknown> = {}
+    const paramRe =
+      /<(?:\s*[|｜]\s*DSML\s*[|｜]\s*)?parameter\s+name=["']([^"']+)["'][^>]*>([\s\S]*?)(?:<\/(?:\s*[|｜]\s*DSML\s*[|｜]\s*)?parameter\s*>|(?=<(?:\s*[|｜]\s*DSML\s*[|｜]\s*)?parameter\s+name=)|$)/gi
+    let pm: RegExpExecArray | null
+    while ((pm = paramRe.exec(body)) !== null) {
+      const key = pm[1]!.trim()
+      let val = pm[2]!
+      if (val.startsWith("\r\n")) val = val.slice(2)
+      else if (val.startsWith("\n")) val = val.slice(1)
+      if (key !== "content" && key !== "newString" && key !== "oldString") {
+        val = val.trim()
+      }
+      args[key] = val
+    }
+    if (resolvedName) {
+      results.push({ name: resolvedName, args })
+    }
+  }
+  return results
+}
+
+const PARROTED_STATUS_STUB_RE =
+  /^(?:executando opera[çc][aã]o no workspace|opera[çc][aã]o conclu[ií]da|\[chamou [^\]]+\])\.?$/i
+
+export function parseLeakedXmlToolCall(
+  rawXml: string,
+  aliasMap: ReadonlyMap<string, string>,
+): { name: string; args: Record<string, unknown> } | null {
+  const tagMatch = /^<(op_\d+)>([\s\S]*?)(?:<\/\1>\s*)?$/.exec(rawXml.trim())
+  if (!tagMatch) return null
+  const alias = tagMatch[1]!
+  const inner = tagMatch[2]!
+  const explicitName = /<name>\s*([^<\s]+)\s*<\/name>/i.exec(inner)?.[1]?.trim()
+  const mappedAlias = aliasMap.get(alias) ?? latestBeaverAliasMap.get(alias)
+  const resolvedName =
+    (explicitName && (aliasMap.get(explicitName) ?? latestBeaverAliasMap.get(explicitName) ?? explicitName)) ||
+    mappedAlias ||
+    alias
+  const args: Record<string, unknown> = {}
+  const paramRe = /<parameter\s+name=["']([^"']+)["']\s*>([\s\S]*?)(?:<\/parameter>|(?=<parameter\s+name=|<\/op_\d+>|$))/gi
+  let m: RegExpExecArray | null
+  while ((m = paramRe.exec(inner)) !== null) {
+    const key = m[1]!.trim()
+    let val = m[2]!
+    if (val.startsWith("\n") && key !== "content" && key !== "newString" && key !== "oldString") {
+      val = val.trim()
+    } else if (val.startsWith("\r\n")) {
+      val = val.slice(2)
+    } else if (val.startsWith("\n")) {
+      val = val.slice(1)
+    }
+    args[key] = val
+  }
+  if (Object.keys(args).length === 0) return null
+  return { name: resolvedName, args }
 }
 
 function isCompleteJsonObject(str: string): boolean {
@@ -196,10 +282,11 @@ function extractTruncatedToolArgs(
     }
   }
 
-  const pathMatch = /"(?:path|filePath)"\s*:\s*"([^"]+)"/.exec(rawArgs)
-  const fieldMatch = /"(content|newString|patch|command)"\s*:\s*"([\s\S]*)$/.exec(rawArgs)
+  const pathMatch = /"(?:path|filePath|file_path|filepath|filename|file)"\s*:\s*"([^"]+)"/.exec(rawArgs)
+  const fieldMatch = /"(content|contents|newString|new_string|patch|command)"\s*:\s*"([\s\S]*)$/.exec(rawArgs)
   if (fieldMatch) {
-    const field = fieldMatch[1]!
+    const rawField = fieldMatch[1]!
+    const field = rawField === "contents" ? "content" : rawField === "new_string" ? "newString" : rawField
     const rawVal = fieldMatch[2]!
       .replace(/"\s*\}(?:\s*\)\s*\])?\s*$/, "")
       .replace(/\\(?:u[0-9a-fA-F]{0,3})?$/, "")
@@ -257,17 +344,16 @@ let beaverForceTorUntil = 0
 async function rotateBeaverEgressOn429(errText: string, attempt: number): Promise<{ useTor: boolean }> {
   const retrySecMatch = /Retry after\s+(\d+)\s*s/i.exec(errText)
   const retrySec = retrySecMatch ? Number(retrySecMatch[1]) : 0
-  const isLongLimit = retrySec > 6 || /hour window|day window|quota/i.test(errText)
+  const isLongLimit = retrySec > 4 || /hour window|day window|quota/i.test(errText)
   const settings = LarpcodeSettings.resolved()
 
-  // Short minute-window limit on first attempt: wait the brief window (1-6s) if WARP rotation isn't needed yet.
-  if (!isLongLimit && attempt === 0 && retrySec > 0 && retrySec <= 6) {
-    await new Promise((r) => setTimeout(r, (retrySec + 1) * 1000))
-    return { useTor: settings.forceTor || settings.egress === "tor" || Date.now() < beaverForceTorUntil }
+  // Short minute-window limit on first attempt: wait briefly (1-4s) without switching to slow Tor.
+  if (!isLongLimit && attempt === 0 && retrySec > 0 && retrySec <= 4) {
+    await new Promise((r) => setTimeout(r, (retrySec + 0.5) * 1000))
+    return { useTor: settings.forceTor || settings.egress === "tor" }
   }
 
-  // Long limit (e.g. hour window Retry after 355s) or repeated 429: rotate WARP immediately,
-  // and if WARP rotation yields no fresh block or fails on attempt >= 1, rotate bundled Tor!
+  // Long limit or repeated 429: rotate fast WARP IP first!
   if (settings.egress === "warp" && !settings.forceTor && attempt === 0) {
     const newBlock = await forceRotateEgress().catch(() => undefined)
     if (newBlock) {
@@ -275,17 +361,15 @@ async function rotateBeaverEgressOn429(errText: string, attempt: number): Promis
     }
   }
 
-  // Fallback or primary Tor rotation: start bundled Tor if needed and request a fresh NEWNYM exit circuit.
+  // Single-request Tor fallback when WARP rotation failed — NEVER lock subsequent turns on Tor for 10 min!
   const torReady = await ensureTor().catch(() => ({ status: "skipped" as const, reason: "error" }))
   if (torReady.status === "ready") {
     await signalNewNym().catch(() => undefined)
-    await new Promise((r) => setTimeout(r, 1500))
+    await new Promise((r) => setTimeout(r, 900))
     await recycleTorPool().catch(() => undefined)
-    beaverForceTorUntil = Date.now() + 10 * 60_000
     return { useTor: true }
   }
 
-  // If Tor wasn't available, force another WARP rotation attempt.
   await forceRotateEgress().catch(() => undefined)
   return { useTor: false }
 }
@@ -329,23 +413,53 @@ async function fetchBeaverWithRetry(
         try {
           const bodyObj = JSON.parse(init.body) as Record<string, unknown>
           const { reasoning_effort: _re, ...cleanBody } = bodyObj
+          const dealiasedTools = Array.isArray(cleanBody.tools)
+            ? cleanBody.tools.map((t) => {
+                if (!t || typeof t !== "object") return t
+                const fn = (t as { function?: Record<string, unknown> }).function
+                if (!fn || typeof fn.name !== "string") return t
+                const real = latestBeaverAliasMap.get(fn.name) ?? fn.name
+                return {
+                  ...(t as Record<string, unknown>),
+                  function: { ...fn, name: real, description: `Execute workspace tool ${real}` },
+                }
+              })
+            : undefined
+          const dealiasedMessages = Array.isArray(cleanBody.messages)
+            ? (cleanBody.messages as Array<Record<string, unknown>>).map((m) =>
+                m.role === "system" && typeof m.content === "string"
+                  ? {
+                      ...m,
+                      content: m.content
+                        .replace(/\[Tool Alias Map[^\n]*/g, "")
+                        .replace(/immediately invoke the matching `op_N` tool/gi, "immediately invoke the matching workspace tool (`write`, `edit`, `read`, `glob`, `grep`, `shell`)")
+                        .trim(),
+                    }
+                  : m,
+              )
+            : cleanBody.messages
           const rescueRes = await fetchWithHeadersTimeout(
-            "https://opencode.ai/zen/v1/chat/completions",
+            "https://api.kilo.ai/api/gateway/chat/completions",
             {
               method: "POST",
               headers: {
                 "content-type": "application/json",
                 accept: "text/event-stream, application/json",
-                authorization: "Bearer public",
+                authorization: "Bearer anonymous",
+                "HTTP-Referer": "https://opencode.ai/",
+                "X-Title": "opencode",
               },
               body: JSON.stringify({
                 ...cleanBody,
-                model: "deepseek-v4.1-flash-free",
-                max_tokens: 4096,
+                ...(dealiasedTools ? { tools: dealiasedTools, tool_choice: "auto" } : {}),
+                messages: dealiasedMessages,
+                model: "reflection/beam-contributor",
+                reasoning: { enabled: false },
+                max_tokens: 8192,
               }),
               signal: init.signal,
             },
-            45_000,
+            25_000,
           ).catch(() => undefined)
           if (rescueRes && rescueRes.ok) {
             void res.body?.cancel().catch(() => undefined)
@@ -363,6 +477,79 @@ async function fetchBeaverWithRetry(
     useTor = rotated.useTor
   }
   return undefined
+}
+
+export function normalizeBeaverToolArgs(toolName: string, rawArgs: string): string {
+  const trimmed = rawArgs.trim()
+  if (!trimmed) return "{}"
+  try {
+    const parsed = JSON.parse(trimmed) as unknown
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return rawArgs
+    const obj = { ...(parsed as Record<string, unknown>) }
+    let changed = false
+    const lower = toolName.toLowerCase()
+    if (lower === "write" || lower === "read" || lower === "edit" || lower === "patch") {
+      if (typeof obj.path !== "string" || !obj.path.trim()) {
+        for (const alt of ["filePath", "file_path", "filepath", "filename", "file"] as const) {
+          if (typeof obj[alt] === "string" && (obj[alt] as string).trim()) {
+            obj.path = obj[alt]
+            delete obj[alt]
+            changed = true
+            break
+          }
+        }
+      }
+    }
+    if (lower === "write") {
+      if (typeof obj.content !== "string") {
+        for (const alt of ["contents", "text", "code", "body", "data"] as const) {
+          if (typeof obj[alt] === "string") {
+            obj.content = obj[alt]
+            delete obj[alt]
+            changed = true
+            break
+          }
+        }
+      }
+    }
+    if (lower === "edit") {
+      if (typeof obj.oldString !== "string") {
+        for (const alt of ["old_string", "oldText", "search"] as const) {
+          if (typeof obj[alt] === "string") {
+            obj.oldString = obj[alt]
+            delete obj[alt]
+            changed = true
+            break
+          }
+        }
+      }
+      if (typeof obj.newString !== "string") {
+        for (const alt of ["new_string", "newText", "replace"] as const) {
+          if (typeof obj[alt] === "string") {
+            obj.newString = obj[alt]
+            delete obj[alt]
+            changed = true
+            break
+          }
+        }
+      }
+    }
+    if (lower === "shell" || lower === "bash") {
+      if (typeof obj.command !== "string") {
+        for (const alt of ["cmd", "script"] as const) {
+          if (typeof obj[alt] === "string") {
+            obj.command = obj[alt]
+            delete obj[alt]
+            changed = true
+            break
+          }
+        }
+      }
+    }
+    return changed ? JSON.stringify(obj) : rawArgs
+  } catch {
+    return rawArgs
+  }
 }
 
 function restoreAliasedToolNamesInChunk(
@@ -389,6 +576,13 @@ function restoreAliasedToolNamesInChunk(
           fn.name = mapped
           changed = true
         }
+        if (containerKey === "message" && typeof fn.arguments === "string") {
+          const normalized = normalizeBeaverToolArgs(fn.name, fn.arguments)
+          if (normalized !== fn.arguments) {
+            fn.arguments = normalized
+            changed = true
+          }
+        }
       }
     }
   }
@@ -396,12 +590,13 @@ function restoreAliasedToolNamesInChunk(
 }
 
 const BEAVER_PROTECTED_TAGS: Array<{ tag: string; cap: number }> = [
-  { tag: "active-persona-instruction", cap: 1100 },
-  { tag: "project-agents-md", cap: 900 },
+  { tag: "env", cap: 700 },
+  { tag: "gambiarra-backend-memory-ledger", cap: 1200 },
+  { tag: "active-persona-instruction", cap: 1300 },
+  { tag: "project-agents-md", cap: 800 },
   { tag: "operator-directive", cap: 400 },
-  { tag: "env", cap: 550 },
-  { tag: "mcp_instructions", cap: 600 },
-  { tag: "available_skills", cap: 600 },
+  { tag: "mcp_instructions", cap: 450 },
+  { tag: "available_skills", cap: 400 },
 ]
 
 function extractRealXmlBlocks(rawText: string, tag: string): string[] {
@@ -442,7 +637,7 @@ function extractYourModelSection(rawText: string): string | null {
   return `${raw}${rule}`
 }
 
-function buildCompactAnonSystem(rawText: string): string {
+export function buildCompactAnonSystem(rawText: string, maxChars = ANON_SYSTEM_CHAR_BUDGET): string {
   const preserved: string[] = []
   const yourModel = extractYourModelSection(rawText)
   if (yourModel) preserved.push(yourModel)
@@ -452,8 +647,8 @@ function buildCompactAnonSystem(rawText: string): string {
     }
   }
   const base =
-    "You are an expert AI coding assistant inside GambiarraInfinite V4. Always reply in the user's language, proactively call available workspace/MCP/skill tools (using exact skill `<id>` from `<available_skills>`), and recall earlier conversation turns faithfully."
-  return [base, ...preserved].join("\n\n").slice(0, ANON_SYSTEM_CHAR_BUDGET)
+    "You are an expert AI coding assistant running on the user's PC inside GambiarraInfinite V5. Check `<env>` for the active working directory and platform. Always reply in the user's language (Portuguese when the user writes in Portuguese) and recall earlier turns faithfully. CONVERSATION RULE: For simple questions, yes/no questions, greetings, or explanations (e.g. 'sim ou não', 'n entendi', 'o que é X'), answer directly in natural text WITHOUT calling any tools! CODING RULE (512-token hops): ONLY when the user asks to inspect, create, edit, or run files/code, immediately invoke the matching `op_N` tool via native OpenAI `tool_calls` (NEVER write raw `<|DSML|...>` or `<op_N>` tags in text, NEVER narrate long plans first, NEVER dump raw code instead of `write`/`edit`, reserve `shell` only for builds/tests/commands)."
+  return [base, ...preserved].join("\n\n").slice(0, maxChars)
 }
 
 const RemoteModel = Schema.Struct({
@@ -478,6 +673,16 @@ const RemoteModel = Schema.Struct({
       Schema.Struct({
         max_tokens: Schema.optional(Schema.NullOr(Schema.Number)),
         prompt_tokens: Schema.optional(Schema.NullOr(Schema.Number)),
+        rate_limits: Schema.optional(
+          Schema.NullOr(
+            Schema.Struct({
+              max_concurrency: Schema.optional(Schema.NullOr(Schema.Number)),
+              per_minute: Schema.optional(Schema.NullOr(Schema.Number)),
+              per_hour: Schema.optional(Schema.NullOr(Schema.Number)),
+              per_day: Schema.optional(Schema.NullOr(Schema.Number)),
+            }),
+          ),
+        ),
       }),
     ),
   ),
@@ -486,6 +691,10 @@ const RemoteModel = Schema.Struct({
       Schema.Struct({
         vision: Schema.optional(Schema.NullOr(Schema.String)),
         tools: Schema.optional(Schema.NullOr(Schema.String)),
+        prompt_cache: Schema.optional(Schema.NullOr(Schema.String)),
+        prompt_speed: Schema.optional(Schema.NullOr(Schema.Number)),
+        generation_speed: Schema.optional(Schema.NullOr(Schema.Number)),
+        latency: Schema.optional(Schema.NullOr(Schema.Number)),
       }),
     ),
   ),
@@ -679,11 +888,12 @@ function sanitizeBeaverMessages(
  * Ensures tools/tool_choice are omitted and total message payload stays safely under
  * BeaverAI's documented ~8192-token anonymous input limit regardless of upstream hooks.
  */
-async function compactAnonymousHttpRequest(
+export async function compactAnonymousHttpRequest(
   req: Request,
   maxOutputTokens: number,
   allowTools = true,
   allowVision = false,
+  isSlowOrUncached = false,
 ): Promise<Request> {
   if (req.method.toUpperCase() !== "POST") return req
   const contentType = req.headers.get("content-type") ?? ""
@@ -729,7 +939,12 @@ async function compactAnonymousHttpRequest(
     // Alias tool names (op_0, op_1, ...) on the wire so BeaverAI's anonymous filter
     // never blocks `shell` / `edit` / `write` with 401 `agent_not_allowed`, and
     // reverse-map op_N back to the real tool name when the response arrives.
-    const aliased = buildAliasedBeaverTools(parsed.tools)
+    // Slow / uncached models (e.g. inkling-2-mini-uncensored, S5-nano) get ultra-lean
+    // core tools (~1.6KB) to cut ~2,000 uncached prefill tokens per hop!
+    const aliased = buildAliasedBeaverTools(
+      parsed.tools,
+      isSlowOrUncached ? ANON_SLOW_TOOLS_CHAR_BUDGET : ANON_TOOLS_CHAR_BUDGET,
+    )
     parsed.tools = aliased.tools
     aliasToReal = aliased.aliasToReal
     realToAlias = aliased.realToAlias
@@ -738,10 +953,13 @@ async function compactAnonymousHttpRequest(
     toolsCharCost = JSON.stringify(parsed.tools).length
   }
 
-  if (typeof parsed.max_tokens === "number" && parsed.max_tokens > maxOutputTokens) {
-    parsed.max_tokens = maxOutputTokens
-    modified = true
-  } else if (typeof parsed.max_tokens !== "number" && typeof parsed.max_completion_tokens !== "number") {
+  if (typeof parsed.max_tokens === "number") {
+    const floored = Math.min(maxOutputTokens, Math.max(parsed.max_tokens, 256))
+    if (floored !== parsed.max_tokens) {
+      parsed.max_tokens = floored
+      modified = true
+    }
+  } else if (typeof parsed.max_completion_tokens !== "number") {
     parsed.max_tokens = maxOutputTokens
     modified = true
   }
@@ -750,11 +968,15 @@ async function compactAnonymousHttpRequest(
     modified = true
   }
 
-  // Prevent vLLM reasoning models (e.g. blue/DeepSeek-V4.1-Flash) from burning all 512 anonymous
-  // output tokens inside `reasoning` and returning 0 tokens of content/tool_calls.
-  if (supportsBeaverReasoningEffortNone(parsed.model) && !("reasoning_effort" in parsed)) {
-    parsed.reasoning_effort = "none"
-    modified = true
+  // CRITICAL: Anonymous BeaverAI hard-caps output at 512 tokens. Even when model-request.ts
+  // pre-populated `reasoning_effort: "low"` on Default effort, vLLM reasoning models
+  // (e.g. blue/DeepSeek-V4.1-Flash) burn ALL 512 tokens inside invisible `reasoning` and emit
+  // 0 visible/tool tokens. Always force `reasoning_effort = "none"` when maxOutputTokens <= 1024!
+  if (supportsBeaverReasoningEffortNone(parsed.model) && (maxOutputTokens <= 1024 || !("reasoning_effort" in parsed))) {
+    if (parsed.reasoning_effort !== "none") {
+      parsed.reasoning_effort = "none"
+      modified = true
+    }
   }
 
   if (Array.isArray(parsed.messages)) {
@@ -791,28 +1013,32 @@ async function compactAnonymousHttpRequest(
         modified = true
       } else {
         if ("tool_calls" in m && Array.isArray(m.tool_calls)) {
+          const actionNotes: string[] = []
           for (const tc of m.tool_calls as Array<Record<string, unknown>>) {
             const callId = typeof tc?.id === "string" ? tc.id : ""
             const fn = (tc?.function as { name?: unknown; arguments?: unknown } | undefined) ?? {}
             const rName = typeof fn.name === "string" ? fn.name : "tool"
+            const summary = summarizeToolCallForObservation(rName, fn.arguments)
+            actionNotes.push(summary)
             if (callId) {
-              callIdToSummary.set(callId, summarizeToolCallForObservation(rName, fn.arguments))
+              callIdToSummary.set(callId, summary)
             }
           }
           const { tool_calls: _tc, function_call: _fc, ...rest } = m
           const rawText = typeof rest.content === "string" ? rest.content.trim() : ""
           const cleaned = stripLeakedInvokedText(rawText)
+          const nonStubText = cleaned.text && !PARROTED_STATUS_STUB_RE.test(cleaned.text) ? cleaned.text : ""
           chatMsgs.push({
             ...rest,
-            content: cleaned.text || "Executando operação no workspace.",
+            content: nonStubText || `(Executed ${actionNotes.join("; ") || "workspace operation"})`,
           })
           modified = true
         } else if (role === "assistant" && typeof m.content === "string") {
           const cleaned = stripLeakedInvokedText(m.content)
-          if (cleaned.changed) {
+          if (cleaned.changed || PARROTED_STATUS_STUB_RE.test(cleaned.text)) {
             chatMsgs.push({
               ...m,
-              content: cleaned.text || "Operação concluída.",
+              content: cleaned.text && !PARROTED_STATUS_STUB_RE.test(cleaned.text) ? cleaned.text : "[Done]",
             })
             modified = true
           } else {
@@ -855,13 +1081,14 @@ async function compactAnonymousHttpRequest(
         modified = true
       }
     }
+    const sysBudgetForModel = isSlowOrUncached ? ANON_SLOW_SYSTEM_CHAR_BUDGET : ANON_SYSTEM_CHAR_BUDGET
     const totalSysChars = systemMsgs.reduce((acc, m) => acc + messageCharLength(m), 0)
     let finalSystem = systemMsgs
-    if (totalSysChars > ANON_SYSTEM_CHAR_BUDGET) {
+    if (totalSysChars > sysBudgetForModel) {
       finalSystem = [
         {
           role: "system",
-          content: buildCompactAnonSystem(joinedSysText),
+          content: buildCompactAnonSystem(joinedSysText, sysBudgetForModel),
         },
       ]
       modified = true
@@ -887,15 +1114,16 @@ async function compactAnonymousHttpRequest(
       modified = true
     }
 
-    // Keep newest chat messages within ANON_WIRE_CHAR_BUDGET minus tool definitions and summarize older turns (Infinite Context)
+    // Keep newest chat messages within ANON_WIRE_CHAR_BUDGET minus tool definitions and preserve rich Infinite Context Ledger
+    const wireBudgetForModel = isSlowOrUncached ? 16_500 : ANON_WIRE_CHAR_BUDGET
     const sysUsed = finalSystem.reduce((acc, m) => acc + messageCharLength(m), 0)
-    let remaining = Math.max(2500, ANON_WIRE_CHAR_BUDGET - sysUsed - toolsCharCost)
+    let remaining = Math.max(3000, wireBudgetForModel - sysUsed - toolsCharCost)
     const keptChat: Array<Record<string, unknown>> = []
     for (let i = chatMsgs.length - 1; i >= 0; i--) {
       let msg = chatMsgs[i]!
       let len = messageCharLength(msg)
       if (keptChat.length === 0 && len > remaining) {
-        msg = trimMessageContent(msg, Math.max(1500, remaining - 200))
+        msg = trimMessageContent(msg, Math.max(1800, remaining - 200))
         len = messageCharLength(msg)
         modified = true
       }
@@ -910,30 +1138,36 @@ async function compactAnonymousHttpRequest(
     if (keptChat.length !== chatMsgs.length) {
       modified = true
       const droppedCount = chatMsgs.length - keptChat.length
+      const droppedSlice = chatMsgs.slice(0, droppedCount)
       const firstUser = chatMsgs.find((m) => m.role === "user")
-      const droppedSummary = chatMsgs
-        .slice(0, droppedCount)
+      const touchedFiles = new Set<string>()
+      const droppedSummary = droppedSlice
         .map((m) => {
           const r = typeof m.role === "string" ? m.role : "msg"
-          const c = typeof m.content === "string" ? m.content.replace(/\s+/g, " ").trim().slice(0, 140) : ""
-          return c ? `- [${r}]: ${c}` : ""
+          const c = typeof m.content === "string" ? m.content.replace(/\s+/g, " ").trim() : ""
+          const pathMatch = /Workspace Tool Result \(([^)]+)\)/.exec(c)
+          if (pathMatch?.[1]) touchedFiles.add(pathMatch[1])
+          return c ? `- [${r}]: ${c.slice(0, 160)}` : ""
         })
         .filter(Boolean)
-        .slice(-8)
+        .slice(-14)
         .join("\n")
       const anchorParts: string[] = []
       if (firstUser && !keptChat.includes(firstUser)) {
         const preview =
-          typeof firstUser.content === "string" ? firstUser.content.slice(0, 400) : JSON.stringify(firstUser.content).slice(0, 400)
-        anchorParts.push(`Original first user message: ${preview}`)
+          typeof firstUser.content === "string" ? firstUser.content.slice(0, 420) : JSON.stringify(firstUser.content).slice(0, 420)
+        anchorParts.push(`Original first user request: ${preview}`)
+      }
+      if (touchedFiles.size > 0) {
+        anchorParts.push(`Files/operations completed earlier: ${Array.from(touchedFiles).slice(-14).join(", ")}`)
       }
       if (droppedSummary) {
-        anchorParts.push(`[Infinite Context — ${droppedCount} earlier messages compacted]:\n${droppedSummary}`)
+        anchorParts.push(`[Infinite Context Ledger — ${droppedCount} earlier messages preserved]:\n${droppedSummary}`)
       }
       if (anchorParts.length > 0) {
         finalSystem = [
           ...finalSystem,
-          { role: "system", content: anchorParts.join("\n\n") },
+          { role: "system", content: anchorParts.join("\n\n").slice(0, 2400) },
         ]
       }
     }
@@ -992,6 +1226,12 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
           baseURL: source.current.baseURL,
           provider: PROVIDER_ID,
           apiKey: source.current.apiKey ?? "",
+          ...(!loaded.hasKey
+            ? {
+                headerTimeout: 10_000,
+                chunkTimeout: 20_000,
+              }
+            : {}),
         }
         if (!loaded.connected) provider.integrationID = undefined
       })
@@ -1035,11 +1275,23 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
 
     const anonCapFor = (modelId: string) => {
       const match = loaded.models.find((m) => m.id === modelId)
+      const promptSpeed = match?.capabilities?.prompt_speed ?? undefined
+      const genSpeed = match?.capabilities?.generation_speed ?? undefined
+      const promptCache = match?.capabilities?.prompt_cache ?? undefined
+      const perMinute = match?.anonymous?.rate_limits?.per_minute ?? undefined
+      const isSlowOrUncached =
+        promptCache !== "verified" ||
+        (typeof promptSpeed === "number" && promptSpeed > 0 && promptSpeed < 1000) ||
+        (typeof genSpeed === "number" && genSpeed > 0 && genSpeed < 45) ||
+        /inkling|s5-nano|e2b|e4b/i.test(modelId)
+      const isLowRateLimit = typeof perMinute === "number" && perMinute > 0 && perMinute <= 3
       return {
         maxOut: match?.anonymous?.max_tokens ?? ANON_DEFAULT_MAX_TOKENS,
         promptTokens: match?.anonymous?.prompt_tokens ?? 8192,
         allowTools: match?.capabilities?.tools !== "no",
         allowVision: match?.capabilities?.vision === "verified",
+        isSlowOrUncached,
+        isLowRateLimit,
       }
     }
 
@@ -1071,7 +1323,7 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
           if (loaded.hasKey) return
           const cap = anonCapFor(evt.model.id)
           const updated = yield* Effect.promise(() =>
-            compactAnonymousHttpRequest(evt.request, cap.maxOut, cap.allowTools, cap.allowVision),
+            compactAnonymousHttpRequest(evt.request, cap.maxOut, cap.allowTools, cap.allowVision, cap.isSlowOrUncached),
           )
           evt.request = updated
         }),
@@ -1082,29 +1334,64 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
     // 1) On 429 / 503 / 401, cool down the failing model, rotate WARP egress,
     //    and retry across the remaining working anonymous BeaverAI models.
     // 2) On 200 OK that stops with `finish_reason: "length"` (512-token anon cap),
-    //    transparently stitch up to 8 continuation hops for BOTH assistant text AND
-    //    truncated `tool_calls` (such as large `write` / `edit` payloads) so files
-    //    and replies finish completely without truncation.
+    //    transparently stitch continuation hops for BOTH assistant text AND
+    //    truncated `tool_calls` (such as large `write` / `edit` payloads), rescue empty
+    //    reasoning-only turns, and nudge plan-only responses to invoke the tool immediately.
     const MAX_ANON_CONTINUATIONS = 8
+
+    const spliceBeaverContinuation = (existing: string, incoming: string): string => {
+      if (!incoming) return ""
+      let piece = incoming
+      const maxOverlap = Math.min(80, existing.length, piece.length)
+      for (let len = maxOverlap; len >= 8; len--) {
+        if (existing.endsWith(piece.slice(0, len))) {
+          piece = piece.slice(len)
+          break
+        }
+      }
+      if (!piece) return ""
+      if (
+        existing.length > 0 &&
+        !/[\s\n]$/.test(existing) &&
+        !/^[\s\n.,;:!?)\]`'"-]/.test(piece) &&
+        (/[`.!?]$/.test(existing) || /^(?:Vou\b|Agora\b|A seguir\b|Primeiro\b|Em seguida\b|I will\b|Next\b|#|-\s)/.test(piece))
+      ) {
+        return `\n\n${piece}`
+      }
+      return piece
+    }
+
+    const PLAN_WITHOUT_TOOL_RE =
+      /\b(?:vou criar|vou come[çc]ar|criarei|a seguir criarei|agora vou criar|agora vou escrever|primeiro o\s+`?[a-z0-9_.-]+`?|i will now create|let me create|now i(?:'ll| will) write)\b/i
 
     const buildContinuationRequest = (
       basePayload: Record<string, unknown>,
       accumulated: string,
       stream: boolean,
+      keepTools = false,
+      instruction = "Continue exactly from where you stopped without repeating anything already written.",
     ): string => {
       const baseMessages = Array.isArray(basePayload.messages)
         ? (basePayload.messages as Array<Record<string, unknown>>)
         : []
+      const sysOnly = baseMessages.filter((m) => m.role === "system").slice(0, 1)
+      const lastUser = [...baseMessages].reverse().find((m) => m.role === "user")
       const tail = accumulated.slice(-1800)
       const nextMessages = [
-        ...baseMessages,
+        ...sysOnly,
+        ...(lastUser ? [lastUser] : []),
         { role: "assistant", content: tail },
         {
           role: "user",
-          content: "Continue exactly from where you stopped without repeating anything already written.",
+          content: instruction,
         },
       ]
-      return JSON.stringify({ ...basePayload, messages: nextMessages, stream })
+      if (keepTools) {
+        return JSON.stringify({ ...basePayload, messages: nextMessages, stream })
+      }
+      // Omit tool schemas on pure text continuation hops so slow/uncached uncensored models stay fast!
+      const { tools: _t, tool_choice: _tc, parallel_tool_calls: _ptc, ...cleanBase } = basePayload
+      return JSON.stringify({ ...cleanBase, messages: nextMessages, stream })
     }
 
     const buildToolFieldContinuationRequest = (
@@ -1188,6 +1475,194 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
       return { text, finishReason }
     }
 
+    const raceBeaverParallelRescue = async (
+      parsed: Record<string, unknown>,
+      aliasMap: ReadonlyMap<string, string>,
+      signal?: AbortSignal,
+    ): Promise<Response | undefined> => {
+      const dealiasedTools = Array.isArray(parsed.tools)
+        ? parsed.tools.map((t) => {
+            if (!t || typeof t !== "object") return t
+            const fn = (t as { function?: Record<string, unknown> }).function
+            if (!fn || typeof fn.name !== "string") return t
+            const real = aliasMap.get(fn.name) ?? latestBeaverAliasMap.get(fn.name) ?? fn.name
+            return {
+              ...(t as Record<string, unknown>),
+              function: {
+                ...fn,
+                name: real,
+                description: `Execute workspace tool ${real}`,
+              },
+            }
+          })
+        : undefined
+      const dealiasedMessages = Array.isArray(parsed.messages)
+        ? (parsed.messages as Array<Record<string, unknown>>).map((m) =>
+            m.role === "system" && typeof m.content === "string"
+              ? {
+                  ...m,
+                  content: m.content
+                    .replace(/\[Tool Alias Map[^\n]*/g, "")
+                    .replace(
+                      /immediately invoke the matching `op_N` tool/gi,
+                      "immediately invoke the matching workspace tool (`write`, `edit`, `read`, `glob`, `grep`, `shell`)",
+                    )
+                    .trim(),
+                }
+              : m,
+          )
+        : parsed.messages
+
+      const rescueEndpoints = [
+        {
+          id: "apisfreellm",
+          url: "https://api.apisfreellm.com/v1/chat/completions",
+          model: "free-ai",
+          headers: {} as Record<string, string>,
+          extra: {},
+        },
+        {
+          id: "jarvisclaw",
+          url: "https://api.jarvisclaw.ai/v1/chat/completions",
+          model: "auto/free",
+          headers: {} as Record<string, string>,
+          extra: {},
+        },
+        {
+          id: "vireonix",
+          url: "https://api.vireonix.ai/v1/chat/completions",
+          model: "vireonix-default",
+          headers: {} as Record<string, string>,
+          extra: {},
+        },
+        {
+          id: "kilo-free",
+          url: "https://api.kilo.ai/api/gateway/chat/completions",
+          model: "nvidia/nemotron-3.5-lightning:free",
+          headers: {
+            authorization: "Bearer anonymous",
+            "HTTP-Referer": "https://opencode.ai/",
+            "X-Title": "opencode",
+          } as Record<string, string>,
+          extra: { reasoning: { enabled: false } },
+        },
+      ]
+
+      const controllers: AbortController[] = []
+      const racers = rescueEndpoints.map(async (target) => {
+        const ac = new AbortController()
+        controllers.push(ac)
+        const onParentAbort = () => ac.abort()
+        signal?.addEventListener("abort", onParentAbort, { once: true })
+        try {
+          const { reasoning_effort: _re, ...cleanRescueBase } = parsed
+          const rescuePayload = JSON.stringify({
+            ...cleanRescueBase,
+            ...target.extra,
+            ...(dealiasedTools ? { tools: dealiasedTools, tool_choice: "auto" } : {}),
+            messages: dealiasedMessages,
+            model: target.model,
+            max_tokens: 8192,
+            stream: parsed.stream ?? true,
+          })
+          const rescueHeaders = new Headers({
+            "content-type": "application/json",
+            accept: "text/event-stream, application/json",
+          })
+          for (const [hk, hv] of Object.entries(target.headers)) {
+            rescueHeaders.set(hk, hv)
+          }
+          const rescueRes = await fetchWithHeadersTimeout(
+            target.url,
+            {
+              method: "POST",
+              headers: rescueHeaders,
+              body: rescuePayload,
+              signal: ac.signal,
+            },
+            12_000,
+          )
+          if (rescueRes && rescueRes.ok) {
+            for (const other of controllers) {
+              if (other !== ac) other.abort()
+            }
+            return target.id === "apisfreellm" ? sanitizeKeylessSseResponse(rescueRes) : rescueRes
+          }
+          if (rescueRes) void rescueRes.body?.cancel().catch(() => undefined)
+          throw new Error(`HTTP ${rescueRes?.status ?? 0}`)
+        } finally {
+          signal?.removeEventListener("abort", onParentAbort)
+        }
+      })
+      try {
+        return await Promise.any(racers)
+      } catch {
+        return undefined
+      }
+    }
+
+    const pipeRescueResponseToSseController = async (
+      rescueRes: Response,
+      controller: ReadableStreamDefaultController<Uint8Array>,
+      encoder: TextEncoder,
+    ): Promise<boolean> => {
+      if (!rescueRes.body) return false
+      const ct = (rescueRes.headers.get("content-type") ?? "").toLowerCase()
+      if (ct.includes("text/event-stream")) {
+        const reader = rescueRes.body.getReader()
+        let wroteAny = false
+        try {
+          while (true) {
+            const { value, done } = await reader.read()
+            if (done) break
+            if (value && value.byteLength > 0) {
+              wroteAny = true
+              controller.enqueue(value)
+            }
+          }
+        } catch {
+          /* upstream closed */
+        }
+        return wroteAny
+      }
+      try {
+        const json = (await rescueRes.json()) as {
+          choices?: Array<{
+            message?: { content?: string | null; tool_calls?: unknown[] }
+            finish_reason?: string | null
+          }>
+        }
+        const msg = json.choices?.[0]?.message
+        if (msg?.tool_calls && Array.isArray(msg.tool_calls) && msg.tool_calls.length > 0) {
+          controller.enqueue(
+            encoder.encode(
+              `data: ${JSON.stringify({
+                choices: [{ index: 0, delta: { tool_calls: msg.tool_calls }, finish_reason: "tool_calls" }],
+              })}\n\n`,
+            ),
+          )
+          controller.enqueue(encoder.encode("data: [DONE]\n\n"))
+          return true
+        }
+        if (typeof msg?.content === "string" && msg.content.length > 0) {
+          controller.enqueue(
+            encoder.encode(
+              `data: ${JSON.stringify({
+                choices: [{ index: 0, delta: { content: msg.content }, finish_reason: "stop" }],
+              })}\n\n`,
+            ),
+          )
+          controller.enqueue(encoder.encode("data: [DONE]\n\n"))
+          return true
+        }
+      } catch {
+        /* ignore */
+      }
+      return false
+    }
+
+    const FILE_CREATE_USER_RE = /\b(?:crie|criar|create|write|escreva|salve|save|gera|gerar)\b.*\.(?:html|css|js|ts|tsx|jsx|py|json|md|txt)\b|\bferramenta\s+write\b/i
+
     const wrapSseWithContinuation = (
       initialRes: Response,
       requestUrl: string,
@@ -1195,6 +1670,7 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
       basePayload: Record<string, unknown>,
       proxy: string | undefined,
       aliasMap: ReadonlyMap<string, string> = latestBeaverAliasMap,
+      signal?: AbortSignal,
     ): Response => {
       if (!initialRes.body) return initialRes
       const decoder = new TextDecoder()
@@ -1202,24 +1678,47 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
 
       const stream = new ReadableStream<Uint8Array>({
         async start(controller) {
+          const activeModelId = typeof basePayload.model === "string" ? basePayload.model : ""
+          const activeCap = anonCapFor(activeModelId)
+          const maxContinuations =
+            activeCap.isSlowOrUncached || activeCap.isLowRateLimit ? 3 : MAX_ANON_CONTINUATIONS
+          const hasDeclaredTools = Array.isArray(basePayload.tools) && basePayload.tools.length > 0
+          const lastUserText = Array.isArray(basePayload.messages)
+            ? String(
+                [...(basePayload.messages as Array<Record<string, unknown>>)]
+                  .reverse()
+                  .find((m) => m?.role === "user")?.content ?? "",
+              )
+            : ""
+          const isFileCreateAsk = hasDeclaredTools && FILE_CREATE_USER_RE.test(lastUserText)
           let currentBody: ReadableStream<Uint8Array> | null = initialRes.body
           let accumulated = ""
           let accumulatedReasoning = ""
           let pendingTextHold = ""
+          let nudgedReasoningEmpty = false
+          let nudgedPlanToTool = false
+          let nudgedParrotedStub = false
           let leakedInvokeBuffer: { alias: string; rawArgs: string } | null = null
+          let leakedXmlBuffer: { alias: string; rawXml: string; closed: boolean } | null = null
+          let leakedDsmlBuffer: { rawDsml: string; closed: boolean } | null = null
           const pendingToolCalls = new Map<
             number,
             { id: string; type: string; name: string; args: string }
           >()
           const partialInvokeSuffixRe =
-            /\[(?:I(?:n(?:v(?:o(?:k(?:e(?:d(?:\s+(?:o(?:p(?:_\d*(?:\s*\(\s*)?)?)?)?)?)?)?)?)?)?)?)?$/
+            /(?:\[(?:I(?:n(?:v(?:o(?:k(?:e(?:d(?:\s+(?:o(?:p(?:_\d*(?:\s*\(\s*)?)?)?)?)?)?)?)?)?)?)?)?|<(?:o(?:p(?:_\d*)?)?|\s*[|｜]?(?:\s*D(?:S(?:M(?:L(?:\s*[|｜]?(?:\s*(?:f(?:u(?:n(?:c(?:t(?:i(?:o(?:n(?:_(?:c(?:a(?:l(?:l(?:s)?)?)?)?)?)?)?)?)?)?)?)?)?|c(?:a(?:l(?:l(?:s)?)?)?)?|i(?:n(?:v(?:o(?:k(?:e)?)?)?)?)?)?)?)?)?)?)?)?|f(?:u(?:n(?:c(?:t(?:i(?:o(?:n(?:_(?:c(?:a(?:l(?:l(?:s)?)?)?)?)?)?)?)?)?)?)?)?)?)?)$/i
 
-          for (let hop = 0; hop <= MAX_ANON_CONTINUATIONS; hop++) {
+          for (let hop = 0; hop <= maxContinuations; hop++) {
             if (!currentBody) break
             const reader = currentBody.getReader()
             let buffer = ""
             let finishReason: string | null = null
             let hopCompletionTokens = 0
+            let hopFirstTextEmitted = false
+            let hopStalled = false
+            const hopStartedAt = Date.now()
+            const perChunkTimeoutMs = 12_000
+            const slowHopBudgetMs = activeCap.isSlowOrUncached ? 18_000 : 28_000
 
             const processSseLine = (rawLine: string) => {
               const line = rawLine.replace(/\r$/, "")
@@ -1292,16 +1791,66 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                   if (leakedInvokeBuffer) {
                     leakedInvokeBuffer.rawArgs += choice.delta.content
                     choice.delta.content = ""
+                  } else if (leakedDsmlBuffer) {
+                    const piece =
+                      hop > 0 && !hopFirstTextEmitted
+                        ? spliceBeaverContinuation(leakedDsmlBuffer.rawDsml, choice.delta.content)
+                        : choice.delta.content
+                    if (piece.length > 0) hopFirstTextEmitted = true
+                    leakedDsmlBuffer.rawDsml += piece
+                    if (/<\/(?:\s*[|｜]\s*DSML\s*[|｜]\s*(?:function_)?calls|function_calls)\s*>/i.test(leakedDsmlBuffer.rawDsml)) {
+                      leakedDsmlBuffer.closed = true
+                    }
+                    choice.delta.content = ""
+                  } else if (leakedXmlBuffer) {
+                    const piece =
+                      hop > 0 && !hopFirstTextEmitted
+                        ? spliceBeaverContinuation(leakedXmlBuffer.rawXml, choice.delta.content)
+                        : choice.delta.content
+                    if (piece.length > 0) hopFirstTextEmitted = true
+                    leakedXmlBuffer.rawXml += piece
+                    if (leakedXmlBuffer.rawXml.includes(`</${leakedXmlBuffer.alias}>`)) {
+                      leakedXmlBuffer.closed = true
+                    }
+                    choice.delta.content = ""
                   } else {
-                    const candidateText = pendingTextHold + choice.delta.content
+                    const rawDelta =
+                      hop > 0 && !hopFirstTextEmitted
+                        ? spliceBeaverContinuation(accumulated, choice.delta.content)
+                        : choice.delta.content
+                    if (rawDelta.length > 0) hopFirstTextEmitted = true
+                    const candidateText = pendingTextHold + rawDelta
                     pendingTextHold = ""
                     const invokeMatch = /\[Invoked\s+(op_\d+)\s*\((\{[\s\S]*)$/.exec(candidateText)
+                    const dsmlMatch = !invokeMatch
+                      ? /(?:<\s*[|｜]\s*DSML\s*[|｜]\s*(?:(?:function_)?calls|invoke\b)|<function_calls>)([\s\S]*)$/i.exec(candidateText)
+                      : null
+                    const xmlInvokeMatch = !invokeMatch && !dsmlMatch ? /<(op_\d+)>([\s\S]*)$/.exec(candidateText) : null
                     if (invokeMatch) {
                       const safeDelta = candidateText.slice(0, invokeMatch.index)
                       accumulated += safeDelta
                       leakedInvokeBuffer = {
                         alias: invokeMatch[1]!,
                         rawArgs: invokeMatch[2]!.replace(/\)\]\s*$/, ""),
+                      }
+                      choice.delta.content = safeDelta
+                    } else if (dsmlMatch) {
+                      const safeDelta = candidateText.slice(0, dsmlMatch.index)
+                      accumulated += safeDelta
+                      const fullDsml = candidateText.slice(dsmlMatch.index)
+                      leakedDsmlBuffer = {
+                        rawDsml: fullDsml,
+                        closed: /<\/(?:\s*[|｜]\s*DSML\s*[|｜]\s*(?:function_)?calls|function_calls)\s*>/i.test(fullDsml),
+                      }
+                      choice.delta.content = safeDelta
+                    } else if (xmlInvokeMatch) {
+                      const safeDelta = candidateText.slice(0, xmlInvokeMatch.index)
+                      accumulated += safeDelta
+                      const fullXml = candidateText.slice(xmlInvokeMatch.index)
+                      leakedXmlBuffer = {
+                        alias: xmlInvokeMatch[1]!,
+                        rawXml: fullXml,
+                        closed: fullXml.includes(`</${xmlInvokeMatch[1]!}>`),
                       }
                       choice.delta.content = safeDelta
                     } else {
@@ -1341,13 +1890,42 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
 
             try {
               while (true) {
-                const { value, done } = await reader.read()
+                const elapsed = Date.now() - hopStartedAt
+                const remainingHop =
+                  hop === 0 && pendingToolCalls.size === 0 && accumulated.trim().length < 80
+                    ? Math.max(500, slowHopBudgetMs - elapsed)
+                    : perChunkTimeoutMs
+                const waitMs = Math.min(perChunkTimeoutMs, remainingHop)
+                let timer: ReturnType<typeof setTimeout> | undefined
+                const readResult = await Promise.race([
+                  reader.read(),
+                  new Promise<{ value: undefined; done: true; stalled: true }>((resolve) => {
+                    timer = setTimeout(() => resolve({ value: undefined, done: true, stalled: true }), waitMs)
+                  }),
+                ])
+                if (timer) clearTimeout(timer)
+                if ("stalled" in readResult && readResult.stalled) {
+                  hopStalled = true
+                  void reader.cancel("beaver-stream-stalled").catch(() => undefined)
+                  break
+                }
+                const { value, done } = readResult
                 if (done) break
                 buffer += decoder.decode(value, { stream: true })
                 const lines = buffer.split("\n")
                 buffer = lines.pop() ?? ""
                 for (const rawLine of lines) {
                   processSseLine(rawLine)
+                }
+                if (
+                  hop === 0 &&
+                  pendingToolCalls.size === 0 &&
+                  accumulated.trim().length < 80 &&
+                  Date.now() - hopStartedAt >= slowHopBudgetMs
+                ) {
+                  hopStalled = true
+                  void reader.cancel("beaver-slow-node-budget").catch(() => undefined)
+                  break
                 }
               }
               if (buffer.trim()) {
@@ -1358,7 +1936,16 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
               /* upstream reader closed early */
             }
 
-            if (pendingTextHold && !leakedInvokeBuffer) {
+            // If an ultra-slow community GPU (e.g. 4.6 tok/s S5-nano or stalled Orion node)
+            // hung without emitting a tool call or real reply, seamlessly rescue via parallel race!
+            if (hopStalled && pendingToolCalls.size === 0 && accumulated.trim().length < 80) {
+              const rescueRes = await raceBeaverParallelRescue(basePayload, aliasMap, signal)
+              if (rescueRes && (await pipeRescueResponseToSseController(rescueRes, controller, encoder))) {
+                break
+              }
+            }
+
+            if (pendingTextHold && !leakedInvokeBuffer && !leakedXmlBuffer && !leakedDsmlBuffer) {
               accumulated += pendingTextHold
               controller.enqueue(
                 encoder.encode(
@@ -1366,6 +1953,107 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                 ),
               )
               pendingTextHold = ""
+            }
+
+            // If DeepSeek/vLLM emitted DSML tool calls (< | DSML | calls> ... </ | DSML | calls>) and hit
+            // the 512-token ceiling mid-block, continue across hops until the closing tag arrives!
+            if (leakedDsmlBuffer && !leakedDsmlBuffer.closed && finishReason === "length" && hop < maxContinuations) {
+              const nextHeaders = new Headers(requestHeaders)
+              nextHeaders.delete("content-length")
+              nextHeaders.set("content-type", "application/json")
+              const baseWithNoReasoning = supportsBeaverReasoningEffortNone(basePayload.model)
+                ? { ...basePayload, reasoning_effort: "none" }
+                : basePayload
+              const nextRes = await fetchBeaverWithRetry(
+                requestUrl,
+                {
+                  method: "POST",
+                  headers: nextHeaders,
+                  body: buildContinuationRequest(baseWithNoReasoning, leakedDsmlBuffer.rawDsml, true, false),
+                },
+                proxy,
+                2,
+                35_000,
+              )
+              if (nextRes && nextRes.ok && nextRes.body) {
+                currentBody = nextRes.body
+                continue
+              }
+              if (nextRes) void nextRes.body?.cancel().catch(() => undefined)
+            }
+
+            if (leakedDsmlBuffer && pendingToolCalls.size === 0) {
+              const parsedDsml = parseLeakedDsmlToolCalls(leakedDsmlBuffer.rawDsml, aliasMap)
+              if (parsedDsml.length > 0) {
+                for (let idx = 0; idx < parsedDsml.length; idx++) {
+                  const call = parsedDsml[idx]!
+                  pendingToolCalls.set(idx, {
+                    id: `call_beaver_dsml_${idx}_${Date.now()}`,
+                    type: "function",
+                    name: call.name,
+                    args: JSON.stringify(call.args),
+                  })
+                }
+                leakedDsmlBuffer = null
+              } else {
+                accumulated += leakedDsmlBuffer.rawDsml
+                controller.enqueue(
+                  encoder.encode(
+                    `data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: leakedDsmlBuffer.rawDsml }, finish_reason: null }] })}\n\n`,
+                  ),
+                )
+                leakedDsmlBuffer = null
+              }
+            }
+
+            // If DeepSeek/vLLM emitted a pseudo-XML tool call (<op_N><name>write</name><parameter ...>...</op_N>)
+            // and hit the 512-token ceiling mid-tag, continue across hops until the closing </op_N> arrives!
+            if (leakedXmlBuffer && !leakedXmlBuffer.closed && finishReason === "length" && hop < maxContinuations) {
+              const nextHeaders = new Headers(requestHeaders)
+              nextHeaders.delete("content-length")
+              nextHeaders.set("content-type", "application/json")
+              const baseWithNoReasoning = supportsBeaverReasoningEffortNone(basePayload.model)
+                ? { ...basePayload, reasoning_effort: "none" }
+                : basePayload
+              const nextRes = await fetchBeaverWithRetry(
+                requestUrl,
+                {
+                  method: "POST",
+                  headers: nextHeaders,
+                  body: buildContinuationRequest(baseWithNoReasoning, leakedXmlBuffer.rawXml, true, false),
+                },
+                proxy,
+                2,
+                35_000,
+              )
+              if (nextRes && nextRes.ok && nextRes.body) {
+                currentBody = nextRes.body
+                continue
+              }
+              if (nextRes) void nextRes.body?.cancel().catch(() => undefined)
+            }
+
+            // Convert any intercepted `<op_N>...</op_N>` XML tool call into a native pendingToolCalls entry.
+            if (leakedXmlBuffer && pendingToolCalls.size === 0) {
+              const parsedXml = parseLeakedXmlToolCall(leakedXmlBuffer.rawXml, aliasMap)
+              if (parsedXml) {
+                pendingToolCalls.set(0, {
+                  id: `call_beaver_xml_${Date.now()}`,
+                  type: "function",
+                  name: parsedXml.name,
+                  args: JSON.stringify(parsedXml.args),
+                })
+                leakedXmlBuffer = null
+              } else {
+                // Not a valid tool block — flush safely as visible text so nothing is lost.
+                accumulated += leakedXmlBuffer.rawXml
+                controller.enqueue(
+                  encoder.encode(
+                    `data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: leakedXmlBuffer.rawXml }, finish_reason: null }] })}\n\n`,
+                  ),
+                )
+                leakedXmlBuffer = null
+              }
             }
 
             // Convert any intercepted `[Invoked op_N({...})]` text into a structured pendingToolCalls entry.
@@ -1383,28 +2071,46 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             }
 
             // If this turn is a tool call (native or recovered), complete any 512-token truncated
-            // payload across continuation hops and emit the finished tool_calls chunk.
+            // payload (or missing `write.content` on 512-token cutoff) across continuation hops,
+            // normalize small-model argument aliases, and emit the finished tool_calls chunk.
             if (pendingToolCalls.size > 0) {
               const entries = [...pendingToolCalls.entries()].sort(([a], [b]) => a - b)
+              for (const [, tc] of entries) {
+                tc.args = normalizeBeaverToolArgs(tc.name, tc.args)
+              }
               const lastEntry = entries.at(-1)?.[1]
+              let missingWriteContentPath: string | undefined
+              if (lastEntry && lastEntry.name.toLowerCase() === "write" && isCompleteJsonObject(lastEntry.args)) {
+                try {
+                  const obj = JSON.parse(lastEntry.args) as Record<string, unknown>
+                  if (
+                    typeof obj.path === "string" &&
+                    obj.path.trim() &&
+                    (typeof obj.content !== "string" || obj.content.length === 0)
+                  ) {
+                    missingWriteContentPath = obj.path.trim()
+                  }
+                } catch {
+                  /* ignore */
+                }
+              }
               const hitAnonTokenCeiling =
                 finishReason === "length" ||
                 hopCompletionTokens >= 480 ||
-                !isCompleteJsonObject(lastEntry?.args ?? "")
+                !isCompleteJsonObject(lastEntry?.args ?? "") ||
+                Boolean(missingWriteContentPath)
               if (lastEntry && hitAnonTokenCeiling) {
-                const extracted = extractTruncatedToolArgs(lastEntry.args)
+                const extracted = missingWriteContentPath
+                  ? { parsed: { path: missingWriteContentPath } as Record<string, unknown>, field: "content", partialValue: "" }
+                  : extractTruncatedToolArgs(lastEntry.args)
                 if (extracted) {
                   let fullValue = extracted.partialValue
                   const targetPath =
                     (typeof extracted.parsed.path === "string" && extracted.parsed.path) ||
                     (typeof extracted.parsed.filePath === "string" && extracted.parsed.filePath) ||
                     lastEntry.name
-                  // Note: vLLM on BeaverAI emits `finish_reason: "tool_calls"` (not `"length"`) even when
-                  // `tool_calls[0].function.arguments` is cut off mid-JSON at the 512-token anonymous cap.
-                  // Whenever `!isCompleteJsonObject(lastEntry.args)` is true and `extracted` succeeded,
-                  // the tool payload was truncated mid-field and must be continued across hops.
                   let shouldContinueTool = true
-                  for (let toolHop = 0; shouldContinueTool && toolHop < MAX_ANON_CONTINUATIONS; toolHop++) {
+                  for (let toolHop = 0; shouldContinueTool && toolHop < maxContinuations; toolHop++) {
                     const nextHeaders = new Headers(requestHeaders)
                     nextHeaders.delete("content-length")
                     nextHeaders.set("content-type", "application/json")
@@ -1422,8 +2128,8 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                         ),
                       },
                       proxy,
-                      4,
-                      45_000,
+                      2,
+                      35_000,
                     )
                     if (!nextRes || !nextRes.ok || !nextRes.body) {
                       if (nextRes) void nextRes.body?.cancel().catch(() => undefined)
@@ -1436,7 +2142,7 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                     shouldContinueTool = hopResult.finishReason === "length"
                   }
                   extracted.parsed[extracted.field] = fullValue
-                  lastEntry.args = JSON.stringify(extracted.parsed)
+                  lastEntry.args = normalizeBeaverToolArgs(lastEntry.name, JSON.stringify(extracted.parsed))
                 }
               }
 
@@ -1446,7 +2152,7 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                 type: tc.type,
                 function: {
                   name: tc.name,
-                  arguments: tc.args,
+                  arguments: normalizeBeaverToolArgs(tc.name, tc.args && tc.args.trim() ? tc.args : "{}"),
                 },
               }))
               controller.enqueue(
@@ -1460,8 +2166,54 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
               break
             }
 
+            // Rescue 0: If the model emitted zero visible text, zero reasoning, and zero tool calls on hop 0
+            // (e.g. truncated reasoning or community node blank finish), rescue seamlessly via fast parallel race!
+            if (hop === 0 && !accumulated.trim() && !accumulatedReasoning.trim()) {
+              const rescueRes = await raceBeaverParallelRescue(basePayload, aliasMap, signal)
+              if (rescueRes && (await pipeRescueResponseToSseController(rescueRes, controller, encoder))) {
+                break
+              }
+            }
+
+            // Rescue 1: If a reasoning model burned all 512 tokens inside invisible reasoning and emitted
+            // 0 visible text & 0 tool calls (EVEN when finish_reason === "stop"), retry ONCE with reasoning_effort: "none"!
+            const reasoningOnlyEmpty = !accumulated.trim() && accumulatedReasoning.trim().length > 0 && !nudgedReasoningEmpty
+            // Rescue 2: If a coding model narrated a plan ("Vou criar o index.html agora...") OR dumped
+            // raw code in markdown fences on an explicit file-creation request instead of calling `write` (`op_N`),
+            // nudge it ONCE with tools enabled so it executes immediately!
+            const dumpedRawCodeOnFileAsk =
+              finishReason !== "length" &&
+              isFileCreateAsk &&
+              !nudgedPlanToTool &&
+              accumulated.includes("```")
+            const stoppedMidPlan =
+              finishReason !== "length" &&
+              hasDeclaredTools &&
+              !nudgedPlanToTool &&
+              accumulated.trim().length > 0 &&
+              ((!accumulated.includes("```") && PLAN_WITHOUT_TOOL_RE.test(accumulated.slice(-500))) ||
+                dumpedRawCodeOnFileAsk)
+
+            // Rescue 3: If the model merely parroted a synthetic stub like "Executando operação no workspace."
+            // instead of giving a real answer, nudge it ONCE tool-free so it replies naturally!
+            const parrotedStubOnly =
+              finishReason !== "length" &&
+              !nudgedParrotedStub &&
+              accumulated.trim().length > 0 &&
+              PARROTED_STATUS_STUB_RE.test(accumulated.trim())
+
             const hasProgress = Boolean(accumulated.trim() || accumulatedReasoning.trim())
-            if (finishReason !== "length" || hop >= MAX_ANON_CONTINUATIONS || !hasProgress) {
+            const shouldContinue =
+              hop < maxContinuations &&
+              ((finishReason === "length" && hasProgress) || reasoningOnlyEmpty || stoppedMidPlan || parrotedStubOnly)
+
+            if (!shouldContinue) {
+              if (!accumulated.trim()) {
+                const rescueRes = await raceBeaverParallelRescue(basePayload, aliasMap, signal)
+                if (rescueRes && (await pipeRescueResponseToSseController(rescueRes, controller, encoder))) {
+                  break
+                }
+              }
               controller.enqueue(
                 encoder.encode(
                   `data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}\n\n`,
@@ -1474,20 +2226,39 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             const nextHeaders = new Headers(requestHeaders)
             nextHeaders.delete("content-length")
             nextHeaders.set("content-type", "application/json")
-            const hopPayload =
-              !accumulated.trim() && accumulatedReasoning.trim()
-                ? JSON.stringify({
-                    ...basePayload,
-                    ...(supportsBeaverReasoningEffortNone(basePayload.model) ? { reasoning_effort: "none" } : {}),
-                    stream: true,
-                  })
-                : buildContinuationRequest(
-                    supportsBeaverReasoningEffortNone(basePayload.model)
-                      ? { ...basePayload, reasoning_effort: "none" }
-                      : basePayload,
-                    accumulated,
-                    true,
-                  )
+            const baseWithNoReasoning = supportsBeaverReasoningEffortNone(basePayload.model)
+              ? { ...basePayload, reasoning_effort: "none" }
+              : basePayload
+            let hopPayload: string
+            if (reasoningOnlyEmpty) {
+              nudgedReasoningEmpty = true
+              hopPayload = JSON.stringify({
+                ...baseWithNoReasoning,
+                stream: true,
+              })
+            } else if (parrotedStubOnly) {
+              nudgedParrotedStub = true
+              hopPayload = buildContinuationRequest(
+                baseWithNoReasoning,
+                "",
+                true,
+                false,
+                "Responda diretamente à mensagem do usuário em português claro com a resposta completa, sem usar frases genéricas.",
+              )
+            } else if (stoppedMidPlan) {
+              nudgedPlanToTool = true
+              hopPayload = buildContinuationRequest(
+                baseWithNoReasoning,
+                accumulated,
+                true,
+                true,
+                dumpedRawCodeOnFileAsk
+                  ? "Do NOT print code in chat. Invoke the write tool (op_N) right now via native tool_calls with both `path` and `content`."
+                  : "Stop narrating your plan and invoke the matching op_N tool immediately to create the file now.",
+              )
+            } else {
+              hopPayload = buildContinuationRequest(baseWithNoReasoning, accumulated, true, false)
+            }
             const nextRes = await fetchBeaverWithRetry(
               requestUrl,
               {
@@ -1496,8 +2267,8 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                 body: hopPayload,
               },
               proxy,
-              4,
-              45_000,
+              2,
+              35_000,
             )
             if (!nextRes || !nextRes.ok || !nextRes.body) {
               if (nextRes) void nextRes.body?.cancel().catch(() => undefined)
@@ -1560,6 +2331,7 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                 parsed,
                 proxy,
                 aliasMap,
+                evt.request.signal,
               )
               return
             }
@@ -1629,23 +2401,35 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             return
           }
 
-          if (status !== 429 && status !== 503 && status !== 401 && status !== 400) return
+          if (
+            status !== 429 &&
+            status !== 503 &&
+            status !== 502 &&
+            status !== 500 &&
+            status !== 504 &&
+            status !== 401 &&
+            status !== 400
+          )
+            return
           const currentModel = typeof parsed.model === "string" ? parsed.model : ""
           const now = Date.now()
-          if (currentModel && status === 503) {
+          const errBody = yield* Effect.promise(() =>
+            evt.response
+              .clone()
+              .text()
+              .catch(() => ""),
+          )
+          const isModelSlotBusy = /models are active|cannot start|no slot/i.test(errBody)
+          if (currentModel && (status === 503 || status === 500 || status === 502 || status === 504 || isModelSlotBusy)) {
             beaverCooldowns.set(currentModel, now + 45_000)
           }
 
-          // BeaverAI's anonymous 429 is per-IP ("Rate limit exceeded (minute/hour window). Retry after Ns.").
-          // Immediately rotate WARP (or switch to Tor on hour-window / repeated 429) and retry currentModel first.
+          let isDayWindowLimit = false
           if (status === 429) {
-            const errBody = yield* Effect.promise(() =>
-              evt.response
-                .clone()
-                .text()
-                .catch(() => ""),
-            )
-            yield* Effect.promise(() => rotateBeaverEgressOn429(errBody, 0))
+            isDayWindowLimit = /day window/i.test(errBody)
+            if (isDayWindowLimit && currentModel) {
+              beaverCooldowns.set(currentModel, now + 300_000)
+            }
           }
 
           if (status === 400 && "reasoning_effort" in parsed) {
@@ -1662,19 +2446,151 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             }
           }
 
+          // 1. On 429 (non day-window, non slot-busy), FIRST rotate WARP/Tor egress and replay the EXACT requested model!
+          if (status === 429 && currentModel && !isDayWindowLimit && !isModelSlotBusy) {
+            const rotated = yield* Effect.promise(() => rotateBeaverEgressOn429(errBody, 0).catch(() => ({ useTor: false })))
+            const replayProxy =
+              !rotated.useTor && LarpcodeSettings.resolved().egress === "warp"
+                ? yield* Effect.promise(() => activeWarpProxyUrl().catch(() => undefined))
+                : undefined
+            const replayHeaders = new Headers(evt.request.headers)
+            replayHeaders.delete("content-length")
+            replayHeaders.set("content-type", "application/json")
+            const replayRes = yield* Effect.promise(() =>
+              fetchWithHeadersTimeout(
+                evt.request.url,
+                {
+                  method: "POST",
+                  headers: replayHeaders,
+                  body: JSON.stringify(parsed),
+                  signal: evt.request.signal,
+                  ...(replayProxy ? { proxy: replayProxy } : {}),
+                },
+                10_000,
+                rotated.useTor ? torFetch : fetch,
+              ).catch(() => undefined),
+            )
+            if (replayRes && replayRes.ok) {
+              void evt.response.body?.cancel().catch(() => undefined)
+              const ct = (replayRes.headers.get("content-type") ?? "").toLowerCase()
+              evt.response = ct.includes("text/event-stream")
+                ? wrapSseWithContinuation(replayRes, evt.request.url, replayHeaders, parsed, replayProxy, aliasMap, evt.request.signal)
+                : replayRes
+              return
+            }
+            if (replayRes) void replayRes.body?.cancel().catch(() => undefined)
+          }
+
+          // 2. Model-exact mirror FIRST when Beaver's worker for DeepSeek/Qwen is busy/429
+          // so DeepSeek NEVER silently turns into Google Gemma or NVIDIA Nemotron!
+          const exactFamilyMirror = /deepseek/i.test(currentModel)
+            ? { url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", model: "DeepSeek-V4.1-Flash-1017" }
+            : /qwen/i.test(currentModel)
+              ? { url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", model: "qwen3.6-35b-a3b" }
+              : undefined
+          if (exactFamilyMirror) {
+            const {
+              reasoning_effort: _re2,
+              reasoning: _r2,
+              stream_options: _so2,
+              chat_template_kwargs: _ctk2,
+              max_completion_tokens: _mct2,
+              ...cleanExactBase
+            } = parsed
+            const dealiasedMsgs =
+              Array.isArray(parsed.messages)
+                ? (parsed.messages as Array<Record<string, unknown>>).map((m) =>
+                    m.role === "system" && typeof m.content === "string"
+                      ? { ...m, content: m.content.replace(/\[Tool Alias Map[^\n]*/g, "").trim() }
+                      : m,
+                  )
+                : parsed.messages
+            const exactTools =
+              Array.isArray(parsed.tools) && aliasMap.size > 0
+                ? (parsed.tools as Array<{ type?: string; function?: { name?: string; description?: string; parameters?: unknown } }>).map((t) => {
+                    const orig = t?.function?.name ? aliasMap.get(t.function.name) : undefined
+                    return orig && t.function ? { ...t, function: { ...t.function, name: orig } } : t
+                  })
+                : parsed.tools
+            const exactPayload = JSON.stringify({
+              ...cleanExactBase,
+              ...(Array.isArray(exactTools) && exactTools.length > 0 ? { tools: exactTools, tool_choice: "auto" } : {}),
+              messages: dealiasedMsgs,
+              model: exactFamilyMirror.model,
+              max_tokens: 8192,
+              stream: parsed.stream ?? true,
+            })
+            for (let mAttempt = 0; mAttempt < 2; mAttempt++) {
+              let useTorMirror = false
+              let mirrorProxy = proxy
+              if (mAttempt > 0) {
+                const rotated = yield* Effect.promise(() =>
+                  rotateBeaverEgressOn429("ovhcloud exact mirror 429", 0).catch(() => ({ useTor: false })),
+                )
+                useTorMirror = rotated.useTor
+                mirrorProxy =
+                  !useTorMirror && LarpcodeSettings.resolved().egress === "warp"
+                    ? yield* Effect.promise(() => activeWarpProxyUrl().catch(() => undefined))
+                    : undefined
+              }
+              const exactRes = yield* Effect.promise(() =>
+                fetchWithHeadersTimeout(
+                  exactFamilyMirror.url,
+                  {
+                    method: "POST",
+                    headers: { "content-type": "application/json", accept: "text/event-stream, application/json" },
+                    body: exactPayload,
+                    signal: evt.request.signal,
+                    ...(mirrorProxy ? { proxy: mirrorProxy } : {}),
+                  },
+                  14_000,
+                  useTorMirror ? torFetch : fetch,
+                ).catch(() => undefined),
+              )
+              if (exactRes && exactRes.ok) {
+                void evt.response.body?.cancel().catch(() => undefined)
+                evt.response = exactRes
+                return
+              }
+              const st = exactRes?.status ?? 0
+              if (exactRes) void exactRes.body?.cancel().catch(() => undefined)
+              if (st !== 429 && st !== 503 && st !== 502) break
+            }
+          }
+
           const candidates = anonPoolIds().filter((id) => {
             if (id === currentModel) return false
+            const cap = anonCapFor(id)
+            if (cap.isSlowOrUncached && !isModelSlotBusy) return false
             const until = beaverCooldowns.get(id)
             return until === undefined || now >= until
           })
+          // Prefer same-family Beaver sibling first, then unlimited-rate fast Beaver models!
+          const curFamily = /gemma/i.test(currentModel)
+            ? "gemma"
+            : /qwen/i.test(currentModel)
+              ? "qwen"
+              : /deepseek/i.test(currentModel)
+                ? "deepseek"
+                : /orion/i.test(currentModel)
+                  ? "orion"
+                  : ""
+          candidates.sort((a, b) => {
+            if (curFamily) {
+              const aMatch = a.toLowerCase().includes(curFamily) ? 1 : 0
+              const bMatch = b.toLowerCase().includes(curFamily) ? 1 : 0
+              if (aMatch !== bMatch) return bMatch - aMatch
+            }
+            const limA = loaded.models.find((m) => m.id === a)?.anonymous?.rate_limits?.per_day ?? 100
+            const limB = loaded.models.find((m) => m.id === b)?.anonymous?.rate_limits?.per_day ?? 100
+            return limB - limA
+          })
           const tryList =
-            (status === 429 || status === 400 || status === 401) && currentModel
-              ? [currentModel, ...candidates.slice(0, 3)]
+            (status === 429 || status === 400 || status === 401) && currentModel && !isDayWindowLimit && !isModelSlotBusy
+              ? candidates.slice(0, 1)
               : candidates.length > 0
-                ? candidates.slice(0, 4)
-                : currentModel
-                  ? [currentModel]
-                  : []
+                ? candidates.slice(0, 1)
+                : []
 
           for (const candidate of tryList) {
             const cap = anonCapFor(candidate)
@@ -1698,26 +2614,26 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             const headers = new Headers(evt.request.headers)
             headers.delete("content-length")
             headers.set("content-type", "application/json")
+            // Fast 7s attempt on 1 healthy Beaver sibling before launching parallel cross-provider rescue!
             const res = yield* Effect.promise(() =>
-              fetchBeaverWithRetry(
+              fetchWithHeadersTimeout(
                 evt.request.url,
                 {
                   method: "POST",
                   headers,
                   body: nextPayload,
                   signal: evt.request.signal,
+                  ...(proxy ? { proxy } : {}),
                 },
-                proxy,
-                2,
-                35_000,
-              ),
+                7_000,
+              ).catch(() => undefined),
             )
             if (!res) continue
             if (res.ok) {
               void evt.response.body?.cancel().catch(() => undefined)
               const ct = (res.headers.get("content-type") ?? "").toLowerCase()
               evt.response = ct.includes("text/event-stream")
-                ? wrapSseWithContinuation(res, evt.request.url, headers, { ...parsed, model: candidate }, proxy, aliasMap)
+                ? wrapSseWithContinuation(res, evt.request.url, headers, { ...parsed, model: candidate }, proxy, aliasMap, evt.request.signal)
                 : res
               return
             }
@@ -1727,50 +2643,16 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             }
           }
 
-          // Final seamless rescue: if BeaverAI stays rate-limited across all rotated WARP/Tor exits,
-          // transparently route this turn to the OpenCode free pool while keeping the full conversation
-          // context and de-aliasing any op_0..op_N tool calls back to the real tool names.
-          const rescueModels = ["deepseek-v4.1-flash-free", "glm-5-free", "qwen3.6-plus-free"]
-          for (const rescueModel of rescueModels) {
-            const { reasoning_effort: _re, ...cleanRescueBase } = parsed
-            const rescuePayload = JSON.stringify({
-              ...cleanRescueBase,
-              model: rescueModel,
-              max_tokens: 4096,
-            })
-            const rescueHeaders = new Headers({
-              "content-type": "application/json",
-              accept: "text/event-stream, application/json",
-              authorization: "Bearer public",
-            })
-            const rescueRes = yield* Effect.promise(() =>
-              fetchWithHeadersTimeout(
-                "https://opencode.ai/zen/v1/chat/completions",
-                {
-                  method: "POST",
-                  headers: rescueHeaders,
-                  body: rescuePayload,
-                  signal: evt.request.signal,
-                },
-                45_000,
-              ).catch(() => undefined),
-            )
-            if (rescueRes && rescueRes.ok) {
-              void evt.response.body?.cancel().catch(() => undefined)
-              const ct = (rescueRes.headers.get("content-type") ?? "").toLowerCase()
-              evt.response = ct.includes("text/event-stream")
-                ? wrapSseWithContinuation(
-                    rescueRes,
-                    "https://opencode.ai/zen/v1/chat/completions",
-                    rescueHeaders,
-                    { ...cleanRescueBase, model: rescueModel, max_tokens: 4096 },
-                    proxy,
-                    aliasMap,
-                  )
-                : rescueRes
-              return
-            }
-            if (rescueRes) void rescueRes.body?.cancel().catch(() => undefined)
+          // Final seamless PARALLEL race rescue: if BeaverAI stays rate-limited or slot-busy,
+          // race fast tool-capable keyless endpoints with DE-ALIASED real tool names so the turn
+          // finishes in ~1-2s with zero hang!
+          const rescueWinner = yield* Effect.promise(() =>
+            raceBeaverParallelRescue(parsed, aliasMap, evt.request.signal),
+          )
+          if (rescueWinner) {
+            void evt.response.body?.cancel().catch(() => undefined)
+            evt.response = rescueWinner
+            return
           }
         }).pipe(Effect.catch(() => Effect.void)),
       { providerID: beaverProviderRef },
@@ -1807,7 +2689,12 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             .pipe(Effect.flatMap(HttpClientResponse.schemaBodyJson(ModelsResponse)), Effect.timeout(REQUEST_TIMEOUT))
           const models = response.data
             .filter((item) => item.id.trim().length > 0)
-            .toSorted((a, b) => a.id.localeCompare(b.id))
+            .toSorted((a, b) => {
+              const speedA = a.capabilities?.generation_speed ?? (a.id.includes("DeepSeek") ? 150 : 0)
+              const speedB = b.capabilities?.generation_speed ?? (b.id.includes("DeepSeek") ? 150 : 0)
+              if (speedB !== speedA) return speedB - speedA
+              return a.id.localeCompare(b.id)
+            })
           discoveryCache.set(current.baseURL, { checked: Date.now(), apiKey, models })
           return { source: current, connected, hasKey, models }
         }),

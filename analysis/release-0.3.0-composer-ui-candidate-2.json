@@ -1,0 +1,2458 @@
+{
+  "schema_version": 1,
+  "tool": "tools/check_current_composer_ui.py",
+  "script_sha256": "df3137e9a21c2992baaf5f3aed1ebde79a93b6c6b16c6052f5c5e7792d01d701",
+  "timestamp_utc": "2026-12-09T02:50:51.485548+00:00",
+  "success": true,
+  "engine": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261208-234406-26cff4\\cli\\cli-windows-x64\\bin\\opencode.exe",
+  "expected_sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+  "required_version": "0.3.0",
+  "timeout_seconds": 240,
+  "checks": [
+    {
+      "check": "engine_sha256",
+      "passed": true,
+      "detail": {
+        "matches": true
+      }
+    },
+    {
+      "check": "engine_owned_pid_and_version",
+      "passed": true,
+      "detail": {
+        "pid": 44260,
+        "version": "0.3.0"
+      }
+    },
+    {
+      "check": "compiled_frontend_identity",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "html_sha256": "711c60cc29c93baa64e11162bbec084c542793d1d62401ba836734570204226c",
+        "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-JLD71dCktQH92I2jV0DJIJ19ktJf+8mzMJXF9XLuf8I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; media-src 'self' data:; connect-src * data: blob:; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'self' blob:",
+        "origin": "http://127.0.0.1:63528"
+      }
+    },
+    {
+      "check": "temporary_workspace_resolved",
+      "passed": true,
+      "detail": {
+        "requested": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-composer-030-7q9knoc2\\workspace composer QA",
+        "observed": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-composer-030-7q9knoc2\\workspace composer QA"
+      }
+    },
+    {
+      "check": "real_client_draft_and_composer",
+      "passed": true,
+      "detail": {
+        "path": "/new-session",
+        "draft_id_present": true,
+        "dom_injected": false,
+        "backend_session_created": false
+      }
+    },
+    {
+      "check": "temporary_workspace_visible",
+      "passed": true,
+      "detail": {
+        "selector": "[data-slot=\"new-session-location-path\"]",
+        "text": "${USER_HOME}\\AppData\\Local\\Temp\\…\\cathorizon-composer-030-7q9knoc2\\workspace composer QA"
+      }
+    },
+    {
+      "check": "discord_controls_absent",
+      "passed": true,
+      "detail": {
+        "[data-testid=gambiarra-login-gate]": 0,
+        ".gb-login-discord-btn": 0,
+        "[data-slot=gambiarra-discord-pill]": 0,
+        "[data-slot=larpcode-website-pill]": 0
+      }
+    },
+    {
+      "check": "enhancer_toggle",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "enabled": true
+      }
+    },
+    {
+      "check": "enhancer_mode_auto",
+      "passed": true,
+      "detail": {
+        "mode": "auto",
+        "label": "Auto (Inteligente)",
+        "http": 200,
+        "api_mode": "auto"
+      }
+    },
+    {
+      "check": "enhancer_mode_architect",
+      "passed": true,
+      "detail": {
+        "mode": "architect",
+        "label": "Arquiteto / Build Pro",
+        "http": 200,
+        "api_mode": "architect"
+      }
+    },
+    {
+      "check": "enhancer_mode_surgical",
+      "passed": true,
+      "detail": {
+        "mode": "surgical",
+        "label": "Cirúrgico / Debug",
+        "http": 200,
+        "api_mode": "surgical"
+      }
+    },
+    {
+      "check": "enhancer_mode_ultra",
+      "passed": true,
+      "detail": {
+        "mode": "ultra",
+        "label": "Ultra / God Mode",
+        "http": 200,
+        "api_mode": "ultra"
+      }
+    },
+    {
+      "check": "custom_rules_api_round_trip",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "saved_exactly": true,
+        "rule_sha256": "b1101e7ffb94cc33364cc7fbe256c86629f94f6c12dea7a9c78b00570476c017",
+        "mode": "ultra"
+      }
+    },
+    {
+      "check": "custom_rules_ui_after_reload",
+      "passed": true,
+      "detail": {
+        "ui_reopened": true,
+        "persisted_api": true
+      }
+    },
+    {
+      "check": "shortcut_original_preserved_and_result_applied",
+      "passed": true,
+      "detail": {
+        "original": "Crie uma tela de cadastro com nome e e-mail. QA original 902aa4db5456.",
+        "enhanced": "Crie uma tela de cadastro com nome e e-mail. QA original 902aa4db5456.\n\n[Fixture local: incluir estados de validação e preservar todos os requisitos.]",
+        "original_preserved_in_request": true,
+        "result_applied_in_editor": true,
+        "fixture": true,
+        "inference": "not_executed"
+      }
+    },
+    {
+      "check": "youtube_mock_bridge_only",
+      "passed": true,
+      "detail": {
+        "bridge": {
+          "calls": [
+            {
+              "method": "openExternal",
+              "url": "https://www.youtube.com/",
+              "userActivation": true
+            }
+          ],
+          "windowOpen": []
+        },
+        "enhancer_requests_during_action": 0,
+        "model_requests_during_action": 0,
+        "os_opener_called": false,
+        "youtube_opened_real": false
+      }
+    },
+    {
+      "check": "no_inference_requests",
+      "passed": true,
+      "detail": {
+        "forwarded": 0,
+        "intercepted": [],
+        "execution": "not_executed"
+      }
+    },
+    {
+      "check": "no_unexpected_enhancer_calls",
+      "passed": true,
+      "detail": {
+        "requests": 1,
+        "forwarded": 0
+      }
+    },
+    {
+      "check": "zero_page_errors",
+      "passed": true,
+      "detail": {
+        "page_errors": []
+      }
+    },
+    {
+      "check": "browser_closed",
+      "passed": true,
+      "detail": {
+        "created_by_this_run": true
+      }
+    },
+    {
+      "check": "owned_engine_stopped",
+      "passed": true,
+      "detail": {
+        "tree_termination_confirmed": true,
+        "exited": true,
+        "pid": 44260,
+        "only_created_process": true
+      }
+    }
+  ],
+  "isolated_profile": true,
+  "personal_profile_used": false,
+  "inference": {
+    "execution": "not_executed",
+    "remote_inference_verified": false
+  },
+  "ui": {
+    "screenshots": [
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\00-composer-home-0.3.0.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\01-real-workspace-composer-0.3.0.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\02-mode-auto-0.3.0.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\02-mode-architect-0.3.0.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\02-mode-surgical-0.3.0.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\02-mode-ultra-0.3.0.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\03-custom-rules-before-save-0.3.0.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\04-custom-rules-reloaded-0.3.0.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\05-original-draft-0.3.0.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\06-shortcut-applied-fixture-0.3.0.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\07-youtube-local-draft-0.3.0.png",
+      "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\08-youtube-bridge-fixture-complete-0.3.0.png"
+    ],
+    "page_errors": [],
+    "console_errors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "popups": [],
+    "loaded_scripts": [
+      {
+        "path": "/_assets/rolldown-runtime-hePW80VL.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/solid-DqNkeKnl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/web-9Hb5TzXy.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/gambiarra-glitch-fx-BstKj5Fg.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/store-Dd_eI9Ib.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/icon-DBZoqc_u.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/helper-lIsiF35T.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-3e61_V1I.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/eventListener-DveANrYu.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-QXOOOQd2.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/UKTBL2JL-DK19neNV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/JNCCF6MP-CT4mMYxX.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-DugCKMb4.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/uuid-DhWL7h7D.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-BhESyvBA.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/reduced-nsQJmDHw.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/LP6E37CW-CwzTDif9.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dialog-CVhNi0n7.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/index-DwT3m3xH.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/encode-DO9V0ZMq.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/path-m0dFCAHb.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/preload-helper-Czpn1I53.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/i18n-Ce8SjTLp.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/desktop-native-BhP_3w8L.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/shared-events-BRO736Wd.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/core-BXqU3ikT.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/internal-DPEqReiF.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-mention-CACczxAs.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/gui-B_ZczzYZ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/health-B_M5r_k4.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/host-C9-LjY3o.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/button-OngjAQ2b.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/promise-CKCZkyvx.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dialog-Doyo_TVA.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-BCzSB-0r.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/text-input-D5cDrw0p.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/menu-scroll-C9Vf7cAY.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/fuzzysort-ukaRp9PC.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/current-tool-state-DTLyKfXf.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/toast-BWEndE8g.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/persistent-pty-DnV75LQ0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/YFEENJN5-Dn_ZlMzi.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-8b-msFne.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/ZZYKR3VO-C5ejgIrs.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/loop-BI4bKJ7M.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/solid-DeAcEVSv.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/OGE3DKII-DsLoLIY-.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/SOM3K36D-C1_aAxJ-.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-message-BRfjdhv1.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/oc-2-DVRU0rgV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/language-BrHO2Rsk.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/select-D_AClyqs.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/motion-tuning-BWGaRYo_.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/icon-button-tTjrRo1U.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/loader-D-4iAQbB.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/project-avatar-CaT-rJv6.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/VI7QYH27-YkSt2TIl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/tooltip-wFIVTIbq.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/context-BRs7_cT0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/keybind-BdU4y62Y.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/builtin-Cn-9AMsG.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/switch-BnJyeCOZ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/menu-B1McHSKr.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/host-apis-CxL00Ts6.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/current-BIhNefvl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/text-field-Ca234CKw.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/markdown-Xw_m6zO6.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-B9YgRPxJ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/cathorizon-studio.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-CjnH2Nes.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-Cg4MZhzu.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/web-9Hb5TzXy.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/rolldown-runtime-hePW80VL.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/solid-DqNkeKnl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/gambiarra-glitch-fx-BstKj5Fg.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/store-Dd_eI9Ib.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/helper-lIsiF35T.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/icon-DBZoqc_u.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-3e61_V1I.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/eventListener-DveANrYu.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-QXOOOQd2.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/UKTBL2JL-DK19neNV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/JNCCF6MP-CT4mMYxX.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-DugCKMb4.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/uuid-DhWL7h7D.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-BhESyvBA.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/LP6E37CW-CwzTDif9.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/reduced-nsQJmDHw.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/i18n-Ce8SjTLp.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/encode-DO9V0ZMq.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dialog-CVhNi0n7.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/path-m0dFCAHb.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/preload-helper-Czpn1I53.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/shared-events-BRO736Wd.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/desktop-native-BhP_3w8L.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/core-BXqU3ikT.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/internal-DPEqReiF.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/toast-BWEndE8g.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/gui-B_ZczzYZ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-mention-CACczxAs.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/host-C9-LjY3o.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/health-B_M5r_k4.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/button-OngjAQ2b.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dialog-Doyo_TVA.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-BCzSB-0r.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/fuzzysort-ukaRp9PC.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/promise-CKCZkyvx.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/text-input-D5cDrw0p.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/menu-scroll-C9Vf7cAY.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/persistent-pty-DnV75LQ0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-8b-msFne.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/current-tool-state-DTLyKfXf.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/solid-DeAcEVSv.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/ZZYKR3VO-C5ejgIrs.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/language-BrHO2Rsk.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/YFEENJN5-Dn_ZlMzi.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-message-BRfjdhv1.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/SOM3K36D-C1_aAxJ-.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/loop-BI4bKJ7M.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/OGE3DKII-DsLoLIY-.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/oc-2-DVRU0rgV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/select-D_AClyqs.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/motion-tuning-BWGaRYo_.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/icon-button-tTjrRo1U.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/context-BRs7_cT0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/loader-D-4iAQbB.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/project-avatar-CaT-rJv6.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/tooltip-wFIVTIbq.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/VI7QYH27-YkSt2TIl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/keybind-BdU4y62Y.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/builtin-Cn-9AMsG.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/switch-BnJyeCOZ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/menu-B1McHSKr.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/text-field-Ca234CKw.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/index-DwT3m3xH.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/current-BIhNefvl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/host-apis-CxL00Ts6.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/markdown-Xw_m6zO6.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/cathorizon-studio.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-B9YgRPxJ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-CjnH2Nes.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-Cg4MZhzu.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-BLnFNSFV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-BD22z12I.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-CYu41_P5.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-CnEJXWB3.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-DccaFn1W.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-BcajVH5k.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-XkHP9oDl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-BQWa8uwk.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-Bc33L4FW.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/panel-4wG8ygaP.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/tab-D27hTcaY.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/sticky-accordion-header-DNo3gSPt.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/UGE6PPGT-LoUT8twA.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/unwrapDefault-ByDmBtHB.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/hastToHtml-Byx83-2F.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/appendItems-ZKfnZOLG.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/line-comment-styles-DTQ2NmLf.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/file-BC3KQO-P.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/media-DLlXKv0u.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/virtualizer-50u64xeC.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/parseDiffFromFile-DZH6vXBV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/lib-DZiL5pxo.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/worker-CqK5tiBT.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/pierre-tree-BprpOcao.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/tabs-DWZmoxcf.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/panel-OIl5pavE.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/FileTree-DFGAPl4p.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/open-in-app-ARFcHBMr.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/iconResolver-LI_36__T.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/tree-model-DCFbEdTu.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/line-comment-DBd6-9yG.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/machine-BJb30noj.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/browser-CtS8YPeC.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/list-CbT2bx-v.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-review-v2-1PnZuDXf.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/esm-BX2NXyDK.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-review-v2-CAybd4vd.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/line-comment-annotations-v2-CSoWnYe0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/preview-controls-Dh3weHb0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/resolve-link-MAQ1eE_E.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/styles-DsEv4IO7.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/line-comment-annotations-BZHzt0e2.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-diff-DgRnwotL.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/panel-EioxnLXt.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/diff-changes-BvRRnTad.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/settings-V7WpzQvB.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/parts-CR0zQIGH.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/mcp-sign-in-3nwQA2ye.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/redirect-paste-DvQRzgZc.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/error-details-RPM5-A4i.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/truncated-text-DNIfSYrk.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/panel-DnXoH1vz.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/location-menu-V3CDcboY.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/details-C9_YP5pB.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/section-D5ZV-FVn.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/location-workspace-DiBBNc0l.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/models-CNcsiO2r.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/textarea-CIBMZI2J.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/palette-j3cmaOqN.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/image-studio-C7X_PFT9.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/route-BjKTRUi0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/search-DjiAABzJ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/comment-note-2jcFBhoj.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/mcp-BBv9uyIO.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/logo-_3Tz97HL.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/cathorizon-composer-actions.js",
+        "status": 200
+      },
+      {
+        "path": "/cathorizon-local-actions.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/index-DwT3m3xH.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/rolldown-runtime-hePW80VL.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/web-9Hb5TzXy.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/solid-DqNkeKnl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/gambiarra-glitch-fx-BstKj5Fg.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/store-Dd_eI9Ib.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/icon-DBZoqc_u.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/helper-lIsiF35T.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-3e61_V1I.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/eventListener-DveANrYu.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-QXOOOQd2.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-DugCKMb4.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/UKTBL2JL-DK19neNV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/uuid-DhWL7h7D.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-BhESyvBA.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/JNCCF6MP-CT4mMYxX.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/LP6E37CW-CwzTDif9.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/reduced-nsQJmDHw.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dialog-CVhNi0n7.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/i18n-Ce8SjTLp.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/encode-DO9V0ZMq.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/path-m0dFCAHb.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/preload-helper-Czpn1I53.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/desktop-native-BhP_3w8L.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/core-BXqU3ikT.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/internal-DPEqReiF.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-mention-CACczxAs.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/host-C9-LjY3o.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/toast-BWEndE8g.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/button-OngjAQ2b.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-BCzSB-0r.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dialog-Doyo_TVA.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/text-input-D5cDrw0p.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/promise-CKCZkyvx.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/health-B_M5r_k4.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/fuzzysort-ukaRp9PC.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/gui-B_ZczzYZ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/menu-scroll-C9Vf7cAY.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/shared-events-BRO736Wd.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/persistent-pty-DnV75LQ0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/current-tool-state-DTLyKfXf.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-8b-msFne.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/YFEENJN5-Dn_ZlMzi.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/ZZYKR3VO-C5ejgIrs.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/solid-DeAcEVSv.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-message-BRfjdhv1.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/language-BrHO2Rsk.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/SOM3K36D-C1_aAxJ-.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/OGE3DKII-DsLoLIY-.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/current-BIhNefvl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/loop-BI4bKJ7M.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/icon-button-tTjrRo1U.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/motion-tuning-BWGaRYo_.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/loader-D-4iAQbB.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/select-D_AClyqs.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/oc-2-DVRU0rgV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/keybind-BdU4y62Y.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/project-avatar-CaT-rJv6.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/VI7QYH27-YkSt2TIl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/tooltip-wFIVTIbq.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/context-BRs7_cT0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/menu-B1McHSKr.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/markdown-Xw_m6zO6.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-B9YgRPxJ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/builtin-Cn-9AMsG.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/switch-BnJyeCOZ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/text-field-Ca234CKw.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/host-apis-CxL00Ts6.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/cathorizon-studio.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-CjnH2Nes.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-Cg4MZhzu.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/textarea-CIBMZI2J.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/models-CNcsiO2r.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/route-BjKTRUi0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/image-studio-C7X_PFT9.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/palette-j3cmaOqN.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/search-DjiAABzJ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/comment-note-2jcFBhoj.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/line-comment-DBd6-9yG.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/machine-BJb30noj.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/logo-_3Tz97HL.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/mcp-BBv9uyIO.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/mcp-sign-in-3nwQA2ye.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/redirect-paste-DvQRzgZc.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-BLnFNSFV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-BD22z12I.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-CYu41_P5.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-CnEJXWB3.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-DccaFn1W.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-BcajVH5k.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-XkHP9oDl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-BQWa8uwk.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-Bc33L4FW.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/cathorizon-composer-actions.js",
+        "status": 200
+      },
+      {
+        "path": "/cathorizon-local-actions.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/panel-4wG8ygaP.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/tab-D27hTcaY.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/sticky-accordion-header-DNo3gSPt.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/UGE6PPGT-LoUT8twA.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/unwrapDefault-ByDmBtHB.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/appendItems-ZKfnZOLG.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/hastToHtml-Byx83-2F.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/line-comment-styles-DTQ2NmLf.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/lib-DZiL5pxo.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/file-BC3KQO-P.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/worker-CqK5tiBT.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/virtualizer-50u64xeC.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/parseDiffFromFile-DZH6vXBV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/media-DLlXKv0u.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/panel-OIl5pavE.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/tabs-DWZmoxcf.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/pierre-tree-BprpOcao.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/iconResolver-LI_36__T.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/open-in-app-ARFcHBMr.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/tree-model-DCFbEdTu.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/list-CbT2bx-v.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-review-v2-1PnZuDXf.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/preview-controls-Dh3weHb0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/line-comment-annotations-v2-CSoWnYe0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/resolve-link-MAQ1eE_E.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/line-comment-annotations-BZHzt0e2.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/esm-BX2NXyDK.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/styles-DsEv4IO7.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/diff-changes-BvRRnTad.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/browser-CtS8YPeC.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-diff-DgRnwotL.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/settings-V7WpzQvB.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/parts-CR0zQIGH.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/panel-EioxnLXt.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/error-details-RPM5-A4i.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/truncated-text-DNIfSYrk.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/FileTree-DFGAPl4p.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/panel-DnXoH1vz.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/location-menu-V3CDcboY.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-review-v2-CAybd4vd.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/location-workspace-DiBBNc0l.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/details-C9_YP5pB.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/section-D5ZV-FVn.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/rolldown-runtime-hePW80VL.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/solid-DqNkeKnl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/index-DwT3m3xH.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/web-9Hb5TzXy.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/gambiarra-glitch-fx-BstKj5Fg.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/store-Dd_eI9Ib.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/icon-DBZoqc_u.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/helper-lIsiF35T.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-3e61_V1I.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/eventListener-DveANrYu.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-QXOOOQd2.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/JNCCF6MP-CT4mMYxX.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/UKTBL2JL-DK19neNV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-DugCKMb4.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/uuid-DhWL7h7D.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-BhESyvBA.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/LP6E37CW-CwzTDif9.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/reduced-nsQJmDHw.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/path-m0dFCAHb.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/encode-DO9V0ZMq.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dialog-CVhNi0n7.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/i18n-Ce8SjTLp.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/preload-helper-Czpn1I53.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/desktop-native-BhP_3w8L.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/shared-events-BRO736Wd.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/core-BXqU3ikT.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/internal-DPEqReiF.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/gui-B_ZczzYZ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-mention-CACczxAs.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/host-C9-LjY3o.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/button-OngjAQ2b.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/health-B_M5r_k4.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/toast-BWEndE8g.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dialog-Doyo_TVA.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/fuzzysort-ukaRp9PC.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-BCzSB-0r.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/promise-CKCZkyvx.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/menu-scroll-C9Vf7cAY.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/text-input-D5cDrw0p.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/current-tool-state-DTLyKfXf.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/language-BrHO2Rsk.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/persistent-pty-DnV75LQ0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/ZZYKR3VO-C5ejgIrs.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-8b-msFne.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/YFEENJN5-Dn_ZlMzi.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-message-BRfjdhv1.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/solid-DeAcEVSv.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/SOM3K36D-C1_aAxJ-.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/OGE3DKII-DsLoLIY-.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/loop-BI4bKJ7M.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/oc-2-DVRU0rgV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/select-D_AClyqs.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/icon-button-tTjrRo1U.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/motion-tuning-BWGaRYo_.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/loader-D-4iAQbB.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/context-BRs7_cT0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/current-BIhNefvl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/project-avatar-CaT-rJv6.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/VI7QYH27-YkSt2TIl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/keybind-BdU4y62Y.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/builtin-Cn-9AMsG.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/tooltip-wFIVTIbq.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/switch-BnJyeCOZ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/menu-B1McHSKr.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/markdown-Xw_m6zO6.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/dist-B9YgRPxJ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/text-field-Ca234CKw.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/host-apis-CxL00Ts6.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/cathorizon-studio.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-CjnH2Nes.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-Cg4MZhzu.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-BLnFNSFV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-BD22z12I.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-CYu41_P5.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-CnEJXWB3.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-DccaFn1W.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-BcajVH5k.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-XkHP9oDl.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-BQWa8uwk.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/br-Bc33L4FW.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/panel-4wG8ygaP.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/sticky-accordion-header-DNo3gSPt.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/tab-D27hTcaY.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/UGE6PPGT-LoUT8twA.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/unwrapDefault-ByDmBtHB.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/appendItems-ZKfnZOLG.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/line-comment-styles-DTQ2NmLf.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/hastToHtml-Byx83-2F.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/lib-DZiL5pxo.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/virtualizer-50u64xeC.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/worker-CqK5tiBT.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/file-BC3KQO-P.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/parseDiffFromFile-DZH6vXBV.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/media-DLlXKv0u.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/panel-OIl5pavE.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/tabs-DWZmoxcf.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/pierre-tree-BprpOcao.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/iconResolver-LI_36__T.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/open-in-app-ARFcHBMr.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/tree-model-DCFbEdTu.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/machine-BJb30noj.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/line-comment-DBd6-9yG.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/list-CbT2bx-v.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-review-v2-1PnZuDXf.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/line-comment-annotations-v2-CSoWnYe0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/FileTree-DFGAPl4p.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/esm-BX2NXyDK.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/preview-controls-Dh3weHb0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/resolve-link-MAQ1eE_E.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/browser-CtS8YPeC.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/styles-DsEv4IO7.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/line-comment-annotations-BZHzt0e2.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/diff-changes-BvRRnTad.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-diff-DgRnwotL.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/parts-CR0zQIGH.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/panel-EioxnLXt.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/settings-V7WpzQvB.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/mcp-sign-in-3nwQA2ye.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/redirect-paste-DvQRzgZc.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/error-details-RPM5-A4i.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/truncated-text-DNIfSYrk.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/panel-DnXoH1vz.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/location-menu-V3CDcboY.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/location-workspace-DiBBNc0l.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/details-C9_YP5pB.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/session-review-v2-CAybd4vd.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/section-D5ZV-FVn.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/textarea-CIBMZI2J.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/route-BjKTRUi0.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/models-CNcsiO2r.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/image-studio-C7X_PFT9.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/comment-note-2jcFBhoj.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/search-DjiAABzJ.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/mcp-BBv9uyIO.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/palette-j3cmaOqN.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/logo-_3Tz97HL.js",
+        "status": 200
+      },
+      {
+        "path": "/_assets/cathorizon-composer-actions.js",
+        "status": 200
+      },
+      {
+        "path": "/cathorizon-local-actions.js",
+        "status": 200
+      }
+    ],
+    "guard": {
+      "external": [],
+      "inference": [],
+      "enhancer": [
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:63528",
+          "path": "/_larpcode/prompt-enhancer/enhance",
+          "phase": "shortcut",
+          "forwarded": false,
+          "fixture": true,
+          "accepted": true,
+          "original": "Crie uma tela de cadastro com nome e e-mail. QA original 902aa4db5456.",
+          "mode": "ultra",
+          "force": true
+        }
+      ],
+      "discord": [],
+      "other_mutations": [
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:63528",
+          "path": "/_larpcode/stt/warmup",
+          "phase": "boot",
+          "forwarded": false,
+          "reason": "Efeito lateral fora das preferências autorizadas",
+          "status": "not_executed"
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:63528",
+          "path": "/api/worktree/refresh",
+          "phase": "boot",
+          "forwarded": false,
+          "reason": "Efeito lateral fora das preferências autorizadas",
+          "status": "not_executed"
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:63528",
+          "path": "/api/worktree/refresh",
+          "phase": "boot",
+          "forwarded": false,
+          "reason": "Efeito lateral fora das preferências autorizadas",
+          "status": "not_executed"
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:63528",
+          "path": "/_larpcode/stt/warmup",
+          "phase": "settings",
+          "forwarded": false,
+          "reason": "Efeito lateral fora das preferências autorizadas",
+          "status": "not_executed"
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:63528",
+          "path": "/api/worktree/refresh",
+          "phase": "settings",
+          "forwarded": false,
+          "reason": "Efeito lateral fora das preferências autorizadas",
+          "status": "not_executed"
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:63528",
+          "path": "/api/worktree/refresh",
+          "phase": "settings",
+          "forwarded": false,
+          "reason": "Efeito lateral fora das preferências autorizadas",
+          "status": "not_executed"
+        }
+      ],
+      "websockets": [],
+      "real_settings_posts": [
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:63528",
+          "path": "/_larpcode/prompt-enhancer",
+          "phase": "settings",
+          "forwarded": false
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:63528",
+          "path": "/_larpcode/prompt-enhancer",
+          "phase": "settings",
+          "forwarded": false
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:63528",
+          "path": "/_larpcode/prompt-enhancer",
+          "phase": "settings",
+          "forwarded": false
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:63528",
+          "path": "/_larpcode/prompt-enhancer",
+          "phase": "settings",
+          "forwarded": false
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:63528",
+          "path": "/_larpcode/prompt-enhancer",
+          "phase": "settings",
+          "forwarded": false
+        },
+        {
+          "method": "POST",
+          "origin": "http://127.0.0.1:63528",
+          "path": "/_larpcode/prompt-enhancer",
+          "phase": "settings",
+          "forwarded": false
+        }
+      ]
+    },
+    "initial_enhancer": {
+      "enabled": false,
+      "mode": "auto",
+      "customInstructions": ""
+    },
+    "mode_observations": [
+      {
+        "mode": "auto",
+        "label": "Auto (Inteligente)",
+        "http": 200,
+        "api_mode": "auto"
+      },
+      {
+        "mode": "architect",
+        "label": "Arquiteto / Build Pro",
+        "http": 200,
+        "api_mode": "architect"
+      },
+      {
+        "mode": "surgical",
+        "label": "Cirúrgico / Debug",
+        "http": 200,
+        "api_mode": "surgical"
+      },
+      {
+        "mode": "ultra",
+        "label": "Ultra / God Mode",
+        "http": 200,
+        "api_mode": "ultra"
+      }
+    ],
+    "draft_reload_observations": [
+      {
+        "path_after_reload": "/new-session",
+        "reopened": true,
+        "dom_injected": false,
+        "backend_session_created": false,
+        "reason": "composer_absent_after_reload",
+        "action": "GET /api/location, Home e clique real em Nova sessão",
+        "path_after_restore": "/new-session",
+        "draft_id_present": true,
+        "workspace_visible": "${USER_HOME}\\AppData\\Local\\Temp\\…\\cathorizon-composer-030-7q9knoc2\\workspace composer QA"
+      }
+    ],
+    "bridge_fixture": {
+      "calls": [
+        {
+          "method": "openExternal",
+          "url": "https://www.youtube.com/",
+          "userActivation": true
+        }
+      ],
+      "windowOpen": []
+    }
+  },
+  "limits": [
+    "Frontend e preferências vêm do engine identificado pelo hash; aprimoramento usa fixture HTTP local.",
+    "openExternal é exclusivamente mock no Chromium headless. YouTube não é aberto no Windows.",
+    "Interceptação de sessão/mensagem/geração significa não executado e falha do percurso, nunca inferência bem-sucedida.",
+    "O route guard cobre tráfego do navegador; não é sandbox de rede do sistema operacional.",
+    "Pet dog/cat pertence ao check_studio_020 --check-current-ui; não é repetido neste harness."
+  ],
+  "engine_sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+  "origin": "http://127.0.0.1:63528",
+  "workspace": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-composer-030-7q9knoc2\\workspace composer QA",
+  "cwd": "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-composer-030-7q9knoc2\\workspace composer QA",
+  "owned_pid": 44260,
+  "observed_version": "0.3.0",
+  "compiled_frontend": {
+    "http": 200,
+    "html_sha256": "711c60cc29c93baa64e11162bbec084c542793d1d62401ba836734570204226c",
+    "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-JLD71dCktQH92I2jV0DJIJ19ktJf+8mzMJXF9XLuf8I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; media-src 'self' data:; connect-src * data: blob:; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'self' blob:",
+    "origin": "http://127.0.0.1:63528"
+  },
+  "cleanup": {
+    "tree_termination_confirmed": true,
+    "exited": true,
+    "pid": 44260,
+    "only_created_process": true
+  },
+  "deadline_exceeded": false,
+  "engine_stdout_tail": "server listening on http://127.0.0.1:63528\n",
+  "engine_stderr_tail": "",
+  "temporary_profile_removed": true,
+  "screenshot_artifacts": [
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\00-composer-home-0.3.0.png",
+      "bytes": 28730,
+      "sha256": "4ec8f4e6888c1c9d1bbe4ef977b04b197891b5ed4cf80314c820c73ac28edb36"
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\01-real-workspace-composer-0.3.0.png",
+      "bytes": 145010,
+      "sha256": "51f1ef0863e19d534cbda640cf772ac705ad958ad7e6e8d0ed525862bd05e379"
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\02-mode-auto-0.3.0.png",
+      "bytes": 161404,
+      "sha256": "a4e445b6bac8ecc5670be18c44fe2a929c4d3d0adf8c9947c220327c7ff410e2"
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\02-mode-architect-0.3.0.png",
+      "bytes": 169237,
+      "sha256": "53443f84a2aa0e2361e69b73f15a503a10ec8ff95c41835ba34ef9e7779787f9"
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\02-mode-surgical-0.3.0.png",
+      "bytes": 172082,
+      "sha256": "88fc47e486b1849ab6b5b5ea8047680d6456cd2740d43a3787d2d4cf7236ee5f"
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\02-mode-ultra-0.3.0.png",
+      "bytes": 173312,
+      "sha256": "d2fa6b4542309d87d8870c52b3a981484637fa7c5a9a47bf383473d38a38c2a3"
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\03-custom-rules-before-save-0.3.0.png",
+      "bytes": 77071,
+      "sha256": "f1bebbb495ec6993a99403dfa947b1c956abf91e3aeef5181e667f3c6ca4c3c3"
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\04-custom-rules-reloaded-0.3.0.png",
+      "bytes": 75398,
+      "sha256": "67b8ba0789023c3b297a64fa7303080bee91488f5bd7f46629659bfa81b84137"
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\05-original-draft-0.3.0.png",
+      "bytes": 144847,
+      "sha256": "fdc4491301f73582fa9a0fcb07f5e124d75632187bc9f5f21427d3fd07734ebb"
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\06-shortcut-applied-fixture-0.3.0.png",
+      "bytes": 157092,
+      "sha256": "4cfb48fe4d3037b13184c11d8d9fb53d47d5c71ca7cce3f32def38e29eff9840"
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\07-youtube-local-draft-0.3.0.png",
+      "bytes": 140106,
+      "sha256": "5d6da4a9cfd7450304e90cc129891f859e5186ba8bd70b9b8b51c4a37104e61c"
+    },
+    {
+      "path": "${PROJECT_ROOT}\\analysis\\release-0.3.0-composer-ui-candidate-2\\08-youtube-bridge-fixture-complete-0.3.0.png",
+      "bytes": 137479,
+      "sha256": "431de0840d34a3b442c040c2ab708e0abf58392a2d7c6b17bd41a8a54c97c2a5"
+    }
+  ],
+  "not_executed_checks": [],
+  "summary": {
+    "passed": 21,
+    "failed": [],
+    "not_executed": 0
+  }
+}

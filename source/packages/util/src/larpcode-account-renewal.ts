@@ -169,6 +169,42 @@ export async function renewAllowance(reason: string, bypassCooldown = false): Pr
   return activeRenew
 }
 
+let lastTorRotateAt = 0
+let activeTorRotate: Promise<string | undefined> | undefined
+
+/**
+ * Directly boot or rotate the bundled Tor circuit (`SIGNAL NEWNYM`) as a
+ * secondary egress when WARP's Cloudflare IPv6 subnet is rate-limited on
+ * opencode.ai. Returns the Tor exit IP/tag on success, or undefined.
+ */
+export async function rotateSecondaryTor(reason: string): Promise<string | undefined> {
+  if (!secondaryRotator) return undefined
+  if (activeTorRotate) return activeTorRotate
+  const now = Date.now()
+  if (now - lastTorRotateAt < 8_000) {
+    diag(`[renew] secondary Tor cooling down (${Math.round((now - lastTorRotateAt) / 1000)}s)`)
+    return "tor-warm"
+  }
+  lastTorRotateAt = now
+  activeTorRotate = (async () => {
+    try {
+      diag(`[renew] rotating secondary Tor egress (${reason})`)
+      const exit = await secondaryRotator!()
+      if (exit) {
+        diag(`[renew] secondary Tor ready exit=${exit}`)
+        return exit
+      }
+      return undefined
+    } catch (error) {
+      diag(`[renew] secondary Tor failed: ${String(error).slice(0, 80)}`)
+      return undefined
+    }
+  })().finally(() => {
+    activeTorRotate = undefined
+  })
+  return activeTorRotate
+}
+
 /**
  * Record that the block currently in use answered 429.
  *

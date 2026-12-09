@@ -240,6 +240,7 @@ export async function restartTorEgress(): Promise<{
 }
 
 registerSecondaryEgressRotator(async () => {
+  if (!resolved().autoRotate) return undefined
   const outcome = await rotateTor()
   if (outcome.status === "rotated" || outcome.status === "unverified") return outcome.ip_after ?? "tor"
   return undefined

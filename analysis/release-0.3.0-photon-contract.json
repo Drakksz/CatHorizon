@@ -1,0 +1,61 @@
+{
+  "scope": "Dedicated compiled Photon contract; product worker, two requests, no main-thread fallback",
+  "compile": {
+    "success": true,
+    "bun": "1.4.4",
+    "inputs": [
+      {
+        "path": "tools/check_current_photon.runtime.ts",
+        "sha256": "6e5444709b213a8b851584b11e1023ab42894e1539500d4c5cc3b65263587b4a"
+      },
+      {
+        "path": "source/packages/cli/src/photon-worker.ts",
+        "sha256": "ab22ea406265415541652234718454ef69017b496e48025bae318d887c8e2e5d"
+      },
+      {
+        "path": "source/packages/core/src/image/photon-worker.ts",
+        "sha256": "df7a269b33ded473e7274df14a6ee0817d1fb3be87e198ac44b81775cb61898b"
+      },
+      {
+        "path": "source/packages/core/src/image/photon.ts",
+        "sha256": "2c62ca2de0f724c03e9161c45523287429b7e409fa35c4a57e03d12bc7c2795c"
+      },
+      {
+        "path": "source/packages/core/src/image/photon-normalize.ts",
+        "sha256": "7237cbc658dbdf8f223e11417800a1a6874015a8874b613ffd4397e52e3385b2"
+      },
+      {
+        "path": "source/packages/core/src/image/photon-wasm.bun.ts",
+        "sha256": "9f1eec7f4e06196b9ea3a30a91cef04e662e4824a2f1b28449358df0e5b07398"
+      }
+    ],
+    "flags": {
+      "root": "source",
+      "workerPath": "./packages/cli/src/photon-worker.js",
+      "format": "esm",
+      "splitting": true,
+      "bytecode": true
+    },
+    "fixtureAdaptation": "Exact product image error classes retained without unrelated application service imports",
+    "logs": []
+  },
+  "runtime": {
+    "success": true,
+    "bun": "1.4.4",
+    "workerThreadId": 1,
+    "requests": 2,
+    "replies": 2,
+    "readyHandshakeVerified": true,
+    "productAdapterVerified": true,
+    "fallbackUsed": false,
+    "workerURL": "file:///B:/%7EBUN/root/packages/cli/src/photon-worker.js",
+    "width": 4,
+    "height": 2,
+    "inputSha256": "72244af45b69a7625175444f0036d15dbc0dc5ff639bf80f04a9b23607f26a77",
+    "outputSha256": "4b0b5a6560338ec29849a8a7f6b27bd8b345780fe2206bd641ee1d4a6d9f944b",
+    "applicationEntrypointLoaded": false,
+    "remoteModelCalls": 0
+  },
+  "binary_sha256": "17c35ce983e5a11c4d56f3836d7f1acaa25e8fbdafe9e42fbb0f881d37befdd2",
+  "product_binary_validated": false
+}

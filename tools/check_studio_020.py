@@ -959,6 +959,8 @@ def run_playwright_ui(
     screenshots_dir: Path | None,
     sensitive: set[str],
     record,
+    current_ui: bool = False,
+    workspace: Path | None = None,
 ) -> dict:
     try:
         from playwright.sync_api import sync_playwright
@@ -1187,6 +1189,15 @@ def run_playwright_ui(
                     active_obs,
                 )
 
+                if current_ui:
+                    import importlib.util
+                    helper_path = Path(__file__).with_name("test_current_integration_ui.py")
+                    spec = importlib.util.spec_from_file_location("current_ui_contracts", helper_path)
+                    helper = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(helper)
+                    helper.run_current_controls(page, client, origin, screenshots_dir, screenshots, record,
+                                                _save_shot, workspace)
+
                 # Reset back to CatHorizon default
                 reset_ok = page.evaluate(
                     """async () => {
@@ -1350,6 +1361,8 @@ def run_harness(args: argparse.Namespace) -> dict:
                     args.screenshots_dir.resolve() if args.screenshots_dir else None,
                     sensitive,
                     record,
+                    current_ui=bool(getattr(args, "check_current_ui", False)),
+                    workspace=temp_root / "ui-workspace",
                 )
     except Exception as exc:
         report["error"] = redact_text(f"{type(exc).__name__}: {exc}", sensitive)
@@ -1400,6 +1413,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--report", type=Path, help="Optional output path for the JSON validation report.")
     parser.add_argument("--screenshots-dir", type=Path, help="Optional directory to save Playwright UI screenshots.")
     parser.add_argument("--skip-ui", action="store_true", help="Run HTTP contract checks only and skip Playwright UI tests.")
+    parser.add_argument("--check-current-ui", action="store_true", help="Also interact with current dog/cat and prompt controls in the disposable profile; requires a final compiled engine.")
     parser.add_argument("--timeout", type=float, default=90.0, help="Engine readiness timeout in seconds (default: 90).")
     parser.add_argument("--keep-temp", action="store_true", help="Keep isolated temp profile and redacted engine logs for debugging.")
     args = parser.parse_args(argv)

@@ -13,6 +13,9 @@ import { GitLabPlugin } from "./provider/gitlab.js"
 import { GoogleVertexPlugin } from "./provider/google-vertex.js"
 import { KiloPlugin } from "./provider/kilo.js"
 import { KeylessProvidersPlugin } from "./provider/larpcode-keyless.js"
+import { PublicChatBridgePlugin } from "./provider/larpcode-public-chat-bridge.js"
+import { WebModelsProviderPlugin } from "./provider/larpcode-web-models.js"
+import { CustomProviderKeyRotationPlugin } from "./provider/larpcode-key-rotation.js"
 import { LLMGatewayPlugin } from "./provider/llmgateway.js"
 import { LMStudioPlugin } from "./provider/lmstudio.js"
 import { ModalPlugin } from "./provider/modal.js"
@@ -49,6 +52,9 @@ export const ProviderPlugins: PluginInternal.InternalPlugin[] = [
   GoogleVertexPlugin,
   KiloPlugin,
   KeylessProvidersPlugin,
+  PublicChatBridgePlugin,
+  WebModelsProviderPlugin,
+  CustomProviderKeyRotationPlugin,
   LLMGatewayPlugin,
   LMStudioPlugin,
   ModalPlugin,

@@ -4,6 +4,7 @@ import { _ as x, a as S, c as C, f as w, g as T, i as E, m as D, n as O, o as k,
 import { a as P } from "./gambiarra-glitch-fx-C27E4U0G.js";
 import { $n as F, Bt as I, E as L, Ft as R, Ht as z, In as B, It as V, Kt as H, Ln as U, Nt as W, O as G, On as ee, Pt as te, Qn as ne, T as re, Tt as ie, Vn as ae, Xt as oe, _n as se, a as K, bn as ce, fn as le, gn as ue, jt as de, mn as fe, n as pe, nn as me, on as he, pn as ge, qt as _e, r as ve, rn as ye, ut as be, vn as xe, xn as Se, yn as q } from "./current-CVmUuhob.js";
 import { a as Ce, r as we, t as Te } from "./store-Dd_eI9Ib.js";
+import { createLocalComposerActions } from "./cathorizon-composer-actions.js";
 import { t as J } from "./icon-DBZoqc_u.js";
 import { $ as Ee, Aa as De, At as Oe, Ca as ke, Ea as Ae, Xn as je, ba as Me, bt as Ne, ct as Pe, dt as Fe, ft as Ie, it as Le, sn as Re, xt as ze } from "./dist-ChKk3hqX.js";
 import { t as Be } from "./helper-lIsiF35T.js";
@@ -4707,6 +4708,7 @@ function hs(e, t) {
     y = te(),
     x = _e(),
     S = e.state;
+  const localActions = createLocalComposerActions(S, G, t?.queue);
   _(o(() => S.context.items(), e => S.quoteSource.retain(e.map(e => e.key))));
   let C,
     w = new Map(),
@@ -5151,11 +5153,11 @@ function hs(e, t) {
           keybind: () => h.keybindParts(`model.variant.cycle`)
         },
         submit: {
-          available: a,
+          available: () => a() || localActions.matches(),
           stopping: M,
           held: () => ce().held,
           busy: () => ce().busy,
-          canSubmit: () => ce().canSubmit,
+          canSubmit: () => ce().canSubmit || localActions.matches(),
           working: e.working,
           queue: t?.queue,
           quote: e.kind === `active-session` ? {
@@ -5164,6 +5166,7 @@ function hs(e, t) {
             onSubmit: K.submitQuote
           } : void 0,
           onSubmit: n => {
+            if (localActions.submit()) return;
             if (!a()) return;
             let r = t?.queue;
             if (!r?.undoing()) {

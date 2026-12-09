@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "target_version": "0.3.0",
+  "owner": "auxiliar 3, mesma equipe, sem subdelegação",
+  "created_at": "2026-12-09T02:40:09.224192+00:00",
+  "status": "sources_frozen_ready_for_integrated_build",
+  "scope": "Adapter externo CDP do plugin-browser; sem alterações Rust, Electron, UI, dependências ou build do produto.",
+  "supersedes": "Somente o estado do browser em agent3-network-host.json; os demais arquivos e resultados de rede daquele relatório permanecem históricos e separados.",
+  "files": [
+    {
+      "path": "source/packages/plugin-browser/src/external/analysis.ts",
+      "bytes": 6997,
+      "sha256": "72695663aed28844b4b819fc657eb17744a9ce0a6376e6248360c5d1fdd95f33"
+    },
+    {
+      "path": "source/packages/plugin-browser/src/external/cdp.ts",
+      "bytes": 4567,
+      "sha256": "123d682e3b4a39c6406a46f213eef8c480db5c62bfbed942489b71a3edb42e59"
+    },
+    {
+      "path": "source/packages/plugin-browser/src/external/launcher.ts",
+      "bytes": 9015,
+      "sha256": "a5dac5d7f3e132da8dca5d6edd0133f415e6c78d8298603084486a67dab8bf9a"
+    },
+    {
+      "path": "source/packages/plugin-browser/src/external/page.ts",
+      "bytes": 41505,
+      "sha256": "f05bcc858b3e8e045e60e1fe52c42e9f7db40e2610285efb642f828157bcecbf"
+    },
+    {
+      "path": "source/packages/plugin-browser/src/external/runtime.ts",
+      "bytes": 13929,
+      "sha256": "823b126fbc367c29420ebd6ccd122470758894d0d0b6fa013ec27a2fad551fab"
+    },
+    {
+      "path": "source/packages/plugin-browser/src/connection.ts",
+      "bytes": 13442,
+      "sha256": "ab93fa431e25d3f8f7ad8d4f1f6bbd328aef6e0761c62b19aecf5b339e4a5888"
+    },
+    {
+      "path": "source/packages/plugin-browser/src/tools.ts",
+      "bytes": 9368,
+      "sha256": "8a5ea3df18982417397f45f712fe3a066cb72e6ad789b7bc96aa876f0849ec7d"
+    },
+    {
+      "path": "source/packages/plugin-browser/src/skill.ts",
+      "bytes": 6792,
+      "sha256": "4ddaeffa169c66675e439c6a3979d8429be08b0dc87fe6117301e858ce96bdbe"
+    },
+    {
+      "path": "source/packages/plugin-browser/README.md",
+      "bytes": 10357,
+      "sha256": "8f9e98336f4aed48d65204f68dcddd8fa9c50361b372dd3d056f96dc3c374f76"
+    },
+    {
+      "path": "source/packages/plugin-browser/test/external-runtime.test.ts",
+      "bytes": 7401,
+      "sha256": "10f317456ac730aedf1367f9678ae93887f02fbee456d3c235fee096e7686209"
+    },
+    {
+      "path": "source/packages/plugin-browser/test/external-live.test.ts",
+      "bytes": 10110,
+      "sha256": "2b0dd59014360365a92e4472aa80be8e66a8104b8661e5a5853bc83d58585bbc"
+    }
+  ],
+  "changes": [
+    "connection.ts usa import * as ExternalBrowser; runtime.ts exporta make. O named import inexistente foi corrigido.",
+    "A seleção e a inspeção do alvo não iniciam Chromium. tabs.open fornece metadados locais para a permissão; tabs.list vazio não cria processo.",
+    "BrowserTools preserva permission.assert antes de request. Somente request autorizado pode iniciar a sessão externa.",
+    "Tool.Context.cancel segue por connection.target até o runtime. O AbortSignal de Effect.tryPromise chega à operação, à página e ao CDP.",
+    "Sessões são delimitadas ao workspace. Finalizers, mudanças de sessão e desconexão fecham somente os recursos pertencentes ao adapter.",
+    "Attach concorrente é compartilhado por targetID; tabs.open e popups recebem IDs Browser canônicos.",
+    "O launcher cria perfil temporário próprio e transporte CDP por pipes privados. Proxy explícito indisponível falha sem repetição direta.",
+    "O fechamento normal usa Browser.close. O fallback Windows usa taskkill por PID próprio e descendentes antes de terminar a raiz isoladamente.",
+    "Imports inexistentes de Lighthouse foram removidos. Preview e Lighthouse retornam browser.unsupported antes do lançamento; downloads são negados pelo Chromium.",
+    "README, skill e descrições das ferramentas distinguem a janela externa das capacidades do BrowserPane Electron.",
+    "Arquivos temporários de upload têm limites por aba e são removidos no fechamento; capturas conservam o contrato de exportação temporária existente."
+  ],
+  "validation": {
+    "final_typecheck": {
+      "result": "pass",
+      "errors": 0,
+      "method": "API TypeScript local: createProgram(tsconfig.test.json, noEmit=true) e getPreEmitDiagnostics; inclui fontes e testes do pacote.",
+      "applies_to_frozen_sources": true
+    },
+    "package_tests_before_last_cleanup_adjustments": {
+      "command": "bun test ./test",
+      "runtime": "Bun 1.4.4",
+      "passed": 95,
+      "failed": 0,
+      "skipped": 1,
+      "assertions": 330,
+      "files": 7,
+      "note": "O smoke real exige CATHORIZON_BROWSER_SMOKE=1 e foi executado separadamente. Esta suíte antecede os últimos ajustes de cleanup; não é declarada como rerun dos hashes finais."
+    },
+    "lint_before_last_cleanup_adjustments": {
+      "files": 10,
+      "warnings": 0,
+      "errors": 0,
+      "command": "oxlint packages/plugin-browser/src/external packages/plugin-browser/src/connection.ts packages/plugin-browser/src/tools.ts packages/plugin-browser/src/skill.ts packages/plugin-browser/test/external-runtime.test.ts packages/plugin-browser/test/external-live.test.ts --deny-warnings"
+    },
+    "real_cdp_smoke_before_freeze": {
+      "result": "pass",
+      "runtime": "Bun 1.4.4",
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "duration_seconds": 3.18,
+      "checks": 11,
+      "assertions": 16,
+      "fixture": "HTTP loopback com proxy local que recusa qualquer outro destino; nenhum YouTube ou modelo remoto.",
+      "covered": [
+        "Ferramenta negada chega à permissão e não cria perfil de navegador.",
+        "Inventário vazio não inicia processo.",
+        "tabs.open, navigate, snapshot com ref real, fill e evaluate.",
+        "Screenshot PNG exportado pelo executor canônico.",
+        "Popup com tabID próprio.",
+        "Tool.Context.cancel interrompe avaliação CDP pendente.",
+        "tabs.close e finalizer removem o perfil e os processos observados da execução."
+      ],
+      "owned_processes_observed_during": 15,
+      "owned_processes_observed_after": 0,
+      "external_requests_forwarded": 0,
+      "external_attempts_blocked_by_fixture_proxy": 11,
+      "raw_local_evidence": "%LOCALAPPDATA%/Temp/opencode/cathorizon-external-smoke-result.json",
+      "applies_to_final_frozen_hashes": false,
+      "note": "Prova real anterior aos últimos ajustes de cleanup/foco. O freeze não espera outro smoke. Qualquer correção posterior exige rodada identificada e novo manifesto."
+    }
+  },
+  "known_limits": [
+    "Sem build integrado ou validação HTTP03 nesta fatia. A coordenação recompila e o agente 4 reexecuta a suíte HTTP.",
+    "Janela externa Edge/Chrome; não implementa BrowserPane, MessagePort ou embeds no Rust.",
+    "Preview, Lighthouse e downloads indisponíveis somente no adapter externo; preservados no host Electron e registrados nas descrições.",
+    "Sem Windows Job Object próprio: não há garantia de eliminação de descendentes reparentados após queda abrupta da raiz. O host deve fornecer Job Object para essa garantia. Nenhum encerramento por nome foi usado.",
+    "O smoke não provocou crash nem o fallback forçado. O resultado de processos zerados refere-se ao fechamento normal da execução observada.",
+    "Tracing, CPU, heap, frames entre origens e upload/drop conservam implementação; não foram comprovados integralmente pelo smoke delimitado. Não declarar paridade ampla.",
+    "Exportações de capturas mantêm o tempo de vida temporário do servidor; não são removidas no fechamento do plugin."
+  ],
+  "handoff_to_lead": "Fontes congelados. Liberada a tentativa de compilação integrada com estes hashes; atualizar procedência depois da integração. Nenhuma edição adicional de produto por este auxiliar sem nova rodada.",
+  "native_or_ui_files_changed": false,
+  "reference_modified": false,
+  "personal_profiles_accessed": false,
+  "product_build_executed": false,
+  "publication_performed": false,
+  "runtime_parity_verified": false
+}

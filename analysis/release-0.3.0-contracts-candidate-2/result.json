@@ -1,0 +1,50 @@
+{
+  "engine_sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+  "plan_sha256": "20c4ae5229fa23e007583bd2d858d1702e2ccbdb04cfcee2a3d6700a7af3e427",
+  "origin": "http://127.0.0.1:63555",
+  "profile": "${PROJECT_ROOT}\\analysis\\release-0.3.0-contracts-candidate-2\\profile",
+  "model_request": false,
+  "vpn_install_or_connect_requested": false,
+  "configuration_applies_only_to_smoke": true,
+  "checks": [
+    {
+      "contract": "authenticated-readiness-own-pid",
+      "passed": true
+    },
+    {
+      "contract": "anonymous-api-rejected",
+      "passed": true
+    },
+    {
+      "contract": "compiled-html-and-entry-modules",
+      "passed": true,
+      "assets": [
+        {
+          "path": "/_assets/index-DwT3m3xH.js",
+          "size": 1423372,
+          "sha256": "079357f9db1a66052a03150be424968fc88d10190e57dca47249705f5c385a60"
+        },
+        {
+          "path": "/_assets/cathorizon-studio.js",
+          "size": 123649,
+          "sha256": "20f8eac3a5d1360d4737df7867df43727aa2502242d75b996fadeda37e5f5bfe"
+        }
+      ]
+    },
+    {
+      "contract": "autojb-local-generation-api-persistence-and-validation",
+      "passed": true,
+      "model_inference": false
+    },
+    {
+      "contract": "pairing-cookie-authorizes-session",
+      "passed": true
+    }
+  ],
+  "success": true,
+  "version": "0.3.0",
+  "cleanup": {
+    "tree_termination_confirmed": true
+  },
+  "owned_process_stopped": true
+}
