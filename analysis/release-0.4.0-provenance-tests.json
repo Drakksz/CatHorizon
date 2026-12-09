@@ -1,0 +1,18 @@
+{
+  "version": "0.4.0",
+  "recorded_at_utc": "2026-12-09T09:50:25.965162+00:00",
+  "success": true,
+  "tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "scope": "Synthetic trees and in-memory archives only; no real seal, build, installation, browser, model or publication",
+  "subjects": {
+    "tools/sync_040_provenance.py": "caa2aebb50c207bd72ba99c20415770cb6429816de8c4d8c222ca8ae05ef154c",
+    "tools/test_040_provenance.py": "11bfea52c1b4c641bc3fd2a550c6f045e02a0cf8839358e88afdcf5d801b4e24",
+    "tools/sync_030_provenance.py": "45591aec7a729544b155206ed9c224c805dabe06e692fa19889268cc7fcc0fca",
+    "tools/make_source_archive.py": "7036cb1aa07c91ea00e01538e09a659766a93c955e7c8215ac91781f252b603c",
+    "tools/verify_release.py": "d251a1ff318f420721acb8841a3a44ece7222ca420f0a46de557ed12be60d403",
+    "tools/build_source.ps1": "436ba864e62d3cfe00b7d2d9626b50a2af6f29cc954949fca742d4758bf4493f",
+    "tools/build_release.ps1": "4adb8eadf02e5bde7aca37aaff734393491f9bbb0ddd8861f2d826792f8c8529"
+  }
+}

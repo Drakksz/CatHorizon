@@ -1,6 +1,7 @@
 import { Agent } from "@opencode/schema/agent"
 import { Location } from "@opencode/schema/location"
 import { Permission } from "@opencode/schema/permission"
+import { PermissionAccess } from "@opencode/schema/permission-access"
 import { PermissionSaved } from "@opencode/schema/permission-saved"
 import { Project } from "@opencode/schema/project"
 import { Session } from "@opencode/schema/session"
@@ -25,6 +26,20 @@ export const makePermissionGroup = <
   sessionLocationMiddleware: Context.Key<SessionLocationId, SessionLocationService>,
 ) =>
   HttpApiGroup.make("server.permission")
+    .add(
+      HttpApiEndpoint.get("permission.access.get", "/api/permission/access", {
+        query: Schema.Struct({ sessionID: Session.ID.pipe(Schema.optional) }),
+        success: Schema.Struct({ data: PermissionAccess.Info }),
+        error: SessionNotFoundError,
+      }),
+    )
+    .add(
+      HttpApiEndpoint.patch("permission.access.update", "/api/permission/access", {
+        payload: PermissionAccess.Update,
+        success: Schema.Struct({ data: PermissionAccess.Info }),
+        error: SessionNotFoundError,
+      }),
+    )
     .add(
       HttpApiEndpoint.get("permission.request.list", "/api/permission/request", {
         query: LocationQuery,

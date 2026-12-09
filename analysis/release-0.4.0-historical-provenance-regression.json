@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "tests": 22,
+  "failures": 0,
+  "errors": 0,
+  "scope": "Synthetic source/reference trees and ZIPs only; no real manifest synchronization, product build, browser, model, service or installation",
+  "subjects": {
+    "tools/sync_030_provenance.py": "45591aec7a729544b155206ed9c224c805dabe06e692fa19889268cc7fcc0fca",
+    "tools/make_source_archive.py": "7036cb1aa07c91ea00e01538e09a659766a93c955e7c8215ac91781f252b603c",
+    "tools/verify_release.py": "d251a1ff318f420721acb8841a3a44ece7222ca420f0a46de557ed12be60d403",
+    "tools/test_030_provenance.py": "721caadcf14bfcfaa2394d1ad3f5a8b4961b93ff82fab773ad8ed0229fd52ca0"
+  }
+}

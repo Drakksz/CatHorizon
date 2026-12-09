@@ -1,0 +1,20 @@
+.ch-jb-library-launcher {
+  position: fixed; right: 18px; bottom: 114px; z-index: 1000;
+  padding: 8px 14px; border: 1px solid var(--v2-border-base, #60606b); border-radius: 9px;
+  background: var(--v2-background-bg-raised, #202027); color: var(--v2-text-base, #fafafa);
+  font-family: var(--font-family-sans, var(--v2-font-family-sans)); font-size: 13px; line-height: 16px;
+  cursor: pointer;
+}
+.ch-jb-library {
+  width: min(1080px, calc(100vw - 32px)); height: min(840px, calc(100vh - 32px));
+  padding: 0; border: 1px solid #60606b; border-radius: 14px;
+  background: #10151d; color: #e8edf5; overflow: hidden;
+  font-family: var(--font-family-sans, var(--v2-font-family-sans));
+}
+.ch-jb-library::backdrop { background: #000a; }
+.ch-jb-library[open] { display: flex; flex-direction: column; }
+.ch-jb-library header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; }
+.ch-jb-library h2 { margin: 0; font-size: 17px; line-height: 24px; }
+.ch-jb-library button { padding: 8px 12px; border: 1px solid #60606b; border-radius: 8px; background: #202a38; color: inherit; font: inherit; cursor: pointer; }
+.ch-jb-library iframe { border: 0; flex: 1; min-height: 0; width: 100%; }
+.ch-jb-library :focus-visible, .ch-jb-library-launcher:focus-visible { outline: 2px solid #b7c6ff; outline-offset: 3px; }

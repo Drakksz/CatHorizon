@@ -126,6 +126,8 @@ OPTIONAL_EVIDENCE = {
     "analysis/release-0.3.0-delivery-only-guards.json": "Synthetic post-build delivery synchronization guards preserving captured source/web manifests",
     "analysis/release-0.3.0-installer-ui-candidate-1/report.json": "Preserved real installer UI attempt; legacy title assertion failed; no installation",
     "analysis/release-0.3.0-installer-ui-candidate-2/report.json": "Real installer WebView2 title, branding, screenshot and captured IPC checks; no installation",
+    "analysis/release-0.3.0-installation-summary.json": "Authorized real installation and reinstallation, approved payload binding and installed application smoke; private recovery content excluded",
+    "analysis/release-0.3.0-installation-review.json": "Independent review of the authorized installation evidence; no further installation or model execution",
 }
 
 

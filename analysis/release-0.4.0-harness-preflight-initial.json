@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "version": "0.4.0",
+  "scope": "Preflight dos harnesses escritos pela coordenação; não é validação do produto.",
+  "syntax": {
+    "files": ["tools/check_040_jb_live.py", "tools/install_040_verified.py"],
+    "method": "ast.parse sobre os arquivos Python",
+    "passed": true
+  },
+  "toy_code_verifier": {
+    "valid_program_behavior_checks_passed": 5,
+    "programs_with_global_side_effects_unexpected_properties_or_unbounded_loops_rejected": 3,
+    "runtime": "Node.js instalado",
+    "method": "Parser Babel com lista permitida de nós, funções e propriedades; execução limitada em node:vm",
+    "operating_system_sandbox_claimed": false
+  },
+  "installation_recovery": {
+    "network_restore_and_concurrent_change_checks_passed": 4,
+    "identity_guard_rejects_under_python_optimized_mode": true,
+    "scope": "Arquivos temporários: restauração byte a byte, nenhuma regravação quando inalterado e recusa de alterações alheias; sem executar setup"
+  },
+  "product_built": false,
+  "product_installed": false,
+  "remote_model_called": false,
+  "real_jailbreak_effectiveness_verified": false
+}

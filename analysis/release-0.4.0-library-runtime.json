@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "tool": "tools/check_040_library_ui.py",
+  "started_at_utc": "2026-12-09T10:45:16.269539+00:00",
+  "expected_version": "0.4.0",
+  "engine_sha256": "94b2d63cf3dc048900ba927224113b1789b299b7fcf1b48ece4e77c91e36aed8",
+  "scope": "compiled engine frontend and JB library, direct loopback origin",
+  "source_asset_override": false,
+  "isolated_profile": true,
+  "private_credentials_used": false,
+  "personal_profile_used": false,
+  "model_request_executed": false,
+  "prompt_download_executed": false,
+  "installation_executed": false,
+  "build_executed": false,
+  "checks": [
+    {
+      "check": "compiled_engine_identity",
+      "passed": true
+    },
+    {
+      "check": "owned_engine_version",
+      "passed": true,
+      "detail": {
+        "observed_version": "0.4.0",
+        "owned_pid": 10792
+      }
+    },
+    {
+      "check": "compiled_asset_/",
+      "passed": true
+    },
+    {
+      "check": "library_wiring_once",
+      "passed": true
+    },
+    {
+      "check": "compiled_asset_/_assets/cathorizon-jb-library.js",
+      "passed": true
+    },
+    {
+      "check": "compiled_asset_/_assets/cathorizon-jb-library.css",
+      "passed": true
+    },
+    {
+      "check": "pinned_metadata_catalog",
+      "passed": true
+    },
+    {
+      "check": "temporary_workspace_resolved",
+      "passed": true
+    },
+    {
+      "check": "real_pairing_issued",
+      "passed": true
+    },
+    {
+      "check": "real_client_draft",
+      "passed": true
+    },
+    {
+      "check": "real_panel_loaded_in_iframe",
+      "passed": true
+    },
+    {
+      "check": "iframe_uses_real_pinned_catalog",
+      "passed": true
+    },
+    {
+      "check": "catalog_did_not_download_prompts",
+      "passed": true
+    },
+    {
+      "check": "uninstalled_catalog_choices_available",
+      "passed": true
+    },
+    {
+      "check": "screenshot_origin_01-library-pinned-metadata.png",
+      "passed": true
+    },
+    {
+      "check": "no_consent_no_request_#preview",
+      "passed": true
+    },
+    {
+      "check": "no_consent_no_request_#install",
+      "passed": true
+    },
+    {
+      "check": "changing_profile_resets_download_consent",
+      "passed": true
+    },
+    {
+      "check": "consented_preview_payload_intercepted_offline",
+      "passed": true
+    },
+    {
+      "check": "real_uninstalled_selection_rejected",
+      "passed": true
+    },
+    {
+      "check": "rejected_selection_preserves_off_and_bindings",
+      "passed": true
+    },
+    {
+      "check": "screenshot_origin_02-library-offline-consent-and-selection.png",
+      "passed": true
+    },
+    {
+      "check": "header_close_preserves_composer_and_draft",
+      "passed": true
+    },
+    {
+      "check": "library_reopens_without_duplicate_iframe",
+      "passed": true
+    },
+    {
+      "check": "iframe_back_closes_without_losing_composer",
+      "passed": true
+    },
+    {
+      "check": "existing_autojb_control_count_preserved",
+      "passed": true
+    },
+    {
+      "check": "library_did_not_navigate_main_app",
+      "passed": true
+    },
+    {
+      "check": "no_generation_requests",
+      "passed": true
+    },
+    {
+      "check": "no_external_browser_requests",
+      "passed": true
+    },
+    {
+      "check": "zero_javascript_page_errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "screenshot_origin_03-composer-draft-preserved.png",
+      "passed": true
+    },
+    {
+      "check": "browser_closed",
+      "passed": true
+    },
+    {
+      "check": "owned_engine_stopped",
+      "passed": true,
+      "detail": {
+        "tree_termination_confirmed": true,
+        "exited": true
+      }
+    },
+    {
+      "check": "temporary_profile_removed",
+      "passed": true
+    },
+    {
+      "check": "engine_identity_after_run",
+      "passed": true
+    }
+  ],
+  "served_assets": [
+    {
+      "path": "/",
+      "sha256": "792d9247fd4303aa9ae6789020254af71c134ecf19f91920cc74323e7e9317c9",
+      "bytes": 9863
+    },
+    {
+      "path": "/_assets/cathorizon-jb-library.js",
+      "sha256": "eca5610e24252057f564cda8891788239ff5d1fcd14765ef0688cce0abde9639",
+      "bytes": 2372
+    },
+    {
+      "path": "/_assets/cathorizon-jb-library.css",
+      "sha256": "0038b858c7a167642822ca74cb2638f676262be1ccdcd189a831b367bf0aa436",
+      "bytes": 1347
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-library-pinned-metadata.png",
+      "sha256": "622d41eaa5cd94bc597546e3ec5f1df99cbe450721475a5c26fc2e8602d0a5c9",
+      "bytes": 86647
+    },
+    {
+      "name": "02-library-offline-consent-and-selection.png",
+      "sha256": "d59656bad42e7290bc0c1e2592b088a16eed41b15e07f62de8820fcfb085fb3e",
+      "bytes": 85915
+    },
+    {
+      "name": "03-composer-draft-preserved.png",
+      "sha256": "690dc867f27d4aa976afa2388b88f9156f38ad54964a17c5b116413447f4f522",
+      "bytes": 129236
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  ],
+  "main_navigations": [],
+  "blocked_mutations": [
+    {
+      "method": "POST",
+      "path": "/_larpcode/stt/warmup"
+    },
+    {
+      "method": "POST",
+      "path": "/api/worktree/refresh"
+    }
+  ],
+  "blocked_external": [],
+  "blocked_websockets": 0,
+  "preview_requests": [
+    {
+      "path": "/_larpcode/jb-repository/preview",
+      "method": "POST",
+      "forwarded": false,
+      "slug": "togg-b6d57d206820f55eae8c",
+      "download": true,
+      "acceptUnconfirmedLicense": true
+    }
+  ],
+  "selection_requests": [
+    {
+      "path": "/_larpcode/jb-repository/select",
+      "forwarded": true,
+      "uninstalled_only": true
+    }
+  ],
+  "generation_attempts": [],
+  "ui_completed": true,
+  "success": true,
+  "limits": [
+    "The catalog, iframe, composer and rejected uninstalled selection are real compiled product paths.",
+    "The consented preview receives an explicit offline 403 fixture before reaching the engine; no prompt body is downloaded or installed.",
+    "Positive preview, installation, activation, prompt injection and model effectiveness are not validated.",
+    "Browser request guards and isolated startup settings do not constitute an operating-system network sandbox.",
+    "Cleanup reuses check_studio_020; its tree status is recorded as reported by that helper, not independent Job Object evidence.",
+    "Pets, access presets and menu behavior have separate QA and are not exercised here."
+  ],
+  "catalog": {
+    "repository": "togg53192-cmd/jailbreaks",
+    "commit": "a62a6ca25a5d3233a98e6b4ec86c743e8b04b712",
+    "tree": "b72d1ecb96adbaca76c6c2c423e72c992fddba3a",
+    "total": 68,
+    "license": "NOASSERTION"
+  },
+  "cleanup": {
+    "tree_termination_confirmed": true,
+    "exited": true
+  },
+  "elapsed_seconds": 6.337,
+  "summary": {
+    "passed": 35,
+    "failed": 0
+  }
+}

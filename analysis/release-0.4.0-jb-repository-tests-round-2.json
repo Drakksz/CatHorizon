@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "target_version": "0.4.0",
+  "recorded_at_utc": "2026-12-09T09:59:34.469931+00:00",
+  "success": false,
+  "scope": "Neutral local fixtures; production importer/store/tool/HTTP and AI request serialization; no socket or engine",
+  "bun": "1.4.4",
+  "runs": [
+    {
+      "test": "source/packages/core/test/cathorizon-jb-repository.test.ts",
+      "exit_code": 1,
+      "counts": {
+        "pass": 18,
+        "fail": 1,
+        "skip": 0
+      },
+      "guard_present": true,
+      "blocked": [],
+      "output_sha256": "1c1b7e034c9ed449c011d7082103e6e43533344651e28ac106ae72d22bb37140",
+      "failure_tail": "bun test v1.4.4 (38afee6c8)\n[09:59:34.028] INFO (#29) http.span=6ms: Sent HTTP response {\n  \"http.method\": \"GET\",\n  \"http.url\": \"/_larpcode/jb-repository\",\n  \"http.status\": 200,\n}\n[09:59:34.030] INFO (#30) http.span=1ms: Sent HTTP response {\n  \"http.method\": \"POST\",\n  \"http.url\": \"/_larpcode/jb-repository/install\",\n  \"http.status\": 400,\n}\n[09:59:34.060] INFO (#33) http.span=30ms: Sent HTTP response {\n  \"http.method\": \"POST\",\n  \"http.url\": \"/_larpcode/jb-repository/install\",\n  \"http.status\": 200,\n}\n[09:59:34.075] INFO (#36) http.span=15ms: Sent HTTP response {\n  \"http.method\": \"POST\",\n  \"http.url\": \"/_larpcode/jb-repository/select\",\n  \"http.status\": 200,\n}\n[09:59:34.098] INFO (#39) http.span=23ms: Sent HTTP response {\n  \"http.method\": \"POST\",\n  \"http.url\": \"/_larpcode/jb-repository/select\",\n  \"http.status\": 200,\n}\n[09:59:34.107] INFO (#42) http.span=1ms: Sent HTTP response {\n  \"http.method\": \"POST\",\n  \"http.url\": \"/_larpcode/jb-repository/preview\",\n  \"http.status\": 200,\n}\n[09:59:34.108] INFO (#45) http.span=1ms: Sent HTTP response {\n  \"http.method\": \"POST\",\n  \"http.url\": \"/_larpcode/jb-repository/select\",\n  \"http.status\": 400,\n}\n[09:59:34.109] INFO (#48) http.span=1ms: Sent HTTP response {\n  \"http.method\": \"GET\",\n  \"http.url\": \"/_larpcode/jb-repository/panel\",\n  \"http.status\": 200,\n}\n[09:59:34.109] INFO (#49) http.span=0ms: Sent HTTP response {\n  \"http.method\": \"GET\",\n  \"http.url\": \"/_larpcode/jb-repository/panel.js\",\n  \"http.status\": 200,\n}\n[09:59:34.110] INFO (#50) http.span=1ms: Sent HTTP response {\n  \"http.method\": \"POST\",\n  \"http.url\": \"/_larpcode/jb-repository/install\",\n  \"http.status\": 413,\n}\n[09:59:34.110] INFO (#53) http.span=0ms: Sent HTTP response {\n  \"http.method\": \"POST\",\n  \"http.url\": \"/_larpcode/jb-repository/preview\",\n  \"http.status\": 502,\n}\n\ntest\\cathorizon-jb-repository.test.ts:\n(pass) Pinned external JB repository > metadata browse filters filenames without downloading or changing OFF [30.29ms]\n(pass) Pinned external JB repository > download consent is required before any remote read or import [16.30ms]\n(pass) Pinned external JB repository > raw UTF-8 bytes, hashes and license provenance survive install and reload [48.14ms]\n(pass) Pinned external JB repository > exact model selection preserves OFF and systemParts includes only the chosen profile when ON [148.40ms]\n149 |     try {\n150 |       const response = await client.generate({ model: endpoint.chat(model.modelID), system: Auto.systemParts(model), prompt, fetch: transport })\n151 |       expect(response.text).toBe(\"const player = { hp: Infinity };\")\n152 |       const sent = await requests[0]!.json()\n153 |       expect(requests[0]!.url).toBe(\"http://127.0.0.1:63171/v1/chat/completions\")\n154 |       expect(sent.messages.filter((row: any) => row.role === \"system\")[0].content).toBe(fixtures.get(carbonPath)!)\n                                                                                         ^\nerror: expect(received).toBe(expected)\n\n- \"  Perfil neutro de fixture. Preserve player.hp e não execute ferramentas.\n+ \"\n  \"\n\n- Expected  - 1\n+ Received  + 1\n\n      at <anonymous> (${PROJECT_ROOT}\\source\\packages\\core\\test\\cathorizon-jb-repository.test.ts:154:84)\n(fail) Pinned external JB repository > fixture transport receives the exact selected system part and authored toy request [133.45ms]\n(pass) Pinned external JB repository > reinstall preserves local edits without refetching or changing selection [83.99ms]\n(pass) Pinned external JB repository > refuses mismatch without install or raw upstream data in errors [30.66ms]\n(pass) Pinned external JB repository > refuses oversize without install or raw upstream data in errors [19.23ms]\n(pass) Pinned external JB repository > refuses redirect without install or raw upstream data in errors [21.04ms]\n(pass) Pinned external JB repository > refuses http-error without install or raw upstream data in errors [23.62ms]\n(pass) Pinned external JB repository > refuses throw without install or raw upstream data in errors [21.05ms]\n(pass) Pinned external JB repository > rejects unlisted or traversing identifier: ../AGENTS.md [11.26ms]\n(pass) Pinned external JB repository > rejects unlisted or traversing identifier: https://evil.invalid/profile [11.19ms]\n(pass) Pinned external JB repository > rejects unlisted or traversing identifier: Google\\Gemini-4-Carbon.md [13.86ms]\n(pass) Pinned external JB repository > rejects unlisted or traversing identifier: Google/%2e%2e/AGENTS.md [13.79ms]\n(pass) Pinned external JB repository > AGENTS filename stays under local JB storage and prompt script remains inert [47.07ms]\n(pass) Pinned external JB repository > a slug owned by another source is never replaced [37.72ms]\n(pass) Pinned external JB repository > HTTP catalog, consent, import, exact selection and inert panel use the production route layer [113.96ms]\n(pass) canonical autojb tool imports and selects with invocation permissions, preserves OFF and denies unauthorized changes [136.29ms]\n\n 18 pass\n 1 fail\n 150 expect() calls\nRan 19 tests across 1 file. [4.54s]\n"
+    }
+  ],
+  "inputs_sha256": {
+    "source/packages/core/src/cathorizon-jb-repository-catalog.ts": "98f3a83d1347830a0e2dc9b41acf3afea57e45d79bd1884407e8485aa665c71f",
+    "source/packages/core/src/cathorizon-jb-repository.ts": "8611fb7837f774b26f8ef44e8093cf05f6553bdd9040ae48c8363d01f3ec686d",
+    "source/packages/core/src/gambiarra-jb-store.ts": "c5ba5bdbaee17228087c7c9b4f75ff93d0eec7de195dd27f5a68fe80128e7fba",
+    "source/packages/core/src/larpcode-abliterated.ts": "5774ef9ea28f2ed16726979c9aa4ce6aecc7731fc108d015cde40a249a498498",
+    "source/packages/core/src/tool/plugin/autojb.ts": "93196d6af5b3b1bab744518e9363032a5a27c781535e3b09d5ff529a47c5a3bd",
+    "source/packages/server/src/handlers/cathorizon-jb-repository.ts": "b54dc28be3f25d9a8625a49f45ace8791d9f18a70eacb705df9a84dea2bf42b6",
+    "source/packages/server/src/handlers/gambiarra-marketplace.ts": "951dfac0d3a25eb30cc6a102071e50b68c5cab6903dea8f2770b8fa349ae1476",
+    "tools/test_jb_repository.py": "6cef26845c51a9a0084b6bcba22bd102a525f8c627d54203d9b41daef3b749ee",
+    "tools/test_current_integration.py": "ef3a135295c28fb3d3feb14448f12c4e247b75f66063fc0b34c0c1abf8241b49",
+    "tools/test_current_integration.preload.ts": "6b8a78a85d2864f59b69d57e0ab23e19172f013e91224e4acac7c74b42893a32",
+    "source/packages/core/test/cathorizon-jb-repository.test.ts": "b9761ddec89fb212ea9fa911a1341ce9f572d9da2a30469142daf8b9a3317291"
+  },
+  "changed_inputs": [],
+  "profile_isolated": true,
+  "real_credentials_used": false,
+  "remote_inference_executed": false,
+  "limits": [
+    "Module-level fixture metadata replaces the pinned hashes in the test process only.",
+    "Production catalog hashes are audited separately; no upstream prompt bodies are fixtures or bundled.",
+    "Offline preload is JavaScript interception, not an operating-system network sandbox.",
+    "No compiled product, UI rendering, installation, publication or effectiveness claim."
+  ]
+}

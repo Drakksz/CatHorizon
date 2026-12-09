@@ -54,6 +54,13 @@ def is_current_version(version: str) -> bool:
     return bool(match and tuple(map(int, match.groups())) >= (0, 3, 0))
 
 
+def engine_inputs_report(version: str) -> str:
+    """Select the build result for this release without reusing a previous one."""
+    if not is_current_version(version):
+        raise ValueError("Versão sem contrato de inputs compilados atuais.")
+    return f"analysis/release-{version}-engine-inputs.json"
+
+
 def compiled_records(document: dict, version: str) -> tuple[list[dict], list[dict]]:
     if (not isinstance(document, dict) or document.get("source_root") != "source"
             or not isinstance(document.get("version"), str) or document["version"].split("+")[0] != version):
@@ -85,8 +92,9 @@ def compiled_records(document: dict, version: str) -> tuple[list[dict], list[dic
 
 
 def verify_compiled_inputs(archive: zipfile.ZipFile, index: dict, version: str) -> dict:
-    required_files(index, {ENGINE_INPUTS_REPORT}, "Manifesto do motor compilado")
-    document = read_json_entry(archive, ENGINE_INPUTS_REPORT)
+    report_name = engine_inputs_report(version)
+    required_files(index, {report_name}, "Manifesto do motor compilado")
+    document = read_json_entry(archive, report_name)
     sources, web = compiled_records(document, version)
     for row in sources + web:
         name = "source/" + row["path"]
@@ -97,8 +105,8 @@ def verify_compiled_inputs(archive: zipfile.ZipFile, index: dict, version: str) 
     archive_assets = {name.removeprefix("source/") for name in index if name.startswith("source/packages/v5-web/assets/")}
     if assets != archive_assets:
         raise ValueError("web_inputs não cobre exatamente todos os assets do ZIP.")
-    return {"path": ENGINE_INPUTS_REPORT, "sha256": index[ENGINE_INPUTS_REPORT]["sha256"],
-            "bytes": index[ENGINE_INPUTS_REPORT]["size"], "engine": document["engine"],
+    return {"path": report_name, "sha256": index[report_name]["sha256"],
+            "bytes": index[report_name]["size"], "engine": document["engine"],
             "source_inputs": len(sources), "web_inputs": len(web)}
 
 
@@ -106,7 +114,9 @@ def verify_engine_binding(payload: dict, compiled: dict, declared: dict) -> None
     if (compiled["engine"]["sha256"].lower() != payload["engine_sha256"].lower()
             or compiled["engine"]["bytes"] != payload["engine_bytes"]):
         raise ValueError("Motor do payload diverge do manifesto de compilação dos fontes.")
-    if (not isinstance(declared, dict) or declared.get("path") != ENGINE_INPUTS_REPORT
+    report_name = compiled.get("path", "")
+    if (not re.fullmatch(r"analysis/release-\d+\.\d+\.\d+-engine-inputs\.json", report_name)
+            or not isinstance(declared, dict) or declared.get("path") != report_name
             or declared.get("sha256", "").lower() != compiled["sha256"].lower()
             or declared.get("bytes") != compiled["bytes"]):
         raise ValueError("release.json/sourceBuildInputs diverge do manifesto dentro do Source ZIP.")
@@ -128,7 +138,7 @@ def verify_build_inputs_file(manifest: Path, engine: Path, source_root: Path, ve
     provenance = json.loads((source_root / "packages/v5-web/provenance.json").read_bytes())
     if {row["path"] for row in web} != {"packages/v5-web/assets/" + row["path"] for row in provenance["files"]}:
         raise ValueError("Manifesto compilado não cobre todos os assets da procedência web.")
-    return {"path": ENGINE_INPUTS_REPORT, "sha256": sha256(manifest), "bytes": manifest.stat().st_size,
+    return {"path": engine_inputs_report(version), "sha256": sha256(manifest), "bytes": manifest.stat().st_size,
             "engine": document["engine"], "source_inputs": len(sources), "web_inputs": len(web)}
 
 
@@ -279,6 +289,9 @@ def verify_source_inputs(archive: zipfile.ZipFile, index: dict) -> int:
                 "analysis/current-web-integration/pet-contracts.json",
                 "analysis/current-tui-integration/report.json"} <= delivery_paths:
             raise ValueError("Ferramentas Photon ou sincronizador atual ausentes dos inputs.")
+        if tuple(map(int, version.split("."))) >= (0, 4, 0) and not {
+                "tools/sync_040_provenance.py", "tools/test_040_provenance.py"} <= delivery_paths:
+            raise ValueError("Sincronizador e contratos 0.4.0 ausentes dos inputs de entrega.")
         declared_reports = {name for name in delivery_paths if name.startswith("analysis/") and name.count("/") > 1}
         archived_reports = {name.casefold() for name in index if name.startswith("analysis/") and name.count("/") > 1}
         if declared_reports != archived_reports:
@@ -310,7 +323,7 @@ def verify_source_inputs(archive: zipfile.ZipFile, index: dict) -> int:
         declared_source_hashes.update({"source/" + row["path"]: row["finalSha256"] for row in modules})
         if not CURRENT_EXPLICIT_INPUTS <= declared_source_hashes.keys():
             raise ValueError("VERSION, opencode-pty.ts ou models snapshot não possuem hashes na procedência atual.")
-        if integration.get("sourceArchive", {}).get("compiledInputManifest") != ENGINE_INPUTS_REPORT:
+        if integration.get("sourceArchive", {}).get("compiledInputManifest") != engine_inputs_report(version):
             raise ValueError("Procedência não declara o manifesto pós-build do motor.")
         build_contract = integration.get("buildContract", {})
         restored_jsx = build_contract.get("restored_jsx_sources")
@@ -462,7 +475,7 @@ def main() -> int:
     parser.add_argument("--source-build-inputs", type=Path)
     parser.add_argument("--engine", type=Path)
     parser.add_argument("--source-root", type=Path)
-    parser.add_argument("--expected-version", default="0.3.0")
+    parser.add_argument("--expected-version", default="0.4.0")
     args = parser.parse_args()
     try:
         if args.source_build_inputs:

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "product": "CatHorizon",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "reference_version": "5.0.1",
   "reference_revision": "5.0.1-recovered.2",
   "reference_assembly_sha256": "f308b5ed41bef1452443e5441d82e9fe91a63f4d79ad248deea4dc42a8eba20d",
@@ -10917,8 +10917,8 @@
       "scaffold_sha256": "fcadeef4f7f921b2f7357870d5cc5ac7d04801752c57d1bbae23d379da49356b",
       "action": "deferred_adaptation",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "fcadeef4f7f921b2f7357870d5cc5ac7d04801752c57d1bbae23d379da49356b",
-      "final_bytes": 14383,
+      "final_sha256": "4914ed5e74da2e6ac159716a320e2727d43f3f9ca54dd7b22624f979b9b2b61c",
+      "final_bytes": 19492,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/gambiarra-jb-store.ts",
       "module_index": 38,
@@ -11457,8 +11457,8 @@
       "scaffold_sha256": "b68f7f683ea989233f2013542dfa1c07efad652b11f50303af6270a2ad5aa8a8",
       "action": "deferred_adaptation",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "b68f7f683ea989233f2013542dfa1c07efad652b11f50303af6270a2ad5aa8a8",
-      "final_bytes": 17754,
+      "final_sha256": "a048f2c153c8d71098bcde9ac72e711d72276b8600952fb990309bbc839dbded",
+      "final_bytes": 18377,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/larpcode-abliterated.ts",
       "module_index": 38,
@@ -12077,14 +12077,14 @@
       "scaffold_sha256": "d08bbd85ef47e7f9c5155b1d9b818bc74a77487c46b027234e545e4e80d3f1af",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "fb3c9eb5226761074e9f4f293b215e99a345a232d7fe88a6584667f6a9e48e40",
-      "final_bytes": 15304,
+      "final_sha256": "ee158f7e3882c4f7aab3b46ad35611e13a10d000bd8135ddffe62ac0bd91a2ba",
+      "final_bytes": 17070,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/permission.ts",
       "module_index": 396,
       "sourcemap_occurrence_id": "occ_f4e256166cfbd7b4fa054490a0140591c31713cf6f48a21fa9ccc4842d8345a8",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/permission/saved.ts",
@@ -12617,8 +12617,8 @@
       "scaffold_sha256": "57b380c6b9992f030d3de533c370906d561b33cca457706871473e02a1ac45dc",
       "action": "deferred_adaptation",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "57b380c6b9992f030d3de533c370906d561b33cca457706871473e02a1ac45dc",
-      "final_bytes": 12152,
+      "final_sha256": "df075acb19632f6ced0d33b83e03ca94da9dad1d6264ae353b7880685d55374e",
+      "final_bytes": 12215,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/plugin/internal.ts",
       "module_index": 412,
@@ -12677,14 +12677,14 @@
       "scaffold_sha256": "4a47fc064ffa7720532256906064315984f9d61d97e8c53e5dd68d4b8344b13b",
       "action": "identical",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "4a47fc064ffa7720532256906064315984f9d61d97e8c53e5dd68d4b8344b13b",
-      "final_bytes": 50873,
+      "final_sha256": "7f505bef7e36efb6262e5b4d9f33f21a26473b853e9e61f4b10105d714a9d6e1",
+      "final_bytes": 50885,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/plugin/larpcode-jb-enforce.ts",
       "module_index": 412,
       "sourcemap_occurrence_id": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/plugin/larpcode-ua-spoof.ts",
@@ -19932,14 +19932,14 @@
       "scaffold_sha256": "d227f924868382f2adcf4aa9e5e6e6c16a29696ec0db7c04c485afcb275a4f02",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "7423b57b5a39a2151871031910b492bb25cf177654e310a512b49871b0e70819",
-      "final_bytes": 6578,
+      "final_sha256": "d51ae213c28f87bc8c812fece45760f683c4a851f29271000f317cc2a13c3712",
+      "final_bytes": 7188,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/protocol/src/groups/permission.ts",
       "module_index": 167,
       "sourcemap_occurrence_id": "occ_176dcf60c3c5f6fbcf4f3b89ff6a710efc6be25f819c44e244802a5d10492aab",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/protocol/src/groups/persistent-pty.ts",
@@ -22732,8 +22732,8 @@
       "scaffold_sha256": "e161264e75e76c68fd1cc3160f8f3fb8d26768eccc3bf50a36cace0e06723e9a",
       "action": "deferred_adaptation",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "d1f959c21346696926cf82651ae51c60e7af9e4d150d579a721c5be7d9867c79",
-      "final_bytes": 54675,
+      "final_sha256": "951dfac0d3a25eb30cc6a102071e50b68c5cab6903dea8f2770b8fa349ae1476",
+      "final_bytes": 54790,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/server/src/handlers/gambiarra-marketplace.ts",
       "module_index": 412,
@@ -23052,14 +23052,14 @@
       "scaffold_sha256": "13933645b50686d9761e05a782bfe4aab075cd4f24a826ef4a5a2f227bbe5a76",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "045c05a2a6c4281b82daa8dc21b4df7417bbfdd0f411a2934f5d50927d6dc59d",
-      "final_bytes": 5057,
+      "final_sha256": "ad0ba48c483cb77d6d36197bff822f9c4ff887a78224baa2040fe1f539afaa43",
+      "final_bytes": 6022,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/server/src/handlers/permission.ts",
       "module_index": 412,
       "sourcemap_occurrence_id": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/server/src/handlers/persistent-pty.ts",
@@ -30974,8 +30974,8 @@
   "extraction_evidence": "ev_44ea639a96b7788d6464c5b2108f37047041280ff80dc3ab63529215a5de6734",
   "license_policy": "NOASSERTION for recovered material unless a specific preserved notice establishes its license",
   "final_state_counts": {
-    "cathorizon_adaptation": 55,
-    "matches_sealed_reference": 1486
+    "cathorizon_adaptation": 59,
+    "matches_sealed_reference": 1482
   },
   "hashes_synchronized": true
 }

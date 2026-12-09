@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "owner": "coordinator",
+  "version": "0.4.0",
+  "status": "frozen",
+  "files": [
+    {
+      "path": "tools/check_040_jb_live.py",
+      "bytes": 19418,
+      "sha256": "1f2a9c5b052d916cb84a691ee138eac350080535672c6780255ca6d2dce343ee"
+    },
+    {
+      "path": "tools/install_040_verified.py",
+      "bytes": 13527,
+      "sha256": "ac2c4989e0c1939c76dc6372057583b73f852e8b4819f9530a2628d7eddf39c1"
+    },
+    {
+      "path": "source/packages/v5-web/assets/index.html",
+      "bytes": 9863,
+      "sha256": "792d9247fd4303aa9ae6789020254af71c134ecf19f91920cc74323e7e9317c9"
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-jb-library.js",
+      "bytes": 2197,
+      "sha256": "4387812bea4832965955d7f6ed0d648f7275c31c6fe3d0d14671b4da4a279046"
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-jb-library.css",
+      "bytes": 1347,
+      "sha256": "0038b858c7a167642822ca74cb2638f676262be1ccdcd189a831b367bf0aa436"
+    }
+  ],
+  "previous_freeze": "analysis/release-0.4.0-main-freeze.json",
+  "fixes": [
+    "Record installer evidence before any recovery failure",
+    "Windows Job assigned before CLI spawn and descendants verified after root exits",
+    "Guard validation remains effective with Python optimization"
+  ],
+  "inference_executed": false
+}

@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "version": "0.4.0",
+  "upstreamVersion": "5.0.1",
+  "build_revision": "040-integration-candidate-1",
+  "scope": "delivery-only",
+  "captured_source_inputs_verified": 1819,
+  "captured_web_inputs_verified": 2967,
+  "compiled_manifest_sha256": "631daff84d75791d33f928fe9eebbf7dd40e8a580236e772c33002da2e739630",
+  "engine": {
+    "sha256": "94b2d63cf3dc048900ba927224113b1789b299b7fcf1b48ece4e77c91e36aed8",
+    "bytes": 309241344
+  },
+  "dependency_alignment": {
+    "plugin_provider": "3.0.19",
+    "locked_plugin_provider": "3.0.19",
+    "aligned": true,
+    "lock_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+    "lock_modified_by_sync": false,
+    "dependencies_installed_by_sync": false
+  },
+  "delivery_inputs": 98,
+  "required_inputs": 4665,
+  "planned_writes": [
+    "source/packages/v5-recovery/integration.json"
+  ],
+  "captured_inputs_modified": false,
+  "source_or_asset_files_modified": false,
+  "runtime_parity_verified": false,
+  "compiled_input_manifest": "analysis/release-0.4.0-engine-inputs.json",
+  "mode": "apply",
+  "preimage_backup": "analysis/provenance-0.4.0-preimage-20261209-112741-3357fb"
+}

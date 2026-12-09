@@ -8831,8 +8831,12 @@ function ru(e) {
           get children() {
             return m(X.Content, {
               class: `gb-rich-menu min-w-[270px] max-w-[340px]`,
+              style: {
+                "max-height": `min(420px, var(--kb-popper-content-available-height, calc(100dvh - 16px)))`,
+                overflow: `hidden`
+              },
               get children() {
-                return [m(X.Group, {
+                const items = () => [m(X.Group, {
                   get children() {
                     return [m(X.GroupLabel, {
                       class: `px-2.5 py-1 text-[11px] opacity-65`,
@@ -8970,6 +8974,11 @@ function ru(e) {
                     })()];
                   }
                 })];
+                return m(Rt, {
+                  get children() {
+                    return items();
+                  }
+                });
               }
             });
           }

@@ -1,6 +1,6 @@
 {
   "product": "CatHorizon V5",
-  "productVersion": "0.3.0",
+  "productVersion": "0.4.0",
   "upstreamVersion": "5.0.1",
   "baseCommit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
   "artifact": {
@@ -7540,8 +7540,8 @@
       "sourceMapOccurrence": "occ_9b14a3869a72e7c259da1d2bf7c7b6724f0cc06d5d99688fb87a1b76fe00f0a3",
       "recoveredSha256": "c7e9480e459cccbf18bc79d71d23b0b667d39b6eeee4258e4026a01ee9f359c3",
       "integratedSha256": "c7e9480e459cccbf18bc79d71d23b0b667d39b6eeee4258e4026a01ee9f359c3",
-      "finalSha256": "fcadeef4f7f921b2f7357870d5cc5ac7d04801752c57d1bbae23d379da49356b",
-      "bytes": 14383,
+      "finalSha256": "4914ed5e74da2e6ac159716a320e2727d43f3f9ca54dd7b22624f979b9b2b61c",
+      "bytes": 19492,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -7918,8 +7918,8 @@
       "sourceMapOccurrence": "occ_9b14a3869a72e7c259da1d2bf7c7b6724f0cc06d5d99688fb87a1b76fe00f0a3",
       "recoveredSha256": "96e9a21456af9d10dd0ae21f2c14c8c711044bdc28c8964c6627b47642960cec",
       "integratedSha256": "96e9a21456af9d10dd0ae21f2c14c8c711044bdc28c8964c6627b47642960cec",
-      "finalSha256": "b68f7f683ea989233f2013542dfa1c07efad652b11f50303af6270a2ad5aa8a8",
-      "bytes": 17754,
+      "finalSha256": "a048f2c153c8d71098bcde9ac72e711d72276b8600952fb990309bbc839dbded",
+      "bytes": 18377,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -8352,8 +8352,8 @@
       "sourceMapOccurrence": "occ_f4e256166cfbd7b4fa054490a0140591c31713cf6f48a21fa9ccc4842d8345a8",
       "recoveredSha256": "fb3c9eb5226761074e9f4f293b215e99a345a232d7fe88a6584667f6a9e48e40",
       "integratedSha256": "fb3c9eb5226761074e9f4f293b215e99a345a232d7fe88a6584667f6a9e48e40",
-      "finalSha256": "fb3c9eb5226761074e9f4f293b215e99a345a232d7fe88a6584667f6a9e48e40",
-      "bytes": 15304,
+      "finalSha256": "ee158f7e3882c4f7aab3b46ad35611e13a10d000bd8135ddffe62ac0bd91a2ba",
+      "bytes": 17070,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -8590,8 +8590,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "0e059b4b1888b9cc849544572510811c99b8f27fa57deec01aa0d80f89d57ab2",
       "integratedSha256": "0e059b4b1888b9cc849544572510811c99b8f27fa57deec01aa0d80f89d57ab2",
-      "finalSha256": "57b380c6b9992f030d3de533c370906d561b33cca457706871473e02a1ac45dc",
-      "bytes": 12152,
+      "finalSha256": "df075acb19632f6ced0d33b83e03ca94da9dad1d6264ae353b7880685d55374e",
+      "bytes": 12215,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -8632,8 +8632,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "4a47fc064ffa7720532256906064315984f9d61d97e8c53e5dd68d4b8344b13b",
       "integratedSha256": "4a47fc064ffa7720532256906064315984f9d61d97e8c53e5dd68d4b8344b13b",
-      "finalSha256": "4a47fc064ffa7720532256906064315984f9d61d97e8c53e5dd68d4b8344b13b",
-      "bytes": 50873,
+      "finalSha256": "7f505bef7e36efb6262e5b4d9f33f21a26473b853e9e61f4b10105d714a9d6e1",
+      "bytes": 50885,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -13532,8 +13532,8 @@
       "sourceMapOccurrence": "occ_176dcf60c3c5f6fbcf4f3b89ff6a710efc6be25f819c44e244802a5d10492aab",
       "recoveredSha256": "7423b57b5a39a2151871031910b492bb25cf177654e310a512b49871b0e70819",
       "integratedSha256": "7423b57b5a39a2151871031910b492bb25cf177654e310a512b49871b0e70819",
-      "finalSha256": "7423b57b5a39a2151871031910b492bb25cf177654e310a512b49871b0e70819",
-      "bytes": 6578,
+      "finalSha256": "d51ae213c28f87bc8c812fece45760f683c4a851f29271000f317cc2a13c3712",
+      "bytes": 7188,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -15492,8 +15492,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "505e9d8f156506f01855852db6e5493fc14a41c76a0a0d32f2da3239af3f2fbe",
       "integratedSha256": "932783ed9cb9f8e98437b1fcca9aa0227a79f18c27a6f3811ec44628677d80c9",
-      "finalSha256": "d1f959c21346696926cf82651ae51c60e7af9e4d150d579a721c5be7d9867c79",
-      "bytes": 54675,
+      "finalSha256": "951dfac0d3a25eb30cc6a102071e50b68c5cab6903dea8f2770b8fa349ae1476",
+      "bytes": 54790,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -15716,8 +15716,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "045c05a2a6c4281b82daa8dc21b4df7417bbfdd0f411a2934f5d50927d6dc59d",
       "integratedSha256": "045c05a2a6c4281b82daa8dc21b4df7417bbfdd0f411a2934f5d50927d6dc59d",
-      "finalSha256": "045c05a2a6c4281b82daa8dc21b4df7417bbfdd0f411a2934f5d50927d6dc59d",
-      "bytes": 5057,
+      "finalSha256": "ad0ba48c483cb77d6d36197bff822f9c4ff887a78224baa2040fe1f539afaa43",
+      "bytes": 6022,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },

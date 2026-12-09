@@ -1,0 +1,20 @@
+/* Standalone access panel, scoped to its own classes. */
+.cathorizon-access-launcher { position:fixed;right:18px;bottom:70px;z-index:1000;padding:8px 14px;border:1px solid #777;border-radius:9px;background:#202027;color:#fafafa;font:600 13px system-ui;cursor:pointer }
+.cathorizon-access { box-sizing:border-box;width:min(580px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto;padding:24px;border:1px solid #696974;border-radius:16px;background:#18181f;color:#f4f4f6;font:14px/1.5 system-ui;color-scheme:dark }
+.cathorizon-access::backdrop { background:#0009 }
+.cathorizon-access h2 { margin:0;font-size:20px }
+.cathorizon-access p { color:#c8c8d1 }
+.cathorizon-access-head { display:flex;justify-content:space-between;gap:12px;align-items:center }
+.cathorizon-access button,.cathorizon-access select { padding:8px 12px;border:1px solid #737381;border-radius:8px;background:#30303c;color:inherit;font:inherit }
+.cathorizon-access button { cursor:pointer }
+.cathorizon-access button:disabled { opacity:.5;cursor:default }
+.cathorizon-access fieldset { border:0;padding:0;margin:16px 0 }
+.cathorizon-access legend { font-weight:600;margin-bottom:8px }
+.cathorizon-access-choice { display:flex;gap:12px;padding:12px;margin-bottom:7px;border:1px solid #50505d;border-radius:9px;cursor:pointer }
+.cathorizon-access-choice:has(input:checked) { border-color:#a8b9ff;background:#252b42 }
+.cathorizon-access-choice input { margin-top:5px;accent-color:#a8b9ff }
+.cathorizon-access-choice strong,.cathorizon-access-choice small { display:block }
+.cathorizon-access-choice small { color:#c4c4cf;margin-top:3px }
+.cathorizon-access-consent { display:flex;gap:10px;align-items:flex-start }
+.cathorizon-access-save { width:100%;margin-top:8px }
+.cathorizon-access :focus-visible,.cathorizon-access-launcher:focus-visible { outline:2px solid #b7c6ff;outline-offset:3px }

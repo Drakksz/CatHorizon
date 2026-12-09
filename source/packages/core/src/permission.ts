@@ -13,6 +13,8 @@ import { SessionStore } from "./session/store.js"
 import { Wildcard } from "./util/wildcard.js"
 import { PermissionSaved } from "./permission/saved.js"
 import { PluginHooks } from "./plugin/hooks.js"
+import { KV } from "./kv.js"
+import { AccessPolicy } from "./permission/access.js"
 
 const PermissionEffect = Permission.Effect
 export { PermissionEffect as Effect }
@@ -138,6 +140,7 @@ const layer = Layer.effect(
     const sessions = yield* SessionStore.Service
     const saved = yield* PermissionSaved.Service
     const hooks = yield* PluginHooks.Service
+    const kv = yield* KV.Service
     const pending = new Map<ID, Pending>()
     let closed = false
 
@@ -170,7 +173,10 @@ const layer = Layer.effect(
       const session = yield* sessions.get(sessionID)
       if (!session) return yield* new SessionErrors.NotFoundError({ sessionID })
       const agent = yield* agents.resolve(agentID ?? session.agent)
-      return merge(agent?.permissions ?? missingAgentPermissions, session.permissions ?? [])
+      return {
+        rules: merge(agent?.permissions ?? missingAgentPermissions, session.permissions ?? []),
+        access: yield* AccessPolicy.read(kv, session, sessions.get),
+      }
     })
 
     function denied(input: Pick<Request, "action" | "resources">, rules: Permission.Ruleset) {
@@ -182,7 +188,7 @@ const layer = Layer.effect(
     }
 
     const evaluateInput = Effect.fnUntraced(function* (input: AssertInput) {
-      const rules = yield* configured(input.sessionID, input.agent)
+      const { rules, access } = yield* configured(input.sessionID, input.agent)
       if (denied(input, rules)) return { effect: "deny" as const, rules }
       const all = [...rules, ...(yield* savedRules())]
       const effects = input.resources.map((resource) => evaluate(input.action, resource, all).effect)
@@ -196,7 +202,21 @@ const layer = Layer.effect(
         source: input.source,
         effect,
       })
+      const explicitComputerApproval = input.resources.every((resource) => {
+        const rule = all.findLast((rule) => rule.action === "computer" && Wildcard.match(resource, rule.resource))
+        return rule?.effect === "allow"
+      })
+      const constrained = AccessPolicy.constrain(access.effective, input.action, event.effect, explicitComputerApproval)
       const unattended = yield* Unattended
+      if (constrained !== event.effect || access.effective === "ask" || access.effective === "blocked"
+        || access.effective === "partial" && constrained === "ask")
+        return {
+          effect: constrained === "ask" && unattended !== undefined ? "deny" as const : constrained,
+          message: constrained === "ask" && unattended !== undefined
+            ? `Permission ${input.action} needs approval, and nobody is present to give it`
+            : event.message,
+          rules: all,
+        }
       if (event.effect !== "ask" || unattended === undefined)
         return { effect: event.effect, message: event.message, rules: all }
       const settled = [...all, ...unattended]
@@ -308,6 +328,19 @@ const layer = Layer.effect(
         Effect.gen(function* () {
           const existing = pending.get(input.requestID)
           if (!existing) return yield* new NotFoundError({ requestID: input.requestID })
+          if (input.reply !== "reject") {
+            const current = yield* evaluateInput({ ...existing.request, agent: existing.agent }).pipe(
+              Effect.catchTag("Session.NotFoundError", () => Effect.succeed({ effect: "deny" as const })),
+            )
+            if (current.effect === "deny") {
+              yield* bus.publish(Permission.Event.Replied, {
+                sessionID: existing.request.sessionID, requestID: existing.request.id, reply: "reject",
+              })
+              yield* Deferred.fail(existing.deferred, new DeclinedError())
+              pending.delete(input.requestID)
+              return
+            }
+          }
           yield* bus.publish(Permission.Event.Replied, {
             sessionID: existing.request.sessionID,
             requestID: existing.request.id,
@@ -384,5 +417,5 @@ const layer = Layer.effect(
 export const node = makeLocationNode({
   service: Service,
   layer,
-  deps: [Bus.node, Location.node, Agent.node, SessionStore.node, PermissionSaved.node, PluginHooks.node],
+  deps: [Bus.node, Location.node, Agent.node, SessionStore.node, PermissionSaved.node, PluginHooks.node, KV.node],
 })

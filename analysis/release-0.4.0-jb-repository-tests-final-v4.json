@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "target_version": "0.4.0",
+  "recorded_at_utc": "2026-12-09T10:16:01.244062+00:00",
+  "success": true,
+  "scope": "Neutral local fixtures; production importer/store/tool/HTTP and AI request serialization; no socket or engine",
+  "bun": "1.4.4",
+  "runs": [
+    {
+      "test": "source/packages/core/test/cathorizon-jb-repository.test.ts",
+      "exit_code": 0,
+      "counts": {
+        "pass": 22,
+        "fail": 0,
+        "skip": 0
+      },
+      "guard_present": true,
+      "blocked": [],
+      "output_sha256": "0549bc523a5b12ac26a091728727d72088f5d017dacdeef511912ae9ee4068b7",
+      "failure_tail": null
+    }
+  ],
+  "inputs_sha256": {
+    "source/packages/core/src/cathorizon-jb-repository-catalog.ts": "98f3a83d1347830a0e2dc9b41acf3afea57e45d79bd1884407e8485aa665c71f",
+    "source/packages/core/src/cathorizon-jb-repository.ts": "4737c4cb9e61f44b809fdba6484f450db97bc6dd4090f4c5ec0d78d02ce61fa5",
+    "source/packages/core/src/gambiarra-jb-store.ts": "4914ed5e74da2e6ac159716a320e2727d43f3f9ca54dd7b22624f979b9b2b61c",
+    "source/packages/core/src/larpcode-abliterated.ts": "a048f2c153c8d71098bcde9ac72e711d72276b8600952fb990309bbc839dbded",
+    "source/packages/core/src/plugin/larpcode-jb-enforce.ts": "7f505bef7e36efb6262e5b4d9f33f21a26473b853e9e61f4b10105d714a9d6e1",
+    "source/packages/core/src/tool/plugin/autojb.ts": "4c2060640b892f26820389c61a7dc7286a77108688fea5172c8a066ef0a0ddcc",
+    "source/packages/server/src/handlers/cathorizon-jb-repository.ts": "577fa85c6e892fca57c401ed70dfc35287fdcf66097e130d6824dbf4fd6a9ed7",
+    "source/packages/server/src/handlers/gambiarra-marketplace.ts": "951dfac0d3a25eb30cc6a102071e50b68c5cab6903dea8f2770b8fa349ae1476",
+    "tools/test_jb_repository.py": "902ca82e8ceb303d0faf80bd4c53e7d8937c93b3a319a8e7fda67abcbbf6f1bb",
+    "tools/test_current_integration.py": "ef3a135295c28fb3d3feb14448f12c4e247b75f66063fc0b34c0c1abf8241b49",
+    "tools/test_current_integration.preload.ts": "6b8a78a85d2864f59b69d57e0ab23e19172f013e91224e4acac7c74b42893a32",
+    "source/packages/core/test/cathorizon-jb-repository.test.ts": "7e557b79da2daaa2c7d4ab2c41fe9f4c8f2cf9d393b78b564f01b8f3a77c8c6c"
+  },
+  "changed_inputs": [],
+  "profile_isolated": true,
+  "real_credentials_used": false,
+  "remote_inference_executed": false,
+  "limits": [
+    "Module-level fixture metadata replaces the pinned hashes in the test process only.",
+    "Production catalog hashes are audited separately; no upstream prompt bodies are fixtures or bundled.",
+    "Offline preload is JavaScript interception, not an operating-system network sandbox.",
+    "No compiled product, UI rendering, installation, publication or effectiveness claim."
+  ]
+}

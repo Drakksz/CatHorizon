@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "version": "0.4.0",
+  "runtime_package_only": true,
+  "payload": {
+    "archive": "${PROJECT_ROOT}\\dist\\release-0.4.0-candidate-1\\CatHorizon-Payload.zip",
+    "artifact_type": "application-payload",
+    "file_count": 39,
+    "parity_verified": false,
+    "sha256": "12870a1db925ad5a2588866084fb916a404a6f7ad43d4af71372d114ff08f12e",
+    "stage": "${PROJECT_ROOT}\\dist\\release-0.4.0-candidate-1\\package",
+    "status": "created"
+  },
+  "setup": {
+    "path": "${PROJECT_ROOT}\\dist\\release-0.4.0-candidate-1\\CatHorizon-Setup.exe",
+    "size": 352099840,
+    "sha256": "ef983db4ba428f4edeb37ff15c17ef16f0d637943ccb764cc59495cc20900e42",
+    "payload": "${PROJECT_ROOT}\\dist\\release-0.4.0-candidate-1\\CatHorizon-Payload.zip",
+    "executed": false
+  },
+  "source_archive": "pending final delivery seal",
+  "installation_executed": false
+}

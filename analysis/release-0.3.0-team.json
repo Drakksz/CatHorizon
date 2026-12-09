@@ -12,6 +12,8 @@
     "reference_preservation_report": "analysis/release-0.3.0-reference-preservation.json",
     "candidate_integrity_report": "dist/release-0.3.0/integrity-verification.json",
     "installer_ui_report": "analysis/release-0.3.0-installer-ui-candidate-2/report.json",
+    "authorized_installation_report": "analysis/release-0.3.0-installation-authorized/result.json",
+    "installed_application_smoke_report": "analysis/release-0.3.0-installed-smoke/result.json",
     "validation_report": "analysis/version-0.3.0-validation.md"
   },
   "helpers": [
@@ -64,13 +66,13 @@
     {
       "session": "ses_da7d7d6daffeHAN8OycagSKcR1",
       "role": "Product version, documentation, complete source provenance and archive verification",
-      "status": "candidate_documentation_completed_frozen_for_coordinator_packaging",
+      "status": "authorized_installation_and_installed_smoke_documentation_completed_frozen",
       "timesheet": {"session_started_at_utc": "2026-12-09T00:16:00.034028Z", "resumption_requested_at_utc": "2026-12-09T04:33:31.266582Z", "completion_time_recorded": false},
       "report": "analysis/version-0.3.0-provenance-preparation.md",
       "current_documents": ["AGENTS.md", "README.md", "USO.md", "ENTREGA.md", "analysis/release-0.3.0-team.json"],
       "validation_report": "analysis/version-0.3.0-validation.md",
       "validation_report_owner": "coordinator",
-      "verification": "Final round changes documentation only; preserves compiled sources, tools, provenance inventories, engine inputs, release artifacts, SHA256SUMS, screenshots and user/Desktop state. No build, sync, installation, publication, commit or push. Reports the verified prior Source ZIP distinctly from the pending repackaging"
+      "verification": "This helper updates only the four root documents and team report with the coordinator's explicitly authorized installation/reinstallation and installed-app 8/8 smoke evidence. Preserves historical reports, compiled sources, tools, provenance inventories, engine inputs, release artifacts, SHA256SUMS, screenshots, validation.md and user/Desktop state. No build, sync, installation, publication, commit or push by this helper. Prerelease status remains conservative; source push is distinct from the release, which has not been created"
     }
   ],
   "timesheet_basis": "Actual session-start and resumption-request timestamps read from ai-memory lifecycle observations; completion clock times and continuous work durations were not recorded and are not inferred. The coordinator reported final deliveries for helpers 1-4; helper 5 records its documentation freeze here.",
@@ -85,16 +87,20 @@
     "prior_candidate_source_zip_sha256": "119621e697d35509655981e0f3846494458da7f7c1cd5b14479ae9398003cbd9",
      "source_repackaging_status": "final_docs_and_harness_frozen_outcome_in_external_final_delivery_report",
     "installer_ui_candidate_2": {"passed": 13, "failed": 0, "installation_executed": false, "product_modified": false, "executed_by": "coordinator"},
-    "currently_installed_version_reported": "0.2.0",
-    "installation_030": "pending_not_executed_to_preserve_hkcu_path_shortcuts_and_profile",
-    "reinstallation_030": "pending",
+    "currently_installed_version_reported": "0.3.0",
+    "installation_030": "passed_real_authorized_installation_100_percent",
+    "reinstallation_030": "passed_real_authorized_reinstallation_100_percent",
+    "authorized_installation": {"report": "analysis/release-0.3.0-installation-authorized/result.json", "success": true, "runs": 2, "verified_files_per_run": 39, "autojb_bytes_preserved": true, "hkcu_path_shortcuts_verified": true, "protected_files_unchanged_reported": 7, "db_wal_unchanged_reported": true, "temporary_network_preferences_restored_by_wrapper_reported": true, "executed_by": "coordinator", "supersedes": "previous_decision_to_keep_020_installed_without_running_real_installation"},
+    "installed_application_smoke": {"report": "analysis/release-0.3.0-installed-smoke/result.json", "status": "passed", "checks_passed": 8, "version": "0.3.0", "native_bridge": true, "engine_in_own_job": true, "autojb_saved_preference_and_bytes_preserved": true, "promotional_buttons_absent": true, "model_request": false, "standard_launcher_reopen": "owned_by_coordinator_not_proven_by_this_smoke"},
+    "distribution_status": "prerelease_by_conservative_decision_after_successful_installation",
     "desktop_delivery_030": "pending",
     "latest_github_release_reported_by_coordinator": "v0.2.0",
     "github_release_030_readable_reported": false,
+    "source_push_commit_reported_by_coordinator": "c9802ec5104f61d366aa802e799d4b96ee208362",
     "remote_inference_executed": false,
     "runtime_parity_verified": false
   },
    "results_finalized": true,
   "builds_serialized": true,
-   "publication_status": "prerelease_distribution_result_recorded_separately_in_publication_verification_json"
+   "publication_status": "sources_pushed_release_not_created"
 }

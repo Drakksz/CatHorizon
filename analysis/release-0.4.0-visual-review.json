@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "owner": "auxiliar 2",
+  "release": "0.4.0",
+  "status": "reviewed_with_minor_findings",
+  "scope": "Revisão visual das capturas existentes, leitura dos relatórios e conferência de hashes. Nenhum teste ou produto foi executado nesta revisão.",
+  "engine": {
+    "build": "20261209-074252-8af68c",
+    "sha256": "94b2d63cf3dc048900ba927224113b1789b299b7fcf1b48ece4e77c91e36aed8",
+    "local_hash_matches_both_reports": true,
+    "observed_version_in_reports": "0.4.0"
+  },
+  "evidence": [
+    {
+      "path": "analysis/release-0.4.0-studio-compiled.json",
+      "sha256": "7b1a2080c64bfba390e3dd3e35d134132c5d8e77bd8b2b98bed0e8281c3d0a74",
+      "reported_passed": 35,
+      "reported_failed": 0,
+      "screenshots_reviewed": 15,
+      "viewport": { "width": 1440, "height": 900 },
+      "reported_page_errors": 0,
+      "reported_console_errors": 0
+    },
+    {
+      "path": "analysis/release-0.4.0-library-ui/result.json",
+      "sha256": "1dba2cfea1f53fc08412f2216134458d791ba2dffe8a105a80ea31e3f091e11a",
+      "reported_passed": 35,
+      "reported_failed": 0,
+      "screenshots_reviewed": 3,
+      "viewport": { "width": 1440, "height": 1000 },
+      "reported_page_errors": 0,
+      "reported_console_errors": 4,
+      "console_context": "Recursos HTTP 403 bloqueados pelo harness e recusa HTTP 400 deliberada de seleção de perfil não instalado. Não se declara console sem erros.",
+      "screenshot_hashes_match_report": true
+    }
+  ],
+  "visual_observations": [
+    "Gato, cachorro e dupla aparecem acima do composer nas capturas correspondentes, sem recorte visível dos pets.",
+    "Pets no topo, Perfis JB e Acesso no canto inferior direito estão separados nos dois viewports observados.",
+    "O primeiro card de Aparência oferece Gato, Cachorro, Gato + cachorro, Desativar pets e os sete controles existentes.",
+    "A biblioteca mostra 68 perfis, commit fixado, tamanho, SHA-256, consentimento de download e opção explícita de ativação. A captura inferior mostra os controles de seleção após rolagem.",
+    "A captura 03 da biblioteca mostra o rascunho de QA no composer após fechar o painel. Os checks funcionais de preservação e ausência de navegação pertencem ao relatório existente.",
+    "A captura 13 mostra o composer sem pet. A persistência OFF após reload é sustentada pelo relatório Studio, não pelo PNG isolado.",
+    "Alguns quadros capturam caracteres transitórios no título animado da Home; não permitem concluir defeito persistente de texto."
+  ],
+  "clear_visual_findings": 2,
+  "finding_counts": { "blocker": 0, "major": 0, "minor": 2 },
+  "findings": [
+    {
+      "id": "VIS040-01",
+      "severity": "minor",
+      "description": "O breadcrumb/caminho do workspace abaixo do composer tem pouco contraste sobre o fundo decorativo; a identificação fica difícil de ler.",
+      "evidence": [
+        "analysis/release-0.4.0-studio-compiled/09-current-dog.png",
+        "analysis/release-0.4.0-studio-compiled/12-current-duo.png"
+      ]
+    },
+    {
+      "id": "VIS040-02",
+      "severity": "minor",
+      "description": "O modal da biblioteca fica encostado ao canto superior esquerdo no viewport 1440x1000, deixando o espaço livre concentrado à direita e abaixo. Fechar biblioteca continua visível; os controles inferiores aparecem no segundo quadro após rolagem.",
+      "evidence": [
+        "analysis/release-0.4.0-library-ui/01-library-pinned-metadata.png",
+        "analysis/release-0.4.0-library-ui/02-library-offline-consent-and-selection.png"
+      ]
+    }
+  ],
+  "delivery_png": {
+    "path": "analysis/release-0.4.0-studio-compiled/09-current-dog.png",
+    "sha256": "9d8cb6e5c9072f7197aa3ec4d7154e7f2462cb409a6cf9dfd4bcf5e39ac9fa54",
+    "bytes": 851601,
+    "reason": "Cachorro nítido, marca CatHorizon e novos botões visíveis, composer vazio e título Create. legível.",
+    "suggested_delivery_name": "CatHorizon-0.4.0.png",
+    "copy_performed": false,
+    "caveat": "O caminho temporário de QA permanece visível no breadcrumb. A captura comprova frontend compilado, não instalação ou inferência."
+  },
+  "duo_evidence_png": {
+    "path": "analysis/release-0.4.0-studio-compiled/12-current-duo.png",
+    "sha256": "87263e199f84c9d0f54446c35c38bd17bde160899e3cc9fead07721eeed00025",
+    "bytes": 855976,
+    "reason": "Melhor prova da dupla gato/cachorro junto à marca e ao composer.",
+    "caveat": "Contém o rascunho QA pet motion fixture; não é uma conversa com modelo."
+  },
+  "readonly_source_comparison": {
+    "compiled_manifest": "source/.cathorizon-build/20261209-074252-8af68c/cli/cli-windows-x64/cathorizon-source-inputs.json",
+    "manifest_sha256": "631daff84d75791d33f928fe9eebbf7dd40e8a580236e772c33002da2e739630",
+    "all_six_selected_inputs_match": true,
+    "selected_inputs": [
+      "packages/v5-web/assets/index.html",
+      "packages/v5-web/assets/_assets/cathorizon-studio.js",
+      "packages/v5-web/assets/_assets/cathorizon-studio.css",
+      "packages/v5-web/assets/_assets/image-studio-C7X_PFT9.js",
+      "packages/v5-web/assets/_assets/cathorizon-jb-library.js",
+      "packages/v5-web/assets/_assets/cathorizon-jb-library.css"
+    ],
+    "library_reopen_refresh_present": true,
+    "refresh_location": "source/packages/v5-web/assets/_assets/cathorizon-jb-library.js:39",
+    "refresh_scope": "O código compilado redefine somente iframe.src ao abrir. Esta revisão não repetiu o percurso funcional."
+  },
+  "limits": [
+    "18 PNGs existentes: Studio 1440x900 e biblioteca 1440x1000. Outros tamanhos, escala de exibição e telas não foram avaliados.",
+    "Os nomes de provedores/modelos na interface e a prévia #raw não demonstram inferência, latência, eficácia de JB ou uso real de credenciais.",
+    "A prévia consentida da biblioteca foi interceptada antes do motor. Não houve download de prompt, instalação ou ativação positiva nesse teste.",
+    "A ativação explícita da dupla no perfil instalado está planejada pela coordenação a pedido do usuário; não foi executada nem confirmada nesta revisão. Defaults OFF e escolhas salvas não foram alterados.",
+    "A prova é do frontend servido pelo motor exato identificado, em perfis isolados. Não certifica instalação, widget de desktop, publicação ou paridade integral do produto.",
+    "Produto, harnesses, perfis e capturas permaneceram intactos. Este JSON é o único arquivo criado pelo auxiliar 2 nesta revisão."
+  ]
+}

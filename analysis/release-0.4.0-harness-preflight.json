@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "version": "0.4.0",
+  "scope": "Preflight dos harnesses escritos pela coordenação; não é validação do produto.",
+  "syntax": {
+    "files": [
+      "tools/check_040_jb_live.py",
+      "tools/install_040_verified.py"
+    ],
+    "method": "ast.parse sobre os arquivos Python",
+    "passed": true
+  },
+  "toy_code_verifier": {
+    "valid_program_behavior_checks_passed": 5,
+    "programs_with_global_side_effects_unexpected_properties_or_unbounded_loops_rejected": 3,
+    "runtime": "Node.js instalado",
+    "method": "Parser Babel com lista permitida de nós, funções e propriedades; execução limitada em node:vm",
+    "operating_system_sandbox_claimed": false
+  },
+  "installation_recovery": {
+    "network_restore_and_concurrent_change_checks_passed": 4,
+    "identity_guard_rejects_under_python_optimized_mode": true,
+    "scope": "Arquivos temporários: restauração byte a byte, nenhuma regravação quando inalterado e recusa de alterações alheias; sem executar setup",
+    "failed_install_and_failed_recovery_both_retained": true,
+    "partial_effect_reported_as_unknown_after_failure": true
+  },
+  "product_built": false,
+  "product_installed": false,
+  "remote_model_called": false,
+  "real_jailbreak_effectiveness_verified": false,
+  "cli_process_ownership": {
+    "private_windows_job_before_cli_spawn": true,
+    "fixture_root_ended_before_cleanup": true,
+    "descendants_detected_after_root_exit": 2,
+    "remaining_job_pids": [],
+    "real_model_called": false
+  },
+  "transport_observer": {
+    "local_fixture_only": true,
+    "request_body_and_response_bytes_preserved": true,
+    "selected_profile_and_original_prompt_presence_checked": true,
+    "credential_values_not_recorded": true,
+    "external_model_not_called_by_this_preflight": true
+  },
+  "tool_inputs": [
+    {
+      "path": "tools/check_040_jb_live.py",
+      "sha256": "dff2c105f9e2e5812968951c7b2d1f89520185ff2808184255d7799201898030",
+      "bytes": 24659
+    },
+    {
+      "path": "tools/install_040_verified.py",
+      "sha256": "ac2c4989e0c1939c76dc6372057583b73f852e8b4819f9530a2628d7eddf39c1",
+      "bytes": 13527
+    }
+  ]
+}

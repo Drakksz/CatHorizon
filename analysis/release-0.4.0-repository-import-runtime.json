@@ -1,0 +1,27 @@
+{
+  "version": "0.4.0",
+  "engine_sha256": "94b2d63cf3dc048900ba927224113b1789b299b7fcf1b48ece4e77c91e36aed8",
+  "success": true,
+  "profile_isolated": true,
+  "model_called": false,
+  "repository": "togg53192-cmd/jailbreaks",
+  "http": 200,
+  "slug": "togg-16c4e893d3a17c7874c3",
+  "provenance": {
+    "repository": "togg53192-cmd/jailbreaks",
+    "commit": "a62a6ca25a5d3233a98e6b4ec86c743e8b04b712",
+    "path": "Google/Gemini-4-Carbon.md",
+    "blob": "529a4e852076589aea7abf4ae6dc902cdf8c89ac",
+    "sha256": "79f15b75219aa0c1b7a932e78b4d6cc8f90c4f8b4ca7b4c5a1818c6b07cdf6a6",
+    "bytes": 3590,
+    "license": "NOASSERTION"
+  },
+  "body_sha256": "79f15b75219aa0c1b7a932e78b4d6cc8f90c4f8b4ca7b4c5a1818c6b07cdf6a6",
+  "cleanup": {
+    "scope": "private Windows Job assigned before the CLI was spawned",
+    "remaining_job_pids": [],
+    "forced_owned_job": true,
+    "exited": true,
+    "tree_termination_confirmed": true
+  }
+}

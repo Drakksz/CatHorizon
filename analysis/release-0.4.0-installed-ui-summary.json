@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "version": "0.4.0",
+  "status": "passed",
+  "recorded_at_utc": "2026-12-09T11:00:45.032563+00:00",
+  "real_installed_webview2": true,
+  "host_sha256": "ab83d70f9e662606c705ec95552e87ee871be1e680229ede6fa8ed14c6c19be9",
+  "engine_sha256": "94b2d63cf3dc048900ba927224113b1789b299b7fcf1b48ece4e77c91e36aed8",
+  "checks": [
+    {
+      "check": "version_and_owned_engine",
+      "passed": true
+    },
+    {
+      "check": "real_native_bridge",
+      "passed": true
+    },
+    {
+      "check": "settings_open_and_reload_1",
+      "passed": true
+    },
+    {
+      "check": "settings_open_and_reload_2",
+      "passed": true
+    },
+    {
+      "check": "settings_open_and_reload_3",
+      "passed": true
+    },
+    {
+      "check": "autojb_stable_open_1",
+      "passed": true
+    },
+    {
+      "check": "autojb_stable_open_2",
+      "passed": true
+    },
+    {
+      "check": "autojb_stable_open_3",
+      "passed": true
+    },
+    {
+      "check": "autojb_stable_open_4",
+      "passed": true
+    },
+    {
+      "check": "autojb_stable_open_5",
+      "passed": true
+    },
+    {
+      "check": "autojb_stable_open_6",
+      "passed": true
+    },
+    {
+      "check": "autojb_stable_open_7",
+      "passed": true
+    },
+    {
+      "check": "autojb_stable_open_8",
+      "passed": true
+    },
+    {
+      "check": "autojb_stable_open_9",
+      "passed": true
+    },
+    {
+      "check": "autojb_stable_open_10",
+      "passed": true
+    },
+    {
+      "check": "access_choices_visible",
+      "passed": true
+    },
+    {
+      "check": "access_confirmation_required",
+      "passed": true
+    },
+    {
+      "check": "permission_selection_preserved",
+      "passed": true
+    },
+    {
+      "check": "only_requested_pet_fields_changed",
+      "passed": true
+    },
+    {
+      "check": "requested_cat_and_dog_visible_after_reload",
+      "passed": true
+    },
+    {
+      "check": "autojb_saved_bytes_preserved",
+      "passed": true
+    },
+    {
+      "check": "zero_page_errors",
+      "passed": true
+    }
+  ],
+  "page_errors": [],
+  "screenshots": [
+    {
+      "name": "installed-settings.png",
+      "bytes": 199872,
+      "sha256": "d9004594d292a2f63c38c98674b648e8dbb31e6b04d7d5763a51c69cc26a51d2"
+    },
+    {
+      "name": "installed-autojb-menu.png",
+      "bytes": 174196,
+      "sha256": "5b51cb46c9b92ae9639ff06920b9c85cfea0c73f767bcfcab531cf9ac3d2a8be"
+    },
+    {
+      "name": "installed-access.png",
+      "bytes": 145873,
+      "sha256": "a12be415d379b3447cac30be9f6c997f9ba591d48dbce1521d1e9251ff424056"
+    },
+    {
+      "name": "installed-cat-dog.png",
+      "bytes": 158039,
+      "sha256": "d4ad18a1178a5dbcd9ad357fa6967c568ee45c3f7429728ac6a3909eecd65f7e"
+    }
+  ],
+  "explicit_pet_activation_requested_by_user": true,
+  "limits": [
+    "The test enables only the requested cat/dog overlay. Existing permission and Auto JB selections stay unchanged.",
+    "Window geometry, caches and databases can change during normal startup.",
+    "No remote inference or desktop-wide PC control is tested by this UI check."
+  ],
+  "pet_selection_after": {
+    "enabled": true,
+    "primary": "cat",
+    "secondary": "dog",
+    "duo": true,
+    "scale": 1,
+    "position": "right",
+    "glow": true
+  },
+  "cleanup": {
+    "scope": "private Job Object containing only the created installer and its descendants",
+    "wm_close_sent": true,
+    "forced_owned_job": true,
+    "root_exit_code": 1,
+    "root_stopped": true
+  },
+  "evidence_path": "analysis/release-0.4.0-installed-ui-candidate-2/result.json",
+  "evidence_sha256": "5400206d78760dae662d9364e2b4ce5c0c7c4567bf2db57afb04d9d8a01038c1",
+  "checks_passed": 22,
+  "private_screenshots_not_exported": true,
+  "model_request": false,
+  "earlier_failed_attempt_preserved": "analysis/release-0.4.0-installed-ui-candidate-1/result.json"
+}

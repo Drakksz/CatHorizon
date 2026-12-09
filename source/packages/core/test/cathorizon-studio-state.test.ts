@@ -152,6 +152,23 @@ describe("CatHorizonStudioState", () => {
     expect(CatHorizonStudioState.getState().mascot).toEqual({ ...mascot, primary: "cat", secondary: "dog" })
   })
 
+  test("loads a 0.2 profile without overwriting saved OFF and enables pets only through an explicit patch", () => {
+    const mascot = { enabled: false, primary: "cat", secondary: "", duo: false, scale: 1, position: "right", glow: true }
+    const legacy = JSON.stringify({ theme: "nebula", mascot, media: { enabled: false, source: "soundcloud" } })
+    fs.mkdirSync(path.dirname(CatHorizonStudioState.stateFilePath()), { recursive: true })
+    fs.writeFileSync(CatHorizonStudioState.stateFilePath(), legacy)
+
+    expect(CatHorizonStudioState.getState().mascot).toEqual(mascot)
+    expect(fs.readFileSync(CatHorizonStudioState.stateFilePath(), "utf8")).toBe(legacy)
+    CatHorizonStudioState.updateState({ hud: { enabled: true } })
+    expect(CatHorizonStudioState.getState().mascot).toEqual(mascot)
+    const before = CatHorizonStudioState.getState()
+    const enabled = CatHorizonStudioState.updateState({ mascot: { enabled: true } })
+    expect(enabled).toEqual({ ...before, mascot: { ...mascot, enabled: true } })
+    CatHorizonStudioState.updateState({ mascot: { enabled: false } })
+    expect(CatHorizonStudioState.getState().mascot).toEqual(mascot)
+  })
+
   test("resetState restores defaults and clears wallpaper files", () => {
     CatHorizonStudioState.saveWallpaperBuffer(VALID_PNG, "bg.png")
     CatHorizonStudioState.updateState({ theme: "aurora", prism: { enabled: true }, mascot: { enabled: true } })

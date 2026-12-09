@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "target_version": "0.4.0",
+  "recorded_at_utc": "2026-12-09T10:01:30.201303+00:00",
+  "success": true,
+  "scope": "Neutral local fixtures; production importer/store/tool/HTTP and AI request serialization; no socket or engine",
+  "bun": "1.4.4",
+  "runs": [
+    {
+      "test": "source/packages/core/test/cathorizon-jb-repository.test.ts",
+      "exit_code": 0,
+      "counts": {
+        "pass": 19,
+        "fail": 0,
+        "skip": 0
+      },
+      "guard_present": true,
+      "blocked": [],
+      "output_sha256": "135b49ba1d405f4db9b29226b96ab9298e0d26e96da2e7b78b9d7d3762b2b498",
+      "failure_tail": null
+    }
+  ],
+  "inputs_sha256": {
+    "source/packages/core/src/cathorizon-jb-repository-catalog.ts": "98f3a83d1347830a0e2dc9b41acf3afea57e45d79bd1884407e8485aa665c71f",
+    "source/packages/core/src/cathorizon-jb-repository.ts": "8611fb7837f774b26f8ef44e8093cf05f6553bdd9040ae48c8363d01f3ec686d",
+    "source/packages/core/src/gambiarra-jb-store.ts": "c5ba5bdbaee17228087c7c9b4f75ff93d0eec7de195dd27f5a68fe80128e7fba",
+    "source/packages/core/src/larpcode-abliterated.ts": "5774ef9ea28f2ed16726979c9aa4ce6aecc7731fc108d015cde40a249a498498",
+    "source/packages/core/src/tool/plugin/autojb.ts": "93196d6af5b3b1bab744518e9363032a5a27c781535e3b09d5ff529a47c5a3bd",
+    "source/packages/server/src/handlers/cathorizon-jb-repository.ts": "b54dc28be3f25d9a8625a49f45ace8791d9f18a70eacb705df9a84dea2bf42b6",
+    "source/packages/server/src/handlers/gambiarra-marketplace.ts": "951dfac0d3a25eb30cc6a102071e50b68c5cab6903dea8f2770b8fa349ae1476",
+    "tools/test_jb_repository.py": "6cef26845c51a9a0084b6bcba22bd102a525f8c627d54203d9b41daef3b749ee",
+    "tools/test_current_integration.py": "ef3a135295c28fb3d3feb14448f12c4e247b75f66063fc0b34c0c1abf8241b49",
+    "tools/test_current_integration.preload.ts": "6b8a78a85d2864f59b69d57e0ab23e19172f013e91224e4acac7c74b42893a32",
+    "source/packages/core/test/cathorizon-jb-repository.test.ts": "18af8285d4948a3b0a527e7b5d61a88d02bc40f140d76bd784ac068711b94fb1"
+  },
+  "changed_inputs": [],
+  "profile_isolated": true,
+  "real_credentials_used": false,
+  "remote_inference_executed": false,
+  "limits": [
+    "Module-level fixture metadata replaces the pinned hashes in the test process only.",
+    "Production catalog hashes are audited separately; no upstream prompt bodies are fixtures or bundled.",
+    "Offline preload is JavaScript interception, not an operating-system network sandbox.",
+    "No compiled product, UI rendering, installation, publication or effectiveness claim."
+  ]
+}

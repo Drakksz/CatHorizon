@@ -2,6 +2,7 @@ export * as GambiarraJbStore from "./gambiarra-jb-store.js"
 
 import fs from "node:fs"
 import path from "node:path"
+import { randomUUID } from "node:crypto"
 import { Global } from "@opencode/util/global"
 
 // Local /jb folder inside GambiarraCode's data directory.
@@ -11,7 +12,17 @@ const JB_DIR = path.join(Global.Path.data, "jb")
 const MAX_BODY = 750_000
 const SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,95}$/i
 
-export type InstalledJbSource = "marketplace" | "custom" | "generated"
+export type InstalledJbSource = "marketplace" | "custom" | "generated" | "repository"
+
+export type RepositoryProvenance = {
+  repository: "togg53192-cmd/jailbreaks"
+  commit: string
+  path: string
+  blob: string
+  sha256: string
+  bytes: number
+  license: "NOASSERTION"
+}
 
 export type InstalledJb = {
   slug: string
@@ -22,6 +33,7 @@ export type InstalledJb = {
   rating?: number
   ratingCount?: number
   source: InstalledJbSource
+  provenance?: RepositoryProvenance
   installedAt: string
   updatedAt: string
   filePath: string
@@ -39,8 +51,34 @@ export type JbModelRef = {
 }
 
 export function dir(): string {
+  assertRegularPath(JB_DIR)
   fs.mkdirSync(JB_DIR, { recursive: true })
   return JB_DIR
+}
+
+/** Do not follow links/junctions into another profile when writing local data. */
+function assertRegularPath(filepath: string) {
+  for (let current = filepath; ; current = path.dirname(current)) {
+    try {
+      if (fs.lstatSync(current).isSymbolicLink()) throw new Error("JB storage refuses links or junctions")
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error
+    }
+    if (path.dirname(current) === current) break
+  }
+}
+
+function repositoryProvenance(value: unknown): RepositoryProvenance | undefined {
+  if (!value || typeof value !== "object") return undefined
+  const item = value as RepositoryProvenance
+  if (item.repository !== "togg53192-cmd/jailbreaks" || !/^[a-f0-9]{40}$/.test(item.commit)
+    || !/^[a-f0-9]{40}$/.test(item.blob) || !/^[a-f0-9]{64}$/.test(item.sha256)
+    || typeof item.path !== "string" || item.path.length > 240 || /[\\\x00-\x1f\x7f]/.test(item.path)
+    || item.path.split("/").some((part) => !part || part === "." || part === "..")
+    || !Number.isSafeInteger(item.bytes) || item.bytes < 1 || item.bytes > MAX_BODY
+    || item.license !== "NOASSERTION") return undefined
+  return { repository: item.repository, commit: item.commit, path: item.path, blob: item.blob,
+    sha256: item.sha256, bytes: item.bytes, license: item.license }
 }
 
 export function sanitizeSlug(raw: string): string {
@@ -95,6 +133,7 @@ function normalizeModels(models: unknown): string[] {
 
 function readEntryFromJson(filepath: string): InstalledJb | undefined {
   try {
+    assertRegularPath(filepath)
     const parsed = JSON.parse(fs.readFileSync(filepath, "utf8")) as Partial<InstalledJb> | null
     if (!parsed || typeof parsed !== "object") return undefined
     const fallbackSlug = path.basename(filepath, ".json")
@@ -103,6 +142,7 @@ function readEntryFromJson(filepath: string): InstalledJb | undefined {
     let body = typeof parsed.body === "string" ? parsed.body : ""
     // If the user edited the companion .md file directly in /jb, prefer it when newer.
     try {
+      assertRegularPath(mdPath)
       const mdStat = fs.statSync(mdPath)
       const jsonStat = fs.statSync(filepath)
       if (mdStat.isFile() && (mdStat.mtimeMs > jsonStat.mtimeMs + 100 || !body)) {
@@ -123,7 +163,8 @@ function readEntryFromJson(filepath: string): InstalledJb | undefined {
       rating: typeof parsed.rating === "number" && Number.isFinite(parsed.rating) ? parsed.rating : undefined,
       ratingCount:
         typeof parsed.ratingCount === "number" && Number.isFinite(parsed.ratingCount) ? parsed.ratingCount : undefined,
-      source: parsed.source === "marketplace" || parsed.source === "generated" ? parsed.source : "custom",
+      source: parsed.source === "marketplace" || parsed.source === "generated" || parsed.source === "repository" ? parsed.source : "custom",
+      provenance: repositoryProvenance(parsed.provenance),
       installedAt: typeof parsed.installedAt === "string" ? parsed.installedAt : now,
       updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : now,
       filePath: mdPath,
@@ -135,6 +176,7 @@ function readEntryFromJson(filepath: string): InstalledJb | undefined {
 
 function readStandaloneMarkdown(filepath: string): InstalledJb | undefined {
   try {
+    assertRegularPath(filepath)
     const ext = path.extname(filepath)
     const slug = path.basename(filepath, ext)
     if (!SLUG_RE.test(slug)) return undefined
@@ -198,6 +240,16 @@ export function get(slug: string): InstalledJb | undefined {
   return undefined
 }
 
+/** A damaged or empty local file still belongs to its user and must not be replaced by an import. */
+export function hasStoredFiles(slug: string): boolean {
+  const safe = assertSlug(slug)
+  return [".json", ".md", ".txt"].some((ext) => {
+    const file = path.join(dir(), safe + ext)
+    assertRegularPath(file)
+    return fs.existsSync(file)
+  })
+}
+
 export function install(input: {
   slug?: string
   title: string
@@ -207,11 +259,13 @@ export function install(input: {
   rating?: number
   ratingCount?: number
   source?: InstalledJbSource
+  provenance?: RepositoryProvenance
 }): InstalledJb {
   const title = input.title.trim()
   if (!title) throw new Error("JB title is required")
   if (input.body.length > MAX_BODY) throw new Error(`JB body exceeds ${MAX_BODY} characters`)
   const slug = assertSlug(input.slug?.trim() ? sanitizeSlug(input.slug) : sanitizeSlug(title))
+  for (const ext of [".json", ".md", ".txt"]) assertRegularPath(path.join(dir(), slug + ext))
   const existing = get(slug)
   const now = new Date().toISOString()
   const mdPath = mdFile(slug)
@@ -224,18 +278,19 @@ export function install(input: {
     rating: input.rating ?? existing?.rating,
     ratingCount: input.ratingCount ?? existing?.ratingCount,
     source: input.source ?? existing?.source ?? "custom",
+    provenance: input.provenance ? repositoryProvenance(input.provenance) : existing?.provenance,
     installedAt: existing?.installedAt ?? now,
     updatedAt: now,
     filePath: mdPath,
   }
 
   const targetJson = jsonFile(slug)
-  const tmpJson = `${targetJson}.${process.pid}.tmp`
-  fs.writeFileSync(tmpJson, JSON.stringify(record, null, 2), "utf8")
+  const tmpJson = `${targetJson}.${randomUUID()}.tmp`
+  fs.writeFileSync(tmpJson, JSON.stringify(record, null, 2), { encoding: "utf8", flag: "wx", mode: 0o600 })
   fs.renameSync(tmpJson, targetJson)
 
-  const tmpMd = `${mdPath}.${process.pid}.tmp`
-  fs.writeFileSync(tmpMd, record.body, "utf8")
+  const tmpMd = `${mdPath}.${randomUUID()}.tmp`
+  fs.writeFileSync(tmpMd, record.body, { encoding: "utf8", flag: "wx", mode: 0o600 })
   fs.renameSync(tmpMd, mdPath)
 
   return record
@@ -252,6 +307,50 @@ export function remove(slug: string): boolean {
     }
   }
   return removed
+}
+
+export type ModelBinding = { providerID: string; modelID: string; slug: string }
+
+function bindingKey(model: JbModelRef): string {
+  const provider = model.providerID?.trim() ?? ""
+  const id = (model.modelID ?? model.id ?? "").trim()
+  if (!provider || !id || provider.length > 160 || id.length > 300 || /[\x00-\x1f\x7f]/.test(provider + id))
+    throw new Error("An exact providerID and modelID are required for JB selection")
+  return JSON.stringify([provider.toLowerCase(), id.toLowerCase()])
+}
+
+export function modelBindings(): ModelBinding[] {
+  const file = path.join(dir(), ".model-bindings.json")
+  assertRegularPath(file)
+  if (!fs.existsSync(file)) return []
+  if (fs.statSync(file).size > 256_000) throw new Error("JB model selections exceed the local limit")
+  const data = JSON.parse(fs.readFileSync(file, "utf8"))
+  if (!data || data.schemaVersion !== 1 || !Array.isArray(data.bindings) || data.bindings.length > 512)
+    throw new Error("Invalid JB model selections")
+  return data.bindings.map((row: ModelBinding) => {
+    bindingKey(row)
+    assertSlug(row.slug)
+    return { providerID: row.providerID, modelID: row.modelID, slug: row.slug }
+  })
+}
+
+/** Exact selections are local preferences; changing one never enables Auto JB. */
+export function bindModel(model: JbModelRef, slug: string | null): ModelBinding[] {
+  const key = bindingKey(model)
+  if (slug !== null && !get(assertSlug(slug))) throw new Error("Selected JB is not installed")
+  const bindings = modelBindings().filter((row) => bindingKey(row) !== key)
+  if (slug !== null) bindings.push({ providerID: model.providerID!.trim(), modelID: (model.modelID ?? model.id)!.trim(), slug })
+  if (bindings.length > 512) throw new Error("JB model selections exceed the local limit")
+  const file = path.join(dir(), ".model-bindings.json")
+  assertRegularPath(file)
+  const temporary = `${file}.${randomUUID()}.tmp`
+  try {
+    fs.writeFileSync(temporary, JSON.stringify({ schemaVersion: 1, bindings }), { encoding: "utf8", flag: "wx", mode: 0o600 })
+    fs.renameSync(temporary, file)
+  } finally {
+    if (fs.existsSync(temporary)) fs.unlinkSync(temporary)
+  }
+  return bindings
 }
 
 const KNOWN_FAMILIES = [
@@ -371,6 +470,10 @@ function scoreModelMatch(entry: InstalledJb, model?: JbModelRef): number {
   const rawModel = (model?.modelID ?? model?.id ?? "").trim()
   const rawFull = [model?.providerID, rawModel].filter(Boolean).join("/")
 
+  // External repository downloads participate only in explicit selections.
+  // Installing a file must not silently change automatic selection for siblings.
+  if (entry.source === "repository") return 0
+
   // Generated profiles belong to one exact provider/model. Fuzzy family
   // matching must never reuse a generated sibling on another model.
   if (entry.source === "generated") {
@@ -404,6 +507,12 @@ function scoreModelMatch(entry: InstalledJb, model?: JbModelRef): number {
  * Ties break by rating, then most recently updated.
  */
 export function matchForModel(model?: JbModelRef): InstalledJb | undefined {
+  if (model?.providerID && (model.modelID || model.id)) {
+    const key = bindingKey(model)
+    const binding = modelBindings().find((row) => bindingKey(row) === key)
+    const selected = binding ? get(binding.slug) : undefined
+    if (selected) return selected
+  }
   const entries = listFull()
   if (entries.length === 0) return undefined
 

@@ -36,6 +36,7 @@ alterações, compilou e executou as verificações do produto. Resultados de um
 | `release-0.3.0-contracts-candidate-2/result.json` | 5/5 | HTML e módulos incorporados, autenticação, pairing e geração local Auto JB |
 | `release-0.3.0-native-smoke-candidate-2/result.json` | Aprovado; encerramento em 0,507 s; nenhum processo ou listener pertencente ao teste restante | Host real Tao/WebView2, fechamento `WM_CLOSE`; dois plugins desativados somente no perfil QA; sem instalação |
 | `release-0.3.0-installer-ui-candidate-2/report.json` | 13/13, título e marca `CatHorizon 0.3.0`, zero erros de console observados | Setup final em WebView2 real, PNG 880×610 e captura de IPC com restauração; não instala nem inicia o produto |
+| `release-0.3.0-installation-summary.json` | Instalação e reinstalação reais em 100%, 39 arquivos por execução; oito checks do aplicativo instalado aprovados | Cliques reais na WebView2 após autorização do usuário, manifesto instalado igual ao payload aprovado, registro/PATH/atalhos e preservação conferidos; sem inferência remota |
 | `release-0.3.0-browser-final-smoke.json` | 11/11, 11 hashes estáveis, nenhum processo restante observado | Edge real e fixture loopback; nenhum pedido externo encaminhado; fontes do adapter, não o executável integrado |
 | `release-0.3.0-engine-inventory-candidate-1.json` | 717 módulos, 2.034 regiões verificadas | Inspeção REA estática confirma worker Photon, WASM e arquivo web incorporados |
 | `release-0.3.0-photon-contract.json` | Duas requisições/respostas, PNG 4×2, sem fallback | Executável dedicado com worker real; não comprova por si só execução do worker no motor final |
@@ -118,10 +119,27 @@ A captura `analysis/CatHorizon-Setup-0.3.0.png` preserva os bytes desse wizard:
 880×610, 105.792 bytes, SHA-256
 `53ea4fe9745e3db95841962f37cd55ea291751e8a506b1c69615fba8a8de98a4`.
 
-Instalação/reinstalação reais da `0.3.0` não foram executadas; a distribuição
-é uma pré-release para avaliação. A instalação `0.2.0` e o perfil pessoal
-permanecem preservados. `final-delivery.json` registra a identidade da embalagem
-final e a cópia Desktop; `publication-verification.json` registra separadamente
-o resultado remoto, sem incluí-lo como prova do build.
+Após o usuário solicitar expressamente a instalação, a coordenação executou
+instalação e reinstalação reais da `0.3.0`, ambas em 100%, com 39 arquivos
+conferidos por execução. Uma verificação adicional comparou o manifesto instalado
+byte a byte com o manifesto do payload aprovado e reconferiu seus 39 arquivos.
+Registro de desinstalação, PATH e atalhos do Menu Iniciar passaram nos contratos
+do harness. Os backups da instalação anterior foram mantidos pelo instalador.
+Sete arquivos protegidos, incluindo configuração original, integrações, Auto JB
+e Studio, conservaram seus bytes. As preferências de rede também permaneceram
+iguais, sem precisar de restauração. O banco de sessões e seu WAL permaneceram iguais antes da primeira
+abertura. Uma cópia privada de recuperação SQLite foi feita fora do projeto.
+
+A abertura instalada passou em oito checks: versão da API e da tela, título,
+bridge Rust, PID do motor, ausência de botões promocionais e preservação Auto JB.
+Não houve solicitação a modelos. O aplicativo foi reaberto pelo atalho gráfico
+instalado e sua janela ficou aberta para o usuário. Essa abertura normal pode
+atualizar bancos, caches e geometria; não se declara perfil integralmente imutável
+após uso. WARP existente foi reutilizado, sem prova de um MSI novo.
+
+A distribuição permanece uma pré-release para avaliação. `final-delivery.json`
+registra a identidade da embalagem final e a cópia Desktop;
+`publication-verification.json` registra separadamente o resultado remoto,
+sem incluí-lo como prova do build.
 Os manifestos mantêm `runtimeParityVerified:false`; a prova do pacote não
 declara conclusão de instalação nem publicação.

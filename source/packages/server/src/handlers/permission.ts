@@ -2,6 +2,8 @@ import { Instance } from "@opencode/core/instance/service"
 import { Location } from "@opencode/core/location"
 import { Permission } from "@opencode/core/permission"
 import { PermissionSaved } from "@opencode/core/permission/saved"
+import { AccessPolicy } from "@opencode/core/permission/access"
+import { KV } from "@opencode/core/kv"
 import { Session } from "@opencode/core/session"
 import { Effect } from "effect"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
@@ -18,6 +20,7 @@ export const PermissionHandler = HttpApiBuilder.group(Api, "server.permission", 
   Effect.gen(function* () {
     const instances = yield* Instance.Service
     const sessions = yield* Session.Service
+    const kv = yield* KV.Service
     const requireOwnedRequest = Effect.fnUntraced(function* (
       sessionID: Permission.Request["sessionID"],
       requestID: Permission.ID,
@@ -29,6 +32,18 @@ export const PermissionHandler = HttpApiBuilder.group(Api, "server.permission", 
     })
 
     return handlers
+      .handle("permission.access.get", Effect.fn(function* (ctx) {
+        const session = ctx.query.sessionID ? yield* sessionInfo(sessions, ctx.query.sessionID) : undefined
+        return { data: yield* AccessPolicy.read(kv, session, (id) => sessions.get(id).pipe(Effect.orDie)) }
+      }))
+      .handle("permission.access.update", Effect.fn(function* (ctx) {
+        const input = ctx.payload
+        const session = input.sessionID ? yield* sessionInfo(sessions, input.sessionID) : undefined
+        const key = input.scope === "profile" ? AccessPolicy.profileKey : AccessPolicy.sessionKey(session!.id)
+        if (input.preset === null) yield* kv.remove(key)
+        else yield* kv.set(key, input.preset)
+        return { data: yield* AccessPolicy.read(kv, session, (id) => sessions.get(id).pipe(Effect.orDie)) }
+      }))
       .handle(
         "permission.request.list",
         Effect.fn(function* () {

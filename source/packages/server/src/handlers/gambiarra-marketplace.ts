@@ -21,6 +21,7 @@ import {
   startDiscordRichPresence,
 } from "../larpcode-discord-rpc"
 import { larpcodePreflight } from "./larpcode-reset"
+import { registerRepositoryRoutes } from "./cathorizon-jb-repository"
 
 const GAMBIARRA_API_BASE = "https://gambiarraapi.cloud/api/v1"
 
@@ -204,6 +205,8 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
     for (const route of routes) {
       yield* router.add("OPTIONS", route, larpcodePreflight)
     }
+
+    yield* registerRepositoryRoutes(router)
 
     // --- Marketplace status & key management ---
     yield* router.add(

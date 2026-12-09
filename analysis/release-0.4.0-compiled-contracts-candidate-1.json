@@ -1,0 +1,33 @@
+{
+  "version": "0.4.0",
+  "engine_sha256": "94b2d63cf3dc048900ba927224113b1789b299b7fcf1b48ece4e77c91e36aed8",
+  "independent_isolated_profiles": true,
+  "max_parallel_tests": 2,
+  "results": [
+    {
+      "task": "menus",
+      "exit_code": 0,
+      "passed": true,
+      "tail": "{\"report\": \"${PROJECT_ROOT}\\\\analysis\\\\release-0.4.0-menus-compiled-final\\\\result.json\", \"status\": \"passed_compiled_menus\", \"page_errors\": [], \"console_errors\": [], \"input_changes_during_test\": [], \"checks_passed\": 103}\r\n"
+    },
+    {
+      "task": "pc",
+      "exit_code": 1,
+      "passed": false,
+      "tail": "{\"success\": false, \"checks\": 2, \"report\": \"${PROJECT_ROOT}\\\\analysis\\\\release-0.4.0-pc-runtime-final\\\\report.json\", \"error\": \"Unable to create isolated session.\"}\r\n"
+    },
+    {
+      "task": "library",
+      "exit_code": 0,
+      "passed": true,
+      "tail": "{\"success\": true, \"summary\": {\"passed\": 35, \"failed\": 0}, \"error\": null}\r\n"
+    },
+    {
+      "task": "studio",
+      "exit_code": 0,
+      "passed": true,
+      "tail": "mpiled\\\\10-current-dog-walking.png\",\r\n      \"${PROJECT_ROOT}\\\\analysis\\\\release-0.4.0-studio-compiled\\\\11-current-cat.png\",\r\n      \"${PROJECT_ROOT}\\\\analysis\\\\release-0.4.0-studio-compiled\\\\12-current-duo.png\",\r\n      \"${PROJECT_ROOT}\\\\analysis\\\\release-0.4.0-studio-compiled\\\\13-current-pets-off.png\",\r\n      \"${PROJECT_ROOT}\\\\analysis\\\\release-0.4.0-studio-compiled\\\\14-current-prompt-preview.png\",\r\n      \"${PROJECT_ROOT}\\\\analysis\\\\release-0.4.0-studio-compiled\\\\08-appearance-reset.png\"\r\n    ]\r\n  },\r\n  \"cleanup\": {\r\n    \"tree_termination_confirmed\": true,\r\n    \"exited\": true\r\n  },\r\n  \"summary\": {\r\n    \"total_checks\": 35,\r\n    \"passed\": 35,\r\n    \"failed\": 0,\r\n    \"failed_checks\": []\r\n  }\r\n}\r\n"
+    }
+  ],
+  "success": false
+}

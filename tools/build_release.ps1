@@ -9,7 +9,7 @@ param(
     [string]$SourceBuildInputs,
     [string]$InstallerPath,
     [string]$InstallerSha256,
-    [string]$Version = '0.3.0',
+    [string]$Version = '0.4.0',
     [string]$OutputDirectory
 )
 
@@ -71,12 +71,14 @@ if ([version]$Version -ge [version]'0.3.0') {
     if ($LASTEXITCODE -ne 0) { throw 'Motor, fontes ou assets divergem do manifesto de compilação; release interrompida.' }
     $sourceBuildInputEvidence = ($inputVerification | Out-String) | ConvertFrom-Json
     if (-not $sourceBuildInputEvidence.success) { throw 'Manifesto de inputs compilados não confirmou sucesso.' }
-    $selectedInputPath = Join-Path $projectRoot 'analysis\release-0.3.0-engine-inputs.json'
+    $selectedInputRelative = "analysis/release-$Version-engine-inputs.json"
+    if ($sourceBuildInputEvidence.path -ne $selectedInputRelative) { throw 'O manifesto validado não declara o caminho da versão selecionada.' }
+    $selectedInputPath = Join-Path $projectRoot $selectedInputRelative
     $inputBytes = [IO.File]::ReadAllBytes($SourceBuildInputs)
     if (Test-Path -LiteralPath $selectedInputPath) {
         $existingDigest = (Get-FileHash -LiteralPath $selectedInputPath -Algorithm SHA256).Hash
         if ($existingDigest -ne $sourceBuildInputEvidence.sha256) {
-            throw 'Manifesto de outro build já existe em analysis/release-0.3.0-engine-inputs.json; preserve-o antes de selecionar outro candidato.'
+            throw "Manifesto de outro build já existe em $selectedInputRelative; preserve-o antes de selecionar outro candidato."
         }
     } else {
         $inputStream = [IO.File]::Open($selectedInputPath, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)

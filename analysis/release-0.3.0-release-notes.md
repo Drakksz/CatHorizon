@@ -1,7 +1,6 @@
 # CatHorizon 0.3.0
 
-Pré-release para avaliação. Instalação/reinstalação reais ainda não foram
-executadas; o canal estável continua separado.
+Pré-release para avaliação; o canal estável continua separado.
 
 Integra as melhorias da referência `5.0.1-recovered.2`, preservando os recursos,
 a marca e as preferências do CatHorizon. Login Discord continua excluído.
@@ -28,8 +27,14 @@ final executou dez contratos; os outros 30 passes referenciados são históricos
 A revisão independente registrou os limites em
 `analysis/release-0.3.0-final-review-candidate-1.json`.
 
-Não houve instalação/reinstalação real desta versão, inferência remota nem
-varredura antivírus nesta rodada. Catálogo não comprova disponibilidade de cada
+Após autorização do usuário, instalação e reinstalação reais concluíram em
+100%, com 39 arquivos conferidos por execução. A abertura instalada passou em
+oito checks, com versão `0.3.0`, bridge Rust e preferência Auto JB preservada.
+Configuração original, integrações, Studio e banco de sessões permaneceram
+preservados na instalação. Evidência: `analysis/release-0.3.0-installation-summary.json`.
+
+Não houve inferência remota nem varredura antivírus nesta rodada.
+Catálogo não comprova disponibilidade de cada
 modelo. O teste de YouTube usa mock da abertura externa; não comprova reprodução
 automática. Pets não são widgets nativos da área de trabalho. O navegador Rust
 não oferece ReviewPane Electron, preview, Lighthouse ou downloads; seu smoke

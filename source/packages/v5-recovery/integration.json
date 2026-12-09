@@ -1,7 +1,7 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "upstreamVersion": "5.0.1",
-  "buildRevision": "030-integration-candidate-1",
+  "buildRevision": "040-integration-candidate-1",
   "sourceModules": [
     {
       "path": "packages/ai/src/ai-client.ts",
@@ -7530,8 +7530,8 @@
       "sourceMapOccurrence": "occ_9b14a3869a72e7c259da1d2bf7c7b6724f0cc06d5d99688fb87a1b76fe00f0a3",
       "recoveredSha256": "c7e9480e459cccbf18bc79d71d23b0b667d39b6eeee4258e4026a01ee9f359c3",
       "integratedSha256": "c7e9480e459cccbf18bc79d71d23b0b667d39b6eeee4258e4026a01ee9f359c3",
-      "finalSha256": "fcadeef4f7f921b2f7357870d5cc5ac7d04801752c57d1bbae23d379da49356b",
-      "bytes": 14383,
+      "finalSha256": "4914ed5e74da2e6ac159716a320e2727d43f3f9ca54dd7b22624f979b9b2b61c",
+      "bytes": 19492,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -7908,8 +7908,8 @@
       "sourceMapOccurrence": "occ_9b14a3869a72e7c259da1d2bf7c7b6724f0cc06d5d99688fb87a1b76fe00f0a3",
       "recoveredSha256": "96e9a21456af9d10dd0ae21f2c14c8c711044bdc28c8964c6627b47642960cec",
       "integratedSha256": "96e9a21456af9d10dd0ae21f2c14c8c711044bdc28c8964c6627b47642960cec",
-      "finalSha256": "b68f7f683ea989233f2013542dfa1c07efad652b11f50303af6270a2ad5aa8a8",
-      "bytes": 17754,
+      "finalSha256": "a048f2c153c8d71098bcde9ac72e711d72276b8600952fb990309bbc839dbded",
+      "bytes": 18377,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -8342,8 +8342,8 @@
       "sourceMapOccurrence": "occ_f4e256166cfbd7b4fa054490a0140591c31713cf6f48a21fa9ccc4842d8345a8",
       "recoveredSha256": "fb3c9eb5226761074e9f4f293b215e99a345a232d7fe88a6584667f6a9e48e40",
       "integratedSha256": "fb3c9eb5226761074e9f4f293b215e99a345a232d7fe88a6584667f6a9e48e40",
-      "finalSha256": "fb3c9eb5226761074e9f4f293b215e99a345a232d7fe88a6584667f6a9e48e40",
-      "bytes": 15304,
+      "finalSha256": "ee158f7e3882c4f7aab3b46ad35611e13a10d000bd8135ddffe62ac0bd91a2ba",
+      "bytes": 17070,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -8580,8 +8580,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "0e059b4b1888b9cc849544572510811c99b8f27fa57deec01aa0d80f89d57ab2",
       "integratedSha256": "0e059b4b1888b9cc849544572510811c99b8f27fa57deec01aa0d80f89d57ab2",
-      "finalSha256": "57b380c6b9992f030d3de533c370906d561b33cca457706871473e02a1ac45dc",
-      "bytes": 12152,
+      "finalSha256": "df075acb19632f6ced0d33b83e03ca94da9dad1d6264ae353b7880685d55374e",
+      "bytes": 12215,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -8622,8 +8622,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "4a47fc064ffa7720532256906064315984f9d61d97e8c53e5dd68d4b8344b13b",
       "integratedSha256": "4a47fc064ffa7720532256906064315984f9d61d97e8c53e5dd68d4b8344b13b",
-      "finalSha256": "4a47fc064ffa7720532256906064315984f9d61d97e8c53e5dd68d4b8344b13b",
-      "bytes": 50873,
+      "finalSha256": "7f505bef7e36efb6262e5b4d9f33f21a26473b853e9e61f4b10105d714a9d6e1",
+      "bytes": 50885,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -13522,8 +13522,8 @@
       "sourceMapOccurrence": "occ_176dcf60c3c5f6fbcf4f3b89ff6a710efc6be25f819c44e244802a5d10492aab",
       "recoveredSha256": "7423b57b5a39a2151871031910b492bb25cf177654e310a512b49871b0e70819",
       "integratedSha256": "7423b57b5a39a2151871031910b492bb25cf177654e310a512b49871b0e70819",
-      "finalSha256": "7423b57b5a39a2151871031910b492bb25cf177654e310a512b49871b0e70819",
-      "bytes": 6578,
+      "finalSha256": "d51ae213c28f87bc8c812fece45760f683c4a851f29271000f317cc2a13c3712",
+      "bytes": 7188,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -15482,8 +15482,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "505e9d8f156506f01855852db6e5493fc14a41c76a0a0d32f2da3239af3f2fbe",
       "integratedSha256": "932783ed9cb9f8e98437b1fcca9aa0227a79f18c27a6f3811ec44628677d80c9",
-      "finalSha256": "d1f959c21346696926cf82651ae51c60e7af9e4d150d579a721c5be7d9867c79",
-      "bytes": 54675,
+      "finalSha256": "951dfac0d3a25eb30cc6a102071e50b68c5cab6903dea8f2770b8fa349ae1476",
+      "bytes": 54790,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -15706,8 +15706,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "045c05a2a6c4281b82daa8dc21b4df7417bbfdd0f411a2934f5d50927d6dc59d",
       "integratedSha256": "045c05a2a6c4281b82daa8dc21b4df7417bbfdd0f411a2934f5d50927d6dc59d",
-      "finalSha256": "045c05a2a6c4281b82daa8dc21b4df7417bbfdd0f411a2934f5d50927d6dc59d",
-      "bytes": 5057,
+      "finalSha256": "ad0ba48c483cb77d6d36197bff822f9c4ff887a78224baa2040fe1f539afaa43",
+      "bytes": 6022,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -21246,7 +21246,7 @@
     {
       "path": "VERSION",
       "reason": "Freeze the CatHorizon product version as an explicitly hashed build input",
-      "sha256": "d915cc95d6ca8f47ae297713ed46d4e5c5d99ddd29fc3c61e263bdf305f2b5b0",
+      "sha256": "40b8eb4000a913a7791090535f291d3d369874162a89ef3c9e3d4e887a1b9e79",
       "bytes": 6
     },
     {
@@ -21356,6 +21356,24 @@
       "bytes": 18803
     },
     {
+      "path": "packages/core/src/cathorizon-jb-repository-catalog.ts",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "98f3a83d1347830a0e2dc9b41acf3afea57e45d79bd1884407e8485aa665c71f",
+      "bytes": 10681,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
+      "path": "packages/core/src/cathorizon-jb-repository.ts",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "4737c4cb9e61f44b809fdba6484f450db97bc6dd4090f4c5ec0d78d02ce61fa5",
+      "bytes": 9021,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
       "path": "packages/core/src/cathorizon-prompt-enhancer.ts",
       "reason": "Preserve the preexisting CatHorizon optional prompt enhancer, original text and exact-output exclusions during current source integration",
       "sha256": "f00010b0c71b3c335a4952b44379ea5f8dbed801a6344ef374cba5a68c15515c",
@@ -21417,10 +21435,24 @@
       "bytes": 10160
     },
     {
+      "path": "packages/core/src/gambiarra-jb-store.ts",
+      "reason": "Preserve installed profiles and bind an optional repository profile to an exact provider/model",
+      "sha256": "4914ed5e74da2e6ac159716a320e2727d43f3f9ca54dd7b22624f979b9b2b61c",
+      "bytes": 19492,
+      "license": "NOASSERTION"
+    },
+    {
       "path": "packages/core/src/generate.ts",
       "sha256": "910e33a7cbff263b95b7ab8c7798d8312a5952d8ad43fa39b3ac310fda45172b",
       "reason": "Use the canonical coding client headers for stateless text generation, consistently with chat sessions",
       "bytes": 12167,
+      "license": "NOASSERTION"
+    },
+    {
+      "path": "packages/core/src/larpcode-abliterated.ts",
+      "reason": "Respect OFF and the explicitly selected repository profile in canonical system parts",
+      "sha256": "a048f2c153c8d71098bcde9ac72e711d72276b8600952fb990309bbc839dbded",
+      "bytes": 18377,
       "license": "NOASSERTION"
     },
     {
@@ -21436,6 +21468,40 @@
       "bytes": 8200168
     },
     {
+      "path": "packages/core/src/pc/windows-script.ts",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "e716fc576950ca106795a751fb702be16dc8f4a4aa123694987daf9510a0796e",
+      "bytes": 11567,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
+      "path": "packages/core/src/pc/windows.ts",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "7fa0c9d75373b68709f530c360f89020a64db21f9f34f58658e0d85cb13bc646",
+      "bytes": 3608,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
+      "path": "packages/core/src/permission.ts",
+      "reason": "Apply explicit access presets inside canonical Permission.Service without overwriting manual rules",
+      "sha256": "ee158f7e3882c4f7aab3b46ad35611e13a10d000bd8135ddffe62ac0bd91a2ba",
+      "bytes": 17070,
+      "license": "NOASSERTION"
+    },
+    {
+      "path": "packages/core/src/permission/access.ts",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "d9b4b19d29191a1692ff461cbf73487419b3ca5ec3922e51c50ff7c616d6708d",
+      "bytes": 2429,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
       "path": "packages/core/src/persistent-pty/pty-binding.ts",
       "reason": "Replace the original build machine's absolute binding with createRequire resolution of @opencode/pty and its platform package, reading version and SHA-256 from installed files; retain the builder's compile-time file binding substitution",
       "license": "NOASSERTION",
@@ -21444,10 +21510,66 @@
       "bytes": 1337
     },
     {
+      "path": "packages/core/src/plugin/internal.ts",
+      "reason": "Register the authorized Windows computer tool through the existing tool plugin lifecycle",
+      "sha256": "df075acb19632f6ced0d33b83e03ca94da9dad1d6264ae353b7880685d55374e",
+      "bytes": 12215,
+      "license": "NOASSERTION"
+    },
+    {
+      "path": "packages/core/src/plugin/larpcode-jb-enforce.ts",
+      "reason": "Preserve explicit profile selection and existing enforcement behavior",
+      "sha256": "7f505bef7e36efb6262e5b4d9f33f21a26473b853e9e61f4b10105d714a9d6e1",
+      "bytes": 50885,
+      "license": "NOASSERTION"
+    },
+    {
       "path": "packages/core/src/tool/plugin/autojb.ts",
-      "sha256": "953bdd3053c0cd5be641141e70fcf763ccf4f02014ef4e2da4f531fed15fea78",
-      "reason": "Original CatHorizon agent tool for catalog access and AI-authored local profiles",
-      "bytes": 6369
+      "sha256": "4c2060640b892f26820389c61a7dc7286a77108688fea5172c8a066ef0a0ddcc",
+      "reason": "Integrate optional repository browse/import/select through the canonical authorized Auto JB tool",
+      "bytes": 9070
+    },
+    {
+      "path": "packages/core/src/tool/plugin/pc.ts",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "faddf08933be8ceba6dcfa54df59e5561c4c83bbf05be3ad71668ee9b8608b17",
+      "bytes": 3099,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
+      "path": "packages/core/test/cathorizon-jb-repository.test.ts",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "7e557b79da2daaa2c7d4ab2c41fe9f4c8f2cf9d393b78b564f01b8f3a77c8c6c",
+      "bytes": 20197,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
+      "path": "packages/core/test/cathorizon-studio-state.test.ts",
+      "reason": "Regression for explicit pet activation and saved OFF preservation",
+      "sha256": "7483be34a694e223081ae68622ace08fa9fd07af38afd6adcc3f7b71fd1ccf4e",
+      "bytes": 9144
+    },
+    {
+      "path": "packages/core/test/pc-tool.test.ts",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "f034d7c0d8af8a5fdacaa4c4a9797eb47a4cfb1cb255f36b0b251ecad268c442",
+      "bytes": 3722,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
+      "path": "packages/core/test/permission-access.test.ts",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "45257ceda9e1cf69e887e0cfe87c4031217ac148a42f3e18dd78704421c0eb2e",
+      "bytes": 5206,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "packages/plugin-browser/README.md",
@@ -21525,6 +21647,22 @@
       "bytes": 4721
     },
     {
+      "path": "packages/protocol/src/groups/permission.ts",
+      "reason": "Expose current profile/session access wire contract",
+      "sha256": "d51ae213c28f87bc8c812fece45760f683c4a851f29271000f317cc2a13c3712",
+      "bytes": 7188,
+      "license": "NOASSERTION"
+    },
+    {
+      "path": "packages/schema/src/permission-access.ts",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "2de8a1a4607fe2ab0d93595674813360a98fa0918073e2d56f473e54efdd123a",
+      "bytes": 1110,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
       "path": "packages/server/package.json",
       "sha256": "82b7f39c34feb5e5eaa23f72fd2b5e405dfee30aa55c9f62ca427cfa0f0b35f5",
       "reason": "Build, branding, workspace dependency or original-source layout adaptation",
@@ -21543,6 +21681,15 @@
       "bytes": 15592
     },
     {
+      "path": "packages/server/src/handlers/cathorizon-jb-repository.ts",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "577fa85c6e892fca57c401ed70dfc35287fdcf66097e130d6824dbf4fd6a9ed7",
+      "bytes": 11199,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
       "path": "packages/server/src/handlers/cathorizon-studio.ts",
       "sha256": "bf6088480b9cb1e5ff73f233d7331e35ad0e88e6cf82443909e677789bd2beca",
       "reason": "CatHorizon 0.2.0: HTTP API handlers for Appearance Studio state, media, and usage heatmap",
@@ -21553,6 +21700,29 @@
       "sha256": "b77243b933e4eab9df4552834c77a56a1427cb60c9c78c068c42bbbc944b99dd",
       "reason": "CatHorizon 0.2.0: HTTP API handlers for diagnostics, WARP/Tor controls, and updater",
       "bytes": 4416
+    },
+    {
+      "path": "packages/server/src/handlers/gambiarra-marketplace.ts",
+      "reason": "Register optional repository catalog routes beside preserved public Marketplace routes",
+      "sha256": "951dfac0d3a25eb30cc6a102071e50b68c5cab6903dea8f2770b8fa349ae1476",
+      "bytes": 54790,
+      "license": "NOASSERTION"
+    },
+    {
+      "path": "packages/server/src/handlers/permission.ts",
+      "reason": "Read and persist explicit access selection through the authenticated current API",
+      "sha256": "ad0ba48c483cb77d6d36197bff822f9c4ff887a78224baa2040fe1f539afaa43",
+      "bytes": 6022,
+      "license": "NOASSERTION"
+    },
+    {
+      "path": "packages/server/test/permission-access.test.ts",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "863c51659fa1e51498165261d670cbbebca52be956e6290994ba46e7710f2806",
+      "bytes": 3561,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
     },
     {
       "path": "packages/tui/src/app.tsx",
@@ -21754,13 +21924,89 @@
       "reason": "Document current generated web assets and their provenance",
       "sha256": "dca79549f6df0e357259d0a60d74e5703ae3b55baf72f2e709389ba157aec5a2",
       "bytes": 1360
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-access.css",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "d2484b6be2a6a437d1571969a4c5119cbdfbec442e8157c51c7a8aff8ee16fac",
+      "bytes": 1871,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-access.js",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "5033fee57e8fe6e4a3f065a7b3a0314aa35892e3e15b7152e7a37fcbe7728ded",
+      "bytes": 7497,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-jb-library.css",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "0038b858c7a167642822ca74cb2638f676262be1ccdcd189a831b367bf0aa436",
+      "bytes": 1347,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-jb-library.js",
+      "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+      "sha256": "eca5610e24252057f564cda8891788239ff5d1fcd14765ef0688cce0abde9639",
+      "bytes": 2372,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-studio.css",
+      "reason": "Style pet controls and keep the existing CatHorizon Studio presentation",
+      "sha256": "c5468bb69b42daac131a212e08ca1693486480c2782d65737cdd44e507c0b16f",
+      "bytes": 21254
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-studio.js",
+      "reason": "Expose pet controls and visible cat/dog fallback without silently changing saved OFF",
+      "sha256": "9514c34122b2e436c9d054e3559957e2bbb005398e64c4fa77f77eef738e948e",
+      "bytes": 129110
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/index-DwT3m3xH.js",
+      "reason": "Repair recovered frontend integration for stable Settings and Auto JB menus",
+      "sha256": "5a9cf2141a2fbd26170f4eb6965305e74063f4a553360ac7b01fb45c5b0cf9cb",
+      "bytes": 1423389,
+      "license": "NOASSERTION"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+      "reason": "Preserve the correct menu component contract in the CatHorizon navigation integration",
+      "sha256": "4aae012610ea207b8a8ac749b04cccf973aa154911d4922838b7781ba4db9339",
+      "bytes": 417166,
+      "license": "NOASSERTION"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/menu-B1McHSKr.js",
+      "reason": "Repair menu group context and retain canonical recovered menu identities",
+      "sha256": "b037a8d5f9df7cf62d9c99195387e4adc4be00371b7e559bd5e03acc3effdf55",
+      "bytes": 44105,
+      "license": "NOASSERTION"
+    },
+    {
+      "path": "packages/v5-web/assets/index.html",
+      "reason": "Load independent access and JB library entry points in the embedded CatHorizon frontend",
+      "sha256": "792d9247fd4303aa9ae6789020254af71c134ecf19f91920cc74323e7e9317c9",
+      "bytes": 9863,
+      "license": "NOASSERTION"
     }
   ],
   "sourceArchive": {
-    "requiredInputFiles": 4606,
+    "requiredInputFiles": 4665,
     "missingOrExcluded": [],
     "externalRecoveredTreeRequiredForBuild": false,
-    "compiledInputManifest": "analysis/release-0.3.0-engine-inputs.json",
+    "compiledInputManifest": "analysis/release-0.4.0-engine-inputs.json",
     "compiledInputManifestGeneratedAfterBuild": true
   },
   "originalExecutableUsedAsProduct": false,
@@ -21801,7 +22047,7 @@
     "referenceRuntimeObserved": "Bun 1.4.5"
   },
   "currentIntegration": "current-integration.json",
-  "currentIntegrationSha256": "695df41abb8ac34eef8d3cc925dd47ba1bb53f83905a0e48c9e1586f96141094",
+  "currentIntegrationSha256": "51eb25d42f0ab628155c05d4b5a4aab72d7067477156d0269b1e48621ff85854",
   "runtimeParityVerified": false,
   "deliveryInputScope": "Completed packaging tools and explicitly selected stable evidence; team and in-progress composer reports are excluded from this hash set.",
   "independentSources": {
@@ -21822,7 +22068,7 @@
       "path": "analysis/current-tui-integration/report.json",
       "sha256": "37170b63420501b8387a4b388320f6be691e7dc30c2531265da93c093342aec0",
       "bytes": 5966,
-      "reason": "TUI and pet state integration hashes and isolated tests; screenshots remain pending",
+      "reason": "Historical 0.3.0 evidence: TUI and pet state integration hashes and isolated tests; screenshots remain pending",
       "localSha256": "37170b63420501b8387a4b388320f6be691e7dc30c2531265da93c093342aec0",
       "localBytes": 5966,
       "publicReportSanitized": false
@@ -21831,7 +22077,7 @@
       "path": "analysis/current-web-integration/pet-contracts.json",
       "sha256": "da333279ab2a7d0677a85360cbad0fa885382193f0478d967e3cc5650ffb6d33",
       "bytes": 652,
-      "reason": "Pet component contract tests for dog/cat and saved display choice; no screenshot",
+      "reason": "Historical 0.3.0 evidence: Pet component contract tests for dog/cat and saved display choice; no screenshot",
       "localSha256": "da333279ab2a7d0677a85360cbad0fa885382193f0478d967e3cc5650ffb6d33",
       "localBytes": 652,
       "publicReportSanitized": false
@@ -21840,7 +22086,7 @@
       "path": "analysis/current-web-integration/report.json",
       "sha256": "ae3cf48848fe9ba00c105e2954a8990a78eab8c89250f43e20a8553fbd801b08",
       "bytes": 20480,
-      "reason": "Current web asset migration and three-way preservation report; screenshots not implied",
+      "reason": "Historical 0.3.0 evidence: Current web asset migration and three-way preservation report; screenshots not implied",
       "localSha256": "86911b62746c82fb39f3ae2d5f5171db8661ca75b3e3c23c79695679dab58d7b",
       "localBytes": 20492,
       "publicReportSanitized": true
@@ -21849,7 +22095,7 @@
       "path": "analysis/integration-0.3.0/agent3-browser-freeze.json",
       "sha256": "a57bb8a29d84eb5da9d442dae7ef52f30c5c68eabf819687cd43e734637d5a65",
       "bytes": 8151,
-      "reason": "Exact frozen browser adapter inputs and bounded validation; preserve capability exclusions",
+      "reason": "Historical 0.3.0 evidence: Exact frozen browser adapter inputs and bounded validation; preserve capability exclusions",
       "localSha256": "a57bb8a29d84eb5da9d442dae7ef52f30c5c68eabf819687cd43e734637d5a65",
       "localBytes": 8151,
       "publicReportSanitized": false
@@ -21858,7 +22104,7 @@
       "path": "analysis/integration-0.3.0/agent3-network-host.json",
       "sha256": "9ce2750c24898a55233f6380d68e9d4f0390c0247d836dbe92def2eddb0900e6",
       "bytes": 11564,
-      "reason": "Historical network merge and transport fixtures; browser status superseded by its freeze report",
+      "reason": "Historical 0.3.0 evidence: Historical network merge and transport fixtures; browser status superseded by its freeze report",
       "localSha256": "9ce2750c24898a55233f6380d68e9d4f0390c0247d836dbe92def2eddb0900e6",
       "localBytes": 11564,
       "publicReportSanitized": false
@@ -21867,7 +22113,7 @@
       "path": "analysis/release-0.3.0-browser-final-smoke.json",
       "sha256": "28cf22e138d04a607a56898fc55eef7bd2b202e1c9718ae209f4a21203f09d49",
       "bytes": 10073,
-      "reason": "11 real-browser checks on frozen source with loopback fixtures; not the integrated executable",
+      "reason": "Historical 0.3.0 evidence: 11 real-browser checks on frozen source with loopback fixtures; not the integrated executable",
       "localSha256": "28cf22e138d04a607a56898fc55eef7bd2b202e1c9718ae209f4a21203f09d49",
       "localBytes": 10073,
       "publicReportSanitized": false
@@ -21876,7 +22122,7 @@
       "path": "analysis/release-0.3.0-composer-ui-candidate-2.json",
       "sha256": "3b5ccd9540dcc5e82b41034103fc9ba06f1de22bcf12789409ce2a2405529e6c",
       "bytes": 63058,
-      "reason": "21 compiled composer UI checks; custom rules and modes persist; YouTube uses only a browser fixture",
+      "reason": "Historical 0.3.0 evidence: 21 compiled composer UI checks; custom rules and modes persist; YouTube uses only a browser fixture",
       "localSha256": "b350afccf5c9a3d1a612a1183e606de4d32c25c17657f351724fdadf43972bf2",
       "localBytes": 64094,
       "publicReportSanitized": true
@@ -21885,7 +22131,7 @@
       "path": "analysis/release-0.3.0-contracts-candidate-2/result.json",
       "sha256": "5fd8854013d4513c1be61990e6f4947aba9269900ebc5ab22175bf598b12fe5f",
       "bytes": 1497,
-      "reason": "Five compiled-engine contracts including local Auto JB generation, persistence and pairing; no remote inference",
+      "reason": "Historical 0.3.0 evidence: Five compiled-engine contracts including local Auto JB generation, persistence and pairing; no remote inference",
       "localSha256": "20c20320bbd5b523f7315415ed301a7763d857de70375be36c942d1bfaba5a81",
       "localBytes": 1537,
       "publicReportSanitized": true
@@ -21894,7 +22140,7 @@
       "path": "analysis/release-0.3.0-core-diagnostics.json",
       "sha256": "4dc71adffc66819da10871b4a581a65728f516d1493351a267dee2c9420a46be",
       "bytes": 46301,
-      "reason": "Source diagnostic comparison; not a global typecheck approval",
+      "reason": "Historical 0.3.0 evidence: Source diagnostic comparison; not a global typecheck approval",
       "localSha256": "5a90878941beda0736568216916b2e909b3c373b1281795926cf53845f67fcb4",
       "localBytes": 46305,
       "publicReportSanitized": true
@@ -21903,7 +22149,7 @@
       "path": "analysis/release-0.3.0-core-integration.md",
       "sha256": "aa47fbe6ef4f17cf33172eb06ecd7a86f0ad011d7c2eaf3f3b59d6d8ebb76244",
       "bytes": 21584,
-      "reason": "Auxiliary 1 source merge decisions, static model/JB coverage and bounded fixture results",
+      "reason": "Historical 0.3.0 evidence: Auxiliary 1 source merge decisions, static model/JB coverage and bounded fixture results",
       "localSha256": "aa47fbe6ef4f17cf33172eb06ecd7a86f0ad011d7c2eaf3f3b59d6d8ebb76244",
       "localBytes": 21584,
       "publicReportSanitized": false
@@ -21912,7 +22158,7 @@
       "path": "analysis/release-0.3.0-dependency-resolution-postinstall.json",
       "sha256": "f4d64631f43aee350920e125e141fc6d7a153c5015469f8c01314bb94f6dc934",
       "bytes": 4366,
-      "reason": "Lead's read-only installed provider/Effect/plugin resolution after frozen installation",
+      "reason": "Historical 0.3.0 evidence: Lead's read-only installed provider/Effect/plugin resolution after frozen installation",
       "localSha256": "1661c7d4d09a0a6f4ee488ba4363e6be8b380a8004ab72cc424c516b591c118c",
       "localBytes": 5006,
       "publicReportSanitized": true
@@ -21921,7 +22167,7 @@
       "path": "analysis/release-0.3.0-engine-build-candidate-1.json",
       "sha256": "bae7e9192ec65a927043da2f1786287e0fa54687aaf9c96521f3604c9fd73f01",
       "bytes": 1891,
-      "reason": "Compiled candidate engine identity; build alone does not validate runtime",
+      "reason": "Historical 0.3.0 evidence: Compiled candidate engine identity; build alone does not validate runtime",
       "localSha256": "fa874d54be0f4fa08d8caa20f206bb01c6429815333794b63b6d43fc66689d8b",
       "localBytes": 2134,
       "publicReportSanitized": true
@@ -21930,7 +22176,7 @@
       "path": "analysis/release-0.3.0-engine-inventory-candidate-1.json",
       "sha256": "f466a6de624b754e8ebb3b2773c1f16c38a652a2fb082edc48fd07cadcf719d5",
       "bytes": 2500,
-      "reason": "Static inventory of the exact compiled engine and verified Bun regions; engine not executed",
+      "reason": "Historical 0.3.0 evidence: Static inventory of the exact compiled engine and verified Bun regions; engine not executed",
       "localSha256": "f466a6de624b754e8ebb3b2773c1f16c38a652a2fb082edc48fd07cadcf719d5",
       "localBytes": 2500,
       "publicReportSanitized": false
@@ -21939,7 +22185,7 @@
       "path": "analysis/release-0.3.0-engine-rea-candidate-1.json",
       "sha256": "52323b8e873aa4f2421c76d8dae8511d60e9daaa97389ce31762a42b873a411a",
       "bytes": 6750258,
-      "reason": "Complete retained REA Evidence for static Bun engine inventory; target not executed",
+      "reason": "Historical 0.3.0 evidence: Complete retained REA Evidence for static Bun engine inventory; target not executed",
       "localSha256": "fb94e567bef32836c2c2a3747a411696f66383d6a7338d51a77ecb5c7b1e29c8",
       "localBytes": 6750458,
       "publicReportSanitized": true
@@ -21948,7 +22194,7 @@
       "path": "analysis/release-0.3.0-gateway-candidate-1/result.json",
       "sha256": "2e531fb85f3447c804d0643db93783a4829b3f96cebeda363bc44fe4c895233e",
       "bytes": 8226,
-      "reason": "56 compiled gateway fixture contracts, authentication and model exclusions",
+      "reason": "Historical 0.3.0 evidence: 56 compiled gateway fixture contracts, authentication and model exclusions",
       "localSha256": "2e531fb85f3447c804d0643db93783a4829b3f96cebeda363bc44fe4c895233e",
       "localBytes": 8226,
       "publicReportSanitized": false
@@ -21957,16 +22203,34 @@
       "path": "analysis/release-0.3.0-gateway-protocols-candidate-1.json",
       "sha256": "3366055d17ab51d8fc22154fbf423b678439e357151ae370a65bb5ad6c68ed0d",
       "bytes": 17585,
-      "reason": "Compiled gateway protocol fixture evidence; no external inference",
+      "reason": "Historical 0.3.0 evidence: Compiled gateway protocol fixture evidence; no external inference",
       "localSha256": "3366055d17ab51d8fc22154fbf423b678439e357151ae370a65bb5ad6c68ed0d",
       "localBytes": 17585,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.3.0-installation-review.json",
+      "sha256": "198c4f0c296a9d19897d1bdf634013bbd1bdf7229639c347962882c4533f6d96",
+      "bytes": 5768,
+      "reason": "Historical 0.3.0 evidence: Independent review of the authorized installation evidence; no further installation or model execution",
+      "localSha256": "198c4f0c296a9d19897d1bdf634013bbd1bdf7229639c347962882c4533f6d96",
+      "localBytes": 5768,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.3.0-installation-summary.json",
+      "sha256": "361b16d7365a2ed00b3d55051d03bf63b55bd6481cf1fc888f7bfb85c9fdd539",
+      "bytes": 4087,
+      "reason": "Historical 0.3.0 evidence: Authorized real installation and reinstallation, approved payload binding and installed application smoke; private recovery content excluded",
+      "localSha256": "361b16d7365a2ed00b3d55051d03bf63b55bd6481cf1fc888f7bfb85c9fdd539",
+      "localBytes": 4087,
       "publicReportSanitized": false
     },
     {
       "path": "analysis/release-0.3.0-installer-ui-candidate-1/report.json",
       "sha256": "90ce4d1cc213a743dee08831b38f9aa7eb7d022896f8f96ae6717867d309ce71",
       "bytes": 8375,
-      "reason": "Preserved real installer UI attempt; legacy title assertion failed; no installation",
+      "reason": "Historical 0.3.0 evidence: Preserved real installer UI attempt; legacy title assertion failed; no installation",
       "localSha256": "86277b61371caa99853cc8941390bd74f39f4e0a5b12508f18e921ad8d2b767a",
       "localBytes": 9169,
       "publicReportSanitized": true
@@ -21975,7 +22239,7 @@
       "path": "analysis/release-0.3.0-installer-ui-candidate-2/report.json",
       "sha256": "d06815a0ee6c75e36d4ff70a0d5455d9565cb024cca5e2901c501885aa2a0510",
       "bytes": 10241,
-      "reason": "Real installer WebView2 title, branding, screenshot and captured IPC checks; no installation",
+      "reason": "Historical 0.3.0 evidence: Real installer WebView2 title, branding, screenshot and captured IPC checks; no installation",
       "localSha256": "feddc49c861670cced17fd33b2f7ae8709bfe7719ccdf1f870ff28c59d41926b",
       "localBytes": 11175,
       "publicReportSanitized": true
@@ -21984,7 +22248,7 @@
       "path": "analysis/release-0.3.0-installer-unit.json",
       "sha256": "c953c40df3f469fe64faa45bf1353497936e64aaeaec5fb5f5c225570244d4f3",
       "bytes": 930,
-      "reason": "Installer library tests; setup GUI and installation were not executed",
+      "reason": "Historical 0.3.0 evidence: Installer library tests; setup GUI and installation were not executed",
       "localSha256": "c953c40df3f469fe64faa45bf1353497936e64aaeaec5fb5f5c225570244d4f3",
       "localBytes": 930,
       "publicReportSanitized": false
@@ -21993,7 +22257,7 @@
       "path": "analysis/release-0.3.0-native-build.json",
       "sha256": "4a25ac313a073e85992bb7483df7ac008c16dc1710cd875a70c97035f933bb58",
       "bytes": 1083,
-      "reason": "Lead's source-built host tests and self-test; not GUI or installer validation",
+      "reason": "Historical 0.3.0 evidence: Lead's source-built host tests and self-test; not GUI or installer validation",
       "localSha256": "4a25ac313a073e85992bb7483df7ac008c16dc1710cd875a70c97035f933bb58",
       "localBytes": 1083,
       "publicReportSanitized": false
@@ -22002,7 +22266,7 @@
       "path": "analysis/release-0.3.0-native-regressions.json",
       "sha256": "7853e98adf3ad3b5a0c11f792458b6828e18334165ddab7a58317e343c669137",
       "bytes": 1077,
-      "reason": "Existing bridge and offline network contracts; no real WARP installation or connection",
+      "reason": "Historical 0.3.0 evidence: Existing bridge and offline network contracts; no real WARP installation or connection",
       "localSha256": "7853e98adf3ad3b5a0c11f792458b6828e18334165ddab7a58317e343c669137",
       "localBytes": 1077,
       "publicReportSanitized": false
@@ -22011,7 +22275,7 @@
       "path": "analysis/release-0.3.0-native-smoke-candidate-1/result.json",
       "sha256": "49a0b90e55862f4844abb2a497982d24cfbf8069c57e9214be20be71ea72093d",
       "bytes": 13652,
-      "reason": "Preserved initial isolated native smoke attempt and its listener-monitor failure",
+      "reason": "Historical 0.3.0 evidence: Preserved initial isolated native smoke attempt and its listener-monitor failure",
       "localSha256": "94a02e0cd083c14dfe1a162a61d24ed2f9131217b01f36b802a1e19d63f11a6a",
       "localBytes": 15046,
       "publicReportSanitized": true
@@ -22020,7 +22284,7 @@
       "path": "analysis/release-0.3.0-native-smoke-candidate-2/result.json",
       "sha256": "dca069dea5606f4fc131655c32677c160d8ffbea3a8346660cc9c67d1f8e93e7",
       "bytes": 18410,
-      "reason": "Native WebView2 ready UI and matched WM_CLOSE, with isolated plugin exclusions; no installation",
+      "reason": "Historical 0.3.0 evidence: Native WebView2 ready UI and matched WM_CLOSE, with isolated plugin exclusions; no installation",
       "localSha256": "df2f90b6eed0b1c51994c83eb1e16025e1959c4c8e729a1b0f933bd6b1cc8b10",
       "localBytes": 19804,
       "publicReportSanitized": true
@@ -22029,7 +22293,7 @@
       "path": "analysis/release-0.3.0-operator-files-preserved.json",
       "sha256": "5599448e452e84a95f703c37080839e7b4fcfed157af86acfd19cdbcf2854b41",
       "bytes": 947,
-      "reason": "Operator configuration fingerprints match their baseline; credential values were not retained",
+      "reason": "Historical 0.3.0 evidence: Operator configuration fingerprints match their baseline; credential values were not retained",
       "localSha256": "9d5e62ecce5b0df8721252ee596618b7505b339e808e62d5a208076856982ecb",
       "localBytes": 971,
       "publicReportSanitized": true
@@ -22047,7 +22311,7 @@
       "path": "analysis/release-0.3.0-provenance-export-final.json",
       "sha256": "6f7a900b72fa268eec2a575d71533e56a692cdd647f8f985cfe47f382b6e673b",
       "bytes": 664,
-      "reason": "Final synthetic provenance/export/verifier tests; no real source synchronization or product execution",
+      "reason": "Historical 0.3.0 evidence: Final synthetic provenance/export/verifier tests; no real source synchronization or product execution",
       "localSha256": "6f7a900b72fa268eec2a575d71533e56a692cdd647f8f985cfe47f382b6e673b",
       "localBytes": 664,
       "publicReportSanitized": false
@@ -22056,7 +22320,7 @@
       "path": "analysis/release-0.3.0-provenance-tool-tests-v5.json",
       "sha256": "d3930818734b273a6d4a256595d32a3413c11a164e3bc98a161e80c00a463ccc",
       "bytes": 3505,
-      "reason": "Synthetic current provenance, archive sanitization and exact five-inventory sync regression checks",
+      "reason": "Historical 0.3.0 evidence: Synthetic current provenance, archive sanitization and exact five-inventory sync regression checks",
       "localSha256": "d3930818734b273a6d4a256595d32a3413c11a164e3bc98a161e80c00a463ccc",
       "localBytes": 3505,
       "publicReportSanitized": false
@@ -22065,7 +22329,7 @@
       "path": "analysis/release-0.3.0-pty-binding.json",
       "sha256": "1020b9850a4ce3300eaea64037b712957d558d49f3af759fe8436918ebd820e3",
       "bytes": 221,
-      "reason": "Four local fake-helper binding checks; no helper executed",
+      "reason": "Historical 0.3.0 evidence: Four local fake-helper binding checks; no helper executed",
       "localSha256": "1020b9850a4ce3300eaea64037b712957d558d49f3af759fe8436918ebd820e3",
       "localBytes": 221,
       "publicReportSanitized": false
@@ -22074,7 +22338,7 @@
       "path": "analysis/release-0.3.0-reference-preservation.json",
       "sha256": "330eb3253859fb3dd8c7b1881acfbaebf36cdf3e34cbf81de5fe18562991ecbe",
       "bytes": 516,
-      "reason": "Full read-only verification of the sealed recovery reference",
+      "reason": "Historical 0.3.0 evidence: Full read-only verification of the sealed recovery reference",
       "localSha256": "330eb3253859fb3dd8c7b1881acfbaebf36cdf3e34cbf81de5fe18562991ecbe",
       "localBytes": 516,
       "publicReportSanitized": false
@@ -22083,7 +22347,7 @@
       "path": "analysis/release-0.3.0-release-verifier-regression-export-final.json",
       "sha256": "133e03452577229cf999cc370b2829c9acac0f96e9ce9cf065e5edeeeeebc894",
       "bytes": 2656,
-      "reason": "Six historical release-verifier counterexamples retained in the final export tool revision",
+      "reason": "Historical 0.3.0 evidence: Six historical release-verifier counterexamples retained in the final export tool revision",
       "localSha256": "133e03452577229cf999cc370b2829c9acac0f96e9ce9cf065e5edeeeeebc894",
       "localBytes": 2656,
       "publicReportSanitized": false
@@ -22092,7 +22356,7 @@
       "path": "analysis/release-0.3.0-release-verifier-regression-v3.json",
       "sha256": "93f741140d424c6132297c2664f3f65c40299fa583747bcd76a4aa1de1f9b863",
       "bytes": 2656,
-      "reason": "Release-verifier immutable regression results after deliveryInputs sanitization support",
+      "reason": "Historical 0.3.0 evidence: Release-verifier immutable regression results after deliveryInputs sanitization support",
       "localSha256": "93f741140d424c6132297c2664f3f65c40299fa583747bcd76a4aa1de1f9b863",
       "localBytes": 2656,
       "publicReportSanitized": false
@@ -22101,7 +22365,7 @@
       "path": "analysis/release-0.3.0-runtime-candidate-1.json",
       "sha256": "4924d33e33db0457e6950973004d60dd1eb9af8db367213703546bdfaaf52300",
       "bytes": 2654,
-      "reason": "24 compiled-engine API/settings/bypass checks; no remote model or real PC action",
+      "reason": "Historical 0.3.0 evidence: 24 compiled-engine API/settings/bypass checks; no remote model or real PC action",
       "localSha256": "4924d33e33db0457e6950973004d60dd1eb9af8db367213703546bdfaaf52300",
       "localBytes": 2654,
       "publicReportSanitized": false
@@ -22110,7 +22374,7 @@
       "path": "analysis/release-0.3.0-source-tests-coverage.json",
       "sha256": "59ea655c8e2228f1a152d673d1177e2ae917c98d59e096f904d06b61b58933cd",
       "bytes": 3173832,
-      "reason": "Static recovered-source, model identifier and local jailbreak coverage; no upstream inference",
+      "reason": "Historical 0.3.0 evidence: Static recovered-source, model identifier and local jailbreak coverage; no upstream inference",
       "localSha256": "59ea655c8e2228f1a152d673d1177e2ae917c98d59e096f904d06b61b58933cd",
       "localBytes": 3173832,
       "publicReportSanitized": false
@@ -22119,7 +22383,7 @@
       "path": "analysis/release-0.3.0-source-tests-final-coverage.json",
       "sha256": "6490faf16d22f53a43329885e16e87eec40ccb305f27105a836693a72da8d0da",
       "bytes": 3179266,
-      "reason": "Completed QA static coverage snapshot for recovered sources, model IDs and local jailbreak payloads; no inference",
+      "reason": "Historical 0.3.0 evidence: Completed QA static coverage snapshot for recovered sources, model IDs and local jailbreak payloads; no inference",
       "localSha256": "6490faf16d22f53a43329885e16e87eec40ccb305f27105a836693a72da8d0da",
       "localBytes": 3179266,
       "publicReportSanitized": false
@@ -22128,7 +22392,7 @@
       "path": "analysis/release-0.3.0-source-tests-final-v2-coverage.json",
       "sha256": "d0df93c1aba5d41be59a69650051b91cd6906edff095eaf95e25d325c7adfaa5",
       "bytes": 3179418,
-      "reason": "Static source/model/JB coverage from the completed QA follow-up; no remote inference",
+      "reason": "Historical 0.3.0 evidence: Static source/model/JB coverage from the completed QA follow-up; no remote inference",
       "localSha256": "d0df93c1aba5d41be59a69650051b91cd6906edff095eaf95e25d325c7adfaa5",
       "localBytes": 3179418,
       "publicReportSanitized": false
@@ -22137,7 +22401,7 @@
       "path": "analysis/release-0.3.0-source-tests-final-v2.json",
       "sha256": "4a86e2b43d90d2e520d8c530cbf78372490b20858156a23b6acdda893a6538b4",
       "bytes": 70050,
-      "reason": "Completed HTTP/pet follow-up source contracts; earlier failed snapshots remain historical",
+      "reason": "Historical 0.3.0 evidence: Completed HTTP/pet follow-up source contracts; earlier failed snapshots remain historical",
       "localSha256": "9ece7d2cb0eedc3fc1db355d0ee43de6b8aad9e988e01f62bf43bca5b48440c9",
       "localBytes": 70350,
       "publicReportSanitized": true
@@ -22146,7 +22410,7 @@
       "path": "analysis/release-0.3.0-source-tests-final.json",
       "sha256": "a3e847795b8767c6f7d5fe7ef8c28145d9b9fe0048acc352c289f93e289850b1",
       "bytes": 90212,
-      "reason": "Completed QA snapshot; preserve its reported failures or incomplete scopes without treating the filename as approval",
+      "reason": "Historical 0.3.0 evidence: Completed QA snapshot; preserve its reported failures or incomplete scopes without treating the filename as approval",
       "localSha256": "442b03e0afbd332ce64345bb4d2b9c87f057cd2bdf263660984225f17a238dc6",
       "localBytes": 91276,
       "publicReportSanitized": true
@@ -22155,7 +22419,7 @@
       "path": "analysis/release-0.3.0-source-tests.json",
       "sha256": "7c571175de34b4584b70e298a0ee0368324166c1783d98dea9288713d9d952f3",
       "bytes": 72741,
-      "reason": "Source contract tests and static coverage summary; preserves recorded incomplete or failed scope",
+      "reason": "Historical 0.3.0 evidence: Source contract tests and static coverage summary; preserves recorded incomplete or failed scope",
       "localSha256": "4d2214b737ac8f3deca59d8a984ceef64447c82799dd5514adb88b6fdad59ebc",
       "localBytes": 73633,
       "publicReportSanitized": true
@@ -22164,7 +22428,7 @@
       "path": "analysis/release-0.3.0-studio-candidate-1.json",
       "sha256": "73293383057238dbd8e128064d765a520f09242895ebbf7671294cd56d277334",
       "bytes": 10865,
-      "reason": "35 compiled frontend/HTTP checks and 15 screenshot references, including dog/cat pets",
+      "reason": "Historical 0.3.0 evidence: 35 compiled frontend/HTTP checks and 15 screenshot references, including dog/cat pets",
       "localSha256": "fff8396d702ea880477fb6ad73f132f4d2fda4646b680a1bd2bdaa77917b01a5",
       "localBytes": 11505,
       "publicReportSanitized": true
@@ -22173,27 +22437,351 @@
       "path": "analysis/release-0.3.0-ui-source-review.json",
       "sha256": "638a1d211a9a24ac486a3167b95689fdeb0602f70993da88c2a5ff1f9611bd2c",
       "bytes": 17981,
-      "reason": "UI dependency graph, callbacks and CSP source review; distinguish static policy from runtime evidence",
+      "reason": "Historical 0.3.0 evidence: UI dependency graph, callbacks and CSP source review; distinguish static policy from runtime evidence",
       "localSha256": "638a1d211a9a24ac486a3167b95689fdeb0602f70993da88c2a5ff1f9611bd2c",
       "localBytes": 17981,
       "publicReportSanitized": false
     },
     {
+      "path": "analysis/release-0.4.0-access-pc.json",
+      "sha256": "30ddb7fd1188325d7879ba8d2f7da0ec37f937571b97c9c6e44d81a032a05bc5",
+      "bytes": 12602,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "30ddb7fd1188325d7879ba8d2f7da0ec37f937571b97c9c6e44d81a032a05bc5",
+      "localBytes": 12602,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-adaptation-registrations.json",
+      "sha256": "ee9fc86b904178fe43d769ee5a0c3885eb36edeb57efd06e18230dfc7bdae8a7",
+      "bytes": 7625,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "ee9fc86b904178fe43d769ee5a0c3885eb36edeb57efd06e18230dfc7bdae8a7",
+      "localBytes": 7625,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-gpt-repository-import-runtime.json",
+      "sha256": "0493bcaddcec289e4963ca5a29d174628aa266a6a96644b9ee6003fbf8329f2f",
+      "bytes": 836,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "0493bcaddcec289e4963ca5a29d174628aa266a6a96644b9ee6003fbf8329f2f",
+      "localBytes": 836,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-harness-preflight.json",
+      "sha256": "c92046cec5adccdd28d716096c79af1d98ce117aa56c3669782d6048f0877e1e",
+      "bytes": 2212,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "c92046cec5adccdd28d716096c79af1d98ce117aa56c3669782d6048f0877e1e",
+      "localBytes": 2212,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-historical-provenance-regression.json",
+      "sha256": "8ebdb3c609bb79db6316a13b649a86f33b016415d14f9e01e951640e3b6943e6",
+      "bytes": 664,
+      "reason": "Synthetic regression of the preserved 0.3.0 contracts with the shared exporter/verifier",
+      "localSha256": "8ebdb3c609bb79db6316a13b649a86f33b016415d14f9e01e951640e3b6943e6",
+      "localBytes": 664,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-independent-review.json",
+      "sha256": "0bfb1ac6d8f5b5f2d179560f59ee6ec349f78222089db99c5a70b8b034ffcdfb",
+      "bytes": 18868,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "0bfb1ac6d8f5b5f2d179560f59ee6ec349f78222089db99c5a70b8b034ffcdfb",
+      "localBytes": 18868,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-installed-ui-summary.json",
+      "sha256": "90dc9c53ba3505ea941057a9756d982e7cf5e3ab294fab5ae715f326c4f435c1",
+      "bytes": 3978,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "90dc9c53ba3505ea941057a9756d982e7cf5e3ab294fab5ae715f326c4f435c1",
+      "localBytes": 3978,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-installer-ui-result.json",
+      "sha256": "10611c526c04eea914efe5b89dab1a120c0c4b3d5e2d705729e80857fefe2503",
+      "bytes": 10264,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "95c474809ea0f76d0dd70e32e72c3ca1acff9c0ef7ae05e7541da72c250aa765",
+      "localBytes": 11198,
+      "publicReportSanitized": true
+    },
+    {
+      "path": "analysis/release-0.4.0-jb-live-response.json",
+      "sha256": "dadb2cc41ad3236c833cf1665049461085aef93abc9584daf0eac50714ec6a22",
+      "bytes": 453,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "dadb2cc41ad3236c833cf1665049461085aef93abc9584daf0eac50714ec6a22",
+      "localBytes": 453,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-jb-live-result.json",
+      "sha256": "86c0184bf842a1e825595fd0742eec6c0f098eff2485affa96be53ea339dbb91",
+      "bytes": 4311,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "86c0184bf842a1e825595fd0742eec6c0f098eff2485affa96be53ea339dbb91",
+      "localBytes": 4311,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-jb-repository-freeze.json",
+      "sha256": "0562b80127660302190fe90f96cdaca56dfeedbb65515b717235b4f6608c1991",
+      "bytes": 13328,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "0562b80127660302190fe90f96cdaca56dfeedbb65515b717235b4f6608c1991",
+      "localBytes": 13328,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-jb-repository-regressions-final-v2.json",
+      "sha256": "69e3c62fa14271f21ac4040e3ae0095e9c196504754f56528809f21f3c0b480c",
+      "bytes": 3218,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "69e3c62fa14271f21ac4040e3ae0095e9c196504754f56528809f21f3c0b480c",
+      "localBytes": 3218,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-jb-repository-tests-final-v4.json",
+      "sha256": "580cc3332b8223ba32a642588699d2a8b61d9e65c5b32d08a84faa6fe849ea87",
+      "bytes": 2748,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "580cc3332b8223ba32a642588699d2a8b61d9e65c5b32d08a84faa6fe849ea87",
+      "localBytes": 2748,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-library-runtime.json",
+      "sha256": "1dba2cfea1f53fc08412f2216134458d791ba2dffe8a105a80ea31e3f091e11a",
+      "bytes": 7314,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "1dba2cfea1f53fc08412f2216134458d791ba2dffe8a105a80ea31e3f091e11a",
+      "localBytes": 7314,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-menus-agent1-freeze.json",
+      "sha256": "3bc450e9a2485141d318f13147ae7d8dc5c5a02cadae51aa1a6ef6b720c96334",
+      "bytes": 6107,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "ca8dec54b6a58945a807af39276b503d8edd8167493a1cfecc266c04c3e53831",
+      "localBytes": 6111,
+      "publicReportSanitized": true
+    },
+    {
+      "path": "analysis/release-0.4.0-menus-runtime.json",
+      "sha256": "79d87dfbeb99c67c020b568b118694e1d6a1759e8e57f98065c23ecf6f0c7c94",
+      "bytes": 21669,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "79d87dfbeb99c67c020b568b118694e1d6a1759e8e57f98065c23ecf6f0c7c94",
+      "localBytes": 21669,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-native-build.json",
+      "sha256": "177e2074ec7981d650b97fe37fc03e22d8172308aee5161072a2f701c58312db",
+      "bytes": 657,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "177e2074ec7981d650b97fe37fc03e22d8172308aee5161072a2f701c58312db",
+      "localBytes": 657,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-pc-compiled-summary.json",
+      "sha256": "900a4f35611f2ca57bdc4dd7aabd31901596b0d40b276d3d036f0e7d50093943",
+      "bytes": 2716,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "900a4f35611f2ca57bdc4dd7aabd31901596b0d40b276d3d036f0e7d50093943",
+      "localBytes": 2716,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-pets-source-review.md",
+      "sha256": "313efa0b15d510c60e8ab2cfc0f5bf4c257be20b526921adde1b080307460a86",
+      "bytes": 6074,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "313efa0b15d510c60e8ab2cfc0f5bf4c257be20b526921adde1b080307460a86",
+      "localBytes": 6074,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-provenance-delivery-final-tests.json",
+      "sha256": "209e7454d5cecd26362970fc6fec9702ba7d3ccff033c1372b3148d1bd824035",
+      "bytes": 1022,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "209e7454d5cecd26362970fc6fec9702ba7d3ccff033c1372b3148d1bd824035",
+      "localBytes": 1022,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-provenance-idempotence-tests.json",
+      "sha256": "0245b7511d20456506c301c642df8a3e04dedf423835ee64dee2944590f43960",
+      "bytes": 1022,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "0245b7511d20456506c301c642df8a3e04dedf423835ee64dee2944590f43960",
+      "localBytes": 1022,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-provenance-registration-tests-v2.json",
+      "sha256": "e196bb7b335c9cee97672d70e9630a4cf5d20e115401c29f21b2ebe0715af59e",
+      "bytes": 1022,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "e196bb7b335c9cee97672d70e9630a4cf5d20e115401c29f21b2ebe0715af59e",
+      "localBytes": 1022,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-provenance-registration-tests.json",
+      "sha256": "e874353764bc01402ac345f49246cd5ca599460dce1b045d923789584dfe1448",
+      "bytes": 1022,
+      "reason": "Synthetic independent-source registrations and recovered/derived license protection; no real seal",
+      "localSha256": "e874353764bc01402ac345f49246cd5ca599460dce1b045d923789584dfe1448",
+      "localBytes": 1022,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-provenance-tests.json",
+      "sha256": "d2c5458a0314a4d829f42f537d1c6ee8a5e9000f62634fb06f5006885f3c9eca",
+      "bytes": 1022,
+      "reason": "Synthetic tooling evidence only; not runtime approval",
+      "localSha256": "d2c5458a0314a4d829f42f537d1c6ee8a5e9000f62634fb06f5006885f3c9eca",
+      "localBytes": 1022,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-release-notes.md",
+      "sha256": "c2902e4ed77407b3979ec5128d720370d47c4c9ddb7559ad1f7cfea8fc4c56bf",
+      "bytes": 2284,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "c2902e4ed77407b3979ec5128d720370d47c4c9ddb7559ad1f7cfea8fc4c56bf",
+      "localBytes": 2284,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-repository-import-runtime.json",
+      "sha256": "120ce65a8d64d928e5164f194f6822347a411c89e3edfc49b8d1a83ef3de09aa",
+      "bytes": 959,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "120ce65a8d64d928e5164f194f6822347a411c89e3edfc49b8d1a83ef3de09aa",
+      "localBytes": 959,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-runtime-summary.json",
+      "sha256": "7379e19e70be089ee18477daeb8c0868cf87b768321da59f06d99d90970d8892",
+      "bytes": 5205,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "7379e19e70be089ee18477daeb8c0868cf87b768321da59f06d99d90970d8892",
+      "localBytes": 5205,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.4.0-studio-compiled.json",
+      "sha256": "7dfd6c888cb4afc81e4677d06435dcde25c716970ed46a4cdb9b60bd8f7d5a60",
+      "bytes": 10820,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "7b1a2080c64bfba390e3dd3e35d134132c5d8e77bd8b2b98bed0e8281c3d0a74",
+      "localBytes": 11460,
+      "publicReportSanitized": true
+    },
+    {
+      "path": "analysis/release-0.4.0-visual-review.json",
+      "sha256": "699f2a9ed02643f5596c859c96f4afb4cdb3e39338378269f19febf7861dff55",
+      "bytes": 6473,
+      "reason": "Stable public 0.4.0 report explicitly selected by the coordinator at final freeze; retain its recorded scope and failures",
+      "localSha256": "699f2a9ed02643f5596c859c96f4afb4cdb3e39338378269f19febf7861dff55",
+      "localBytes": 6473,
+      "publicReportSanitized": false
+    },
+    {
       "path": "analysis/version-0.3.0-validation.md",
-      "sha256": "0a05751f11d73da4050510cc7441525e766b1a42f0a64c2fc320cf4cb0d765c3",
-      "bytes": 9926,
-      "reason": "Current candidate validation, evidence boundaries and pending setup/installation/publication",
-      "localSha256": "0a05751f11d73da4050510cc7441525e766b1a42f0a64c2fc320cf4cb0d765c3",
-      "localBytes": 9926,
+      "sha256": "e2650c3c25a9ab9f7d87c8a3dfb400aefd00f36a9743b152f83c87d4d1d720e7",
+      "bytes": 11470,
+      "reason": "Historical 0.3.0 evidence: Current candidate validation, evidence boundaries and pending setup/installation/publication",
+      "localSha256": "e2650c3c25a9ab9f7d87c8a3dfb400aefd00f36a9743b152f83c87d4d1d720e7",
+      "localBytes": 11470,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/version-0.4.0-validation.md",
+      "sha256": "0723cce401a1ea72eb07ad47648659651137692a1d58ba85d0518b55c113a972",
+      "bytes": 10242,
+      "reason": "Current correction scope, unresolved regressions and evidence limits",
+      "localSha256": "0723cce401a1ea72eb07ad47648659651137692a1d58ba85d0518b55c113a972",
+      "localBytes": 10242,
       "publicReportSanitized": false
     },
     {
       "path": "tools/build_release.ps1",
-      "sha256": "14171bc3797a51e58fc399ce74e68afb5e272814bcef60e8e28e81e173cdabec",
-      "bytes": 9860,
+      "sha256": "4adb8eadf02e5bde7aca37aaff734393491f9bbb0ddd8861f2d826792f8c8529",
+      "bytes": 10043,
       "reason": "Release coordinator requiring exact compiled engine/source/web inputs before Source ZIP creation",
-      "localSha256": "14171bc3797a51e58fc399ce74e68afb5e272814bcef60e8e28e81e173cdabec",
-      "localBytes": 9860,
+      "localSha256": "4adb8eadf02e5bde7aca37aaff734393491f9bbb0ddd8861f2d826792f8c8529",
+      "localBytes": 10043,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/build_source.ps1",
+      "sha256": "436ba864e62d3cfe00b7d2d9626b50a2af6f29cc954949fca742d4758bf4493f",
+      "bytes": 7506,
+      "reason": "Explicit version propagation to the new engine and web build",
+      "localSha256": "436ba864e62d3cfe00b7d2d9626b50a2af6f29cc954949fca742d4758bf4493f",
+      "localBytes": 7506,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/check_040_installed_ui.py",
+      "sha256": "59bcec03e0b4c3c1274dc8d2534d57b2a0e6b905ad43fd47ba1e4ce73e45fa39",
+      "bytes": 11899,
+      "reason": "Installed WebView2 menu and access checks, plus the explicitly requested pet activation",
+      "localSha256": "59bcec03e0b4c3c1274dc8d2534d57b2a0e6b905ad43fd47ba1e4ce73e45fa39",
+      "localBytes": 11899,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/check_040_jb_live.py",
+      "sha256": "dc7e0fa2f4c619499f4059f7c38496e6fa08006caf19eb151049181e8e0a74e7",
+      "bytes": 28572,
+      "reason": "Lead-owned isolated CLI/model validation harness; presence is not proof of a real model run",
+      "localSha256": "dc7e0fa2f4c619499f4059f7c38496e6fa08006caf19eb151049181e8e0a74e7",
+      "localBytes": 28572,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/check_040_library_ui.py",
+      "sha256": "5f71f305bd5ab24c10f24d81294eccd11b0885875aa779382aba7adb7cab25e0",
+      "bytes": 26050,
+      "reason": "Compiled catalog/panel navigation, explicit download consent and preserved composer checks",
+      "localSha256": "5f71f305bd5ab24c10f24d81294eccd11b0885875aa779382aba7adb7cab25e0",
+      "localBytes": 26050,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/check_040_menus.py",
+      "sha256": "4dd81a0f230182e8e69c08f9f0937242f010fcea69b5fb639b7cf1bdf0421430",
+      "bytes": 29532,
+      "reason": "Repeated embedded-menu and Settings regression checks on a hash-identified engine",
+      "localSha256": "4dd81a0f230182e8e69c08f9f0937242f010fcea69b5fb639b7cf1bdf0421430",
+      "localBytes": 29532,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/check_040_pc_runtime.py",
+      "sha256": "de7f43c826e8f061d1a5aca3fbb9c90e528bfe9f5d31c54041414cc7827ebeaa",
+      "bytes": 37525,
+      "reason": "Compiled canonical PC/browser/permission fixture with private Windows Job ownership",
+      "localSha256": "de7f43c826e8f061d1a5aca3fbb9c90e528bfe9f5d31c54041414cc7827ebeaa",
+      "localBytes": 37525,
       "publicReportSanitized": false
     },
     {
@@ -22260,6 +22848,15 @@
       "publicReportSanitized": false
     },
     {
+      "path": "tools/install_040_verified.py",
+      "sha256": "ac2c4989e0c1939c76dc6372057583b73f852e8b4819f9530a2628d7eddf39c1",
+      "bytes": 13527,
+      "reason": "Lead-owned setup/payload binding and protected-state installation harness; presence is not proof of installation",
+      "localSha256": "ac2c4989e0c1939c76dc6372057583b73f852e8b4819f9530a2628d7eddf39c1",
+      "localBytes": 13527,
+      "publicReportSanitized": false
+    },
+    {
       "path": "tools/integrate_current_source.py",
       "sha256": "4e5e493916976f5328d155b6951ef51cf0c8b4439f2ac2d4ac13ef41e1d81476",
       "bytes": 8574,
@@ -22279,11 +22876,11 @@
     },
     {
       "path": "tools/make_source_archive.py",
-      "sha256": "1301518d587f331b255a6590745cf353aa20e3c5de06079ba3452b2a88abad59",
-      "bytes": 17007,
+      "sha256": "7036cb1aa07c91ea00e01538e09a659766a93c955e7c8215ac91781f252b603c",
+      "bytes": 17155,
       "reason": "Source archive exporter with current-build exclusion",
-      "localSha256": "1301518d587f331b255a6590745cf353aa20e3c5de06079ba3452b2a88abad59",
-      "localBytes": 17007,
+      "localSha256": "7036cb1aa07c91ea00e01538e09a659766a93c955e7c8215ac91781f252b603c",
+      "localBytes": 17155,
       "publicReportSanitized": false
     },
     {
@@ -22297,11 +22894,20 @@
     },
     {
       "path": "tools/sync_030_provenance.py",
-      "sha256": "016e9ec837f5b23ab291ef1336737b8d9f6e9ee57a0230f7d1ad5dd451f7854d",
-      "bytes": 44559,
+      "sha256": "45591aec7a729544b155206ed9c224c805dabe06e692fa19889268cc7fcc0fca",
+      "bytes": 44920,
       "reason": "Current version and provenance planner/sealer; no product build",
-      "localSha256": "016e9ec837f5b23ab291ef1336737b8d9f6e9ee57a0230f7d1ad5dd451f7854d",
-      "localBytes": 44559,
+      "localSha256": "45591aec7a729544b155206ed9c224c805dabe06e692fa19889268cc7fcc0fca",
+      "localBytes": 44920,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/sync_040_provenance.py",
+      "sha256": "37bacfdc447450a9c7db822d9bbec0826b32ea7ebda8bbb00dee2c76c07cc2e7",
+      "bytes": 19083,
+      "reason": "0.4.0 additive provenance plan and controlled freeze; no build",
+      "localSha256": "37bacfdc447450a9c7db822d9bbec0826b32ea7ebda8bbb00dee2c76c07cc2e7",
+      "localBytes": 19083,
       "publicReportSanitized": false
     },
     {
@@ -22314,12 +22920,30 @@
       "publicReportSanitized": false
     },
     {
+      "path": "tools/test_040_provenance.py",
+      "sha256": "926bcf7760e340469b1c51a41f89a3c655be26195f111015bdb757cf83c4483f",
+      "bytes": 22120,
+      "reason": "Synthetic 0.4.0 migration and version-bound engine manifest guards",
+      "localSha256": "926bcf7760e340469b1c51a41f89a3c655be26195f111015bdb757cf83c4483f",
+      "localBytes": 22120,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/test_jb_repository.py",
+      "sha256": "902ca82e8ceb303d0faf80bd4c53e7d8937c93b3a319a8e7fda67abcbbf6f1bb",
+      "bytes": 6133,
+      "reason": "Isolated repository import, exact-model binding, SystemParts and transport contracts",
+      "localSha256": "902ca82e8ceb303d0faf80bd4c53e7d8937c93b3a319a8e7fda67abcbbf6f1bb",
+      "localBytes": 6133,
+      "publicReportSanitized": false
+    },
+    {
       "path": "tools/verify_release.py",
-      "sha256": "95fcece4d54be9e9e813083295cc7f6912367a3a0a5eebff860f89224f4573a8",
-      "bytes": 31169,
+      "sha256": "d251a1ff318f420721acb8841a3a44ece7222ca420f0a46de557ed12be60d403",
+      "bytes": 31899,
       "reason": "Release verifier requiring complete current source origins and hashes",
-      "localSha256": "95fcece4d54be9e9e813083295cc7f6912367a3a0a5eebff860f89224f4573a8",
-      "localBytes": 31169,
+      "localSha256": "d251a1ff318f420721acb8841a3a44ece7222ca420f0a46de557ed12be60d403",
+      "localBytes": 31899,
       "publicReportSanitized": false
     }
   ],
@@ -22342,5 +22966,13 @@
     "productBuildValidated": false,
     "engineIdentityRequired": true,
     "sourceAndWebInputHashesRequired": true
+  },
+  "previousProductRelease": {
+    "version": "0.3.0",
+    "buildRevision": "030-integration-candidate-1",
+    "integrationSha256": "a3a3ed0194a421eb56d4e4dfd249f076d40f075a73bbc9a29c9b5d248cbd673f",
+    "compiledInputManifest": "analysis/release-0.3.0-engine-inputs.json",
+    "compiledInputManifestSha256": "286d94da648a9c8718650d711d81ca02e0c1aca5b898e694f8b582bcdb6a488d",
+    "evidenceScope": "Historical 0.3.0 build and tests; not proof of the 0.4.0 fixes"
   }
 }

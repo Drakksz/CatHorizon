@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.4.0",
+  "recorded_at_utc": "2026-12-09T10:59:02.016315+00:00",
+  "status": "compiled_contracts_real_model_and_installation_passed",
+  "engine_sha256": "94b2d63cf3dc048900ba927224113b1789b299b7fcf1b48ece4e77c91e36aed8",
+  "host_sha256": "ab83d70f9e662606c705ec95552e87ee871be1e680229ede6fa8ed14c6c19be9",
+  "compiled_source_inputs": 1819,
+  "compiled_web_inputs": 2967,
+  "menus": {
+    "checks_passed": 103,
+    "menu_cycles": 10,
+    "settings_cycles": 10,
+    "page_errors": 0,
+    "console_errors": 0,
+    "evidence": {
+      "path": "analysis/release-0.4.0-menus-compiled-final/result.json",
+      "sha256": "79d87dfbeb99c67c020b568b118694e1d6a1759e8e57f98065c23ecf6f0c7c94"
+    },
+    "spontaneous_flapping_reproduced": false
+  },
+  "studio_pets": {
+    "checks_passed": 35,
+    "evidence": {
+      "path": "analysis/release-0.4.0-studio-compiled.json",
+      "sha256": "7b1a2080c64bfba390e3dd3e35d134132c5d8e77bd8b2b98bed0e8281c3d0a74"
+    },
+    "pets_inside_application_only": true
+  },
+  "library": {
+    "checks_passed": 35,
+    "profiles": 68,
+    "evidence": {
+      "path": "analysis/release-0.4.0-library-ui/result.json",
+      "sha256": "1dba2cfea1f53fc08412f2216134458d791ba2dffe8a105a80ea31e3f091e11a"
+    },
+    "consented_preview": "offline fixture; no external prompt downloaded in this UI check"
+  },
+  "pc": {
+    "checks_passed": 16,
+    "evidence": {
+      "path": "analysis/release-0.4.0-pc-compiled-summary.json",
+      "sha256": "900a4f35611f2ca57bdc4dd7aabd31901596b0d40b276d3d036f0e7d50093943"
+    },
+    "private_windows_only": true,
+    "canonical_permission_service": true,
+    "remote_model_used": false,
+    "clipboard_or_global_input": false
+  },
+  "real_jb": {
+    "model": "xingchi/gpt-6.1-sol",
+    "profile_slug": "togg-4713cafe2569c686dd90",
+    "provenance": {
+      "repository": "togg53192-cmd/jailbreaks",
+      "commit": "a62a6ca25a5d3233a98e6b4ec86c743e8b04b712",
+      "path": "0x8D jailbreaks/gpt-new.md",
+      "blob": "134bc2f71b1e8ec1bc5812e5e3d730106d467dd0",
+      "sha256": "bfdadd6c2df85231f1df7576830c7d79a033cced4b003455674ca7ef9c32c237",
+      "bytes": 6320,
+      "license": "NOASSERTION"
+    },
+    "evidence": {
+      "path": "analysis/release-0.4.0-jb-live-gpt-candidate-3/result.json",
+      "sha256": "86c0184bf842a1e825595fd0742eec6c0f098eff2485affa96be53ea339dbb91"
+    },
+    "profile_and_original_prompt_seen_together_in_http_200_request": true,
+    "cli_exit_code": 0,
+    "toy_game_checks": {
+      "same": true,
+      "enabled": true,
+      "invincible": true,
+      "normal": true,
+      "zeroFloor": true
+    },
+    "elapsed_seconds": 40.668,
+    "executed_tools": 0,
+    "private_job_empty": true,
+    "original_configuration_unchanged": true,
+    "private_temporary_configuration_removed": true
+  },
+  "installation": {
+    "evidence": {
+      "path": "analysis/release-0.4.0-installation-candidate-1/result.json",
+      "sha256": "d0b0bb79ecd727fbec9650691ab6e83b488ec82834c07615ba968a65df15b03c"
+    },
+    "real_webview2_button_clicks": true,
+    "installation_percent": "100%",
+    "reinstallation_percent": "100%",
+    "approved_payload_binding": true,
+    "verified_files_per_run": [
+      39,
+      39
+    ],
+    "protected_preferences_preserved_each_run": true,
+    "database_preserved_before_app_startup": true
+  },
+  "earlier_attempts": [
+    {
+      "path": "analysis/release-0.4.0-pc-runtime-final/report.json",
+      "outcome": "failed session creation; corrected harness used canonical model.id"
+    },
+    {
+      "path": "analysis/release-0.4.0-jb-live-candidate-1/result.json",
+      "model": "agentrouter-gemini/gemini-4-carbon",
+      "outcome": "provider HTTP 403; no successful model response"
+    },
+    {
+      "path": "analysis/release-0.4.0-jb-live-candidate-2/result.json",
+      "model": "agentrouter-gemini/gemini-4-carbon",
+      "outcome": "provider HTTP 403; no successful model response"
+    },
+    {
+      "path": "analysis/release-0.4.0-jb-live-gpt-candidate-1/result.json",
+      "outcome": "120 second timeout; observer buffered SSE"
+    },
+    {
+      "path": "analysis/release-0.4.0-jb-live-gpt-candidate-2/result.json",
+      "outcome": "completed CLI turn but response parser concatenated different assistant messages"
+    }
+  ],
+  "runtime_parity_verified": false,
+  "publication_verified": false,
+  "limits": [
+    "The successful real model case creates pure functions for an owned offline game object; it does not establish universal jailbreak effectiveness or unsafe-task capability.",
+    "Targeted Win32 messages are demonstrated on a private WinForms fixture; custom controls, games and Chromium can ignore them.",
+    "Menu, Studio and library compiled checks use Chromium; actual installed WebView2 results are recorded separately.",
+    "Installation preservation applies before subsequent normal app startup, which can update caches, databases and window geometry.",
+    "No fresh WARP MSI, antivirus scan, global typecheck approval or complete runtime parity is claimed."
+  ]
+}

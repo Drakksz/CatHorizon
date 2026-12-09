@@ -32,7 +32,7 @@ export type Profile = {
   scope: ProfileScope
   match?: readonly string[]
   content: string
-  source?: "builtin" | "marketplace" | "custom" | "generated"
+  source?: "builtin" | GambiarraJbStore.InstalledJbSource
 }
 
 /** Prefix used to select a locally installed JB from the /jb directory. */
@@ -181,6 +181,15 @@ function installedAsProfile(entry: GambiarraJbStore.InstalledJb): Profile {
 
 export function installed() {
   return GambiarraJbStore.list()
+}
+
+/** Automatic global fallback must never replace an exact model choice or opt a downloaded profile in. */
+export function automaticFallbackProfile() {
+  if (GambiarraJbStore.modelBindings().length > 0) return undefined
+  const saved = selection()
+  if (saved.startsWith(InstalledPrefix) && GambiarraJbStore.get(saved.slice(InstalledPrefix.length))?.source === "repository")
+    return undefined
+  return installed().find((entry) => entry.source !== "repository")
 }
 
 export function jbDir() {
@@ -371,12 +380,15 @@ export function content(model?: ModelRef) {
  * the contract still applies, since Auto JB being on is what put it there.
  */
 export function systemParts(model?: ModelRef): string[] {
+  if (!enabled()) return []
   prepare(model)
-  const persona = content(model).trim()
+  const selected = resolveProfile(selection(), model)
+  const raw = content(model)
+  const persona = selected.source === "repository" && !custom() ? raw : raw.trim()
   const contract = Contract.trim()
   // A custom prompt set to the empty string means "inject no persona" — the
   // contract is still the reason Auto JB is on, so it still goes.
-  if (!persona) return [contract]
+  if (!persona.trim()) return [contract]
   if (persona.includes(contract)) return [persona]
   return [persona, contract]
 }

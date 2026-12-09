@@ -642,10 +642,56 @@
   }
 
   function findVisibleComposer() {
-    const list = document.querySelectorAll("[data-component=composer]");
-    for (let i = 0; i < list.length; i++) {
-      const r = list[i].getBoundingClientRect();
-      if (r.width > 40 && r.height > 20) return list[i];
+    // Prefer the real input surface. Older and alternative renderers do not
+    // always carry the same form marker, especially after returning from Settings.
+    for (const selector of [
+      '[data-component="composer"]',
+      '[data-component="composer-editor"]',
+      '[data-slot="new-session-composer"]',
+      '[data-component="dock-prompt"]:not([data-kind="question"])',
+      '[data-cathorizon-pet-host]',
+    ]) {
+      for (const node of document.querySelectorAll(selector)) {
+        if (node.closest('[aria-hidden="true"]')) continue;
+        const r = visiblePetBounds(node);
+        if (r && r.right - r.left > 40 && r.bottom - r.top > 20) return node;
+      }
+    }
+    return null;
+  }
+
+  function visiblePetBounds(node) {
+    if (!node || !node.isConnected || node.closest("[hidden],[inert]")) return null;
+    const original = node.getBoundingClientRect();
+    if (!original.width || !original.height) return null;
+    const bounds = {
+      left: Math.max(0, original.left), top: Math.max(0, original.top),
+      right: Math.min(window.innerWidth, original.right), bottom: Math.min(window.innerHeight, original.bottom),
+    };
+    for (let parent = node; parent; parent = parent.parentElement) {
+      const style = getComputedStyle(parent);
+      if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse" || Number(style.opacity) === 0) return null;
+      if (parent === node) continue;
+      const r = parent.getBoundingClientRect();
+      if (/hidden|clip|scroll|auto/.test(style.overflowX)) {
+        bounds.left = Math.max(bounds.left, r.left);
+        bounds.right = Math.min(bounds.right, r.right);
+      }
+      if (/hidden|clip|scroll|auto/.test(style.overflowY)) {
+        bounds.top = Math.max(bounds.top, r.top);
+        bounds.bottom = Math.min(bounds.bottom, r.bottom);
+      }
+    }
+    return bounds.right > bounds.left && bounds.bottom > bounds.top ? bounds : null;
+  }
+
+  function visibleComposerPet(comp) {
+    const host = comp.closest("[data-cathorizon-pet-host]") || comp.parentElement;
+    for (const stage of host?.querySelectorAll(".gb-dog-pet-stage") || []) {
+      if (stage.dataset.cathorizonPet !== state.mascot.primary) continue;
+      const bounds = visiblePetBounds(stage);
+      const r = stage.getBoundingClientRect();
+      if (bounds && bounds.right - bounds.left >= r.width - 1 && bounds.bottom - bounds.top >= r.height - 1) return stage;
     }
     return null;
   }
@@ -667,7 +713,11 @@
       mascotDock.style.display = "none";
       return;
     }
-    if (!state.mascot.duo && ["cat", "dog"].includes(state.mascot.primary) && comp.closest("[data-cathorizon-pet-host]")?.querySelector(".gb-dog-pet-stage")) { mascotDock.style.display = "none"; return; }
+    // A mounted but hidden/clipped native sprite cannot replace the fallback.
+    if (!state.mascot.duo && ["cat", "dog"].includes(state.mascot.primary) && visibleComposerPet(comp)) {
+      mascotDock.style.display = "none";
+      return;
+    }
     const r = comp.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0 || r.bottom < 0 || r.top > window.innerHeight) {
       mascotDock.style.display = "none";
@@ -694,7 +744,7 @@
       return;
     }
     const desired = [state.mascot.primary || "cat"];
-    if (state.mascot.duo && state.mascot.secondary) desired.push(state.mascot.secondary);
+    if (state.mascot.duo) desired.push(state.mascot.secondary || (desired[0] === "dog" ? "cat" : "dog"));
     const sig = desired.join(",") + "|" + state.mascot.position + "|" + state.mascot.scale + "|" + (state.mascot.glow ? 1 : 0);
     if (mascotDock.dataset.sig !== sig) {
       clearMascotDock();
@@ -975,6 +1025,8 @@
     syncComposerRim();
     syncMascots();
     window.dispatchEvent(new CustomEvent("cathorizon:pet-changed"));
+    petsTrigger.setAttribute("aria-pressed", String(state.mascot.enabled));
+    petsTrigger.title = state.mascot.enabled ? "Pets ativados · configurar gato, cachorro ou dupla" : "Pets desativados · clique para configurar";
     renderHudPill();
     syncHomeUsageCard();
     mediaTrigger.style.display = state.media.enabled ? "inline-flex" : "none";
@@ -1178,6 +1230,15 @@
     },
   }, ICONS.studio(), el("span", null, "Studio"));
 
+  const petsTrigger = el("button", {
+    type: "button",
+    className: "ch-st-trigger ch-pet-trigger",
+    id: "chPetsTrigger",
+    "aria-label": "Abrir controles de pets",
+    "aria-pressed": String(state.mascot.enabled),
+    onClick: (e) => { e.stopPropagation(); openModal("appearance"); },
+  }, el("span", null, "Pets"));
+
   const TABS = [
     { id: "appearance", label: "Aparência" },
     { id: "usage", label: "Uso & Handoff" },
@@ -1268,8 +1329,95 @@
 
   // ===================== TAB 1: APARÊNCIA =====================
   let sceneFilter = "";
-  function renderAppearanceTab() {
-    modalBody.replaceChildren();
+  function renderPetsCard(errorMessage = "") {
+    const status = el("span", {
+      className: "ch-st-status-line", role: "status", "aria-live": "polite",
+      dataset: errorMessage ? { err: "1" } : {},
+    }, errorMessage);
+    const save = async (patch) => {
+      const previousMascot = structuredClone(state.mascot);
+      const controls = [...card.querySelectorAll("button, input, select")];
+      const disabled = controls.map((control) => control.disabled);
+      controls.forEach((control) => { control.disabled = true; });
+      status.textContent = "Salvando preferência de pets…";
+      delete status.dataset.err;
+      try {
+        const res = await patchStudioState({ mascot: patch });
+        if (!res.ok) throw new Error("Falha ao salvar pets.");
+        if (modalOpen && activeTab === "appearance" && card.isConnected) renderAppearanceTab();
+      } catch {
+        const persisted = await apiJson("/_larpcode/studio/state").catch(() => null);
+        state = persisted?.ok && persisted.data?.state
+          ? mergeState(DEFAULT_STATE, persisted.data.state)
+          : mergeState(state, { mascot: previousMascot });
+        applyVisualState();
+        if (modalOpen && activeTab === "appearance" && card.isConnected) {
+          renderAppearanceTab("Não foi possível salvar. A última preferência conhecida foi restaurada; tente novamente.");
+        }
+      } finally {
+        controls.forEach((control, index) => { control.disabled = disabled[index]; });
+      }
+    };
+    const card = el("section", { className: "ch-st-card ch-pet-card", "aria-label": "Pets no aplicativo" },
+      el("div", { className: "ch-st-card-head" },
+        el("h3", { className: "ch-st-card-title" }, "Pets no aplicativo"),
+        el("span", { className: "ch-st-badge" }, state.mascot.enabled ? "Ativados" : "Desativados"),
+      ),
+      el("p", { className: "ch-st-muted" }, "Gato, cachorro ou dupla acima do campo de mensagem. Sua escolha permanece ao fechar as configurações e reabrir o app."),
+      el("div", { className: "ch-pet-choices" },
+        ...[
+          ["Gato", { enabled: true, primary: "cat", duo: false }],
+          ["Cachorro", { enabled: true, primary: "dog", duo: false }],
+          ["Gato + cachorro", { enabled: true, primary: "cat", secondary: "dog", duo: true }],
+          ["Desativar pets", { enabled: false }],
+        ].map(([label, patch]) => el("button", {
+          type: "button", className: "ch-st-btn",
+          "aria-pressed": String(Object.entries(patch).every(([key, value]) => state.mascot[key] === value)),
+          onClick: () => save(patch),
+        }, label)),
+      ),
+      el("div", { className: "ch-st-row" },
+        el("label", { className: "ch-st-toggle" },
+          el("input", { type: "checkbox", "aria-label": "Ativar pet", "data-cathorizon-pet-control": "enabled", checked: state.mascot.enabled, onChange: (e) => save({ enabled: e.target.checked }) }),
+          "Mostrar pets no campo de mensagem",
+        ),
+        el("label", { className: "ch-st-toggle" },
+          el("input", { type: "checkbox", "aria-label": "Dupla de pets", "data-cathorizon-pet-control": "duo", checked: state.mascot.duo, onChange: (e) => save({ duo: e.target.checked, ...(e.target.checked && !state.mascot.secondary ? { secondary: state.mascot.primary === "dog" ? "cat" : "dog" } : {}) }) }),
+          "Modo dupla",
+        ),
+        el("label", { className: "ch-st-toggle" },
+          el("input", { type: "checkbox", "aria-label": "Aura do pet", "data-cathorizon-pet-control": "glow", checked: state.mascot.glow, onChange: (e) => save({ glow: e.target.checked }) }),
+          "Aura suave",
+        ),
+      ),
+      el("div", { className: "ch-st-row" },
+        el("label", { className: "ch-st-field" }, "Principal",
+          el("select", { className: "ch-st-select", "aria-label": "Pet principal", "data-cathorizon-pet-control": "primary", onChange: (e) => save({ primary: e.target.value }) },
+            MASCOT_OPTIONS.map((m) => el("option", { value: m.id, selected: state.mascot.primary === m.id }, m.label)),
+          ),
+        ),
+        el("label", { className: "ch-st-field" }, "Secundário",
+          el("select", { className: "ch-st-select", "aria-label": "Pet secundário", "data-cathorizon-pet-control": "secondary", disabled: !state.mascot.duo, onChange: (e) => save({ secondary: e.target.value }) },
+            el("option", { value: "", selected: !state.mascot.secondary }, "Automático (gato ou cachorro)"),
+            MASCOT_OPTIONS.map((m) => el("option", { value: m.id, selected: state.mascot.secondary === m.id }, m.label)),
+          ),
+        ),
+        el("label", { className: "ch-st-field" }, "Posição",
+          el("select", { className: "ch-st-select", "aria-label": "Posição do pet", "data-cathorizon-pet-control": "position", onChange: (e) => save({ position: e.target.value }) },
+            [["right", "Direita"], ["center", "Centro"], ["left", "Esquerda"]].map(([value, label]) => el("option", { value, selected: state.mascot.position === value }, label)),
+          ),
+        ),
+        el("label", { className: "ch-st-field" }, `Escala: ${state.mascot.scale}x`,
+          el("input", { type: "range", "aria-label": "Escala do pet", "data-cathorizon-pet-control": "scale", min: "0.7", max: "1.5", step: "0.1", value: String(state.mascot.scale), onChange: (e) => save({ scale: Number(e.target.value) }) }),
+        ),
+      ),
+      status,
+    );
+    return card;
+  }
+
+  function renderAppearanceTab(petError = "") {
+    modalBody.replaceChildren(renderPetsCard(petError));
 
     // 1. Theme Presets + Custom Builder
     const themeGrid = el("div", { className: "ch-st-grid-3" });
@@ -1613,43 +1761,6 @@
         ),
         el("span", { className: "ch-st-muted" }, `Brilho: ${state.prism.intensity}%`),
         el("input", { type: "range", min: "10", max: "100", value: String(state.prism.intensity), onChange: (e) => { patchStudioState({ prism: { intensity: Number(e.target.value) } }); renderAppearanceTab(); } }),
-      ),
-      el("div", { className: "ch-st-row" },
-        el("label", { className: "ch-st-toggle" },
-          el("input", { type: "checkbox", "aria-label": "Ativar pet", "data-cathorizon-pet-control": "enabled", checked: state.mascot.enabled, onChange: async (e) => { await patchStudioState({ mascot: { enabled: e.target.checked } }); renderAppearanceTab(); } }),
-          "Ativar mascote pixel-art no composer",
-        ),
-        el("label", { className: "ch-st-toggle" },
-          el("input", { type: "checkbox", "aria-label": "Dupla de pets", "data-cathorizon-pet-control": "duo", checked: state.mascot.duo, onChange: async (e) => { await patchStudioState({ mascot: { duo: e.target.checked, secondary: e.target.checked && !state.mascot.secondary ? "dragon" : state.mascot.secondary } }); renderAppearanceTab(); } }),
-          "Modo dupla",
-        ),
-        el("label", { className: "ch-st-toggle" },
-          el("input", { type: "checkbox", "aria-label": "Aura do pet", "data-cathorizon-pet-control": "glow", checked: state.mascot.glow, onChange: (e) => patchStudioState({ mascot: { glow: e.target.checked } }) }),
-          "Aura suave",
-        ),
-      ),
-      el("div", { className: "ch-st-row" },
-        el("label", { className: "ch-st-field" }, "Principal",
-          el("select", { className: "ch-st-select", "aria-label": "Pet principal", "data-cathorizon-pet-control": "primary", onChange: (e) => patchStudioState({ mascot: { primary: e.target.value } }) },
-            MASCOT_OPTIONS.map((m) => el("option", { value: m.id, selected: state.mascot.primary === m.id }, m.label)),
-          ),
-        ),
-        el("label", { className: "ch-st-field" }, "Secundário",
-          el("select", { className: "ch-st-select", "aria-label": "Pet secundário", "data-cathorizon-pet-control": "secondary", disabled: !state.mascot.duo, onChange: (e) => patchStudioState({ mascot: { secondary: e.target.value } }) },
-            el("option", { value: "", selected: !state.mascot.secondary }, "Nenhum"),
-            MASCOT_OPTIONS.map((m) => el("option", { value: m.id, selected: state.mascot.secondary === m.id }, m.label)),
-          ),
-        ),
-        el("label", { className: "ch-st-field" }, "Posição",
-          el("select", { className: "ch-st-select", "aria-label": "Posição do pet", "data-cathorizon-pet-control": "position", onChange: (e) => patchStudioState({ mascot: { position: e.target.value } }) },
-            [["right", "Direita"], ["center", "Centro"], ["left", "Esquerda"]].map(([v, l]) =>
-              el("option", { value: v, selected: state.mascot.position === v }, l),
-            ),
-          ),
-        ),
-        el("label", { className: "ch-st-field" }, `Escala: ${state.mascot.scale}x`,
-          el("input", { type: "range", "aria-label": "Escala do pet", "data-cathorizon-pet-control": "scale", min: "0.7", max: "1.5", step: "0.1", value: String(state.mascot.scale), onChange: (e) => { patchStudioState({ mascot: { scale: Number(e.target.value) } }); renderAppearanceTab(); } }),
-        ),
       ),
     ));
   }
@@ -2611,8 +2722,10 @@
     const host = hosts[0] || document.body;
     const floating = host === document.body;
     studioTrigger.classList.toggle("ch-st-trigger-floating", floating);
+    petsTrigger.classList.toggle("ch-st-trigger-floating", floating);
     mediaTrigger.classList.toggle("ch-md-trigger-floating", floating);
     if (studioTrigger.parentNode !== host) host.prepend(studioTrigger);
+    if (petsTrigger.parentNode !== host) host.prepend(petsTrigger);
     if (mediaTrigger.parentNode !== host) host.prepend(mediaTrigger);
   }
 
@@ -2772,6 +2885,7 @@
       hudPill.remove();
       hudDrawer.remove();
       studioTrigger.remove();
+      petsTrigger.remove();
       mediaTrigger.remove();
       mediaPanel.remove();
       modalBackdrop.remove();

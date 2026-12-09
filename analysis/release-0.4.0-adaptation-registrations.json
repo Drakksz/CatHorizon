@@ -1,0 +1,178 @@
+[
+  {
+    "path": "packages/core/src/gambiarra-jb-store.ts",
+    "reason": "Preserve installed profiles and bind an optional repository profile to an exact provider/model"
+  },
+  {
+    "path": "packages/core/src/larpcode-abliterated.ts",
+    "reason": "Respect OFF and the explicitly selected repository profile in canonical system parts"
+  },
+  {
+    "path": "packages/core/src/plugin/larpcode-jb-enforce.ts",
+    "reason": "Preserve explicit profile selection and existing enforcement behavior"
+  },
+  {
+    "path": "packages/core/src/tool/plugin/autojb.ts",
+    "reason": "Integrate optional repository browse/import/select through the canonical authorized Auto JB tool"
+  },
+  {
+    "path": "packages/core/src/permission.ts",
+    "reason": "Apply explicit access presets inside canonical Permission.Service without overwriting manual rules"
+  },
+  {
+    "path": "packages/core/src/plugin/internal.ts",
+    "reason": "Register the authorized Windows computer tool through the existing tool plugin lifecycle"
+  },
+  {
+    "path": "packages/protocol/src/groups/permission.ts",
+    "reason": "Expose current profile/session access wire contract"
+  },
+  {
+    "path": "packages/server/src/handlers/permission.ts",
+    "reason": "Read and persist explicit access selection through the authenticated current API"
+  },
+  {
+    "path": "packages/server/src/handlers/gambiarra-marketplace.ts",
+    "reason": "Register optional repository catalog routes beside preserved public Marketplace routes"
+  },
+  {
+    "path": "packages/v5-web/assets/index.html",
+    "reason": "Load independent access and JB library entry points in the embedded CatHorizon frontend"
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-studio.js",
+    "reason": "Expose pet controls and visible cat/dog fallback without silently changing saved OFF"
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-studio.css",
+    "reason": "Style pet controls and keep the existing CatHorizon Studio presentation"
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/index-DwT3m3xH.js",
+    "reason": "Repair recovered frontend integration for stable Settings and Auto JB menus"
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+    "reason": "Preserve the correct menu component contract in the CatHorizon navigation integration"
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/menu-B1McHSKr.js",
+    "reason": "Repair menu group context and retain canonical recovered menu identities"
+  },
+  {
+    "path": "packages/core/test/cathorizon-studio-state.test.ts",
+    "reason": "Regression for explicit pet activation and saved OFF preservation"
+  },
+  {
+    "path": "packages/core/src/cathorizon-jb-repository-catalog.ts",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/core/src/cathorizon-jb-repository.ts",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/core/src/pc/windows-script.ts",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/core/src/pc/windows.ts",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/core/src/permission/access.ts",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/core/src/tool/plugin/pc.ts",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/core/test/cathorizon-jb-repository.test.ts",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/core/test/pc-tool.test.ts",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/core/test/permission-access.test.ts",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/schema/src/permission-access.ts",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/server/src/handlers/cathorizon-jb-repository.ts",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/server/test/permission-access.test.ts",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-access.css",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-access.js",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-jb-library.css",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-jb-library.js",
+    "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  }
+]

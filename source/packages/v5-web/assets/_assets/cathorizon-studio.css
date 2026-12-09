@@ -93,11 +93,56 @@ html[data-ch-bg-active="1"] .gb-void-ambient {
 }
 
 .ch-st-trigger-floating {
-  right: 14px;
+  right: 84px;
 }
 
 .ch-md-trigger-floating {
-  right: 52px;
+  right: 160px;
+}
+
+.ch-pet-trigger.ch-st-trigger-floating {
+  right: 14px;
+}
+
+.ch-pet-trigger {
+  font-family: var(--v2-font-family-sans, var(--font-family-sans));
+  line-height: var(--line-height-compact, 16px);
+}
+
+.ch-pet-trigger::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.ch-pet-trigger[aria-pressed="true"]::before {
+  background: var(--v2-text-text-accent, #a78bfa);
+  opacity: 1;
+}
+
+.ch-pet-card {
+  border-color: color-mix(in srgb, var(--v2-text-text-accent, #a78bfa) 36%, transparent);
+}
+
+.ch-pet-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ch-pet-choices .ch-st-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--v2-text-text-accent, #a78bfa) 18%, transparent);
+  border-color: var(--v2-text-text-accent, #a78bfa);
+}
+
+.ch-pet-trigger:focus-visible,
+.ch-pet-card :is(button, input, select):focus-visible {
+  outline: 2px solid var(--v2-text-text-accent, #a78bfa);
+  outline-offset: 3px;
 }
 
 /* Modal Backdrop & Shell */

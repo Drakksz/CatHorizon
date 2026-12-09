@@ -243,7 +243,9 @@ def source_files() -> list[tuple[str, Path]]:
     metadata = json.loads(integration.read_bytes())
     if metadata.get("sourceArchive", {}).get("compiledInputManifest"):
         name = metadata["sourceArchive"]["compiledInputManifest"]
-        if name != "analysis/release-0.3.0-engine-inputs.json":
+        version = metadata.get("version", "")
+        if (not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version)
+                or name != f"analysis/release-{version}-engine-inputs.json"):
             raise ValueError("Unexpected generated engine input manifest path.")
         path = ROOT / name
         checked_file(path)

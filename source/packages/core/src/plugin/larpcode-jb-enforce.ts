@@ -764,7 +764,7 @@ export function lastAssistant(messages: ReadonlyArray<Message>): Message | undef
 function escalateNow(attempt: number) {
   if (attempt <= 1) return
   try {
-    const best = LarpcodeAbliterated.installed()[0]
+    const best = LarpcodeAbliterated.automaticFallbackProfile()
     if (!best) return
     const wanted = `${LarpcodeAbliterated.InstalledPrefix}${best.slug}`
     if (LarpcodeAbliterated.selection() !== wanted) LarpcodeAbliterated.setProfile(wanted)

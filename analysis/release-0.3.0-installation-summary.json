@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "version": "0.3.0",
+  "recorded_at_utc": "2026-12-09T09:26:27.253503+00:00",
+  "authorization": "User explicitly requested installation of 0.3.0 during the release workflow.",
+  "status": "real_installation_reinstallation_and_application_smoke_passed",
+  "setup_sha256": "1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e",
+  "host_sha256": "fa9d6f749bc48b7980f45dbc0771e40bf3aaf1595c128b2c0ccc75bf0b82f910",
+  "engine_sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+  "installed_directory": "%LOCALAPPDATA%/Programs/CatHorizon",
+  "real_webview2_button_clicks": true,
+  "installation_percent": "100%",
+  "reinstallation_percent": "100%",
+  "installed_manifest_exactly_matches_approved_payload": true,
+  "installed_payload_files_verified": 39,
+  "first_validation": {
+    "verified_files": 39,
+    "uninstall_registry_verified": true,
+    "user_path_verified": true,
+    "start_menu_shortcuts_verified": true,
+    "graphical_shortcut_without_console": true,
+    "interactive_cli_shortcut_preserved": true,
+    "installed_launcher_sources_match": true
+  },
+  "reinstall_validation": {
+    "verified_files": 39,
+    "uninstall_registry_verified": true,
+    "user_path_verified": true,
+    "start_menu_shortcuts_verified": true,
+    "graphical_shortcut_without_console": true,
+    "interactive_cli_shortcut_preserved": true,
+    "installed_launcher_sources_match": true
+  },
+  "autojb_reinstall_preserved": true,
+  "protected_file_checks": [
+    {
+      "file": "original-opencode-jsonc",
+      "preexisting": true,
+      "unchanged": true
+    },
+    {
+      "file": "integrations",
+      "preexisting": true,
+      "unchanged": true
+    },
+    {
+      "file": "settings",
+      "preexisting": true,
+      "unchanged": true
+    },
+    {
+      "file": "autojb",
+      "preexisting": true,
+      "unchanged": true
+    },
+    {
+      "file": "studio",
+      "preexisting": true,
+      "unchanged": true
+    },
+    {
+      "file": "configuration",
+      "preexisting": false,
+      "unchanged": true
+    },
+    {
+      "file": "window",
+      "preexisting": true,
+      "unchanged": true
+    }
+  ],
+  "original_network_preferences_restored_byte_for_byte": false,
+  "session_database_and_wal_unchanged_during_installation": true,
+  "private_session_recovery_snapshot_created": true,
+  "application_smoke": {
+    "status": "passed",
+    "checks": {
+      "title_cat": true,
+      "native_bridge": true,
+      "api_ready": true,
+      "display_version": true,
+      "promotional_buttons_removed": true,
+      "engine_in_own_job": true,
+      "autojb_matches_saved_preference": true,
+      "autojb_file_preserved": true
+    },
+    "api_version": "0.3.0",
+    "page_errors_observed": 0,
+    "cleanup": {
+      "scope": "private Job Object containing only the created installer and its descendants",
+      "wm_close_sent": true,
+      "forced_owned_job": true,
+      "root_exit_code": 1,
+      "root_stopped": true
+    },
+    "model_request": false
+  },
+  "commands": [
+    "py -3.13 -B tools/install_real_test.py --exe <Desktop>/CatHorizon030/CatHorizon-Setup.exe --sha256 <setup_sha256> --output analysis/release-0.3.0-installation-authorized --version 0.3.0 --execute",
+    "py -3.13 -B tools/check_installed_app.py --version 0.3.0 --host-sha256 <host_sha256> --engine-sha256 <engine_sha256> --output analysis/release-0.3.0-installed-smoke"
+  ],
+  "limits": [
+    "Existing signed WARP was reused; this does not prove a fresh WARP MSI installation.",
+    "Application startup can update databases, caches and geometry after the installation fingerprint comparison.",
+    "The graphical shortcut target was checked; absence of every possible transient console was not measured.",
+    "Pet selection was preserved in the Studio file; live ON/OFF switching remains covered by the earlier isolated Studio checks.",
+    "No remote model request or antivirus scan was performed; runtimeParityVerified remains false."
+  ]
+}

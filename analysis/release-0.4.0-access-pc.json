@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "target_version": "0.4.0",
+  "owner": "auxiliar 3 da equipe existente, sem subdelegação",
+  "status": "sources_frozen_source_checks_passed_compiled_runtime_pending_main",
+  "scope": "Presets de acesso no Permission.Service canônico, persistência de perfil/sessão, painel autônomo e ferramenta Windows computer. Harness para o motor compilado preparado, sem executar build, instalação, sync ou publicação.",
+  "files": [
+    {
+      "path": "source/packages/schema/src/permission-access.ts",
+      "bytes": 1110,
+      "sha256": "2de8a1a4607fe2ab0d93595674813360a98fa0918073e2d56f473e54efdd123a"
+    },
+    {
+      "path": "source/packages/core/src/permission/access.ts",
+      "bytes": 2429,
+      "sha256": "d9b4b19d29191a1692ff461cbf73487419b3ca5ec3922e51c50ff7c616d6708d"
+    },
+    {
+      "path": "source/packages/core/src/permission.ts",
+      "bytes": 17070,
+      "sha256": "ee158f7e3882c4f7aab3b46ad35611e13a10d000bd8135ddffe62ac0bd91a2ba"
+    },
+    {
+      "path": "source/packages/protocol/src/groups/permission.ts",
+      "bytes": 7188,
+      "sha256": "d51ae213c28f87bc8c812fece45760f683c4a851f29271000f317cc2a13c3712"
+    },
+    {
+      "path": "source/packages/server/src/handlers/permission.ts",
+      "bytes": 6022,
+      "sha256": "ad0ba48c483cb77d6d36197bff822f9c4ff887a78224baa2040fe1f539afaa43"
+    },
+    {
+      "path": "source/packages/core/src/pc/windows-script.ts",
+      "bytes": 11567,
+      "sha256": "e716fc576950ca106795a751fb702be16dc8f4a4aa123694987daf9510a0796e"
+    },
+    {
+      "path": "source/packages/core/src/pc/windows.ts",
+      "bytes": 3608,
+      "sha256": "7fa0c9d75373b68709f530c360f89020a64db21f9f34f58658e0d85cb13bc646"
+    },
+    {
+      "path": "source/packages/core/src/tool/plugin/pc.ts",
+      "bytes": 3099,
+      "sha256": "faddf08933be8ceba6dcfa54df59e5561c4c83bbf05be3ad71668ee9b8608b17"
+    },
+    {
+      "path": "source/packages/core/src/plugin/internal.ts",
+      "bytes": 12215,
+      "sha256": "df075acb19632f6ced0d33b83e03ca94da9dad1d6264ae353b7880685d55374e"
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-access.js",
+      "bytes": 7497,
+      "sha256": "5033fee57e8fe6e4a3f065a7b3a0314aa35892e3e15b7152e7a37fcbe7728ded"
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-access.css",
+      "bytes": 1871,
+      "sha256": "d2484b6be2a6a437d1571969a4c5119cbdfbec442e8157c51c7a8aff8ee16fac"
+    },
+    {
+      "path": "source/packages/core/test/permission-access.test.ts",
+      "bytes": 5206,
+      "sha256": "45257ceda9e1cf69e887e0cfe87c4031217ac148a42f3e18dd78704421c0eb2e"
+    },
+    {
+      "path": "source/packages/core/test/pc-tool.test.ts",
+      "bytes": 3722,
+      "sha256": "f034d7c0d8af8a5fdacaa4c4a9797eb47a4cfb1cb255f36b0b251ecad268c442"
+    },
+    {
+      "path": "source/packages/server/test/permission-access.test.ts",
+      "bytes": 3561,
+      "sha256": "863c51659fa1e51498165261d670cbbebca52be956e6290994ba46e7710f2806"
+    },
+    {
+      "path": "tools/check_pc_access.ts",
+      "bytes": 9470,
+      "sha256": "0935643f7839f75c7e270eb7016ceb5bb46abf940cee45661b87286fbd553cee"
+    },
+    {
+      "path": "tools/check_access_ui.py",
+      "bytes": 7323,
+      "sha256": "62b97d1c2268b7b24b0838a85ecb21a28f35c99b04d032b6147ff9d86c20b9c1"
+    },
+    {
+      "path": "tools/check_040_pc_runtime.py",
+      "bytes": 23927,
+      "sha256": "3ed6c9a9b3f276b0b6f9ad74cc064728ce7ec6b1b77cfdf376cdccec81b48534"
+    }
+  ],
+  "permission_contract": {
+    "api": "GET/PATCH /api/permission/access",
+    "update": { "scope": "profile ou session", "sessionID": "obrigatório no escopo session", "preset": "full, partial, ask, blocked ou null", "confirmed": true },
+    "persistence": "KV do perfil da aplicação; chave própria por sessão. Filhos sem escolha própria herdam a seleção da origem.",
+    "default": "Nenhum preset aplicado automaticamente. Regras históricas permanecem; a ferramenta nova computer exige aprovação explícita ou seleção full.",
+    "full": "Permite as capacidades já autorizadas pelas regras canônicas e o novo PC local. Não substitui ask/deny explícitos, políticas de plugins ou proteções do Windows.",
+    "partial": "Mantém leitura de arquivos conforme as regras existentes; ações restantes exigem aprovação, inclusive shell, navegador, alterações e computer.",
+    "ask": "Exige nova aprovação para cada chamada, inclusive quando existe aprovação salva. Não apaga as aprovações.",
+    "blocked": "Nega novas operações canônicas e impede aceitar uma aprovação pendente que se tornou bloqueada. Não interrompe efeitos já iniciados.",
+    "unattended": "Presets restritivos não podem ser promovidos por autorizações automáticas de tarefas sem usuário presente.",
+    "manual_rules_and_saved_approvals_rewritten": false
+  },
+  "pc_contract": {
+    "tool": "computer",
+    "permission_action": "computer",
+    "registration": "PcTool.Plugin em PluginInternal; Tool.Service e Code Mode canônicos",
+    "operations": ["status", "list_windows", "inspect", "screenshot", "click", "type_text", "press_key"],
+    "target": "windowID hexadecimal e PID obrigatórios para operações de janela; controlID explícito para texto/tecla. list_windows aceita filtro de PID.",
+    "authorization": "Permission.invocation(context) e permission.assert precedem qualquer execução do helper, inclusive status.",
+    "implementation": "PowerShell/Win32 no processo do usuário, mensagens dirigidas ao HWND e PrintWindow da área cliente; sem SendInput ou mudança de foreground.",
+    "guards": ["Recusa coordenadas fora da área cliente", "Recusa controles fora da janela/PID aprovados", "Recusa campos de senha Win32 reconhecidos", "Recusa janelas ocultas/minimizadas/desabilitadas e outras sessões Windows", "Cancelamento propaga AbortSignal ao helper"],
+    "clipboard_supported": false,
+    "global_input_supported": false,
+    "uac_bypass_or_elevation": false
+  },
+  "ui_wiring_for_main": {
+    "stylesheet": "/_assets/cathorizon-access.css",
+    "script": "/_assets/cathorizon-access.js",
+    "open": "window.__CATHORIZON_ACCESS__.open(sessionID)",
+    "event": "cathorizon:access-open com detail.sessionID",
+    "index_owner": "main; wiring já observado em index.html sem edição por este auxiliar",
+    "entry_button": "Acesso",
+    "confirmation": "Selecionar preset não grava; Salvar acesso exige checkbox explícito. Abertura só lê estado do servidor."
+  },
+  "validation": {
+    "bun": "1.4.4 (38afee6c8)",
+    "core": {
+      "command": "bun test test/permission-access.test.ts test/pc-tool.test.ts test/permission.test.ts",
+      "cwd": "source/packages/core",
+      "passed": 132,
+      "failed": 0,
+      "assertions": 658,
+      "evidence": "%LOCALAPPDATA%/Temp/opencode/cathorizon-access-verified-mmkwtfns/core.log"
+    },
+    "server": {
+      "command": "bun test test/permission-access.test.ts test/permission-saved.test.ts",
+      "cwd": "source/packages/server",
+      "passed": 2,
+      "failed": 0,
+      "assertions": 28,
+      "evidence": "%LOCALAPPDATA%/Temp/opencode/cathorizon-access-verified-mmkwtfns/server.log"
+    },
+    "unit_and_http_isolation": "XDG_CONFIG_HOME/DATA_HOME/STATE_HOME/CACHE_HOME, OPENCODE_CONFIG_DIR e OPENCODE_TEST_HOME exclusivos em Temp/opencode; banco :memory:, catálogo remoto desligado e helper de testes recusa rede não loopback.",
+    "real_pc_source_smoke": {
+      "command": "bun tools/check_pc_access.ts",
+      "passed": 13,
+      "failed": 0,
+      "permission_calls": 10,
+      "evidence": "%LOCALAPPDATA%/Temp/opencode/cathorizon-pc-fixture-NaMug4/report.json",
+      "screenshot": "%LOCALAPPDATA%/Temp/opencode/cathorizon-pc-fixture-NaMug4/fixture.png",
+      "png_dimensions": [400, 240],
+      "covered": ["status", "inventário restrito ao PID próprio", "inspect e identificação de senha", "PNG real", "clique de botão", "texto e tecla", "recusas de coordenada externa, outra janela e senha", "recusa sem windowID", "negação de permissão não inicia runtime"],
+      "fixture_stopped": true,
+      "user_apps_targeted": false,
+      "clipboard_accessed": false,
+      "external_network": false,
+      "scope_limit": "Executor fonte e helper Win32 reais com permission mock de fixture; não é a prova do Permission.Service no motor compilado."
+    },
+    "real_panel_source_smoke": {
+      "command": "py -3.13 -B tools/check_access_ui.py",
+      "passed": 13,
+      "failed": 0,
+      "page_errors": [],
+      "external_requests_forwarded": 0,
+      "evidence": "%LOCALAPPDATA%/Temp/opencode/cathorizon-access-ui-56n3dpwg/report.json",
+      "screenshots": ["%LOCALAPPDATA%/Temp/opencode/cathorizon-access-ui-56n3dpwg/access-panel-desktop.png", "%LOCALAPPDATA%/Temp/opencode/cathorizon-access-ui-56n3dpwg/access-panel-mobile.png"],
+      "browser_closed": true,
+      "scope_limit": "Assets reais em Edge headless e fixture HTTP loopback; API simulada. Capturas desktop/mobile examinadas, sem validação do app instalado."
+    },
+    "typecheck": {
+      "method": "API TypeScript 6.0.3 createProgram, noEmit, 13 arquivos TS da fatia incluindo check_pc_access.ts",
+      "focused_errors": 0,
+      "dependency_errors_outside_selected_files": 60,
+      "global_typecheck_pass_claimed": false
+    },
+    "lint": { "tool": "oxlint --deny-warnings", "files": 11, "warnings": 0, "errors": 0, "configured_rules_reported": 1 },
+    "compiled_harness": { "path": "tools/check_040_pc_runtime.py", "python_3_13_syntax": "pass", "synthetic_completion_contracts_passed": 5, "compiled_engine_executed": false }
+  },
+  "compiled_runtime_handoff": {
+    "owner": "main, execução serial depois do freeze/build do motor",
+    "command": "py -3.13 -B tools/check_040_pc_runtime.py --engine \"<motor-0.4.0.exe>\" --sha256 \"<SHA-256-do-motor>\" --output analysis/release-0.4.0-pc-runtime-final --version 0.4.0",
+    "environment": "O harness isola perfil/configuração, usa OPENCODE_CLIENT=CatHorizon e proxy loopback do navegador; não define CATHORIZON_BROWSER=external nem depende de GAMBIARRA_NATIVE_RUST.",
+    "expected_proof": ["API autenticada identifica PID/versão do motor exato", "Modelo fixture retorna tool_calls execute; computer/browser passam pelo registry e Permission.Service reais", "Acesso full executa só na janela própria e entrega PNG", "Ask exige duas aprovações sucessivas mesmo após resposta always", "Blocked impede efeitos; full preserva deny manual e aprovações salvas", "Browser abre somente página loopback, snapshot e PNG", "Painel compilado visível grava preset de sessão e API confirma estado efetivo", "Remove sessões próprias, verifica perfil dedicado e encerra processos criados"],
+    "dependencies": "Windows, Python 3.13, Edge/Chrome e Playwright já instalado para o gate visual; ferramentas smoke_engine.py e check_pc_access.ts presentes na árvore.",
+    "compiled_runtime_gate": "pending_main",
+    "product_test_endpoint_added": false
+  },
+  "preserved_browser_0_3_0": {
+    "manifest": "analysis/integration-0.3.0/agent3-browser-freeze.json",
+    "frozen_files_checked": 11,
+    "hash_mismatches": [],
+    "final_smoke": "analysis/release-0.3.0-browser-final-smoke.json",
+    "previous_result": "PASS 11/11; não reexecutado nesta rodada"
+  },
+  "known_limits": [
+    "PC foi demonstrado em WinForms por mensagens Win32 dirigidas; Chromium, jogos e controles personalizados podem ignorá-las. Use o navegador CDP para páginas web.",
+    "PrintWindow pode retornar imagem vazia em apps incompatíveis. Sucesso de envio de entrada não prova que todo aplicativo a tratou.",
+    "Sem leitura/escrita de clipboard pelo backend computer, mouse global, atalhos globais, captura de todo desktop ou elevação de privilégios.",
+    "A seleção full preserva asks e denies explícitos; não oferece permissão acima do Windows nem altera o perfil manual.",
+    "Sem prova do motor 0.4.0 compilado ou instalado nesta fatia. O harness novo está preparado e validado apenas por sintaxe e contratos sintéticos.",
+    "O grafo TypeScript contém 60 diagnósticos fora dos arquivos selecionados; não declarar typecheck global aprovado."
+  ],
+  "native_or_launcher_changed": false,
+  "menus_studio_pets_jb_versions_provenance_changed": false,
+  "build_install_sync_publication_executed": false,
+  "runtime_parity_verified": false,
+  "handoff": "Fontes desta fatia congelados. Main pode integrar estes hashes, compilar serialmente e executar o comando compilado acima. Qualquer ajuste posterior requer nova rodada identificada."
+}

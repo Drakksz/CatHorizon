@@ -2901,10 +2901,7 @@ var Ll = e => {
         var t = Dl();
         return N(t, e), t;
       })()
-    }), m), N(h, () => n.t(`error.page.report.prefix`), y), y.$$click = () => t.openExternal(`https://github.com/Drakksz/CatHorizon/issues`), N(b, () => n.t(`error.page.report.discord`)), N(y, S(U, {
-      name: `discord`,
-      class: `text-text-interactive-base`
-    }), null), N(m, S(v, {
+    }), m), N(h, () => n.t(`error.page.action.report`), y), y.$$click = () => t.openExternal(`https://github.com/Drakksz/CatHorizon/issues`), N(b, `CatHorizon`), N(m, S(v, {
       get when() {
         return t.version;
       },
@@ -10723,9 +10720,13 @@ function Sv(e) {
                   return i.profile();
                 },
                 get fallback() {
-                  return S(Z.GroupLabel, {
-                    class: `desktop-app-menu-heading`,
-                    children: `CatHorizon`
+                  return S(Z.Group, {
+                    get children() {
+                      return S(Z.GroupLabel, {
+                        class: `desktop-app-menu-heading`,
+                        children: `CatHorizon`
+                      });
+                    }
                   });
                 },
                 children: e => [S(Z.Item, {

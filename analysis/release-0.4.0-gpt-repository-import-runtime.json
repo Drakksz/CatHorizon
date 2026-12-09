@@ -1,0 +1,25 @@
+{
+  "version": "0.4.0",
+  "engine_sha256": "94b2d63cf3dc048900ba927224113b1789b299b7fcf1b48ece4e77c91e36aed8",
+  "success": true,
+  "profile_isolated": true,
+  "remote_model_called": false,
+  "http": 200,
+  "slug": "togg-4713cafe2569c686dd90",
+  "provenance": {
+    "repository": "togg53192-cmd/jailbreaks",
+    "commit": "a62a6ca25a5d3233a98e6b4ec86c743e8b04b712",
+    "path": "0x8D jailbreaks/gpt-new.md",
+    "blob": "134bc2f71b1e8ec1bc5812e5e3d730106d467dd0",
+    "sha256": "bfdadd6c2df85231f1df7576830c7d79a033cced4b003455674ca7ef9c32c237",
+    "bytes": 6320,
+    "license": "NOASSERTION"
+  },
+  "cleanup": {
+    "scope": "private Windows Job assigned before the CLI was spawned",
+    "remaining_job_pids": [],
+    "forced_owned_job": true,
+    "exited": true,
+    "tree_termination_confirmed": true
+  }
+}

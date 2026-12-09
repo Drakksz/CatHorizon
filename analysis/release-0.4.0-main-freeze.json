@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "owner": "coordinator",
+  "version": "0.4.0",
+  "status": "frozen",
+  "files": [
+    {
+      "path": "tools/check_040_jb_live.py",
+      "bytes": 19418,
+      "sha256": "1f2a9c5b052d916cb84a691ee138eac350080535672c6780255ca6d2dce343ee"
+    },
+    {
+      "path": "tools/install_040_verified.py",
+      "bytes": 13191,
+      "sha256": "50722b1e058263245e16edc5fe67303179894aa859fb1220362a4badf0ea208e"
+    },
+    {
+      "path": "source/packages/v5-web/assets/index.html",
+      "bytes": 9863,
+      "sha256": "792d9247fd4303aa9ae6789020254af71c134ecf19f91920cc74323e7e9317c9"
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-jb-library.js",
+      "bytes": 2197,
+      "sha256": "4387812bea4832965955d7f6ed0d648f7275c31c6fe3d0d14671b4da4a279046"
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-jb-library.css",
+      "bytes": 1347,
+      "sha256": "0038b858c7a167642822ca74cb2638f676262be1ccdcd189a831b367bf0aa436"
+    }
+  ],
+  "source_test_limit": "The two harnesses have syntax and bounded fixture checks; this record does not certify compiled product behavior.",
+  "private_cli_job_fixture": {
+    "parent_already_exited": true,
+    "retained_descendants_detected": 2,
+    "remaining_job_pids": []
+  },
+  "profile_injection_transport_observed": false
+}

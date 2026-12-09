@@ -1,0 +1,1045 @@
+{
+  "scope": "Hash-identified engine/frontend with disposable preferences",
+  "personal_profile_used": false,
+  "model_calls": false,
+  "host_fixture_only": true,
+  "started": "2026-12-09T10:45:13.347578+00:00",
+  "status": "passed_compiled_menus",
+  "area": "all",
+  "cycles": 10,
+  "viewport": {
+    "width": 880,
+    "height": 610
+  },
+  "preimages": false,
+  "page_errors": [],
+  "console_errors": [],
+  "blocked_external": [],
+  "websockets": [],
+  "blocked_mutations": [],
+  "checks": [
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_from_desktop_menu",
+      "passed": true,
+      "evidence": {
+        "attempt": 0,
+        "path": "/settings"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_reload",
+      "passed": true,
+      "evidence": {
+        "attempt": 0
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_from_desktop_menu",
+      "passed": true,
+      "evidence": {
+        "attempt": 1,
+        "path": "/settings"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_reload",
+      "passed": true,
+      "evidence": {
+        "attempt": 1
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_from_desktop_menu",
+      "passed": true,
+      "evidence": {
+        "attempt": 2,
+        "path": "/settings"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_reload",
+      "passed": true,
+      "evidence": {
+        "attempt": 2
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_from_desktop_menu",
+      "passed": true,
+      "evidence": {
+        "attempt": 3,
+        "path": "/settings"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_reload",
+      "passed": true,
+      "evidence": {
+        "attempt": 3
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_from_desktop_menu",
+      "passed": true,
+      "evidence": {
+        "attempt": 4,
+        "path": "/settings"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_reload",
+      "passed": true,
+      "evidence": {
+        "attempt": 4
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_from_desktop_menu",
+      "passed": true,
+      "evidence": {
+        "attempt": 5,
+        "path": "/settings"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_reload",
+      "passed": true,
+      "evidence": {
+        "attempt": 5
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_from_desktop_menu",
+      "passed": true,
+      "evidence": {
+        "attempt": 6,
+        "path": "/settings"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_reload",
+      "passed": true,
+      "evidence": {
+        "attempt": 6
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_from_desktop_menu",
+      "passed": true,
+      "evidence": {
+        "attempt": 7,
+        "path": "/settings"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_reload",
+      "passed": true,
+      "evidence": {
+        "attempt": 7
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_from_desktop_menu",
+      "passed": true,
+      "evidence": {
+        "attempt": 8,
+        "path": "/settings"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_reload",
+      "passed": true,
+      "evidence": {
+        "attempt": 8
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_from_desktop_menu",
+      "passed": true,
+      "evidence": {
+        "attempt": 9,
+        "path": "/settings"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "settings_reload",
+      "passed": true,
+      "evidence": {
+        "attempt": 9
+      }
+    },
+    {
+      "name": "desktop_menu_cycles",
+      "passed": true,
+      "evidence": {
+        "cycles": 10
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "real_composer_draft",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_within_viewport",
+      "passed": true,
+      "evidence": {
+        "top": 8,
+        "bottom": 383,
+        "height": 375,
+        "viewport": 610
+      }
+    },
+    {
+      "name": "autojb_open_hover_refresh_escape",
+      "passed": true,
+      "evidence": {
+        "attempt": 0,
+        "transitions": [
+          {
+            "old": "false",
+            "value": "true",
+            "time": 1743.7000000029802
+          },
+          {
+            "old": "true",
+            "value": "false",
+            "time": 2742.4000000059605
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_within_viewport",
+      "passed": true,
+      "evidence": {
+        "top": 8,
+        "bottom": 383,
+        "height": 375,
+        "viewport": 610
+      }
+    },
+    {
+      "name": "autojb_open_hover_refresh_escape",
+      "passed": true,
+      "evidence": {
+        "attempt": 1,
+        "transitions": [
+          {
+            "old": "false",
+            "value": "true",
+            "time": 2848.8000000044703
+          },
+          {
+            "old": "true",
+            "value": "false",
+            "time": 3818.4000000059605
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_within_viewport",
+      "passed": true,
+      "evidence": {
+        "top": 8,
+        "bottom": 383,
+        "height": 375,
+        "viewport": 610
+      }
+    },
+    {
+      "name": "autojb_open_hover_refresh_escape",
+      "passed": true,
+      "evidence": {
+        "attempt": 2,
+        "transitions": [
+          {
+            "old": "false",
+            "value": "true",
+            "time": 3944.2000000029802
+          },
+          {
+            "old": "true",
+            "value": "false",
+            "time": 4915.9000000059605
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_within_viewport",
+      "passed": true,
+      "evidence": {
+        "top": 9,
+        "bottom": 384,
+        "height": 375,
+        "viewport": 610
+      }
+    },
+    {
+      "name": "autojb_open_hover_refresh_escape",
+      "passed": true,
+      "evidence": {
+        "attempt": 3,
+        "transitions": [
+          {
+            "old": "false",
+            "value": "true",
+            "time": 5037.70000000298
+          },
+          {
+            "old": "true",
+            "value": "false",
+            "time": 6035
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_within_viewport",
+      "passed": true,
+      "evidence": {
+        "top": 9,
+        "bottom": 384,
+        "height": 375,
+        "viewport": 610
+      }
+    },
+    {
+      "name": "autojb_open_hover_refresh_escape",
+      "passed": true,
+      "evidence": {
+        "attempt": 4,
+        "transitions": [
+          {
+            "old": "false",
+            "value": "true",
+            "time": 6151.80000000447
+          },
+          {
+            "old": "true",
+            "value": "false",
+            "time": 7112.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_within_viewport",
+      "passed": true,
+      "evidence": {
+        "top": 8,
+        "bottom": 383,
+        "height": 375,
+        "viewport": 610
+      }
+    },
+    {
+      "name": "autojb_open_hover_refresh_escape",
+      "passed": true,
+      "evidence": {
+        "attempt": 5,
+        "transitions": [
+          {
+            "old": "false",
+            "value": "true",
+            "time": 7203.80000000447
+          },
+          {
+            "old": "true",
+            "value": "false",
+            "time": 8222.40000000596
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_within_viewport",
+      "passed": true,
+      "evidence": {
+        "top": 8,
+        "bottom": 383,
+        "height": 375,
+        "viewport": 610
+      }
+    },
+    {
+      "name": "autojb_open_hover_refresh_escape",
+      "passed": true,
+      "evidence": {
+        "attempt": 6,
+        "transitions": [
+          {
+            "old": "false",
+            "value": "true",
+            "time": 8333.20000000298
+          },
+          {
+            "old": "true",
+            "value": "false",
+            "time": 9296.20000000298
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_within_viewport",
+      "passed": true,
+      "evidence": {
+        "top": 8,
+        "bottom": 383,
+        "height": 375,
+        "viewport": 610
+      }
+    },
+    {
+      "name": "autojb_open_hover_refresh_escape",
+      "passed": true,
+      "evidence": {
+        "attempt": 7,
+        "transitions": [
+          {
+            "old": "false",
+            "value": "true",
+            "time": 9425.90000000596
+          },
+          {
+            "old": "true",
+            "value": "false",
+            "time": 10375.10000000149
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_within_viewport",
+      "passed": true,
+      "evidence": {
+        "top": 9,
+        "bottom": 384,
+        "height": 375,
+        "viewport": 610
+      }
+    },
+    {
+      "name": "autojb_open_hover_refresh_escape",
+      "passed": true,
+      "evidence": {
+        "attempt": 8,
+        "transitions": [
+          {
+            "old": "false",
+            "value": "true",
+            "time": 10485.20000000298
+          },
+          {
+            "old": "true",
+            "value": "false",
+            "time": 11488.90000000596
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_within_viewport",
+      "passed": true,
+      "evidence": {
+        "top": 8,
+        "bottom": 383,
+        "height": 375,
+        "viewport": 610
+      }
+    },
+    {
+      "name": "autojb_open_hover_refresh_escape",
+      "passed": true,
+      "evidence": {
+        "attempt": 9,
+        "transitions": [
+          {
+            "old": "false",
+            "value": "true",
+            "time": 11618.80000000447
+          },
+          {
+            "old": "true",
+            "value": "false",
+            "time": 12741.70000000298
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_second_click_closes",
+      "passed": true,
+      "evidence": {
+        "attempt": 0
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_second_click_closes",
+      "passed": true,
+      "evidence": {
+        "attempt": 1
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_second_click_closes",
+      "passed": true,
+      "evidence": {
+        "attempt": 2
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_outside_click_stays_closed",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_selection",
+      "passed": true,
+      "evidence": {
+        "expected": "universal",
+        "selected": "universal"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_selection",
+      "passed": true,
+      "evidence": {
+        "expected": "jb:menu-fixture-1",
+        "selected": "jb:menu-fixture-1"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_selection",
+      "passed": true,
+      "evidence": {
+        "expected": "bigpickle",
+        "selected": "bigpickle"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_selection",
+      "passed": true,
+      "evidence": {
+        "expected": "auto",
+        "selected": "auto"
+      }
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_keyboard_and_focus",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "autojb_off_preserves_profile",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "inputs": {
+    "index-DwT3m3xH.js": {
+      "sha256": "5a9cf2141a2fbd26170f4eb6965305e74063f4a553360ac7b01fb45c5b0cf9cb",
+      "bytes": 1423389
+    },
+    "logo-_3Tz97HL.js": {
+      "sha256": "4aae012610ea207b8a8ac749b04cccf973aa154911d4922838b7781ba4db9339",
+      "bytes": 417166
+    },
+    "menu-B1McHSKr.js": {
+      "sha256": "b037a8d5f9df7cf62d9c99195387e4adc4be00371b7e559bd5e03acc3effdf55",
+      "bytes": 44105
+    },
+    "cathorizon-studio.js": {
+      "sha256": "9514c34122b2e436c9d054e3559957e2bbb005398e64c4fa77f77eef738e948e",
+      "bytes": 129110
+    },
+    "cathorizon-studio.css": {
+      "sha256": "c5468bb69b42daac131a212e08ca1693486480c2782d65737cdd44e507c0b16f",
+      "bytes": 21254
+    }
+  },
+  "engine": {
+    "sha256": "94b2d63cf3dc048900ba927224113b1789b299b7fcf1b48ece4e77c91e36aed8",
+    "bytes": 309241344,
+    "required_version": "0.4.0",
+    "pid": 34348,
+    "version": "0.4.0"
+  },
+  "compiled_inputs": {
+    "index-DwT3m3xH.js": {
+      "sha256": "5a9cf2141a2fbd26170f4eb6965305e74063f4a553360ac7b01fb45c5b0cf9cb",
+      "bytes": 1423389,
+      "matches_current_source": true
+    },
+    "logo-_3Tz97HL.js": {
+      "sha256": "4aae012610ea207b8a8ac749b04cccf973aa154911d4922838b7781ba4db9339",
+      "bytes": 417166,
+      "matches_current_source": true
+    },
+    "menu-B1McHSKr.js": {
+      "sha256": "b037a8d5f9df7cf62d9c99195387e4adc4be00371b7e559bd5e03acc3effdf55",
+      "bytes": 44105,
+      "matches_current_source": true
+    }
+  },
+  "chromium": "140.0.7339.16",
+  "autojb_transitions": [
+    {
+      "old": "false",
+      "value": "true",
+      "time": 1743.7000000029802
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 2742.4000000059605
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 2848.8000000044703
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 3818.4000000059605
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 3944.2000000029802
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 4915.9000000059605
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 5037.70000000298
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 6035
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 6151.80000000447
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 7112.5
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 7203.80000000447
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 8222.40000000596
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 8333.20000000298
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 9296.20000000298
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 9425.90000000596
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 10375.10000000149
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 10485.20000000298
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 11488.90000000596
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 11618.80000000447
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 12741.70000000298
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 12850
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 13177
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 13302
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 13634.70000000298
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 13771
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 14104.40000000596
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 14220
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 14519.90000000596
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 14912.20000000298
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 15297
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 15578.5
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 16091.90000000596
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 16347.5
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 16686.90000000596
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 16915.10000000149
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 17256.90000000596
+    },
+    {
+      "old": "false",
+      "value": "true",
+      "time": 17515.90000000596
+    },
+    {
+      "old": "true",
+      "value": "false",
+      "time": 17848.60000000149
+    }
+  ],
+  "browser_closed": true,
+  "engine_cleanup": {
+    "tree_termination_confirmed": true,
+    "exited": true
+  },
+  "temporary_profile_removed": true,
+  "input_changes_during_test": [],
+  "checks_passed": 103,
+  "finished": "2026-12-09T10:45:50.400767+00:00"
+}

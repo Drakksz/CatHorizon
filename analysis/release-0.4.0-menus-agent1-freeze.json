@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "owner": "auxiliar 1 original, sem subdelegação",
+  "version": "0.4.0",
+  "status": "frozen_source_verified",
+  "scope": "Menu desktop/Configurações e dropdown Auto JB. Sem build, instalação, sync, publicação ou perfil pessoal.",
+  "frozen_files": [
+    {
+      "path": "source/packages/v5-web/assets/_assets/index-DwT3m3xH.js",
+      "bytes": 1423389,
+      "sha256": "5a9cf2141a2fbd26170f4eb6965305e74063f4a553360ac7b01fb45c5b0cf9cb",
+      "changes": "Fallback sem conta agora coloca GroupLabel dentro de Group. Rodapé da tela de erro usa a chave existente de reportar erro, marca CatHorizon e destino GitHub já existente; remove texto/ícone Discord dessa área."
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+      "bytes": 417166,
+      "sha256": "4aae012610ea207b8a8ac749b04cccf973aa154911d4922838b7781ba4db9339",
+      "changes": "Somente conteúdo do dropdown Auto JB: altura limitada à área disponível, teto 420px, MenuScroll já importado."
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/menu-B1McHSKr.js",
+      "bytes": 44105,
+      "sha256": "b037a8d5f9df7cf62d9c99195387e4adc4be00371b7e559bd5e03acc3effdf55",
+      "changes": "Não devolve foco ao container em pointerleave sem movimento, emitido quando a lista rola ou substitui linhas sob ponteiro parado."
+    },
+    {
+      "path": "tools/check_040_menus.py",
+      "bytes": 29532,
+      "sha256": "4dd81a0f230182e8e69c08f9f0937242f010fcea69b5fb639b7cf1bdf0421430",
+      "changes": "Harness novo com fixtures de fonte ou engine identificado por hash/versão, perfil descartável, 10 ciclos mínimos, recargas de Configurações, observação de transições e bloqueio de gerações."
+    }
+  ],
+  "diagnosis": {
+    "settings_crash": "GroupLabel fora de Group no fallback index-DwT3m3xH.js:10726 da 0.3.0. Reproduzido no engine real com os imports incorporados originais; não é necessário supor mistura de versões.",
+    "autojb_overflow": "Em 880x610 com 30 perfis, menu anterior teve 1477px de altura e topo -1094px. Itens ficavam fora da janela.",
+    "autojb_focus": "End rola a lista; pointerleave sem movimento e substituição de linhas roubavam foco do item para o menu. Controle negativo mantém os fixes de Group/altura e usa o menu anterior: falha na retenção de foco.",
+    "flapping_limit": "Não foi reproduzida abertura/fechamento espontânea. Overflow e perda de foco foram demonstrados e corrigidos; não atribuir todo o sintoma relatado a essas causas sem prova adicional."
+  },
+  "source_verification": [
+    {
+      "viewport": [880, 610],
+      "installed_profile_fixtures": 30,
+      "menu_cycles": 10,
+      "settings_open_and_reload_cycles": 10,
+      "checks_passed": 103,
+      "report": "%LOCALAPPDATA%/Temp/opencode/cathorizon-040-menus-9n2kaecs/result.json",
+      "status": "passed_frontend_fixture"
+    },
+    {
+      "viewport": [1440, 1000],
+      "installed_profile_fixtures": 1,
+      "menu_cycles": 10,
+      "settings_open_and_reload_cycles": 10,
+      "checks_passed": 103,
+      "report": "%LOCALAPPDATA%/Temp/opencode/cathorizon-040-menus-af7cw7nv/result.json",
+      "status": "passed_frontend_fixture"
+    }
+  ],
+  "source_verification_limits": [
+    "103 são verificações com repetições por ciclo; não são 103 testes únicos.",
+    "Zero page_errors, console_errors, rotas não atendidas e mudanças nos inputs observados nas duas rodadas aprovadas.",
+    "Capturas settings.png e autojb.png da rodada compacta foram inspecionadas.",
+    "Fixtures HTTP não certificam o engine final 0.4.0."
+  ],
+  "compiled_030_before_fix": {
+    "engine_sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+    "engine_bytes": 309039104,
+    "observed_version": "0.3.0",
+    "settings_report": "%LOCALAPPDATA%/Temp/opencode/cathorizon-040-menus-uikgx2ec/result.json",
+    "autojb_report": "%LOCALAPPDATA%/Temp/opencode/cathorizon-040-menus-dlaekunh/result.json",
+    "settings_result": "Falha esperada: useMenuGroupContext must be used within Menu.Group; fallback index:10726.",
+    "autojb_result": "Falha esperada: autojb_within_viewport.",
+    "selected_embedded_imports": {
+      "index-DwT3m3xH.js": "079357f9db1a66052a03150be424968fc88d10190e57dca47249705f5c385a60",
+      "logo-_3Tz97HL.js": "b486ad7a8b6f716c9729d8a038b634031541c1eb63e00b37dc9f880b8748d96b",
+      "menu-B1McHSKr.js": "ca1565471100f8abdcdea996cb618f2df5e28ad4beb557995f1ab8703c42ab51"
+    },
+    "embedded_assets_overridden": false,
+    "profile": "descartável, sem configuração pessoal",
+    "inference": "não executada"
+  },
+  "negative_source_controls": {
+    "original_preimages": "%LOCALAPPDATA%/Temp/opencode/cathorizon-040-menu-preimages-v1816o6z",
+    "old_overflow_report": "%LOCALAPPDATA%/Temp/opencode/cathorizon-040-menus-m53dqmf7/result.json",
+    "old_keyboard_report": "%LOCALAPPDATA%/Temp/opencode/cathorizon-040-menus-8javetu8/result.json",
+    "keyboard_preimages": "%LOCALAPPDATA%/Temp/opencode/cathorizon-040-menu-keyboard-before-x22dghge"
+  },
+  "compiled_040_final": {
+    "status": "pending_main_serial_engine",
+    "command_powershell": "& '${USER_HOME}/AppData/Local/Programs/Python/Python313/python.exe' -B tools/check_040_menus.py --engine $engine040 --hash $sha040 --version 0.4.0 --compact --cycles 10 --output analysis/release-0.4.0-menus-compiled-final",
+    "requirements": "Usar caminho e SHA-256 reais do engine final. O harness confere PID, versão e os três chunks incorporados contra a fonte congelada, navega Settings e recarrega 10 vezes; saída deve estar vazia/nova.",
+    "host_limit": "Chromium com identificação de plataforma Windows simulada; não certifica o host WebView2.",
+    "stt_limit": "Warmup de voz recebe resposta local sem iniciar Whisper."
+  },
+  "ownership": {
+    "implementation_edits_complete": true,
+    "manifests_edited": false,
+    "studio_pet_permissions_backend_edited": false,
+    "root_documents_or_versions_edited": false,
+    "shell_chunks_edited": false,
+    "final_manifest_hash_registration": "coordenação"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "phase": "complete",
+  "installation_executed": false,
+  "launch_executed": false,
+  "folder_picker_opened": false,
+  "product_modified": false,
+  "input": {
+    "path": "${PROJECT_ROOT}\\dist\\release-0.4.0-candidate-1\\CatHorizon-Setup.exe",
+    "expected_sha256": "ef983db4ba428f4edeb37ff15c17ef16f0d637943ccb764cc59495cc20900e42",
+    "actual_sha256": "ef983db4ba428f4edeb37ff15c17ef16f0d637943ccb764cc59495cc20900e42",
+    "unchanged_after_run": true
+  },
+  "output": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1",
+  "checks": {
+    "document_title_cathorizon": true,
+    "brand_cathorizon_version": true,
+    "heading_instalar": true,
+    "viewport_880x610_without_emulation": true,
+    "three_original_checkboxes_checked": true,
+    "destination_uses_disposable_localappdata": true,
+    "both_logos_loaded": true,
+    "initial_options_ready": true,
+    "native_host_contains_real_880x610_webview": true,
+    "ipc_three_flags_true_and_false_without_native_transport": true,
+    "dom_restored_after_capture": true,
+    "no_observed_console_errors": true,
+    "no_product_installed_in_disposable_destination": true
+  },
+  "errors": [],
+  "synthetic_setup_built": false,
+  "limits": [
+    "Environment redirection is not a separate Windows account or registry hive.",
+    "No registry/PATH/VPN writes are requested by this workflow; incidental OS/WebView behavior is not traced.",
+    "Input identity is checked against the caller's expected final hash; this alone does not prove source provenance.",
+    "No installation, engine startup, WARP/Tor connectivity or parity with the original is tested."
+  ],
+  "snapshot": {
+    "path": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\snapshot\\CatHorizon-Setup.exe",
+    "sha256": "ef983db4ba428f4edeb37ff15c17ef16f0d637943ccb764cc59495cc20900e42",
+    "windows_write_delete_denied_during_run": true,
+    "unchanged_after_run": true
+  },
+  "metadata": {
+    "ProductName": "CatHorizon",
+    "FileDescription": "CatHorizon — Instalador",
+    "OriginalFilename": "CatHorizon-Setup.exe",
+    "FileVersion": "0.4.0",
+    "ProductVersion": "0.4.0"
+  },
+  "expected_product": {
+    "name": "CatHorizon",
+    "version": "0.4.0",
+    "title": "CatHorizon 0.4.0",
+    "brand": "CatHorizon 0.4.0",
+    "payload": "${PROJECT_ROOT}\\dist\\release-0.4.0-candidate-1\\CatHorizon-Payload.zip",
+    "manifest": "package-manifest.json",
+    "manifest_sha256": "3ffc8aa400e5f76f94eb2218a0b98eb89f70e465d78914d866f7a23997213365",
+    "payload_size": 350300701,
+    "payload_sha256": "12870a1db925ad5a2588866084fb916a404a6f7ad43d4af71372d114ff08f12e",
+    "setup_file_offset": 1043392,
+    "exact_bytes_embedded": true
+  },
+  "child_environment": {
+    "SystemRoot": "C:\\Windows",
+    "WINDIR": "C:\\Windows",
+    "SystemDrive": "C:",
+    "ComSpec": "C:\\Windows\\system32\\cmd.exe",
+    "ProgramFiles": "C:\\Program Files",
+    "ProgramW6432": "C:\\Program Files",
+    "ProgramFiles(x86)": "C:\\Program Files (x86)",
+    "PROCESSOR_ARCHITECTURE": "AMD64",
+    "NUMBER_OF_PROCESSORS": "12",
+    "PATH": "C:\\Windows\\System32",
+    "PATHEXT": ".COM;.EXE;.BAT;.CMD",
+    "USERPROFILE": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user",
+    "HOME": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user",
+    "HOMEDRIVE": "C:",
+    "HOMEPATH": "${REFERENCE_USER_HOME}\\Desktop\\Nova pasta (6)\\CatHorizon\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user",
+    "LOCALAPPDATA": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user\\AppData\\Local",
+    "APPDATA": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user\\AppData\\Roaming",
+    "TEMP": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\temp",
+    "TMP": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\temp",
+    "TMPDIR": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\temp",
+    "XDG_CONFIG_HOME": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\config",
+    "XDG_DATA_HOME": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\data",
+    "XDG_STATE_HOME": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\state",
+    "XDG_CACHE_HOME": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\cache",
+    "OPENCODE_CONFIG_DIR": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\config\\opencode",
+    "WEBVIEW2_USER_DATA_FOLDER": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user\\AppData\\Local\\CatHorizon\\installer-webview",
+    "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS": "--remote-debugging-port=56292 --remote-debugging-address=127.0.0.1",
+    "NO_PROXY": "127.0.0.1,localhost,::1",
+    "DO_NOT_TRACK": "1"
+  },
+  "argv": [
+    "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\snapshot\\CatHorizon-Setup.exe"
+  ],
+  "created_pid": 21588,
+  "job_assigned_before_resume": true,
+  "cdp": {
+    "endpoint": "ws://127.0.0.1:56292/devtools/browser/0fac89e6-8c05-4a79-ba14-7cbdcf4a741f",
+    "listeners": [
+      {
+        "address": "127.0.0.1",
+        "port": 56292,
+        "pid": 37548
+      }
+    ],
+    "loopback_owner_verified": true
+  },
+  "cdp_target_inventory": [
+    {
+      "targetId": "C3052D2DEE6991912A49EC7A0F3DDEF9",
+      "type": "page",
+      "title": "CatHorizon 0.4.0",
+      "url": "http://cathorizon-installer.localhost/index.html",
+      "attached": true,
+      "canAccessOpener": false,
+      "browserContextId": "505096C671D999F762023439E37D9400",
+      "pid": 50552
+    }
+  ],
+  "playwright_driver_options": {
+    "PW_CHROMIUM_ATTACH_TO_OTHER": "1",
+    "applies_to": "Playwright driver only"
+  },
+  "console_observation": "Runtime.enable replays available buffered console messages; Log/Network observed only since CDP attachment. No OS-wide network/registry tracing.",
+  "ui_observed": {
+    "title": "CatHorizon 0.4.0",
+    "heading": "Instalar.",
+    "brand": "CatHorizon 0.4.0",
+    "viewport": [
+      880,
+      610
+    ],
+    "device_pixel_ratio": 1,
+    "checkboxes": [
+      {
+        "id": "optNet",
+        "checked": true
+      },
+      {
+        "id": "optDesktop",
+        "checked": true
+      },
+      {
+        "id": "optPath",
+        "checked": true
+      }
+    ],
+    "destination": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user\\AppData\\Local\\Programs\\CatHorizon",
+    "destination_title": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user\\AppData\\Local\\Programs\\CatHorizon",
+    "selected_destination": "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\sandbox\\user\\AppData\\Local\\Programs\\CatHorizon",
+    "logos": [
+      {
+        "complete": true,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "complete": true,
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "start_install": "function startInstall() {\n      spawnShock(cw * 0.6, ch * 0.5, 480);\n      document.getElementById(\"optionsPane\").style.display = \"none\";\n      document.getElementById(\"progressBox\").classList.add(\"active\");\n      document.getElementById(\"installBtn\").disabled = true;\n      document.getElementById(\"cancelBtn\").disabled = true;\n      const netOn = document.getElementById(\"optNet\").checked;\n      window.ipc.postMessage(JSON.stringify({\n        cmd: \"install\",\n        install_warp: netOn,\n        connect_warp: netOn,\n        enable_tor_auto: netOn,\n        desktop_shortcut: document.getElementById(\"optDesktop\").checked,\n        add_path: document.getElementById(\"optPath\").checked,\n        install_dir: selectedInstallDir,\n      }));\n    }",
+    "spawn_shock": "function spawnShock(x, y, maxR = 340) {\n      if (shocks.length > 6) shocks.shift();\n      shocks.push({ x, y, r: 6, maxR, str: 0.85 });\n    }",
+    "options_visible": true,
+    "install_disabled": false,
+    "launch_visible": false
+  },
+  "native_windows": [
+    {
+      "hwnd": 2887240,
+      "pid": 21588,
+      "title": "CatHorizon — Instalação",
+      "client_physical": [
+        882,
+        612
+      ],
+      "dpi": 96,
+      "client_logical": [
+        882.0,
+        612.0
+      ]
+    }
+  ],
+  "screenshot": {
+    "path": "initial.png",
+    "dimensions": [
+      880,
+      610
+    ],
+    "source": "actual attached WebView page",
+    "scale": "css",
+    "viewport_emulated": false
+  },
+  "ipc": {
+    "messages": [
+      "{\"cmd\":\"install\",\"install_warp\":true,\"connect_warp\":true,\"enable_tor_auto\":true,\"desktop_shortcut\":true,\"add_path\":true,\"install_dir\":\"${PROJECT_ROOT}\\\\analysis\\\\release-0.4.0-installer-ui-candidate-1\\\\sandbox\\\\user\\\\AppData\\\\Local\\\\Programs\\\\CatHorizon\"}",
+      "{\"cmd\":\"install\",\"install_warp\":false,\"connect_warp\":false,\"enable_tor_auto\":false,\"desktop_shortcut\":true,\"add_path\":true,\"install_dir\":\"${PROJECT_ROOT}\\\\analysis\\\\release-0.4.0-installer-ui-candidate-1\\\\sandbox\\\\user\\\\AppData\\\\Local\\\\Programs\\\\CatHorizon\"}"
+    ],
+    "restored": true,
+    "native_transport_invoked": false,
+    "button_clicked": false,
+    "original_function_invocations": 2,
+    "canvas_shocks_restored": true,
+    "capture_layer": "window.chrome.webview.postMessage JavaScript method; frozen Wry wrapper unchanged"
+  },
+  "dom_comparison": {
+    "initial_sha256": "a8d1d2ada78f460ae56022b40d7f4986a6ea8e65d9c8a2126cdc78f81b4c7348",
+    "before_ipc_sha256": "4940defbd3c88d0956242de04ca730ffed0785affa7407431742aa9e1d5c3bc3",
+    "restored_sha256": "4940defbd3c88d0956242de04ca730ffed0785affa7407431742aa9e1d5c3bc3"
+  },
+  "cleanup": {
+    "scope": "private Job Object containing only the created installer and its descendants",
+    "wm_close_sent": true,
+    "forced_owned_job": true,
+    "root_exit_code": 1,
+    "root_stopped": true
+  }
+}

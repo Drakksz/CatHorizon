@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.3.0",
+  "reviewed_at_utc": "2026-12-09T09:22:30.308042+00:00",
+  "owner": "Auxiliar 4 da equipe existente, sem subdelegação",
+  "status": "installation_and_reinstallation_review_passed_with_limits",
+  "scope": "Revisão dos dois relatórios concluídos de instalação e preservação. Resumo público limitado, sem copiar preferências, credenciais, caminhos de recuperação ou dados de sessão.",
+  "evidence": [
+    {
+      "path": "analysis/release-0.3.0-installation-authorized/result.json",
+      "local_sha256": "9105f74a1e4aae7af3a3974644e38879ccee676c84f17ebedbc437988b03a71a",
+      "bytes": 2721
+    },
+    {
+      "path": "analysis/release-0.3.0-installation-authorized/preservation.json",
+      "local_sha256": "66284c1e31435148b9867682b3e9267887478b7f4e3adbe4caacaf9c49b6d64c",
+      "bytes": 1357
+    }
+  ],
+  "summary": {
+    "installation_and_reinstallation_reported_passed": true,
+    "installer_harness_exit_code": 0,
+    "completed_real_installer_runs": 2,
+    "setup_sha256_in_both_runs": "1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e",
+    "setup_identity_matches_previously_reviewed_final_artifact": true,
+    "both_visible_titles_and_brands_match_0_3_0": true,
+    "both_progress_indicators_reached_100_percent": true,
+    "verified_payload_files_per_run": [39, 39],
+    "both_validation_records_passed": true,
+    "reported_error_present": false,
+    "blocking_contradictions_in_reviewed_records": []
+  },
+  "installed_checks_reported_passed_in_both_runs": [
+    "Existência, tamanho e SHA-256 dos 39 arquivos do manifesto usado pelo harness",
+    "Local de instalação e versão no registro de desinstalação",
+    "Entrada própria no PATH do usuário",
+    "Atalhos do Menu Iniciar e contrato estático do launcher gráfico",
+    "Contrato parcial do atalho interativo da CLI",
+    "Bytes dos scripts instalados iguais às fontes comparadas pelo harness"
+  ],
+  "preservation": {
+    "protected_file_checks": 7,
+    "protected_file_checks_unchanged": 7,
+    "preexisting_protected_files": 6,
+    "previously_absent_protected_entries": 1,
+    "autojb_existing_bytes_preserved_reported": true,
+    "autojb_reinstallation_preserved": true,
+    "session_database_and_wal_unchanged_reported": true,
+    "session_comparison_boundary": "Após instalação/reinstalação e antes da primeira abertura separada do aplicativo, conforme coordenação",
+    "session_recovery_snapshot_created_reported": true,
+    "snapshot_method": "SQLite backup() informado pela coordenação; conteúdo da cópia não reinspecionado",
+    "network_preferences_restoration_flag_reported": false,
+    "network_restoration_interpretation": "O indicador false não comprova restauração executada nem, isoladamente, perda de preferências. Os sete checks finais registram unchanged=true; os relatórios não fornecem uma trilha intermediária de alterações/restaurações.",
+    "credentials_recorded_in_preservation_report": false
+  },
+  "cleanup": {
+    "first_install": {
+      "root_exit_code": 0,
+      "root_stopped": true,
+      "forced_owned_job": true
+    },
+    "reinstall": {
+      "root_exit_code": 0,
+      "root_stopped": true,
+      "forced_owned_job": false
+    },
+    "interpretation": "Os dois processos principais encerraram com código 0. A primeira execução precisou encerrar recursos remanescentes do Job próprio; não declarar fechamento inteiramente espontâneo nessa rodada."
+  },
+  "limits": [
+    "Esta revisão confirma o que os relatórios registram; não executa novamente instalação, validação de arquivos ou testes.",
+    "validate_installed usa o manifesto lido do destino. O relatório não contém um vínculo independente entre esse manifesto e o manifesto do payload final; quantidade e hashes esperados não são uma nova prova independente nesta revisão.",
+    "O atalho Desktop, caminho completo do launcher da CLI, WorkingDirectory e todas as propriedades de desinstalação não são verificados integralmente pelo harness.",
+    "A presença da entrada própria no PATH não demonstra preservação de todas as entradas anteriores ou das variáveis de usuário e máquina.",
+    "O campo de launcher gráfico sem console comprova sua configuração estática; não comprova uma abertura real sem console.",
+    "Os sete checks de preservação e o banco/WAL correspondem ao limite temporal declarado. Não estendem a comparação às gravações feitas pelo aplicativo aberto posteriormente.",
+    "O backup de recuperação é reportado como criado; restauração ou integridade completa dessa cópia não foram exercitadas por esta revisão.",
+    "Opções selecionadas e conclusão do instalador não substituem provas próprias de nova instalação WARP, conexão, abertura da GUI ou operação de modelos.",
+    "O smoke separado do aplicativo instalado ainda não integra esta revisão; nenhum arquivo de progresso ou resultado desse processo foi consultado.",
+    "Sem inferência remota, aceite global da release, publicação ou paridade integral de runtime comprovados por estes dois relatórios."
+  ],
+  "review_activity": {
+    "method": "Leitura dos dois JSON concluídos, conferência de seus hashes e síntese somente de indicadores e contagens permitidos",
+    "new_tests_run": false,
+    "gui_build_sync_or_install_executed": false,
+    "running_app_smoke_queried": false,
+    "private_backups_or_product_data_opened": false,
+    "product_docs_or_manifests_edited": false,
+    "only_created_file": "analysis/release-0.3.0-installation-review.json"
+  },
+  "release_acceptance_claimed": false,
+  "installed_app_smoke_accepted": false,
+  "publication_verified": false,
+  "runtime_parity_verified": false
+}

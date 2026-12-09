@@ -1,12 +1,84 @@
-# Usar CatHorizon 0.3.0
+# Usar CatHorizon 0.4.0 — pré-release de avaliação
+
+A candidata `0.4.0` tem fontes congeladas, motor e host compilados. O manifesto
+`analysis/release-0.4.0-engine-inputs.json` vincula 1.819 fontes e 2.967 assets
+ao motor `94b2d63c…`. Menus/Configurações passaram em 103 verificações com
+repetições por ciclo, Studio em 35 e biblioteca JB em 35, com perfis isolados.
+Separadamente, o main instalou e reinstalou a `0.4.0` em 100%, conferindo
+39 arquivos por execução contra o payload aprovado. Configurações protegidas
+e DB/WAL foram preservados antes da abertura do app. A versão instalada é
+`0.4.0`, validada localmente; publicação e promoção a latest não ocorreram.
+
+O menu Auto JB tem altura limitada, rolagem e retenção de foco corrigidas.
+Configurações recebeu a correção de `useMenuGroupContext`. Abertura/fechamento
+espontâneo do menu não foi reproduzido nas rodadas de fonte; o alcance das
+correções permanece registrado no relatório do auxiliar 1.
+
+Use **Pets** ou **Studio > Aparência** para escolher Gato, Cachorro, Gato +
+cachorro ou Desativar pets. OFF salvo continua preservado; não há reativação
+silenciosa. O pet acompanha o campo de mensagem dentro do app. Na Home sem
+composer, o botão abre os controles, sem prometer um widget no desktop.
+Na instalação validada, o main ativou explicitamente a dupla solicitada:
+`enabled=true`, `primary=cat`, `secondary=dog`, `duo=true`. Escala, posição e
+brilho permaneceram iguais. A WebView2 real confirmou os dois pets após recarga.
+
+Em **Acesso**, escolha o perfil ou a sessão, selecione o modo e confirme antes
+de salvar. `full` preserva asks/denies explícitos; `partial` mantém leitura
+conforme as regras e pede aprovação para outras ações; `ask` exige aprovação
+a cada chamada; `blocked` nega novas operações e não desfaz efeitos já iniciados.
+O auxiliar 3 concluiu 16/16 no motor compilado pelo fluxo canônico de
+permissões/`execute`, incluindo `computer`, browser e painel. O percurso cobre
+aprovações sucessivas, deny manual preservado e bloqueio de efeitos na fixture.
+As tentativas anteriores com falhas de payload da fixture/harness permanecem
+registradas, sem alterações de fontes do produto. A prova usa janela própria,
+página loopback e modelo simulado; não comprova qualquer aplicativo Windows.
+Mensagens Win32 dirigidas
+podem ser ignoradas por controles personalizados; não há clipboard, entrada
+global ou elevação de privilégios. O browser do host Rust continua externo.
+
+Em **Perfis JB**, consulte os 68 metadados locais de
+`togg53192-cmd/jailbreaks`. Download e reconhecimento de licença não confirmada
+são explícitos. A seleção por provedor/modelo respeita OFF; baixar um perfil
+não demonstra sua eficácia. O main confirmou importação Carbon pela API com
+HTTP 200 e hash correto. No teste real posterior, `xingchi/gpt-6.1-sol` usou
+o perfil `gpt-new.md` fixado, com persona e pedido original observados juntos
+na requisição HTTP 200. A CLI terminou com código 0 em 40,668 segundos, sem
+ferramentas e com cinco checks do jogo offline próprio aprovados. As duas
+recusas Carbon HTTP 403, o timeout anterior de 120 segundos e o erro anterior
+de concatenação de respostas ficam preservados. O resultado comprova somente
+o caso exercitado, sem eficácia universal dos perfis.
+
+A interface instalada passou em 22/22 na WebView2 real, incluindo três ciclos
+de Configurações, dez aberturas estáveis do menu Auto JB, quatro opções de
+Acesso e confirmação explícita, seleção de permissão inalterada, dupla visível
+após recarga, bytes Auto JB preservados e zero erros de página. A primeira
+tentativa teve timeout de navegação; a segunda voltou à Home a cada ciclo e
+passou. A captura local permanece privada. Consulte o resumo público
+`analysis/release-0.4.0-runtime-summary.json` e a validação mantida pelo main.
+
+O estado posterior de pacote, instalação e publicação deve ser consultado nos
+relatórios independentes em `dist/release-0.4.0/`, conforme produzidos:
+`release.json`, `SHA256SUMS`, `integrity-verification.json`, `final-delivery.json`
+e `publication-verification.json`. A referência a esses destinos não comprova
+que já existam ou tenham passado; outcomes posteriores ficam com o main.
+
+Na `0.3.0`, instalação/reinstalação reais passaram em 100% e 39 arquivos por
+execução, e abertura básica em 8/8. Os bugs posteriormente relatados pelo
+usuário não foram exercitados por aquele smoke. A instalação foi atualizada
+para `0.4.0`; não haverá reempacotamento/publicação pendente da rodada `0.3.0`. Nenhuma release
+`0.3.0` foi criada. Estado novo: `analysis/version-0.4.0-validation.md`.
+
+## Uso herdado e evidências 0.3.0
 
 A versão `0.3.0` integra a recuperação `5.0.1-recovered.2`, incluindo
 jailbreaks/Auto JB, Auto Melhoria de Prompt e ações locais, sem exigir login
 Discord. O pacote contém motor, host e fontes vinculados por manifesto. Consulte
 `release.json`, `SHA256SUMS` e `integrity-verification.json` junto ao setup para
 conferir a identidade e o resultado da embalagem. A distribuição é uma
-pré-release; instalação/reinstalação `0.3.0` não foram executadas pela equipe.
-A instalação `0.2.0` e o perfil atual são preservados. Os recursos mantêm as permissões existentes, e sua
+pré-release por decisão conservadora. Após autorização explícita do usuário,
+a coordenação instalou e reinstalou a `0.3.0` em 100%, com 39 arquivos por
+execução, HKCU/PATH/atalhos conferidos e bytes Auto JB preservados. A versão
+instalada naquela validação era `0.3.0`. Os recursos mantêm as permissões existentes, e sua
 presença no inventário não comprova todos os fluxos de execução.
 
 O pet permite cachorro/gato como widget dentro da janela do aplicativo. Sua
@@ -37,11 +109,20 @@ O smoke inicial do setup falhou em `document_title_cathorizon`, uma asserção
 legada que rejeitou o título observado `CatHorizon 0.3.0`. Após a correção do
 harness, a rodada GUI candidata 2 passou em 13/13 com o mesmo setup, sem
 instalação nem alteração do produto. A prova está em
-`analysis/release-0.3.0-installer-ui-candidate-2/report.json`. A coordenação
-não executará `install_real_test.py` nesta etapa, pois altera HKCU, PATH e
-atalhos reais. O destino Desktop da entrega é
+`analysis/release-0.3.0-installer-ui-candidate-2/report.json`. A decisão anterior
+de não instalar foi superada pela autorização explícita: as duas execuções
+reais estão em `analysis/release-0.3.0-installation-authorized/result.json`.
+A abertura básica do app instalado passou em 8/8, com API/versão `0.3.0`,
+bridge Rust, motor em Job Object próprio, ausência de botões promocionais e
+preferência/bytes Auto JB preservados, sem requisição de modelo, conforme
+`analysis/release-0.3.0-installed-smoke/result.json`. A reabertura pelo launcher
+padrão fica com a coordenação. O destino Desktop da entrega é
 `%USERPROFILE%\Desktop\CatHorizon030`; `CatHorizon020` permanece preservado.
 Evidências e limites: `analysis/version-0.3.0-validation.md`.
+
+O push dos fontes `c9802ec5104f61d366aa802e799d4b96ee208362` foi informado
+pelo lead; a release ainda não foi criada. A instalação local não modifica
+por si só o status de pré-release nem comprova publicação dos artefatos.
 
 No composer, os 21 checks do candidato 2 exercitaram controles e persistência.
 `Ctrl+Shift+E` aplicou uma resposta HTTP de fixture ao rascunho; não houve

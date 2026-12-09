@@ -154,6 +154,9 @@ function W(t) {
       W(e) && e.preventDefault();
     },
     be = e => {
+      // Scrolling or replacing rows can emit pointerleave under a stationary
+      // pointer. Keep keyboard focus until the pointer actually moves.
+      if (e.movementX === 0 && e.movementY === 0) return;
       W(e) || H();
     },
     xe = e => {

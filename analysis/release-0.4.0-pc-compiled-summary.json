@@ -1,0 +1,66 @@
+{
+  "success": true,
+  "engine_sha256": "94b2d63cf3dc048900ba927224113b1789b299b7fcf1b48ece4e77c91e36aed8",
+  "harness_sha256": "de7f43c826e8f061d1a5aca3fbb9c90e528bfe9f5d31c54041414cc7827ebeaa",
+  "version": "0.4.0",
+  "checks": [
+    "authenticated compiled engine identity",
+    "access endpoint requires authentication",
+    "canonical session API rejects legacy model field without id",
+    "compiled image returned through canonical model content: compiled-pc-window.png",
+    "compiled computer reaches private window after full authorization",
+    "ask 1 waits before any PC effect",
+    "ask 1 executes after canonical reply",
+    "ask 2 waits before any PC effect",
+    "ask 2 executes after canonical reply",
+    "full preserves configured manual deny",
+    "blocked prevents compiled PC effect and preserves saved approvals",
+    "compiled image returned through canonical model content: compiled-browser.png",
+    "compiled browser uses host OPENCODE_CLIENT and loopback fixture",
+    "compiled access panel requires explicit confirmation",
+    "compiled UI writes effective canonical session preset",
+    "frozen executable bytes unchanged"
+  ],
+  "scripted_model_fixture": true,
+  "remote_model_called": false,
+  "user_apps_targeted": false,
+  "clipboard_accessed": false,
+  "profile_isolated": true,
+  "ui_gate_verified": true,
+  "sessions_cleanup": {
+    "confirmed": true,
+    "remaining_session_ids": [],
+    "errors": []
+  },
+  "ui_cleanup": {
+    "scope": "private Windows Job assigned before the CLI was spawned",
+    "remaining_job_pids": [],
+    "forced_owned_job": false,
+    "exited": true,
+    "tree_termination_confirmed": true
+  },
+  "engine_cleanup": {
+    "scope": "private Windows Job assigned before the CLI was spawned",
+    "remaining_job_pids": [],
+    "forced_owned_job": true,
+    "exited": true,
+    "tree_termination_confirmed": true
+  },
+  "fixture_cleanup": {
+    "scope": "private Windows Job assigned before the CLI was spawned",
+    "remaining_job_pids": [],
+    "forced_owned_job": true,
+    "exited": true,
+    "tree_termination_confirmed": true
+  },
+  "limits": [
+    "This is a scripted model integration test, not evidence of real-model reliability.",
+    "Only private WinForms controls and a loopback browser page are exercised.",
+    "Targeted Win32 messages do not establish compatibility with every Windows application."
+  ],
+  "schema_version": 1,
+  "evidence_path": "analysis/release-0.4.0-pc-runtime-candidate-2/attempt-5/report.json",
+  "evidence_sha256": "9d2c0127c03010140e14939d96c0c2f18358589b27935cd867f07154a5a2b8f8",
+  "checks_passed": 16,
+  "prior_failed_attempts_preserved": true
+}

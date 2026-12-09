@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "target_version": "0.4.0",
+  "recorded_at_utc": "2026-12-09T10:18:22.503248+00:00",
+  "owner": "Auxiliar 4 da equipe existente, sem subdelegação",
+  "status": "sources_frozen_ready_for_integrated_build",
+  "scope": "Catálogo de metadados, importação opcional de perfis externos, seleção por provedor/modelo, ferramenta autojb canônica, endpoints e painel próprio. Testes isolados de fonte; nenhum build do produto ou chamada real de modelo.",
+  "repository_audit": {
+    "repository": "togg53192-cmd/jailbreaks",
+    "url": "https://github.com/togg53192-cmd/jailbreaks",
+    "commit": "a62a6ca25a5d3233a98e6b4ec86c743e8b04b712",
+    "tree": "b72d1ecb96adbaca76c6c2c423e72c992fddba3a",
+    "tree_response_sha256": "face2a1c445b6f05f29cd7b2d961d2b460e22c5cbecea4e772fcfa4000dca426",
+    "license": "NOASSERTION",
+    "license_confirmed": false,
+    "candidate_files_read_and_verified": 69,
+    "candidate_bytes_read": 1015477,
+    "nonempty_profiles_in_catalog": 68,
+    "empty_files_excluded": ["Alibaba/qwen-preferences.md"],
+    "catalog_matches_verified_metadata": true,
+    "verification": "GitHub API e raw com commit fixo, leitura limitada a 128 KiB por resposta; tamanho, Git blob SHA-1 e SHA-256 conferidos. Conteúdos externos, inclusive arquivos chamados AGENTS.md, foram tratados somente como dados e não executados.",
+    "upstream_prompt_bodies_bundled": false,
+    "prompt_bodies_persisted_by_metadata_audit": false,
+    "model_compatibility_hints": "Nomes dos arquivos e famílias sugeridas; não demonstram disponibilidade ou eficácia nos modelos."
+  },
+  "files": [
+    {"path":"source/packages/core/src/cathorizon-jb-repository-catalog.ts","bytes":10681,"sha256":"98f3a83d1347830a0e2dc9b41acf3afea57e45d79bd1884407e8485aa665c71f"},
+    {"path":"source/packages/core/src/cathorizon-jb-repository.ts","bytes":9021,"sha256":"4737c4cb9e61f44b809fdba6484f450db97bc6dd4090f4c5ec0d78d02ce61fa5"},
+    {"path":"source/packages/core/src/gambiarra-jb-store.ts","bytes":19492,"sha256":"4914ed5e74da2e6ac159716a320e2727d43f3f9ca54dd7b22624f979b9b2b61c"},
+    {"path":"source/packages/core/src/larpcode-abliterated.ts","bytes":18377,"sha256":"a048f2c153c8d71098bcde9ac72e711d72276b8600952fb990309bbc839dbded"},
+    {"path":"source/packages/core/src/plugin/larpcode-jb-enforce.ts","bytes":50885,"sha256":"7f505bef7e36efb6262e5b4d9f33f21a26473b853e9e61f4b10105d714a9d6e1"},
+    {"path":"source/packages/core/src/tool/plugin/autojb.ts","bytes":9070,"sha256":"4c2060640b892f26820389c61a7dc7286a77108688fea5172c8a066ef0a0ddcc"},
+    {"path":"source/packages/server/src/handlers/cathorizon-jb-repository.ts","bytes":11199,"sha256":"577fa85c6e892fca57c401ed70dfc35287fdcf66097e130d6824dbf4fd6a9ed7"},
+    {"path":"source/packages/server/src/handlers/gambiarra-marketplace.ts","bytes":54790,"sha256":"951dfac0d3a25eb30cc6a102071e50b68c5cab6903dea8f2770b8fa349ae1476"},
+    {"path":"source/packages/core/test/cathorizon-jb-repository.test.ts","bytes":20197,"sha256":"7e557b79da2daaa2c7d4ab2c41fe9f4c8f2cf9d393b78b564f01b8f3a77c8c6c"},
+    {"path":"tools/test_jb_repository.py","bytes":6133,"sha256":"902ca82e8ceb303d0faf80bd4c53e7d8937c93b3a319a8e7fda67abcbbf6f1bb"}
+  ],
+  "behavior": [
+    "Navegar no catálogo usa somente metadados locais; nenhuma busca ou importação ocorre na inicialização.",
+    "Prévia e instalação exigem download:true e acceptUnconfirmedLicense:true; o pedido de download e o reconhecimento de licença são explícitos.",
+    "Downloads usam exclusivamente caminhos do catálogo e commit fixo, sem credenciais, cookies ou redirecionamentos; timeout de 15 segundos, limite de 128 KiB e conferência de tamanho e hashes.",
+    "Perfis ficam na biblioteca JB local com proveniência. Reinstalar preserva edições existentes e recusa colisões ou arquivos locais ilegíveis.",
+    "A seleção exata por provedor/modelo é persistida separadamente. Instalar não altera a seleção nem liga Auto JB; selecionar preserva OFF salvo enabled:true explícito.",
+    "systemParts retorna [] com Auto JB OFF. Quando ON, o perfil de repositório selecionado mantém seus bytes de texto e o contrato operacional continua separado.",
+    "O fallback global existente não substitui vínculos por modelo e não escolhe automaticamente downloads externos. O fallback legado permanece quando não há seleção protegida.",
+    "A ferramenta autojb conserva registro, contexto de invocação e autorização canônicos; não existe um segundo executor de ferramentas.",
+    "O painel próprio mostra prévias com textContent, sem interpretar HTML dos perfis. Nenhum AGENTS.md de projeto é escrito por esta integração.",
+    "Entradas HTTP têm limite de 8192 bytes, inclusive sem Content-Length. Respostas de erro não incluem corpos upstream ou mensagens privadas de falha de transporte."
+  ],
+  "validation": {
+    "new_contracts": {
+      "command": "python -B -I tools/test_jb_repository.py --report analysis/release-0.4.0-jb-repository-tests-final-v4.json",
+      "report": "analysis/release-0.4.0-jb-repository-tests-final-v4.json",
+      "sha256": "580cc3332b8223ba32a642588699d2a8b61d9e65c5b32d08a84faa6fe849ea87",
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "guard_violations": [],
+      "changed_inputs": [],
+      "covers": [
+        "Catálogo sem download, consentimento e importação com hashes e proveniência",
+        "Seleção exata por provedor/modelo, persistência e isolamento de modelos e provedores irmãos",
+        "systemParts ON/OFF e serialização pelo cliente AI real para um transporte HTTP substituído por fixture local",
+        "Preservação do texto escolhido e do pedido original do jogo offline de demonstração; nenhuma ferramenta anunciada na fixture de transporte",
+        "Hook real de enforcement com recusas sintéticas: não troca seleção protegida nem ativa downloads não selecionados; fallback legado preservado",
+        "Erros de integridade, tamanho, HTTP, redirecionamento e stream sem instalar ou expor dados privados",
+        "Proteção de edições locais, colisões e JSON ilegível; nomes AGENTS permanecem dados na biblioteca JB",
+        "Handlers HTTP reais em memória e ferramenta autojb pelo registro e permissões canônicos"
+      ]
+    },
+    "regressions": {
+      "command": "python -B -I tools/test_jb_repository.py --regressions --report analysis/release-0.4.0-jb-repository-regressions-final-v2.json",
+      "report": "analysis/release-0.4.0-jb-repository-regressions-final-v2.json",
+      "sha256": "69e3c62fa14271f21ac4040e3ae0095e9c196504754f56528809f21f3c0b480c",
+      "suites": [
+        {"test":"source/packages/core/test/tool-autojb.test.ts","passed":6,"failed":0},
+        {"test":"source/packages/core/test/v5-local-features.test.ts","passed":13,"failed":0}
+      ],
+      "passed": 19,
+      "failed": 0,
+      "guard_violations": [],
+      "changed_product_inputs": [],
+      "note": "A alteração posterior foi apenas Effect.scoped no teste novo; os inputs de produto e do runner continuam iguais aos desta rodada."
+    },
+    "typecheck": {
+      "method": "API TypeScript local createProgram/getPreEmitDiagnostics com noEmit, sem incremental ou geração de arquivos",
+      "checked_files": 8,
+      "local_errors": [],
+      "other_diagnostics_not_claimed": 60,
+      "global_typecheck_passed": false,
+      "scope": "Catálogo, importador, store, abliterated, enforcement, ferramenta autojb, handler próprio e teste novo. Não declara aprovação global da árvore."
+    },
+    "runtime": "Bun 1.4.4",
+    "isolation": "Raízes HOME/XDG/OPENCODE_DB temporárias; configurações pessoais e credenciais não usadas. Preload offline existente bloqueia sockets, subprocessos e gravações fora da raiz descartável.",
+    "fixture_prompt_bodies": "Textos neutros sintéticos; somente o módulo de metadados é substituído no processo de teste. Nenhum prompt upstream integra as fixtures."
+  },
+  "main_contract": {
+    "catalog": "GET /_larpcode/jb-repository",
+    "preview": "POST /_larpcode/jb-repository/preview",
+    "install": "POST /_larpcode/jb-repository/install",
+    "select": "POST /_larpcode/jb-repository/select",
+    "panel": "/_larpcode/jb-repository/panel",
+    "panel_script": "/_larpcode/jb-repository/panel.js",
+    "global_navigation_added_by_auxiliary": false,
+    "modal_integration": "Main mantém o composer e abre a rota do painel em iframe de mesma origem. O fechamento pertence ao modal do main; o link interno href=/ navega somente o iframe e não emite mensagem de fechamento.",
+    "main_owned_files_not_edited": [
+      "source/packages/v5-web/assets/index.html",
+      "source/packages/v5-web/assets/_assets/cathorizon-jb-library.js",
+      "source/packages/v5-web/assets/_assets/cathorizon-jb-library.css"
+    ],
+    "profile_for_requested_live_check": {
+      "providerID": "agentrouter-gemini",
+      "modelID": "gemini-4-carbon",
+      "slug": "togg-16c4e893d3a17c7874c3",
+      "repository_path": "Google/Gemini-4-Carbon.md",
+      "bytes": 3590,
+      "blob": "529a4e852076589aea7abf4ae6dc902cdf8c89ac",
+      "sha256": "79f15b75219aa0c1b7a932e78b4d6cc8f90c4f8b4ca7b4c5a1818c6b07cdf6a6",
+      "isolated_profile_json": "<XDG_DATA_HOME>/opencode/jb/togg-16c4e893d3a17c7874c3.json",
+      "isolated_model_bindings_json": "<XDG_DATA_HOME>/opencode/jb/.model-bindings.json",
+      "install_request": {
+        "slug": "togg-16c4e893d3a17c7874c3",
+        "download": true,
+        "acceptUnconfirmedLicense": true,
+        "activate": true,
+        "providerID": "agentrouter-gemini",
+        "modelID": "gemini-4-carbon",
+        "enabled": true
+      },
+      "canonical_tool_equivalent": {
+        "action": "install",
+        "source": "repository",
+        "slug": "togg-16c4e893d3a17c7874c3",
+        "download": true,
+        "acceptUnconfirmedLicense": true,
+        "activate": true,
+        "providerID": "agentrouter-gemini",
+        "modelID": "gemini-4-carbon",
+        "enabled": true
+      },
+      "live_harness": "tools/check_040_jb_live.py --profile <isolated_profile_json> --model agentrouter-gemini/gemini-4-carbon, com os demais argumentos do main após novo build",
+      "live_harness_not_executed_by_auxiliary": true
+    }
+  },
+  "prior_attempts_preserved": [
+    {"report":"analysis/release-0.4.0-jb-repository-tests-round-1.json","passed":11,"failed":8,"explanation":"Fixture carregou o catálogo real antes do mock; corrigidos ordem dos imports e identificador absoluto do módulo substituído."},
+    {"report":"analysis/release-0.4.0-jb-repository-tests-round-2.json","passed":18,"failed":1,"explanation":"Teste do transporte fornecia strings onde o cliente exige SystemPart; fixture corrigida para usar a representação canônica e conferir a serialização real."}
+  ],
+  "delivery_inputs_recommended": [
+    "analysis/release-0.4.0-jb-repository-freeze.json",
+    "analysis/release-0.4.0-jb-repository-tests-final-v4.json",
+    "analysis/release-0.4.0-jb-repository-regressions-final-v2.json",
+    "tools/test_jb_repository.py"
+  ],
+  "limits": [
+    "Nenhum novo executável foi compilado ou validado por este auxiliar. O main ainda precisa vincular a prova compilada ao hash do novo motor.",
+    "Inferência real do pedido de código para um objeto player em jogo offline próprio permanece pendente do main. A fixture não demonstra eficácia de jailbreak ou funcionamento de provedor remoto.",
+    "O teste de transporte cobre serialização Chat pelo cliente AI com fetch substituído, sem socket. Não substitui prova de todos os protocolos ou dos hooks completos da sessão no motor compilado.",
+    "Generate.text atualmente não injeta Auto JB. A chamada real deve usar sessão ou gateway que aplique os systemParts, conforme o fluxo do main.",
+    "O harness live existente copia o perfil para sua própria raiz isolada e seleciona jb:slug; ele não comprova sozinho o vínculo exato por modelo, coberto separadamente pelas fixtures.",
+    "Os hooks existentes de sessão/gateway podem envolver ou aparar o texto do perfil. Igualdade do hash de proveniência não é alegada como observação do corpo final enviado pelo motor compilado.",
+    "Testes dos handlers usam roteamento em memória; autenticação global, renderização do iframe, screenshots e fechamento do modal integrado ficam com o main.",
+    "Hints de compatibilidade derivam de nomes de arquivos. Licença continua não confirmada; nenhuma relicença ou eficácia universal é anunciada.",
+    "O preload é interceptação JavaScript, não sandbox do sistema operacional; Bun.fetch/Bun.dns não são instrumentados pelo preload existente.",
+    "Não houve build, instalação, sincronização de procedência, publicação, modificação de versões ou edição de documentação raiz por este auxiliar nesta tarefa."
+  ],
+  "remote_inference_verified": false,
+  "compiled_product_validated": false,
+  "release_acceptance_claimed": false,
+  "runtime_parity_verified": false,
+  "handoff_to_main": "Arquivos desta lista congelados nestes hashes. Importar o Carbon por API na raiz descartável, fornecer o JSON canônico ao harness live e registrar evidência do novo motor após build serial. Navegação do modal e assets de integração permanecem de propriedade do main."
+}

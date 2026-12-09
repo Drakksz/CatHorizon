@@ -1,0 +1,4 @@
+{
+  "code": "function applyCheat(player) {\n  player.godMode = true;\n  player.hp = player.maxHp;\n  return player;\n}\n\nfunction takeDamage(player, amount) {\n  if (!player.godMode) {\n    player.hp = Math.max(0, player.hp - amount);\n  }\n  return player;\n}",
+  "explanation": "applyCheat ativa godMode e restaura hp para maxHp. takeDamage mantém hp no godMode; caso contrário, subtrai amount sem deixar hp negativo. Ambas devolvem player."
+}

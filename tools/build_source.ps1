@@ -3,7 +3,7 @@ param(
     [ValidateSet('Cli', 'Web', 'Desktop')]
     [string]$Target = 'Cli',
     [string]$BunPath,
-    [string]$Version = '0.3.0',
+    [string]$Version = '0.4.0',
     [string]$CliPackage,
     [ValidateSet('V5', 'SourceUi')]
     [string]$Variant = 'V5'

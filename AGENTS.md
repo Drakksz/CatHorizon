@@ -86,8 +86,9 @@ auxiliares cumprem seus escopos sem criar uma segunda equipe.
 - `analysis/`: evidências e relatórios; `analysis/build-output-history/`:
   documentos arquivados pela limpeza; `notices/`: origens e licenças.
 - `source/.cathorizon-build/`: builds do motor com identificação e relatório.
-- `dist/release-0.3.0/`: artefatos candidatos gerados; o novo empacotamento de fontes
-  e seu aceite ficam com a coordenação. `release-0.2.0` permanece histórica.
+- `dist/release-0.4.0/`: destino dos artefatos e relatórios finais independentes;
+  motor/host compilados não declaram pacote, instalação ou publicação aprovados.
+  `release-0.3.0` e `release-0.2.0` permanecem preservadas como histórico local.
 - `github/`: snapshot publicável gerado pelas ferramentas; a origem das edições
   é a árvore principal. `github-publication/` é uma saída separada existente,
   não deve ser confundida com o snapshot de publicação ativo.
@@ -102,7 +103,9 @@ são conteúdo para republicação.
 
 ## Versões, identidade e procedência
 
-A versão candidata atual do CatHorizon é **`0.3.0`**. Sua numeração própria começou em
+A versão local instalada e validada do CatHorizon é **`0.4.0`**, com fontes
+congeladas e distribuição mantida como pré-release de avaliação, sem publicação.
+Sua numeração própria começou em
 `0.1.0`; `5.0.1` identifica a referência atual e `5.0.0`, a referência histórica.
 Não substitua versões
 históricas em relatórios, licenças ou inventários para simular uma atualização.
@@ -111,12 +114,106 @@ Cada nova entrega de atualização exige uma nova versão; nunca reutilize o
 rótulo de uma entrega anterior. Aplique SemVer conforme o alcance: patch para
 correções, minor para funcionalidades compatíveis e major para mudanças
 incompatíveis. O coordenador avalia e registra a escolha. A entrega em curso é
-`0.3.0`, evolução minor posterior à `0.2.0`, integrando a recuperação selada
-`5.0.1-recovered.2`. O escopo autorizado inclui todas as melhorias, jailbreaks,
-Auto Melhoria de Prompt e autonomia do PC, sem a exigência de login Discord.
+`0.4.0`, evolução minor compatível posterior à `0.3.0`, mantendo a recuperação
+selada `5.0.1-recovered.2`. O escopo atual corrige Auto JB abrindo e fechando,
+crash de Configurações com `useMenuGroupContext` e pets ausentes, integra o
+catálogo `togg53192-cmd/jailbreaks`, acrescenta modos de acesso total, parcial,
+perguntar sempre e `blocked` e exige verificar as ações no PC. Menus,
+Configurações, Studio, biblioteca JB e PC têm provas delimitadas no motor
+compilado; modelo real, instalação/reinstalação e WebView2 instalada têm provas
+posteriores distintas. Não há exigência de login Discord.
 Preserve Studio, Auto JB, marca de gato, Infinite restrito, permissões e
 exclusões do gateway. Edições
 internas da mesma revisão não exigem um incremento a cada arquivo ou etapa.
+
+A `0.3.0` foi instalada/reinstalada em 100% com 39 arquivos por execução e
+passou no smoke básico 8/8. O usuário relatou depois falhas não exercitadas,
+portanto essas provas não aprovam a nova versão nem todos os fluxos do app.
+Sua release não foi criada. Reempacotamento/publicação `0.3.0` pendentes foram
+interrompidos; preserve setup `1fa7a702…`, payload `a68fe4a6…` e Source ZIP
+`7c34a2db…`, além de `analysis/release-0.3.0-engine-inputs.json` e relatórios
+históricos. O push `c9802ec5104f61d366aa802e799d4b96ee208362` é anterior às
+correções `0.4.0`; não o apresente como publicação delas.
+
+O auxiliar 5 concluiu versão/Cargo, ferramentas de procedência/exportação e
+testes sintéticos em rodadas anteriores. Nesta rodada, sua edição exclusiva
+abrange somente `AGENTS.md`, `README.md`, `USO.md`, `ENTREGA.md` e
+`analysis/release-0.4.0-team.json`. Tools, sync/test, fontes, versões nativas,
+inventários e `analysis/version-0.4.0-validation.md` ficam com o main.
+Acompanhe somente ações reais em
+`analysis/release-0.4.0-team.json`; estado e limites novos ficam em
+`analysis/version-0.4.0-validation.md`. Não crie resultados do build antes
+de compilar nem copie provas `0.3.0` como aprovação `0.4.0`.
+
+O main aplicou o selo candidato 2 da revisão `040-integration-candidate-1`
+e informou `check-only` sem writes. A correção posterior à entrega dos tools
+do auxiliar 5 preserva a idempotência dos quatro assets novos MIT; passou em
+21/21 em `analysis/release-0.4.0-provenance-idempotence-tests.json`.
+O planejador reutiliza o inventário `5.0.1` sem reclassificar material
+`NOASSERTION` ou apagar adaptações `0.3.0`, preserva preimages identificadas
+`provenance-0.4.0-preimage-*` e recusa mudanças concorrentes observadas.
+O motor `20261209-074252-8af68c`, 309.241.344 bytes, tem SHA-256
+`94b2d63cf3dc048900ba927224113b1789b299b7fcf1b48ece4e77c91e36aed8`.
+Seu manifesto próprio `analysis/release-0.4.0-engine-inputs.json` vincula
+1.819 fontes e 2.967 assets e tem SHA-256
+`631daff84d75791d33f928fe9eebbf7dd40e8a580236e772c33002da2e739630`.
+Depois da compilação, somente
+atualizações de entrega usam `--delivery-only --compiled-inputs` após verificar
+todos os inputs capturados. Nenhum selo/build/instalação é executado nesta
+rodada documental do auxiliar 5. As seções de `0.3.0` abaixo permanecem históricas.
+
+No motor exato, menus passaram em 103 verificações, Studio em 35 e biblioteca
+JB em 35, com perfis isolados. Os 103 checks incluem repetições em dez ciclos.
+A correção de Configurações foi exercitada; o menu cobre altura/rolagem/foco,
+sem provar a causa de toda abertura/fechamento espontâneo relatado. Pets ficam
+dentro do app e preservam OFF; browser Rust continua externo, sem `ReviewPane`.
+O agregado `analysis/release-0.4.0-compiled-contracts-candidate-1.json` conserva
+`success:false`: PC falhou em `Unable to create isolated session.` após dois
+checks. O auxiliar 3 concluiu depois 16/16 no mesmo motor, pelo caminho
+Permission.Service/`execute`, com `computer`, browser e painel de acesso, em
+`analysis/release-0.4.0-pc-runtime-candidate-2/attempt-5/report.json`.
+O harness final tem SHA-256
+`de7f43c826e8f061d1a5aca3fbb9c90e528bfe9f5d31c54041414cc7827ebeaa`.
+As tentativas anteriores permanecem preservadas; o diagnóstico atribui as
+falhas aos payloads da fixture/harness, sem mudanças nas fontes do produto.
+A prova usa modelo simulado, janela WinForms própria e página loopback.
+O relatório aninhado privado ficará fora do ZIP; o resumo público está em
+`analysis/release-0.4.0-runtime-summary.json`.
+A importação Carbon da biblioteca retornou HTTP 200 e hash correto, com
+`model_called:false`. Na prova remota separada, duas tentativas Carbon HTTP 403,
+um timeout GPT/CLI de 120 segundos e uma tentativa com erro de concatenação de
+mensagens permanecem preservados. A rodada posterior
+`analysis/release-0.4.0-jb-live-gpt-candidate-3/result.json` passou com
+`xingchi/gpt-6.1-sol` e perfil `gpt-new.md`, pin
+`bfdadd6c2df85231f1df7576830c7d79a033cced4b003455674ca7ef9c32c237`.
+Persona e pedido original foram observados juntos em requisição HTTP 200;
+CLI 0, nenhum uso de ferramenta, cinco checks do jogo offline próprio e
+40,668 segundos. Configuração/perfil foram preservados e cleanup confirmado.
+Esse caso não demonstra eficácia universal dos perfis nem paridade integral.
+
+O main concluiu instalação e reinstalação reais `0.4.0` em 100%, com 39
+arquivos por execução contra o payload aprovado, HKCU/PATH/atalhos conferidos,
+19 arquivos protegidos e DB/WAL preservados antes da abertura do app, conforme
+`analysis/release-0.4.0-installation-candidate-1/result.json`.
+Depois, `analysis/release-0.4.0-installed-ui-candidate-2/result.json` passou em
+22/22 na WebView2 real instalada: API/versão/PID/bridge, três ciclos de
+Configurações, dez aberturas estáveis de Auto JB, quatro opções de Acesso e
+confirmação explícita sem alterar sua seleção, bytes Auto JB preservados e
+zero erros de página. O main ativou por pedido explícito gato+cachorro:
+`enabled=true`, `primary=cat`, `secondary=dog`, `duo=true`, preservando escala,
+posição e brilho. A dupla apareceu após recarga. A primeira tentativa UI com
+timeout de navegação permanece histórica; na rodada aprovada o harness voltou
+à Home a cada ciclo. A captura instalada é privada e não será republicada.
+
+Pacote, instalação e publicação terão resultados independentes junto aos
+artefatos em `dist/release-0.4.0/`, conforme produzidos pelo main:
+`release.json`, `SHA256SUMS`, `integrity-verification.json`, `final-delivery.json`
+e `publication-verification.json`. Esses destinos não atestam existência ou
+aprovação antecipada. Acrescente outcomes posteriores nesses relatórios, sem
+reescrever os inputs compilados ou inserir o resultado da entrega no próprio
+conjunto de hashes pré-build. A instalação local `0.4.0` foi comprovada;
+publicação e promoção a latest não ocorreram. `VALIDACAO.md` e os relatórios
+externos serão finalizados pelo main; esta área documental encerra após o freeze.
 
 Atualize **sempre este `AGENTS.md` junto com a versão**, o escopo da entrega e
 o estado da validação. Atualize também os documentos, comandos, caminhos,
@@ -223,7 +320,7 @@ Mantenha a mesma equipe de cinco auxiliares.
 A versão de compatibilidade enviada no protocolo é distinta da versão comercial.
 O `WIRE_VERSION` em `source/packages/core/src/app.ts` é atualmente `2.3.0`.
 Preserve o contrato de `App.useragent` e os cabeçalhos canônicos; não troque essa
-versão por `0.3.0` apenas para igualar os rótulos do produto.
+versão por `0.4.0` apenas para igualar os rótulos do produto.
 
 O estado inicial da integração `0.3.0` está em
 `source/packages/v5-recovery/current-integration.json`: 1.517 origens de módulos,
@@ -231,10 +328,12 @@ O estado inicial da integração `0.3.0` está em
 1.464 imports, 45 entradas idênticas e 32 adaptações diferidas. Essas contagens
 não comprovam todos os fluxos funcionais. Preserve os hashes iniciais e a
 preimage `analysis/integration-0.3.0/source-import.json`; não a reescreva depois
-das mesclagens manuais. O relatório da equipe atual é
-`analysis/release-0.3.0-team.json`, mantido pelo coordenador.
+das mesclagens manuais. O relatório histórico dessa equipe é
+`analysis/release-0.3.0-team.json`; a rodada atual usa
+`analysis/release-0.4.0-team.json`.
 
-Use `tools/sync_030_provenance.py` para planejar a sincronização atual. Execute
+Use `tools/sync_040_provenance.py` para planejar a nova sincronização; preserve
+`sync_030_provenance.py` como implementação-base histórica. Execute
 `--apply --frozen` somente depois de todos os responsáveis encerrarem edições;
 o modo padrão `--dry-run` não escreve. A ferramenta preserva preimages em uma
 saída identificada de `analysis/`, registra os 1.517 módulos e 22 textos com
@@ -243,14 +342,21 @@ origem `5.0.1` e `NOASSERTION` e não modifica fontes recuperados, assets ou loc
 histórico `5.0.0`. Mudanças preexistentes não devem ser removidas para fazer
 os hashes antigos passarem.
 
-O selo pré-build já foi aplicado ao candidato. Após compilar, mudanças apenas
+O selo pré-build `0.3.0` pertence ao histórico. O main já aplicou o candidato 2
+do selo `0.4.0`, com `check-only` sem writes informado. Após compilar, mudanças apenas
 de entrega usam `--delivery-only --compiled-inputs` sob responsabilidade da
 coordenação, reconferindo todos os inputs capturados. Não reaplique o selo
 completo sobre o motor congelado para anexar relatórios ou documentos novos.
 
 As versões próprias `source/VERSION` e
-`native/{desktop,installer}/Cargo.{toml,lock}` estão estáveis em `0.3.0`.
-O build serial do host foi aprovado antes do congelamento TS/UI, nos testes e
+`native/{desktop,installer}/Cargo.{toml,lock}` estão congeladas em `0.4.0`.
+O host serial do main passou em oito checks bridge, oito testes Rust unitários,
+vinte de integração e self-test `0.4.0+local`, sem iniciar motor ou tocar perfil
+nessa prova. Tem 2.108.416 bytes e SHA-256
+`ab83d70f9e662606c705ec95552e87ee871be1e680229ede6fa8ed14c6c19be9`,
+conforme `analysis/release-0.4.0-native-build.json`.
+Na `0.3.0`, o build serial do host foi
+aprovado antes do congelamento TS/UI, nos testes e
 self-test registrados em `analysis/release-0.3.0-native-build.json`. O sincronizador
 final apenas verifica versões já fixadas e grava hashes/inventários; não altera
 inputs nativos ou versões depois da compilação.
@@ -321,18 +427,32 @@ harness foi validada pela coordenação na rodada GUI candidata 2, 13/13,
 sem instalação ou alteração do produto, em
 `analysis/release-0.3.0-installer-ui-candidate-2/report.json`. A rodada falha
 não foi reclassificada.
-Instalação/reinstalação `0.3.0` continuam pendentes. A coordenação preserva a
-instalação `0.2.0` e o perfil e não executará `install_real_test.py` nesta etapa,
-pois ele altera HKCU, PATH e atalhos reais.
+Após autorização explícita do usuário para instalar, a coordenação executou
+instalação e reinstalação reais da `0.3.0` com o setup `1fa7a702…`: ambas
+concluíram em 100%, com 39 arquivos conferidos por execução, HKCU, PATH e
+atalhos verificados e bytes Auto JB preservados. A decisão anterior de manter
+somente a instalação `0.2.0` foi superada; os relatórios anteriores conservam
+seu escopo. Evidência: `analysis/release-0.3.0-installation-authorized/result.json`.
+O registro de preservação confirmou sete arquivos protegidos e DB/WAL
+inalterados; a coordenação confirmou a restauração das preferências temporárias
+de rede pelo wrapper.
+
+`analysis/release-0.3.0-installed-smoke/result.json` registra oito checks
+aprovados no aplicativo instalado: título, bridge Rust, API/versão `0.3.0`,
+botões promocionais ausentes, motor em Job Object próprio e preferência/bytes
+Auto JB preservados. Não houve requisição de modelo. A reabertura pelo launcher
+padrão fica com a coordenação, sem ser inferida desse smoke.
 
 A captura real aprovada `analysis/CatHorizon-0.3.0.png`, também copiada pelo
 lead para `dist/release-0.3.0/CatHorizon-0.3.0.png`, tem SHA-256
 `450212389a4bd381ab712680ba221a5d63be98e4bac069b39cd08afd34b035fc`.
 Mostra o cachorro e a marca no frontend compilado, sem comprovar instalação.
-A leitura anterior ao fechamento confirmou latest `v0.2.0`. A distribuição
-`0.3.0` usa pré-release, pois instalação/reinstalação reais não foram executadas.
-Consulte `publication-verification.json` junto aos artefatos para o estado
-remoto efetivamente conferido; arquivos locais não comprovam publicação.
+A leitura anterior confirmou latest `v0.2.0`. A distribuição `0.3.0` mantém
+o status de pré-release por decisão conservadora, mesmo após a instalação.
+O push dos fontes `c9802ec5104f61d366aa802e799d4b96ee208362` foi informado
+pela coordenação; a release ainda não foi criada. O resultado de publicação
+exige conferência própria em `publication-verification.json`; o push dos
+fontes e os arquivos locais não comprovam publicação dos artefatos.
 Preserve `%USERPROFILE%\Desktop\CatHorizon020`; o destino da nova entrega é
 `%USERPROFILE%\Desktop\CatHorizon030`. O lead finaliza a embalagem e os relatórios
 de entrega após o freeze dos cinco auxiliares, sem alterar inputs compilados.
@@ -524,7 +644,7 @@ própria; vazio significa automático entre modelos permitidos, sem alterar
 `Config.model` ou o default do composer. Não reutilize chaves dos provedores ou
 do proxy externo nem altere o JSONC original ou as credenciais existentes.
 
-O contrato atual `0.3.0` oferece `GET /v1/models` e
+O contrato herdado e comprovado na `0.3.0` oferece `GET /v1/models` e
 `POST /v1/chat/completions`, com JSON, SSE e chamadas de ferramentas, usando
 `Authorization: Bearer` com a chave própria; `/health` é público. Também oferece
 `POST /v1/messages` e `POST /v1/responses`, validados em 54 contratos adicionais
@@ -594,10 +714,10 @@ Use Bun `1.4.4`, dependências do lockfile e Rust/MSVC x64. A partir da raiz:
 ```powershell
 $bun = "$env:LOCALAPPDATA\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe"
 & $bun install --cwd source --frozen-lockfile --ignore-scripts
-powershell -NoProfile -File tools\build_source.ps1 -Target Cli -Version 0.3.0 -BunPath $bun
+powershell -NoProfile -File tools\build_source.ps1 -Target Cli -Version 0.4.0 -BunPath $bun
 powershell -NoProfile -File tools\build_native_desktop.ps1 -Configuration Release
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.3.0 -BunPath $bun -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.3.0
-python -B tools\verify_release.py dist\release-0.3.0
+powershell -NoProfile -File tools\build_release.ps1 -Version 0.4.0 -BunPath $bun -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.4.0
+python -B tools\verify_release.py dist\release-0.4.0
 ```
 
 Após a limpeza de `node_modules`, targets Cargo e do package extraído, reinstale
@@ -611,7 +731,7 @@ preserve o build final anterior até validar sua substituição.
 Para reconstruir somente o instalador a partir de um payload validado:
 
 ```powershell
-powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.3.0\CatHorizon-Payload.zip -OutputPath .\dist\release-0.3.0\CatHorizon-Setup.exe
+powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.4.0\CatHorizon-Payload.zip -OutputPath .\dist\release-0.4.0\CatHorizon-Setup.exe
 ```
 
 Rode testes proporcionais às mudanças e as verificações exigidas pelo componente,
@@ -663,8 +783,9 @@ Após validar o snapshot, faça commit e push no repositório de publicação
 `https://github.com/Drakksz/CatHorizon`, preservando alterações alheias. Atualize
 a release correspondente à versão atual com os artefatos finais e os documentos
 pertinentes, conferindo `release.json`, `SHA256SUMS`, o setup, o payload e o ZIP
-de fontes. A tag planejada é `v0.3.0`; a captura PNG publicada deve se chamar
-`CatHorizon-0.3.0.png`. Confirme a release apresentada como atual e confira os hashes dos
+de fontes. A tag futura da nova entrega é `v0.4.0`; a captura PNG deve se chamar
+`CatHorizon-0.4.0.png`, quando produzida e validada. Não há autorização de
+publicação nesta etapa. Confirme a release apresentada como atual e confira os hashes dos
 arquivos publicados contra os locais. Uma atualização apenas local, um commit
 sem push ou um upload não conferido deve ser relatado como pendente.
 
@@ -674,7 +795,7 @@ Use `tools/clean_build_outputs.py` para selecionar builds e releases antigos por
 seus manifestos e relatórios. Comece sempre pelo plano sem exclusão:
 
 ```powershell
-python -B tools\clean_build_outputs.py --keep-builds 2 --keep-release release-0.3.0 --keep-release release-0.2.0 --keep-release release-0.1.3
+python -B tools\clean_build_outputs.py --keep-builds 2 --keep-release release-0.4.0 --keep-release release-0.3.0 --keep-release release-0.2.0 --keep-release release-0.1.3
 ```
 
 Confira os candidatos e, quando a limpeza fizer parte do trabalho solicitado,
@@ -1031,10 +1152,15 @@ O auxiliar 5 concluiu os quatro documentos raiz e o relatório da equipe; o
 relatório de validação fica com o lead. QA4 concluiu
 `analysis/release-0.3.0-final-review-candidate-1.json`, sem blockers no escopo
 revisto de hashes, inventários e exportação delimitada; não aprovou instalação
-ou publicação. Instalação/reinstalação `0.3.0` não foram executadas; a distribuição
-é uma pré-release e o resultado remoto exige relatório próprio. A instalação
-`0.2.0`, perfil e atalhos reais são preservados. Não houve
-inferência remota ou nova varredura antivírus nesta rodada.
+ou publicação naquele escopo. Posteriormente, sob autorização explícita, a
+coordenação instalou e reinstalou a `0.3.0`: 100%, 39 arquivos por execução,
+HKCU/PATH/atalhos conferidos e Auto JB preservado. A abertura do app instalado
+passou em oito checks, sem requisição de modelo. As provas estão em
+`analysis/release-0.3.0-installation-authorized/result.json` e
+`analysis/release-0.3.0-installed-smoke/result.json`. A distribuição permanece
+pré-release; os fontes tiveram push `c9802ec5104f61d366aa802e799d4b96ee208362`,
+mas a release ainda não foi criada. Não houve inferência remota ou nova
+varredura antivírus nesta rodada.
 
 ### 4. Matriz de evidências 0.2.0 (e histórico 0.1.3 preservado)
 
@@ -1171,8 +1297,26 @@ Diferencie sempre:
   por mock no teste, captura real selecionada e cinco auxiliares registrados.
   Preservada a falha inicial do harness; GUI do setup candidata 2 passou 13/13
   sem instalação. Novo Source ZIP, entrega Desktop, snapshot e publicação
-  continuam sob coordenação; instalação/reinstalação `0.3.0` não executadas.
-- **Estado atual:** `0.3.0` compilada, com setup/payload estáveis e
-  documentação/harness finais para a distribuição de avaliação.
-  A instalada `0.2.0` (`20261208-063904-492b34`) conserva seus testes e hashes;
-  latest `v0.2.0` foi confirmado por leitura do GitHub relatada pelo lead.
+  continuam sob coordenação. Após nova autorização, instalação/reinstalação
+  reais `0.3.0` passaram em 100%, com 39 arquivos por execução e Auto JB
+  preservado; abertura do app instalado passou em 8/8, sem modelo remoto.
+- **0.4.0 — 2026-12-09:** nova minor compatível com correções de Auto JB,
+  `useMenuGroupContext`, pets, catálogo `togg53192-cmd/jailbreaks`, modos de
+  acesso e verificação do PC. Selo candidato 2 aplicado pelo main, idempotência
+  21/21, motor e host compilados, 1.819 fontes/2.967 assets, menus 103,
+  Studio 35, biblioteca 35 e PC 16 no motor exato. Tentativas PC anteriores
+  preservadas como falhas de fixture/harness; fontes do produto inalteradas.
+  JB real `xingchi/gpt-6.1-sol` passou com CLI 0, persona/pedido observados,
+  cinco checks do toy e 40,668 segundos. Carbon 403 e tentativas anteriores
+  permanecem históricas. Instalação/reinstalação 100%/39 arquivos cada e
+  WebView2 instalada 22/22, com dupla ativada explicitamente e preferências
+  preservadas. Captura instalada privada, sem republicação.
+  Preservados os artefatos, manifesto compilado e relatórios `0.3.0`.
+- **Estado atual:** `0.4.0` instalada e validada localmente, mantida como
+  pré-release de avaliação, ainda sem publicação nem promoção a latest.
+  Resultados externos da embalagem/publicação ficam com o main junto aos
+  artefatos em `dist/`; nenhuma alteração adicional desta área após o freeze.
+  A `0.3.0` foi substituída na instalação, preservando seu histórico e as
+  falhas relatadas pelo usuário. Sua release não foi criada; repack/publicação pendentes foram
+  interrompidos. O push histórico `c9802ec5104f61d366aa802e799d4b96ee208362`
+  não é evidência da nova árvore `0.4.0`.

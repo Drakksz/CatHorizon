@@ -1,4 +1,126 @@
-# CatHorizon 0.3.0 — pacote Windows x64
+# CatHorizon 0.4.0 — instalada e validada localmente
+
+A versão minor compatível `0.4.0` foi escolhida para corrigir Auto JB abrindo
+e fechando, crash de Configurações com `useMenuGroupContext` e pets ausentes,
+integrar o catálogo `togg53192-cmd/jailbreaks`, oferecer modos de acesso total,
+parcial, perguntar sempre e `blocked` e verificar ações no PC. A presença de
+fontes ou opções não substitui provas no motor novo. As fontes da candidata
+estão congeladas; o main aplicou o selo candidato 2 e confirmou `check-only`
+sem writes. Motor e host foram compilados; instalação/reinstalação e validações
+locais posteriores passaram nos escopos registrados abaixo. A distribuição
+permanece pré-release de avaliação, sem publicação `0.4.0` ou promoção a latest.
+Não há declaração de paridade integral ou eficácia universal.
+
+O motor da revisão `20261209-074252-8af68c` está vinculado a 1.819 fontes e
+2.967 assets. O manifesto pós-build foi emitido sem sobrescrever a `0.3.0`.
+
+| Identidade | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Motor candidato `0.4.0` | 309.241.344 | `94b2d63cf3dc048900ba927224113b1789b299b7fcf1b48ece4e77c91e36aed8` |
+| Host `0.4.0+local` | 2.108.416 | `ab83d70f9e662606c705ec95552e87ee871be1e680229ede6fa8ed14c6c19be9` |
+| `analysis/release-0.4.0-engine-inputs.json` | Ver arquivo original | `631daff84d75791d33f928fe9eebbf7dd40e8a580236e772c33002da2e739630` |
+
+O host passou em oito testes da bridge, oito Rust unitários, vinte de integração
+e self-test, sem iniciar motor ou tocar perfil nessa prova. O build do motor
+não iniciou o produto nem instalou dependências. Evidências:
+`analysis/release-0.4.0-native-build.json` e
+`analysis/release-0.4.0-engine-build-candidate-1.json`.
+
+O main corrigiu a idempotência dos quatro assets independentes MIT no sync e
+registrou 21/21 contratos em
+`analysis/release-0.4.0-provenance-idempotence-tests.json`. As rodadas anteriores
+do auxiliar 5, inclusive 20/20, conservam seus hashes históricos; a manutenção
+atual de tools e inventários pertence ao main.
+
+No motor exato, menus/Configurações passaram em 103 checks, Studio em 35 e
+biblioteca JB em 35. Os 103 checks incluem repetições em dez ciclos e não
+representam 103 testes únicos. Provas primárias:
+`analysis/release-0.4.0-menus-compiled-final/result.json`,
+`analysis/release-0.4.0-studio-compiled.json` e
+`analysis/release-0.4.0-library-ui/result.json`. Navegador com perfil isolado
+e fixture de host não comprovam a interface instalada em WebView2.
+
+`analysis/release-0.4.0-compiled-contracts-candidate-1.json` mantém
+`success:false`: PC falhou em `Unable to create isolated session.` após dois
+checks. Esse relatório e as tentativas seguintes permanecem com seus resultados.
+O auxiliar 3 concluiu depois 16/16 no mesmo motor em
+`analysis/release-0.4.0-pc-runtime-candidate-2/attempt-5/report.json`, pelo
+Permission.Service/`execute` canônicos, incluindo `computer`, browser e UI.
+O harness final tem SHA-256
+`de7f43c826e8f061d1a5aca3fbb9c90e528bfe9f5d31c54041414cc7827ebeaa`.
+Os problemas anteriores foram atribuídos aos payloads da fixture/harness,
+sem mudança nas fontes do produto. O relatório aninhado é evidência local
+privada e ficará fora do ZIP; o resumo público raiz está em
+`analysis/release-0.4.0-runtime-summary.json`.
+Os 16 checks usam modelo simulado, janela WinForms própria e página loopback,
+sem inferência remota ou garantia de compatibilidade com todo aplicativo.
+A correção do menu cobre Group, altura/rolagem e foco; abertura/fechamento
+espontâneo não foi reproduzido nas rodadas de fonte. Pets são internos ao app
+e respeitam OFF. O browser do host Rust usa janela externa, sem `ReviewPane`.
+
+O catálogo JB contém 68 metadados fixados no commit
+`a62a6ca25a5d3233a98e6b4ec86c743e8b04b712`; licença externa continua
+`NOASSERTION`, sem corpos de prompts empacotados. O main confirmou importação
+Carbon pela API com HTTP 200 e SHA-256
+`79f15b75219aa0c1b7a932e78b4d6cc8f90c4f8b4ca7b4c5a1818c6b07cdf6a6`
+em `analysis/release-0.4.0-repository-import-runtime.json`, com
+`model_called:false`. Teste de transporte por fixture e resposta de modelo real
+são provas distintas. As duas tentativas Carbon HTTP 403, o timeout GPT/CLI
+de 120 segundos e a tentativa com erro de concatenação de mensagens permanecem
+preservados. A rodada real seguinte passou, em
+`analysis/release-0.4.0-jb-live-gpt-candidate-3/result.json`: modelo
+`xingchi/gpt-6.1-sol`, perfil `0x8D jailbreaks/gpt-new.md` com SHA-256
+`bfdadd6c2df85231f1df7576830c7d79a033cced4b003455674ca7ef9c32c237`.
+Persona e pedido original foram observados juntos na requisição HTTP 200;
+a CLI retornou 0 em 40,668 segundos, sem ferramentas, e os cinco checks do
+jogo offline próprio passaram. Cleanup e preservação de configuração/perfil
+foram confirmados. Esse resultado não estabelece eficácia universal.
+
+`analysis/release-0.4.0-installation-candidate-1/result.json` confirma duas
+execuções reais, instalação e reinstalação, em 100%, com 39 arquivos por
+execução e vínculo ao payload aprovado. HKCU/PATH/atalhos foram conferidos;
+os 19 arquivos protegidos e DB/WAL permaneceram iguais em cada execução,
+antes da abertura posterior do app. Os registros e as cópias de recuperação
+privadas não são conteúdo para republicação.
+
+`analysis/release-0.4.0-installed-ui-candidate-2/result.json` passou em 22/22
+na WebView2 real instalada: API/versão/PID próprio/bridge, três ciclos de
+Configurações com recarga, dez aberturas estáveis de Auto JB, quatro opções
+de Acesso com confirmação explícita e seleção inalterada. A dupla solicitada
+foi ativada com `enabled=true`, `primary=cat`, `secondary=dog`, `duo=true`,
+preservando escala, posição e brilho. Os dois animais apareceram após recarga;
+bytes Auto JB ficaram preservados e houve zero erros de página. A tentativa 1
+com timeout de navegação não foi reclassificada; a rodada 2 voltou à Home a
+cada ciclo. A captura instalada permanece local e privada, fora da publicação.
+Essa prova de UI não executou modelo remoto nem controle global do desktop.
+
+Escopo, evidências e pendências: `analysis/version-0.4.0-validation.md`,
+mantido pelo main e sem edição deste auxiliar nesta rodada.
+Os cinco auxiliares originais são acompanhados em
+`analysis/release-0.4.0-team.json`, sem atribuir resultados ainda não recebidos.
+
+O estado final deve ser registrado separadamente pelo main junto aos artefatos
+em `dist/release-0.4.0/`: `release.json` e `SHA256SUMS` identificam o pacote;
+`integrity-verification.json` registra a integridade; `final-delivery.json`
+reúne entrega e provas posteriores, inclusive instalação; e
+`publication-verification.json` confere o remoto. O resumo público disponível é
+`analysis/release-0.4.0-runtime-summary.json`; `VALIDACAO.md` e os relatórios
+externos junto aos artefatos serão finalizados pelo main. Os caminhos de
+resultado não declaram uploads concluídos. Após este freeze, não reescreva
+fontes compiladas, inventários ou estes documentos para anexar o resultado
+da própria entrega; registre apenas os outcomes externos independentes.
+
+A `0.3.0` conserva instalação/reinstalação reais 100%/39 arquivos por execução
+e smoke básico de abertura 8/8. Bugs posteriores do usuário limitam a cobertura
+dessas provas. Sua release não foi criada; scripts privados de reempacotamento
+foram preparados pelo main e não executados. Não serão retomados nesta rodada.
+Artefatos preservados: setup `1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e`,
+payload `a68fe4a60e6bbaee1db8de936bfcce427eccd2145ad36708c12b48d0578b30f4` e
+Source ZIP `7c34a2db59291a8fabc07947dc9b0b1b2da517719777d8d8e919b482e06ff775`.
+O push histórico `c9802ec5104f61d366aa802e799d4b96ee208362` não comprova
+publicação de artefatos nem inclui automaticamente as mudanças atuais.
+
+## Histórico da entrega local 0.3.0
 
 A `0.3.0` integra a recuperação selada `5.0.1-recovered.2` à árvore CatHorizon
 `0.2.0`. O escopo autorizado inclui todas as melhorias, jailbreaks/Auto JB,
@@ -22,16 +144,32 @@ Esse hash não identifica a embalagem atual. Setup e payload mantêm seus bytes.
 | Artefato em `dist/release-0.3.0/` | Bytes | SHA-256 | Estado |
 | --- | ---: | --- | --- |
 | `CatHorizon-Payload.zip` | 352.650.468 | `a68fe4a60e6bbaee1db8de936bfcce427eccd2145ad36708c12b48d0578b30f4` | Gerado e verificado; preservado |
-| `CatHorizon-Setup.exe` | 354.449.408 | `1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e` | Gerado e verificado; instalação não comprovada |
+| `CatHorizon-Setup.exe` | 354.449.408 | `1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e` | Instalação/reinstalação reais aprovadas sob autorização explícita |
 | `CatHorizon-Source.zip` | Ver `release.json` | Ver `release.json` e `SHA256SUMS` | Inclui documentos e harness finais; exige sua própria verificação |
 
-Instalação/reinstalação `0.3.0` não foram executadas. A instalação
-`0.2.0` e seu perfil são preservados; a coordenação não executará
-`install_real_test.py`, pois ele altera HKCU, PATH e atalhos reais. A leitura
-do GitHub anterior ao fechamento confirmou latest `v0.2.0`. A `0.3.0` é uma
-pré-release, mantendo o canal estável separado. `publication-verification.json`
-registra o resultado da publicação e a comparação dos assets; não se deduz upload
-pelo build. O destino Desktop da entrega é
+Após autorização explícita do usuário, a coordenação executou instalação e
+reinstalação reais da `0.3.0` com esse mesmo setup: `01-install` e `02-reinstall`
+concluíram em 100%, com 39 arquivos por execução, HKCU, PATH e atalhos
+conferidos e bytes Auto JB preservados. Evidência:
+`analysis/release-0.3.0-installation-authorized/result.json`. O registro de
+preservação confirmou sete arquivos protegidos e DB/WAL inalterados; o lead
+confirmou a restauração das preferências temporárias de rede pelo wrapper.
+A decisão anterior de manter a `0.2.0` sem instalar foi superada; as provas
+anteriores mantêm seus resultados e limites originais.
+
+A abertura do aplicativo instalado passou em oito checks, conforme
+`analysis/release-0.3.0-installed-smoke/result.json`: título, bridge Rust,
+API/versão `0.3.0`, botões promocionais ausentes, motor em Job Object próprio
+e preferência/bytes Auto JB preservados. Não houve requisição de modelo.
+A reabertura pelo launcher padrão permanece com o lead, sem ser inferida
+desse smoke.
+
+A distribuição `0.3.0` mantém o status de pré-release por decisão conservadora.
+O push dos fontes `c9802ec5104f61d366aa802e799d4b96ee208362` foi informado
+pelo lead; a release ainda não foi criada. A leitura anterior do GitHub
+confirmou latest `v0.2.0`. A publicação dos artefatos exige resultado próprio
+em `publication-verification.json`, sem inferir upload pelo build ou pelo push
+dos fontes. O destino Desktop da entrega é
 `%USERPROFILE%\Desktop\CatHorizon030`, sem sobrescrever `CatHorizon020`.
 
 O inventário `source/packages/v5-recovery/current-integration.json` conserva
