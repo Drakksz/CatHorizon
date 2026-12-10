@@ -1,0 +1,71 @@
+{
+  "version": "0.5.0",
+  "recorded_at_utc": "2026-12-10T16:12:06.290771+00:00",
+  "success": true,
+  "checks": [
+    {
+      "name": "context_and_analytics",
+      "cwd": "source/packages/core",
+      "command": "bun test test/cathorizon-infinite-transcript.test.ts test/cathorizon-infinite-compaction.test.ts test/tool-autojb.test.ts test/cathorizon-usage-analytics.test.ts --reporter dots",
+      "exit_code": 0,
+      "tests": 27,
+      "assertions": 198
+    },
+    {
+      "name": "util_network",
+      "cwd": "source/packages/util",
+      "command": "bun test test/cathorizon-egress-rotation.test.ts test/cathorizon-egress-diagnostics.test.ts --reporter dots",
+      "exit_code": 0,
+      "tests": 30,
+      "assertions": 154
+    },
+    {
+      "name": "core_network",
+      "cwd": "source/packages/core",
+      "command": "bun test test/cathorizon-auto-rotate.test.ts test/cathorizon-diagnostics.test.ts test/cathorizon-tor-control.test.ts --reporter dots",
+      "exit_code": 0,
+      "tests": 19,
+      "assertions": 183
+    }
+  ],
+  "tests": 76,
+  "assertions": 535,
+  "isolated_xdg": true,
+  "subjects": {
+    "source/packages/core/src/config/plugin/compatibility.ts": "9638e5b72a3eed8b796a758d3723bfe7dadde80b75bf8262d9bd4003af47ef69",
+    "source/packages/core/src/gambiarra-jb-catalog.ts": "890e32678b048f313650794c8120739d80034e15d5afa94356d326009b7357e4",
+    "source/packages/core/src/larpcode-egress.ts": "51f8b70bdcf666aab909e9df39b366e6fb4041dea245dabdb4dff5792d81a456",
+    "source/packages/core/src/plugin/larpcode-auto-rotate.ts": "851223b793663a97f4c936b8473e7f0f6f51c39843d481cfa8d319c1f38247cd",
+    "source/packages/core/src/plugin/provider/beaverai.ts": "f96cb5528f478f1239cfe98029a6d5fb7e507a69b768cf72cd0f878228a0e220",
+    "source/packages/core/src/plugin/provider/larpcode-keyless.ts": "19e75711642b85f55cb247e3a0c4f9a13dba37193b50abdd09c5199f5b4257ba",
+    "source/packages/core/src/plugin/provider/larpcode-public-chat-bridge.ts": "dd916a7e126a056b8a68bde57cae99ba17e07409ecd6261943a218cca74505c9",
+    "source/packages/core/src/plugin/provider/pollinations.ts": "85051050c978da8adf0efe47b5da04c39e24d57c188f4c925a25060b5fc201f4",
+    "source/packages/core/src/session/gambiarra-backend-context.ts": "ad8828b37117372558ea0a93d166be28018021e45eb1cf13df6c870a5d504023",
+    "source/packages/core/src/session/gambiarra-vision-bridge.ts": "11198e21a6c17fd2a863592c7048ae058de5bbe6d2f95dc5c299c9cecac69479",
+    "source/packages/core/src/session/runner/llm.ts": "f912832ac7dec2712e8e90d3e5ed734d76fc10c3f9fdac918589a26eb920b268",
+    "source/packages/core/src/web-models/adapters.ts": "5ea014ff4733df50baf34ee5aacddde06fdd39ae30217a09e8beeab90aead324",
+    "source/packages/core/src/web-models/manager.ts": "419dde9098bc90b2b7165f9244300bc1baa5fd1414f1055d58ec1784bc932868",
+    "source/packages/core/test/cathorizon-auto-rotate.test.ts": "67be80c05258e1d157663381933f7f37f5f266c542a0d7f80a942ae33821be5d",
+    "source/packages/core/test/cathorizon-diagnostics.test.ts": "94f444749bd846869f4c88c90668c513141de1fccb238fa643f43efb23c54e3c",
+    "source/packages/core/test/cathorizon-infinite-compaction.test.ts": "752b915f7feac10d7555dc58b7f24fa9c6a48f64422705852eeea9b6436a7b57",
+    "source/packages/core/test/cathorizon-infinite-transcript.test.ts": "514d2a50bdca1e57806cffd53924628149e855535f89294b66636944eba558fb",
+    "source/packages/core/test/cathorizon-tor-control.test.ts": "1d6343d7aeffc49fa1e4790178b706656560c763837b0e57676cdcea23c9b4e1",
+    "source/packages/core/test/cathorizon-usage-analytics.test.ts": "db9e4c579f1a9bd731473041f8f21563e457a15fa8a16b34bab79175176de0b9",
+    "source/packages/core/test/fixtures/cathorizon-provider-child.ts": "6cf4bab4a2527c71ec8d151604dba4ee6483db37c54d07d73ee6d5816e78a36e",
+    "source/packages/core/test/tool-autojb.test.ts": "fec220c7279627cdea38be30ae352f316d47534611f59730924db4a5bf3eefc5",
+    "source/packages/util/src/larpcode-account-renewal.ts": "f5b905305ac6601c58c2292c7014409d999f5b6291329d681cb61d920d32f8c4",
+    "source/packages/util/src/larpcode-egress.ts": "30125d5b0457df8e5ca35bfb40b4f87a52b805f19ba3ffb454d0ac3b322a622f",
+    "source/packages/util/src/larpcode-impersonate-fetch.ts": "d5ecd198c34a3fe8a8153059690eaf9969ad9a3cf8771b5fd106c45ad2852a6c",
+    "source/packages/util/src/larpcode-warp.ts": "564c3ab519bb2a3e506d056d2c2d3e05b1da77538fa4445b0038880bf5a931e7",
+    "source/packages/util/src/no-timeout-fetch.ts": "28b117dbe5358079f4b623cc98be67d2ff8b7cbecc85a5aa88788785cbf992b6",
+    "source/packages/util/test/cathorizon-egress-diagnostics.test.ts": "a6f2c6d0715f14b61a306ed43c3114bbdd0eda9d7bf8db60592fc4c1959d2d7e",
+    "source/packages/util/test/cathorizon-egress-rotation.test.ts": "cae66010f3adc1e626c9c03a3134664a65b30dfa06cd708bc68ab4d4ef00a5f0",
+    "source/packages/util/test/fixtures/cathorizon-egress-child.ts": "52736851ed732d0d9c508ab7dcdf4a62926ce60438de8ea41e7aafa419b5f7f3",
+    "source/packages/util/test/fixtures/cathorizon-egress-diagnostics-child.ts": "4439bb648e7a4d37ca4a8fd419285b7eee4bc44baa3acb3efae2bf1bc61b6a1c"
+  },
+  "scope": "Final source tests after diagnostic change; local fixtures and mocks only, no real model or network rotation",
+  "limits": [
+    "Does not validate the new compiled engine, installation or release.",
+    "Bun expect count excludes node:assert assertions inside child fixtures."
+  ]
+}

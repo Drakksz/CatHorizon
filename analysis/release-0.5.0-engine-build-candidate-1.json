@@ -1,0 +1,53 @@
+{
+  "version": "0.5.0",
+  "success": true,
+  "build": {
+    "source": "ArthurSimin/GambiarraInfinite",
+    "baseCommit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+    "provenance": "Public MIT base plus recovered V5 source integration; see sourceProvenance for per-file origins.",
+    "reconstruction": "V5 stored-source differences with verified reconstructed web assets; not the original binary.",
+    "buildRevision": "20261210-124234-8e5bc2",
+    "variant": "V5",
+    "sourceProvenance": "${PROJECT_ROOT}\\source\\packages\\v5-recovery\\provenance.json",
+    "webProvenance": "${PROJECT_ROOT}\\source\\packages\\v5-web\\provenance.json",
+    "target": "Cli",
+    "version": "0.5.0",
+    "bun": "1.4.4",
+    "started": "2026-12-10T12:42:34.3574778-03:00",
+    "finished": "2026-12-10T12:43:41.9031381-03:00",
+    "success": true,
+    "exitCode": 0,
+    "failure": null,
+    "log": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261210-124234-8e5bc2\\build.log",
+    "webOutput": "${PROJECT_ROOT}\\source\\packages\\v5-web\\assets",
+    "desktopOutput": null,
+    "artifacts": [
+      {
+        "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261210-124234-8e5bc2\\cli\\cli-windows-x64\\bin\\cathorizon.exe",
+        "sha256": "A2574943D7E75905E7CF193CB3AB7B2DD16625039CB1FEA737E542F07B8605A6",
+        "bytes": 309287424
+      },
+      {
+        "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261210-124234-8e5bc2\\cli\\cli-windows-x64\\bin\\opencode.exe",
+        "sha256": "A2574943D7E75905E7CF193CB3AB7B2DD16625039CB1FEA737E542F07B8605A6",
+        "bytes": 309287424
+      }
+    ],
+    "testsRun": false,
+    "productStarted": false,
+    "dependenciesInstalled": false
+  },
+  "compiled_inputs_verification": {
+    "path": "analysis/release-0.5.0-engine-inputs.json",
+    "sha256": "9884fac6e5c692575791025f376bbeb0f33241fec1ee4c52fdbdf8476f42b40d",
+    "bytes": 888330,
+    "engine": {
+      "sha256": "a2574943d7e75905e7cf193cb3ab7b2dd16625039cb1fea737e542f07b8605a6",
+      "bytes": 309287424
+    },
+    "source_inputs": 1819,
+    "web_inputs": 2971,
+    "success": true
+  },
+  "scope": "Source-built engine and exact input binding only; runtime, installation and publication are separate evidence"
+}

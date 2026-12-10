@@ -1,0 +1,13 @@
+{
+  "version": "0.5.0",
+  "status": "previous_installed_ui_harness_failure",
+  "checks_passed": 11,
+  "guard_blocked_paths": [
+    "/api/worktree/refresh"
+  ],
+  "page_errors": [],
+  "http_error_responses": [],
+  "profile_preserved": true,
+  "scope": "Prior QA guard blocked the automatic worktree metadata refresh. The unchanged product subsequently passed the corrected guard.",
+  "superseded_by": "analysis/release-0.5.0-installed-ui-final.json"
+}

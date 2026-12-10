@@ -36,7 +36,6 @@ import {
   computeWebSessionKey,
   extractLatestTurnImages,
   parseWebModelToolCalls,
-  type ParsedWebToolCall,
 } from "./tool-bridge.js"
 
 const WEB_MODELS_ROOT = path.join(Global.Path.data, "web-models")
@@ -132,12 +131,19 @@ async function saveSessionBackup(cdp: CdpClient, id: WebModelProviderId): Promis
       )
       .catch(() => ({}))
 
+    const localStorage: Record<string, string> = Object.create(null)
+    if (ls && typeof ls === "object") {
+      for (const [key, value] of Object.entries(ls)) {
+        if (typeof value === "string") localStorage[key] = value
+      }
+    }
+
     const backup: SessionBackup = {
       savedAt: new Date().toISOString(),
       userAgent: cleanUa,
       origin: spec.origin,
       cookies,
-      localStorage: ls && typeof ls === "object" ? ls : {},
+      localStorage,
     }
     const file = sessionBackupFile(id)
     const tmp = `${file}.tmp`
@@ -756,46 +762,6 @@ async function acquireHeadlessCdp(
   }
 }
 
-function buildPromptFromOpenAiMessages(rawMessages: unknown): string {
-  if (!Array.isArray(rawMessages)) return ""
-  const blocks: string[] = []
-  for (const item of rawMessages) {
-    if (!item || typeof item !== "object") continue
-    const msg = item as { role?: unknown; content?: unknown }
-    const role = typeof msg.role === "string" ? msg.role : "user"
-    let text = ""
-    if (typeof msg.content === "string") {
-      text = msg.content.trim()
-    } else if (Array.isArray(msg.content)) {
-      text = msg.content
-        .map((part) => {
-          if (typeof part === "string") return part
-          if (part && typeof part === "object" && typeof (part as { text?: unknown }).text === "string") {
-            return (part as { text: string }).text
-          }
-          return ""
-        })
-        .filter(Boolean)
-        .join("\n")
-        .trim()
-    }
-    if (!text) continue
-    if (role === "system") {
-      // Keep system context compact so web chat interfaces stay responsive
-      blocks.push(`[Instruções do sistema]\n${text.slice(0, 6000)}`)
-    } else if (role === "assistant") {
-      blocks.push(`[Assistente]\n${text}`)
-    } else if (role === "tool") {
-      blocks.push(`[Resultado da ferramenta]\n${text.slice(0, 4000)}`)
-    } else {
-      blocks.push(text)
-    }
-  }
-  const combined = blocks.join("\n\n").trim()
-  // Cap at 36k chars for web UI input safety
-  return combined.length > 36_000 ? combined.slice(-36_000) : combined
-}
-
 export interface WebModelExecutionOptions {
   sessionKey?: string
   continuationPrompt?: string
@@ -977,95 +943,6 @@ export async function testWebModelProvider(
       status: getWebModelsStatus(),
     }
   }
-}
-
-function buildOpenAiSseFrames(
-  modelId: string,
-  result: Web2ApiCompletionResult,
-  cleanText: string,
-  toolCalls: readonly ParsedWebToolCall[],
-): string {
-  const id = `chatcmpl-web-${Date.now()}`
-  const created = Math.floor(Date.now() / 1000)
-  const frames: string[] = []
-
-  frames.push(
-    `data: ${JSON.stringify({
-      id,
-      object: "chat.completion.chunk",
-      created,
-      model: modelId,
-      choices: [{ index: 0, delta: { role: "assistant" }, finish_reason: null }],
-    })}\n\n`,
-  )
-
-  if (result.reasoning?.trim()) {
-    frames.push(
-      `data: ${JSON.stringify({
-        id,
-        object: "chat.completion.chunk",
-        created,
-        model: modelId,
-        choices: [{ index: 0, delta: { reasoning_content: result.reasoning.trim() }, finish_reason: null }],
-      })}\n\n`,
-    )
-  }
-
-  if (cleanText) {
-    frames.push(
-      `data: ${JSON.stringify({
-        id,
-        object: "chat.completion.chunk",
-        created,
-        model: modelId,
-        choices: [{ index: 0, delta: { content: cleanText }, finish_reason: null }],
-      })}\n\n`,
-    )
-  }
-
-  for (let i = 0; i < toolCalls.length; i++) {
-    const tc = toolCalls[i]!
-    frames.push(
-      `data: ${JSON.stringify({
-        id,
-        object: "chat.completion.chunk",
-        created,
-        model: modelId,
-        choices: [
-          {
-            index: 0,
-            delta: {
-              tool_calls: [
-                {
-                  index: i,
-                  id: tc.id,
-                  type: "function",
-                  function: {
-                    name: tc.name,
-                    arguments: JSON.stringify(tc.arguments),
-                  },
-                },
-              ],
-            },
-            finish_reason: null,
-          },
-        ],
-      })}\n\n`,
-    )
-  }
-
-  frames.push(
-    `data: ${JSON.stringify({
-      id,
-      object: "chat.completion.chunk",
-      created,
-      model: modelId,
-      choices: [{ index: 0, delta: {}, finish_reason: toolCalls.length > 0 ? "tool_calls" : "stop" }],
-    })}\n\n`,
-  )
-
-  frames.push("data: [DONE]\n\n")
-  return frames.join("")
 }
 
 let localBridgeServer: ReturnType<typeof Bun.serve> | undefined

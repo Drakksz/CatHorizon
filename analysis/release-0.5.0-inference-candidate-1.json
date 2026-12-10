@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "version": "0.5.0",
+  "status": "passed",
+  "started_at_utc": "2026-12-10T16:04:43.972024+00:00",
+  "mode": "inference",
+  "engine_sha256": "a2574943d7e75905e7cf193cb3ab7b2dd16625039cb1fea737e542f07b8605a6",
+  "engine_path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261210-124234-8e5bc2\\cli\\cli-windows-x64\\bin\\opencode.exe",
+  "model": "ovhcloud/DeepSeek-V4.1-Flash-1017",
+  "provider": "ovhcloud",
+  "model_id": "DeepSeek-V4.1-Flash-1017",
+  "isolated_profile": true,
+  "operator_jsonc_read": false,
+  "private_credentials_read": false,
+  "remote_model_requested": true,
+  "remote_model_response_verified": true,
+  "fallback_model_allowed": false,
+  "checks": [
+    {
+      "name": "authenticated_readiness_own_pid_version",
+      "passed": true
+    },
+    {
+      "name": "anonymous_api_rejected",
+      "passed": true
+    },
+    {
+      "name": "pinned_keyless_model_catalog",
+      "passed": true,
+      "catalog_count": 23
+    },
+    {
+      "name": "session_prompt_admitted",
+      "passed": true
+    },
+    {
+      "name": "non_empty_assistant_response",
+      "passed": true
+    },
+    {
+      "name": "exact_requested_model_identity_no_fallback",
+      "passed": true
+    }
+  ],
+  "tool_sha256": "98f72cb4674993376a65b06bf3760aac62863099e7bbb1483a2c163ae8c97650",
+  "source_hashes": {
+    "files": {
+      "source/packages/core/src/cathorizon-infinite.ts": {
+        "bytes": 480,
+        "sha256": "3496750ca064d4d206ebf06916dc8c2e6b56be2fefa705b6cbcf7f0954fa250f"
+      },
+      "source/packages/core/src/larpcode-egress.ts": {
+        "bytes": 9088,
+        "sha256": "51f8b70bdcf666aab909e9df39b366e6fb4041dea245dabdb4dff5792d81a456"
+      },
+      "source/packages/core/src/plugin/larpcode-auto-rotate.ts": {
+        "bytes": 4127,
+        "sha256": "851223b793663a97f4c936b8473e7f0f6f51c39843d481cfa8d319c1f38247cd"
+      },
+      "source/packages/core/src/plugin/provider/larpcode-keyless.ts": {
+        "bytes": 57635,
+        "sha256": "19e75711642b85f55cb247e3a0c4f9a13dba37193b50abdd09c5199f5b4257ba"
+      },
+      "source/packages/core/src/plugin/provider.ts": {
+        "bytes": 3117,
+        "sha256": "8ac0b9f60f972111a4e886489064e6b3050ded0ebfd70d2b26692c118227f83a"
+      },
+      "source/packages/core/src/plugin/internal.ts": {
+        "bytes": 12215,
+        "sha256": "df075acb19632f6ced0d33b83e03ca94da9dad1d6264ae353b7880685d55374e"
+      },
+      "source/packages/util/src/larpcode-account-renewal.ts": {
+        "bytes": 7369,
+        "sha256": "f5b905305ac6601c58c2292c7014409d999f5b6291329d681cb61d920d32f8c4"
+      },
+      "source/packages/util/src/larpcode-egress.ts": {
+        "bytes": 21046,
+        "sha256": "30125d5b0457df8e5ca35bfb40b4f87a52b805f19ba3ffb454d0ac3b322a622f"
+      },
+      "source/packages/util/src/larpcode-impersonate-fetch.ts": {
+        "bytes": 154664,
+        "sha256": "d5ecd198c34a3fe8a8153059690eaf9969ad9a3cf8771b5fd106c45ad2852a6c"
+      },
+      "source/packages/util/src/larpcode-settings.ts": {
+        "bytes": 21052,
+        "sha256": "213c5147c35e25ccb8a4e555804d1037e8f576bf47ac7d9127e3221e5a320ee8"
+      },
+      "source/packages/util/src/larpcode-warp.ts": {
+        "bytes": 22291,
+        "sha256": "564c3ab519bb2a3e506d056d2c2d3e05b1da77538fa4445b0038880bf5a931e7"
+      },
+      "source/packages/protocol/src/groups/generate.ts": {
+        "bytes": 3282,
+        "sha256": "7c23e7f9cf59a41289ff21777ae25f2a8714e597aa93ccb231c0112deef927ac"
+      },
+      "source/packages/protocol/src/groups/session.ts": {
+        "bytes": 35897,
+        "sha256": "8b00db53bc73ddda30db52d9048f4139cd7654fcf11d40be4c917ca626d4caaa"
+      },
+      "source/packages/schema/src/model.ts": {
+        "bytes": 6146,
+        "sha256": "a54eecf8b3fadf7c01e2096a5e723eaa51e8aa8fdb9e631b271e56b364bd95da"
+      }
+    },
+    "missing": []
+  },
+  "limits": [
+    "Configured OVH provider with rescue hooks disabled; this does not certify default rescue behavior.",
+    "Rotation uses a local FreeUsageLimit fixture; no upstream quota is deliberately exhausted.",
+    "Stable/latest, installation and publication are not approved by this report."
+  ],
+  "preflight": {
+    "requested": true,
+    "warp_proxy": "127.0.0.1:40000",
+    "warp_proxy_open": true,
+    "warp_status_connected": true,
+    "network_healthy": true,
+    "masque_observed": true,
+    "warp_proxy_mode_verified": true,
+    "warp_status_exit_code": 0,
+    "warp_settings_exit_code": 0
+  },
+  "before_trace": {
+    "http_status": 200,
+    "warp": "on",
+    "colo_present": true,
+    "ip_sha256": "d553e567b06eb8c5d3b40b3628722c33a2aacc25189b710736345b1723c81621",
+    "block_sha256": "929917399e0625f620673bf1d6fecc85c8c075e3679543224bf9a55d2864625e",
+    "ip_retained": false,
+    "verified_warp_exit": true,
+    "via_proxy_origin": "127.0.0.1:40000",
+    "endpoint": "https://www.cloudflare.com/cdn-cgi/trace",
+    "address_family": 6
+  },
+  "engine_version": "0.5.0",
+  "transport_observations": {
+    "requests": [
+      {
+        "path": "/v1/chat/completions",
+        "provider_host": "oai.endpoints.kepler.ai.cloud.ovh.net",
+        "model": "DeepSeek-V4.1-Flash-1017",
+        "primary_prompt": true,
+        "request_bytes": 38891,
+        "request_sha256": "48adf2679ffcc8cea319d90aea1650a19c397e640d7f1833b8b47cfb05b1d628",
+        "primary_attempt": 1,
+        "private_request_body_retained": false,
+        "request_index": 1
+      }
+    ],
+    "responses": [
+      {
+        "primary_prompt": true,
+        "request_model": "DeepSeek-V4.1-Flash-1017",
+        "status": 200,
+        "provider_host": "oai.endpoints.kepler.ai.cloud.ovh.net",
+        "tls_verified": true,
+        "via_warp_proxy": true,
+        "stream_forwarded_incrementally": true,
+        "model_frames": [
+          "DeepSeek-V4.1-Flash-1017"
+        ],
+        "frame_count": 199,
+        "model_frames_exact": true,
+        "response_bytes": 43822,
+        "response_sha256": "2046109986d3052830054c061e1e005a4daeb0ad8360041c33b0541244d72d4d",
+        "text_bytes": 2284,
+        "text_sha256": "f41fb1772df2bb6722ea2d2adc9d3f3a782d171cce099353545bd54ce2a2e7ff",
+        "text_present": true,
+        "terminal_verified": true,
+        "private_response_body_retained": false,
+        "response_index": 1
+      }
+    ],
+    "rejected": [],
+    "proxy": "http://127.0.0.1:40000",
+    "credentials_forwarded": false
+  },
+  "session_id_retained": false,
+  "assistant_message_count": 1,
+  "response_bytes": 2284,
+  "response_sha256": "f41fb1772df2bb6722ea2d2adc9d3f3a782d171cce099353545bd54ce2a2e7ff",
+  "response_body_retained": false,
+  "assistant_model_identity": {
+    "provider": {
+      "id": "ovhcloud"
+    },
+    "id": "DeepSeek-V4.1-Flash-1017",
+    "exact": true
+  },
+  "provider_response_identity": {
+    "provider": {
+      "id": "ovhcloud"
+    },
+    "id": "DeepSeek-V4.1-Flash-1017",
+    "host": "oai.endpoints.kepler.ai.cloud.ovh.net",
+    "transport": "HTTPS via WarpProxy",
+    "tls_verified": true,
+    "text_matches_session": true,
+    "fallback_observed": false,
+    "source": "pinned request host/model + all upstream SSE models + identical text hash"
+  },
+  "turn_elapsed_seconds": 6.712,
+  "postflight": {
+    "requested": true,
+    "warp_proxy": "127.0.0.1:40000",
+    "warp_proxy_open": true,
+    "warp_status_connected": true,
+    "network_healthy": true,
+    "masque_observed": true,
+    "warp_proxy_mode_verified": true,
+    "warp_status_exit_code": 0,
+    "warp_settings_exit_code": 0
+  },
+  "cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true,
+    "scope": "private Job assigned before engine creation",
+    "forced_owned_job": true
+  },
+  "finished_at_utc": "2026-12-10T16:04:53.102520+00:00",
+  "temporary_profile_removed": true,
+  "artifact_scope": "Initial engine candidate a257; final engine must be validated independently after diagnostic and UI changes.",
+  "compiled_manifest": "analysis/build-output-history/engine-0.5.0-candidate-1/release-0.5.0-engine-inputs.json",
+  "source_hashes_scope": "Read-only audit of the current source tree when the harness ran, not the compiled-input manifest."
+}

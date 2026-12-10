@@ -1,0 +1,30 @@
+{
+  "version": "0.5.0",
+  "recorded_at_utc": "2026-12-10T13:44:56.116243+00:00",
+  "scope": "Source contract fixes and isolated local tests; no product binary, installation, real model or network rotation",
+  "success": true,
+  "tests": 25,
+  "assertions": 182,
+  "failures": 0,
+  "command": "bun test test/cathorizon-infinite-transcript.test.ts test/cathorizon-infinite-compaction.test.ts test/tool-autojb.test.ts --reporter dots",
+  "bun": "1.4.4",
+  "isolated_xdg": true,
+  "checks": [
+    "Private/custom providers preserve normal transcript and compaction",
+    "Exactly nine predefined Infinite identities",
+    "Auto JB canonical tool and permission registry",
+    "Capped completed tool output preserves input, non-empty content, attachment order and stored history"
+  ],
+  "subjects": {
+    "source/packages/core/src/gambiarra-jb-catalog.ts": "890e32678b048f313650794c8120739d80034e15d5afa94356d326009b7357e4",
+    "source/packages/core/src/config/plugin/compatibility.ts": "3d0bb9a252cc6fef09668530f65b20a69f1155b2a6dfb6e023e0e0d7019a23cb",
+    "source/packages/core/src/session/gambiarra-backend-context.ts": "ad8828b37117372558ea0a93d166be28018021e45eb1cf13df6c870a5d504023",
+    "source/packages/core/src/session/gambiarra-vision-bridge.ts": "11198e21a6c17fd2a863592c7048ae058de5bbe6d2f95dc5c299c9cecac69479",
+    "source/packages/core/src/session/runner/llm.ts": "f912832ac7dec2712e8e90d3e5ed734d76fc10c3f9fdac918589a26eb920b268",
+    "source/packages/core/test/cathorizon-infinite-transcript.test.ts": "514d2a50bdca1e57806cffd53924628149e855535f89294b66636944eba558fb"
+  },
+  "limits": [
+    "This report does not claim a complete workspace typecheck.",
+    "The full typecheck still awaits completion of the separately owned network/provider edits."
+  ]
+}

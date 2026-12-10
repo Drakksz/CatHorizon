@@ -343,7 +343,7 @@ export async function resolveUnsupportedImagesWithVision(
     }),
   )
 
-  const replaceMediaPart = (part: MediaPart): ContentPart => {
+  const replaceMediaPart = (part: MediaPart): MediaPart | ReturnType<typeof Message.text> => {
     if (!needsBridge(part.media.mediaType)) return part
     const extracted = extractBase64FromMedia(part.media)
     if (!extracted) return Message.text(formatVisionReplacement(part.filename, null))

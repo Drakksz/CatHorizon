@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "version": "0.5.0",
+  "status": "passed",
+  "started_at_utc": "2026-12-10T16:13:38.690833+00:00",
+  "mode": "rotation-fixture",
+  "engine_sha256": "aeea40249db788a1e9d2cfda689d0e12874a53eaa61bc2233d7e20b044f02fee",
+  "engine_path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261210-131131-9ef338\\cli\\cli-windows-x64\\bin\\opencode.exe",
+  "model": "ovhcloud/DeepSeek-V4.1-Flash-1017",
+  "provider": "ovhcloud",
+  "model_id": "DeepSeek-V4.1-Flash-1017",
+  "isolated_profile": true,
+  "operator_jsonc_read": false,
+  "private_credentials_read": false,
+  "remote_model_requested": false,
+  "remote_model_response_verified": false,
+  "fallback_model_allowed": false,
+  "checks": [
+    {
+      "name": "authenticated_readiness_own_pid_version",
+      "passed": true
+    },
+    {
+      "name": "anonymous_api_rejected",
+      "passed": true
+    },
+    {
+      "name": "pinned_keyless_model_catalog",
+      "passed": true,
+      "catalog_count": 23
+    },
+    {
+      "name": "session_prompt_admitted",
+      "passed": true
+    },
+    {
+      "name": "first_quota_failure_preserved",
+      "passed": true
+    },
+    {
+      "name": "automatic_rotation_after_quota_product_diagnostic",
+      "passed": true
+    },
+    {
+      "name": "non_empty_assistant_response",
+      "passed": true
+    },
+    {
+      "name": "exact_requested_model_identity_no_fallback",
+      "passed": true
+    },
+    {
+      "name": "local_quota_fixture_explicit_post_rotation_prompt",
+      "passed": true
+    },
+    {
+      "name": "real_ip_and_block_changed_same_endpoint_family",
+      "passed": true
+    }
+  ],
+  "tool_sha256": "98f72cb4674993376a65b06bf3760aac62863099e7bbb1483a2c163ae8c97650",
+  "source_hashes": {
+    "files": {
+      "source/packages/core/src/cathorizon-infinite.ts": {
+        "bytes": 480,
+        "sha256": "3496750ca064d4d206ebf06916dc8c2e6b56be2fefa705b6cbcf7f0954fa250f"
+      },
+      "source/packages/core/src/larpcode-egress.ts": {
+        "bytes": 9088,
+        "sha256": "51f8b70bdcf666aab909e9df39b366e6fb4041dea245dabdb4dff5792d81a456"
+      },
+      "source/packages/core/src/plugin/larpcode-auto-rotate.ts": {
+        "bytes": 4127,
+        "sha256": "851223b793663a97f4c936b8473e7f0f6f51c39843d481cfa8d319c1f38247cd"
+      },
+      "source/packages/core/src/plugin/provider/larpcode-keyless.ts": {
+        "bytes": 57635,
+        "sha256": "19e75711642b85f55cb247e3a0c4f9a13dba37193b50abdd09c5199f5b4257ba"
+      },
+      "source/packages/core/src/plugin/provider.ts": {
+        "bytes": 3117,
+        "sha256": "8ac0b9f60f972111a4e886489064e6b3050ded0ebfd70d2b26692c118227f83a"
+      },
+      "source/packages/core/src/plugin/internal.ts": {
+        "bytes": 12215,
+        "sha256": "df075acb19632f6ced0d33b83e03ca94da9dad1d6264ae353b7880685d55374e"
+      },
+      "source/packages/util/src/larpcode-account-renewal.ts": {
+        "bytes": 7369,
+        "sha256": "f5b905305ac6601c58c2292c7014409d999f5b6291329d681cb61d920d32f8c4"
+      },
+      "source/packages/util/src/larpcode-egress.ts": {
+        "bytes": 21046,
+        "sha256": "30125d5b0457df8e5ca35bfb40b4f87a52b805f19ba3ffb454d0ac3b322a622f"
+      },
+      "source/packages/util/src/larpcode-impersonate-fetch.ts": {
+        "bytes": 154664,
+        "sha256": "d5ecd198c34a3fe8a8153059690eaf9969ad9a3cf8771b5fd106c45ad2852a6c"
+      },
+      "source/packages/util/src/larpcode-settings.ts": {
+        "bytes": 21052,
+        "sha256": "213c5147c35e25ccb8a4e555804d1037e8f576bf47ac7d9127e3221e5a320ee8"
+      },
+      "source/packages/util/src/larpcode-warp.ts": {
+        "bytes": 22291,
+        "sha256": "564c3ab519bb2a3e506d056d2c2d3e05b1da77538fa4445b0038880bf5a931e7"
+      },
+      "source/packages/protocol/src/groups/generate.ts": {
+        "bytes": 3282,
+        "sha256": "7c23e7f9cf59a41289ff21777ae25f2a8714e597aa93ccb231c0112deef927ac"
+      },
+      "source/packages/protocol/src/groups/session.ts": {
+        "bytes": 35897,
+        "sha256": "8b00db53bc73ddda30db52d9048f4139cd7654fcf11d40be4c917ca626d4caaa"
+      },
+      "source/packages/schema/src/model.ts": {
+        "bytes": 6146,
+        "sha256": "a54eecf8b3fadf7c01e2096a5e723eaa51e8aa8fdb9e631b271e56b364bd95da"
+      }
+    },
+    "missing": []
+  },
+  "limits": [
+    "Configured OVH provider with rescue hooks disabled; this does not certify default rescue behavior.",
+    "Rotation uses a local FreeUsageLimit fixture; no upstream quota is deliberately exhausted.",
+    "Stable/latest, installation and publication are not approved by this report."
+  ],
+  "preflight": {
+    "requested": true,
+    "warp_proxy": "127.0.0.1:40000",
+    "warp_proxy_open": true,
+    "warp_status_connected": true,
+    "network_healthy": true,
+    "masque_observed": true,
+    "warp_proxy_mode_verified": true,
+    "warp_status_exit_code": 0,
+    "warp_settings_exit_code": 0
+  },
+  "before_trace": {
+    "http_status": 200,
+    "warp": "on",
+    "colo_present": true,
+    "ip_sha256": "d553e567b06eb8c5d3b40b3628722c33a2aacc25189b710736345b1723c81621",
+    "block_sha256": "929917399e0625f620673bf1d6fecc85c8c075e3679543224bf9a55d2864625e",
+    "ip_retained": false,
+    "verified_warp_exit": true,
+    "via_proxy_origin": "127.0.0.1:40000",
+    "endpoint": "https://www.cloudflare.com/cdn-cgi/trace",
+    "address_family": 6
+  },
+  "engine_version": "0.5.0",
+  "first_request": {
+    "session_ended_with_error": true,
+    "quota_refusal_observed": true,
+    "failed_response_preserved": true,
+    "private_error_body_retained": false
+  },
+  "product_diagnostics": {
+    "path_present": true,
+    "sha256": "4c1d6d9f47a8886fc2efcdb9bed79bcdaf3b99737a7611251a072ebcd1810861",
+    "bytes": 2035,
+    "routing_diagnostic_observed": true,
+    "is_ip_change_proof": false,
+    "initial_connected_observed": true,
+    "disconnected_observed": true,
+    "reconnected_observed": true,
+    "post_rotation_state": "rotated",
+    "post_rotation_state_verified": true,
+    "ip_before_present": false,
+    "ip_after_present": false,
+    "ip_changed": false,
+    "raw_addresses_retained": false,
+    "rotation_started_observed": true,
+    "rotation_started_after_quota": true,
+    "rotation_status_rotated_observed": true,
+    "rotation_completed_after_quota": true,
+    "rotation_completed_before_replay": true,
+    "automatic_hook_signal_observed": true,
+    "automatic_hook_signal_after_quota": true,
+    "automatic_hook_signal_before_replay": true,
+    "automatic_hook_signal_at_utc": "2026-12-10T16:13:48.332000+00:00",
+    "automatic_rotation_verified": true,
+    "rotation_started_at_utc": "2026-12-10T16:13:41.851000+00:00",
+    "rotation_completed_at_utc": "2026-12-10T16:13:48.332000+00:00"
+  },
+  "second_prompt": {
+    "explicit_test_prompt": true,
+    "sent_after_verified_rotation": true,
+    "at_utc": "2026-12-10T16:13:48.542836+00:00"
+  },
+  "transport_observations": {
+    "requests": [
+      {
+        "path": "/v1/chat/completions",
+        "provider_host": "127.0.0.1",
+        "model": "DeepSeek-V4.1-Flash-1017",
+        "primary_prompt": true,
+        "request_bytes": 38891,
+        "request_sha256": "74d1afe281ac6205c525e50c5a47b080363ee4eee188df2686de9979c50961d4",
+        "primary_attempt": 1,
+        "private_request_body_retained": false,
+        "request_index": 1
+      },
+      {
+        "path": "/v1/chat/completions",
+        "provider_host": "127.0.0.1",
+        "model": "DeepSeek-V4.1-Flash-1017",
+        "primary_prompt": true,
+        "request_bytes": 39077,
+        "request_sha256": "c1868d84fff90d6567553ff1eea2729d34703480038773713b10fcceb6e31a9f",
+        "primary_attempt": 2,
+        "private_request_body_retained": false,
+        "request_index": 2
+      }
+    ],
+    "responses": [
+      {
+        "primary_prompt": true,
+        "request_model": "DeepSeek-V4.1-Flash-1017",
+        "status": 429,
+        "provider_host": "fixture.local",
+        "quota_signature_observed": true,
+        "response_bytes": 114,
+        "response_sha256": "f9e7f6ea8d723a24099f632e9ba83ad3e67312acc1b7d553cdfc22146161c407",
+        "private_response_body_retained": false,
+        "observed_at_utc": "2026-12-10T16:13:41.813485+00:00",
+        "response_index": 1
+      },
+      {
+        "primary_prompt": true,
+        "request_model": "DeepSeek-V4.1-Flash-1017",
+        "status": 200,
+        "provider_host": "fixture.local",
+        "model_frames": [
+          "DeepSeek-V4.1-Flash-1017"
+        ],
+        "frame_count": 2,
+        "model_frames_exact": true,
+        "response_bytes": 408,
+        "response_sha256": "bfe0732ab7ed38dfa3eb81214396b1151c05fa6fb210b604200dcca76485b1f7",
+        "text_bytes": 26,
+        "text_sha256": "e830c726c3732623deffecdf9b536c2f3ea570eb31c9c54dae297fa8b10e3ce2",
+        "text_present": true,
+        "terminal_verified": true,
+        "private_response_body_retained": false,
+        "response_index": 2
+      }
+    ],
+    "rejected": [],
+    "proxy": "http://127.0.0.1:40000",
+    "credentials_forwarded": false
+  },
+  "session_id_retained": false,
+  "assistant_message_count": 2,
+  "response_bytes": 26,
+  "response_sha256": "e830c726c3732623deffecdf9b536c2f3ea570eb31c9c54dae297fa8b10e3ce2",
+  "response_body_retained": false,
+  "assistant_model_identity": {
+    "provider": {
+      "id": "ovhcloud"
+    },
+    "id": "DeepSeek-V4.1-Flash-1017",
+    "exact": true
+  },
+  "provider_response_identity": {
+    "source": "local fixture",
+    "upstream_inference": false
+  },
+  "turn_elapsed_seconds": 7.295,
+  "fixture": {
+    "is_local": true,
+    "request_count": 2,
+    "first_response": "429 IP-wide fixture; first session failure preserved",
+    "second_response": "200 after explicit test prompt and verified rotation",
+    "automatic_product_replay_assumed": false,
+    "request_metadata": [
+      {
+        "request_index": 1,
+        "path": "local-fixture",
+        "body_bytes": 38891,
+        "body_sha256": "74d1afe281ac6205c525e50c5a47b080363ee4eee188df2686de9979c50961d4",
+        "model_present": true,
+        "model": "DeepSeek-V4.1-Flash-1017",
+        "primary_prompt": true,
+        "status": 429,
+        "observed_at_utc": "2026-12-10T16:13:41.813465+00:00"
+      },
+      {
+        "request_index": 2,
+        "path": "local-fixture",
+        "body_bytes": 39077,
+        "body_sha256": "c1868d84fff90d6567553ff1eea2729d34703480038773713b10fcceb6e31a9f",
+        "model_present": true,
+        "model": "DeepSeek-V4.1-Flash-1017",
+        "primary_prompt": true,
+        "status": 200,
+        "observed_at_utc": "2026-12-10T16:13:48.572778+00:00"
+      }
+    ],
+    "provider_response_metadata": [
+      {
+        "primary_prompt": true,
+        "request_model": "DeepSeek-V4.1-Flash-1017",
+        "status": 429,
+        "provider_host": "fixture.local",
+        "quota_signature_observed": true,
+        "response_bytes": 114,
+        "response_sha256": "f9e7f6ea8d723a24099f632e9ba83ad3e67312acc1b7d553cdfc22146161c407",
+        "private_response_body_retained": false,
+        "observed_at_utc": "2026-12-10T16:13:41.813485+00:00"
+      },
+      {
+        "primary_prompt": true,
+        "request_model": "DeepSeek-V4.1-Flash-1017",
+        "status": 200,
+        "provider_host": "fixture.local",
+        "model_frames": [
+          "DeepSeek-V4.1-Flash-1017"
+        ],
+        "frame_count": 2,
+        "model_frames_exact": true,
+        "response_bytes": 408,
+        "response_sha256": "bfe0732ab7ed38dfa3eb81214396b1151c05fa6fb210b604200dcca76485b1f7",
+        "text_bytes": 26,
+        "text_sha256": "e830c726c3732623deffecdf9b536c2f3ea570eb31c9c54dae297fa8b10e3ce2",
+        "text_present": true,
+        "terminal_verified": true,
+        "private_response_body_retained": false,
+        "response_index": 2
+      }
+    ],
+    "upstream_inference": false
+  },
+  "after_trace": {
+    "http_status": 200,
+    "warp": "on",
+    "colo_present": true,
+    "ip_sha256": "1d177735d6a2704baf496b243b3e0cc8cc9b6bcb41565cf16a9c375f4fe2048c",
+    "block_sha256": "400e32447f05d2249d17e214e3fc32b42f56a38baee745b810b6e37b4ca1d957",
+    "ip_retained": false,
+    "verified_warp_exit": true,
+    "via_proxy_origin": "127.0.0.1:40000",
+    "endpoint": "https://www.cloudflare.com/cdn-cgi/trace",
+    "address_family": 6
+  },
+  "postflight": {
+    "requested": true,
+    "warp_proxy": "127.0.0.1:40000",
+    "warp_proxy_open": true,
+    "warp_status_connected": true,
+    "network_healthy": true,
+    "masque_observed": true,
+    "warp_proxy_mode_verified": true,
+    "warp_status_exit_code": 0,
+    "warp_settings_exit_code": 0
+  },
+  "rotation_evidence": {
+    "before_trace": {
+      "http_status": 200,
+      "warp": "on",
+      "colo_present": true,
+      "ip_sha256": "d553e567b06eb8c5d3b40b3628722c33a2aacc25189b710736345b1723c81621",
+      "block_sha256": "929917399e0625f620673bf1d6fecc85c8c075e3679543224bf9a55d2864625e",
+      "ip_retained": false,
+      "verified_warp_exit": true,
+      "via_proxy_origin": "127.0.0.1:40000",
+      "endpoint": "https://www.cloudflare.com/cdn-cgi/trace",
+      "address_family": 6
+    },
+    "after_trace": {
+      "http_status": 200,
+      "warp": "on",
+      "colo_present": true,
+      "ip_sha256": "1d177735d6a2704baf496b243b3e0cc8cc9b6bcb41565cf16a9c375f4fe2048c",
+      "block_sha256": "400e32447f05d2249d17e214e3fc32b42f56a38baee745b810b6e37b4ca1d957",
+      "ip_retained": false,
+      "verified_warp_exit": true,
+      "via_proxy_origin": "127.0.0.1:40000",
+      "endpoint": "https://www.cloudflare.com/cdn-cgi/trace",
+      "address_family": 6
+    },
+    "post_rotation_preflight": {
+      "requested": true,
+      "warp_proxy": "127.0.0.1:40000",
+      "warp_proxy_open": true,
+      "warp_status_connected": true,
+      "network_healthy": true,
+      "masque_observed": true,
+      "warp_proxy_mode_verified": true,
+      "warp_status_exit_code": 0,
+      "warp_settings_exit_code": 0
+    },
+    "same_endpoint": true,
+    "same_address_family": true,
+    "ip_changed": true,
+    "block_changed": true,
+    "automatic_rotation_after_quota": true,
+    "rotation_completed_before_explicit_retry": true,
+    "first_request_failed_preserved": true,
+    "raw_addresses_retained": false
+  },
+  "cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true,
+    "scope": "private Job assigned before engine creation",
+    "forced_owned_job": true
+  },
+  "finished_at_utc": "2026-12-10T16:13:49.619885+00:00",
+  "temporary_profile_removed": true,
+  "compiled_manifest": "analysis/release-0.5.0-engine-inputs.json",
+  "compiled_manifest_sha256": "da4becccd1f3674e3c4e54c47294c750d4f9cd6829d82ea32885af95271e726b",
+  "private_source_report_sha256": "dfe48e7167c345d7373866cdc541e0b3e46cefe612327e681ff292464a2fbf75"
+}

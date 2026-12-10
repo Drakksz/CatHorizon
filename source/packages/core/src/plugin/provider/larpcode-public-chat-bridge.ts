@@ -1,7 +1,6 @@
 import crypto from "node:crypto"
 import { Effect } from "effect"
 import { define } from "@opencode/plugin/effect/plugin"
-import { renewAllowance } from "@opencode/util/larpcode-account-renewal"
 import { fetchWithHeadersTimeout } from "@opencode/util/no-timeout-fetch"
 import { Model } from "../../model.js"
 import type { PluginInternal } from "../internal.js"
@@ -476,7 +475,7 @@ let singletonBridge: BridgeHandle | null = null
 let singletonServer: ReturnType<typeof Bun.serve> | null = null
 
 export function ensurePublicChatBridgeServer(): BridgeHandle {
-  if (singletonBridge) return singletonBridge
+  if (singletonBridge && singletonServer) return singletonBridge
 
   const token = `gb-pub-${crypto.randomBytes(16).toString("hex")}`
   const encoder = new TextEncoder()
@@ -544,13 +543,8 @@ export function ensurePublicChatBridgeServer(): BridgeHandle {
         try {
           return await callUpstreamOnce(providerId, modelSpec.id, prompt, maxTokens, hasTools, req.signal, onChunk)
         } catch (err) {
-          const status = (err as { status?: number })?.status ?? 0
-          if (!onChunk && (status === 429 || status === 403 || status === 402 || status === 503)) {
-            const renewed = await renewAllowance(`${providerId} ${status}`).catch(() => false)
-            if (renewed) {
-              return await callUpstreamOnce(providerId, modelSpec.id, prompt, maxTokens, hasTools, req.signal)
-            }
-          }
+          // These public bridge providers are outside the strict Infinite group.
+          // Preserve their upstream quota/authentication response without moving egress.
           throw err
         }
       }

@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "version": "0.5.0",
+  "recorded_at_utc": "2026-12-10T14:11:43.3274315Z",
+  "responsible": "aux3",
+  "session_id": "ses_da3102fc0ffeUWDObwGa9VdugD",
+  "team": {
+    "role": "Auxiliar 3 da mesma equipe de cinco",
+    "delegated_subagents": 0,
+    "other_agents_results": "Fora do alcance deste relatório; consolidação pela coordenação."
+  },
+  "status": "passed_scoped_source_checks",
+  "freeze": {
+    "frozen": true,
+    "file_count": 14,
+    "production_file_count": 11,
+    "test_file_count": 3,
+    "hash_algorithm": "SHA-256",
+    "paths_relative_to": "CatHorizon",
+    "hashes_reconfirmed_before_report": true,
+    "release_build_may_use_this_freeze": true,
+    "release_stability_approved_by_this_report": false,
+    "note": "Nenhuma nova alteração de fonte após o freeze. A autorização de compilação não comprova sua execução."
+  },
+  "execution": {
+    "bun_version": "1.4.4",
+    "bun_revision": "38afee6c8",
+    "bun_executable": "%LOCALAPPDATA%/npm-cache/_npx/9ec17c29a94a501f/node_modules/bun/bin/bun.exe",
+    "platform": "win32",
+    "mode": "Testes de fonte com mocks; não é prova do runtime do produto.",
+    "isolated_child_count_per_suite_run": 15,
+    "child_xdg_roots": ["XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME"],
+    "temporary_parent": "%LOCALAPPDATA%/Temp/opencode",
+    "mocked_child_dependencies": ["fetch", "node:child_process.execFile", "node:net.connect", "descoberta de warp-cli", "relógio e esperas curtas"],
+    "real_warp_commands_executed": false,
+    "real_tor_rotation_executed": false,
+    "external_network_requests_executed": false,
+    "remote_model_called": false,
+    "operator_network_modified": false,
+    "operator_credentials_read_by_rotation_tests": false,
+    "product_runtime_started": false,
+    "build_executed": false,
+    "installation_executed": false,
+    "publication_executed": false
+  },
+  "implementation": {
+    "shared_coordinator": "source/packages/util/src/larpcode-egress.ts:runEgressRotation",
+    "warp_cycle": "source/packages/util/src/larpcode-warp.ts:rotateWarpEgress",
+    "automatic_limits": {
+      "singleflight": "Um ciclo em execução por processo, compartilhado entre as entradas automáticas WARP e Tor.",
+      "cooldown_after_completion_ms": 45000,
+      "hard_ceiling_per_hour": 30,
+      "saved_lower_ceiling_preserved": true,
+      "legacy_force_or_bypass_does_not_bypass_automatic_budget": true,
+      "autoRotate_false_blocks_automatic_calls": true,
+      "saved_mode_rotation_policy_preserved": true,
+      "selected_lane_preserved": true
+    },
+    "verification": {
+      "required_warp_trace": ["on", "plus"],
+      "trace_endpoint_preference": ["https://www.cloudflare.com/cdn-cgi/trace", "https://1.1.1.1/cdn-cgi/trace"],
+      "after_probe_pins_before_endpoint": true,
+      "after_probe_does_not_fallback_to_another_endpoint": true,
+      "ipify_accepted_as_warp_proof": false,
+      "valid_before_and_after_addresses_required": true,
+      "same_address_family_required": true,
+      "same_ip_accepted_as_rotation": false,
+      "same_ipv6_64_accepted_as_rotation": false,
+      "spent_block_recycled_as_success": false,
+      "unverified_accepted_for_rotation_replay": false,
+      "connected_status_alone_proves_warp": false,
+      "tor_newnym_alone_proves_rotation": false,
+      "warp_registration_deleted_by_rotation": false,
+      "diagnostics": "Log local privado mantém ip_before, ip_after, endpoint e estado após reconexão. egressRotationStatus exporta somente metadados, sem IP."
+    },
+    "other_fixes": [
+      "renewAllowance exige modelo identificado e registrado a partir do catálogo, respeita OFF/modo/rota e somente retorna sucesso de rotação verificada.",
+      "rotateSecondaryTor usa os mesmos gates e orçamento; não retorna tor-warm ou unverified como sucesso.",
+      "Os entrypoints util WARP usam o mesmo ciclo do reset core; não existe sequência util alternativa que apaga registro.",
+      "Pedidos pelo transporte selecionado aguardam rotação em andamento; falhas da lane não selecionam a outra lane silenciosamente.",
+      "Fetcher alternativo usa FetchCall, assinatura de chamada sem exigir propriedade fetch.preconnect.",
+      "BeaverAI preserva parsing/continuação de SSE e buffers de ferramentas; snapshots tipados corrigem narrowing de mutações feitas em callbacks.",
+      "Removidos símbolos locais sem uso isShortContinuationOrReminder, pollinationsBlockedUntil, import rotateEgressThrottled e cópia local inutilizada de realToAlias; o mapa de alias efetivamente usado permanece.",
+      "Nome de função BeaverAI é normalizado após narrowing; singletonServer da bridge é consultado na reutilização."
+    ]
+  },
+  "eligibility": {
+    "strict_provider_ids": ["opencode", "pollinations", "beaverai", "ovhcloud", "kilo-free", "vireonix", "jarvisclaw", "apisfreellm", "miklium"],
+    "catalog_model_required": true,
+    "accepted_pricing": "Custo ausente ou zero no modelo identificado do catálogo.",
+    "positive_or_invalid_price_component_excludes": ["input", "output", "cache.read", "cache.write", "cache_read", "cache_write"],
+    "common_http_hook_provider_ids": ["opencode", "pollinations", "beaverai", "ovhcloud", "kilo-free", "vireonix", "jarvisclaw", "apisfreellm", "miklium"],
+    "eligible_ids_present_in_keyless_specs": ["ovhcloud", "kilo-free", "vireonix", "jarvisclaw", "apisfreellm"],
+    "dedicated_provider_paths": ["pollinations", "beaverai"],
+    "outside_group_examples": ["xingchi", "freegg", "agentrouter", "agentrouter-gemini", "ollama", "custom-free", "llm7", "aihorde", "aihorde-native", "yqcloud", "deepai-chat", "chat-public"],
+    "trigger": {
+      "http_status": [429, 403],
+      "required": "Assinatura explícita de limite de IP/rede, como FreeUsageLimit ou equivalente IP-wide.",
+      "excluded_signatures": ["BudgetLimit", "GoUsageLimit", "billing", "insufficient_quota", "insufficient balance", "credits", "account quota/limit", "invalid key/token", "sign up", "PROMOTION_MODEL_LIMIT_REACHED"],
+      "http_402_rotates": false,
+      "common_hook_preserves_original_response": true,
+      "new_periodic_scheduler_added": false
+    },
+    "miklium_limit": "O ID permanece no conjunto estrito, mas o plugin keyless existente remove sua definição. O gate comum cobre o ID se um modelo estiver disponível; este trabalho não restaurou nem validou esse serviço."
+  },
+  "checks": [
+    {
+      "id": "util_network_functions_mocked_children",
+      "cwd": "source/packages/util",
+      "command": "bun test test/cathorizon-egress-rotation.test.ts",
+      "exit_code": 0,
+      "passed": 20,
+      "failed": 0,
+      "bun_expect_calls": 123,
+      "assertion_count_note": "Contagem reportada pelo Bun; não inclui assert do node:assert/strict nos filhos.",
+      "observed_duration_ms": 886,
+      "production_functions_exercised": ["rotateEgress", "forceRotateEgress", "runEgressRotation", "renewAllowance", "rotateSecondaryTor", "probeWarpTrace", "egressRotationStatus", "fetchWithHeadersTimeout"],
+      "child_scenarios": ["rotated", "same-ip", "same-block", "trace-off", "trace-unknown", "post-off", "endpoint-failure", "family-change", "fallback-endpoint", "command-failure", "connect-failure", "budgets", "tor-unverified", "tor-same", "exceptions"],
+      "coverage": [
+        "Trace WARP on/plus exigido antes/depois; off/unknown não aceitos; ipify nunca consultado.",
+        "Endpoint do pré fixado no pós, inclusive quando o endpoint inicial alternativo foi necessário.",
+        "Família trocada, mesmo IP, mesma /64 e bloco gasto não permitem sucesso.",
+        "Comando/conexão/exceção falhos preservam erro detectável e encerram estado em execução.",
+        "Doze renovações simultâneas produzem um ciclo; cooldown não é ignorado por bypass; 31º ciclo na hora é recusado.",
+        "OFF, modo sem rotação, provider fora do grupo e Tor em lane WARP não executam rotação indevida.",
+        "Tor same/unverified não autoriza replay.",
+        "Nenhuma exclusão de registro; snapshot público não contém endereço.",
+        "SSE continua legível após cabeçalhos; cancelamento do chamador permanece propagado."
+      ]
+    },
+    {
+      "id": "core_hooks_and_network_regressions",
+      "cwd": "source/packages/core",
+      "command": "bun test test/cathorizon-auto-rotate.test.ts test/cathorizon-diagnostics.test.ts test/cathorizon-tor-control.test.ts",
+      "exit_code": 0,
+      "passed": 13,
+      "failed": 0,
+      "bun_expect_calls": 171,
+      "observed_duration_ms": 355,
+      "coverage": [
+        "Execução dos hooks registrados do plugin com Model.Service e rotator simulados.",
+        "Todos os nove IDs elegíveis; exclusão de privados/customizados/pagos, OFF e cotas de conta.",
+        "Objeto e corpo de resposta original preservados pelo hook comum.",
+        "Regressões de diagnóstico WARP e protocolo Tor Control/exclusões em memória com fixtures."
+      ]
+    },
+    {
+      "id": "util_targeted_typecheck",
+      "cwd": "source/packages/util",
+      "command": "bun check --no-script --no-pretty src/larpcode-egress.ts src/larpcode-warp.ts src/larpcode-account-renewal.ts src/larpcode-impersonate-fetch.ts src/no-timeout-fetch.ts test/cathorizon-egress-rotation.test.ts test/fixtures/cathorizon-egress-child.ts",
+      "exit_code": 0,
+      "checked_files": 13,
+      "errors": 0
+    },
+    {
+      "id": "core_targeted_typecheck_with_imports",
+      "cwd": "source/packages/core",
+      "command": "bun check --no-script --no-pretty src/plugin/provider/beaverai.ts src/plugin/provider/larpcode-keyless.ts src/plugin/provider/pollinations.ts src/plugin/provider/larpcode-public-chat-bridge.ts src/plugin/larpcode-auto-rotate.ts src/larpcode-egress.ts test/cathorizon-auto-rotate.test.ts",
+      "exit_code": 0,
+      "checked_files": 1089,
+      "errors": 0,
+      "note": "Alvos explícitos e seus imports; não foi executado check global do core."
+    }
+  ],
+  "aggregate": {
+    "distinct_tests_passed": 33,
+    "distinct_tests_failed": 0,
+    "bun_expect_calls": 294,
+    "repeated_runs_counted_as_new_tests": false,
+    "targeted_typechecks_passed": 2,
+    "source_checks_validate_compiled_artifact": false
+  },
+  "earlier_failed_checks": [
+    {
+      "cwd": "source/packages/util",
+      "command": "bun check --no-script",
+      "exit_code": 1,
+      "checked_files": 87,
+      "errors": [
+        { "path": "source/packages/util/src/gambiarra-native-shield.ts", "line": 162, "code": "TS2769" },
+        { "path": "source/packages/util/test/cathorizon-config.test.ts", "line": 5, "code": "TS2835" },
+        { "path": "source/packages/util/test/cathorizon-gateway-settings.test.ts", "line": 4, "code": "TS2835" }
+      ],
+      "scope_note": "Erros fora dos alvos de rede; esses arquivos não foram editados. Este resultado anterior não é reclassificado como aprovação do pacote inteiro."
+    },
+    {
+      "path": "source/packages/core/test/cathorizon-auto-rotate.test.ts",
+      "issue": "Tipagem inicial do fixture de preço readonly/branded incompatível com inferência de Model.Info.default.",
+      "resolved": true,
+      "validation": "Último typecheck explícito de core: zero erros em 1.089 arquivos alcançados."
+    }
+  ],
+  "files": [
+    { "path": "source/packages/util/src/larpcode-egress.ts", "role": "production", "bytes": 18656, "sha256": "fcf2d7264121741b56e918eea62306a6aef613b3bc723a8a2ec473cfc86405ae" },
+    { "path": "source/packages/util/src/larpcode-warp.ts", "role": "production", "bytes": 22291, "sha256": "564c3ab519bb2a3e506d056d2c2d3e05b1da77538fa4445b0038880bf5a931e7" },
+    { "path": "source/packages/util/src/larpcode-account-renewal.ts", "role": "production", "bytes": 7369, "sha256": "f5b905305ac6601c58c2292c7014409d999f5b6291329d681cb61d920d32f8c4" },
+    { "path": "source/packages/util/src/larpcode-impersonate-fetch.ts", "role": "production", "bytes": 153778, "sha256": "d6db0e1f1a935e8850e59f7616063bc93706ad26fe6f4df24fbe226dd9fde469" },
+    { "path": "source/packages/util/src/no-timeout-fetch.ts", "role": "production", "bytes": 1737, "sha256": "28b117dbe5358079f4b623cc98be67d2ff8b7cbecc85a5aa88788785cbf992b6" },
+    { "path": "source/packages/util/test/cathorizon-egress-rotation.test.ts", "role": "test", "bytes": 5101, "sha256": "eafa5d26c769580ebace9bc19b119da987cd5171c05ba140d74a075416d8600e" },
+    { "path": "source/packages/util/test/fixtures/cathorizon-egress-child.ts", "role": "fixture", "bytes": 7725, "sha256": "b89276b8f6ad57f989b181b5356bf61f784582b19cd5fa44b2154447829d8e46" },
+    { "path": "source/packages/core/src/larpcode-egress.ts", "role": "production", "bytes": 9088, "sha256": "51f8b70bdcf666aab909e9df39b366e6fb4041dea245dabdb4dff5792d81a456" },
+    { "path": "source/packages/core/src/plugin/larpcode-auto-rotate.ts", "role": "production", "bytes": 4127, "sha256": "851223b793663a97f4c936b8473e7f0f6f51c39843d481cfa8d319c1f38247cd" },
+    { "path": "source/packages/core/src/plugin/provider/larpcode-keyless.ts", "role": "production", "bytes": 57595, "sha256": "413bcc2206893819c88fd09abe67de4b3a8ab6243b9e5f13ba773deae18d83f5" },
+    { "path": "source/packages/core/src/plugin/provider/pollinations.ts", "role": "production", "bytes": 44050, "sha256": "66f8542c4b8fae800d24ebb657dcd841a113b2aab6bf9c534cda4664a4b0cfea" },
+    { "path": "source/packages/core/src/plugin/provider/larpcode-public-chat-bridge.ts", "role": "production", "bytes": 29211, "sha256": "dd916a7e126a056b8a68bde57cae99ba17e07409ecd6261943a218cca74505c9" },
+    { "path": "source/packages/core/src/plugin/provider/beaverai.ts", "role": "production", "bytes": 118291, "sha256": "cc125c80aa07e6b954719134e01209a2f40de440361f22c51aa2178f8fedf529" },
+    { "path": "source/packages/core/test/cathorizon-auto-rotate.test.ts", "role": "test", "bytes": 4829, "sha256": "b73b58d29401b88364d1d627975d348994f383bbffe22e907b9dee455c8b6a8d" }
+  ],
+  "limits": [
+    "Os testes executam funções de produção com dependências simuladas e fixtures; não comprovam mudança real de IP, cota renovada ou inferência upstream.",
+    "Os nove IDs passam pelo gate comum sintético; isso não comprova disponibilidade dos nove serviços. Miklium não foi restaurado.",
+    "A garantia de singleflight e orçamento é por processo; esta prova não demonstra coordenação entre processos independentes.",
+    "Os checks de tipos são dos alvos e imports; o check anterior do util inteiro teve três erros fora do escopo.",
+    "O log local privado contém endereços para o harness; relatórios públicos devem guardar somente os booleanos de mudança/saúde, nunca IPs ou credenciais.",
+    "Same_ip/unverified permanecem resultados válidos de falha de verificação; uma rotação de chaves não garante IP novo nem nova cota.",
+    "Nenhum arquivo de versão, documento raiz, asset UI, manifesto, harness Python, módulo nativo, larpcode-tor.ts ou gambiarra-image.ts foi editado nesta entrega de rede. Chamadas antigas sem modelo registrado não passam no gate de renovação."
+  ],
+  "real_validation_pending_with_coordinator": {
+    "required_artifact_identity": "Hash do motor recompilado com estes fontes.",
+    "sequence": [
+      "Medir privadamente IP/família/endpoint pela lane escolhida; exigir WARP Connected e trace on|plus antes da ação.",
+      "Acionar uma única rotação canônica, serialmente, sem alterar preferências OFF ou registro vinculado.",
+      "Comparar antes/depois no mesmo endpoint e família; exigir IP diferente, /64 diferente em IPv6 e trace saudável no pós.",
+      "Para demonstrar acionamento automático, observar erro IP-wide e o gatilho do produto; Reset manual comprova somente acionamento manual.",
+      "Executar inferência real pelo caminho do produto no modelo/protocolo escolhido e verificar resposta de modelo.",
+      "Publicar somente resultado, ipChanged, blockChanged, tunnelVerified e hashes; preservar resultados same_ip/unverified como limites."
+    ],
+    "build_install_publication_approved_here": false
+  },
+  "sanitization": {
+    "contains_operator_ip": false,
+    "contains_credentials_or_private_response_bodies": false,
+    "contains_absolute_operator_home_paths": false,
+    "self_hash_embedded": false
+  }
+}

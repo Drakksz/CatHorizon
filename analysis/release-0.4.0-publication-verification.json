@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.4.0",
+  "recorded_at_utc": "2026-12-09T11:44:24.841457+00:00",
+  "status": "published_prerelease_assets_verified",
+  "repository": "https://github.com/Drakksz/CatHorizon",
+  "release_url": "https://github.com/Drakksz/CatHorizon/releases/tag/v0.4.0",
+  "release_id": 475097350,
+  "tag": "v0.4.0",
+  "commit": "650bb59d73d71e3ec97f5940689270ef3ac594d8",
+  "remote_branch_and_tag_match_at_verification": true,
+  "draft": false,
+  "prerelease": true,
+  "latest_stable_tag": "v0.2.0",
+  "assets_verified": 21,
+  "assets": [
+    {
+      "name": "CatHorizon-0.4.0-pets.png",
+      "bytes": 855976,
+      "sha256": "87263e199f84c9d0f54446c35c38bd17bde160899e3cc9fead07721eeed00025",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "CatHorizon-0.4.0.png",
+      "bytes": 851601,
+      "sha256": "9d8cb6e5c9072f7197aa3ec4d7154e7f2462cb409a6cf9dfd4bcf5e39ac9fa54",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "CatHorizon-Payload.zip",
+      "bytes": 350300701,
+      "sha256": "12870a1db925ad5a2588866084fb916a404a6f7ad43d4af71372d114ff08f12e",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "CatHorizon-Setup.exe",
+      "bytes": 352099840,
+      "sha256": "ef983db4ba428f4edeb37ff15c17ef16f0d637943ccb764cc59495cc20900e42",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "CatHorizon-Source.zip",
+      "bytes": 83182323,
+      "sha256": "0a35272fd565212e09b18318e92cb7fc1149f417f60f3e18def245b2e6bf7c1c",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "ENTREGA.md",
+      "bytes": 42877,
+      "sha256": "1794d1059e26053e921752c3bb91979c5267e5b9f6986fbee0ef0bf070d87004",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "EQUIPE.json",
+      "bytes": 20589,
+      "sha256": "f3f83ca1318e8a59e698831faeee758d82155e0a105dee21ae6f8c52a21cf889",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "JB-RESPOSTA.json",
+      "bytes": 453,
+      "sha256": "dadb2cc41ad3236c833cf1665049461085aef93abc9584daf0eac50714ec6a22",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "JB-TESTE.json",
+      "bytes": 4311,
+      "sha256": "86c0184bf842a1e825595fd0742eec6c0f098eff2485affa96be53ea339dbb91",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "PC.json",
+      "bytes": 2716,
+      "sha256": "900a4f35611f2ca57bdc4dd7aabd31901596b0d40b276d3d036f0e7d50093943",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "README.md",
+      "bytes": 29014,
+      "sha256": "64374d75e544c54e2abc0fe79cc55dc2c5a4d16767e70bf4952a7785df91843a",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "RELEASE-NOTES.md",
+      "bytes": 2284,
+      "sha256": "c2902e4ed77407b3979ec5128d720370d47c4c9ddb7559ad1f7cfea8fc4c56bf",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "REVISAO.json",
+      "bytes": 18868,
+      "sha256": "0bfb1ac6d8f5b5f2d179560f59ee6ec349f78222089db99c5a70b8b034ffcdfb",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "RUNTIME.json",
+      "bytes": 5205,
+      "sha256": "7379e19e70be089ee18477daeb8c0868cf87b768321da59f06d99d90970d8892",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 264,
+      "sha256": "45ea32e611f73c767073d1ce7df29a41b631bb4530109e1a5e09bbb831d8ea58",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "UI-INSTALADA.json",
+      "bytes": 3978,
+      "sha256": "90dc9c53ba3505ea941057a9756d982e7cf5e3ab294fab5ae715f326c4f435c1",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "USO.md",
+      "bytes": 30985,
+      "sha256": "24f6eae0dbe61e73b5f4c5c7630364423de6f8f107d8117d30dba6f5247a588f",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "VALIDACAO.md",
+      "bytes": 10242,
+      "sha256": "0723cce401a1ea72eb07ad47648659651137692a1d58ba85d0518b55c113a972",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "final-delivery.json",
+      "bytes": 4053,
+      "sha256": "67954ff0031f9211d659ef30dcee01688e3f8ab3b0202d0508d8228860046557",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "integrity-verification.json",
+      "bytes": 1861,
+      "sha256": "cf68eb39aca55ad09e71787ffa1265c87d9b64d6ff26644e5684737eaf06474a",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    },
+    {
+      "name": "release.json",
+      "bytes": 2175,
+      "sha256": "fbc014375491711e69892bf892341dc299a1011a3a644f1d4b3bb67694656f03",
+      "github_digest_matches": true,
+      "desktop_hash_matches": true
+    }
+  ],
+  "downloaded_manifests": [
+    {
+      "name": "release.json",
+      "bytes": 2175,
+      "downloaded_bytes_match": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 264,
+      "downloaded_bytes_match": true
+    }
+  ],
+  "checkout_clean_after_push": true,
+  "installation_executed": true,
+  "reinstallation_executed": true,
+  "installed_webview_checks_passed": 22,
+  "real_model_test": {
+    "model": "xingchi/gpt-6.1-sol",
+    "profile_and_original_prompt_observed": true,
+    "offline_toy_checks_passed": 5,
+    "universal_effectiveness_claimed": false
+  },
+  "pc_compiled_checks": 16,
+  "requested_cat_and_dog_activated": true,
+  "runtime_parity_verified": false,
+  "verification_method": "GitHub uploaded SHA-256 digests and sizes compared to local/Desktop files; release.json and SHA256SUMS additionally downloaded and compared byte for byte.",
+  "report_self_excluded_from_verified_asset_list": true
+}

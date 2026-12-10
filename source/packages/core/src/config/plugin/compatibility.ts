@@ -87,15 +87,3 @@ export const Plugin = define({
     })
   }),
 })
-
-const sourceDirectories = [".claude", ".agents"] as const
-
-function isCompatibilitySource(
-  roots: { readonly claude: readonly string[]; readonly agents: readonly string[] },
-  file: string,
-) {
-  return (
-    sourceDirectories.some((name) => path.basename(file) === name) ||
-    [...roots.claude, ...roots.agents].some((root) => FSUtil.contains(root, file))
-  )
-}

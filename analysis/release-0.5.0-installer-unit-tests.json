@@ -1,0 +1,16 @@
+{
+  "version": "0.5.0",
+  "success": true,
+  "command": "cargo test --locked --manifest-path native/installer/Cargo.toml --quiet",
+  "tests": 11,
+  "failures": 0,
+  "toolchain": "stable-x86_64-pc-windows-msvc",
+  "payload_input": "dist/release-0.5.0-candidate-1/CatHorizon-Payload.zip",
+  "scope": "Existing Rust installer unit tests, using the preserved candidate payload as a build input",
+  "real_installation_executed": false,
+  "model_called": false,
+  "limits": [
+    "Unit tests do not validate the final setup or a real installation/reinstallation.",
+    "The payload build input belongs to the initial engine candidate and remains preserved."
+  ]
+}

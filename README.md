@@ -1,4 +1,4 @@
-# CatHorizon 0.4.0 — instalada e validada localmente
+# CatHorizon 0.5.0
 
 <p align="center"><img src="assets/cathorizon-cat.png" width="220" alt="Gato CatHorizon com óculos pixelados" /></p>
 
@@ -6,11 +6,72 @@ Aplicativo de programação com IA para Windows x64, com CLI, Auto JB, Auto WARP
 sessões, agentes, CatHorizon Studio, scanner estático offline, extensões, imagem
 e transcrição local Whisper.
 
-**[Pré-release 0.4.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.4.0)**
-· **[Instalador estável publicado](https://github.com/Drakksz/CatHorizon/releases/latest/download/CatHorizon-Setup.exe)**
+**[Release 0.5.0 — publicação em preparação](https://github.com/Drakksz/CatHorizon/releases/tag/v0.5.0)**
+· **[Baseline 0.4.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.4.0)**
 · **[Todas as releases](https://github.com/Drakksz/CatHorizon/releases)**
 
-As fontes da candidata `0.4.0` estão congeladas e compiladas. O motor da revisão
+A `0.5.0` reúne o contador de tokens da sessão, analytics no Studio, pets
+reconhecíveis, **Perfis JB** dentro de **Auto JB** e **Acesso** ao lado do enhancer.
+Preserva sessões, configurações e as escolhas salvas. O produto foi aprovado
+pela coordenação para entrega estável/latest após os testes finais.
+
+Abra **Uso da sessão** no composer para ver tokens de entrada, saída, raciocínio,
+cache, custo, modelo e contexto. **Studio > Uso & Handoff** mostra atividade,
+tokens de hoje, heatmap e totais por modelo. Sessões recém-criadas com horários
+iguais não solicitam um intervalo de estatísticas inválido. O contador atualiza
+sem abrir o painel nem tirar o foco do rascunho; contexto sem contador do provedor
+continua sendo estimativa local.
+
+Use **Pets** ou **Studio > Aparência** para escolher gato, cachorro, dupla ou OFF.
+Abra **Auto JB > Perfis JB** para a biblioteca e **Acesso** para conferir as
+permissões; mudanças de acesso exigem confirmação. A referência CodeNexus vem
+do vínculo no README OpenNexus, sem equivalência independente comprovada.
+ComboStore foi examinado sem importar corpos comunitários ou presumir sua licença.
+
+Instalação e reinstalação reais concluíram em **100%**, com **39 arquivos**
+conferidos por execução, **21 arquivos protegidos** e DB/WAL intactos antes de
+abrir o aplicativo. A WebView2 instalada passou **11/11**: dupla gato/cachorro
+desenhada, Auto JB em três ciclos, Acesso, foco do contador e identidade dos assets,
+preservando configurações e sessões. As capturas do perfil pessoal são privadas.
+
+No motor final, o runtime local de sessão passou **15/15** e a UI fonte **56/56**
+(`27+25+4`); os testes de fonte passaram **76 testes/535 chamadas expect**.
+A inferência real de `ovhcloud/gpt-oss-20b` no motor instalado passou **6/6**,
+com 43 bytes de texto em 2,625 s, HTTPS/TLS por WarpProxy, texto igual ao da sessão,
+sem fallback ou ferramenta. É uma amostra; não garante latência ou disponibilidade.
+
+A rotação automática real passou **10/10**, com IP e bloco IPv6 `/64` diferentes,
+WARP `on`, conexão saudável e MASQUE. O gatilho foi um HTTP 429 de fixture local;
+a primeira falha foi preservada e a resposta seguinte veio de novo prompt
+explícito. Isso não prova renovação de quota externa nem inferência remota nesse
+ensaio. Infinite continua restrito aos nove provedores originais elegíveis.
+Recusas DeepSeek 429 anteriores permanecem registradas como falhas.
+
+O motor final é `20261210-131131-9ef338`, Bun `1.4.4`, 309.289.472 bytes,
+SHA-256 `aeea40249db788a1e9d2cfda689d0e12874a53eaa61bc2233d7e20b044f02fee`.
+O manifesto pós-build vincula 1.819 fontes e 2.971 assets. Identidades, provas e
+falhas preservadas estão na [validação](analysis/version-0.5.0-validation.md),
+com [equipe](analysis/release-0.5.0-team.json) e
+[notas da versão](analysis/release-0.5.0-release-notes.md).
+
+A publicação de `v0.5.0` está preparada e autorizada; Source ZIP, integridade final,
+snapshot, commit/push, tag, upload e conferência remota ficam com o main após este
+freeze. O link acima é o destino previsto, sem comprovar upload. O estado da
+publicação será registrado externamente em
+`dist/release-0.5.0/publication-verification.json`; a entrega Desktop prevista é
+`%USERPROFILE%\Desktop\CatHorizon-0.5.0`. Whisper e antivírus não foram testados
+nesta rodada; não há garantia de paridade integral, quota ilimitada ou eficácia universal.
+
+## Baseline 0.4.0 — pré-release publicada
+
+A publicação `v0.4.0` foi conferida em 2026-12-09, no commit
+`650bb59d73d71e3ec97f5940689270ef3ac594d8`, com 21 assets comparados por tamanho
+e SHA-256; `release.json` e `SHA256SUMS` também foram baixados e comparados
+byte a byte. A evidência está em
+`dist/release-0.4.0/publication-verification.json`. Naquela conferência anterior
+à promoção planejada da `0.5.0`, o latest estável era `v0.2.0`.
+
+As fontes da `0.4.0` foram congeladas e compiladas. O motor da revisão
 `20261209-074252-8af68c` está vinculado a 1.819 fontes e 2.967 assets em
 `analysis/release-0.4.0-engine-inputs.json`; o host `0.4.0+local` também passou
 no build e self-test. Identidades completas estão em `ENTREGA.md`.
@@ -57,9 +118,8 @@ de página. Gato e cachorro foram ativados juntos por pedido explícito,
 preservando escala, posição, brilho e bytes Auto JB. A primeira tentativa UI
 com timeout de navegação permanece histórica; a rodada aprovada voltou à Home
 antes de cada ciclo. A captura instalada é privada e não será republicada.
-A `0.4.0` usa o canal de pré-release de avaliação, separado de latest. O resultado
-remoto é registrado em `publication-verification.json` junto aos artefatos;
-os resultados locais não comprovam upload.
+A `0.4.0` usa o canal de pré-release de avaliação, separado de latest. Seu upload
+tem conferência independente no relatório de publicação citado acima.
 
 A `0.3.0` foi instalada e reinstalada em 100%, com 39 arquivos por execução,
 e passou no smoke básico de abertura 8/8. O relato posterior do usuário
@@ -67,15 +127,14 @@ identificou falhas não exercitadas nessas provas; seus resultados permanecem
 históricos e não aprovam a `0.4.0`. A release `0.3.0` não foi criada e seu
 reempacotamento/publicação pendentes foram interrompidos. O push anterior dos
 fontes é `c9802ec5104f61d366aa802e799d4b96ee208362`, sem aprovação implícita
-da árvore atual. Escopo e limites novos: `analysis/version-0.4.0-validation.md`;
+da árvore `0.4.0`. Escopo e limites históricos: `analysis/version-0.4.0-validation.md`;
 equipe: `analysis/release-0.4.0-team.json`.
 
-Resultados posteriores de pacote, instalação e publicação ficam nos relatórios
+Os resultados de pacote, instalação e publicação ficam nos relatórios
 independentes junto aos artefatos em `dist/release-0.4.0/`: `release.json`,
 `SHA256SUMS`, `integrity-verification.json`, `final-delivery.json` e
-`publication-verification.json`, conforme produzidos pelo main. Esses caminhos
-não declaram arquivos existentes nem resultados futuros. O main acrescenta
-os outcomes ali, sem reescrever as fontes compiladas ou este snapshot selado.
+`publication-verification.json`. Preserve os bytes e hashes históricos desses
+artefatos. Os resultados finais da `0.5.0` usam relatórios próprios.
 
 ## Histórico 0.3.0 e recursos herdados
 
@@ -220,9 +279,9 @@ a integração `0.3.0`.
 A release `v0.2.0` usa `dist/release-0.2.0`, com identificação e hashes em
 `release.json` e `SHA256SUMS`. O destino de entrega é
 `%USERPROFILE%\Desktop\CatHorizon-0.2.0`. Essa entrega é histórica; a cópia existente
-em `%USERPROFILE%\Desktop\CatHorizon020` também permanece preservada. A nova saída
-local é `dist/release-0.3.0`; a entrega em `%USERPROFILE%\Desktop\CatHorizon030`
-continua pendente.
+em `%USERPROFILE%\Desktop\CatHorizon020` também permanece preservada. A saída
+`dist/release-0.3.0` e o destino histórico
+`%USERPROFILE%\Desktop\CatHorizon030` não são a entrega da `0.5.0`.
 Os resultados históricos publicados
 das versões `0.1.2` e `0.1.3` permanecem em `analysis/version-0.1.2-validation.md`
 e `analysis/version-0.1.3-validation.md`, com suas versões e hashes originais.
@@ -382,11 +441,13 @@ permanecem referências; recuperar dependências não valida um novo build.
 
 No checkout público, obtenha esse payload da release `v0.1.2` e coloque-o em
 `dist/release-0.1.2`. Use uma pasta de extração livre. A partir da raiz, com
-Bun 1.4.4, Rust e MSVC disponíveis:
+Bun 1.4.4, Rust e MSVC disponíveis, conclua primeiro a sincronização de
+procedência descrita abaixo. Os comandos seguintes são uma referência; não
+foram executados pelo auxiliar de documentação nesta rodada:
 
 ```powershell
 bun install --cwd source --frozen-lockfile --ignore-scripts
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.4.0 -BunPath C:\caminho\bun.exe -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.4.0
+powershell -NoProfile -File tools\build_release.ps1 -Version 0.5.0 -BunPath C:\caminho\bun.exe -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.5.0
 ```
 
 O runtime Bun, as bibliotecas nativas e o modelo Whisper continuam dependências
@@ -404,28 +465,33 @@ identificados; não são instalados ou conectados pelo build.
 o fluxo e preserva resultados anteriores para diagnóstico. Gerar esses
 arquivos não declara paridade funcional com o V5; consulte os relatórios de
 validação e suas limitações.
-A tag planejada da nova entrega é `v0.4.0`; pacote e captura de entrega exigem
-aceite próprio. `CatHorizon-0.3.0.png` conserva seu escopo
-histórico. A versão deve coincidir entre CLI, API, interface,
-desktop, setup e manifestos antes da publicação.
+A tag prevista é `v0.5.0`; o setup/payload finais têm integridade e instalação
+comprovadas nos relatórios próprios. Source ZIP e conferência da distribuição
+completa ainda pertencem ao main. As capturas privadas da instalação não devem
+ser exportadas. A versão deve coincidir entre os componentes e manifestos.
 
 Para uma nova integração, o coordenador deve encerrar as edições concorrentes
-antes do selo pré-build `tools/sync_040_provenance.py`, com revisão nova explícita
-e `--apply --frozen`. Na candidata atual, o main já aplicou o selo candidato 2
-e confirmou `check-only` sem writes. O motor foi compilado e seu resultado está
-em `analysis/release-0.4.0-engine-inputs.json`. Manifesto e motor `0.3.0`
-permanecem históricos. Depois da compilação,
-a atualização de metadados de entrega pertence à coordenação, usa
+antes do selo pré-build `tools/sync_050_provenance.py`, com revisão nova explícita
+e `--apply --frozen`. O main mantém a migração `0.4.0` para `0.5.0`, seus guards
+de versão, preservação de histórico e testes sintéticos. A ferramenta não deve
+reclassificar inputs anteriores como fontes independentes nem atribuir licença
+MIT a material recuperado. O selo final `050-stable-candidate-5` foi aplicado e o
+`check-only` retornou `[]`, sem writes, conforme o main. O manifesto pós-build
+`analysis/release-0.5.0-engine-inputs.json` já existe; o manifesto `0.4.0` mantém
+seu hash histórico. Setup/payload finais estão validados; a finalização do Source ZIP
+e da distribuição fica com o main. A atualização de
+metadados de entrega pertence à coordenação, usa
 `--delivery-only --compiled-inputs` e recusa mudanças nos inputs capturados.
-`--include-evidence` seleciona cada relatório público raiz `release-0.4.0-*`
+`--include-evidence` seleciona cada relatório público raiz `release-0.5.0-*`
 já estável; o relatório da equipe e o manifesto pós-build não entram nesse selo.
 O sincronizador
 registra 1.517 origens de módulos e 22 de textos, conserva a referência `5.0.0`
 como histórico e usa `upstreamVersion=5.0.1` no estado atual. Ele não modifica
 os fontes recuperados nem o lockfile. O contrato de tipos do plugin e o lock
 devem estar reconciliados em `@ai-sdk/provider@3.0.19` antes do selo. Não execute
-os sincronizadores históricos `sync_020_provenance.py` ou
-`sync_030_provenance.py` para selar a nova entrega `0.4.0`.
+diretamente os sincronizadores históricos `sync_020_provenance.py`,
+`sync_030_provenance.py` ou `sync_040_provenance.py` para selar a versão
+`0.5.0`. Reutilizá-los como bases importadas não altera seus contratos históricos.
 
 CLI e desktop usam o mesmo perfil em `%LOCALAPPDATA%\CatHorizon`. O comando
 `cathorizon` aponta ao launcher em `bin`, separado do executável gráfico.

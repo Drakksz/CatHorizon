@@ -1,4 +1,156 @@
-# CatHorizon 0.4.0 — instalada e validada localmente
+# CatHorizon 0.5.0 — produto validado, publicação em preparação
+
+A `0.5.0` é uma evolução minor compatível posterior à pré-release `0.4.0`.
+O produto final foi aprovado pela coordenação após instalação/reinstalação,
+WebView2, runtime de sessão, inferência remota e rotação real. A promoção para
+stable/latest está autorizada. A publicação ainda será finalizada e conferida
+pelo main após este freeze documental.
+
+Escopo de produto: pets reconhecíveis, **Perfis JB** dentro de **Auto JB**,
+**Acesso** ao lado do enhancer, melhorias de uso de tokens, exame de ComboStore,
+Infinite e rotação automática de IP. Kore/OpenNexus/CodeNexus é referência
+assumida para adaptação, sem equivalência independente verificada. Os cinco
+auxiliares foram retomados nas mesmas sessões: auxiliar 1, harness Infinite;
+auxiliar 2, revalidação frontend; auxiliar 3, rede; auxiliar 4, QA instalada;
+auxiliar 5, documentação. IDs em `analysis/release-0.5.0-team.json`.
+
+Em trabalho histórico anterior, foram atualizados `source/VERSION`, a versão
+produto dos crates nativos e o fallback de
+`source/packages/cli/script/v5-web-assets.ts`, preservando o enforce de
+`OPENCODE_VERSION`. Nesta retomada, o auxiliar 5 não editou esses arquivos nem
+alterou dependências Cargo.
+Os documentos e os relatórios novos usam a versão atual; relatórios antigos
+e artefatos `0.4.0` continuam com seus bytes e hashes originais.
+
+## Identidade final e instalação
+
+Motor V5 `20261210-131131-9ef338`, Bun `1.4.4`, selo
+`050-stable-candidate-5`, com `check-only []` aprovado conforme o main.
+`analysis/release-0.5.0-engine-build.json` vincula 1.819 fontes e 2.971 assets
+ao motor e ao manifesto pós-build.
+
+| Identidade | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Motor `cathorizon.exe` | 309.289.472 | `aeea40249db788a1e9d2cfda689d0e12874a53eaa61bc2233d7e20b044f02fee` |
+| Host `CatHorizon.exe` | 2.108.416 | `d4921abef50449a737fa3f38839e6b15e9114e13ec6112ad4b64c5e395173f3f` |
+| `analysis/release-0.5.0-engine-inputs.json` | 888.330 | `da4becccd1f3674e3c4e54c47294c750d4f9cd6829d82ea32885af95271e726b` |
+| `CatHorizon-Payload.zip` | 350.339.717 | `fbf6eb7b9f1ffaf48728e05a197e8c09bd1443fd58c577843083d9ed90c47c3f` |
+| `CatHorizon-Setup.exe` | 352.138.752 | `6a60776ab268d44563c8c9a7f3ea67b921d5a46dcbf7456a5ec854d3ac2b5444` |
+
+`analysis/release-0.5.0-package-preinstall.json` confirma 39 arquivos de payload,
+inventário/motor e os bytes exatos embutidos no setup. A integridade da
+distribuição completa, incluindo o arquivo de fontes, é uma etapa separada.
+O hash do Source ZIP final não é incluído nos documentos que o compõem.
+
+`analysis/release-0.5.0-installation-final.json` comprova instalação e
+reinstalação reais WebView2 em 100%, 39 arquivos em cada execução, registro,
+PATH, atalhos e launchers conferidos. Foram preservados 21 arquivos protegidos
+e DB/WAL antes da abertura. A comparação do banco não se estende às gravações
+normais de metadados depois que o aplicativo abre.
+
+`analysis/release-0.5.0-installed-ui-final.json` passou 11/11 no host/motor
+exatos: dupla gato/cachorro desenhada, Auto JB em três ciclos e biblioteca
+interna, confirmação de Acesso, contador e foco, assets e preferências. Sessões
+e configurações foram preservadas. Capturas do perfil instalado são privadas e
+não serão exportadas. O warmup local Whisper não valida transcrição.
+
+Procedência: após adicionar inputs QA, a migração passou novamente 12/12,
+zero falhas/erros, sobre o sync SHA-256
+`9b5f929bbc552b8acf408d336f92efb83ac40cd76b32c6936c8a603729ebd6b5`.
+É teste de árvores/arquivos sintéticos, sem produto, modelo, build ou instalação.
+O relatório público `analysis/release-0.5.0-provenance-delivery-tests.json`
+continua identificando a rodada anterior; a evidência nova está discriminada
+no relatório de validação.
+
+## Resultados finais e limites
+
+Fontes: 76 testes/535 chamadas `expect` em
+`analysis/release-0.5.0-source-preinstall-tests.json`, com fixtures/mocks e
+isolamento. UI fonte: 56/56 (`27+25+4`) em
+`analysis/release-0.5.0-usage-empty-range.json`, incluindo sessões novas com
+horários iguais e preservação dos dados sem intervalo inválido.
+
+Runtime final: 15/15 em `analysis/release-0.5.0-session-runtime-final.json`.
+Com SSE local, duas sessões mantiveram totais próprios e analytics somou 4.950
+tokens em API/UI após 2,020 s, TTL 15 s, sem force. Não é inferência remota.
+
+Inferência remota final: `analysis/release-0.5.0-inference-final.json`, 6/6,
+modelo explicitamente escolhido `ovhcloud/gpt-oss-20b`, motor final instalado,
+43 bytes em 2,625 s, HTTPS/TLS por WarpProxy, texto igual ao da sessão, sem
+fallback ou ferramenta. É uma amostra sem promessa de latência/disponibilidade.
+
+Rotação real automática: `analysis/release-0.5.0-rotation-final.json`, 10/10,
+IP e `/64` diferentes no mesmo endpoint/família, WARP `on`, saudável e MASQUE.
+O 429 é simulado localmente; a primeira falha foi preservada e o novo prompt
+foi explícito. Não demonstra renovação de quota externa ou replay automático.
+Infinite mantém os nove IDs e os demais limites, sem quota universal ilimitada.
+
+`analysis/release-0.5.0-reference-preservation.json`: 18/19 originais iguais,
+exit 1. A divergência externa tem SHA-256
+`fd5505404a3cd86318c6baecb0c94d008c8bcd24b2f5358e93cfae830bb5c7d7`,
+igual ao já registrado para `GambiarraInfinite.exe` na `0.2.0`. O verificador
+global de originais não passou.
+
+O motor `a257…`, manifesto `9884…`, inferência anterior e runtime candidate6
+14/15 continuam históricos, em arquivos identificados. A embalagem candidate1
+falhou no Source ZIP após mudança das notes; seu setup `cd57…` não é o setup
+final. Tentativas runtime/UI e duas recusas DeepSeek 429 no motor final permanecem
+falhas, conforme `analysis/release-0.5.0-final-initial-attempts.json` e
+`analysis/release-0.5.0-inference-final-attempt-1.json`. Nenhuma prova antiga
+foi reetiquetada. A discrepância `00:00` da rede candidate2 continua explicada
+na validação; o JSON original, preimages e baseline foram preservados.
+
+A revisão visual compilada final não encontrou blocker nos seis quadros revistos;
+persistem achados menores de sufixo truncado e controles numa faixa horizontal
+rolável. A WebView2 instalada tem prova própria. Não há garantia de paridade
+integral, eficácia universal de JB ou disponibilidade de todos os provedores.
+Whisper e antivírus não foram testados nesta rodada.
+
+## Publicação e entrega previstas
+
+Produto aprovado e promoção stable/latest autorizada. Main finaliza Source ZIP,
+integridade completa, snapshot, commit/push, tag, upload e conferência remota
+depois deste freeze. Não há upload confirmado nestes documentos. O estado de
+publicação será registrado externamente em
+`dist/release-0.5.0/publication-verification.json`.
+
+Destino GitHub previsto: `https://github.com/Drakksz/CatHorizon/releases/tag/v0.5.0`.
+Destino Desktop previsto: `%USERPROFILE%\Desktop\CatHorizon-0.5.0`. `v0.2.0` era
+latest na conferência anterior à promoção planejada; não é uma afirmação do
+estado remoto depois desta entrega. Equipe e evidências:
+`analysis/release-0.5.0-team.json` e `analysis/version-0.5.0-validation.md`.
+
+## Estado do uso de tokens
+
+A direção de produto adapta visual/funcionalmente a referência assumida
+CodeNexus, vinculada pelo README de OpenNexus. Não há software independente
+localizado para provar equivalência.
+
+O contador inline de **Uso da sessão** lê a sessão atual, contexto e catálogo do
+modelo. Exibe entrada, saída, raciocínio, cache, total, custo, mensagens, janela
+e contexto estimado. O painel **Uso & Atividade** do Studio consulta analytics
+local e exibe total, hoje, sessões, mensagens, TPS, cache hit, TTFT, streak,
+heatmap de 84 dias e tokens por modelo. Atualizar relê dados; snapshot copia os
+valores; compactação é uma solicitação explícita à API.
+
+Contexto sem contador do provedor permanece estimativa local. A UI fonte passou
+56/56, runtime local 15/15 e WebView2 instalada 11/11, cada qual com seu escopo.
+
+## Baseline 0.4.0 — publicação conferida
+
+`dist/release-0.4.0/publication-verification.json` registra a pré-release
+`v0.4.0`, commit `650bb59d73d71e3ec97f5940689270ef3ac594d8`, com 21 assets
+conferidos por tamanho e SHA-256 em 2026-12-09. `release.json` e `SHA256SUMS`
+também foram baixados e comparados byte a byte. Latest estável permaneceu
+`v0.2.0`. Esse resultado comprova a publicação anterior, sem aprovar `0.5.0`.
+
+| Artefato publicado 0.4.0 | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `CatHorizon-Payload.zip` | 350.300.701 | `12870a1db925ad5a2588866084fb916a404a6f7ad43d4af71372d114ff08f12e` |
+| `CatHorizon-Setup.exe` | 352.099.840 | `ef983db4ba428f4edeb37ff15c17ef16f0d637943ccb764cc59495cc20900e42` |
+| `CatHorizon-Source.zip` | 83.182.323 | `0a35272fd565212e09b18318e92cb7fc1149f417f60f3e18def245b2e6bf7c1c` |
+
+### Histórico de implementação e validação 0.4.0
 
 A versão minor compatível `0.4.0` foi escolhida para corrigir Auto JB abrindo
 e fechando, crash de Configurações com `useMenuGroupContext` e pets ausentes,
@@ -8,7 +160,7 @@ fontes ou opções não substitui provas no motor novo. As fontes da candidata
 estão congeladas; o main aplicou o selo candidato 2 e confirmou `check-only`
 sem writes. Motor e host foram compilados; instalação/reinstalação e validações
 locais posteriores passaram nos escopos registrados abaixo. A distribuição
-permanece pré-release de avaliação, sem publicação `0.4.0` ou promoção a latest.
+foi publicada como pré-release de avaliação, sem promoção a latest.
 Não há declaração de paridade integral ou eficácia universal.
 
 O motor da revisão `20261209-074252-8af68c` está vinculado a 1.819 fontes e
@@ -94,21 +246,20 @@ com timeout de navegação não foi reclassificada; a rodada 2 voltou à Home a
 cada ciclo. A captura instalada permanece local e privada, fora da publicação.
 Essa prova de UI não executou modelo remoto nem controle global do desktop.
 
-Escopo, evidências e pendências: `analysis/version-0.4.0-validation.md`,
-mantido pelo main e sem edição deste auxiliar nesta rodada.
-Os cinco auxiliares originais são acompanhados em
-`analysis/release-0.4.0-team.json`, sem atribuir resultados ainda não recebidos.
+Escopo e evidências históricos: `analysis/version-0.4.0-validation.md` e
+`analysis/release-0.4.0-team.json`. A publicação posterior da pré-release está
+conferida em `dist/release-0.4.0/publication-verification.json`; esse resultado
+independente não altera os limites das provas de produto.
 
-O estado final deve ser registrado separadamente pelo main junto aos artefatos
+O estado final foi registrado separadamente pelo main junto aos artefatos
 em `dist/release-0.4.0/`: `release.json` e `SHA256SUMS` identificam o pacote;
 `integrity-verification.json` registra a integridade; `final-delivery.json`
 reúne entrega e provas posteriores, inclusive instalação; e
 `publication-verification.json` confere o remoto. O resumo público disponível é
 `analysis/release-0.4.0-runtime-summary.json`; `VALIDACAO.md` e os relatórios
-externos junto aos artefatos serão finalizados pelo main. Os caminhos de
-resultado não declaram uploads concluídos. Após este freeze, não reescreva
-fontes compiladas, inventários ou estes documentos para anexar o resultado
-da própria entrega; registre apenas os outcomes externos independentes.
+externos junto aos artefatos mantêm seus escopos. A publicação tem conferência
+própria citada acima. Preserve esses arquivos, fontes compiladas e inventários
+históricos; resultados finais da `0.5.0` usam novos relatórios.
 
 A `0.3.0` conserva instalação/reinstalação reais 100%/39 arquivos por execução
 e smoke básico de abertura 8/8. Bugs posteriores do usuário limitam a cobertura

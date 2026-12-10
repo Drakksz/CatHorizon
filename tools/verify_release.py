@@ -292,6 +292,9 @@ def verify_source_inputs(archive: zipfile.ZipFile, index: dict) -> int:
         if tuple(map(int, version.split("."))) >= (0, 4, 0) and not {
                 "tools/sync_040_provenance.py", "tools/test_040_provenance.py"} <= delivery_paths:
             raise ValueError("Sincronizador e contratos 0.4.0 ausentes dos inputs de entrega.")
+        if tuple(map(int, version.split("."))) >= (0, 5, 0) and not {
+                "tools/sync_050_provenance.py", "tools/test_050_provenance.py"} <= delivery_paths:
+            raise ValueError("Sincronizador e contratos 0.5.0 ausentes dos inputs de entrega.")
         declared_reports = {name for name in delivery_paths if name.startswith("analysis/") and name.count("/") > 1}
         archived_reports = {name.casefold() for name in index if name.startswith("analysis/") and name.count("/") > 1}
         if declared_reports != archived_reports:
@@ -475,7 +478,7 @@ def main() -> int:
     parser.add_argument("--source-build-inputs", type=Path)
     parser.add_argument("--engine", type=Path)
     parser.add_argument("--source-root", type=Path)
-    parser.add_argument("--expected-version", default="0.4.0")
+    parser.add_argument("--expected-version", default=(Path(__file__).resolve().parents[1] / "source/VERSION").read_text(encoding="utf-8-sig").strip())
     args = parser.parse_args()
     try:
         if args.source_build_inputs:

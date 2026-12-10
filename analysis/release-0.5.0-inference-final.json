@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "version": "0.5.0",
+  "status": "passed",
+  "started_at_utc": "2026-12-10T16:23:30.336650+00:00",
+  "mode": "inference",
+  "engine_sha256": "aeea40249db788a1e9d2cfda689d0e12874a53eaa61bc2233d7e20b044f02fee",
+  "engine_path": "${USER_HOME}\\AppData\\Local\\Programs\\CatHorizon\\engine\\opencode-cli.exe",
+  "model": "ovhcloud/gpt-oss-20b",
+  "provider": "ovhcloud",
+  "model_id": "gpt-oss-20b",
+  "isolated_profile": true,
+  "operator_jsonc_read": false,
+  "private_credentials_read": false,
+  "remote_model_requested": true,
+  "remote_model_response_verified": true,
+  "fallback_model_allowed": false,
+  "checks": [
+    {
+      "name": "authenticated_readiness_own_pid_version",
+      "passed": true
+    },
+    {
+      "name": "anonymous_api_rejected",
+      "passed": true
+    },
+    {
+      "name": "pinned_keyless_model_catalog",
+      "passed": true,
+      "catalog_count": 22
+    },
+    {
+      "name": "session_prompt_admitted",
+      "passed": true
+    },
+    {
+      "name": "non_empty_assistant_response",
+      "passed": true
+    },
+    {
+      "name": "exact_requested_model_identity_no_fallback",
+      "passed": true
+    }
+  ],
+  "tool_sha256": "8925494720508de0d60e29a625460bc61c0e50727933fe2e37f5507663b169f6",
+  "source_hashes": {
+    "files": {
+      "source/packages/core/src/cathorizon-infinite.ts": {
+        "bytes": 480,
+        "sha256": "3496750ca064d4d206ebf06916dc8c2e6b56be2fefa705b6cbcf7f0954fa250f"
+      },
+      "source/packages/core/src/larpcode-egress.ts": {
+        "bytes": 9088,
+        "sha256": "51f8b70bdcf666aab909e9df39b366e6fb4041dea245dabdb4dff5792d81a456"
+      },
+      "source/packages/core/src/plugin/larpcode-auto-rotate.ts": {
+        "bytes": 4127,
+        "sha256": "851223b793663a97f4c936b8473e7f0f6f51c39843d481cfa8d319c1f38247cd"
+      },
+      "source/packages/core/src/plugin/provider/larpcode-keyless.ts": {
+        "bytes": 57635,
+        "sha256": "19e75711642b85f55cb247e3a0c4f9a13dba37193b50abdd09c5199f5b4257ba"
+      },
+      "source/packages/core/src/plugin/provider.ts": {
+        "bytes": 3117,
+        "sha256": "8ac0b9f60f972111a4e886489064e6b3050ded0ebfd70d2b26692c118227f83a"
+      },
+      "source/packages/core/src/plugin/internal.ts": {
+        "bytes": 12215,
+        "sha256": "df075acb19632f6ced0d33b83e03ca94da9dad1d6264ae353b7880685d55374e"
+      },
+      "source/packages/util/src/larpcode-account-renewal.ts": {
+        "bytes": 7369,
+        "sha256": "f5b905305ac6601c58c2292c7014409d999f5b6291329d681cb61d920d32f8c4"
+      },
+      "source/packages/util/src/larpcode-egress.ts": {
+        "bytes": 21046,
+        "sha256": "30125d5b0457df8e5ca35bfb40b4f87a52b805f19ba3ffb454d0ac3b322a622f"
+      },
+      "source/packages/util/src/larpcode-impersonate-fetch.ts": {
+        "bytes": 154664,
+        "sha256": "d5ecd198c34a3fe8a8153059690eaf9969ad9a3cf8771b5fd106c45ad2852a6c"
+      },
+      "source/packages/util/src/larpcode-settings.ts": {
+        "bytes": 21052,
+        "sha256": "213c5147c35e25ccb8a4e555804d1037e8f576bf47ac7d9127e3221e5a320ee8"
+      },
+      "source/packages/util/src/larpcode-warp.ts": {
+        "bytes": 22291,
+        "sha256": "564c3ab519bb2a3e506d056d2c2d3e05b1da77538fa4445b0038880bf5a931e7"
+      },
+      "source/packages/protocol/src/groups/generate.ts": {
+        "bytes": 3282,
+        "sha256": "7c23e7f9cf59a41289ff21777ae25f2a8714e597aa93ccb231c0112deef927ac"
+      },
+      "source/packages/protocol/src/groups/session.ts": {
+        "bytes": 35897,
+        "sha256": "8b00db53bc73ddda30db52d9048f4139cd7654fcf11d40be4c917ca626d4caaa"
+      },
+      "source/packages/schema/src/model.ts": {
+        "bytes": 6146,
+        "sha256": "a54eecf8b3fadf7c01e2096a5e723eaa51e8aa8fdb9e631b271e56b364bd95da"
+      }
+    },
+    "missing": []
+  },
+  "limits": [
+    "Configured OVH provider with rescue hooks disabled; this does not certify default rescue behavior.",
+    "Rotation uses a local FreeUsageLimit fixture; no upstream quota is deliberately exhausted.",
+    "Stable/latest, installation and publication are not approved by this report."
+  ],
+  "preflight": {
+    "requested": true,
+    "warp_proxy": "127.0.0.1:40000",
+    "warp_proxy_open": true,
+    "warp_status_connected": true,
+    "network_healthy": true,
+    "masque_observed": true,
+    "warp_proxy_mode_verified": true,
+    "warp_status_exit_code": 0,
+    "warp_settings_exit_code": 0
+  },
+  "before_trace": {
+    "http_status": 200,
+    "warp": "on",
+    "colo_present": true,
+    "ip_sha256": "1d177735d6a2704baf496b243b3e0cc8cc9b6bcb41565cf16a9c375f4fe2048c",
+    "block_sha256": "400e32447f05d2249d17e214e3fc32b42f56a38baee745b810b6e37b4ca1d957",
+    "ip_retained": false,
+    "verified_warp_exit": true,
+    "via_proxy_origin": "127.0.0.1:40000",
+    "endpoint": "https://www.cloudflare.com/cdn-cgi/trace",
+    "address_family": 6
+  },
+  "engine_version": "0.5.0",
+  "transport_observations": {
+    "requests": [
+      {
+        "path": "/v1/chat/completions",
+        "provider_host": "oai.endpoints.kepler.ai.cloud.ovh.net",
+        "model": "gpt-oss-20b",
+        "primary_prompt": true,
+        "request_bytes": 4702,
+        "request_sha256": "17a7a2bac7d191f7d10e106922caade10690b5311fa30c377486c4a48cf7b3dc",
+        "primary_attempt": 1,
+        "private_request_body_retained": false,
+        "request_index": 1
+      }
+    ],
+    "responses": [
+      {
+        "primary_prompt": true,
+        "request_model": "gpt-oss-20b",
+        "status": 200,
+        "provider_host": "oai.endpoints.kepler.ai.cloud.ovh.net",
+        "tls_verified": true,
+        "via_warp_proxy": true,
+        "http_error_class": null,
+        "retry_after": {
+          "present": false,
+          "format": "absent",
+          "delay_seconds": null,
+          "at_utc": null
+        },
+        "stream_forwarded_incrementally": true,
+        "model_frames": [
+          "gpt-oss-20b"
+        ],
+        "frame_count": 206,
+        "model_frames_exact": true,
+        "response_bytes": 46297,
+        "response_sha256": "9b1ccb36ee335b17c953890f86bb2cddb6a323c8186961b3b2da2183fd18c999",
+        "text_bytes": 43,
+        "text_sha256": "7905dc7584daaaf7976eb627629e2d0ba7d5d545091bdf5e775c51092d2f4387",
+        "text_present": true,
+        "terminal_verified": true,
+        "private_response_body_retained": false,
+        "response_index": 1
+      }
+    ],
+    "rejected": [],
+    "proxy": "http://127.0.0.1:40000",
+    "credentials_forwarded": false
+  },
+  "session_id_retained": false,
+  "assistant_message_count": 1,
+  "response_bytes": 43,
+  "response_sha256": "7905dc7584daaaf7976eb627629e2d0ba7d5d545091bdf5e775c51092d2f4387",
+  "response_body_retained": false,
+  "assistant_model_identity": {
+    "provider": {
+      "id": "ovhcloud"
+    },
+    "id": "gpt-oss-20b",
+    "exact": true
+  },
+  "provider_response_identity": {
+    "provider": {
+      "id": "ovhcloud"
+    },
+    "id": "gpt-oss-20b",
+    "host": "oai.endpoints.kepler.ai.cloud.ovh.net",
+    "transport": "HTTPS via WarpProxy",
+    "tls_verified": true,
+    "text_matches_session": true,
+    "fallback_observed": false,
+    "source": "pinned request host/model + all upstream SSE models + identical text hash"
+  },
+  "turn_elapsed_seconds": 2.625,
+  "postflight": {
+    "requested": true,
+    "warp_proxy": "127.0.0.1:40000",
+    "warp_proxy_open": true,
+    "warp_status_connected": true,
+    "network_healthy": true,
+    "masque_observed": true,
+    "warp_proxy_mode_verified": true,
+    "warp_status_exit_code": 0,
+    "warp_settings_exit_code": 0
+  },
+  "cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true,
+    "scope": "private Job assigned before engine creation",
+    "forced_owned_job": true
+  },
+  "finished_at_utc": "2026-12-10T16:23:35.518613+00:00",
+  "temporary_profile_removed": true,
+  "compiled_manifest": "analysis/release-0.5.0-engine-inputs.json",
+  "compiled_manifest_sha256": "da4becccd1f3674e3c4e54c47294c750d4f9cd6829d82ea32885af95271e726b",
+  "model_selection": "Explicit GPT-OSS 20B test on the installed final engine; earlier DeepSeek 429 refusals remain separate historical failed attempts.",
+  "source_hashes_scope": "Source audit checked against the final compiled input manifest by the coordinator; no source edits were required for this inference."
+}

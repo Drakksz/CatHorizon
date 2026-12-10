@@ -1,0 +1,27 @@
+{
+  "version": "0.5.0",
+  "scope": "Read-only comparison with the original-files manifest; no reference files changed",
+  "command": "py -3.13 -B tools/verify_originals.py verify",
+  "exit_code": 1,
+  "status": "divergent_historical_reference",
+  "checked_files": 19,
+  "total_bytes": 738666718,
+  "unchanged_files": 18,
+  "missing": [],
+  "added": [],
+  "changed": [
+    {
+      "path": "GambiarraInfinite/GambiarraInfinite.exe",
+      "expected_bytes": 155397534,
+      "expected_sha256": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6",
+      "actual_bytes": 187947462,
+      "actual_sha256": "fd5505404a3cd86318c6baecb0c94d008c8bcd24b2f5358e93cfae830bb5c7d7",
+      "same_actual_hash_already_recorded_in": "analysis/release-0.2.0-build.json"
+    }
+  ],
+  "limits": [
+    "The manifest comparison did not pass; the pre-existing external reference divergence remains visible.",
+    "The observed external executable hash matches the previously recorded 0.2.0 baseline divergence.",
+    "Hash comparison does not execute or establish semantic equivalence of binaries."
+  ]
+}

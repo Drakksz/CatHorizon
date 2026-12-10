@@ -1,0 +1,54 @@
+{
+  "version": "0.5.0",
+  "recorded_at_utc": "2026-12-10T16:16:40.643950+00:00",
+  "scope": "Visual review of generated local-fixture session screenshots from the final compiled engine, not the personal installed profile",
+  "engine_sha256": "aeea40249db788a1e9d2cfda689d0e12874a53eaa61bc2233d7e20b044f02fee",
+  "compiled_manifest_sha256": "da4becccd1f3674e3c4e54c47294c750d4f9cd6829d82ea32885af95271e726b",
+  "reviewer_session": "ses_da3104d70ffeXxE43fY7EZykax",
+  "captures": [
+    {
+      "name": "session-first-inline.png",
+      "sha256": "3031e28ef48eb4b510929b8072ed5090e4835ce21f0eea3ce18ed115d5d18cf3",
+      "bytes": 101289
+    },
+    {
+      "name": "session-first-panel.png",
+      "sha256": "22624b9e8ab2d96376ea690deda684543559111389ddc29bb2266bf25b122cc1",
+      "bytes": 124092
+    },
+    {
+      "name": "session-second-inline.png",
+      "sha256": "965d9c3de246f3adb6f91c4a9cacb4090699dfac2472cfefd18c47c2d35ab335",
+      "bytes": 105597
+    },
+    {
+      "name": "session-second-panel.png",
+      "sha256": "d9d79680bfad23cb5b82cd730922fd482e16ea50dfad8b0930340d3181776f55",
+      "bytes": 126193
+    },
+    {
+      "name": "canonical-session-return.png",
+      "sha256": "47e077f6584742184a6fa8b177dd3dfbca0a8758bf0b13aad35403eee756de84",
+      "bytes": 110960
+    },
+    {
+      "name": "profile-analytics-real-4950.png",
+      "sha256": "e9a3f1dee1cba8c27bcb70f00b69c62e80784c1e9dcd921974ec08bdec3f6ee5",
+      "bytes": 135579
+    }
+  ],
+  "blockers": [],
+  "observations": [
+    "Session totals 1.910 and 4.930 tokens, cost and cache are legible.",
+    "Composer shows 4,9 mil; profile analytics shows rounded 5 mil for recorded 4.950.",
+    "No visible application error in the reviewed captures."
+  ],
+  "minor_findings": [
+    "The includes-cache suffix is truncated in a metric card.",
+    "Access/usage controls extend outside the visible horizontal control strip in two captured layouts."
+  ],
+  "limits": [
+    "Does not approve the installed WebView2 or saved pet pair.",
+    "A hidden horizontal strip control can be reached through the existing scrollable control bar; no full desktop interaction was reviewed."
+  ]
+}

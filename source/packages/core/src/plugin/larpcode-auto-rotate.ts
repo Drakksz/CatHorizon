@@ -4,7 +4,9 @@ import { define } from "@opencode/plugin/effect/plugin"
 import type { SessionHooks } from "@opencode/plugin/effect/session"
 import * as LarpcodeSettings from "@opencode/util/larpcode-settings"
 import { Effect } from "effect"
-import { rotateEgress } from "../larpcode-egress.js"
+import { Model } from "../model.js"
+import { isInfiniteEgressModel, isInfiniteProviderID, isIpWideEgressError, recordEgressModel, waitForEgressRotation } from "@opencode/util/larpcode-egress"
+import { renewAllowance } from "@opencode/util/larpcode-account-renewal"
 
 // LarpCode auto-rotate on opencode.ai quota refusal.
 //
@@ -34,43 +36,11 @@ import { rotateEgress } from "../larpcode-egress.js"
 //   LARPCODE_AUTO_ROTATE=0 / LARPCODE_AUTO_ROTATE_MAX_PER_HOUR=<n>
 //     environment overrides. Hitting the hourly cap lets the 429 pass through.
 
-const rotationHistory: number[] = []
-let rotationInFlight: Promise<void> | undefined
-
-function allowRotation(maxPerHour: number): boolean {
-  const cutoff = Date.now() - 3600_000
-  while (rotationHistory.length && rotationHistory[0] < cutoff) rotationHistory.shift()
-  return rotationHistory.length < maxPerHour
-}
-
-function doRotation(): Promise<void> {
-  if (rotationInFlight) return rotationInFlight
-  rotationHistory.push(Date.now())
-  rotationInFlight = rotateEgress()
-    .then((outcome) => {
-      // rotateEgress writes every step to larpcode-diag.log. Surface the
-      // terminal state on stderr so a packaged build still leaves a trail in
-      // the sidecar log when the diag file cannot be written.
-      if (outcome.status === "failed" || outcome.status === "skipped") {
-        console.warn(`[larpcode-auto-rotate] ${outcome.mode} ${outcome.status}: ${JSON.stringify(outcome)}`)
-      }
-    })
-    .catch((error: unknown) => {
-      console.warn(`[larpcode-auto-rotate] rotation threw: ${String(error)}`)
-    })
-    .finally(() => {
-      rotationInFlight = undefined
-    })
-  return rotationInFlight
-}
-
-function isOpencodeURL(url: string): boolean {
-  try {
-    const h = new URL(url).hostname.toLowerCase()
-    return h === "opencode.ai" || h.endsWith(".opencode.ai")
-  } catch {
-    return false
-  }
+export function isAutoRotateEligible(
+  providerID: string,
+  model: { cost?: unknown },
+): boolean {
+  return isInfiniteEgressModel(providerID, model)
 }
 
 async function readBody(response: Response): Promise<string> {
@@ -82,27 +52,35 @@ async function readBody(response: Response): Promise<string> {
   }
 }
 
-const QUOTA_BODY = /FreeUsageLimit|BudgetLimit|GoUsageLimit|usage limit|limit reached/i
-
 export const Plugin = define({
   id: "larpcode.auto-rotate",
   effect: Effect.fn("LarpcodeAutoRotatePlugin")(function* (ctx) {
+    const models = yield* Model.Service
+    yield* ctx.session.hook("http.request", (event) => Effect.gen(function* () {
+      if (!isInfiniteProviderID(event.model.providerID)) return
+      const model = yield* models.get(event.model.providerID, event.model.id)
+      if (!model) return
+      recordEgressModel(model, model.modelID)
+      if (isAutoRotateEligible(event.model.providerID, model)) yield* Effect.promise(waitForEgressRotation)
+    }))
     const hook = (event: SessionHooks["http.response"]) =>
       Effect.gen(function* () {
-        if (!isOpencodeURL(event.request.url)) return
+        if (!isInfiniteProviderID(event.model.providerID) || event.request.signal.aborted) return
+        const model = yield* models.get(event.model.providerID, event.model.id)
+        if (!model || !isAutoRotateEligible(event.model.providerID, model)) return
         const status = event.response.status
         if (status !== 429 && status !== 403) return
 
         const body = yield* Effect.promise(() => readBody(event.response))
-        if (!QUOTA_BODY.test(body)) return
+        if (!isIpWideEgressError(status, body)) return
 
         const settings = LarpcodeSettings.resolved()
         if (!settings.autoRotate) return
-        if (!allowRotation(settings.autoRotateMaxPerHour)) return
+        recordEgressModel(model, model.modelID)
 
-        // Fire-and-forget. The current request's quota error still reaches
-        // the user; the NEXT request lands on the rotated identity.
-        void doRotation()
+        // Preserve the response; await the shared rotation before the next request.
+        // The util coordinator owns cooldown/hourly cap, including provider retries.
+        yield* Effect.promise(() => renewAllowance("ip-wide refusal", false, model))
       }).pipe(Effect.catch(() => Effect.void))
 
     yield* ctx.session.hook("http.response", hook)

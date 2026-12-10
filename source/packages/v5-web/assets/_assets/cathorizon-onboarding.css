@@ -1,0 +1,192 @@
+.ch-onboarding-root,
+.ch-onboarding-root * {
+  box-sizing: border-box;
+}
+
+.ch-onboarding-root[hidden],
+.ch-onboarding-root [hidden] {
+  display: none !important;
+}
+
+.ch-onboarding-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  color: #edf4ff;
+  font-family: var(--font-family-text, var(--font-family-sans, system-ui, sans-serif));
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.ch-onboarding-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.ch-onboarding-root[data-phase="welcome"] .ch-onboarding-backdrop {
+  background: rgba(5, 9, 16, 0.76);
+}
+
+.ch-onboarding-spotlight {
+  position: fixed;
+  z-index: 1;
+  border: 2px solid #a8d8ff;
+  border-radius: 12px;
+  box-shadow: 0 0 0 100vmax rgba(5, 9, 16, 0.76), 0 0 0 4px rgba(168, 216, 255, 0.18);
+  pointer-events: none;
+  transition: top 160ms ease, left 160ms ease, width 160ms ease, height 160ms ease;
+}
+
+.ch-onboarding-card {
+  position: fixed;
+  z-index: 2;
+  width: min(430px, calc(100vw - 32px));
+  padding: 22px;
+  border: 1px solid rgba(168, 216, 255, 0.42);
+  border-radius: 16px;
+  background: rgba(16, 23, 35, 0.98);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.48);
+}
+
+.ch-onboarding-welcome,
+.ch-onboarding-tour {
+  right: 24px;
+  bottom: 24px;
+}
+
+.ch-onboarding-tour.is-top {
+  top: 24px;
+  right: 24px;
+  bottom: auto;
+}
+
+.ch-onboarding-header,
+.ch-onboarding-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ch-onboarding-header {
+  align-items: flex-start;
+}
+
+.ch-onboarding-step {
+  margin: 0 0 3px;
+  color: #9fc4e8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ch-onboarding-title {
+  margin: 0;
+  color: #f5f9ff;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.ch-onboarding-copy {
+  margin: 15px 0;
+  color: #c5d2e3;
+}
+
+.ch-onboarding-notice {
+  margin: 0 0 14px;
+  padding: 9px 10px;
+  border-left: 3px solid #e2b56b;
+  background: rgba(226, 181, 107, 0.12);
+  color: #f0d39d;
+  font-size: 12px;
+}
+
+.ch-onboarding-progress {
+  height: 4px;
+  margin: 17px 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(159, 196, 232, 0.18);
+}
+
+.ch-onboarding-progress-value {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #a8d8ff;
+  transition: width 180ms ease;
+}
+
+.ch-onboarding-actions {
+  justify-content: flex-end;
+}
+
+.ch-onboarding-button,
+.ch-onboarding-close {
+  border: 1px solid rgba(168, 216, 255, 0.55);
+  border-radius: 9px;
+  background: #24415b;
+  color: #f5f9ff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ch-onboarding-button {
+  min-height: 36px;
+  padding: 8px 13px;
+}
+
+.ch-onboarding-button-muted,
+.ch-onboarding-close {
+  border-color: rgba(197, 210, 227, 0.26);
+  background: transparent;
+  color: #c5d2e3;
+}
+
+.ch-onboarding-close {
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.ch-onboarding-button:hover,
+.ch-onboarding-close:hover {
+  background: rgba(168, 216, 255, 0.16);
+}
+
+.ch-onboarding-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.ch-onboarding-button:focus-visible,
+.ch-onboarding-close:focus-visible {
+  outline: 2px solid #f1c879;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-onboarding-spotlight,
+  .ch-onboarding-progress-value {
+    transition: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .ch-onboarding-welcome,
+  .ch-onboarding-tour,
+  .ch-onboarding-tour.is-top {
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+  }
+}

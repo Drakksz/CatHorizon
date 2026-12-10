@@ -222,5 +222,5 @@ export async function install(id: string, signal?: AbortSignal) {
   // Browsing and re-installation must not silently replace a locally edited prompt.
   if (existing) return existing
   const item = await detail(id, signal)
-  return GambiarraJbStore.install({ ...item, body: item.body!, source: "marketplace" })
+  return GambiarraJbStore.install({ ...item, body: item.body!, rating: item.rating ?? undefined, source: "marketplace" })
 }

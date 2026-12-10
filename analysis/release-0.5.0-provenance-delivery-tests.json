@@ -1,0 +1,14 @@
+{
+  "version": "0.5.0",
+  "recorded_at_utc": "2026-12-10T09:58:18.852458+00:00",
+  "success": true,
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "scope": "Synthetic trees and archives only; no product, model, build or installation",
+  "subjects": {
+    "tools/sync_050_provenance.py": "2f1e3c3979a6686bd44370ead390e36b0620ad8da45e37aa65bfde16211cbe9c",
+    "tools/test_050_provenance.py": "bcb4edb82548ba3b29d7dfb4d739b25c71bbad5787ded778e0b1374052264e7d",
+    "tools/verify_release.py": "7ff82d68e8b65975db54754ba294708d882b71ab3bb32e5717e4cfc260e72faa"
+  }
+}

@@ -3,14 +3,18 @@ export * as LarpcodeEgress from "./larpcode-egress.js"
 import { appendFileSync, mkdirSync } from "node:fs"
 import { homedir } from "node:os"
 import { dirname, join } from "node:path"
+import { isIP } from "node:net"
 import type { Egress } from "@opencode/util/larpcode-settings"
 import { resolved } from "@opencode/util/larpcode-settings"
 import { installImpersonateFetchOverride, uninstallImpersonateFetchOverride } from "@opencode/util/larpcode-impersonate-fetch"
 import { registerSecondaryEgressRotator } from "@opencode/util/larpcode-account-renewal"
-import { ensureWarpConnected, rotateWarpEgress } from "@opencode/util/larpcode-warp"
+import { ensureWarpConnected } from "@opencode/util/larpcode-warp"
+import { rotateWarpOutcome, runEgressRotation, egressRotationStatus, registerTorEgressFetch, type EgressRotationOutcome } from "@opencode/util/larpcode-egress"
 import {
   applyExcludedTorExits,
   ensureTor,
+  isTorSocksOpen,
+  isTorControlOpen,
   probeExitIp,
   recordSpentTorExit,
   signalNewNym,
@@ -19,6 +23,7 @@ import {
   installGlobalFetchOverride,
   installTorRoutingDispatcher,
   recycleTorPool,
+  torFetch,
   uninstallGlobalFetchOverride,
 } from "./larpcode-socks-dispatcher.js"
 
@@ -34,12 +39,8 @@ import {
 // The outcome is structured so the HTTP routes can return it as JSON and the
 // UI can show the address transition (or the exact step that failed).
 
-export type EgressOutcome =
-  | { status: "rotated"; mode: Egress; ip_before: string | null; ip_after: string; steps: string[] }
-  | { status: "same_ip"; mode: Egress; ip_before: string; ip_after: string; steps: string[] }
-  | { status: "unverified"; mode: Egress; ip_before: string | null; ip_after: string | null; steps: string[] }
-  | { status: "skipped"; mode: Egress; reason: string }
-  | { status: "failed"; mode: Egress; step: string; error: string; ip_before?: string | null; steps: string[] }
+export type EgressOutcome = EgressRotationOutcome
+export { egressRotationStatus }
 
 function diagPath(): string {
   const data = process.env.XDG_DATA_HOME || join(homedir(), ".local", "share")
@@ -89,6 +90,10 @@ async function rotateTor(): Promise<EgressOutcome> {
     diag(`[egress:tor] ${line}`)
   }
 
+  if (/^(?:0|false)$/i.test(process.env.CATHORIZON_TOR_AUTO ?? process.env.CATHORIZON_TOR_AUTOSTART ?? "") &&
+      !(await isTorSocksOpen() && await isTorControlOpen())) {
+    return { status: "skipped", mode: "tor", reason: "Tor autostart disabled" }
+  }
   const ensured = await ensureTor()
   step(`ensureTor=${ensured.status}${ensured.status === "ready" ? "" : ` reason=${ensured.reason}`}`)
   if (ensured.status !== "ready") {
@@ -109,6 +114,7 @@ async function rotateTor(): Promise<EgressOutcome> {
 
   const ipBefore = await probeExitIp(15_000)
   step(`ip_before=${ipBefore ?? "unknown"}`)
+  if (!ipBefore || !isIP(ipBefore)) return { status: "unverified", mode: "tor", ip_before: null, ip_after: null, steps }
 
   if (ipBefore) {
     recordSpentTorExit(ipBefore)
@@ -127,19 +133,10 @@ async function rotateTor(): Promise<EgressOutcome> {
   await sleep(8_000)
   await recycleTorPool()
 
-  let ipAfter = await probeExitIp(15_000)
-  for (let attempt = 0; attempt < 2 && ipAfter && ipBefore && ipAfter === ipBefore; attempt++) {
-    recordSpentTorExit(ipAfter)
-    await applyExcludedTorExits()
-    const retry = await signalNewNym()
-    if (!retry.ok) break
-    await sleep(8_000)
-    await recycleTorPool()
-    ipAfter = await probeExitIp(15_000)
-  }
+  const ipAfter = await probeExitIp(15_000)
   step(`ip_after=${ipAfter ?? "unknown"}`)
 
-  if (!ipAfter) {
+  if (!ipAfter || !isIP(ipAfter) || !await isTorSocksOpen()) {
     return { status: "failed", mode: "tor", step: "probe-after", error: "could not read tor exit IP", ip_before: ipBefore, steps }
   }
   if (!ipBefore) {
@@ -153,14 +150,15 @@ async function rotateTor(): Promise<EgressOutcome> {
 
 // Rotate the configured egress and return the real address transition. Never
 // throws: a failed rotation is an outcome the caller can render.
-export async function rotateEgress(mode?: Egress): Promise<EgressOutcome> {
+export async function rotateEgress(mode?: Egress, automatic = false): Promise<EgressOutcome> {
   const selected = mode ?? resolved().egress
-  if (selected === "tor") return rotateTor()
+  if (selected === "tor") return runEgressRotation("tor", rotateTor, automatic)
+  if (selected !== resolved().egress) return { status: "skipped", mode: selected, reason: "selected route differs" }
 
   // A previous run may have selected Tor. Remove its fetch router before a
   // WARP rotation so the next request really leaves through WARP.
   await setTorRouting(false)
-  const outcome = await rotateWarpEgress({ log: diag })
+  const outcome = await rotateWarpOutcome(automatic)
   switch (outcome.status) {
     case "rotated":
       return { status: "rotated", mode: "warp", ip_before: outcome.ip_before, ip_after: outcome.ip_after, steps: outcome.steps }
@@ -193,6 +191,8 @@ export async function rotateEgress(mode?: Egress): Promise<EgressOutcome> {
 export async function ensureEgress(log = diag): Promise<{ mode: Egress; ok: boolean; detail: string }> {
   const mode = resolved().egress
   if (mode === "tor") {
+    if (/^(?:0|false)$/i.test(process.env.CATHORIZON_TOR_AUTO ?? process.env.CATHORIZON_TOR_AUTOSTART ?? "") &&
+        !(await isTorSocksOpen() && await isTorControlOpen())) return { mode, ok: false, detail: "Tor autostart disabled" }
     const ensured = await ensureTor()
     if (ensured.status !== "ready") {
       log(`[egress] tor ensure failed: ${ensured.reason}`)
@@ -217,31 +217,13 @@ export async function restartTorEgress(): Promise<{
   detail: string
   exitIp?: string | null
 }> {
-  const ensured = await ensureTor()
-  if (ensured.status !== "ready") {
-    return { ok: false, detail: `tor not ready: ${ensured.reason}` }
-  }
-  const routed = await setTorRouting(true)
-  if (!routed.ok) {
-    return { ok: false, detail: routed.reason ?? "tor routing failed" }
-  }
-  const nym = await signalNewNym()
-  await recycleTorPool()
-  const exitIp = await probeExitIp(12_000)
+  const outcome = await rotateEgress("tor")
   return {
-    ok: nym.ok && Boolean(exitIp),
-    detail: nym.ok
-      ? exitIp
-        ? `Tor circuit refreshed (${exitIp})`
-        : "Tor SIGNAL NEWNYM sent, but exit IP probe did not answer"
-      : `Tor SIGNAL NEWNYM failed: ${nym.response}`,
-    exitIp,
+    ok: outcome.status === "rotated",
+    detail: `Tor rotation: ${outcome.status}`,
+    exitIp: "ip_after" in outcome ? outcome.ip_after : null,
   }
 }
 
-registerSecondaryEgressRotator(async () => {
-  if (!resolved().autoRotate) return undefined
-  const outcome = await rotateTor()
-  if (outcome.status === "rotated" || outcome.status === "unverified") return outcome.ip_after ?? "tor"
-  return undefined
-})
+registerSecondaryEgressRotator(rotateTor)
+registerTorEgressFetch(torFetch)

@@ -1,0 +1,14 @@
+{
+  "version": "0.5.0",
+  "scope": "Previously completed native host build; exact executable rechecked for this delivery",
+  "command": "powershell -NoProfile -File tools/build_native_desktop.ps1 -Configuration Release",
+  "success": true,
+  "host": {
+    "version": "0.5.0+local",
+    "bytes": 2108416,
+    "sha256": "d4921abef50449a737fa3f38839e6b15e9114e13ec6112ad4b64c5e395173f3f"
+  },
+  "tests": {"bridge": 8, "rust_unit": 8, "rust_integration": 20},
+  "self_test": {"ok": true, "engine_started": false, "profile_modified": false},
+  "limits": ["Host build and self-test do not prove engine, GUI, network rotation or installation."]
+}

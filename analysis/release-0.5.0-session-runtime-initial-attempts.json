@@ -1,0 +1,56 @@
+{
+  "version": "0.5.0",
+  "status": "failed_harness_attempts_preserved",
+  "scope": "Initial compiled-engine test attempts; no token/session runtime success claimed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "engine_sha256": "a2574943d7e75905e7cf193cb3ab7b2dd16625039cb1fea737e542f07b8605a6",
+      "checks_passed": 1,
+      "first_error_line": "AssertionError: public_model_catalog_provider_id",
+      "remote_model_called": false,
+      "fixture_model_called": false,
+      "cleanup": {
+        "tree_termination_confirmed": true,
+        "exited": true
+      },
+      "temporary_profile_removed": true,
+      "private_report_sha256": "2fe55c98d3d64cb34dfb4ac4cbb90f8b7f0d7dad6ec253268c5fe9311938f2fe"
+    },
+    {
+      "attempt": 2,
+      "status": "failed",
+      "engine_sha256": "a2574943d7e75905e7cf193cb3ab7b2dd16625039cb1fea737e542f07b8605a6",
+      "checks_passed": 2,
+      "first_error_line": "BrowserType.launch: browser executable lookup used disposable LOCALAPPDATA instead of the existing Playwright binary cache.",
+      "remote_model_called": false,
+      "fixture_model_called": false,
+      "cleanup": {
+        "tree_termination_confirmed": true,
+        "exited": true
+      },
+      "temporary_profile_removed": true,
+      "private_report_sha256": "569327df75d28a8dc8c118605ee18b92789a0dae69df8d2adaaafd86945211a7"
+    },
+    {
+      "attempt": 3,
+      "status": "failed",
+      "engine_sha256": "a2574943d7e75905e7cf193cb3ab7b2dd16625039cb1fea737e542f07b8605a6",
+      "checks_passed": 2,
+      "first_error_line": "TimeoutError: Locator.click: Timeout 10000ms exceeded.",
+      "remote_model_called": false,
+      "fixture_model_called": false,
+      "cleanup": {
+        "tree_termination_confirmed": true,
+        "exited": true
+      },
+      "temporary_profile_removed": true,
+      "private_report_sha256": "b4700e8ebec6ceb6baab84929e78560161a9e1b632f10c35c17865d540d2314c"
+    }
+  ],
+  "limits": [
+    "Errors were readiness/identity checks, browser executable discovery, and onboarding click interception.",
+    "Private logs/screenshots are not included. Runtime acceptance remains pending."
+  ]
+}

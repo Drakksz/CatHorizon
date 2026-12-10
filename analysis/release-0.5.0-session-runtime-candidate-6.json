@@ -1,0 +1,32 @@
+{
+  "version": "0.5.0",
+  "status": "initial_engine_runtime_one_error_remaining",
+  "engine_sha256": "a2574943d7e75905e7cf193cb3ab7b2dd16625039cb1fea737e542f07b8605a6",
+  "passed_checks": 14,
+  "checks": 15,
+  "exact_local_model_calls": {
+    "calls": [
+      "USAGE_FIXTURE_FIRST_050",
+      "USAGE_FIXTURE_SECOND_050",
+      "USAGE_FIXTURE_OTHER_050"
+    ],
+    "errors": []
+  },
+  "profile_analytics_total": 4950,
+  "runtime_report_sha256": "5f9ebba196f364f0d7d4a1ebcd2414f7a338b1a0396876dcb66b1fd1cbbc3a6b",
+  "remaining_error": [
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/stats",
+      "status": 400,
+      "message": "Stats range must end after it starts"
+    }
+  ],
+  "cleanup": {
+    "tree_termination_confirmed": true,
+    "exited": true
+  },
+  "scope": "Initial candidate compiled sessions and local SSE only; final runtime acceptance pending UI range fix",
+  "remote_model_called": false,
+  "private_screenshots_published": false
+}

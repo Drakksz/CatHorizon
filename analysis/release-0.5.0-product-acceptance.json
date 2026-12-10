@@ -1,0 +1,76 @@
+{
+  "version": "0.5.0",
+  "recorded_at_utc": "2026-12-10T16:25:43.936607+00:00",
+  "status": "product_validation_passed_final_archive_and_remote_publication_pending",
+  "product_validation_passed": true,
+  "engine_sha256": "aeea40249db788a1e9d2cfda689d0e12874a53eaa61bc2233d7e20b044f02fee",
+  "host_sha256": "d4921abef50449a737fa3f38839e6b15e9114e13ec6112ad4b64c5e395173f3f",
+  "compiled_manifest_sha256": "da4becccd1f3674e3c4e54c47294c750d4f9cd6829d82ea32885af95271e726b",
+  "checks": [
+    {
+      "evidence": "analysis/release-0.5.0-installation-final.json",
+      "sha256": "2f0c8847cd3544e05adaa455934076aff18e5764b329aa14b0a7eab0fd1d0115",
+      "passed": true
+    },
+    {
+      "evidence": "analysis/release-0.5.0-session-runtime-final.json",
+      "sha256": "54b400515f9a340b025687a9297e7b3508b3083d29afb175c8ab89b3d549994f",
+      "passed": true
+    },
+    {
+      "evidence": "analysis/release-0.5.0-rotation-final.json",
+      "sha256": "5d850cf478d5f533f10b9e9cdedbd49a7973ec81a38568601101add67696a4a3",
+      "passed": true
+    },
+    {
+      "evidence": "analysis/release-0.5.0-inference-final.json",
+      "sha256": "1dcf2c4e7eeac34edf9f3d568c64b64bc2488d428b7f4f196a4025b73a0944a0",
+      "passed": true
+    },
+    {
+      "evidence": "analysis/release-0.5.0-installed-ui-final.json",
+      "sha256": "9f6e5174daf49f8d80233cce84dda4b1e7ee4fe5f1aba3f465a90bd924ae0aa4",
+      "passed": true
+    },
+    {
+      "evidence": "analysis/release-0.5.0-source-preinstall-tests.json",
+      "sha256": "a67b8e0b401449563db35dafc06fbb08eb42474a85ba8e187e55b36417a3e62c",
+      "passed": true
+    },
+    {
+      "evidence": "analysis/release-0.5.0-usage-empty-range.json",
+      "sha256": "5e909b76c7b25c8d795441acb598b2096abfc69c59289cce956e2b1ac1dd37f4",
+      "passed": true
+    }
+  ],
+  "installation": {
+    "install_progress": "100%",
+    "reinstall_progress": "100%",
+    "files_per_run": 39,
+    "protected_files": 21,
+    "database_and_wal_preserved": true
+  },
+  "real_inference": {
+    "model": "ovhcloud/gpt-oss-20b",
+    "response_bytes": 43,
+    "turn_seconds": 2.625,
+    "tls_via_warp": true,
+    "fallback_observed": false
+  },
+  "automatic_rotation": {
+    "trigger": "local IP-wide quota fixture",
+    "ip_and_ipv6_block_changed": true,
+    "same_trace_endpoint_family": true,
+    "warp_on_and_healthy": true,
+    "first_quota_failure_preserved": true,
+    "subsequent_prompt_explicit": true
+  },
+  "open_major_product_findings": [],
+  "limits": [
+    "Real inference was a bounded explicit model test; two final DeepSeek upstream HTTP 429 refusals remain recorded.",
+    "Rotation proves automatic network behavior after a local quota fixture, not exhausted or renewed upstream allowance.",
+    "No universal provider availability, full runtime parity, Whisper transcription, fresh WARP MSI installation or antivirus approval is claimed.",
+    "Complete Source ZIP integrity and remote stable/latest publication require their separate reports."
+  ],
+  "runtimeParityVerified": false
+}

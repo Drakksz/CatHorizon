@@ -9,7 +9,7 @@
     ["ask", "Perguntar sempre", "Pede autorização em cada operação, inclusive quando existe aprovação salva. Restrições explícitas continuam valendo."],
     ["blocked", "Bloqueado", "Bloqueia as operações das ferramentas neste escopo. Não encerra ações que já começaram."],
   ];
-  let dialog, sessionID = null, state = null, sequence = 0;
+  let dialog, sessionID = null, state = null, sequence = 0, returnFocus = null;
   const element = (tag, text, className) => {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -96,25 +96,30 @@
       try {
         const next = await request("GET");
         if (revision !== sequence) return;
-        state = next; render(); status.textContent = "Atual: " + presets.find(([value]) => value === (state.effective || ""))[1] + ".";
+        state = next; render(); status.textContent = "Atual: " + (presets.find(([value]) => value === (state.effective || "")) || presets[0])[1] + ".";
       } catch (error) { if (revision === sequence) status.textContent = error.message; }
       finally { if (revision === sequence) { scope.disabled = false; choices.disabled = !state; checked.disabled = !state; } }
     };
+    dialog.addEventListener("close", () => {
+      const target = returnFocus;
+      returnFocus = null;
+      if (!target) return;
+      const restore = () => { if (target.isConnected) target.focus({ preventScroll: true }); };
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => requestAnimationFrame(restore));
+      else setTimeout(restore, 0);
+    });
     document.body.append(dialog);
   }
   function open(id) {
     sessionID = typeof id === "string" && /^ses_[A-Za-z0-9_-]+$/.test(id) ? id : currentSession();
     if (!dialog) mount();
+    if (!dialog.open) {
+      const active = document.activeElement;
+      returnFocus = active instanceof HTMLElement && active !== document.body ? active : null;
+    }
     if (!dialog.open) dialog.showModal();
     dialog.load();
   }
   window.__CATHORIZON_ACCESS__ = { open, setSession(id) { sessionID = typeof id === "string" && /^ses_[A-Za-z0-9_-]+$/.test(id) ? id : null; if (dialog?.open) dialog.load(); } };
   window.addEventListener("cathorizon:access-open", event => open(event.detail?.sessionID));
-  function ready() {
-    const button = element("button", "Acesso", "cathorizon-access-launcher");
-    button.type = "button"; button.title = "Acesso e permissões"; button.onclick = () => open();
-    document.body.append(button);
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready, { once: true });
-  else ready();
 })();

@@ -1,9 +1,11 @@
 import { execFile } from "node:child_process"
 import { appendFileSync, mkdirSync } from "node:fs"
 import { homedir } from "node:os"
+import { isIP } from "node:net"
 import path from "node:path"
 import { findWarp } from "./larpcode-dependencies.js"
 import { activeWarpProxyUrl } from "./larpcode-egress.js"
+import { resolved } from "./larpcode-settings.js"
 
 // Cloudflare WARP control used by both the automatic free-limit rotation and
 // the manual Reset action.
@@ -134,10 +136,15 @@ export type WarpTraceResult = {
   endpoint?: string
 }
 
+/** Accept an egress address only when Cloudflare proves WARP carried it. */
+export function verifiedWarpTraceIp(trace: Pick<WarpTraceResult, "ok" | "ip" | "warp" | "leak">): string | null {
+  if (!trace.ok || !trace.ip || !isIP(trace.ip) || trace.leak || (trace.warp !== "on" && trace.warp !== "plus")) return null
+  return trace.ip
+}
+
 const TRACE_URLS = [
-  "https://1.1.1.1/cdn-cgi/trace",
   "https://www.cloudflare.com/cdn-cgi/trace",
-  "https://opencode.ai/cdn-cgi/trace",
+  "https://1.1.1.1/cdn-cgi/trace",
 ] as const
 
 export function ipv6Prefix64(address: string | null): string | null {
@@ -166,7 +173,7 @@ export function parseCloudflareTrace(text: string): { ip: string | null; warp: W
     const key = rawLine.slice(0, idx).trim().toLowerCase()
     const value = rawLine.slice(idx + 1).trim()
     if (!value) continue
-    if (key === "ip" && /^[0-9a-fA-F:.]+$/.test(value)) {
+    if (key === "ip" && isIP(value)) {
       ip = value
     } else if (key === "warp") {
       const lowered = value.toLowerCase()
@@ -182,6 +189,8 @@ export async function probeWarpTrace(options?: {
   timeoutMs?: number
   proxyUrl?: string | null
   fetchImpl?: typeof fetch
+  /** Pin the endpoint which supplied the before-address; no after-probe fallback. */
+  endpoint?: string
 }): Promise<WarpTraceResult> {
   const timeoutMs = options?.timeoutMs ?? 6_000
   const proxy =
@@ -191,7 +200,10 @@ export async function probeWarpTrace(options?: {
   const fetcher = options?.fetchImpl ?? fetch
   const via: "warp-proxy" | "direct" = proxy ? "warp-proxy" : "direct"
 
-  for (const url of TRACE_URLS) {
+  const endpoints = options?.endpoint
+    ? TRACE_URLS.filter((url) => url === options.endpoint)
+    : TRACE_URLS
+  for (const url of endpoints) {
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), timeoutMs)
     try {
@@ -261,32 +273,14 @@ async function waitForState(warp: string, wanted: WarpState, timeoutMs: number):
 async function probeEgressIp(timeoutMs: number, log = defaultLog): Promise<string | null> {
   const proxy = await activeWarpProxyUrl().catch(() => undefined)
   const trace = await probeWarpTrace({ timeoutMs, proxyUrl: proxy ?? null })
-  if (trace.ok && trace.ip) {
-    if (trace.leak) {
-      log(`[warp] silent leak detected on ${trace.via} (warp=off, colo=${trace.colo ?? "unknown"})`)
-      return null
-    }
-    return trace.ip
+  const verified = verifiedWarpTraceIp(trace)
+  if (verified) return verified
+  if (trace.leak || trace.warp === "off") {
+    log(`[warp] silent leak detected on ${trace.via} (warp=off, colo=${trace.colo ?? "unknown"})`)
+  } else {
+    log(`[warp] egress unverified: trace=${trace.warp} via=${trace.via} colo=${trace.colo ?? "unknown"}`)
   }
-  const urls = ["https://api64.ipify.org", "https://api.ipify.org"]
-  for (const url of urls) {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), timeoutMs)
-    try {
-      const response = await fetch(url, {
-        signal: controller.signal,
-        headers: { "cache-control": "no-cache" },
-        ...(proxy ? ({ proxy } as RequestInit) : {}),
-      })
-      if (!response.ok) continue
-      const text = (await response.text()).trim()
-      if (/^[0-9a-fA-F:.]+$/.test(text)) return text
-    } catch {
-      /* try the next probe */
-    } finally {
-      clearTimeout(timer)
-    }
-  }
+  // A raw ipify address proves reachability only. It cannot prove WARP routing.
   return null
 }
 
@@ -338,8 +332,12 @@ export async function ensureWarpConnected(log = defaultLog): Promise<WarpEnsureO
   const steps: string[] = []
   try {
     const before = await readStatus(warp)
+    if (before.state !== "connected" && process.env.CATHORIZON_WARP_AUTOSTART === "0") {
+      return { status: "skipped", reason: "WARP autostart disabled" }
+    }
     const status = await ensureConnected(warp, log, steps, CONNECT_TIMEOUT_MS, before)
     if (status.state === "connected") {
+      if (!await probeEgressIp(6_000, log)) return { status: "failed", reason: "WARP tunnel trace is unverified", raw: status.raw }
       log(`[warp] ensure connected was=${before.state}`)
       return { status: "connected", wasConnected: before.state === "connected", raw: status.raw }
     }
@@ -364,7 +362,7 @@ export async function repairWarpConnection(log = defaultLog): Promise<WarpEnsure
   try {
     const before = await readStatus(warp)
     const initialTrace = before.state === "connected" ? await probeWarpTrace({ timeoutMs: 6_000 }) : undefined
-    if (before.state === "connected" && initialTrace?.ok && !initialTrace.leak) {
+    if (before.state === "connected" && initialTrace && verifiedWarpTraceIp(initialTrace)) {
       log(`[warp] repair no-op: connected warp=${initialTrace.warp} colo=${initialTrace.colo ?? "unknown"}`)
       return { status: "connected", wasConnected: true, raw: before.raw }
     }
@@ -373,7 +371,7 @@ export async function repairWarpConnection(log = defaultLog): Promise<WarpEnsure
       const ensured = await ensureConnected(warp, log, steps, 25_000, before)
       if (ensured.state === "connected") {
         const trace = await probeWarpTrace({ timeoutMs: 6_000 })
-        if (!trace.leak) {
+        if (verifiedWarpTraceIp(trace)) {
           return { status: "connected", wasConnected: false, raw: ensured.raw }
         }
       }
@@ -394,10 +392,10 @@ export async function repairWarpConnection(log = defaultLog): Promise<WarpEnsure
       return { status: "failed", reason: `WARP status is ${up.state} after repair`, raw: up.raw }
     }
     const postTrace = await probeWarpTrace({ timeoutMs: 6_000 })
-    if (postTrace.leak) {
+    if (!verifiedWarpTraceIp(postTrace)) {
       return {
         status: "failed",
-        reason: "WARP reports Connected but trace still shows warp=off (silent leak)",
+        reason: "WARP reports Connected but its tunnel trace is off or unverified",
         raw: `colo=${postTrace.colo ?? "unknown"} via=${postTrace.via}`,
       }
     }
@@ -419,10 +417,13 @@ export async function rotateWarpEgress(options: WarpRotationOptions = {}): Promi
     log("[warp] rotation skipped: warp-cli not installed")
     return { status: "skipped", reason: "warp-cli not installed" }
   }
+  if (resolved().egress !== "warp") return { status: "skipped", reason: "WARP is not the selected route" }
 
   const steps: string[] = []
   const step = (line: string) => {
     steps.push(line)
+    // The local private log is the proof source; public status exposes no addresses.
+    if (log !== defaultLog) defaultLog(`[warp] ${line}`)
     log(`[warp] ${line}`)
   }
   const connectTimeout = options.connectTimeoutMs ?? CONNECT_TIMEOUT_MS
@@ -435,7 +436,7 @@ export async function rotateWarpEgress(options: WarpRotationOptions = {}): Promi
     // Measure only after WARP is up. If it was disconnected, the "before"
     // address would be the raw ISP address and a successful WARP connect would
     // look like a rotation even though no identity changed.
-    const initial = await ensureConnected(warp, log, steps, connectTimeout)
+    const initial = await readStatus(warp)
     step(`initial status=${initial.state}`)
     if (initial.state !== "connected") {
       return {
@@ -446,8 +447,11 @@ export async function rotateWarpEgress(options: WarpRotationOptions = {}): Promi
       }
     }
 
-    ipBefore = await probeEgressIp(8_000, log)
+    const beforeTrace = await probeWarpTrace({ timeoutMs: 8_000 })
+    ipBefore = verifiedWarpTraceIp(beforeTrace)
+    step(`trace endpoint=${beforeTrace.endpoint ?? "unavailable"}`)
     step(`ip_before=${ipBefore ?? "unknown"}`)
+    if (!ipBefore) { step("post_status=unverified"); return { status: "unverified", ip_before: null, ip_after: null, steps } }
 
     // Disconnect fully. `warp-cli` accepts commands while the tunnel is still
     // tearing down, and deleting a registration before the daemon notices is
@@ -456,61 +460,26 @@ export async function rotateWarpEgress(options: WarpRotationOptions = {}): Promi
     await runWarp(warp, ["disconnect"], 15_000)
     const down = await waitForState(warp, "disconnected", 15_000)
     step(`disconnected status=${down.state}`)
-
-    lastStep = "registration"
-    const show = await runWarp(warp, ["registration", "show"], STATUS_TIMEOUT_MS)
-    const freeAccount = /Account type:\s*Free/i.test(`${show.stdout}\n${show.stderr}`)
-    let registrationRotated = false
-
-    if (!freeAccount) {
-      // Deleting a Zero Trust registration would remove the user's
-      // organization binding. Rotate tunnel keys instead and leave the
-      // registration untouched.
-      step("registration keep: account is not a free consumer registration")
-    } else {
-      for (let attempt = 1; attempt <= 3; attempt++) {
-        const deleted = await runWarp(warp, ["registration", "delete"], 20_000)
-        step(
-          `registration delete attempt=${attempt} code=${deleted.code} out=${oneLine(deleted.stdout || deleted.stderr)}`,
-        )
-        if (await registrationMissing(warp)) {
-          registrationRotated = true
-          break
-        }
-        await sleep(1_000)
-      }
-
-      if (registrationRotated) {
-        const created = await runWarp(warp, ["registration", "new"], 35_000)
-        step(`registration new code=${created.code} out=${oneLine(created.stdout || created.stderr)}`)
-        if (created.code !== 0 && !/already/i.test(`${created.stdout}\n${created.stderr}`)) {
-          registrationRotated = false
-        }
-      }
+    if (down.state !== "disconnected") {
+      await runWarp(warp, ["connect"], 10_000)
+      return { status: "failed", step: "disconnect", error: "WARP did not disconnect", ip_before: ipBefore, steps }
     }
 
-    if (!registrationRotated) {
-      lastStep = "rotate-keys"
-      const endpointReset = await runWarp(warp, ["tunnel", "endpoint", "reset"], 15_000)
-      step(`endpoint-reset code=${endpointReset.code} out=${oneLine(endpointReset.stdout || endpointReset.stderr)}`)
-      const rotated = await runWarp(warp, ["tunnel", "rotate-keys"], 20_000)
-      step(`rotate-keys code=${rotated.code} out=${oneLine(rotated.stdout || rotated.stderr)}`)
-      if (rotated.code !== 0) {
-        // The delete may have succeeded while `registration new` failed. Do
-        // not return with WARP down: recreate a registration, then reconnect
-        // below. The egress probe still decides whether the identity moved.
-        step("rotate-keys failed; attempting registration recovery")
-        if (await registrationMissing(warp)) {
-          const recovered = await runWarp(warp, ["registration", "new"], 35_000)
-          step(`registration recovery code=${recovered.code} out=${oneLine(recovered.stdout || recovered.stderr)}`)
-        }
-      }
-    }
+    // Deleting a Zero Trust registration would remove the user's
+    // organization binding. Rotate tunnel keys instead and leave the
+    // registration untouched, including Free registrations with unknown bindings.
+    lastStep = "rotate-keys"
+    step("registration keep: rotation never deletes account bindings")
+    const endpointReset = await runWarp(warp, ["tunnel", "endpoint", "reset"], 15_000)
+    step(`endpoint-reset code=${endpointReset.code}`)
+    const rotated = await runWarp(warp, ["tunnel", "rotate-keys"], 20_000)
+    step(`rotate-keys code=${rotated.code}`)
 
     lastStep = "connect"
     const connected = await runWarp(warp, ["connect"], 20_000)
     step(`connect code=${connected.code} out=${oneLine(connected.stdout || connected.stderr)}`)
     let up = await waitForState(warp, "connected", connectTimeout)
+    step(`status after reconnect=${up.state}`)
 
     if (up.state !== "connected") {
       // One bounded retry with endpoint reset + key rotation. Never deletes
@@ -542,17 +511,23 @@ export async function rotateWarpEgress(options: WarpRotationOptions = {}): Promi
     let ipAfter: string | null = null
     const deadline = Date.now() + probeTimeout
     while (Date.now() < deadline) {
-      ipAfter = await probeEgressIp(6_000, log)
+      const afterTrace = await probeWarpTrace({ timeoutMs: 6_000, endpoint: beforeTrace.endpoint })
+      ipAfter = verifiedWarpTraceIp(afterTrace)
+      if (ipAfter && isIP(ipAfter) !== isIP(ipBefore)) ipAfter = null
       if (ipAfter) break
       await sleep(1_500)
     }
     step(`ip_after=${ipAfter ?? "unknown"}`)
 
-    if (!ipAfter) return { status: "unverified", ip_before: ipBefore, ip_after: null, steps }
+    if (!ipAfter) { step("post_status=unverified"); return { status: "unverified", ip_before: ipBefore, ip_after: null, steps } }
     if (!ipBefore) return { status: "unverified", ip_before: null, ip_after: ipAfter, steps }
-    if (ipBefore === ipAfter) {
+    if (rotated.code !== 0 || connected.code !== 0) return { status: "failed", step: "rotate-keys", error: "WARP rotation command failed", ip_before: ipBefore, steps }
+    const { freshEgressBlock } = await import("./larpcode-egress.js")
+    if (!freshEgressBlock(ipBefore, ipAfter, new Set())) {
+      step("post_status=same_ip")
       return { status: "same_ip", ip: ipAfter, ip_before: ipBefore, ip_after: ipAfter, steps }
     }
+    step("post_status=rotated")
     return { status: "rotated", ip_before: ipBefore, ip_after: ipAfter, steps }
   } catch (error) {
     // A thrown step (spawn failure, timeout, unexpected output) must not leave

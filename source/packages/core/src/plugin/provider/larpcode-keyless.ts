@@ -2,6 +2,7 @@ import { Effect } from "effect"
 import { define } from "@opencode/plugin/effect/plugin"
 import type { SessionHttpResponse } from "@opencode/plugin/effect/session"
 import { renewAllowance } from "@opencode/util/larpcode-account-renewal"
+import { fetchSelectedEgress, isInfiniteEgressModel, isIpWideEgressError, recordEgressModel, runFreeFallback } from "@opencode/util/larpcode-egress"
 import { fetchWithHeadersTimeout } from "@opencode/util/no-timeout-fetch"
 import { Model } from "../../model.js"
 import { Provider } from "../../provider.js"
@@ -873,6 +874,7 @@ export function compactKeylessPayload(
 export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
   id: "larpcode.provider.keyless",
   effect: Effect.fn(function* (ctx) {
+    const catalog = yield* Model.Service
     yield* ctx.integration.transform((integrations) => {
       integrations.remove("tokenharbor")
       integrations.remove("miklium")
@@ -1125,8 +1127,11 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
             // On ANY 429 or IP-wide quota exhaustion across ALL keyless providers (OVHcloud, Kilo, LLM7, Vireonix,
             // JarvisClaw, APIsFreeLLM, AI Horde), rotate Cloudflare WARP / Tor egress via renewAllowance FIRST
             // and replay the EXACT requested model on the fresh IP before ever hopping siblings/providers!
-            if (status === 429 || status === 402 || isIpWideLimit) {
-              const renewed = yield* Effect.promise(() => renewAllowance(`${spec.id} ${status}`).catch(() => false))
+            // Only the strict Infinite catalog and an explicit IP-wide error may rotate.
+            const catalogModel = yield* catalog.get(evt.model.providerID, evt.model.id)
+            if (catalogModel) recordEgressModel(catalogModel, parsedModel || catalogModel.modelID)
+            if (catalogModel && isInfiniteEgressModel(evt.model.providerID, catalogModel) && isIpWideEgressError(status, errText)) {
+              const renewed = yield* Effect.promise(() => renewAllowance(`${spec.id} ${status}`, false, catalogModel).catch(() => false))
               if (renewed) {
                 const headers = new Headers(evt.request.headers)
                 headers.delete("content-length")
@@ -1138,6 +1143,7 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
                     evt.request.url,
                     { method: "POST", headers, body: retryBody, signal: evt.request.signal },
                     14_000,
+                    fetchSelectedEgress,
                   ).catch(() => undefined),
                 )
                 if (rotatedRes && rotatedRes.ok) {
@@ -1148,6 +1154,8 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
                 if (rotatedRes) void rotatedRes.body?.cancel().catch(() => undefined)
               }
             }
+            if (catalogModel && !isInfiniteEgressModel(evt.model.providerID, catalogModel)) return
+            if (status === 401 || status === 402 || /BudgetLimit|GoUsageLimit|insufficient[_ ]quota|billing/i.test(errText)) return
 
             // Skip wasted same-IP sibling retry when upstream returned an IP-wide limit
             let rawSiblingOrder =
@@ -1257,7 +1265,7 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
                 },
               ].filter((fb) => fb.id !== spec.id)
 
-              const winner = yield* Effect.promise(async () => {
+              const winner = yield* Effect.promise(() => runFreeFallback(async () => {
                 const controllers: AbortController[] = []
                 const racers = failovers.map(async (fb) => {
                   const ac = new AbortController()
@@ -1304,7 +1312,7 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
                 } catch {
                   return undefined
                 }
-              })
+              }))
 
               if (winner) {
                 void evt.response.body?.cancel().catch(() => undefined)

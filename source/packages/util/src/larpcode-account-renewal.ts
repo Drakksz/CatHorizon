@@ -25,10 +25,11 @@ import { existsSync, readFileSync } from "node:fs"
 import { homedir } from "node:os"
 import { join } from "node:path"
 
-import { markBlockSpent, rotateEgressThrottled, warpRotationEnabled } from "./larpcode-egress.js"
+import { isRecordedEgressModel, markBlockSpent, rotateWarpOutcome, runEgressRotation, warpRotationEnabled, type EgressModel, type EgressRotationOutcome } from "./larpcode-egress.js"
+import { policy, resolved } from "./larpcode-settings.js"
 
 type Diag = (message: string) => void
-type SecondaryRotator = () => Promise<string | undefined>
+type SecondaryRotator = () => Promise<EgressRotationOutcome>
 
 let diag: Diag = () => {}
 let secondaryRotator: SecondaryRotator | undefined
@@ -118,12 +119,10 @@ export function hasGatewayAccount(): boolean {
  * to chase a renewal that cannot happen.
  */
 export function egressRotationUseful(): boolean {
-  return warpRotationEnabled() || secondaryRotator !== undefined
+  const settings = resolved()
+  if (!settings.autoRotate || !policy(settings.mode).rotate) return false
+  return settings.egress === "warp" ? warpRotationEnabled() : secondaryRotator !== undefined
 }
-
-const RENEW_COOLDOWN_MS = 45_000
-let lastRenewAt = 0
-let activeRenew: Promise<boolean> | undefined
 
 /**
  * Try to renew the allowance after a 429, in the order that can actually work.
@@ -132,77 +131,30 @@ let activeRenew: Promise<boolean> | undefined
  * opencode.ai meters the free pool per outbound IPv6 /64 (or Tor exit IP).
  * Returns true when the caller should replay its request on the real model.
  */
-export async function renewAllowance(reason: string, bypassCooldown = false): Promise<boolean> {
-  if (activeRenew) return activeRenew
-  const now = Date.now()
-  if (!bypassCooldown && now - lastRenewAt < RENEW_COOLDOWN_MS) {
-    diag(`[renew] cooling down (${Math.round((now - lastRenewAt) / 1000)}s since last attempt)`)
+export async function renewAllowance(_reason: string, _bypassCooldown = false, model?: EgressModel): Promise<boolean> {
+  const settings = resolved()
+  if (!settings.autoRotate || !policy(settings.mode).rotate || !isRecordedEgressModel(model)) {
+    diag("[renew] autoRotate disabled; skipping egress rotation")
     return false
   }
-  lastRenewAt = now
-  activeRenew = (async () => {
-    const account = hasGatewayAccount()
-    diag(`[renew] free limit (${reason}, account=${account}); rotating egress`)
-    if (warpRotationEnabled()) {
-      const block = await rotateEgressThrottled()
-      if (block !== undefined) {
-        diag(`[renew] WARP rotated to block ${block}; replaying on the real model`)
-        return true
-      }
-      diag(`[renew] WARP rotation produced no fresh block`)
-    }
-    if (secondaryRotator) {
-      try {
-        const exit = await secondaryRotator()
-        if (exit) {
-          diag(`[renew] secondary egress rotated to ${exit}; replaying on the real model`)
-          return true
-        }
-      } catch (error) {
-        diag(`[renew] secondary egress failed: ${String(error).slice(0, 80)}`)
-      }
-    }
-    return false
-  })().finally(() => {
-    activeRenew = undefined
-  })
-  return activeRenew
+  const outcome = settings.egress === "warp"
+    ? await rotateWarpOutcome(true)
+    : secondaryRotator ? await runEgressRotation("tor", secondaryRotator, true) : undefined
+  const verified = outcome?.status === "rotated"
+  diag(`[renew] selected=${settings.egress} result=${outcome?.status ?? "unavailable"}`)
+  return verified
 }
-
-let lastTorRotateAt = 0
-let activeTorRotate: Promise<string | undefined> | undefined
 
 /**
  * Directly boot or rotate the bundled Tor circuit (`SIGNAL NEWNYM`) as a
  * secondary egress when WARP's Cloudflare IPv6 subnet is rate-limited on
  * opencode.ai. Returns the Tor exit IP/tag on success, or undefined.
  */
-export async function rotateSecondaryTor(reason: string): Promise<string | undefined> {
-  if (!secondaryRotator) return undefined
-  if (activeTorRotate) return activeTorRotate
-  const now = Date.now()
-  if (now - lastTorRotateAt < 8_000) {
-    diag(`[renew] secondary Tor cooling down (${Math.round((now - lastTorRotateAt) / 1000)}s)`)
-    return "tor-warm"
-  }
-  lastTorRotateAt = now
-  activeTorRotate = (async () => {
-    try {
-      diag(`[renew] rotating secondary Tor egress (${reason})`)
-      const exit = await secondaryRotator!()
-      if (exit) {
-        diag(`[renew] secondary Tor ready exit=${exit}`)
-        return exit
-      }
-      return undefined
-    } catch (error) {
-      diag(`[renew] secondary Tor failed: ${String(error).slice(0, 80)}`)
-      return undefined
-    }
-  })().finally(() => {
-    activeTorRotate = undefined
-  })
-  return activeTorRotate
+export async function rotateSecondaryTor(_reason: string, model?: EgressModel): Promise<string | undefined> {
+  const settings = resolved()
+  if (!settings.autoRotate || !policy(settings.mode).rotate || settings.egress !== "tor" || !secondaryRotator || !isRecordedEgressModel(model)) return undefined
+  const outcome = await runEgressRotation("tor", secondaryRotator, true)
+  return outcome.status === "rotated" ? outcome.ip_after : undefined
 }
 
 /**

@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "version": "0.5.0",
+  "candidate": "candidate-2",
+  "recorded_at_utc": "2026-12-10T00:00:00.0000000Z",
+  "responsible": "aux3",
+  "status": "passed_scoped_source_checks_frozen",
+  "previous_report_preserved": "analysis/release-0.5.0-network-source-tests.json",
+  "scope": {
+    "task": "QA4 P1: gates de freeFallback em resgates cross-provider e prova Cloudflare trace no caminho WarpProxy.",
+    "production_changes_limited_to": [
+      "source/packages/util/src/larpcode-egress.ts",
+      "source/packages/core/src/plugin/provider/larpcode-keyless.ts",
+      "source/packages/core/src/plugin/provider/pollinations.ts",
+      "source/packages/core/src/plugin/provider/beaverai.ts"
+    ],
+    "no_other_improvement_opened": true,
+    "delegated_subagents": 0
+  },
+  "freeze": {
+    "frozen": true,
+    "file_count": 15,
+    "production_file_count": 11,
+    "test_file_count": 4,
+    "hash_algorithm": "SHA-256",
+    "paths_relative_to": "CatHorizon",
+    "hashes_reconfirmed_after_final_tests": true,
+    "source_changes_after_final_tests": 0,
+    "previous_report_untouched": true,
+    "release_build_approval": false,
+    "note": "Este relatório é candidato de fonte/teste; não aprova build, runtime, rede real, inferência ou release."
+  },
+  "execution": {
+    "bun_version": "1.4.4",
+    "bun_revision": "38afee6c8",
+    "bun_executable": "%LOCALAPPDATA%/npm-cache/_npx/9ec17c29a94a501f/node_modules/bun/bin/bun.exe",
+    "platform": "win32",
+    "real_warp_commands_executed": false,
+    "real_tor_rotation_executed": false,
+    "external_network_requests_executed": false,
+    "remote_model_called": false,
+    "operator_network_modified": false,
+    "product_runtime_started": false,
+    "build_executed": false,
+    "installation_executed": false,
+    "publication_executed": false,
+    "provider_fixture_dependencies_mocked": [
+      "globalThis.fetch",
+      "node:child_process.execFile",
+      "node:net.connect",
+      "Tor fetcher",
+      "Effect HttpClient",
+      "Model.Service",
+      "Config.Service",
+      "Bus.Service",
+      "XDG data/config/state/cache roots",
+      "clock and short timers"
+    ]
+  },
+  "implementation_verified": {
+    "fallback_gate": {
+      "helper": "source/packages/util/src/larpcode-egress.ts:runFreeFallback",
+      "condition": "resolved().freeFallback && policy(resolved().mode).fallback",
+      "keyless_cross_provider": "runFreeFallback wraps Promise.any rescue",
+      "pollinations_cross_provider": "runFreeFallback wraps Promise.any rescue",
+      "beaver_http_rescue": "runFreeFallback wraps direct Kilo rescue",
+      "beaver_parallel_rescue": "freeFallbackEnabled guard precedes Promise.any",
+      "beaver_ovh_exact_mirror": "freeFallbackEnabled guard precedes cross-provider OVH mirror",
+      "same_provider_siblings_preserved": true,
+      "opt_in_enabled_path_preserved": true,
+      "freeFallback_false_sends_cross_provider_request": false,
+      "mode_policy_fallback_false_sends_cross_provider_request": false
+    },
+    "warp_proxy_trace": {
+      "helper": "source/packages/util/src/larpcode-egress.ts:selectedEgressProxy",
+      "tcp_listener_alone_accepted": false,
+      "trace_required_on_proxy_path": true,
+      "accepted_warp_values": ["on", "plus"],
+      "off_or_unknown_blocks_request": true,
+      "trace_proxy_url": "The active WarpProxy URL is passed to probeWarpTrace via proxyUrl.",
+      "request_sent_before_trace_verification": false,
+      "verification_failure_falls_direct": false,
+      "cache": {
+        "key": "warp:<proxy URL> or warp:system",
+        "success_ttl_ms": 5000,
+        "failure_ttl_ms": 1000,
+        "max_routes": 4,
+        "singleflight_per_route": true,
+        "rotation_start_invalidation": true,
+        "rotation_finish_invalidation": true,
+        "generation_check_rejects_stale_probe": true
+      },
+      "route_change_check": true,
+      "selected_lane_preserved": true
+    },
+    "prior_network_guards_preserved": {
+      "same_endpoint_before_after": true,
+      "same_address_family_required": true,
+      "same_ipv6_64_rejected": true,
+      "same_ip_rejected": true,
+      "spent_block_rejected": true,
+      "ipify_used_as_warp_proof": false,
+      "warp_registration_deleted": false,
+      "singleflight_shared": true,
+      "cooldown_ms": 45000,
+      "hard_hourly_ceiling": 30
+    }
+  },
+  "checks": [
+    {
+      "id": "util_network_functions_and_proxy_cache",
+      "cwd": "source/packages/util",
+      "command": "bun test test/cathorizon-egress-rotation.test.ts",
+      "exit_code": 0,
+      "passed": 27,
+      "failed": 0,
+      "bun_expect_calls": 142,
+      "scenarios": [
+        "rotated",
+        "same-ip",
+        "same-block",
+        "trace-off",
+        "trace-unknown",
+        "post-off",
+        "endpoint-failure",
+        "family-change",
+        "fallback-endpoint",
+        "command-failure",
+        "connect-failure",
+        "budgets",
+        "tor-unverified",
+        "tor-same",
+        "exceptions",
+        "fallback-off",
+        "proxy-off",
+        "proxy-unverified",
+        "proxy-unavailable",
+        "proxy-plus",
+        "proxy-cache"
+      ],
+      "coverage": [
+        "freeFallback user toggle and mode-policy gate, with zero callback execution when disabled.",
+        "WarpProxy active TCP plus warp=off/unverified rejects before native request.",
+        "warp=plus permits request only after trace verification.",
+        "Successful trace cache is shared by 12 concurrent callers with one probe.",
+        "Route-keyed cache handles 40000 and 40001 independently, bounded to four routes.",
+        "Rotation invalidates cache at start and finish; a stale in-flight probe cannot authorize a request.",
+        "Failure cache expires after 1,000 ms and retries the same route.",
+        "WARP endpoint pinning, IP family, /64, spent block, singleflight, cooldown and hourly cap remain covered.",
+        "Tor same/unverified outcomes do not authorize replay.",
+        "SSE header timeout preserves stream body and caller cancellation."
+      ]
+    },
+    {
+      "id": "core_provider_fallback_gates_and_regressions",
+      "cwd": "source/packages/core",
+      "command": "bun test test/cathorizon-auto-rotate.test.ts test/cathorizon-diagnostics.test.ts test/cathorizon-tor-control.test.ts",
+      "exit_code": 0,
+      "passed": 19,
+      "failed": 0,
+      "bun_expect_calls": 183,
+      "provider_child_scenarios": [
+        "keyless",
+        "pollinations",
+        "beaver-retry",
+        "beaver-http-rescue",
+        "beaver-sse-rescue",
+        "beaver-mirror"
+      ],
+      "coverage": [
+        "Each provider fixture exercises fallback OFF, mode policy fallback OFF, and explicit fallback ON.",
+        "Cross-provider rescue is absent when either gate is disabled.",
+        "Same-provider retry/sibling behavior remains available.",
+        "Beaver HTTP rescue, SSE rescue and OVH exact mirror are all covered.",
+        "Nine Infinite identities, cost gate, autoRotate OFF, quota exclusions, diagnostics and Tor regressions remain covered.",
+        "Original HTTP response preservation remains covered."
+      ]
+    },
+    {
+      "id": "util_targeted_typecheck",
+      "cwd": "source/packages/util",
+      "command": "bun check --no-script --no-pretty src/larpcode-egress.ts src/larpcode-warp.ts src/larpcode-account-renewal.ts src/larpcode-impersonate-fetch.ts src/no-timeout-fetch.ts test/cathorizon-egress-rotation.test.ts test/fixtures/cathorizon-egress-child.ts",
+      "exit_code": 0,
+      "checked_files": 13,
+      "errors": 0
+    },
+    {
+      "id": "core_targeted_typecheck_with_imports",
+      "cwd": "source/packages/core",
+      "command": "bun check --no-script --no-pretty src/plugin/provider/beaverai.ts src/plugin/provider/larpcode-keyless.ts src/plugin/provider/pollinations.ts src/plugin/provider/larpcode-public-chat-bridge.ts src/plugin/larpcode-auto-rotate.ts src/larpcode-egress.ts test/cathorizon-auto-rotate.test.ts test/fixtures/cathorizon-provider-child.ts",
+      "exit_code": 0,
+      "checked_files": 1090,
+      "errors": 0,
+      "note": "Alvos explícitos e imports alcançados; não é check global do core."
+    }
+  ],
+  "aggregate": {
+    "distinct_tests_passed": 46,
+    "distinct_tests_failed": 0,
+    "bun_expect_calls": 325,
+    "targeted_typechecks_passed": 2,
+    "repeated_runs_counted_as_new_tests": false
+  },
+  "files": [
+    {"path":"source/packages/util/src/larpcode-egress.ts","role":"production","bytes":21046,"sha256":"30125d5b0457df8e5ca35bfb40b4f87a52b805f19ba3ffb454d0ac3b322a622f"},
+    {"path":"source/packages/util/src/larpcode-warp.ts","role":"production","bytes":22291,"sha256":"564c3ab519bb2a3e506d056d2c2d3e05b1da77538fa4445b0038880bf5a931e7"},
+    {"path":"source/packages/util/src/larpcode-account-renewal.ts","role":"production","bytes":7369,"sha256":"f5b905305ac6601c58c2292c7014409d999f5b6291329d681cb61d920d32f8c4"},
+    {"path":"source/packages/util/src/larpcode-impersonate-fetch.ts","role":"production","bytes":153778,"sha256":"d6db0e1f1a935e8850e59f7616063bc93706ad26fe6f4df24fbe226dd9fde469"},
+    {"path":"source/packages/util/src/no-timeout-fetch.ts","role":"production","bytes":1737,"sha256":"28b117dbe5358079f4b623cc98be67d2ff8b7cbecc85a5aa88788785cbf992b6"},
+    {"path":"source/packages/util/test/cathorizon-egress-rotation.test.ts","role":"test","bytes":6515,"sha256":"cae66010f3adc1e626c9c03a3134664a65b30dfa06cd708bc68ab4d4ef00a5f0"},
+    {"path":"source/packages/util/test/fixtures/cathorizon-egress-child.ts","role":"fixture","bytes":11896,"sha256":"52736851ed732d0d9c508ab7dcdf4a62926ce60438de8ea41e7aafa419b5f7f3"},
+    {"path":"source/packages/core/src/larpcode-egress.ts","role":"production","bytes":9088,"sha256":"51f8b70bdcf666aab909e9df39b366e6fb4041dea245dabdb4dff5792d81a456"},
+    {"path":"source/packages/core/src/plugin/larpcode-auto-rotate.ts","role":"production","bytes":4127,"sha256":"851223b793663a97f4c936b8473e7f0f6f51c39843d481cfa8d319c1f38247cd"},
+    {"path":"source/packages/core/src/plugin/provider/larpcode-keyless.ts","role":"production","bytes":57635,"sha256":"19e75711642b85f55cb247e3a0c4f9a13dba37193b50abdd09c5199f5b4257ba"},
+    {"path":"source/packages/core/src/plugin/provider/pollinations.ts","role":"production","bytes":44090,"sha256":"85051050c978da8adf0efe47b5da04c39e24d57c188f4c925a25060b5fc201f4"},
+    {"path":"source/packages/core/src/plugin/provider/larpcode-public-chat-bridge.ts","role":"production","bytes":29211,"sha256":"dd916a7e126a056b8a68bde57cae99ba17e07409ecd6261943a218cca74505c9"},
+    {"path":"source/packages/core/src/plugin/provider/beaverai.ts","role":"production","bytes":118428,"sha256":"f96cb5528f478f1239cfe98029a6d5fb7e507a69b768cf72cd0f878228a0e220"},
+    {"path":"source/packages/core/test/cathorizon-auto-rotate.test.ts","role":"test","bytes":6146,"sha256":"67be80c05258e1d157663381933f7f37f5f266c542a0d7f80a942ae33821be5d"},
+    {"path":"source/packages/core/test/fixtures/cathorizon-provider-child.ts","role":"fixture","bytes":6041,"sha256":"6cf4bab4a2527c71ec8d151604dba4ee6483db37c54d07d73ee6d5816e78a36e"}
+  ],
+  "limits": [
+    "Fixtures exercise production functions with mocks; they do not prove a real IP change, upstream quota renewal or remote model inference.",
+    "Trace verification proves the selected proxy path is WARP only when the mocked or real Cloudflare trace returns warp=on|plus; TCP Connected alone is insufficient.",
+    "Cache validity is per process and per route; this evidence does not prove coordination across independent processes.",
+    "The four provider rescue scenarios use in-memory HTTP/Effect fixtures; they do not prove external provider availability.",
+    "The nine-provider gate remains strict; Miklium is listed by the shared gate but its existing keyless definition remains removed and was not restored.",
+    "Targeted typechecks cover explicit files and imports. No global core check is claimed here.",
+    "No build, installation, publication, runtime smoke, real WARP/Tor rotation or network request was executed."
+  ],
+  "pending_coordinator_validation": {
+    "required": [
+      "Build the exact frozen source identity.",
+      "Run serial real-lane trace before/after on the same endpoint and family.",
+      "Verify one real product-path model response after any verified rotation.",
+      "Publish only sanitized booleans/results and frozen hashes."
+    ],
+    "build_install_publication_approved_here": false
+  },
+  "sanitization": {
+    "contains_operator_ip": false,
+    "contains_credentials": false,
+    "contains_private_response_bodies": false,
+    "contains_absolute_operator_home_paths": false,
+    "self_hash_embedded": false
+  }
+}

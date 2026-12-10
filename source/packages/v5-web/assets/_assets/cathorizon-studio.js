@@ -553,6 +553,143 @@
   });
   const hudDrawer = el("div", { className: "ch-pr-drawer" });
 
+  // Original CatHorizon companion artwork. Paths use a 96 × 88 logical canvas;
+  // ears, muzzles, paws and tails have separate silhouettes for each species.
+  const companionPaths = new Map();
+  function companionPath(ctx, data, fill, stroke, width = 2) {
+    let path = companionPaths.get(data);
+    if (!path) {
+      path = new Path2D(data);
+      companionPaths.set(data, path);
+    }
+    if (fill) { ctx.fillStyle = fill; ctx.fill(path); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(path); }
+  }
+
+  function companionOval(ctx, x, y, rx, ry, fill, stroke, width = 2) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); }
+  }
+
+  function drawCompanion(canvas, kind, blink, step, jump, scale, activity = {}) {
+    const width = Math.round(84 * scale);
+    const height = Math.round(77 * scale);
+    const density = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+    const bitmapWidth = Math.round(width * density);
+    const bitmapHeight = Math.round(height * density);
+    if (canvas.width !== bitmapWidth || canvas.height !== bitmapHeight) {
+      canvas.width = bitmapWidth;
+      canvas.height = bitmapHeight;
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+    }
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(canvas.width / 96, 0, 0, canvas.height / 88, 0, 0);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    const cat = kind === "cat";
+    const ink = cat ? "#392d53" : "#51372b";
+    const fur = cat ? "#b7a1ee" : "#e8b679";
+    const shade = cat ? "#9380ca" : "#c68b50";
+    const cream = cat ? "#f6edff" : "#fff0d7";
+    const sleeping = activity.mode === "sleeping";
+    const walking = activity.mode === "walking";
+    const breath = Math.sin(step * 0.16) * 0.45;
+    const stride = walking ? Math.sin(step * 1.7) * 2 : 0;
+    companionOval(ctx, 48, 83, jump ? 23 : 29, 2.5, "rgba(30, 24, 44, 0.18)");
+    ctx.save();
+    ctx.translate(0, jump ? -4 : 0);
+
+    // The cat curls a long tail; the dog wags a shorter, rounded tail.
+    ctx.save();
+    ctx.translate(67, 67);
+    ctx.rotate(sleeping ? 0 : Math.sin(step * (cat ? 0.16 : 0.5)) * (cat ? 0.08 : 0.18));
+    ctx.translate(-67, -67);
+    if (cat) {
+      companionPath(ctx, "M65 68 C81 73 88 66 88 54 C88 47 82 43 83 38 C84 34 89 35 91 40 C97 55 94 75 80 79 C74 81 67 79 63 76 Z", shade, ink);
+      companionPath(ctx, "M84 38 C85 35 88 36 90 40 L92 46 Q88 48 85 45 Z", cream);
+    } else {
+      companionPath(ctx, "M65 64 Q77 65 80 56 Q82 51 80 46 Q79 41 83 40 Q88 39 90 45 Q96 64 81 73 Q74 77 66 74 Z", shade, ink);
+      companionPath(ctx, "M80 46 Q78 41 83 40 Q88 39 90 45 L91 49 Q86 52 81 49 Z", cream);
+    }
+    ctx.restore();
+
+    companionPath(ctx, "M34 58 Q23 66 25 77 Q28 83 39 81 L60 81 Q74 84 75 76 Q75 64 63 58 Z", shade, ink);
+    companionOval(ctx, 49, 69 + breath, 18, 13, fur, ink);
+    companionOval(ctx, 49, 71 + breath, cat ? 10 : 12, 10, cream);
+    companionPath(ctx, "M36 66 L35 77 Q32 82 38 83 L44 83 Q48 82 46 77 L45 68 M53 68 L52 77 Q50 82 55 83 L61 83 Q67 82 63 77 L62 66", fur, ink, 1.8);
+    companionOval(ctx, 40 + stride, 80 - Math.max(0, stride), 7, 3.6, cream, ink, 1.5);
+    companionOval(ctx, 58 - stride, 80 - Math.max(0, -stride), 7, 3.6, cream, ink, 1.5);
+    companionPath(ctx, "M38 80 L38 82 M42 80 L42 82 M56 80 L56 82 M60 80 L60 82", null, cat ? "#a398bb" : "#c9a784", 1);
+
+    companionPath(ctx, "M32 61 Q48 65 65 61 L64 67 Q48 72 33 67 Z", activity.autoJB ? "#bb4b87" : cat ? "#7651b5" : "#318d93", ink, 1.5);
+    companionOval(ctx, 49, 68, 3.3, 3.8, "#f7d37b", ink, 1.1);
+    companionPath(ctx, "M50 65.8 Q46.5 68 50 70.3 Q47 70.4 47 68 Q47 65.7 50 65.8", "#fff7d6");
+
+    ctx.save();
+    ctx.translate(48, 60 + breath + (sleeping ? 3 : 0));
+    ctx.rotate(sleeping ? -0.07 : Math.sin(step * 0.1) * (cat ? 0.012 : 0.02));
+    ctx.translate(-48, -60);
+    if (cat) {
+      companionPath(ctx, "M20 36 L22 11 Q22 7 26 10 L40 22 Q48 20 56 22 L70 10 Q74 7 74 12 L77 36 Q83 42 80 51 Q79 62 65 65 Q48 70 31 65 Q16 62 16 48 Q15 41 20 36 Z", fur, ink, 2.2);
+      companionPath(ctx, "M25 15 L27 32 L37 25 Z M70 15 L60 25 L71 32 Z", "#e7a9c7", ink, 1.2);
+      companionPath(ctx, "M21 39 Q25 33 28 34 M67 34 Q73 34 76 40", null, "#ddd0ff", 2.2);
+      companionPath(ctx, "M42 24 L45 30 M48 23 L48 31 M54 24 L51 30", null, "#8e73c1", 2.3);
+      companionOval(ctx, 39, 55, 9, 6, cream);
+      companionOval(ctx, 56, 55, 9, 6, cream);
+      if (blink || sleeping) {
+        companionPath(ctx, "M28 44 Q33 48 39 44 M57 44 Q62 48 68 44", null, ink, 2.2);
+      } else {
+        companionPath(ctx, "M27 43 Q32 36 40 42 Q39 50 31 48 Q28 47 27 43 Z M56 42 Q64 36 69 43 Q68 48 62 48 Q57 48 56 42 Z", "#bce8c5", ink, 1.5);
+        companionOval(ctx, 34, 43, 1.8, 4.3, ink);
+        companionOval(ctx, 62, 43, 1.8, 4.3, ink);
+        companionOval(ctx, 32.3, 41, 1.2, 1.4, "#fffdfa");
+        companionOval(ctx, 60.3, 41, 1.2, 1.4, "#fffdfa");
+      }
+      companionPath(ctx, "M44 51 Q48 49 52 51 L48 55 Z", "#cf83a7", ink, 1.1);
+      companionPath(ctx, "M48 55 L48 57 M41 57 Q44 61 48 57 Q52 61 55 57", null, ink, 1.3);
+      companionPath(ctx, "M27 52 L14 49 M27 56 L12 56 M28 60 L17 63 M68 52 L81 49 M69 56 L84 56 M67 60 L78 63", null, ink, 1.2);
+    } else {
+      companionPath(ctx, "M25 25 Q15 22 11 33 Q6 52 17 57 Q25 61 29 42 L31 29 Z M66 25 Q77 22 82 33 Q88 53 77 57 Q69 61 65 42 L62 29 Z", "#ad703e", ink, 2.2);
+      companionPath(ctx, "M24 32 Q24 21 46 20 Q68 19 73 32 L76 45 Q78 58 64 64 Q47 71 31 64 Q18 60 19 47 Z", fur, ink, 2.2);
+      companionPath(ctx, "M43 22 Q48 21 52 23 L55 43 Q48 48 40 43 Z", cream);
+      companionPath(ctx, "M25 27 Q17 26 15 37 L14 47 M71 27 Q78 28 79 39 L80 47", null, "#dca16a", 2.8);
+      companionPath(ctx, "M28 34 Q33 31 37 34 M59 34 Q63 31 68 34", null, ink, 1.6);
+      if (blink || sleeping) {
+        companionPath(ctx, "M28 42 Q33 46 38 42 M58 42 Q63 46 68 42", null, ink, 2.2);
+      } else {
+        companionOval(ctx, 33, 41, 4.6, 5.5, ink);
+        companionOval(ctx, 63, 41, 4.6, 5.5, ink);
+        companionOval(ctx, 31.5, 39, 1.6, 1.9, "#fffdfa");
+        companionOval(ctx, 61.5, 39, 1.6, 1.9, "#fffdfa");
+      }
+      companionOval(ctx, 48, 54, 18, 11, cream, "#d39c64", 1.2);
+      if (sleeping) {
+        companionPath(ctx, "M40 57 Q48 62 56 57", null, ink, 1.4);
+      } else {
+        companionPath(ctx, "M39 56 Q48 66 57 56 Q52 57 48 57 Q44 57 39 56 Z", ink);
+        companionPath(ctx, "M44 59 Q48 58 52 59 L52 63 Q48 69 44 63 Z", "#e99caa", ink, 1);
+        companionPath(ctx, "M48 61 L48 64", null, "#bf728b", 0.9);
+      }
+      companionPath(ctx, "M41 49 Q48 45 55 49 Q54 54 48 55 Q42 54 41 49 Z", ink);
+      companionPath(ctx, "M44 49 Q47 48 49 49", null, "#9c8177", 1.2);
+      companionPath(ctx, "M48 55 L48 57 M37 54 L38 54 M58 54 L59 54", null, ink, 1.2);
+    }
+    ctx.restore();
+    ctx.restore();
+    if (sleeping) {
+      companionPath(ctx, "M78 16 L85 16 L78 23 L85 23 M85 8 L90 8 L85 13 L90 13", null, cat ? "#9b87d1" : "#bd8b54", 1.7);
+    }
+    if (activity.autoJB) {
+      companionPath(ctx, "M10 15 L11.5 19 L16 20.5 L11.5 22 L10 26 L8.5 22 L4 20.5 L8.5 19 Z", "#efb9dc", "#96537a", 1);
+    }
+  }
+
   function getSprite(kind, blink, step, jump) {
     const base = [
       "................",
@@ -614,7 +751,11 @@
     return g;
   }
 
-  function drawPet(canvas, kind, blink, step, jump, scale) {
+  function drawPet(canvas, kind, blink, step, jump, scale, activity) {
+    if (kind === "cat" || kind === "dog") {
+      drawCompanion(canvas, kind, blink, step, jump, Math.max(0.7, Math.min(1.5, Number(scale) || 1)), activity);
+      return;
+    }
     const px = Math.max(2, Math.round(3 * scale));
     const w = 16 * px;
     const h = 13 * px;
@@ -685,22 +826,21 @@
     return bounds.right > bounds.left && bounds.bottom > bounds.top ? bounds : null;
   }
 
-  function visibleComposerPet(comp) {
-    const host = comp.closest("[data-cathorizon-pet-host]") || comp.parentElement;
-    for (const stage of host?.querySelectorAll(".gb-dog-pet-stage") || []) {
-      if (stage.dataset.cathorizonPet !== state.mascot.primary) continue;
-      const bounds = visiblePetBounds(stage);
-      const r = stage.getBoundingClientRect();
-      if (bounds && bounds.right - bounds.left >= r.width - 1 && bounds.bottom - bounds.top >= r.height - 1) return stage;
-    }
-    return null;
-  }
-
   function clearMascotDock() {
     mascotDock.querySelectorAll("canvas").forEach((cv) => { cv.width = 0; cv.height = 0; });
     mascotDock.replaceChildren();
     petSlots.length = 0;
     mascotDock.dataset.sig = "";
+  }
+
+  function companionActivity(comp) {
+    const host = comp?.closest("[data-cathorizon-pet-host]") || comp?.parentElement;
+    const stage = host?.querySelector(".gb-dog-pet-stage[data-cathorizon-pet]");
+    const toggle = comp?.querySelector('[data-slot="larpcode-abliterated-toggle"]') || document.querySelector('[data-slot="larpcode-abliterated-toggle"]');
+    return {
+      mode: stage?.dataset.petMode === "sleeping" ? "sleeping" : performance.now() < typingUntil || stage?.dataset.petMode === "walking" ? "walking" : "idle",
+      autoJB: toggle?.getAttribute("data-jb-active") === "true" || toggle?.getAttribute("aria-pressed") === "true",
+    };
   }
 
   function positionMascotDock() {
@@ -714,10 +854,7 @@
       return;
     }
     // A mounted but hidden/clipped native sprite cannot replace the fallback.
-    if (!state.mascot.duo && ["cat", "dog"].includes(state.mascot.primary) && visibleComposerPet(comp)) {
-      mascotDock.style.display = "none";
-      return;
-    }
+    // Studio now renders both single pets and pairs with the same original art.
     const r = comp.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0 || r.bottom < 0 || r.top > window.innerHeight) {
       mascotDock.style.display = "none";
@@ -737,6 +874,7 @@
 
   function syncMascots() {
     if (!document.body) return;
+    document.documentElement.dataset.chPetRenderer = "studio";
     if (!mascotDock.isConnected) document.body.appendChild(mascotDock);
     if (!state.mascot.enabled) {
       if (mascotDock.dataset.sig) clearMascotDock();
@@ -750,17 +888,21 @@
       clearMascotDock();
       mascotDock.dataset.sig = sig;
       desired.forEach((kind, idx) => {
-        const cv = el("canvas", { "data-cathorizon-pet": kind });
-        const wrap = el("div", {
+        const label = MASCOT_OPTIONS.find((option) => option.id === kind)?.label || kind;
+        const cv = el("canvas", { "data-cathorizon-pet": kind, "aria-hidden": "true" });
+        const wrap = el("button", {
+          type: "button",
           className: "ch-pr-pet",
-          dataset: { glow: state.mascot.glow ? "1" : "0" },
-          title: kind.toUpperCase() + " · Clique para interagir",
+          dataset: { glow: state.mascot.glow ? "1" : "0", kind, art: ["cat", "dog"].includes(kind) ? "companion" : "pixel" },
+          "aria-label": label + " · Fazer carinho",
+          title: label + " · Clique ou use Enter para fazer carinho",
         }, cv);
-        const slot = { cv, wrap, kind, jumpUntil: 0, phase: idx * 3 };
+        const slot = { cv, wrap, kind, jumpUntil: 0, phase: idx * 7, lastPaint: "" };
         wrap.addEventListener("click", () => {
-          slot.jumpUntil = performance.now() + 650;
+          slot.jumpUntil = reducedMotion() ? 0 : performance.now() + 650;
           const sp = el("span", {
             className: "ch-pr-spark",
+            "aria-hidden": "true",
             style: { color: idx === 0 ? "#c084fc" : "#f472b6" },
           }, idx === 0 ? "✦" : "♥");
           sp.style.setProperty("--dx", ((Math.random() - 0.5) * 28).toFixed(0) + "px");
@@ -1212,6 +1354,7 @@
 
   // --- Studio Modal & 6 Tabs ---
   let modalOpen = false;
+  let modalReturnFocus = null;
   let activeTab = "appearance";
   let previewRaf = 0;
   let previewElapsed = 0;
@@ -1249,7 +1392,7 @@
   ];
 
   const tabButtons = new Map();
-  const modalBody = el("div", { className: "ch-st-body" });
+  const modalBody = el("div", { className: "ch-st-body", "data-scrollable": true });
   const modalBackdrop = el("div", {
     className: "ch-st-backdrop",
     hidden: true,
@@ -1297,11 +1440,16 @@
 
   function openModal(tab) {
     if (!modalBackdrop.isConnected && document.body) document.body.appendChild(modalBackdrop);
+    if (!modalOpen) {
+      const active = document.activeElement;
+      modalReturnFocus = active instanceof HTMLElement && active !== document.body ? active : studioTrigger;
+    }
     if (tab && tabButtons.has(tab)) activeTab = tab;
     modalOpen = true;
     modalBackdrop.hidden = false;
     studioTrigger.setAttribute("aria-expanded", "true");
     selectTab(activeTab);
+    requestAnimationFrame(() => modalBackdrop.querySelector(".ch-st-close")?.focus({ preventScroll: true }));
   }
 
   function closeModal() {
@@ -1310,6 +1458,9 @@
     studioTrigger.setAttribute("aria-expanded", "false");
     stopPreviewLoop();
     stopCatalogPoll();
+    const target = modalReturnFocus;
+    modalReturnFocus = null;
+    if (target?.isConnected) requestAnimationFrame(() => target.focus({ preventScroll: true }));
   }
 
   function selectTab(id) {
@@ -1779,6 +1930,11 @@
         el("div", { className: "ch-st-card-head" },
           el("h3", { className: "ch-st-card-title" }, "HUD de Tokens & Heatmap de 84 dias"),
           el("div", { className: "ch-st-row" },
+            el("button", { type: "button", className: "ch-st-btn", onClick: () => {
+              const opener = studioTrigger;
+              closeModal();
+              requestAnimationFrame(() => window.__CATHORIZON_ONBOARDING__?.open(opener));
+            } }, "Reabrir guia"),
             el("label", { className: "ch-st-toggle" },
               el("input", { type: "checkbox", checked: state.hud.enabled, onChange: (e) => patchStudioState({ hud: { enabled: e.target.checked } }) }),
               "Pílula HUD flutuante",
@@ -2780,12 +2936,25 @@
     }
   };
   const onKeyDown = (e) => {
+    if (modalOpen && e.key === "Tab") {
+      const dialog = modalBackdrop.querySelector(".ch-st-modal");
+      const focusable = [...dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+        .filter((node) => !node.closest("[hidden]") && node.getClientRects().length > 0);
+      if (!focusable.length) { e.preventDefault(); return; }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        e.preventDefault(); first.focus();
+      }
+    }
     if (e.key === "Escape") {
       if (modalOpen) { e.preventDefault(); closeModal(); return; }
       if (mediaOpen) { e.preventDefault(); closeMediaPanel(); return; }
       if (hudDrawerOpen) { hudDrawerOpen = false; hudDrawer.style.display = "none"; return; }
     }
-    if (state.mascot.enabled && e.target && e.target.closest && e.target.closest("[data-component=composer]")) {
+    if (state.mascot.enabled && e.target && e.target.closest && e.target.closest('[data-component="composer"], [data-component="composer-editor"], [data-slot="new-session-composer"], [data-component="dock-prompt"], [data-cathorizon-pet-host]')) {
       typingUntil = performance.now() + 900;
     }
   };
@@ -2807,9 +2976,11 @@
   const petTimer = setInterval(() => {
     if (disposed || document.hidden || winBlurred || !state.mascot.enabled) return;
     positionMascotDock();
-    if (petSlots.length === 0) return;
-    petStep++;
+    if (petSlots.length === 0 || mascotDock.style.display === "none") return;
+    const reduce = reducedMotion();
+    if (!reduce) petStep++;
     const now = performance.now();
+    const activity = companionActivity(findVisibleComposer());
     for (let i = petSlots.length - 1; i >= 0; i--) {
       const s = petSlots[i];
       if (!s.cv.isConnected) {
@@ -2817,9 +2988,16 @@
         petSlots.splice(i, 1);
         continue;
       }
-      const blink = (petStep + s.phase) % 34 === 0;
-      const jump = now < s.jumpUntil || (now < typingUntil && (petStep + s.phase) % 4 === 0);
-      drawPet(s.cv, s.kind, blink, petStep + s.phase, jump, state.mascot.scale || 1);
+      const paintKey = reduce + "|" + activity.mode + "|" + activity.autoJB + "|" + window.devicePixelRatio;
+      if (reduce && s.lastPaint === paintKey) continue;
+      s.lastPaint = paintKey;
+      s.cv.dataset.petMode = activity.mode;
+      s.wrap.dataset.mode = activity.mode;
+      s.wrap.dataset.jbActive = String(activity.autoJB);
+      const blink = !reduce && (petStep + s.phase) % 34 === 0;
+      const jump = !reduce && now < s.jumpUntil;
+      s.cv.style.transform = !reduce && activity.mode === "walking" ? "translateX(" + (Math.sin((petStep + s.phase) * 0.23) * 4).toFixed(1) + "px)" : "none";
+      drawPet(s.cv, s.kind, blink, reduce ? 0 : petStep + s.phase, jump, state.mascot.scale || 1, activity);
     }
   }, 120);
 
@@ -2891,6 +3069,7 @@
       modalBackdrop.remove();
       document.documentElement.removeAttribute("data-ch-theme");
       document.documentElement.removeAttribute("data-ch-bg-active");
+      if (document.documentElement.dataset.chPetRenderer === "studio") document.documentElement.removeAttribute("data-ch-pet-renderer");
     },
   };
 })();

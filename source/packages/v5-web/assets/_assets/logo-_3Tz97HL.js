@@ -1,5 +1,9 @@
 import { createLocalComposerActions } from './cathorizon-composer-actions.js';
 import { parseLocalAction } from '../cathorizon-local-actions.js';
+import './cathorizon-access.js';
+import './cathorizon-jb-library.js';
+import './cathorizon-usage.js';
+import './cathorizon-onboarding.js';
 import { O as __ch_notify } from './current-BIhNefvl.js';
 import { F as __ch_r, T as __ch_l, a as __ch_u, c as __ch_d, h as __ch_m, x as __ch_y } from "./solid-DqNkeKnl.js";
 import { _ as __ch_x, c as __ch_C, f as __ch_w, u as __ch_M } from "./web-9Hb5TzXy.js";
@@ -5689,8 +5693,14 @@ function gs(e, t) {
         }
       }
     });
-  return Object.defineProperty(G, "model", {
-    get: () => e.controls().model
+  return Object.defineProperties(G, {
+    model: { get: () => e.controls().model },
+    usageContext: {
+      get: () => {
+        const session = e.kind === `active-session` ? e.session() : null;
+        return { sessionID: session?.id ?? null, location: { directory: session?.directory ?? n().directory } };
+      }
+    }
   }), h.register(`composer-editor`, () => [{
     id: `file.attach`,
     title: g.t(`prompt.action.attachFile`),
@@ -8807,6 +8817,7 @@ function ru(e) {
           variant: `ghost-muted`,
           size: `normal`,
           class: `px-0`,
+          "data-slot": `autojb-profile-trigger`,
           style: {
             height: `28px`,
             width: `20px`
@@ -8958,6 +8969,17 @@ function ru(e) {
                       var e = Bl();
                       return C(e, () => n.t(`user.autoJb.edit`)), e;
                     })()];
+                  }
+                }), m(X.Item, {
+                  class: `gb-rich-menu-action`,
+                  onSelect: () => {
+                    const trigger = document.querySelector('[data-slot="autojb-profile-trigger"]');
+                    const open = () => window.__CATHORIZON_JB_LIBRARY__?.open(trigger);
+                    if (typeof requestAnimationFrame === `function`) requestAnimationFrame(open);
+                    else setTimeout(open, 0);
+                  },
+                  get children() {
+                    return `Perfis JB`;
                   }
                 }), m(X.Item, {
                   class: `gb-rich-menu-action`,
@@ -10367,6 +10389,7 @@ var Bd = x(`<button type=button class=gb-pe-banner-btn title="Pausar envio para 
   Gd = x(`<div class="flex shrink-0 items-center">`),
   Kd = x(`<span class="hidden sm:block">`),
   qd = x(`<div data-slot=composer-actions class="flex shrink-0 items-center gap-1.5">`),
+  usageComposerButton = x(`<button type=button data-component=button-v2 data-variant=ghost-muted data-size=normal data-slot=composer-usage class="ch-usage-composer-button gap-1 px-1.5" aria-label="Uso da sessão" aria-haspopup=dialog style=height:28px>`),
   Jd = x(`<div><input type=file multiple class=hidden><form data-component=composer class="group/composer relative w-full overflow-clip rounded-xl bg-v2-background-bg-base"><div data-slot=composer-content class=min-h-0><div data-component=composer-scroll data-scrollable class="relative overflow-y-auto"><div data-component=composer-editor role=textbox aria-multiline=true autocomplete=off class="relative z-10 block w-full whitespace-pre-wrap bg-transparent ps-4 pe-[var(--composer-scroll-end)] pt-4 pb-2 text-[13px] font-[440] leading-5 text-v2-text-text-base focus:outline-none [&amp;_[data-mention=file]]:text-syntax-property [&amp;_[data-mention=agent]]:text-syntax-type [&amp;_[data-mention=reference]]:text-v2-text-text-muted"style=text-align:start></div></div></div><div class="flex h-11 shrink-0 items-center px-2"><div data-slot=composer-controls class="h-full min-w-0 flex-1 overflow-x-auto overscroll-x-contain no-scrollbar"><div class="flex h-full w-full min-w-0 items-center gap-0.5">`),
   Yd = x(`<button type=button class=gb-pe-banner-btn title="Enviar sua mensagem original sem aguardar">Enviar direto`),
   Xd = x(`<button type=button class="gb-pe-banner-btn gb-pe-banner-btn-muted"title="Cancelar e voltar ao rascunho (Esc)">Cancelar`),
@@ -10450,6 +10473,10 @@ function kf(e) {
     V = ``,
     H,
     U = !1,
+    usageButton,
+    usageController,
+    usageAnchor,
+    usageModule,
     ee = () => {
       let e = a?.list.find(e => `http` in e && e.http?.url);
       return e && `http` in e ? e : void 0;
@@ -10467,6 +10494,33 @@ function kf(e) {
       } catch {
         return;
       }
+    },
+    usageContext = () => {
+      const canonical = e.controller.usageContext;
+      let t = canonical?.location;
+      if (!t) try { t = typeof e.location === `function` ? e.location() : e.location ?? o?.location?.default?.(); } catch {}
+      let n = canonical ? canonical.sessionID : e.sessionID ?? e.session?.id ?? e.controller.sessionID ?? e.controller.state?.sessionID ?? e.controller.state?.session?.id;
+      return {
+        ...(n !== void 0 ? { sessionID: typeof n === `string` && /^ses_[A-Za-z0-9_-]+$/.test(n) ? n : null } : {}),
+        location: t ?? null,
+        model: e.activeModel ?? null
+      };
+    },
+    syncUsage = () => {
+      if (!usageButton) return;
+      let t = usageContext(),
+        n = window.__CATHORIZON_USAGE__;
+      if (!n?.mount) return;
+      if (t.sessionID) usageButton.dataset.sessionId = t.sessionID;
+      else delete usageButton.dataset.sessionId;
+      if (!usageController || usageAnchor !== usageButton || usageModule !== n) {
+        usageAnchor = usageButton;
+        usageModule = n;
+        usageController = n.mount(usageButton, t);
+      } else if (typeof usageController?.update === `function`) usageController.update(t);
+      else if (typeof usageController?.setContext === `function`) usageController.setContext(t);
+      else if (typeof n.setContext === `function`) n.setContext(t);
+      else if (typeof usageController?.setSession === `function` && t.sessionID) usageController.setSession(t.sessionID);
     },
     re = e => {
       g && (g.textContent = e, g.dispatchEvent(new InputEvent(`input`, {
@@ -10634,14 +10688,16 @@ function kf(e) {
       "pointer-events": K() === `normal` ? `auto` : `none`,
       transition: `opacity 200ms ease`
     }));
-  _(() => {
-    let t = e.controller.parts();
+    _(() => {
+      let t = e.controller.parts();
     if (!g) return;
     let n = ha(g, t),
       r = !n && _a(t) && ga(g),
       i = Ad(be, kd(n, r));
-    be = i.state, i.render && jf(g, t);
-  });
+      be = i.state, i.render && jf(g, t);
+    });
+  _(() => syncUsage());
+  s(() => usageModule?.unmount?.(usageButton));
   let Ce = () => {
     if (c.popover.type === `history` || c.popover.type === `command-menu`) return {
       value: c.popover.query,
@@ -10995,7 +11051,25 @@ function kf(e) {
       onApplyEnhanced: e => {
         U = !0, re(e);
       }
-    }), null), C(_, m(d, {
+    }), null), C(P, m(Y, {
+      type: `button`,
+      variant: `ghost-muted`,
+      size: `normal`,
+      class: `ch-access-composer-button gap-1 px-1.5`,
+      "data-slot": `composer-access`,
+      style: {
+        height: `28px`
+      },
+      "aria-label": `Acesso`,
+      title: `Acesso e permissões`,
+      onClick: () => window.__CATHORIZON_ACCESS__?.open(),
+      children: `Acesso`
+    }), null), C(P, (() => {
+      const button = usageComposerButton();
+      usageButton = button;
+      syncUsage();
+      return button;
+    })(), null), C(_, m(d, {
       get when() {
         return !fe();
       },

@@ -10,11 +10,13 @@ export const noTimeoutFetch = ((request: Parameters<typeof fetch>[0], init?: Req
  * live SSE / reasoning streams mid-response), the header timer is cleared the instant
  * headers arrive while still forwarding any caller `signal` (e.g. user Stop button).
  */
+export type FetchCall = (input: Parameters<typeof fetch>[0], init?: RequestInit) => Promise<Response>
+
 export async function fetchWithHeadersTimeout(
   input: Parameters<typeof fetch>[0],
   init: (RequestInit & { proxy?: string; timeout?: boolean | number }) | undefined,
   headerTimeoutMs: number,
-  customFetch: typeof fetch = fetch,
+  customFetch: FetchCall = fetch,
 ): Promise<Response> {
   const parentSignal = init?.signal ?? undefined
   const headerAbort = new AbortController()

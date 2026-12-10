@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "product": "CatHorizon",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "reference_version": "5.0.1",
   "reference_revision": "5.0.1-recovered.2",
   "reference_assembly_sha256": "f308b5ed41bef1452443e5441d82e9fe91a63f4d79ad248deea4dc42a8eba20d",
@@ -8157,14 +8157,14 @@
       "scaffold_sha256": "6c7801e9796b0c3744486232194df8c504eb18702fa827186eb6b411f41df140",
       "action": "identical",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "6c7801e9796b0c3744486232194df8c504eb18702fa827186eb6b411f41df140",
-      "final_bytes": 4000,
+      "final_sha256": "9638e5b72a3eed8b796a758d3723bfe7dadde80b75bf8262d9bd4003af47ef69",
+      "final_bytes": 3633,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/config/plugin/compatibility.ts",
       "module_index": 412,
       "sourcemap_occurrence_id": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/config/plugin/entry-observer.ts",
@@ -11477,8 +11477,8 @@
       "scaffold_sha256": "003c41edd6fcb1b91b4a6c75ab55841d50815260c64f1274a3ba8c3b82822715",
       "action": "deferred_adaptation",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "2dc9b3a5bdcedcf0e4b5d275e8b4561c8079a2612005b78ca49aaa773bd11d8b",
-      "final_bytes": 9401,
+      "final_sha256": "51f8b70bdcf666aab909e9df39b366e6fb4041dea245dabdb4dff5792d81a456",
+      "final_bytes": 9088,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/larpcode-egress.ts",
       "module_index": 38,
@@ -12657,14 +12657,14 @@
       "scaffold_sha256": "bb32e5b770bcc548f77b3a22e59d6b3b56c84e921d6325c79c0e2d7e4b3fd029",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "4b98affbaa2db1a82392b0885501ff9bee51a183422e0f9657c51c9efc62bcbc",
-      "final_bytes": 4435,
+      "final_sha256": "851223b793663a97f4c936b8473e7f0f6f51c39843d481cfa8d319c1f38247cd",
+      "final_bytes": 4127,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/plugin/larpcode-auto-rotate.ts",
       "module_index": 412,
       "sourcemap_occurrence_id": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/plugin/larpcode-jb-enforce.ts",
@@ -12877,14 +12877,14 @@
       "scaffold_sha256": "d13775245fb544db0dc5446c29cd26d2fb5c1275918861bbb5188d5eae949458",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "54d23950ba60df319827b50faeb59342e4170895389b7d53f61df44885f91248",
-      "final_bytes": 117773,
+      "final_sha256": "f96cb5528f478f1239cfe98029a6d5fb7e507a69b768cf72cd0f878228a0e220",
+      "final_bytes": 118428,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/plugin/provider/beaverai.ts",
       "module_index": 412,
       "sourcemap_occurrence_id": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/plugin/provider/cerebras.ts",
@@ -13797,14 +13797,14 @@
       "scaffold_sha256": "d30022b2ebda8e36bed228ddb03ede9150320914574da794f7393fb066d904be",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "a1d6fabc7d276ed4fd90ee68fd632ea5b58bde4ec24a9c9b30582e90593c7300",
-      "final_bytes": 56788,
+      "final_sha256": "19e75711642b85f55cb247e3a0c4f9a13dba37193b50abdd09c5199f5b4257ba",
+      "final_bytes": 57635,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/plugin/provider/larpcode-keyless.ts",
       "module_index": 412,
       "sourcemap_occurrence_id": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/plugin/provider/larpcode-public-chat-bridge.ts",
@@ -13817,14 +13817,14 @@
       "scaffold_sha256": null,
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "75fc9e28429cae00b44a50f8b1ec8308a3662bb9ae257c7fc3f87ea9c1f56ab7",
-      "final_bytes": 29519,
+      "final_sha256": "dd916a7e126a056b8a68bde57cae99ba17e07409ecd6261943a218cca74505c9",
+      "final_bytes": 29211,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/plugin/provider/larpcode-public-chat-bridge.ts",
       "module_index": 412,
       "sourcemap_occurrence_id": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/plugin/provider/larpcode-web-models.ts",
@@ -14117,14 +14117,14 @@
       "scaffold_sha256": "91e31230163ab46b8e02c4e0e8914a9fe35f86066a73601c9874c9ac4def54a3",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "44cb4be6b20b595eda22aabfa1fbd6780bbd6852c8f0ad5cb7725cc439bd9908",
-      "final_bytes": 43492,
+      "final_sha256": "85051050c978da8adf0efe47b5da04c39e24d57c188f4c925a25060b5fc201f4",
+      "final_bytes": 44090,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/plugin/provider/pollinations.ts",
       "module_index": 412,
       "sourcemap_occurrence_id": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/plugin/provider/prompt-cache-key.ts",
@@ -15497,14 +15497,14 @@
       "scaffold_sha256": "38bdaefb37a50e91aa2ba1b0e07314fc156d8c406585cc81c87255103259585b",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "024065952311dafedde335f82cc3655425dfc3d470a614df0975f99abcf63720",
-      "final_bytes": 23519,
+      "final_sha256": "ad8828b37117372558ea0a93d166be28018021e45eb1cf13df6c870a5d504023",
+      "final_bytes": 23940,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/session/gambiarra-backend-context.ts",
       "module_index": 401,
       "sourcemap_occurrence_id": "occ_56fb0254b1612ce2aa68fbdac14c1bc0c4a041533106cc2997769f199ade5a94",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/session/gambiarra-vision-bridge.ts",
@@ -15517,14 +15517,14 @@
       "scaffold_sha256": null,
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "f9d5465629dc822a2d3bcb6f6081eb8f226a20a6ddcea057893d20658c976b44",
-      "final_bytes": 15394,
+      "final_sha256": "11198e21a6c17fd2a863592c7048ae058de5bbe6d2f95dc5c299c9cecac69479",
+      "final_bytes": 15426,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/session/gambiarra-vision-bridge.ts",
       "module_index": 401,
       "sourcemap_occurrence_id": "occ_56fb0254b1612ce2aa68fbdac14c1bc0c4a041533106cc2997769f199ade5a94",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/session/generate.ts",
@@ -15877,14 +15877,14 @@
       "scaffold_sha256": "b4979faee0552e371f42ab57f837499676d6592c471dd424ec5aa13fe26d783d",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "fd5ef5f42d9041130edd118b4430413e39e50bde30cf935bb36fd60c3c302c3b",
-      "final_bytes": 33199,
+      "final_sha256": "f912832ac7dec2712e8e90d3e5ed734d76fc10c3f9fdac918589a26eb920b268",
+      "final_bytes": 33206,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/session/runner/llm.ts",
       "module_index": 412,
       "sourcemap_occurrence_id": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/session/runner/max-steps.ts",
@@ -17597,14 +17597,14 @@
       "scaffold_sha256": null,
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "ca7c773c71a82ce81296f6e55df9e877b48cc434fb105cc4f4211de9e6f5dc3a",
-      "final_bytes": 96353,
+      "final_sha256": "5ea014ff4733df50baf34ee5aacddde06fdd39ae30217a09e8beeab90aead324",
+      "final_bytes": 96628,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/web-models/adapters.ts",
       "module_index": 398,
       "sourcemap_occurrence_id": "occ_206be4f6d2b05728935edb15d5e94b6175f2877644ae4732860171dcc7d6a24f",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/web-models/cdp.ts",
@@ -17637,14 +17637,14 @@
       "scaffold_sha256": null,
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "7fe79fc05ae2fee91497713a9ddc6c2cd12881523c860081092c326ae3a49887",
-      "final_bytes": 48662,
+      "final_sha256": "419dde9098bc90b2b7165f9244300bc1baa5fd1414f1055d58ec1784bc932868",
+      "final_bytes": 45240,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/web-models/manager.ts",
       "module_index": 398,
       "sourcemap_occurrence_id": "occ_206be4f6d2b05728935edb15d5e94b6175f2877644ae4732860171dcc7d6a24f",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/web-models/tool-bridge.ts",
@@ -30372,14 +30372,14 @@
       "scaffold_sha256": "b0c040d9d2190c0b9fc403fe3828b4e6abaf1981427293b1f0299065eee52821",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "cfdd2acad11b962abfbd99aab022d6bd2629ace240d49b1e990fb934cb990993",
-      "final_bytes": 8298,
+      "final_sha256": "f5b905305ac6601c58c2292c7014409d999f5b6291329d681cb61d920d32f8c4",
+      "final_bytes": 7369,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/util/src/larpcode-account-renewal.ts",
       "module_index": 38,
       "sourcemap_occurrence_id": "occ_9b14a3869a72e7c259da1d2bf7c7b6724f0cc06d5d99688fb87a1b76fe00f0a3",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/util/src/larpcode-bootstrap.ts",
@@ -30452,14 +30452,14 @@
       "scaffold_sha256": "3e29a0fef1a59fd0acbbe1e17dbd1ae8d809d8211745a1941d500c9092fdabe1",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "8a4a25430f9d4481effedde99f64e1a269cf7d9bb0dfef975fc6de760f77cf4e",
-      "final_bytes": 12743,
+      "final_sha256": "30125d5b0457df8e5ca35bfb40b4f87a52b805f19ba3ffb454d0ac3b322a622f",
+      "final_bytes": 21046,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/util/src/larpcode-egress.ts",
       "module_index": 38,
       "sourcemap_occurrence_id": "occ_9b14a3869a72e7c259da1d2bf7c7b6724f0cc06d5d99688fb87a1b76fe00f0a3",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/util/src/larpcode-fallback-slot.ts",
@@ -30492,8 +30492,8 @@
       "scaffold_sha256": "464770c1c0ca817c21117c24100abeafc5d9a93ec9fc95e7c758fd1e16c8e658",
       "action": "deferred_adaptation",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "f6eb54c7d97ca2e71b76dff71928f43aa3f28cf3a9969eed1fff4a882f544e8b",
-      "final_bytes": 155426,
+      "final_sha256": "d5ecd198c34a3fe8a8153059690eaf9969ad9a3cf8771b5fd106c45ad2852a6c",
+      "final_bytes": 154664,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/util/src/larpcode-impersonate-fetch.ts",
       "module_index": 38,
@@ -30552,8 +30552,8 @@
       "scaffold_sha256": "6ec0aec687879e03f66d9d4281d9ce65e7125a8df9234d69e7aeef4fabe340f0",
       "action": "deferred_adaptation",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "6ec0aec687879e03f66d9d4281d9ce65e7125a8df9234d69e7aeef4fabe340f0",
-      "final_bytes": 22301,
+      "final_sha256": "564c3ab519bb2a3e506d056d2c2d3e05b1da77538fa4445b0038880bf5a931e7",
+      "final_bytes": 22291,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/util/src/larpcode-warp.ts",
       "module_index": 38,
@@ -30572,14 +30572,14 @@
       "scaffold_sha256": "40e06fe1e197743162948f66bb930eea55d871fee965abbfe74ecab24d38a29e",
       "action": "identical",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "40e06fe1e197743162948f66bb930eea55d871fee965abbfe74ecab24d38a29e",
-      "final_bytes": 1637,
+      "final_sha256": "28b117dbe5358079f4b623cc98be67d2ff8b7cbecc85a5aa88788785cbf992b6",
+      "final_bytes": 1737,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/util/src/no-timeout-fetch.ts",
       "module_index": 209,
       "sourcemap_occurrence_id": "occ_9feaf9cdef159a99e7f95eb88ec876e9b9ee27deaa9ba22151dc8d108090c7ee",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/util/src/npm-config.ts",
@@ -30974,8 +30974,8 @@
   "extraction_evidence": "ev_44ea639a96b7788d6464c5b2108f37047041280ff80dc3ab63529215a5de6734",
   "license_policy": "NOASSERTION for recovered material unless a specific preserved notice establishes its license",
   "final_state_counts": {
-    "cathorizon_adaptation": 59,
-    "matches_sealed_reference": 1482
+    "cathorizon_adaptation": 73,
+    "matches_sealed_reference": 1468
   },
   "hashes_synchronized": true
 }

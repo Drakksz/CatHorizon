@@ -1,0 +1,25 @@
+{
+  "version": "0.5.0",
+  "success": true,
+  "setup_sha256": "6a60776ab268d44563c8c9a7f3ea67b921d5a46dcbf7456a5ec854d3ac2b5444",
+  "setup_bytes": 352138752,
+  "payload_sha256": "fbf6eb7b9f1ffaf48728e05a197e8c09bd1443fd58c577843083d9ed90c47c3f",
+  "payload_bytes": 350339717,
+  "payload": {
+    "archive": "CatHorizon-Payload.zip",
+    "files": 39,
+    "expanded_size": 556987387,
+    "inventory_verified": true,
+    "version": "0.5.0",
+    "engine_sha256": "aeea40249db788a1e9d2cfda689d0e12874a53eaa61bc2233d7e20b044f02fee",
+    "engine_bytes": 309289472,
+    "engine_manifest_verified": true
+  },
+  "embedding": {
+    "payload_size": 350339717,
+    "payload_sha256": "fbf6eb7b9f1ffaf48728e05a197e8c09bd1443fd58c577843083d9ed90c47c3f",
+    "setup_file_offset": 1043392,
+    "exact_bytes_embedded": true
+  },
+  "scope": "Exact final setup and payload integrity before authorized installation; source archive and full release verification remain separate"
+}

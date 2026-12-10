@@ -1,0 +1,21 @@
+{
+  "version": "0.5.0",
+  "success": false,
+  "scope": "First packaging attempt using engine build 20261210-124234-8e5bc2; preserved for diagnosis",
+  "directory": "dist/release-0.5.0-candidate-1",
+  "engine_sha256": "a2574943d7e75905e7cf193cb3ab7b2dd16625039cb1fea737e542f07b8605a6",
+  "setup": {
+    "bytes": 354589184,
+    "sha256": "cd57e87459dacb3fbb55f1795b05c1367a69b8a57b74c1beae3fba93504fc2be",
+    "compiled": true,
+    "executed": false
+  },
+  "failed_stage": "source_archive",
+  "error": "Delivery input changed after provenance synchronization: analysis/release-0.5.0-release-notes.md.",
+  "installation_executed": false,
+  "publication_executed": false,
+  "limits": [
+    "Payload and setup generation did not complete the three-artifact release verification.",
+    "A later diagnostic source change requires a new engine and package; these files remain a previous candidate."
+  ]
+}

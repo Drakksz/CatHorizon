@@ -1,4 +1,4 @@
-import { activeWarpProxyUrl } from "@opencode/util/larpcode-egress"
+import { activeWarpProxyUrl, isInfiniteEgressModel, isIpWideEgressError, recordEgressModel, runFreeFallback } from "@opencode/util/larpcode-egress"
 import { renewAllowance } from "@opencode/util/larpcode-account-renewal"
 import * as LarpcodeSettings from "@opencode/util/larpcode-settings"
 import { fetchWithHeadersTimeout } from "@opencode/util/no-timeout-fetch"
@@ -503,6 +503,7 @@ const KEYLESS_MODELS = [
 export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
   id: "larpcode.provider.pollinations",
   effect: Effect.fn(function* (ctx) {
+    const catalog = yield* Model.Service
     yield* ctx.integration.transform((integrations) => {
       integrations.remove(PROVIDER_ID)
     })
@@ -953,8 +954,13 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
           const retryBody = compactPollinationsBody(rawBody)
 
           // On 429/402/500/503 rotate WARP/Tor egress first, then retry Pollinations on the fresh IP!
-          if (status === 429 || status === 402 || status === 500 || status === 503) {
-            yield* Effect.promise(() => renewAllowance(`pollinations ${status}`).catch(() => false))
+          const catalogModel = yield* catalog.get(evt.model.providerID, evt.model.id)
+          if (!catalogModel || !isInfiniteEgressModel(evt.model.providerID, catalogModel)) return
+          recordEgressModel(catalogModel, catalogModel.modelID)
+          const errorText = yield* Effect.promise(() => evt.response.clone().text().catch(() => ""))
+          if (status === 402 || /BudgetLimit|GoUsageLimit|billing|insufficient[_ ]quota/i.test(errorText)) return
+          if (isIpWideEgressError(status, errorText)) {
+            yield* Effect.promise(() => renewAllowance(`pollinations ${status}`, false, catalogModel).catch(() => false))
           }
           const retryProxy =
             settings.egress === "warp"
@@ -1030,7 +1036,7 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
               } as Record<string, string>,
             },
           ]
-          const rescueWinner = yield* Effect.promise(async () => {
+          const rescueWinner = yield* Effect.promise(() => runFreeFallback(async () => {
             let baseObj: Record<string, unknown>
             try {
               baseObj = JSON.parse(retryBody) as Record<string, unknown>
@@ -1076,7 +1082,7 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
             } catch {
               return undefined
             }
-          })
+          }))
           if (rescueWinner) {
             void evt.response.body?.cancel().catch(() => undefined)
             evt.response = rescueWinner

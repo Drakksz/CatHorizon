@@ -1,0 +1,57 @@
+{
+  "version": "0.5.0",
+  "success": true,
+  "engine_sha256": "a2574943d7e75905e7cf193cb3ab7b2dd16625039cb1fea737e542f07b8605a6",
+  "compiled_manifest_sha256": "9884fac6e5c692575791025f376bbeb0f33241fec1ee4c52fdbdf8476f42b40d",
+  "source_test_report": "analysis/release-0.5.0-network-source-tests-candidate-2.json",
+  "source_test_report_sha256": "5e1ea0f048a044bbebc312e09db1c8ae7a73169b62513632a937318e20d5bc36",
+  "bindings": [
+    {
+      "path": "source/packages/util/src/larpcode-egress.ts",
+      "matches_compiled_input": true
+    },
+    {
+      "path": "source/packages/util/src/larpcode-warp.ts",
+      "matches_compiled_input": true
+    },
+    {
+      "path": "source/packages/util/src/larpcode-account-renewal.ts",
+      "matches_compiled_input": true
+    },
+    {
+      "path": "source/packages/util/src/larpcode-impersonate-fetch.ts",
+      "matches_compiled_input": true
+    },
+    {
+      "path": "source/packages/util/src/no-timeout-fetch.ts",
+      "matches_compiled_input": true
+    },
+    {
+      "path": "source/packages/core/src/larpcode-egress.ts",
+      "matches_compiled_input": true
+    },
+    {
+      "path": "source/packages/core/src/plugin/larpcode-auto-rotate.ts",
+      "matches_compiled_input": true
+    },
+    {
+      "path": "source/packages/core/src/plugin/provider/larpcode-keyless.ts",
+      "matches_compiled_input": true
+    },
+    {
+      "path": "source/packages/core/src/plugin/provider/pollinations.ts",
+      "matches_compiled_input": true
+    },
+    {
+      "path": "source/packages/core/src/plugin/provider/larpcode-public-chat-bridge.ts",
+      "matches_compiled_input": true
+    },
+    {
+      "path": "source/packages/core/src/plugin/provider/beaverai.ts",
+      "matches_compiled_input": true
+    }
+  ],
+  "scope": "Initial candidate compiled input identity; source tests used mocks and do not prove real IP rotation",
+  "preserved_candidate_manifest": "analysis/build-output-history/engine-0.5.0-candidate-1/release-0.5.0-engine-inputs.json",
+  "timestamp_note": "Source-test report recorded_at_utc is incorrect (00:00Z); auxiliary confirmed hashes at 2026-12-10T15:43:52Z, after final edit 15:29:43Z and seal 15:40Z."
+}

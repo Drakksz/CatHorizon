@@ -1,0 +1,60 @@
+{
+  "version": "0.5.0",
+  "status": "failed_attempts_preserved",
+  "inference_attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "engine_sha256": "aeea40249db788a1e9d2cfda689d0e12874a53eaa61bc2233d7e20b044f02fee",
+      "model": "ovhcloud/DeepSeek-V4.1-Flash-1017",
+      "upstream_statuses": [
+        429
+      ],
+      "remote_model_response_verified": false,
+      "response_repetition_rejected": true,
+      "cleanup": {
+        "exited": true,
+        "tree_termination_confirmed": true,
+        "scope": "private Job assigned before engine creation",
+        "forced_owned_job": true
+      },
+      "temporary_profile_removed": false,
+      "private_report_sha256": "e95122f901e20347dae0f34869a1ee292f0f3c91d5eabd0103d63498a31d3beb"
+    },
+    {
+      "attempt": 2,
+      "status": "failed",
+      "engine_sha256": "aeea40249db788a1e9d2cfda689d0e12874a53eaa61bc2233d7e20b044f02fee",
+      "model": "ovhcloud/DeepSeek-V4.1-Flash-1017",
+      "upstream_statuses": [
+        429
+      ],
+      "remote_model_response_verified": false,
+      "response_repetition_rejected": true,
+      "cleanup": {
+        "exited": true,
+        "tree_termination_confirmed": true,
+        "scope": "private Job assigned before engine creation",
+        "forced_owned_job": true
+      },
+      "temporary_profile_removed": true,
+      "private_report_sha256": "e250f8e68064f4432724232dfa6c1acf2fbe822692008d8bed8ed1d224b2bf8f"
+    }
+  ],
+  "installed_ui_attempt": {
+    "attempt": 1,
+    "status": "failed",
+    "checks": 0,
+    "error": "Playwright wait_for_function used a string expression incompatible with the installed WebView2 Content Security Policy.",
+    "profile_preserved_across_owned_launch": true,
+    "cleanup": {
+      "scope": "private Job Object containing only the created installer and its descendants",
+      "wm_close_sent": true,
+      "forced_owned_job": true,
+      "root_exit_code": 1,
+      "root_stopped": true
+    },
+    "private_report_sha256": "a652694bf9f0add4d49f64130200f55555864f649a4cc0f3df914a5dff853554"
+  },
+  "scope": "Failures retained separately from subsequent final evidence; no remote inference or installed UI success claimed here"
+}

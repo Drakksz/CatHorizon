@@ -36,7 +36,7 @@ class Fixture(BaseHTTPRequestHandler):
         elif route in ("/_assets/cathorizon-access.js", "/_assets/cathorizon-access.css"):
             self.respond((ASSETS / route[1:]).read_bytes(), "text/javascript" if route.endswith(".js") else "text/css")
         else:
-            self.respond(b'<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Private access fixture</title><link rel="stylesheet" href="/_assets/cathorizon-access.css"><body style="background:#111;color:white;font-family:system-ui"><h1>Fixture local CatHorizon</h1><script defer src="/_assets/cathorizon-access.js"></script></body></html>', "text/html; charset=utf-8")
+            self.respond(b'<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Private access fixture</title><link rel="stylesheet" href="/_assets/cathorizon-access.css"><body style="background:#111;color:white;font-family:system-ui"><h1>Fixture local CatHorizon</h1><button type="button" id="access-trigger">Acesso</button><script defer src="/_assets/cathorizon-access.js"></script><script>addEventListener("DOMContentLoaded",()=>document.getElementById("access-trigger").onclick=()=>window.__CATHORIZON_ACCESS__?.open())</script></body></html>', "text/html; charset=utf-8")
 
     def do_PATCH(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))

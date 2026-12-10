@@ -129,7 +129,7 @@ function inspectCurrentTurnToolUsage(
     readonly content: ReadonlyArray<{
       readonly type: string
       readonly name?: string
-      readonly text?: string
+      readonly text?: string | null
       readonly input?: unknown
       readonly result?: unknown
     }>

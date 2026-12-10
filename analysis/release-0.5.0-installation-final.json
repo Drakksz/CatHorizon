@@ -1,0 +1,84 @@
+{
+  "version": "0.5.0",
+  "success": true,
+  "setup_sha256": "6a60776ab268d44563c8c9a7f3ea67b921d5a46dcbf7456a5ec854d3ac2b5444",
+  "payload_sha256": "fbf6eb7b9f1ffaf48728e05a197e8c09bd1443fd58c577843083d9ed90c47c3f",
+  "expected_payload_files": 39,
+  "setup_payload_embedding_verified": true,
+  "installation_executed": true,
+  "reinstallation_executed": true,
+  "real_webview2_button_clicks": true,
+  "runs": [
+    {
+      "phase": "01-install",
+      "success": true,
+      "progress": "100%",
+      "cleanup": {
+        "scope": "private Job Object containing only the created installer and its descendants",
+        "wm_close_sent": false,
+        "forced_owned_job": false,
+        "root_exit_code": 0,
+        "root_stopped": true
+      },
+      "error": null,
+      "network_selection_restored": false,
+      "validation": {
+        "verified_files": 39,
+        "uninstall_registry_verified": true,
+        "user_path_verified": true,
+        "start_menu_shortcuts_verified": true,
+        "graphical_shortcut_without_console": true,
+        "interactive_cli_shortcut_preserved": true,
+        "installed_launcher_sources_match": true
+      },
+      "approved_payload_binding": true
+    },
+    {
+      "phase": "02-reinstall",
+      "success": true,
+      "progress": "100%",
+      "cleanup": {
+        "scope": "private Job Object containing only the created installer and its descendants",
+        "wm_close_sent": false,
+        "forced_owned_job": false,
+        "root_exit_code": 0,
+        "root_stopped": true
+      },
+      "error": null,
+      "network_selection_restored": false,
+      "validation": {
+        "verified_files": 39,
+        "uninstall_registry_verified": true,
+        "user_path_verified": true,
+        "start_menu_shortcuts_verified": true,
+        "graphical_shortcut_without_console": true,
+        "interactive_cli_shortcut_preserved": true,
+        "installed_launcher_sources_match": true
+      },
+      "approved_payload_binding": true
+    }
+  ],
+  "preservation": [
+    {
+      "phase": "01-install",
+      "protected_files": 21,
+      "all_protected_files_unchanged": true,
+      "database_and_wal_unchanged": true
+    },
+    {
+      "phase": "02-reinstall",
+      "protected_files": 21,
+      "all_protected_files_unchanged": true,
+      "database_and_wal_unchanged": true
+    }
+  ],
+  "private_recovery_created": true,
+  "model_request": false,
+  "private_source_report_sha256": "923a04f32bad93faa2e46102398cbbf7868b3394e3272e57374dfb4690ea6636",
+  "limits": [
+    "Shortcut targets are verified; this does not measure every transient console window.",
+    "WARP installation and connectivity follow the real wizard options; an existing installation is not proof of a fresh MSI install.",
+    "Database comparison applies before opening the updated application.",
+    "No remote model or antivirus test is performed by this installer harness."
+  ]
+}

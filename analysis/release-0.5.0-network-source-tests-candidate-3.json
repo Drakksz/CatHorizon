@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "version": "0.5.0",
+  "candidate": "candidate-3",
+  "responsible": "aux3",
+  "recorded_at_utc": "2026-12-10T15:55:10.8648923Z",
+  "status": "passed_scoped_source_checks_frozen",
+  "scope": {
+    "task": "Corrigir somente a observabilidade segura do sink de diagnóstico egress instalado pelo impersonate fetch.",
+    "production_changes": ["source/packages/util/src/larpcode-impersonate-fetch.ts"],
+    "new_tests": [
+      "source/packages/util/test/cathorizon-egress-diagnostics.test.ts",
+      "source/packages/util/test/fixtures/cathorizon-egress-diagnostics-child.ts"
+    ],
+    "rotation_behavior_changed": false,
+    "other_sources_docs_tools_changed": false,
+    "delegated_subagents": 0
+  },
+  "freeze": {
+    "frozen": true,
+    "file_count": 17,
+    "production_file_count": 11,
+    "test_file_count": 6,
+    "hash_algorithm": "SHA-256",
+    "paths_relative_to": "CatHorizon",
+    "source_changes_after_final_checks": 0,
+    "changed_after_seal": true,
+    "seal_reference": "050-stable-candidate-4",
+    "seal_at_utc_reported_by_main": "2026-12-10T15:40:00Z",
+    "changed_production_source_last_write_utc": "2026-12-10T15:54:14.0649316Z",
+    "existing_build_reported_by_main": "a257",
+    "rebuild_required": true,
+    "previous_build_and_manifest_must_be_preserved": true,
+    "note": "A alteração autorizada ocorreu após o selo. A coordenação deve preservar a tentativa anterior e seu manifesto e gerar novo build que inclua estes bytes. Este auxiliar não executou build nem modificou artefatos."
+  },
+  "preserved_reports": [
+    {
+      "path": "analysis/release-0.5.0-network-source-tests.json",
+      "sha256": "b79ea28a58ac51534932d1c8985a386ee8407682f73f3397011bcf4e463b3314"
+    },
+    {
+      "path": "analysis/release-0.5.0-network-source-tests-candidate-2.json",
+      "sha256": "5e1ea0f048a044bbebc312e09db1c8ae7a73169b62513632a937318e20d5bc36"
+    }
+  ],
+  "change": {
+    "cause": "O sink anterior descartava todas as mensagens egress e gravava apenas routing.egress, impedindo distinguir etapas e resultado final nesse canal.",
+    "matching": "Switch com igualdade exata; não remove espaços, não aceita prefixos/sufixos e não interpola texto recebido.",
+    "messages_to_fixed_events": [
+      { "message": "[warp] initial status=connected", "event": "routing.warp-started" },
+      { "message": "[warp] disconnected status=disconnected", "event": "routing.warp-disconnected" },
+      { "message": "[warp] status after reconnect=connected", "event": "routing.warp-reconnected" },
+      { "message": "[warp] retry status=connected", "event": "routing.warp-reconnected" },
+      { "message": "[egress] mode=warp post_status=rotated", "event": "routing.warp-rotated" },
+      { "message": "[egress] mode=warp post_status=same_ip", "event": "routing.warp-same-ip" },
+      { "message": "[egress] mode=warp post_status=unverified", "event": "routing.warp-unverified" },
+      { "message": "[egress] mode=warp post_status=failed", "event": "routing.warp-failed" },
+      { "message": "[egress] mode=warp post_status=skipped", "event": "routing.warp-skipped" }
+    ],
+    "all_other_messages_event": "routing.egress",
+    "final_state_source": "Somente a mensagem mode=warp post_status emitida pelo coordenador runEgressRotation após validar seu resultado.",
+    "warp_post_status_alone_is_final_proof": false,
+    "raw_message_forwarded_to_diag": false,
+    "raw_ip_body_error_headers_forwarded_to_diag": false,
+    "event_metadata": "Nenhum metadado da mensagem recebida é passado ao diag; o registro contém apenas o identificador fixo e o timestamp já existente.",
+    "existing_diag_event_regex_compatible": true
+  },
+  "execution": {
+    "bun_version": "1.4.4",
+    "bun_revision": "38afee6c8",
+    "bun_executable": "%LOCALAPPDATA%/npm-cache/_npx/9ec17c29a94a501f/node_modules/bun/bin/bun.exe",
+    "platform": "win32",
+    "new_fixture_child_scenarios": ["events", "privacy", "coordinator"],
+    "profile_isolation": ["XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME"],
+    "temporary_parent": "%LOCALAPPDATA%/Temp/opencode",
+    "fixture_contract": "Importa o sink de produção, captura seu registro sem substituir o callback e conecta esse callback ao coordenador real. Lê o log JSON gerado no perfil temporário.",
+    "network_and_command_guards": "fetch, fetch.preconnect, node:net.connect, execFile e spawn falham se acionados no novo fixture; nenhuma chamada ocorreu.",
+    "product_runtime_started": false,
+    "external_network_requests_executed": false,
+    "real_warp_or_tor_commands_executed": false,
+    "remote_model_called": false,
+    "build_executed": false,
+    "installation_executed": false,
+    "publication_executed": false
+  },
+  "checks": [
+    {
+      "id": "diagnostic_sink_privacy_events_and_network_regressions",
+      "cwd": "source/packages/util",
+      "command": "bun test test/cathorizon-egress-diagnostics.test.ts test/cathorizon-egress-rotation.test.ts",
+      "exit_code": 0,
+      "passed": 30,
+      "failed": 0,
+      "bun_expect_calls": 154,
+      "duration_ms": 1439,
+      "new_diagnostic_tests": 3,
+      "existing_rotation_regressions": 27,
+      "coverage": [
+        "Todos os nove formatos exatos emitiram os oito eventos fixos previstos; reconexão normal e retry compartilham o mesmo evento.",
+        "IPs fictícios IPv4/IPv6, token, cabeçalho, corpo, erro e URL com query privada não aparecem no log produzido pelo sink.",
+        "Prefixos, sufixos, newline, CRLF, NUL, ANSI e espaços extras não são promovidos a eventos de estado.",
+        "Estados Tor e mensagens [warp] post_status permanecem routing.egress.",
+        "Coordenador real exercitado para rotated, same_ip, unverified, failed, skipped e exceção.",
+        "Rotated otimista foi rejeitado pelo coordenador para IP igual, mesma /64 e família diferente; evento final correspondeu ao resultado validado.",
+        "Cada registro do novo fixture contém somente event; identificadores passam na regex já usada pelo diag.",
+        "Regressões existentes de fallback OFF, WarpProxy trace/cache, endpoint fixado, família, singleflight, cooldown e teto continuam passando."
+      ],
+      "assertion_count_note": "154 é a contagem do Bun; as asserções node:assert nos processos filhos são adicionais e não foram somadas."
+    },
+    {
+      "id": "util_targeted_typecheck",
+      "cwd": "source/packages/util",
+      "command": "bun check --no-script --no-pretty src/larpcode-egress.ts src/larpcode-warp.ts src/larpcode-account-renewal.ts src/larpcode-impersonate-fetch.ts src/no-timeout-fetch.ts test/cathorizon-egress-rotation.test.ts test/fixtures/cathorizon-egress-child.ts test/cathorizon-egress-diagnostics.test.ts test/fixtures/cathorizon-egress-diagnostics-child.ts",
+      "exit_code": 0,
+      "checked_files": 15,
+      "errors": 0,
+      "duration_ms": 100.14
+    }
+  ],
+  "earlier_failed_checks_this_revision": [
+    {
+      "path": "source/packages/util/test/fixtures/cathorizon-egress-diagnostics-child.ts",
+      "code": "TS2352",
+      "cause": "O mock inicial de fetch não expunha preconnect.",
+      "resolved": true,
+      "fix": "Mock fornece também preconnect; ambos bloqueiam qualquer I/O. Typecheck final passou em 15 arquivos."
+    }
+  ],
+  "aggregate_this_revision": {
+    "tests_passed": 30,
+    "tests_failed": 0,
+    "bun_expect_calls": 154,
+    "typechecks_passed": 1,
+    "repeated_runs_counted_as_new_tests": false,
+    "prior_candidate2_core_results_rerun_here": false
+  },
+  "files": [
+    {"path":"source/packages/util/src/larpcode-egress.ts","role":"production","bytes":21046,"sha256":"30125d5b0457df8e5ca35bfb40b4f87a52b805f19ba3ffb454d0ac3b322a622f"},
+    {"path":"source/packages/util/src/larpcode-warp.ts","role":"production","bytes":22291,"sha256":"564c3ab519bb2a3e506d056d2c2d3e05b1da77538fa4445b0038880bf5a931e7"},
+    {"path":"source/packages/util/src/larpcode-account-renewal.ts","role":"production","bytes":7369,"sha256":"f5b905305ac6601c58c2292c7014409d999f5b6291329d681cb61d920d32f8c4"},
+    {"path":"source/packages/util/src/larpcode-impersonate-fetch.ts","role":"production","bytes":154664,"sha256":"d5ecd198c34a3fe8a8153059690eaf9969ad9a3cf8771b5fd106c45ad2852a6c"},
+    {"path":"source/packages/util/src/no-timeout-fetch.ts","role":"production","bytes":1737,"sha256":"28b117dbe5358079f4b623cc98be67d2ff8b7cbecc85a5aa88788785cbf992b6"},
+    {"path":"source/packages/util/test/cathorizon-egress-rotation.test.ts","role":"test","bytes":6515,"sha256":"cae66010f3adc1e626c9c03a3134664a65b30dfa06cd708bc68ab4d4ef00a5f0"},
+    {"path":"source/packages/util/test/fixtures/cathorizon-egress-child.ts","role":"fixture","bytes":11896,"sha256":"52736851ed732d0d9c508ab7dcdf4a62926ce60438de8ea41e7aafa419b5f7f3"},
+    {"path":"source/packages/core/src/larpcode-egress.ts","role":"production","bytes":9088,"sha256":"51f8b70bdcf666aab909e9df39b366e6fb4041dea245dabdb4dff5792d81a456"},
+    {"path":"source/packages/core/src/plugin/larpcode-auto-rotate.ts","role":"production","bytes":4127,"sha256":"851223b793663a97f4c936b8473e7f0f6f51c39843d481cfa8d319c1f38247cd"},
+    {"path":"source/packages/core/src/plugin/provider/larpcode-keyless.ts","role":"production","bytes":57635,"sha256":"19e75711642b85f55cb247e3a0c4f9a13dba37193b50abdd09c5199f5b4257ba"},
+    {"path":"source/packages/core/src/plugin/provider/pollinations.ts","role":"production","bytes":44090,"sha256":"85051050c978da8adf0efe47b5da04c39e24d57c188f4c925a25060b5fc201f4"},
+    {"path":"source/packages/core/src/plugin/provider/larpcode-public-chat-bridge.ts","role":"production","bytes":29211,"sha256":"dd916a7e126a056b8a68bde57cae99ba17e07409ecd6261943a218cca74505c9"},
+    {"path":"source/packages/core/src/plugin/provider/beaverai.ts","role":"production","bytes":118428,"sha256":"f96cb5528f478f1239cfe98029a6d5fb7e507a69b768cf72cd0f878228a0e220"},
+    {"path":"source/packages/core/test/cathorizon-auto-rotate.test.ts","role":"test","bytes":6146,"sha256":"67be80c05258e1d157663381933f7f37f5f266c542a0d7f80a942ae33821be5d"},
+    {"path":"source/packages/core/test/fixtures/cathorizon-provider-child.ts","role":"fixture","bytes":6041,"sha256":"6cf4bab4a2527c71ec8d151604dba4ee6483db37c54d07d73ee6d5816e78a36e"},
+    {"path":"source/packages/util/test/cathorizon-egress-diagnostics.test.ts","role":"test","bytes":1524,"sha256":"a6f2c6d0715f14b61a306ed43c3114bbdd0eda9d7bf8db60592fc4c1959d2d7e"},
+    {"path":"source/packages/util/test/fixtures/cathorizon-egress-diagnostics-child.ts","role":"fixture","bytes":6306,"sha256":"4439bb648e7a4d37ca4a8fd419285b7eee4bc44baa3acb3efae2bf1bc61b6a1c"}
+  ],
+  "limits": [
+    "A privacidade comprovada nesta rodada se limita ao sink setEgressDiagnostics para diag. Outros emissores e o log privado original do módulo WARP não foram alterados nem certificados por este teste.",
+    "Funções reais do sink e coordenador foram exercitadas com dependências bloqueadas; isso não comprova rotação física, renovação de cota ou inferência remota.",
+    "Eventos fixed routing.warp-* passam na regex do diag; o parser/harness e o runtime compilado não foram executados nesta rodada. Tools permanecem sob coordenação.",
+    "Estado final reflete somente callbacks efetivamente emitidos pelo coordenador. Retornos antecipados sem callback não são convertidos em eventos inventados.",
+    "O typecheck foi focado em util e imports; não se declara check global de core nem do aplicativo.",
+    "Os 46 testes e 325 expect() da candidate-2 permanecem históricos, sem somá-los como testes novos desta rodada.",
+    "Há alteração de fonte após o selo 15:40 UTC; o build a257 informado pelo main não incorpora automaticamente esta correção. Novo build e validação do artefato final pertencem à coordenação."
+  ],
+  "sanitization": {
+    "contains_operator_ip": false,
+    "contains_credentials_or_private_response_bodies": false,
+    "contains_absolute_operator_home_paths": false,
+    "self_hash_embedded": false
+  }
+}

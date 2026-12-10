@@ -1,13 +1,90 @@
-# Usar CatHorizon 0.4.0 — pré-release de avaliação
+# Usar CatHorizon 0.5.0
 
-A candidata `0.4.0` tem fontes congeladas, motor e host compilados. O manifesto
+A `0.5.0` foi aprovada como produto para entrega estável/latest. Instalação e
+reinstalação reais concluíram em 100%, com 39 arquivos por execução, 21 arquivos
+protegidos e DB/WAL preservados antes da abertura. A WebView2 instalada passou
+11/11, preservando configurações e sessões. Use o setup final identificado em
+`ENTREGA.md`; o setup `cd57…` da tentativa anterior não é a entrega final.
+
+O motor final é `20261210-131131-9ef338`, SHA-256
+`aeea40249db788a1e9d2cfda689d0e12874a53eaa61bc2233d7e20b044f02fee`, com
+selo `050-stable-candidate-5`. Seus testes finais estão em
+`analysis/version-0.5.0-validation.md`. Publicação ainda será finalizada pelo
+main; consulte o registro externo `dist/release-0.5.0/publication-verification.json`.
+Destino previsto: tag GitHub `v0.5.0` e `%USERPROFILE%\Desktop\CatHorizon-0.5.0`.
+
+## Uso de tokens
+
+O README de OpenNexus vincula CodeNexus. CatHorizon usa essa referência assumida
+para adaptação visual/funcional; não há software independente localizado para
+provar equivalência.
+
+No composer, abra **Uso da sessão**. O painel lê a sessão atual e mostra tokens
+de entrada, saída, raciocínio, cache de leitura/escrita, total, custo, modelo,
+mensagens, limite de contexto e contexto estimado. **Atualizar** relê os dados.
+**Copiar snapshot** copia os valores mostrados. **Compactar contexto** solicita
+compactação pela API da sessão; não é uma ação automática do contador.
+
+No **Studio > Uso & Handoff**, o painel de atividade consulta analytics local.
+Mostra total, tokens de hoje, sessões, mensagens, TPS, cache hit, TTFT, streak,
+heatmap de 84 dias e tokens por modelo. O HUD e o cartão da Home são resumos;
+abra o painel para detalhes.
+
+Contexto sem contador do provedor é estimativa local por caracteres. Sessões novas
+com criação/atualização iguais não consultam um intervalo inválido de estatísticas;
+tokens, custo, modelo e analytics continuam disponíveis. A UI fonte passou 56/56
+(`27+25+4`) em `analysis/release-0.5.0-usage-empty-range.json`.
+
+No motor final, o runtime de sessão passou 15/15: duas sessões com totais próprios
+e 4.950 tokens em analytics/API/UI, após 2,020 s na amostra, sem force e com TTL
+de cache de 15 s. Dados do perfil podem levar até a renovação do cache para
+aparecer. Esse ensaio usa SSE local; a inferência remota tem prova separada.
+
+Abra **Auto JB > Perfis JB** para a biblioteca. Use **Acesso**, ao lado do
+enhancer, para conferir permissões; alterações exigem confirmação. Escolha pets
+em **Pets** ou **Studio > Aparência**. Gato, cachorro, dupla e OFF salvo são
+preservados; a dupla foi desenhada no app instalado. Auto JB passou três ciclos,
+sem trocar as escolhas salvas. Capturas do perfil instalado permanecem privadas.
+
+## Infinite e rotação automática de IP
+
+Infinite mantém somente os nove provedores originais com custo elegível. No motor
+final instalado, `ovhcloud/gpt-oss-20b` respondeu por HTTPS/TLS via WarpProxy,
+sem fallback ou ferramenta: 6/6 checks, 43 bytes em 2,625 s. É uma amostra,
+sem garantia de tempo ou disponibilidade. As duas recusas DeepSeek 429 anteriores
+continuam falhas registradas; o sucesso usa o modelo GPT-OSS escolhido explicitamente.
+
+A rotação automática passou 10/10 com IP e `/64` IPv6 diferentes, no mesmo
+endpoint/família, WARP `on`, conexão saudável e MASQUE. O 429 usado como gatilho
+foi local; a primeira falha foi mantida, e a resposta seguinte veio após novo
+prompt explícito. Isso não prova renovação de quota externa nem replay automático.
+O gate mantém nove IDs, custo completo, assinatura IP-wide, teto de 30/h,
+cooldown, singleflight e rota persistida; quotas upstream continuam válidas.
+
+`autoRotate` é habilitado por padrão e pode ser desativado em configuração;
+`LARPCODE_AUTO_ROTATE=0` desativa no processo. O modo de saída e as preferências
+salvas devem ser preservados durante a validação.
+
+As provas estão em `analysis/release-0.5.0-inference-final.json` e
+`analysis/release-0.5.0-rotation-final.json`. Não publique IP completo, credenciais,
+conteúdo de sessões ou capturas privadas. Whisper e antivírus não foram testados;
+não se declara paridade integral ou eficácia universal de JB/Infinite.
+
+O baseline [v0.4.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.4.0)
+permanece histórico. `v0.2.0` era latest na conferência anterior à promoção
+planejada da `0.5.0`; o estado remoto atual depende do relatório de publicação.
+
+## Recursos e provas do baseline 0.4.0
+
+A `0.4.0` teve fontes congeladas, motor e host compilados. O manifesto
 `analysis/release-0.4.0-engine-inputs.json` vincula 1.819 fontes e 2.967 assets
 ao motor `94b2d63c…`. Menus/Configurações passaram em 103 verificações com
 repetições por ciclo, Studio em 35 e biblioteca JB em 35, com perfis isolados.
 Separadamente, o main instalou e reinstalou a `0.4.0` em 100%, conferindo
 39 arquivos por execução contra o payload aprovado. Configurações protegidas
-e DB/WAL foram preservados antes da abertura do app. A versão instalada é
-`0.4.0`, validada localmente; publicação e promoção a latest não ocorreram.
+e DB/WAL foram preservados antes da abertura do app. No baseline, a versão
+instalada foi `0.4.0`, validada localmente e publicada
+como pré-release, sem promoção a latest.
 
 O menu Auto JB tem altura limitada, rolagem e retenção de foco corrigidas.
 Configurações recebeu a correção de `useMenuGroupContext`. Abertura/fechamento
@@ -56,17 +133,18 @@ tentativa teve timeout de navegação; a segunda voltou à Home a cada ciclo e
 passou. A captura local permanece privada. Consulte o resumo público
 `analysis/release-0.4.0-runtime-summary.json` e a validação mantida pelo main.
 
-O estado posterior de pacote, instalação e publicação deve ser consultado nos
-relatórios independentes em `dist/release-0.4.0/`, conforme produzidos:
+O estado do pacote, instalação e publicação está nos
+relatórios independentes em `dist/release-0.4.0/`:
 `release.json`, `SHA256SUMS`, `integrity-verification.json`, `final-delivery.json`
-e `publication-verification.json`. A referência a esses destinos não comprova
-que já existam ou tenham passado; outcomes posteriores ficam com o main.
+e `publication-verification.json`. Esses resultados pertencem à `0.4.0` e não
+substituem as provas finais próprias da `0.5.0`.
 
 Na `0.3.0`, instalação/reinstalação reais passaram em 100% e 39 arquivos por
 execução, e abertura básica em 8/8. Os bugs posteriormente relatados pelo
 usuário não foram exercitados por aquele smoke. A instalação foi atualizada
-para `0.4.0`; não haverá reempacotamento/publicação pendente da rodada `0.3.0`. Nenhuma release
-`0.3.0` foi criada. Estado novo: `analysis/version-0.4.0-validation.md`.
+para `0.4.0`; a release `0.3.0` não foi criada e seu reempacotamento foi
+interrompido. Registro histórico da `0.4.0`:
+`analysis/version-0.4.0-validation.md`. A versão atual é `0.5.0`.
 
 ## Uso herdado e evidências 0.3.0
 
@@ -151,8 +229,9 @@ permanece em `analysis/version-0.1.2-validation.md` e
 
 ## Instalar
 
-Para avaliar a pré-release, abra `CatHorizon-Setup.exe` em
-`dist/release-0.3.0`. O destino padrão é
+Para avaliar o baseline publicado, use `CatHorizon-Setup.exe` da release
+`v0.4.0` ou de `dist/release-0.4.0`. Não há setup `0.5.0` validado nesta rodada.
+O destino padrão é
 `%LOCALAPPDATA%\Programs\CatHorizon`; o botão **Alterar** permite outro destino.
 
 O wizard conserva as três opções do original:
@@ -492,13 +571,15 @@ registram as origens e os hashes.
 bytes do payload embutidos no setup. Hashes verificam consistência dos
 arquivos; esta entrega não possui assinatura Authenticode própria.
 A captura histórica `v0.2.0` conserva o nome `CatHorizon-0.2.0.png`.
-A nova captura real aprovada está em `analysis/CatHorizon-0.3.0.png` e
+A captura histórica real aprovada `0.3.0` está em `analysis/CatHorizon-0.3.0.png` e
 `dist/release-0.3.0/CatHorizon-0.3.0.png`, SHA-256
 `450212389a4bd381ab712680ba221a5d63be98e4bac069b39cd08afd34b035fc`.
 Ela provém do frontend compilado em QA, sem demonstrar instalação `0.3.0`.
-A entrega prevista na Área de Trabalho é `%USERPROFILE%\Desktop\CatHorizon030`;
-a cópia `CatHorizon020` permanece preservada. A leitura do GitHub relatada pela
-coordenação confirmou latest `v0.2.0`, sem release `v0.3.0` acessível.
+O destino `%USERPROFILE%\Desktop\CatHorizon030` pertence à rodada histórica
+`0.3.0`; a cópia `CatHorizon020` permanece preservada. As capturas publicadas da
+`0.4.0` estão identificadas em seu `publication-verification.json`. As capturas
+da WebView2 instalada `0.5.0` permanecem privadas, sem exportação. `v0.2.0` era
+latest na conferência histórica anterior à promoção planejada da `0.5.0`.
 
 As instruções de recompilação estão em `README.md`. A licença da base
 pública, `notices/OpenNexus-LICENSE` (MIT) e os avisos de terceiros foram

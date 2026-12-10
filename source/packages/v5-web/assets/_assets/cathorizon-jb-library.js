@@ -3,8 +3,8 @@
   "use strict";
   if (window.__CATHORIZON_JB_LIBRARY__) return;
   const route = "/_larpcode/jb-repository/panel";
-  let dialog;
-  function open() {
+  let dialog, returnFocus = null;
+  function open(opener) {
     if (!dialog) {
       dialog = document.createElement("dialog");
       dialog.className = "ch-jb-library";
@@ -31,9 +31,19 @@
         }
       });
       dialog.append(heading, frame);
+      dialog.addEventListener("close", () => {
+        const target = returnFocus;
+        returnFocus = null;
+        if (!target) return;
+        const restore = () => { if (target.isConnected) target.focus({ preventScroll: true }); };
+        if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => requestAnimationFrame(restore));
+        else setTimeout(restore, 0);
+      });
       document.body.append(dialog);
     }
     if (!dialog.open) {
+      const active = opener instanceof HTMLElement ? opener : document.activeElement;
+      returnFocus = active instanceof HTMLElement && active !== document.body ? active : null;
       // Refresh library metadata and the saved Auto JB state without navigating
       // the parent page or losing its composer draft.
       dialog.querySelector("iframe").src = route;
@@ -42,15 +52,4 @@
   }
   window.__CATHORIZON_JB_LIBRARY__ = Object.freeze({ open });
   window.addEventListener("cathorizon:jb-library-open", open);
-  const mount = () => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "ch-jb-library-launcher";
-    button.textContent = "Perfis JB";
-    button.title = "Abrir biblioteca e selecionar um perfil por modelo";
-    button.onclick = open;
-    document.body.append(button);
-  };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
-  else mount();
 })();

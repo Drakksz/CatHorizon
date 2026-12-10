@@ -1,0 +1,69 @@
+{
+  "version": "0.5.0",
+  "recorded_at_utc": "2026-12-10T16:30:07.429625+00:00",
+  "scope": "Revis?es realmente recebidas dos mesmos cinco auxiliares e integra??o pela coordena??o; n?o substitui integridade final ou confer?ncia remota.",
+  "coordinator_session": "ses_da7d97228ffeSTLlfQIJGvBLXZ",
+  "reviews": [
+    {
+      "role": "Compatibilidade e provedores",
+      "session": "ses_da31068acfferfJg5SEIzBl9o3",
+      "result": "Aceite delimitado da infer?ncia GPT-OSS 20B: 6/6, uma chamada, TLS via WARP, modelo exato e texto upstream igual ao da sess?o; revis?o separada da rota??o 10/10.",
+      "evidence": [
+        "analysis/release-0.5.0-inference-final.json",
+        "analysis/release-0.5.0-rotation-final.json"
+      ]
+    },
+    {
+      "role": "Produto e interface",
+      "session": "ses_da3104d70ffeXxE43fY7EZykax",
+      "result": "Fixture 56/56 e revis?o de capturas compiladas/instaladas sem blocker visual novo; pets reconhec?veis, Acesso junto ao Enhancer e contador leg?vel.",
+      "limits": [
+        "Perfis JB confirmado pelo teste interativo; o item ficou fora do trecho fotografado do menu rol?vel.",
+        "Capturas instaladas pessoais permanecem privadas."
+      ],
+      "evidence": [
+        "analysis/release-0.5.0-usage-empty-range.json",
+        "analysis/release-0.5.0-compiled-visual-review.json",
+        "analysis/release-0.5.0-installed-ui-final.json"
+      ]
+    },
+    {
+      "role": "Host, instalador e rede",
+      "session": "ses_da3102fc0ffeUWDObwGa9VdugD",
+      "result": "Coordenador de rota??o, fallback OFF, verifica??o do trace e logs de estados seguros conclu?dos e congelados; hashes vinculados ao motor final.",
+      "evidence": [
+        "analysis/release-0.5.0-network-source-tests-candidate-3.json",
+        "analysis/release-0.5.0-rotation-final.json"
+      ]
+    },
+    {
+      "role": "Valida??o independente",
+      "session": "ses_da31015b4ffeI5peuiVK04yc1g",
+      "result": "Aceite delimitado do runtime 15/15 e WebView2 instalada 11/11; configura??o e sess?es preservadas, zero erros observados no escopo.",
+      "limits": [
+        "Cleanup instalado usou o Job pr?prio, com sa?da 1; fechamento gracioso n?o comprovado.",
+        "N?o houve ?udio submetido ou valida??o de transcri??o."
+      ],
+      "evidence": [
+        "analysis/release-0.5.0-session-runtime-final.json",
+        "analysis/release-0.5.0-installed-ui-final.json"
+      ]
+    },
+    {
+      "role": "Publica??o e documenta??o",
+      "session": "ses_da30ff5acffezKuEZdxYklT5Z0",
+      "result": "Revisou o ciclo de invent?rio, Source ZIP e publica??o; respons?vel exclusivo pelos sete documentos finais. Estado de upload requer confer?ncia pr?pria externa.",
+      "evidence": [
+        "analysis/release-0.5.0-team.json"
+      ]
+    }
+  ],
+  "open_product_blockers": [],
+  "minor_visual_findings": [
+    "Sufixo inclui cache truncado em cart?o m?trico.",
+    "Faixa horizontal de controles n?o mostrou Acesso/Uso em dois enquadramentos compilados; UI instalada exercitou ambos."
+  ],
+  "product_validation_passed": true,
+  "publication_result_location": "dist/release-0.5.0/publication-verification.json",
+  "runtimeParityVerified": false
+}

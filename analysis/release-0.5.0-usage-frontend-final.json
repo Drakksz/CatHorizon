@@ -1,0 +1,458 @@
+{
+  "version": "0.5.0",
+  "recorded_at_utc": "2026-12-10T00:32:54.190914+00:00",
+  "scope": "Current source frontend, disposable HTTP fixtures, no product profile/model/build/install",
+  "output": "isolated_temporary_directory",
+  "screenshots": [
+    "session-usage.png",
+    "composer-live-counter.png",
+    "home-usage-analytics.png",
+    "mobile-usage.png"
+  ],
+  "checks": [
+    {
+      "name": "composer_controls_adjacent_in_requested_order",
+      "passed": true,
+      "evidence": {
+        "slots": [
+          "gambiarra-prompt-enhancer-toggle",
+          "composer-access",
+          "composer-usage"
+        ],
+        "inComposer": true
+      }
+    },
+    {
+      "name": "legacy_floating_access_and_library_launchers_removed",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "session_wire_model_time_and_location",
+      "passed": true,
+      "evidence": {
+        "data": {
+          "id": "ses_usage_fixture",
+          "title": "Uso fixture",
+          "cost": 0.015,
+          "tokens": {
+            "input": 1200,
+            "output": 350,
+            "reasoning": 80,
+            "cache": {
+              "read": 240,
+              "write": 40
+            }
+          },
+          "time": {
+            "created": "2026-12-10T00:30:56.652Z",
+            "updated": "2026-12-10T00:32:56.402Z",
+            "busy": "2026-12-10T00:32:48.652Z",
+            "idle": "2026-12-10T00:32:55.652Z"
+          },
+          "location": {
+            "directory": "C:/fixture/usage"
+          },
+          "model": {
+            "provider": {
+              "id": "fixture"
+            },
+            "id": "fixture-model"
+          }
+        }
+      }
+    },
+    {
+      "name": "session_total_differs_from_last_step_context",
+      "passed": true,
+      "evidence": {
+        "session_total": 1910,
+        "last_step_total": 185,
+        "last_prompt_total": 125
+      }
+    },
+    {
+      "name": "session_wire_busy_idle_and_location_preserved",
+      "passed": true,
+      "evidence": {
+        "busy": true,
+        "idle": true,
+        "location_directory": "C:/fixture/usage"
+      }
+    },
+    {
+      "name": "usage_dialog_restores_composer_focus",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "live_counter_updates_without_modal",
+      "passed": true,
+      "evidence": {
+        "button_text": "2,5 mil · 0%",
+        "expected_total": 2510
+      }
+    },
+    {
+      "name": "live_refresh_does_not_steal_focus",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "compact_only_on_explicit_click",
+      "passed": true,
+      "evidence": {
+        "compact_posts": 1,
+        "model_called": false
+      }
+    },
+    {
+      "name": "busy_state_is_not_reported_idle",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "error_recovery_renders_new_session",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "stale_session_response_ignored",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "unknown_values_are_not_coerced_to_zero",
+      "passed": true,
+      "evidence": "CAT HORIZON · TOKENS\n\nUso e contexto\n\nDados desconhecidos · ses_usage_unknown\n\nAtualizar\nFechar\n● Ao vivo · Ociosa\nAtualizado 09/12/2026, 21:32:58\nPerfil · histórico local\n/_larpcode/usage/analytics\n17,5 mil\ntotal de tokens\n3 mil\ntokens hoje\n42.5 tok/s\nvelocidade média\n20%\ncache hit\nDias trabalhados · 84 dias\n12 dias ativos · recorde 5d · atual 3d\n7 respostas em 3 sessões · TTFT 700ms · 17,5 mil tokens no perfil\nUso por modelo\nIn 10 mil · Out 4 mil · Reas 1 mil\nfixture/fixture-model\n17,5 mil · 100% · 42.5 tok/s · Cache 20%\nSessão atual\nModelo não informado\nIndisponível\ntotal registrado · inclui cache\nIndisponível\nentrada não cacheada\nIndisponível\nsaída efetiva\nIndisponível\nreasoning registrado\nIndisponível\ncache leitura · não é saída\nIndisponível\ncache escrita · não é saída\nUS$ 0,0150\ncusto registrado\n0\nmensagens no contexto\nContexto ativo\njanela desconhecida\nEstimativa indisponível\n0 caracteres · 0 mensagens\nLimite de contexto não informado pelo catálogo atual.\nÚltimo passo medido: in"
+    },
+    {
+      "name": "analytics_contains_total",
+      "passed": true,
+      "evidence": "CAT HORIZON · TOKENS\n\nUso e contexto\n\nDados desconhecidos · ses_usage_unknown\n\nAtualizar\nFechar\n● Ao vivo · Ociosa\nAtualizado 09/12/2026, 21:32:58\nPerfil · histórico local\n/_larpcode/usage/analytics\n17,5 mil\ntotal de tokens\n3 mil\ntokens hoje\n42.5 tok/s\nvelocidade média\n20%\ncache hit\nDias trabalhados · 84 dias\n12 dias ativos · recorde 5d · atual 3d\n7 respostas em 3 sessões · TTFT 700ms · 17,5 mil tokens no perfil\nUso por modelo\nIn 10 mil · Out 4 mil · Reas 1 mil\nfixture/fixture-model\n17,5 mil · 100% · 42.5 tok/s · Cache 20%\nCopiar snapshot\nCompactar contexto"
+    },
+    {
+      "name": "analytics_contains_today",
+      "passed": true,
+      "evidence": "CAT HORIZON · TOKENS\n\nUso e contexto\n\nDados desconhecidos · ses_usage_unknown\n\nAtualizar\nFechar\n● Ao vivo · Ociosa\nAtualizado 09/12/2026, 21:32:58\nPerfil · histórico local\n/_larpcode/usage/analytics\n17,5 mil\ntotal de tokens\n3 mil\ntokens hoje\n42.5 tok/s\nvelocidade média\n20%\ncache hit\nDias trabalhados · 84 dias\n12 dias ativos · recorde 5d · atual 3d\n7 respostas em 3 sessões · TTFT 700ms · 17,5 mil tokens no perfil\nUso por modelo\nIn 10 mil · Out 4 mil · Reas 1 mil\nfixture/fixture-model\n17,5 mil · 100% · 42.5 tok/s · Cache 20%\nCopiar snapshot\nCompactar contexto"
+    },
+    {
+      "name": "analytics_contains_cache",
+      "passed": true,
+      "evidence": "CAT HORIZON · TOKENS\n\nUso e contexto\n\nDados desconhecidos · ses_usage_unknown\n\nAtualizar\nFechar\n● Ao vivo · Ociosa\nAtualizado 09/12/2026, 21:32:58\nPerfil · histórico local\n/_larpcode/usage/analytics\n17,5 mil\ntotal de tokens\n3 mil\ntokens hoje\n42.5 tok/s\nvelocidade média\n20%\ncache hit\nDias trabalhados · 84 dias\n12 dias ativos · recorde 5d · atual 3d\n7 respostas em 3 sessões · TTFT 700ms · 17,5 mil tokens no perfil\nUso por modelo\nIn 10 mil · Out 4 mil · Reas 1 mil\nfixture/fixture-model\n17,5 mil · 100% · 42.5 tok/s · Cache 20%\nCopiar snapshot\nCompactar contexto"
+    },
+    {
+      "name": "analytics_contains_speed",
+      "passed": true,
+      "evidence": "CAT HORIZON · TOKENS\n\nUso e contexto\n\nDados desconhecidos · ses_usage_unknown\n\nAtualizar\nFechar\n● Ao vivo · Ociosa\nAtualizado 09/12/2026, 21:32:58\nPerfil · histórico local\n/_larpcode/usage/analytics\n17,5 mil\ntotal de tokens\n3 mil\ntokens hoje\n42.5 tok/s\nvelocidade média\n20%\ncache hit\nDias trabalhados · 84 dias\n12 dias ativos · recorde 5d · atual 3d\n7 respostas em 3 sessões · TTFT 700ms · 17,5 mil tokens no perfil\nUso por modelo\nIn 10 mil · Out 4 mil · Reas 1 mil\nfixture/fixture-model\n17,5 mil · 100% · 42.5 tok/s · Cache 20%\nCopiar snapshot\nCompactar contexto"
+    },
+    {
+      "name": "analytics_contains_heatmap",
+      "passed": true,
+      "evidence": "CAT HORIZON · TOKENS\n\nUso e contexto\n\nDados desconhecidos · ses_usage_unknown\n\nAtualizar\nFechar\n● Ao vivo · Ociosa\nAtualizado 09/12/2026, 21:32:58\nPerfil · histórico local\n/_larpcode/usage/analytics\n17,5 mil\ntotal de tokens\n3 mil\ntokens hoje\n42.5 tok/s\nvelocidade média\n20%\ncache hit\nDias trabalhados · 84 dias\n12 dias ativos · recorde 5d · atual 3d\n7 respostas em 3 sessões · TTFT 700ms · 17,5 mil tokens no perfil\nUso por modelo\nIn 10 mil · Out 4 mil · Reas 1 mil\nfixture/fixture-model\n17,5 mil · 100% · 42.5 tok/s · Cache 20%\nCopiar snapshot\nCompactar contexto"
+    },
+    {
+      "name": "analytics_contains_streak",
+      "passed": true,
+      "evidence": "CAT HORIZON · TOKENS\n\nUso e contexto\n\nDados desconhecidos · ses_usage_unknown\n\nAtualizar\nFechar\n● Ao vivo · Ociosa\nAtualizado 09/12/2026, 21:32:58\nPerfil · histórico local\n/_larpcode/usage/analytics\n17,5 mil\ntotal de tokens\n3 mil\ntokens hoje\n42.5 tok/s\nvelocidade média\n20%\ncache hit\nDias trabalhados · 84 dias\n12 dias ativos · recorde 5d · atual 3d\n7 respostas em 3 sessões · TTFT 700ms · 17,5 mil tokens no perfil\nUso por modelo\nIn 10 mil · Out 4 mil · Reas 1 mil\nfixture/fixture-model\n17,5 mil · 100% · 42.5 tok/s · Cache 20%\nCopiar snapshot\nCompactar contexto"
+    },
+    {
+      "name": "analytics_contains_model",
+      "passed": true,
+      "evidence": "CAT HORIZON · TOKENS\n\nUso e contexto\n\nDados desconhecidos · ses_usage_unknown\n\nAtualizar\nFechar\n● Ao vivo · Ociosa\nAtualizado 09/12/2026, 21:32:58\nPerfil · histórico local\n/_larpcode/usage/analytics\n17,5 mil\ntotal de tokens\n3 mil\ntokens hoje\n42.5 tok/s\nvelocidade média\n20%\ncache hit\nDias trabalhados · 84 dias\n12 dias ativos · recorde 5d · atual 3d\n7 respostas em 3 sessões · TTFT 700ms · 17,5 mil tokens no perfil\nUso por modelo\nIn 10 mil · Out 4 mil · Reas 1 mil\nfixture/fixture-model\n17,5 mil · 100% · 42.5 tok/s · Cache 20%\nCopiar snapshot\nCompactar contexto"
+    },
+    {
+      "name": "home_without_session_shows_analytics",
+      "passed": true,
+      "evidence": {
+        "analytics_calls": 10
+      }
+    },
+    {
+      "name": "access_opens_from_composer_button",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "profiles_jb_lives_inside_autojb_menu",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "onboarding_can_be_reopened_from_studio",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "viewport_390_has_no_horizontal_overflow",
+      "passed": true,
+      "evidence": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "dialogWidth": 356,
+        "cardWidth": 354
+      }
+    },
+    {
+      "name": "fixture_replies_declare_utf8",
+      "passed": true,
+      "evidence": {
+        "json": "application/json; charset=utf-8",
+        "text": "text/html; charset=utf-8"
+      }
+    },
+    {
+      "name": "browser_has_zero_page_console_external_errors",
+      "passed": true,
+      "evidence": {
+        "page_errors": [],
+        "console_errors": [],
+        "external_requests": []
+      }
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "external_requests": [],
+  "failed_checks": [],
+  "wire_contract": {
+    "session_model": "model.provider.id + model.id",
+    "session_time": [
+      "created",
+      "updated",
+      "busy",
+      "idle"
+    ],
+    "session_location": "location.directory",
+    "unknown_values": "must remain unknown/indisponível, never coerced to 0"
+  },
+  "status": "passed_source_frontend_fixture",
+  "requests": {
+    "GET /": 2,
+    "GET /_assets/index-DwT3m3xH.js": 2,
+    "GET /_assets/rolldown-runtime-hePW80VL.js": 2,
+    "GET /_assets/solid-DqNkeKnl.js": 2,
+    "GET /_assets/web-9Hb5TzXy.js": 2,
+    "GET /_assets/gambiarra-glitch-fx-BstKj5Fg.js": 2,
+    "GET /_assets/store-Dd_eI9Ib.js": 2,
+    "GET /_assets/icon-DBZoqc_u.js": 2,
+    "GET /_assets/dist-B9YgRPxJ.js": 2,
+    "GET /_assets/helper-lIsiF35T.js": 2,
+    "GET /_assets/dist-3e61_V1I.js": 2,
+    "GET /_assets/eventListener-DveANrYu.js": 2,
+    "GET /_assets/dist-QXOOOQd2.js": 2,
+    "GET /_assets/JNCCF6MP-CT4mMYxX.js": 2,
+    "GET /_assets/UKTBL2JL-DK19neNV.js": 2,
+    "GET /_assets/dist-DugCKMb4.js": 2,
+    "GET /_assets/dist-BhESyvBA.js": 2,
+    "GET /_assets/uuid-DhWL7h7D.js": 2,
+    "GET /_assets/dialog-CVhNi0n7.js": 2,
+    "GET /_assets/LP6E37CW-CwzTDif9.js": 2,
+    "GET /_assets/i18n-Ce8SjTLp.js": 2,
+    "GET /_assets/reduced-nsQJmDHw.js": 2,
+    "GET /_assets/toast-BWEndE8g.js": 2,
+    "GET /_assets/encode-DO9V0ZMq.js": 2,
+    "GET /_assets/path-m0dFCAHb.js": 2,
+    "GET /_assets/desktop-native-BhP_3w8L.js": 2,
+    "GET /_assets/preload-helper-Czpn1I53.js": 2,
+    "GET /_assets/language-BrHO2Rsk.js": 2,
+    "GET /_assets/promise-CKCZkyvx.js": 2,
+    "GET /_assets/shared-events-BRO736Wd.js": 2,
+    "GET /_assets/internal-DPEqReiF.js": 2,
+    "GET /_assets/core-BXqU3ikT.js": 2,
+    "GET /_assets/health-B_M5r_k4.js": 2,
+    "GET /_assets/gui-B_ZczzYZ.js": 2,
+    "GET /_assets/session-mention-CACczxAs.js": 2,
+    "GET /_assets/host-C9-LjY3o.js": 2,
+    "GET /_assets/fuzzysort-ukaRp9PC.js": 2,
+    "GET /_assets/dialog-Doyo_TVA.js": 2,
+    "GET /_assets/dist-BCzSB-0r.js": 2,
+    "GET /_assets/button-OngjAQ2b.js": 2,
+    "GET /_assets/menu-scroll-C9Vf7cAY.js": 2,
+    "GET /_assets/text-input-D5cDrw0p.js": 2,
+    "GET /_assets/session-message-BRfjdhv1.js": 2,
+    "GET /_assets/session-8b-msFne.js": 2,
+    "GET /_assets/solid-DeAcEVSv.js": 2,
+    "GET /_assets/persistent-pty-DnV75LQ0.js": 2,
+    "GET /_assets/current-tool-state-DTLyKfXf.js": 2,
+    "GET /_assets/current-BIhNefvl.js": 2,
+    "GET /_assets/ZZYKR3VO-C5ejgIrs.js": 2,
+    "GET /_assets/YFEENJN5-Dn_ZlMzi.js": 2,
+    "GET /_assets/OGE3DKII-DsLoLIY-.js": 2,
+    "GET /_assets/SOM3K36D-C1_aAxJ-.js": 2,
+    "GET /_assets/select-D_AClyqs.js": 2,
+    "GET /_assets/loop-BI4bKJ7M.js": 2,
+    "GET /_assets/oc-2-DVRU0rgV.js": 2,
+    "GET /_assets/context-BRs7_cT0.js": 2,
+    "GET /_assets/motion-tuning-BWGaRYo_.js": 2,
+    "GET /_assets/icon-button-tTjrRo1U.js": 2,
+    "GET /_assets/project-avatar-CaT-rJv6.js": 2,
+    "GET /_assets/tooltip-wFIVTIbq.js": 2,
+    "GET /_assets/loader-D-4iAQbB.js": 2,
+    "GET /_assets/VI7QYH27-YkSt2TIl.js": 2,
+    "GET /_assets/menu-B1McHSKr.js": 2,
+    "GET /_assets/keybind-BdU4y62Y.js": 2,
+    "GET /_assets/markdown-Xw_m6zO6.js": 2,
+    "GET /_assets/builtin-Cn-9AMsG.js": 2,
+    "GET /_assets/switch-BnJyeCOZ.js": 2,
+    "GET /_assets/host-apis-CxL00Ts6.js": 2,
+    "GET /_assets/text-field-Ca234CKw.js": 2,
+    "GET /_assets/icon-BDQzFLnz.css": 2,
+    "GET /_assets/toast-H4Zvf7UO.css": 2,
+    "GET /_assets/button-JBQJKnwd.css": 2,
+    "GET /_assets/dialog-BUYQZsMU.css": 2,
+    "GET /_assets/menu-scroll-DvCj7oVt.css": 2,
+    "GET /_assets/text-input-CcEpDKKM.css": 2,
+    "GET /_assets/current-Bctsudka.css": 2,
+    "GET /_assets/icon-button-k4-w3twm.css": 2,
+    "GET /_assets/select-BnNxmmTo.css": 2,
+    "GET /_assets/loader-g3VDrgIX.css": 2,
+    "GET /_assets/project-avatar-BY0JVYFk.css": 2,
+    "GET /_assets/tooltip-CLbg2OhN.css": 2,
+    "GET /_assets/menu-Bis7zRqw.css": 2,
+    "GET /_assets/keybind-CLxpfiUC.css": 2,
+    "GET /_assets/switch-Cjpukgb6.css": 2,
+    "GET /_assets/index-HTq0aDIH.css": 2,
+    "GET /_assets/cathorizon-studio.css": 2,
+    "GET /_assets/cathorizon-access.css": 2,
+    "GET /_assets/cathorizon-jb-library.css": 2,
+    "GET /_assets/cathorizon-usage.css": 2,
+    "GET /_assets/cathorizon-onboarding.css": 2,
+    "GET /_assets/cathorizon-studio.js": 2,
+    "GET /_assets/cathorizon-access.js": 2,
+    "GET /_assets/cathorizon-jb-library.js": 2,
+    "GET /_assets/cathorizon-usage.js": 2,
+    "GET /_assets/cathorizon-onboarding.js": 2,
+    "GET /_assets/br-CjnH2Nes.js": 2,
+    "GET /_assets/br-Cg4MZhzu.js": 2,
+    "GET /_larpcode/studio/state": 2,
+    "GET /gambiarra-logo.png": 2,
+    "GET /assets/Inter.ttf": 2,
+    "GET /api/info": 2,
+    "GET /api/event": 12,
+    "GET /_assets/IBMPlexMono-Text-BtGO5jh3.woff2": 2,
+    "GET /_larpcode/warp-status": 2,
+    "GET /_assets/br-BLnFNSFV.js": 2,
+    "GET /_assets/br-BD22z12I.js": 2,
+    "GET /_assets/br-CYu41_P5.js": 2,
+    "GET /_assets/br-CnEJXWB3.js": 2,
+    "GET /_assets/br-DccaFn1W.js": 2,
+    "GET /_assets/br-BcajVH5k.js": 2,
+    "GET /_assets/br-XkHP9oDl.js": 2,
+    "GET /_assets/br-BQWa8uwk.js": 2,
+    "GET /_assets/br-Bc33L4FW.js": 2,
+    "GET /_assets/gambiarra-logo-DUqw1dSh.png": 4,
+    "GET /api/location": 12,
+    "GET /api/project": 14,
+    "GET /_assets/panel-4wG8ygaP.js": 2,
+    "GET /_assets/tab-D27hTcaY.js": 2,
+    "GET /_assets/sticky-accordion-header-DNo3gSPt.js": 2,
+    "GET /_assets/UGE6PPGT-LoUT8twA.js": 2,
+    "GET /_assets/file-BC3KQO-P.js": 2,
+    "GET /_assets/appendItems-ZKfnZOLG.js": 2,
+    "GET /_assets/unwrapDefault-ByDmBtHB.js": 2,
+    "GET /_assets/line-comment-styles-DTQ2NmLf.js": 2,
+    "GET /_assets/hastToHtml-Byx83-2F.js": 2,
+    "GET /_assets/lib-DZiL5pxo.js": 2,
+    "GET /_assets/worker-CqK5tiBT.js": 2,
+    "GET /_assets/virtualizer-50u64xeC.js": 2,
+    "GET /_assets/parseDiffFromFile-DZH6vXBV.js": 2,
+    "GET /_assets/media-DLlXKv0u.js": 2,
+    "GET /_assets/panel-OIl5pavE.js": 2,
+    "GET /_assets/tabs-DWZmoxcf.js": 2,
+    "GET /_assets/tabs-CyGMveLx.css": 2,
+    "GET /_assets/pierre-tree-BprpOcao.js": 2,
+    "GET /_assets/FileTree-DFGAPl4p.js": 2,
+    "GET /_assets/iconResolver-LI_36__T.js": 2,
+    "GET /_assets/open-in-app-ARFcHBMr.js": 2,
+    "GET /_assets/open-in-app-sdwqxKcO.css": 2,
+    "GET /_assets/line-comment-CtNj53uH.css": 2,
+    "GET /_assets/tree-model-DCFbEdTu.js": 2,
+    "GET /_assets/browser-CtS8YPeC.js": 2,
+    "GET /_assets/session-review-v2-BjJ64mWN.css": 2,
+    "GET /_assets/line-comment-DBd6-9yG.js": 2,
+    "GET /_assets/preview-controls-ENoSD2dV.css": 2,
+    "GET /_assets/diff-changes-kktMd8h_.css": 2,
+    "GET /_assets/truncated-text-C0uc212h.css": 2,
+    "GET /_assets/machine-BJb30noj.js": 2,
+    "GET /_assets/session-review-v2-1PnZuDXf.js": 2,
+    "GET /_assets/session-review-v2-CAybd4vd.js": 2,
+    "GET /_assets/list-CbT2bx-v.js": 2,
+    "GET /_assets/esm-BX2NXyDK.js": 2,
+    "GET /_assets/line-comment-annotations-v2-CSoWnYe0.js": 2,
+    "GET /_assets/line-comment-annotations-BZHzt0e2.js": 2,
+    "GET /_assets/preview-controls-Dh3weHb0.js": 2,
+    "GET /_assets/resolve-link-MAQ1eE_E.js": 2,
+    "GET /_assets/styles-DsEv4IO7.js": 2,
+    "GET /_assets/panel-EioxnLXt.js": 2,
+    "GET /_assets/diff-changes-BvRRnTad.js": 2,
+    "GET /_assets/session-diff-DgRnwotL.js": 2,
+    "GET /_assets/parts-CR0zQIGH.js": 2,
+    "GET /_assets/settings-V7WpzQvB.js": 2,
+    "GET /_assets/panel-DnXoH1vz.js": 2,
+    "GET /_assets/mcp-sign-in-3nwQA2ye.js": 2,
+    "GET /_assets/redirect-paste-DvQRzgZc.js": 2,
+    "GET /_assets/error-details-RPM5-A4i.js": 2,
+    "GET /_assets/truncated-text-DNIfSYrk.js": 2,
+    "GET /_assets/location-menu-V3CDcboY.js": 2,
+    "GET /_assets/location-workspace-DiBBNc0l.js": 2,
+    "GET /_assets/details-C9_YP5pB.js": 2,
+    "GET /_assets/section-D5ZV-FVn.js": 2,
+    "GET /_assets/route-BjKTRUi0.js": 2,
+    "GET /_assets/textarea-CIBMZI2J.js": 2,
+    "GET /_assets/textarea-DD_8TfUY.css": 2,
+    "GET /_assets/settings-CtvlOg5i.css": 2,
+    "GET /_assets/models-CNcsiO2r.js": 2,
+    "GET /_assets/image-studio-D8yS4C8Q.css": 2,
+    "GET /_assets/search-lrVr4suS.css": 2,
+    "GET /_assets/image-studio-C7X_PFT9.js": 2,
+    "GET /_assets/logo-DCH84Ql_.css": 2,
+    "GET /_assets/palette-j3cmaOqN.js": 2,
+    "GET /_assets/route-BngGIpde.css": 2,
+    "GET /_assets/search-DjiAABzJ.js": 2,
+    "GET /_assets/logo-_3Tz97HL.js": 2,
+    "GET /_assets/comment-note-2jcFBhoj.js": 2,
+    "GET /_assets/mcp-BBv9uyIO.js": 2,
+    "GET /_assets/cathorizon-composer-actions.js": 2,
+    "GET /cathorizon-local-actions.js": 2,
+    "GET /_larpcode/usage/analytics": 13,
+    "GET /api/config": 20,
+    "GET /api/vcs": 6,
+    "GET /_larpcode/abliterated": 12,
+    "GET /_larpcode/prompt-enhancer": 2,
+    "POST /_larpcode/stt/warmup": 2,
+    "GET /_assets/gambiarra-logo-devil-BxHGxnbw.png": 2,
+    "GET /api/provider": 14,
+    "GET /api/model": 19,
+    "GET /api/integration": 14,
+    "GET /api/agent": 14,
+    "GET /api/command": 10,
+    "GET /api/mcp": 10,
+    "GET /api/mcp/resource": 6,
+    "GET /api/reference": 6,
+    "GET /api/skill": 10,
+    "GET /api/shell": 6,
+    "GET /api/form": 6,
+    "GET /api/session/ses_usage_fixture": 8,
+    "GET /api/session/ses_usage_fixture/context": 7,
+    "GET /api/model/default": 12,
+    "POST /api/session/ses_usage_fixture/compact": 1,
+    "GET /api/session/ses_usage_busy": 1,
+    "GET /api/session/ses_usage_busy/context": 1,
+    "GET /session/null": 2,
+    "GET /api/session/ses_usage_recovery": 1,
+    "GET /api/session/ses_usage_recovery/context": 1,
+    "GET /api/session/ses_usage_other": 2,
+    "GET /api/session/ses_usage_other/context": 2,
+    "GET /api/session/ses_usage_unknown": 1,
+    "GET /api/session/ses_usage_unknown/context": 1,
+    "GET /api/permission/access": 1,
+    "GET /_larpcode/jb-repository/panel": 2,
+    "GET /_assets/cathorizon-ascii-scenes.js": 2,
+    "GET /_larpcode/claude/status": 1,
+    "GET /_larpcode/claude/usage": 1,
+    "GET /_larpcode/sessions/recent": 1
+  },
+  "browser": "140.0.7339.16"
+}

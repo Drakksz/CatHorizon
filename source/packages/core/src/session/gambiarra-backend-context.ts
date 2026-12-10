@@ -178,11 +178,13 @@ function recordToolInLedger(
   }
 }
 
+function slimToolInputObject(input: string, toolName: string, maxFieldChars: number): string
+function slimToolInputObject(input: Record<string, unknown>, toolName: string, maxFieldChars: number): Record<string, unknown>
 function slimToolInputObject(
-  input: unknown,
+  input: string | Record<string, unknown>,
   toolName: string,
   maxFieldChars: number,
-): unknown {
+): string | Record<string, unknown> {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     if (typeof input === "string" && input.length > maxFieldChars) {
       return truncateMiddle(input, maxFieldChars)
@@ -242,7 +244,7 @@ function slimAssistantMessage(
       if (item.state.status === "completed") {
         const slimmedInput = slimToolInputObject(item.state.input, item.name, opts.maxToolInputFieldChars)
         let contentChanged = false
-        const slimmedContent = item.state.content.map((part) => {
+        const slimPart = (part: (typeof item.state.content)[number]) => {
           if (part.type === "text" && part.text.length > opts.maxToolResultChars) {
             contentChanged = true
             return {
@@ -251,7 +253,9 @@ function slimAssistantMessage(
             }
           }
           return part
-        })
+        }
+        const [firstPart, ...remainingParts] = item.state.content
+        const slimmedContent: typeof item.state.content = [slimPart(firstPart), ...remainingParts.map(slimPart)]
         if (slimmedInput !== item.state.input || contentChanged) {
           modified = true
           nextTool = {
@@ -263,7 +267,7 @@ function slimAssistantMessage(
             },
           }
         }
-      } else if (item.state.status === "running" || item.state.status === "pending" || item.state.status === "error") {
+      } else if (item.state.status === "running" || item.state.status === "error") {
         const slimmedInput = slimToolInputObject(item.state.input, item.name, opts.maxToolInputFieldChars)
         if (slimmedInput !== item.state.input) {
           modified = true

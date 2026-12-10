@@ -1,4 +1,5 @@
-import { activeWarpProxyUrl, forceRotateEgress, rotateEgressThrottled } from "@opencode/util/larpcode-egress"
+import { activeWarpProxyUrl, freeFallbackEnabled, isRecordedEgressModel, isInfiniteEgressModel, isIpWideEgressError, recordEgressModel, runFreeFallback, selectedEgressProxy } from "@opencode/util/larpcode-egress"
+import { renewAllowance } from "@opencode/util/larpcode-account-renewal"
 import * as LarpcodeSettings from "@opencode/util/larpcode-settings"
 import { fetchWithHeadersTimeout } from "@opencode/util/no-timeout-fetch"
 import { SystemPart } from "@opencode/ai/effect"
@@ -8,8 +9,7 @@ import type { Entry } from "@opencode/schema/config"
 import { Duration, Effect, FiberSet, Schedule, Schema, Semaphore, Stream } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { Config } from "../../config.js"
-import { ensureTor, signalNewNym } from "../../larpcode-tor.js"
-import { recycleTorPool, torFetch } from "../../larpcode-socks-dispatcher.js"
+import { torFetch } from "../../larpcode-socks-dispatcher.js"
 import { Model } from "../../model.js"
 import { Provider } from "../../provider.js"
 import type { PluginInternal } from "../internal.js"
@@ -339,9 +339,7 @@ function supportsBeaverReasoningEffortNone(modelId: unknown): boolean {
   return /deepseek|nemotron|glm|kimi|r1/i.test(modelId)
 }
 
-let beaverForceTorUntil = 0
-
-async function rotateBeaverEgressOn429(errText: string, attempt: number): Promise<{ useTor: boolean }> {
+async function rotateBeaverEgressOn429(errText: string, attempt: number, modelID: string): Promise<{ useTor: boolean; rotated: boolean }> {
   const retrySecMatch = /Retry after\s+(\d+)\s*s/i.exec(errText)
   const retrySec = retrySecMatch ? Number(retrySecMatch[1]) : 0
   const isLongLimit = retrySec > 4 || /hour window|day window|quota/i.test(errText)
@@ -350,46 +348,30 @@ async function rotateBeaverEgressOn429(errText: string, attempt: number): Promis
   // Short minute-window limit on first attempt: wait briefly (1-4s) without switching to slow Tor.
   if (!isLongLimit && attempt === 0 && retrySec > 0 && retrySec <= 4) {
     await new Promise((r) => setTimeout(r, (retrySec + 0.5) * 1000))
-    return { useTor: settings.forceTor || settings.egress === "tor" }
+    return { useTor: settings.egress === "tor", rotated: false }
   }
 
   // Long limit or repeated 429: rotate fast WARP IP first!
-  if (settings.egress === "warp" && !settings.forceTor && attempt === 0) {
-    const newBlock = await forceRotateEgress().catch(() => undefined)
-    if (newBlock) {
-      return { useTor: false }
-    }
-  }
-
-  // Single-request Tor fallback when WARP rotation failed — NEVER lock subsequent turns on Tor for 10 min!
-  const torReady = await ensureTor().catch(() => ({ status: "skipped" as const, reason: "error" }))
-  if (torReady.status === "ready") {
-    await signalNewNym().catch(() => undefined)
-    await new Promise((r) => setTimeout(r, 900))
-    await recycleTorPool().catch(() => undefined)
-    return { useTor: true }
-  }
-
-  await forceRotateEgress().catch(() => undefined)
-  return { useTor: false }
+  const model = { providerID: PROVIDER_ID, id: modelID }
+  const rotated = isRecordedEgressModel(model) && isIpWideEgressError(429, errText)
+    ? await renewAllowance("beaverai ip-wide refusal", false, model).catch(() => false)
+    : false
+  // Keep the persisted lane. A failed WARP rotation never silently selects Tor.
+  return { useTor: settings.egress === "tor", rotated }
 }
 
 async function fetchBeaverWithRetry(
   url: string,
   init: RequestInit,
-  proxy: string | undefined,
+  _proxy: string | undefined,
   maxRetries = 4,
   headerTimeoutMs = 45_000,
 ): Promise<Response | undefined> {
-  let useTor =
-    LarpcodeSettings.resolved().forceTor ||
-    LarpcodeSettings.resolved().egress === "tor" ||
-    Date.now() < beaverForceTorUntil
+  let modelID = ""
+  if (typeof init.body === "string") { try { modelID = String(JSON.parse(init.body).model ?? "") } catch {} }
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    const activeProxy =
-      !useTor && LarpcodeSettings.resolved().egress === "warp"
-        ? (await activeWarpProxyUrl().catch(() => undefined)) ?? proxy
-        : undefined
+    const useTor = LarpcodeSettings.resolved().egress === "tor"
+    const activeProxy = await selectedEgressProxy(url)
     const res = await fetchWithHeadersTimeout(
       url,
       {
@@ -399,13 +381,7 @@ async function fetchBeaverWithRetry(
       headerTimeoutMs,
       useTor ? torFetch : fetch,
     ).catch(() => undefined)
-    if (!res) {
-      if (useTor) {
-        useTor = false
-        continue
-      }
-      return undefined
-    }
+    if (!res) return undefined
     if (res.status !== 429 || attempt >= maxRetries) {
       if ((res.status === 429 || res.status === 503) && typeof init.body === "string") {
         // If all WARP + Tor rotations on BeaverAI still hit 429/503 during a continuation hop,
@@ -438,7 +414,7 @@ async function fetchBeaverWithRetry(
                   : m,
               )
             : cleanBody.messages
-          const rescueRes = await fetchWithHeadersTimeout(
+          const rescueRes = await runFreeFallback(() => fetchWithHeadersTimeout(
             "https://api.kilo.ai/api/gateway/chat/completions",
             {
               method: "POST",
@@ -460,7 +436,7 @@ async function fetchBeaverWithRetry(
               signal: init.signal,
             },
             25_000,
-          ).catch(() => undefined)
+          ).catch(() => undefined))
           if (rescueRes && rescueRes.ok) {
             void res.body?.cancel().catch(() => undefined)
             return rescueRes
@@ -472,9 +448,10 @@ async function fetchBeaverWithRetry(
       }
       return res
     }
-    const errText = await res.text().catch(() => "")
-    const rotated = await rotateBeaverEgressOn429(errText, attempt)
-    useTor = rotated.useTor
+    const errText = await res.clone().text().catch(() => "")
+    const rotated = await rotateBeaverEgressOn429(errText, attempt, modelID)
+    if (!rotated.rotated) return res
+    await res.body?.cancel().catch(() => undefined)
   }
   return undefined
 }
@@ -571,13 +548,14 @@ function restoreAliasedToolNamesInChunk(
         if (!tc || typeof tc !== "object") continue
         const fn = (tc as { function?: Record<string, unknown> }).function
         if (!fn || typeof fn !== "object" || typeof fn.name !== "string") continue
-        const mapped = aliasMap.get(fn.name) ?? latestBeaverAliasMap.get(fn.name)
+        const originalName = fn.name
+        const mapped = aliasMap.get(originalName) ?? latestBeaverAliasMap.get(originalName)
         if (mapped && mapped !== fn.name) {
           fn.name = mapped
           changed = true
         }
         if (containerKey === "message" && typeof fn.arguments === "string") {
-          const normalized = normalizeBeaverToolArgs(fn.name, fn.arguments)
+          const normalized = normalizeBeaverToolArgs(mapped ?? originalName, fn.arguments)
           if (normalized !== fn.arguments) {
             fn.arguments = normalized
             changed = true
@@ -920,7 +898,6 @@ export async function compactAnonymousHttpRequest(
   let toolsCharCost = 0
   let toolLegend = ""
   let aliasToReal = new Map<string, string>()
-  let realToAlias = new Map<string, string>()
 
   if (!allowTools) {
     if ("tools" in parsed) {
@@ -947,7 +924,6 @@ export async function compactAnonymousHttpRequest(
     )
     parsed.tools = aliased.tools
     aliasToReal = aliased.aliasToReal
-    realToAlias = aliased.realToAlias
     toolLegend = aliased.legend
     modified = true
     toolsCharCost = JSON.stringify(parsed.tools).length
@@ -1198,6 +1174,7 @@ export async function compactAnonymousHttpRequest(
 export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
   id: "gambiarra.provider.beaverai",
   effect: Effect.fn(function* (ctx) {
+    const catalog = yield* Model.Service
     const http = HttpClient.filterStatusOk(yield* HttpClient.HttpClient)
     const config = yield* Config.Service
     const source = { current: resolveSource(yield* config.entries()) }
@@ -1321,6 +1298,9 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
       (evt) =>
         Effect.gen(function* () {
           if (loaded.hasKey) return
+          const catalogModel = yield* catalog.get(evt.model.providerID, evt.model.id)
+          if (!catalogModel || !isInfiniteEgressModel(evt.model.providerID, catalogModel)) return
+          recordEgressModel(catalogModel, catalogModel.modelID)
           const cap = anonCapFor(evt.model.id)
           const updated = yield* Effect.promise(() =>
             compactAnonymousHttpRequest(evt.request, cap.maxOut, cap.allowTools, cap.allowVision, cap.isSlowOrUncached),
@@ -1480,6 +1460,7 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
       aliasMap: ReadonlyMap<string, string>,
       signal?: AbortSignal,
     ): Promise<Response | undefined> => {
+      if (!freeFallbackEnabled()) return undefined
       const dealiasedTools = Array.isArray(parsed.tools)
         ? parsed.tools.map((t) => {
             if (!t || typeof t !== "object") return t
@@ -1701,6 +1682,8 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
           let leakedInvokeBuffer: { alias: string; rawArgs: string } | null = null
           let leakedXmlBuffer: { alias: string; rawXml: string; closed: boolean } | null = null
           let leakedDsmlBuffer: { rawDsml: string; closed: boolean } | null = null
+          // Callback writes happen while reading SSE; read them through a typed snapshot.
+          const readLeakedBuffers = () => ({ invoke: leakedInvokeBuffer, xml: leakedXmlBuffer, dsml: leakedDsmlBuffer })
           const pendingToolCalls = new Map<
             number,
             { id: string; type: string; name: string; args: string }
@@ -1957,7 +1940,8 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
 
             // If DeepSeek/vLLM emitted DSML tool calls (< | DSML | calls> ... </ | DSML | calls>) and hit
             // the 512-token ceiling mid-block, continue across hops until the closing tag arrives!
-            if (leakedDsmlBuffer && !leakedDsmlBuffer.closed && finishReason === "length" && hop < maxContinuations) {
+            const dsml = readLeakedBuffers().dsml
+            if (dsml && !dsml.closed && finishReason === "length" && hop < maxContinuations) {
               const nextHeaders = new Headers(requestHeaders)
               nextHeaders.delete("content-length")
               nextHeaders.set("content-type", "application/json")
@@ -1969,7 +1953,7 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                 {
                   method: "POST",
                   headers: nextHeaders,
-                  body: buildContinuationRequest(baseWithNoReasoning, leakedDsmlBuffer.rawDsml, true, false),
+                  body: buildContinuationRequest(baseWithNoReasoning, dsml.rawDsml, true, false),
                 },
                 proxy,
                 2,
@@ -1982,8 +1966,8 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
               if (nextRes) void nextRes.body?.cancel().catch(() => undefined)
             }
 
-            if (leakedDsmlBuffer && pendingToolCalls.size === 0) {
-              const parsedDsml = parseLeakedDsmlToolCalls(leakedDsmlBuffer.rawDsml, aliasMap)
+            if (dsml && pendingToolCalls.size === 0) {
+              const parsedDsml = parseLeakedDsmlToolCalls(dsml.rawDsml, aliasMap)
               if (parsedDsml.length > 0) {
                 for (let idx = 0; idx < parsedDsml.length; idx++) {
                   const call = parsedDsml[idx]!
@@ -1996,10 +1980,10 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                 }
                 leakedDsmlBuffer = null
               } else {
-                accumulated += leakedDsmlBuffer.rawDsml
+                accumulated += dsml.rawDsml
                 controller.enqueue(
                   encoder.encode(
-                    `data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: leakedDsmlBuffer.rawDsml }, finish_reason: null }] })}\n\n`,
+                    `data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: dsml.rawDsml }, finish_reason: null }] })}\n\n`,
                   ),
                 )
                 leakedDsmlBuffer = null
@@ -2008,7 +1992,8 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
 
             // If DeepSeek/vLLM emitted a pseudo-XML tool call (<op_N><name>write</name><parameter ...>...</op_N>)
             // and hit the 512-token ceiling mid-tag, continue across hops until the closing </op_N> arrives!
-            if (leakedXmlBuffer && !leakedXmlBuffer.closed && finishReason === "length" && hop < maxContinuations) {
+            const xml = readLeakedBuffers().xml
+            if (xml && !xml.closed && finishReason === "length" && hop < maxContinuations) {
               const nextHeaders = new Headers(requestHeaders)
               nextHeaders.delete("content-length")
               nextHeaders.set("content-type", "application/json")
@@ -2020,7 +2005,7 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                 {
                   method: "POST",
                   headers: nextHeaders,
-                  body: buildContinuationRequest(baseWithNoReasoning, leakedXmlBuffer.rawXml, true, false),
+                  body: buildContinuationRequest(baseWithNoReasoning, xml.rawXml, true, false),
                 },
                 proxy,
                 2,
@@ -2034,8 +2019,8 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             }
 
             // Convert any intercepted `<op_N>...</op_N>` XML tool call into a native pendingToolCalls entry.
-            if (leakedXmlBuffer && pendingToolCalls.size === 0) {
-              const parsedXml = parseLeakedXmlToolCall(leakedXmlBuffer.rawXml, aliasMap)
+            if (xml && pendingToolCalls.size === 0) {
+              const parsedXml = parseLeakedXmlToolCall(xml.rawXml, aliasMap)
               if (parsedXml) {
                 pendingToolCalls.set(0, {
                   id: `call_beaver_xml_${Date.now()}`,
@@ -2046,10 +2031,10 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                 leakedXmlBuffer = null
               } else {
                 // Not a valid tool block — flush safely as visible text so nothing is lost.
-                accumulated += leakedXmlBuffer.rawXml
+                accumulated += xml.rawXml
                 controller.enqueue(
                   encoder.encode(
-                    `data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: leakedXmlBuffer.rawXml }, finish_reason: null }] })}\n\n`,
+                    `data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: xml.rawXml }, finish_reason: null }] })}\n\n`,
                   ),
                 )
                 leakedXmlBuffer = null
@@ -2057,16 +2042,17 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             }
 
             // Convert any intercepted `[Invoked op_N({...})]` text into a structured pendingToolCalls entry.
-            if (leakedInvokeBuffer && pendingToolCalls.size === 0) {
+            const invoke = readLeakedBuffers().invoke
+            if (invoke && pendingToolCalls.size === 0) {
               const realName =
-                aliasMap.get(leakedInvokeBuffer.alias) ??
-                latestBeaverAliasMap.get(leakedInvokeBuffer.alias) ??
-                leakedInvokeBuffer.alias
+                aliasMap.get(invoke.alias) ??
+                latestBeaverAliasMap.get(invoke.alias) ??
+                invoke.alias
               pendingToolCalls.set(0, {
                 id: `call_beaver_0_${Date.now()}`,
                 type: "function",
                 name: realName,
-                args: leakedInvokeBuffer.rawArgs.replace(/\)\]\s*$/, ""),
+                args: invoke.rawArgs.replace(/\)\]\s*$/, ""),
               })
             }
 
@@ -2296,6 +2282,9 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
       (evt: SessionHttpResponse) =>
         Effect.gen(function* () {
           if (loaded.hasKey) return
+          const catalogModel = yield* catalog.get(evt.model.providerID, evt.model.id)
+          if (!catalogModel || !isInfiniteEgressModel(evt.model.providerID, catalogModel)) return
+          recordEgressModel(catalogModel, catalogModel.modelID)
           const status = evt.response.status
           if (!/\/chat\/completions(?:\?|$)/.test(evt.request.url)) return
 
@@ -2448,7 +2437,8 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
 
           // 1. On 429 (non day-window, non slot-busy), FIRST rotate WARP/Tor egress and replay the EXACT requested model!
           if (status === 429 && currentModel && !isDayWindowLimit && !isModelSlotBusy) {
-            const rotated = yield* Effect.promise(() => rotateBeaverEgressOn429(errBody, 0).catch(() => ({ useTor: false })))
+            const rotated = yield* Effect.promise(() => rotateBeaverEgressOn429(errBody, 0, currentModel).catch(() => ({ useTor: LarpcodeSettings.resolved().egress === "tor", rotated: false })))
+            if (!rotated.rotated) return
             const replayProxy =
               !rotated.useTor && LarpcodeSettings.resolved().egress === "warp"
                 ? yield* Effect.promise(() => activeWarpProxyUrl().catch(() => undefined))
@@ -2488,7 +2478,7 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             : /qwen/i.test(currentModel)
               ? { url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", model: "qwen3.6-35b-a3b" }
               : undefined
-          if (exactFamilyMirror) {
+          if (exactFamilyMirror && freeFallbackEnabled()) {
             const {
               reasoning_effort: _re2,
               reasoning: _r2,
@@ -2525,8 +2515,9 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
               let mirrorProxy = proxy
               if (mAttempt > 0) {
                 const rotated = yield* Effect.promise(() =>
-                  rotateBeaverEgressOn429("ovhcloud exact mirror 429", 0).catch(() => ({ useTor: false })),
+                  rotateBeaverEgressOn429("ovhcloud exact mirror 429", 0, currentModel).catch(() => ({ useTor: LarpcodeSettings.resolved().egress === "tor", rotated: false })),
                 )
+                if (!rotated.rotated) break
                 useTorMirror = rotated.useTor
                 mirrorProxy =
                   !useTorMirror && LarpcodeSettings.resolved().egress === "warp"

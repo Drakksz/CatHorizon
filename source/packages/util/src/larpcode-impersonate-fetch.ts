@@ -35,8 +35,8 @@ import { homedir, tmpdir } from "node:os"
 import { dirname as pathDirname, join as pathJoin, resolve as pathResolve } from "node:path"
 import * as LarpcodeSettings from "./larpcode-settings.js"
 import { holdSlot, setSlotDiagnostics, withSlot } from "./larpcode-fallback-slot.js"
-import { activeTorProxyUrl, activeWarpProxyUrl, setEgressDiagnostics, currentEgressBlock } from "./larpcode-egress.js"
-import { noteSpentBlock, renewAllowance, rotateSecondaryTor, setAccountDiagnostics } from "./larpcode-account-renewal.js"
+import { setEgressDiagnostics, currentEgressBlock, fetchSelectedEgress, selectedEgressProxy, isRecordedEgressModel, isIpWideEgressError } from "./larpcode-egress.js"
+import { noteSpentBlock, renewAllowance, setAccountDiagnostics } from "./larpcode-account-renewal.js"
 import {
   FREE_MODEL_POOL,
   clearClientLockout,
@@ -51,7 +51,21 @@ import {
 // Routing helpers share this metadata-only log. Their free-form messages can
 // contain request/account details, so persist only fixed state-change events.
 setSlotDiagnostics(() => diag("routing.slot"))
-setEgressDiagnostics(() => diag("routing.egress"))
+setEgressDiagnostics((message) => {
+  switch (message) {
+    case "[warp] initial status=connected": return diag("routing.warp-started")
+    case "[warp] disconnected status=disconnected": return diag("routing.warp-disconnected")
+    case "[warp] status after reconnect=connected":
+    case "[warp] retry status=connected": return diag("routing.warp-reconnected")
+    // Only the coordinator can authorize a final state after validating the cycle.
+    case "[egress] mode=warp post_status=rotated": return diag("routing.warp-rotated")
+    case "[egress] mode=warp post_status=same_ip": return diag("routing.warp-same-ip")
+    case "[egress] mode=warp post_status=unverified": return diag("routing.warp-unverified")
+    case "[egress] mode=warp post_status=failed": return diag("routing.warp-failed")
+    case "[egress] mode=warp post_status=skipped": return diag("routing.warp-skipped")
+    default: return diag("routing.egress")
+  }
+})
 setAccountDiagnostics(() => diag("routing.account"))
 setRetryDiagnostics(() => diag("routing.retry"))
 
@@ -731,18 +745,6 @@ export function flattenMessageContentToText(messages: unknown[]): unknown[] {
     }
   })
   return mergeContinuationUserMessages(flattened)
-}
-
-function isShortContinuationOrReminder(text: string): boolean {
-  const t = text.trim()
-  if (!t) return true
-  if (t.length <= 80 && /^(?:continua|continue|continuar|prossegue|prosseguir|vai|go on|keep going|segue)\b/i.test(t)) {
-    return true
-  }
-  if (/^\[(?:EXECUTION CONTINUITY|ACTIVE PERSONA|Apply active persona)/i.test(t)) {
-    return true
-  }
-  return false
 }
 
 export function mergeContinuationUserMessages(messages: unknown[]): unknown[] {
@@ -1532,7 +1534,6 @@ export function clearFreeLimit() {
   exactMirrorCooldowns.clear()
   lastFreeLimitAt = 0
   lastFallback = undefined
-  pollinationsBlockedUntil = 0
   deepseekAuthFailedUntil = 0
   diag("fallback.cooldown-cleared")
 }
@@ -1765,9 +1766,9 @@ function recoveryPolicy() {
  */
 const MAX_EGRESS_ROTATIONS = 3
 
-async function tryRotateEgress(reason: string, bypassCooldown = false): Promise<boolean> {
+async function tryRotateEgress(reason: string, modelID: string, bypassCooldown = false): Promise<boolean> {
   if (!LarpcodeSettings.resolved().autoRotate) return false
-  if (!(await renewAllowance(reason, bypassCooldown))) return false
+  if (!(await renewAllowance(reason, bypassCooldown, { providerID: "opencode", id: modelID }))) return false
   // The cooldown is cleared so the retry below actually reaches opencode.ai
   // instead of short-circuiting straight back into the fallback route.
   clearFreeLimit()
@@ -1780,8 +1781,6 @@ async function tryRotateEgress(reason: string, bypassCooldown = false): Promise<
 // the fallback when no key exists or when explicitly selected.
 let deepseekKeyCache: string | undefined
 let deepseekAuthFailedUntil = 0
-let pollinationsBlockedUntil = 0
-
 async function deepseekKey() {
   if (Date.now() < deepseekAuthFailedUntil) return undefined
   if (deepseekKeyCache) return deepseekKeyCache
@@ -1890,20 +1889,13 @@ async function sendNative(
   signal?.addEventListener("abort", onAbort, { once: true })
   const timer = timeoutMs > 0 ? setTimeout(() => controller.abort(), timeoutMs) : undefined
   try {
-    const settings = LarpcodeSettings.resolved()
-    const local = /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::|\/)/i.test(url)
-    const warpProxy =
-      !local && !settings.forceTor && settings.egress === "warp"
-        ? await activeWarpProxyUrl().catch(() => undefined)
-        : undefined
-    return await nativeFetch(url, {
+    return await fetchSelectedEgress(url, {
       method,
       headers,
       body: body && body.length > 0 ? new Uint8Array(body) : undefined,
       signal: controller.signal,
       timeout: false,
-      ...(warpProxy ? ({ proxy: warpProxy } as RequestInit) : {}),
-    } as RequestInit)
+    } as RequestInit, nativeFetch)
   } finally {
     if (timer) clearTimeout(timer)
     signal?.removeEventListener("abort", onAbort)
@@ -2690,7 +2682,8 @@ async function tryFastKeylessRescue(bin: string | null, rawBody: Buffer | null):
         if (attempt > 0) {
           // An optional retry must respect the configured rotation policy and its cooldown.
           if (!recoveryPolicy().rotate || !LarpcodeSettings.resolved().autoRotate) break
-          if (!(await renewAllowance("exact-mirror retry", false).catch(() => false))) break
+          // An exact mirror is a different provider; its quota is not proof of an IP failure.
+          break
         }
         diag("fallback.exact-mirror", { attempt: attempt + 1, bytes: payload.length })
         const response = await sendNative(
@@ -2824,7 +2817,6 @@ async function fallbackResponse(
         const response = await sendFallback(bin, fallbackUrl, "POST", fbHeaders, Buffer.from(rewrite, "utf8"), 20_000)
         diag("fallback.response", { status: response.status, attempt: attempt + 1 })
         if (response.status === 402) {
-          pollinationsBlockedUntil = Date.now() + 10 * 60_000
           lastStatus = response.status
           lastHeaders = response.headers
           lastText = await response.text()
@@ -2958,11 +2950,12 @@ async function fallbackForResponse(
   // Priority 1: try up to 3 IP rotations (Cloudflare WARP + Tor secondary) on the
   // exact chosen model first, so we get a fresh quota from the real model before
   // ever falling back to a sibling model.
-  if (bin && initialFreeLimit && policy.rotate && LarpcodeSettings.resolved().autoRotate) {
+  if (initialFreeLimit && policy.rotate && isRecordedEgressModel({ providerID: "opencode", id: requestedModel }) && isIpWideEgressError(response.status, text) && LarpcodeSettings.resolved().autoRotate) {
     let rotatedOnce = false
     for (let rot = 1; rot <= MAX_EGRESS_ROTATIONS; rot++) {
       noteSpentBlock(await currentEgressBlock())
-      const rotated = await tryRotateEgress(`429 from upstream (rotation ${rot}/${MAX_EGRESS_ROTATIONS})`, rot > 1)
+      if (signal?.aborted) break
+      const rotated = await tryRotateEgress(`429 from upstream (rotation ${rot}/${MAX_EGRESS_ROTATIONS})`, requestedModel)
       if (!rotated) break
       rotatedOnce = true
       try {
@@ -2970,9 +2963,9 @@ async function fallbackForResponse(
       } catch {
         /* ignore */
       }
-      const replayed = await impersonateFetchViaSubprocess(
+      const replayed = bin ? await impersonateFetchViaSubprocess(
         bin, url, method, headerPairs, workingBody, false, 0, true, undefined, signal,
-      )
+      ) : await sendNative(url, method, headerPairs, workingBody, 0, signal)
       if (replayed.status < 400) return replayed
       currentResponse = replayed
       try {
@@ -2991,23 +2984,7 @@ async function fallbackForResponse(
     if (rotatedOnce) noteSpentBlock(await currentEgressBlock())
     // The current source can replay the chosen model through a secondary Tor circuit.
     // Keep that override local to this replay; do not pin a hidden route across user setting changes.
-    if (!signal?.aborted && LarpcodeSettings.resolved().autoRotate) {
-      const torExit = await rotateSecondaryTor("upstream free limit after egress renewal").catch(() => undefined)
-      const torProxy = torExit ? await activeTorProxyUrl(400) : undefined
-      if (torProxy) {
-        await currentResponse.body?.cancel().catch(() => undefined)
-        const replayed = await impersonateFetchViaSubprocess(
-          bin, url, method, headerPairs, workingBody, false, 0, true, undefined, signal, torProxy,
-        )
-        if (replayed.status < 400) {
-          clearFreeLimit()
-          return replayed
-        }
-        currentResponse = replayed
-        const replayText = await replayed.clone().text()
-        markLimited(replayed, activeModel, replayText, isUnavailableModelResponse(replayed.status, replayText))
-      }
-    }
+    // The persisted lane applies to every replay. No secondary-route substitution.
   }
 
   let hasImage = requestHasImage(workingBody)
@@ -3118,7 +3095,7 @@ async function impersonateFetchViaSubprocess(
       effectiveBody = await prepareBodyForModel(effectiveBody, sibling)
       activeModel = sibling
       diag("fallback.model-switched")
-    } else if (policy.rotate && !renewed && (await tryRotateEgress("cooldown active"))) {
+    } else if (policy.rotate && !renewed && (await tryRotateEgress("cooldown active", requestedModel))) {
       return impersonateFetchViaSubprocess(
         bin,
         url,
@@ -3189,24 +3166,14 @@ async function impersonateFetchViaSubprocess(
   // in WarpProxy mode (127.0.0.1:40000), route opencode.ai through it.
   const envProxy = process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy || process.env.ALL_PROXY || process.env.all_proxy
   const local = /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::|\/)/i.test(url)
-  const settings = LarpcodeSettings.resolved()
   let opencodeHost = false
   try {
     opencodeHost = isOpencodeHost(new URL(url).hostname)
   } catch {
     opencodeHost = false
   }
-  const torSelected = !proxyOverride && !envProxy && !local && opencodeHost && (settings.forceTor || settings.egress === "tor")
-  const torProxy = torSelected ? await activeTorProxyUrl() : undefined
-  if (torSelected && !torProxy) {
-    // A selected Tor route must never fall through to a direct curl connection.
-    throw new Error("Selected Tor SOCKS proxy is unavailable")
-  }
-  const warpProxy =
-    !proxyOverride && !envProxy && !torProxy && !local && opencodeHost && !settings.forceTor && settings.egress === "warp"
-      ? await activeWarpProxyUrl()
-      : undefined
-  const proxy = proxyOverride || envProxy || torProxy || warpProxy
+  const selectedProxy = !local ? await selectedEgressProxy(url) : undefined
+  const proxy = opencodeHost ? selectedProxy : proxyOverride || selectedProxy || envProxy
   if (proxy && !local) args.push("-x", proxy)
 
   // Drop Accept-Encoding so curl can pick its own browser-matching value.
@@ -3301,7 +3268,7 @@ async function impersonateFetchViaSubprocess(
       if (isFreeLimit && chat && renewed) noteSpentBlock(await currentEgressBlock())
       if (isFreeLimit && chat && allowFallback && fallbackEnabled() && rotationsDone < MAX_EGRESS_ROTATIONS && policy.rotate) {
         const nextRot = rotationsDone + 1
-        if (await tryRotateEgress(`429 from upstream (rotation ${nextRot}/${MAX_EGRESS_ROTATIONS})`, nextRot > 1)) {
+        if (isIpWideEgressError(errorStatus, text) && await tryRotateEgress(`429 from upstream (rotation ${nextRot}/${MAX_EGRESS_ROTATIONS})`, requestedModel)) {
           return impersonateFetchViaSubprocess(
             bin,
             url,
@@ -3376,7 +3343,7 @@ async function impersonateFetchViaSubprocess(
         const switched = policy.switchModel ? await prepareBodyForModel(effectiveBody, nextModel) : effectiveBody
         diag("retry.refused", { attempt, waitMs: wait })
         clearClientLockout()
-        if (policy.rotate && attempt > 1 && attempt % 3 === 0) await tryRotateEgress(`retry attempt ${attempt}`)
+        if (policy.rotate && attempt > 1 && attempt % 3 === 0 && isIpWideEgressError(errorStatus, text)) await tryRotateEgress(`retry attempt ${attempt}`, requestedModel)
         await retryWait(wait, abortSignal)
         if (!abortSignal?.aborted) {
           return impersonateFetchViaSubprocess(
@@ -3671,7 +3638,7 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
       const url = typeof input === "string" ? input : input instanceof URL ? input.href : (input as Request).url
       const host = new URL(url).hostname.toLowerCase()
       if (!isOpencodeHost(host)) {
-        return nativeFetch(input, init)
+        return fetchSelectedEgress(input, init, nativeFetch)
       }
       intercepted = true
       const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase()

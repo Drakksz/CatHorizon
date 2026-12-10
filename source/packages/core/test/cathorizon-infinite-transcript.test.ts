@@ -8,6 +8,7 @@ import { Provider } from "@opencode/core/provider"
 import { SessionMessage } from "@opencode/core/session/message"
 import { SessionModelRequest } from "@opencode/core/session/model-request"
 import { SessionRunnerModel } from "@opencode/core/session/runner/model"
+import { GambiarraBackendContext } from "@opencode/core/session/gambiarra-backend-context"
 import { DateTime, Schema } from "effect"
 
 const providerIDs = [
@@ -77,5 +78,43 @@ describe("CatHorizon predefined Infinite context", () => {
     expect(result.messages.at(-1)?.id).toBe(history.at(-1)?.id)
     expect(result.system.some((part) => part.text.includes("<gambiarra-backend-memory-ledger>"))).toBe(true)
     expect(JSON.stringify(history)).toBe(before)
+  })
+
+  test("a capped completed tool result preserves its input, attachments, order and stored history", () => {
+    const message = Schema.decodeUnknownSync(SessionMessage.Assistant)({
+      id: "msg_tool_result", type: "assistant", agent: Agent.defaultID,
+      model: { providerID: "ovhcloud", id: "fixture-chat" },
+      content: [{
+        type: "tool", id: "call_read_fixture", name: "read",
+        state: {
+          status: "completed", input: { path: "fixture.txt", content: "input ".repeat(1000) },
+          content: [
+            { type: "text", text: "START " + "result ".repeat(3000) + " END" },
+            { type: "file", uri: "file:///fixture/image.png", mime: "image/png", name: "image.png" },
+          ],
+          metadata: { fixture: true },
+        },
+        time: { created: 1, ran: 2, completed: 3 },
+      }],
+      time: { created: 1, completed: 4 },
+    })
+    const before = JSON.stringify(message)
+    const result = GambiarraBackendContext.optimizeSessionTranscript({ messages: [message] })
+    const assistant = result.messages[0]
+    expect(assistant?.type).toBe("assistant")
+    if (assistant?.type !== "assistant") throw new Error("Expected the retained assistant message")
+    const tool = assistant.content[0]
+    expect(tool?.type).toBe("tool")
+    if (tool?.type !== "tool" || tool.state.status !== "completed") throw new Error("Expected a completed tool")
+    expect(tool.state.input).toEqual({ path: "fixture.txt", content: "input ".repeat(1000) })
+    expect(tool.state.content).toHaveLength(2)
+    expect(tool.state.content[0]).toMatchObject({ type: "text" })
+    const text = tool.state.content[0].type === "text" ? tool.state.content[0].text : ""
+    expect(text.startsWith("START ")).toBe(true)
+    expect(text.endsWith(" END")).toBe(true)
+    expect(text.length).toBeLessThan(15000)
+    expect(tool.state.content[1]).toEqual({ type: "file", uri: "file:///fixture/image.png", mime: "image/png", name: "image.png" })
+    expect(tool.state.metadata).toEqual({ fixture: true })
+    expect(JSON.stringify(message)).toBe(before)
   })
 })

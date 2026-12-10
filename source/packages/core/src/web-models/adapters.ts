@@ -471,7 +471,7 @@ export async function inspectProviderSession(
 
   if (providerId === "chatgpt") {
     const gptCookies = cookies.filter((c) => c.domain.includes("chatgpt.com") || c.domain.includes("openai.com"))
-    const info = await cdp
+    const info: { ok: boolean; label?: string; reason?: string } = await cdp
       .evalValue<{ ok: boolean; label?: string; reason?: string }>(
         `(async () => {
           try {
@@ -500,7 +500,7 @@ export async function inspectProviderSession(
   if (providerId === "claude") {
     const claudeCookies = cookies.filter((c) => c.domain.includes("claude.ai"))
     const hasSessionKey = claudeCookies.some((c) => c.name === "sessionKey" && c.value.length > 15)
-    const info = await cdp
+    const info: { ok: boolean; label?: string; tier?: string; orgId?: string; reason?: string } = await cdp
       .evalValue<{ ok: boolean; label?: string; tier?: string; orgId?: string; reason?: string }>(
         `(async () => {
           try {
@@ -550,7 +550,7 @@ export async function inspectProviderSession(
   if (providerId === "gemini") {
     const gCookies = cookies.filter((c) => c.domain.includes("google.com"))
     const hasPsid = gCookies.some((c) => c.name === "__Secure-1PSID" && c.value.length > 10)
-    const info = await cdp
+    const info: { ok: boolean; label?: string; hasToken?: boolean; reason?: string } = await cdp
       .evalValue<{ ok: boolean; label?: string; hasToken?: boolean; reason?: string }>(
         `(() => {
           try {
@@ -586,7 +586,7 @@ export async function inspectProviderSession(
   // grok
   const grokCookies = cookies.filter((c) => c.domain.includes("grok.com") || c.domain.includes("x.ai"))
   const hasSso = grokCookies.some((c) => (c.name === "sso" || c.name === "sso-rw") && c.value.length > 12)
-  const info = await cdp
+  const info: { ok: boolean; hasSignInBtn?: boolean; label?: string; reason?: string } = await cdp
     .evalValue<{ ok: boolean; hasSignInBtn?: boolean; label?: string; reason?: string }>(
       `(async () => {
         try {
