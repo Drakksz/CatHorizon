@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "status": "passed_local_session_runtime",
+  "recorded_at_utc": "2026-12-11T00:01:01.600004+00:00",
+  "responsible": "coordinator",
+  "command": "py -3.13 -B tools/check_060_session_runtime.py --execute --engine <exact-0.6.0-engine> --engine-sha256 <verified> --compiled-inputs analysis/release-0.6.0-engine-inputs.json --compiled-inputs-sha256 <verified> --output <new-Temp/opencode-directory>",
+  "engine_sha256": "6dc275826a3de958cc6a40c3c250383fd9bfabe9644099ec444e4a87e6c1a7b0",
+  "compiled_inputs_sha256": "070e3c0f766af3c9cccb33dff945819853dd1700d38d4d439f10ef7ec8b35f93",
+  "checks_passed": 15,
+  "checks_total": 15,
+  "profile_isolated": true,
+  "fixture_model_calls": 3,
+  "remote_model_calls": 0,
+  "remote_catalog_calls": 0,
+  "analytics_tokens": 4950,
+  "normal_cache_ttl_seconds": 15,
+  "forced_refresh": false,
+  "browser_errors": 0,
+  "external_requests": 0,
+  "features_checked": [
+    "Version and owned engine identity",
+    "Inline counter and session usage panel against the actual session API",
+    "Input, output, reasoning, cache, cost and cumulative multi-turn totals",
+    "Two-session switching keeps totals separate",
+    "Profile total/today/model analytics after the normal cache expires",
+    "Refresh preserves control focus and does not unexpectedly open a modal"
+  ],
+  "limits": [
+    "All three model responses came from a local SSE fixture; no upstream inference was performed.",
+    "This is an isolated compiled-engine browser test, not an installed WebView2 or installer test.",
+    "Screenshots and raw logs remain in the private temporary evidence directory."
+  ]
+}

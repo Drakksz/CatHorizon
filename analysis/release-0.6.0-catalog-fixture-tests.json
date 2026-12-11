@@ -1,0 +1,68 @@
+{
+  "version": "0.6.0",
+  "recorded_at_utc": "2026-12-10T23:51:46.690591+00:00",
+  "success": true,
+  "runs": [
+    {
+      "test": "cathorizon-public-catalogs.test.ts",
+      "exit_code": 0,
+      "counts": {
+        "pass": 14,
+        "fail": 0,
+        "skip": 0,
+        "expect() calls": 155
+      },
+      "guard_present": true,
+      "blocked": [],
+      "output_sha256": "8e83c64456bc4ec7810d054f2bfa2229e692b95ebe33c7e60d42bddd3d916631"
+    },
+    {
+      "test": "cathorizon-jb-repository.test.ts",
+      "exit_code": 0,
+      "counts": {
+        "pass": 22,
+        "fail": 0,
+        "skip": 0,
+        "expect() calls": 181
+      },
+      "guard_present": true,
+      "blocked": [],
+      "output_sha256": "3bd14eb7c7d395bfc8aee9bb239703224b15a8ef5f00cdc21fcfd214dd4bef1b"
+    },
+    {
+      "test": "tool-autojb.test.ts",
+      "exit_code": 0,
+      "counts": {
+        "pass": 6,
+        "fail": 0,
+        "skip": 0,
+        "expect() calls": 37
+      },
+      "guard_present": true,
+      "blocked": [],
+      "output_sha256": "1c1a01faffc85bb8dbe4f66fdedd9a325c265c4bb6e9b92ed1b9b12248fc60a8"
+    }
+  ],
+  "inputs_sha256": {
+    "source/packages/core/src/cathorizon-jb-repository-cache.ts": "9a879862601236c4446b7578d5158ece855474cb992b8708c5c456895683a056",
+    "source/packages/core/src/cathorizon-jb-repository-catalog.ts": "98f3a83d1347830a0e2dc9b41acf3afea57e45d79bd1884407e8485aa665c71f",
+    "source/packages/core/src/cathorizon-jb-repository.ts": "b18dd8b5bf9796b0c0184bfd06866d7a4aee55afb51c5267cf75fe854ba25a41",
+    "source/packages/core/src/gambiarra-jb-catalog.ts": "49bde405a1eaec7e58171d42ab9cb0049440e8760a3bd373ad6f35f78d88b215",
+    "source/packages/core/src/gambiarra-jb-store.ts": "5f54d69d9ad89d0007ed39a0c541d7315918bfdf435321c954c2fd179f2cac53",
+    "source/packages/server/src/handlers/cathorizon-jb-repository.ts": "8551809b369e843cebf248c342f5a03229576859bc1c0b9889e4e830e59243dc",
+    "source/packages/server/src/handlers/gambiarra-marketplace.ts": "c226b42d8110707f1be5d882910157086450519355fa79fb7e6e55f0f62e58a2",
+    "tools/check_060_catalogs.py": "4a4277f37f0062c3e1096a12883587226676aec452807de232f5eabaed4808e3",
+    "source/packages/core/test/cathorizon-public-catalogs.test.ts": "13bbba93c0a748063cc5708661ddbf8d82fd72b6d470c0f454d62a93e2accc9e",
+    "source/packages/core/test/cathorizon-jb-repository.test.ts": "e2ea32fea7771b2ac9185d0f2fc56d91964ca56f37701e7800bbd178afac05ad",
+    "source/packages/core/test/tool-autojb.test.ts": "89d58b0961efdcfb30a15b19d80c445b83a5facb9c96b04b733b686f487fff29"
+  },
+  "changed_inputs": [],
+  "profile_isolated": true,
+  "remote_inference_executed": false,
+  "product_executed": false,
+  "limits": [
+    "Neutral synthetic fixtures; fetch is replaced and sockets/processes are intercepted in JavaScript.",
+    "Interception is not an operating-system sandbox; no compiled product or external provider availability is proven.",
+    "No external prompt bodies, credentials or personal profile are fixtures."
+  ]
+}

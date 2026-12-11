@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.6.0",
+  "status": "product_accepted_final_delivery_and_authorized_publication_in_progress",
+  "version_decision": "Compatible minor after published stable 0.5.0: bundled provider proxy, own documentation, live catalogs and compatible UI/startup improvements.",
+  "previous_release": {
+    "version": "0.5.0",
+    "tag": "v0.5.0",
+    "commit": "0072ef9d7798d17e3a2aa468039b3462b1d41f65",
+    "publication_report": "analysis/build-output-history/dist/release-0.5.0/publication-verification.json"
+  },
+  "coordinator": {
+    "session": "ses_da7d97228ffeSTLlfQIJGvBLXZ",
+    "ownership": ["tools/build*", "tools/sync_060_provenance.py", "tools/test_060_provenance.py", "tools/verify_release.py", "source/VERSION", "native/*/Cargo.toml", "native/*/Cargo.lock", "source/packages/cli/src/services/web-ui.ts", "source/packages/cli/test/web-ui.test.ts", "source/packages/cli/script/v5-web-assets.ts", "provenance inventories", "serial build/install/publication"]
+  },
+  "helpers": [
+    {"number": 1, "session": "ses_da31068acfferfJg5SEIzBl9o3", "role": "Providers and bundled proxy backend", "status": "frozen_65_provider_tests_8_stt_tests_server_graph_clean_configured_real_inference_23_passed", "ownership": ["gambiarra-custom-providers.ts", "new cathorizon-provider-proxy modules", "provider handlers and focused tests", "gambiarra-stt.ts type fixes"]},
+    {"number": 2, "session": "ses_da3104d70ffeXxE43fY7EZykax", "role": "UI, workspace, small tuxedo pets and provider/catalog controls", "status": "source_frozen_stability_15_companion_22_regression_56_links_28_passed", "ownership": ["v5-web existing UI JS/CSS", "cathorizon-studio-state.ts and pet tests"]},
+    {"number": 3, "session": "ses_da3102fc0ffeUWDObwGa9VdugD", "role": "WARP GUI, native startup, installer and proxy lifecycle", "status": "native_frozen_127_checks_publisher_frozen_22_offline_tests_passed", "ownership": ["native desktop/installer functional sources", "larpcode-warp.ts", "CLI proxy bootstrap after contract agreement", "installer network tests", "private publication helper and offline tests"]},
+    {"number": 4, "session": "ses_da31015b4ffeI5peuiVK04yc1g", "role": "Public Marketplace, keyless discovery, JB refresh and independent QA", "status": "catalogs_frozen_54_tests_427_assertions_export_frozen_7_docs_and_18_delivery_passed", "ownership": ["JB and Marketplace core/server modules", "catalog tests", "tools/make_source_archive.py", "tools/test_060_docs_export.py", "new check_060 QA review reports"]},
+    {"number": 5, "session": "ses_da30ff5acffezKuEZdxYklT5Z0", "role": "Own documentation and delivery records", "status": "docs_frozen_63_checks_passed_cleanup_plan_read_only", "ownership": ["new assets/docs/", "AGENTS.md", "README.md", "USO.md", "ENTREGA.md", "version-0.6.0-validation.md", "release notes"]}
+  ],
+  "validation": {"status": "exact_artifact_local_checks_passed_remote_ovh_quota_failure_retained", "source_reports": ["analysis/release-0.6.0-stability-providers.json", "analysis/release-0.6.0-stability-stt.json", "analysis/release-0.6.0-stability-catalogs.json", "analysis/release-0.6.0-stability-native.json", "analysis/release-0.6.0-stability-ui.json", "analysis/release-0.6.0-stability-docs.json", "analysis/release-0.6.0-stability-export-fix.json", "analysis/release-0.6.0-stability-provenance-tests.json"], "reference_preservation": "17/19; external executable and launcher differ from original manifest, exit 1; neither reference changed by the check", "compiled_tests": {"report": "analysis/release-0.6.0-stability-compiled.json", "product": "31/31", "session": "15/15", "gateway": "56+54", "ovh_gpt_oss": "429 retained; no remote response claimed"}, "installation": {"report": "analysis/release-0.6.0-stability-installed.json", "install_reinstall": "100%, 39 files each, protected configuration/DB/WAL/original preserved after each phase", "installed_webview2": "15/15", "setup_ui": "13/13"}, "publication": "authorized_pending_final_delivery_and_remote_verification"},
+  "rules": ["Exactly five reused helpers; no recursive delegation", "Single editing owner per file", "Serial shared builds, installation and publication", "Preserve private profile, original JSONC, previous releases and evidence", "Only new evidence validates 0.6.0"]
+}

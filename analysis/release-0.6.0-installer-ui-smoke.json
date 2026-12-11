@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "success": true,
+  "status": "passed",
+  "responsible": "coordinator",
+  "command": "py -3.13 -B tools/smoke_installer_ui.py --exe dist/release-0.6.0/CatHorizon-Setup.exe --expected-sha256 625103089328b5007cb73275d1941a5e9f57cff353f44b56d50ad847040bdc74 --output <new-Temp/opencode-directory>",
+  "setup_sha256": "625103089328b5007cb73275d1941a5e9f57cff353f44b56d50ad847040bdc74",
+  "payload_sha256": "97f4c5423d4edfdb08de1f3315b76a0149436265bd1f6c47c909a3c36f9ae45f",
+  "checks_passed": 13,
+  "checks_total": 13,
+  "installation_executed": false,
+  "launch_executed": false,
+  "product_modified": false,
+  "setup_snapshot_unchanged": true,
+  "metadata_version": "0.6.0",
+  "metadata_brand": "CatHorizon",
+  "visible_ui_version": "CatHorizon 0.6.0",
+  "native_webview_size": [880, 610],
+  "default_options_selected": true,
+  "both_official_logos_loaded": true,
+  "observed_console_errors": 0,
+  "errors": [],
+  "limits": [
+    "This exercises the final setup UI in an owned disposable environment without clicking Install.",
+    "It does not validate real installation, registry/PATH changes, WARP/Tor operations or application startup.",
+    "The setup executable is not Authenticode signed."
+  ]
+}

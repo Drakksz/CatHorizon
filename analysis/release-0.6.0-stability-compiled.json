@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "coordinator",
+  "recorded_date_utc": "2026-12-11",
+  "status": "local_compiled_contracts_passed_ovh_remote_quota_refused",
+  "identity": {
+    "build_revision": "20261211-072633-2a65ba",
+    "provenance_revision": "060-stable-candidate-4",
+    "engine_sha256": "aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b",
+    "engine_bytes": 309555712,
+    "compiled_inputs_sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8",
+    "compiled_source_inputs": 1822,
+    "compiled_web_inputs": 2976,
+    "host_sha256": "8f1a2c6a9d2f124ab01241765159b50bf1ff981ec786c461df64d09c092b4977"
+  },
+  "seal": {
+    "apply_success": true,
+    "check_only_planned_writes": [],
+    "preimage_backup": "analysis/provenance-0.6.0-preimage-20261211-102456-79df08",
+    "origin_modules_preserved": 1517,
+    "origin_text_resources_preserved": 22,
+    "dependency_inputs_preserved": 2,
+    "lock_unchanged": true,
+    "previous_attempt": "A concurrent verifier fix changed check_060_inference.py after planning; the first seal correctly refused it. The completed seal and check-only used the corrected frozen bytes."
+  },
+  "product": {
+    "command": "py -3.13 -B tools/check_060_product.py --execute --live-catalogs --engine <exact> --engine-sha256 <exact> --compiled-inputs <exact> --compiled-inputs-sha256 <exact> --output <new-private-output>",
+    "status": "passed_compiled_product_contracts",
+    "passed": 31,
+    "failed": 0,
+    "receipt_sha256": "258f04c3a39d5ea1ab40e253073aed21db391bd3b8add62554df5710ea668df8",
+    "coverage": ["Own offline Docs, CSP/cache/HEAD/404 and five exact asset hashes", "Native Responses, Chat Completions and Gemini envelope/authentication/SSE byte preservation with a loopback upstream", "Relay authentication, HTTP 429 preservation and persisted OFF", "Fresh remote GitHub and public Marketplace metadata", "Edited local body, JSON, binding, OFF and selected profile bytes preserved", "Own Docs local search and mobile layout"],
+    "github": {"repository": "togg53192-cmd/jailbreaks", "profiles": 70, "commit": "06bb71360bab77294a08be44ee22106e32bedd1f", "tree": "fcb7cf72587a6fa92cde8c5984b139a989cf881d", "refresh": "updated"},
+    "marketplace": {"public_api_total": 48, "public_jb_total": 63, "page_items_per_catalog": 12, "refresh": "updated", "marketplace_key_used": false},
+    "page_errors": 0,
+    "console_errors": 0,
+    "browser_external_requests": 0,
+    "screenshots_reviewed": [{"name": "compiled-docs-search.png", "sha256": "be3757d7f26a4a22d2e9d4ee32b7f649337f6ae9a3e9b63a092240fca257752f"}, {"name": "compiled-docs-mobile.png", "sha256": "dfbe93aab1cd9d73549ca21ae94938c87ba83adafc5e661660d96923d5f1811f"}],
+    "visual_limit": "Two Docs captures reviewed; no blocker observed. This does not review every application screen. Search excerpts have minor word-spacing joins.",
+    "owned_job_empty_after_cleanup": true
+  },
+  "session": {
+    "command": "py -3.13 -B tools/check_060_session_runtime.py --execute --engine <exact> --engine-sha256 <exact> --compiled-inputs <exact> --compiled-inputs-sha256 <exact> --output <new-private-output>",
+    "status": "passed_local_session_runtime",
+    "passed": 15,
+    "failed": 0,
+    "receipt_sha256": "dc00a9c7f0d1908135212437b2f8bec76e60b0ab0ee24f3ece424c0afe359e9e",
+    "local_fixture_total_tokens": 4950,
+    "coverage": "Actual sessions, SSE, accumulating inline tokens, focus, distinct sessions and analytics cache; local fixture only"
+  },
+  "gateway": {
+    "command": "py -3.13 -B tools/check_current_gateway_protocols.py --version 0.6.0 --engine <exact> --sha256 <exact> --report <new-private-report> --temp-parent <private-temp>",
+    "success": true,
+    "baseline_checks_passed": 56,
+    "protocol_checks_passed": 54,
+    "failed": 0,
+    "receipt_sha256": "bf7a96aa51166cb4f133e592413f2a9ed03f7d5b6576ecf6b7b35be895300211",
+    "scope": "Separate gateway authentication/catalog/exclusions, Chat, Messages and Responses ingress with scripted local upstream"
+  },
+  "ovh_inference": {
+    "command": "py -3.13 -B tools/check_060_inference.py --execute --allow-remote-inference --engine <exact> --engine-sha256 <exact> --compiled-inputs <exact> --compiled-inputs-sha256 <exact> --warp-cli <approved-cli> --output <new-private-output>",
+    "status": "failed",
+    "model": "ovhcloud/gpt-oss-20b",
+    "upstream_status": 429,
+    "upstream_error_class": "rate_limited",
+    "retry_after_seconds": 1776533,
+    "real_response_verified": false,
+    "receipt_sha256": "214695f5614a94430747d9713fec8fbe169a63ea2a6d787a87562eb12d0cc2f7",
+    "tls_verified": true,
+    "warp_proxy_verified": true,
+    "masque_observed": true,
+    "primary_upstream_requests": 1,
+    "additional_requests_refused_by_relay": true,
+    "fallback_used": false,
+    "rotation_requested": false,
+    "response_body_exported": false,
+    "cleanup_confirmed": true
+  },
+  "limits": ["Local fixtures and remote catalog reads are not remote model inference.", "OVH quota refusal remains a failure and is not converted to PASS by local checks.", "Installed application, final setup and remote publication require separate exact-artifact evidence.", "Personal profile was not used by these tests; screenshots and raw logs remain private.", "No universal remote availability, unlimited quota, antivirus, Whisper or complete runtime parity is claimed."]
+}

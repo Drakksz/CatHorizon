@@ -69,7 +69,7 @@ var e = {
   "ui.sessionTurn.error.freeUsageExceeded": `Ai depășit utilizarea gratuită`,
   "ui.sessionTurn.error.addCredits": `Adaugă credit`,
   "dialog.usageExceeded.freeTier.title": `Limită gratuită atinsă`,
-  "dialog.usageExceeded.freeTier.description": `Abonează-te la GambiarraCode Go pentru 10$/lună și obține acces fiabil la cele mai bune modele open-source.`,
+  "dialog.usageExceeded.freeTier.description": `Abonează-te la CatHorizon Go pentru 10$/lună și obține acces fiabil la cele mai bune modele open-source.`,
   "dialog.usageExceeded.freeTier.actionLabel": `Abonează-te`,
   "ui.sessionTurn.status.delegating": `Se deleagă sarcina`,
   "ui.sessionTurn.status.planning": `Se planifică următorii pași`,

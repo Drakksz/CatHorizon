@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "auxiliar 1 dos mesmos cinco, sem subdelegação",
+  "review_date_utc": "2026-12-11",
+  "status": "review_complete_with_open_findings",
+  "scope": "Revisão somente leitura de check_060_product.py, check_060_inference.py e test_060_validation.py, com consultas pontuais aos contratos dos helpers. Edições dos tools continuam sob responsabilidade do main; exportação pertence ao auxiliar 4.",
+  "changed_files": ["analysis/release-0.6.0-stability-validator-review.json"],
+  "reviewed_sha256": {
+    "tools/check_060_product.py": "2c2d741b73c5bbb9340dc0830c8f5e95cd69ad81175e72ea5c05d3653c5e1343",
+    "tools/check_060_inference.py": "d30c51eaf47fbcaf2e93fddc8d5d6cf2dccd34b7ec2eae903124150217bb69a9",
+    "tools/test_060_validation.py": "747771a271dbbc0127b5a5942b93c2a43d9547fd6f03cb0aaf1bec0a31e0bcac"
+  },
+  "summary": {"open_findings": 2, "P1": 0, "P2": 2, "source_fixes_applied": 0},
+  "findings": [
+    {
+      "id": "VALIDATOR060-01",
+      "severity": "P2",
+      "status": "open_at_reviewed_hash",
+      "path": "tools/check_060_inference.py",
+      "line": 107,
+      "title": "A identidade do assistente final não é comparada com o modelo selecionado",
+      "problem": "A sessão inicial é conferida na linha 101. Após a resposta, o predicado verifica texto, erro e quantidade; verify_relay_identity confere upstream e hash do texto, mas não recebe assistant.model. Assim, o check upstream_text_and_model_equal_session pode passar com identidade final divergente ou ausente.",
+      "reproduction": "Avaliação do predicado real extraído por AST: assistant.model={providerID:'different-provider',id:'different-model'}, texto sintético não vazio, count=1 e sem erro foram aceitos. Um snapshot sintético do upstream correto, com o mesmo hash de texto, também passou em verify_relay_identity.",
+      "reference": "tools/check_050_infinite.py:1427 já exige model_identity(assistant.model) == (provider, model_id) antes de aprovar o turno.",
+      "recommendation": "Exigir upstream.model_identity(assistant.get('model')) == (provider, model) no resultado final e cobrir identidade divergente/ausente nos unitários.",
+      "limit": "Contraexemplo do verificador; não foi observado fallback nem executada inferência real. A prova de identidade do upstream continua válida no seu próprio escopo."
+    },
+    {
+      "id": "VALIDATOR060-02",
+      "severity": "P2",
+      "status": "open_at_reviewed_hash",
+      "path": "tools/check_060_product.py",
+      "line": 243,
+      "title": "O PASS Gemini cobre transporte, mas não o contrato nativo do protocolo",
+      "problem": "Responses, Chat e Gemini recebem o mesmo corpo com model/stream/reasoning/max_output_tokens e a mesma autenticação Bearer. Gemini não recebe contents nem x-goog-api-key. A fixture nas linhas 62–69 aceita qualquer JSON e retorna o mesmo SSE opaco; o predicado nas linhas 250–254 não confere autenticação ou envelope Gemini.",
+      "reproduction": "O predicado relay_protocol_gemini aceitou observação com x-goog-api-key incorreto e corpo sem contents. A fixture e o predicado não distinguem essa observação de transporte aprovado.",
+      "recommendation": "Para provar protocolos nativos, usar corpos/respostas e autenticação próprios de cada protocolo, com rejeição de envelope/chave inválidos na fixture. Se o objetivo permanecer somente transporte transparente, limitar explicitamente o nome e a conclusão do check a esse escopo.",
+      "limit": "Lacuna de evidência do harness; não comprova regressão do relay nem invalida os testes de provedores congelados. Nenhum SDK, produto ou upstream foi executado nesta sondagem."
+    }
+  ],
+  "confirmed_corrections": [
+    {"id": "QA060-01", "evidence": "check_060_product.py:108 exige status de sucesso, checkedAt recente e identidade de metadados; os dois unitários pertinentes passaram."},
+    {"id": "QA060-03", "evidence": "check_060_inference.py:72–73 adquire lock e repete o digest antes de iniciar o motor."},
+    {"id": "QA060-04", "evidence": "Produto usa start_owned_engine/stop_owned_engine do helper 050; unitário confirma verificação de descendentes mesmo após a raiz terminar."},
+    {"id": "QA060-05", "evidence": "Produto evita shutdown/join de thread não iniciada; inferência também verifica thread antes de shutdown. O unitário do cleanup da fixture passou."},
+    {"id": "QA060-06", "evidence": "Produto semeia edição local, OFF e bindings. profile_snapshot inclui hashes dos arquivos JB, inclusive .model-bindings.json, e do estado; compara os snapshots. O unitário detectou sobrescrita e mudança de OFF com os mesmos nomes."},
+    {"id": "manifest_same_bytes", "evidence": "Ambos os tools calculam SHA-256 e decodificam o mesmo manifest_bytes; leitura conferida nas linhas 143–145 do produto e 38–40 da inferência."}
+  ],
+  "validation": {
+    "offline_units": {
+      "cwd": "tools",
+      "command": "py -3.13 -B -m unittest test_060_validation -v",
+      "passed": 5,
+      "failed": 0,
+      "exit_code": 0,
+      "seconds": 0.821,
+      "isolation": "Runner com HOME/USERPROFILE/APPDATA/LOCALAPPDATA/XDG/DB/temporários próprios sob Temp/opencode, importação desativada e sem herdar credenciais. Nenhum entry point dos validadores foi chamado.",
+      "evidence": "${TEMP_ROOT}/cathorizon060-validator-unit-so1m99k6/output.log",
+      "evidence_sha256": "324ec43fbf50752c7c086f795c4be6fb2c82258f58572f693bf358727297fa11",
+      "not_repeated_after_restart": true
+    },
+    "syntax": {"command": "py -3.13 -B -", "method": "ast.parse dos três arquivos", "passed": true},
+    "synthetic_predicates": {
+      "command": "py -3.13 -B -",
+      "method": "Extração AST e avaliação dos predicados reais; verify_relay_identity recebeu somente snapshot e texto sintéticos. Nenhum main foi chamado.",
+      "counterexamples_accepted": 2,
+      "evidence": "${TEMP_ROOT}/cathorizon060-validator-predicates-eqxyeiq3/result.json",
+      "evidence_sha256": "12e9e2ee50d203aec2865beec49e5f2769c11295128d0da3ad68920180adaa49",
+      "not_repeated_after_restart": true
+    },
+    "TEMP_ROOT": "%LOCALAPPDATA%/Temp/opencode"
+  },
+  "preservation": {
+    "providers_report_sha256": "24a46eac74a28721b41e11f7ff090d085c459bbc40a6b0447b85d664b6210b8f",
+    "providers_frozen_files_checked": 8,
+    "stt_report_sha256": "37f216d7bcfd276c8f6dd92166f3123d7f6bcc0814421c99859e1fd895ef5bd5",
+    "stt_frozen_files_checked": 2,
+    "hash_mismatches": [],
+    "team_json_modified": false
+  },
+  "team_context": {
+    "auxiliar_1": "Esta revisão e seus resultados acima; providers e STT permanecem nos relatórios congelados, sem reexecução nesta etapa.",
+    "auxiliar_2": "Resultados de produto/UI sob coordenação do main; não auditados nesta revisão.",
+    "auxiliar_3": "Main informou installer Rust 13/13 PASS e host novo PASS; não reexecutados nem auditados aqui.",
+    "auxiliar_4": "Exportação é propriedade separada; relatório QA anterior consultado como histórico, sem editar sua evidência.",
+    "auxiliar_5": "Resultados documentais sob coordenação do main; não auditados nesta revisão."
+  },
+  "limits": [
+    "Não foram iniciados motor, produto, navegador, modelo, transcrição, build, instalação ou publicação; não houve rede externa nesta revisão.",
+    "PASS dos cinco unitários não comprova todos os envelopes, cenários de cleanup ou comportamento do executável recompilado.",
+    "Os achados se aplicam aos SHA-256 revisados; alterações posteriores do main exigem conferência própria.",
+    "QA060-02 e exportação estão fora deste escopo. Os relatórios providers e STT conservam seus resultados e limites originais."
+  ],
+  "publication": {"performed_by_this_review": false, "version_060_state_reported_by_main": "Instalada localmente, ainda não publicada; integração e publicação pertencem ao main."},
+  "pending": ["Main avaliar e resolver os dois P2 dos validadores, com contraexemplos pertinentes antes de usar seus PASS como evidência ampliada."]
+}

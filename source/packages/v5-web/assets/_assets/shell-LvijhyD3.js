@@ -72,8 +72,8 @@ var __ch_ia = [{
   value: `@opencode/ai/providers/openai/responses`,
   label: `OpenAI Responses (/responses)`
 }, {
-  value: `@opencode/ai/providers/openai-compatible/responses`,
-  label: `Responses compatível (pacote existente)`
+  value: `@opencode/ai/providers/openai-compatible-responses`,
+  label: `Responses compatível`
 }, {
   value: `@opencode/ai/providers/google`,
   label: `Gemini (Google /generateContent)`
@@ -82,6 +82,11 @@ var __ch_ia = [{
   label: `Anthropic compatível (/messages)`
 }];
 const __ch_cathorizonProviderPresets = [{
+  id: `meu-proxy`,
+  name: `Proxy OpenAI compatível`,
+  baseURL: `http://127.0.0.1:8787/v1`,
+  package: `@opencode/ai/providers/openai-compatible`
+}, {
   id: `xingchi`,
   name: `Xingchi`,
   baseURL: `http://127.0.0.1:8787/v1`
@@ -99,12 +104,14 @@ const __ch_cathorizonProviderPresets = [{
   baseURL: `https://oai.aihorde.net/v1`,
   package: `@opencode/ai/providers/openai-compatible`
 }];
-const __ch_cathorizonProviderPresetsTemplate = __ch_g(`<div class="flex flex-col gap-2" data-cathorizon-provider-presets><span class="text-[12px] text-v2-text-text-muted">Preencher conexão:</span><div class="flex flex-wrap gap-2"></div><p class="text-[11px] text-v2-text-text-muted">Os atalhos só preenchem este formulário. A configuração muda ao salvar.</p></div>`);
+const __ch_cathorizonProviderPresetsTemplate = __ch_g(`<div class="flex flex-col gap-2" data-cathorizon-provider-presets><span class="text-[12px] text-v2-text-text-muted">Adicionar provedor ou proxy:</span><div class="flex flex-wrap gap-2"></div><p class="text-[11px] text-v2-text-text-muted">Escolha um atalho, confira a URL e o protocolo, detecte os modelos e salve. A chave é opcional para serviços públicos ou locais. <a href="/docs/" target="_blank" rel="noopener noreferrer" class="underline">Documentação CatHorizon</a></p></div>`);
 const __ch_cathorizonProviderNoticeTemplate = __ch_g(`<p class="text-[12px] text-v2-text-text-muted" data-cathorizon-provider-import-note>`);
+const __ch_cathorizonProxyTemplate = __ch_g(`<label class="flex flex-col gap-1 rounded-[6px] border border-v2-border-border-muted p-3"><span class="flex items-center gap-2 text-[12px] text-v2-text-text-base"><input type=checkbox data-cathorizon-provider-field=proxy>Usar proxy próprio do CatHorizon</span><span class="text-[11px] text-v2-text-text-muted">Encaminha este provedor pela conexão local CatHorizon. Compatível com Chat Completions, Responses e Gemini. Confira a URL de destino acima antes de salvar.</span></label>`);
 const __ch_cathorizonModelDetailsTemplate = __ch_g(`<details class="rounded-[6px] border border-v2-border-border-muted p-2.5" data-cathorizon-model-details><summary class="cursor-pointer text-[12px] font-medium text-v2-text-text-base">Nome, limites e protocolo por modelo</summary><div class="mt-3 flex flex-col gap-3"></div></details>`);
 const __ch_cathorizonAddModelTemplate = __ch_g(`<div class="flex items-end gap-2"><label class="flex min-w-0 flex-1 flex-col gap-1 text-[11px] text-v2-text-text-muted">ID do novo modelo<input type=text data-cathorizon-provider-field=new-model-id placeholder="Ex.: gpt-6.1-sol" class="h-8 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 text-[12px] text-v2-text-text-base"></label><div></div></div>`);
 const __ch_cathorizonModelRowTemplate = __ch_g(`<div class="flex flex-col gap-2 rounded-[6px] border border-v2-border-border-muted p-2.5"><label class="flex flex-col gap-1 text-[11px] text-v2-text-text-muted">ID do modelo<input type=text readonly data-cathorizon-model-field=id class="h-8 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 text-[12px] text-v2-text-text-base"></label><div class="grid grid-cols-1 gap-2 sm:grid-cols-2"><label class="flex flex-col gap-1 text-[11px] text-v2-text-text-muted">Nome do modelo<input type=text data-cathorizon-model-field=name class="h-8 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 text-[12px] text-v2-text-text-base"></label><label class="flex flex-col gap-1 text-[11px] text-v2-text-text-muted">Protocolo do modelo<select data-cathorizon-model-field=package class="h-8 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 text-[12px] text-v2-text-text-base"></select></label><label class="flex flex-col gap-1 text-[11px] text-v2-text-text-muted">Contexto (tokens)<input type=number min=1 step=1 data-cathorizon-model-field=context class="h-8 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 text-[12px] text-v2-text-text-base"></label><label class="flex flex-col gap-1 text-[11px] text-v2-text-text-muted">Saída máxima (tokens)<input type=number min=1 step=1 data-cathorizon-model-field=output class="h-8 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2 text-[12px] text-v2-text-text-base"></label><label class="flex items-center gap-2 text-[12px] text-v2-text-text-base"><input type=checkbox data-cathorizon-model-field=tools>Ferramentas</label><label class="flex items-center gap-2 text-[12px] text-v2-text-text-base"><input type=checkbox data-cathorizon-model-field=vision>Imagens</label></div></div>`);
 const __ch_cathorizonProviderShow = __ch_c;
+const __ch_cathorizonProxyPackages = new Set([`openai`, `openai/responses`, `openai-compatible-responses`, `openai/chat`, `openai-compatible`, `google`, `google/gemini`].map(name => `@opencode/ai/providers/${name}`));
 function __ch_cathorizonProtocolChoices(existing) {
   return existing && !__ch_ia.some(option => option.value === existing) ? [...__ch_ia, {
     value: existing,
@@ -118,6 +125,77 @@ function __ch_cathorizonProviderFormBody(props) {
   const body = __ch_u(__ch_St, props);
   __ch_y(body, `data-cathorizon-provider-form`, `true`);
   return body;
+}
+const __ch_proxyControlsTemplate = __ch_g(`<section data-cathorizon-proxy-controls class="mt-4 flex flex-col gap-3 rounded-[8px] border border-v2-border-border-muted p-3"><h4 class="text-[13px] font-semibold text-v2-text-text-base">Proxy de provedores CatHorizon</h4><p role=status aria-live=polite class="text-[12px] text-v2-text-text-muted"></p><p class="text-[11px] text-v2-text-text-muted">Adicione um provedor e marque “Usar proxy próprio do CatHorizon”. No formulário, teste a conexão e detecte os modelos antes de salvar.</p><div class="flex flex-wrap items-center gap-3"><label class="flex items-center gap-2 text-[12px]"><input type=checkbox data-cathorizon-proxy=enabled>Ativar proxy</label><label class="flex items-center gap-2 text-[12px]">Porta<input type=number min=1024 max=65535 step=1 value=4198 data-cathorizon-proxy=port class="h-8 w-24 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2"></label></div><div class="flex flex-wrap gap-2"></div><p role=alert class="text-[12px] text-v2-state-fg-danger"></p></section>`);
+function __ch_proxyControls(props) {
+  const connection = __ch_oa();
+  const [status, setStatus] = __ch_o();
+  const [enabled, setEnabled] = __ch_o(!1);
+  const [port, setPort] = __ch_o(4198);
+  const [busy, setBusy] = __ch_o(!1);
+  const [error, setError] = __ch_o(``);
+  let disposed = !1;
+  let controller;
+  const request = async save => {
+    const server = connection.connection();
+    if (!server?.http?.url || busy() || disposed) return;
+    const number = Number(port());
+    if (save && (!Number.isInteger(number) || number < 1024 || number > 65535)) {
+      setError(`Informe uma porta entre 1024 e 65535.`);
+      return;
+    }
+    setBusy(!0), setError(``);
+    controller = new AbortController();
+    const timeout = setTimeout(() => controller?.abort(), 10000);
+    try {
+      const response = await fetch(new URL(`/_cathorizon/provider-proxy`, server.http.url), {
+        method: save ? `POST` : `GET`,
+        headers: { ...connection.headers(), ...(save ? { "content-type": `application/json` } : {}) },
+        ...(save ? { body: JSON.stringify({ enabled: enabled(), port: number }) } : {}),
+        signal: controller.signal
+      });
+      const result = await response.json();
+      if (disposed || connection.connection() !== server) return;
+      if (result.status) setStatus(result.status), setEnabled(result.status.enabled === !0), setPort(result.status.port ?? 4198);
+      if (!response.ok || !result.ok || !result.status) throw Error(result.error?.message ?? `HTTP ${response.status}`);
+    } catch (cause) {
+      if (!disposed) setError(cause?.name === `AbortError` ? `A consulta do proxy excedeu 10 segundos.` : cause instanceof Error ? cause.message : `Não foi possível consultar o proxy.`);
+    } finally {
+      clearTimeout(timeout);
+      if (!disposed) setBusy(!1);
+    }
+  };
+  __ch_p(() => {
+    const server = connection.connection();
+    if (server) queueMicrotask(() => { if (!disposed) void request(!1); });
+  });
+  const updated = () => void request(!1);
+  window.addEventListener(`cathorizon:provider-proxy-updated`, updated);
+  a(() => { disposed = !0; controller?.abort(); window.removeEventListener(`cathorizon:provider-proxy-updated`, updated); });
+  const panel = __ch_proxyControlsTemplate();
+  const label = panel.children[1];
+  const checkbox = panel.querySelector(`[data-cathorizon-proxy="enabled"]`);
+  const input = panel.querySelector(`[data-cathorizon-proxy="port"]`);
+  const buttons = panel.children[4];
+  const alert = panel.children[5];
+  checkbox.addEventListener(`change`, event => setEnabled(event.currentTarget.checked));
+  input.addEventListener(`input`, event => setPort(event.currentTarget.value));
+  __ch_v(label, () => {
+    const value = status();
+    if (!value) return busy() ? `Consultando status…` : `Status indisponível`;
+    if (value.configurationValid === !1 || value.error) return `Proxy indisponível. Revise a configuração e a porta local.`;
+    const state = value.running ? `Em execução` : value.enabled ? `Ativado, sem conexão local` : `Desativado`;
+    return `${state} · 127.0.0.1:${value.port} · ${value.providerCount ?? 0} provedor(es)`;
+  });
+  __ch_v(buttons, __ch_u(__ch_G, { size: `normal`, variant: `outline`, "data-cathorizon-proxy-action": `status`,
+    get disabled() { return busy(); }, onClick: () => void request(!1), children: `Verificar status` }));
+  __ch_v(buttons, __ch_u(__ch_G, { size: `normal`, variant: `neutral`, "data-cathorizon-proxy-action": `save`,
+    get disabled() { return busy() || !status(); }, onClick: () => void request(!0), children: `Aplicar` }), null);
+  __ch_v(buttons, __ch_u(__ch_G, { size: `normal`, variant: `outline`, "data-cathorizon-proxy-action": `add`,
+    onClick: () => props.onAdd?.(), children: `Adicionar provedor ao proxy` }), null);
+  __ch_v(alert, error);
+  __ch_m(() => { checkbox.checked = enabled(); checkbox.disabled = busy() || !status(); input.value = port(); input.disabled = busy() || !status(); });
+  return panel;
 }
 function __ch_aa(e) {
   return e.trim().toLowerCase().normalize(`NFKD`).replace(/[\u0300-\u036f]/g, ``).replace(/[^a-z0-9._-]+/g, `-`).replace(/^-+|-+$/g, ``).slice(0, 48);
@@ -149,6 +227,7 @@ var __ch_sa = e => {
     [h, g] = __ch_o(e.initial?.baseURL ?? ``),
     [_, b] = __ch_o(e.initial?.apiKeys?.[0] ?? e.initial?.apiKey ?? ``),
     [extraKeys, setExtraKeys] = __ch_o((e.initial?.apiKeys ?? []).slice(1).join("\n")),
+    [useProxy, setUseProxy] = __ch_o(e.initial?.proxy === true),
     [x, C] = __ch_o(e.initial?.package ?? __ch_ia[0].value),
     [w, T] = __ch_o((e.initial?.models ?? []).map(e => e.id).join(`
 `)),
@@ -169,7 +248,7 @@ var __ch_sa = e => {
     })),
     selectPreset = preset => {
       if (e.editing || O() || E()) return;
-      a(preset.name), d(preset.id), p(!0), g(preset.baseURL), b(``);
+      a(preset.name), d(preset.id), p(!0), g(preset.baseURL), b(``), setExtraKeys(``);
       C(preset.package ?? `@opencode/ai/providers/openai/responses`), M(void 0), P(void 0);
     },
     addModel = () => {
@@ -190,11 +269,11 @@ var __ch_sa = e => {
       a(e), f() || d(__ch_aa(e));
     },
     I = async () => {
-      let e = r.connection();
-      if (!(!e?.http?.url || !h().trim() || E())) {
+      let server = r.connection();
+      if (!(!server?.http?.url || !h().trim() || E())) {
         D(!0), M(void 0), P(void 0);
         try {
-          let t = await fetch(new URL(`/_larpcode/custom-providers/probe`, e.http.url), {
+          let t = await fetch(new URL(__ch_cathorizonProxyPackages.has(x()) ? `/_cathorizon/provider-proxy/probe` : `/_larpcode/custom-providers/probe`, server.http.url), {
               method: `POST`,
               headers: {
                 ...r.headers(),
@@ -202,7 +281,9 @@ var __ch_sa = e => {
               },
               body: JSON.stringify({
                 baseURL: h().trim(),
-                apiKey: _().trim()
+                apiKey: _().trim(),
+                package: x(),
+                headers: e.initial?.headers
               })
             }),
             n = await t.json().catch(() => ({}));
@@ -223,7 +304,7 @@ var __ch_sa = e => {
           let a = w().split(/[\n,]+/).map(e => e.trim()).filter(Boolean),
             o = Array.from(new Set([...a, ...i]));
           T(o.join(`
-`)), P(`${i.length} modelo(s) detectado(s) automaticamente.`);
+`)), P(`Conexão ao destino confirmada: ${i.length} modelo(s) em /models.${n.externalProxyRequired ? ` O proxy externo do destino precisa estar em execução.` : ``}`);
         } catch (e) {
           M(e instanceof Error ? e.message : String(e));
         } finally {
@@ -245,6 +326,10 @@ var __ch_sa = e => {
         return;
       }
       let s = __ch_cathorizonModelIDs(w());
+      if (useProxy() && [x(), ...s.map(id => modelDetails()[id]?.package).filter(Boolean)].some(pkg => !__ch_cathorizonProxyPackages.has(pkg))) {
+        M(`O proxy atende Chat Completions, Responses e Gemini. Selecione um desses protocolos ou desmarque o proxy.`);
+        return;
+      }
       if (s.length === 0) {
         M(`Adicione pelo menos um modelo (ou clique em Detectar modelos).`);
         return;
@@ -261,7 +346,7 @@ var __ch_sa = e => {
       }
       k(!0), M(void 0);
       try {
-        let c = await fetch(new URL(`/_larpcode/custom-providers`, n.http.url), {
+        let c = await fetch(new URL(useProxy() || e.initial?.proxy ? `/_cathorizon/provider-proxy/provider` : `/_larpcode/custom-providers`, n.http.url), {
             method: `POST`,
             headers: {
               ...r.headers(),
@@ -273,6 +358,7 @@ var __ch_sa = e => {
               baseURL: o,
               apiKey: keyPool().join("\n"),
               apiKeys: keyPool(),
+              proxy: useProxy(),
               package: x(),
               // Unedited model settings remain owned by the backend's JSONC merge.
               models: s.map(id => {
@@ -300,7 +386,7 @@ var __ch_sa = e => {
           icon: `circle-check`,
           title: `Provider salvo`,
           description: `${l.provider.name} salvo no CatHorizon (${l.provider.models.length} modelos).`
-        }), e.onSaved?.(l.provider), t.close();
+        }), e.onSaved?.(l.provider), window.dispatchEvent(new CustomEvent(`cathorizon:provider-proxy-updated`)), t.close();
       } catch (e) {
         M(e instanceof Error ? e.message : String(e));
       } finally {
@@ -316,10 +402,10 @@ var __ch_sa = e => {
         get children() {
           return __ch_u(__ch_Ct, {
             get title() {
-              return __ch_S(() => !!e.editing)() ? n.t(`gb.providers.editTitle`) : n.t(`gb.providers.addTitle`);
+              return __ch_S(() => !!e.editing)() ? `Editar provedor` : `Adicionar provedor ou proxy`;
             },
             get description() {
-              return n.t(`gb.providers.dialogDesc`);
+              return `Salve a conexão e os modelos no perfil CatHorizon. O arquivo importado permanece intacto.`;
             }
           });
         }
@@ -327,7 +413,7 @@ var __ch_sa = e => {
         class: `flex flex-col gap-3 px-4 pb-2`,
         get children() {
           return [__ch_keyPoolCard({
-            value: extraKeys(),
+            get value() { return extraKeys(); },
             onChange: setExtraKeys,
             disabled: () => O(),
             count: () => keyPool().length
@@ -337,7 +423,7 @@ var __ch_sa = e => {
             },
             get children() {
               const notice = __ch_cathorizonProviderNoticeTemplate();
-              __ch_v(notice, e.initial?.overridden ? `Este provider tem alterações locais. Salvar mantém o arquivo importado intacto.` : `Provider importado. As alterações serão salvas no perfil CatHorizon.`);
+              __ch_v(notice, e.initial?.overridden ? `Este provedor tem alterações locais. Salvar mantém o arquivo importado intacto.` : `Provedor importado. As alterações serão salvas no perfil CatHorizon.`);
               return notice;
             }
           }), __ch_u(__ch_c, {
@@ -380,7 +466,7 @@ var __ch_sa = e => {
             return __ch_y(o, `data-cathorizon-provider-field`, `name`), __ch_y(c, `data-cathorizon-provider-field`, `id`), __ch_v(a, () => n.t(`gb.providers.name`)), o.$$input = e => F(e.currentTarget.value), __ch_v(s, () => n.t(`gb.providers.id`)), c.$$input = e => {
               p(!0), d(e.currentTarget.value);
             }, __ch_y(c, `spellcheck`, !1), __ch_m(() => c.disabled = e.editing), __ch_m(() => o.value = i()), __ch_m(() => c.value = l()), t;
-          })(), (() => {
+           })(), (() => {
             var t = __ch_Ki(),
               r = t.firstChild,
               i = r.nextSibling;
@@ -410,8 +496,14 @@ var __ch_sa = e => {
                 return __ch_v(t, () => e.label), __ch_m(() => t.value = e.value), t;
               })()
             })), __ch_m(() => i.value = _()), __ch_m(() => o.value = x()), e;
-          })(), (() => {
-            var e = __ch_Ji(),
+           })(), (() => {
+             const row = __ch_cathorizonProxyTemplate();
+             const checkbox = row.querySelector(`input`);
+             checkbox.addEventListener(`change`, event => setUseProxy(event.currentTarget.checked));
+             __ch_m(() => { checkbox.checked = useProxy(); checkbox.disabled = O() || E(); });
+             return row;
+           })(), (() => {
+             var e = __ch_Ji(),
               t = e.firstChild,
               r = t.firstChild,
               i = t.nextSibling;
@@ -425,7 +517,7 @@ var __ch_sa = e => {
               },
               onClick: () => void I(),
               get children() {
-                return __ch_S(() => !!E())() ? n.t(`gb.providers.detecting`) : n.t(`gb.providers.detect`);
+                return __ch_S(() => !!E())() ? n.t(`gb.providers.detecting`) : `Testar conexão e detectar modelos`;
               }
             }), null), i.$$input = e => T(e.currentTarget.value), __ch_y(i, `spellcheck`, !1), __ch_v(e, __ch_u(__ch_c, {
               get when() {
@@ -567,9 +659,9 @@ var __ch_ca = e => {
   __ch_n(() => void x()), __ch_p(() => {
     i.connection() && x();
   });
-  let C = n => {
+  let C = (n, proxy = !1) => {
       t.show(() => __ch_u(__ch_sa, {
-        initial: n,
+        initial: n ?? (proxy ? { proxy: !0 } : void 0),
         get editing() {
           return !!n;
         },
@@ -599,7 +691,7 @@ var __ch_ca = e => {
             icon: `circle-check`,
             title: `Provider removido`,
             description: t.imported ? `As alterações locais de ${t.name} foram removidas. A configuração importada foi restaurada.` : `${t.name} foi removido da configuração local do CatHorizon.`
-          }), await x(), e.onChanged?.();
+          }), await x(), e.onChanged?.(), window.dispatchEvent(new CustomEvent(`cathorizon:provider-proxy-updated`));
         } catch (e) {
           __ch_A({
             variant: `error`,
@@ -616,7 +708,7 @@ var __ch_ca = e => {
       t = e.firstChild,
       n = t.firstChild,
       i = n.firstChild;
-    return __ch_m(() => __ch_y(e, `data-cathorizon-providers-state`, h())), __ch_v(i, () => r.t(`gb.providers.section`)), __ch_v(n, __ch_u(__ch_c, {
+    return __ch_m(() => __ch_y(e, `data-cathorizon-providers-state`, h())), __ch_v(i, `Provedores personalizados e proxies`), __ch_v(n, __ch_u(__ch_c, {
       get when() {
         return d();
       },
@@ -632,7 +724,7 @@ var __ch_ca = e => {
       "data-cathorizon-provider-action": `add`,
       onClick: () => C(),
       get children() {
-        return r.t(`gb.providers.add`);
+        return `Adicionar provedor`;
       }
     }), null), __ch_v(e, __ch_u(__ch_J, {
       variant: `catalog`,
@@ -682,7 +774,10 @@ var __ch_ca = e => {
                       children: e.overridden ? `Importado com alterações locais` : `Importado`
                     });
                   }
-                }), null), __ch_v(s, () => e.baseURL), __ch_v(c, __ch_u(__ch_G, {
+                 }), null), __ch_v(a, __ch_u(__ch_cathorizonProviderShow, {
+                   get when() { return e.proxy === true; },
+                   get children() { return __ch_u(__ch_q, { children: `Proxy CatHorizon` }); }
+                 }), null), __ch_v(s, () => e.baseURL), __ch_v(c, __ch_u(__ch_G, {
                   size: `normal`,
                   variant: `ghost-muted`,
                   "data-cathorizon-provider-action": `edit`,
@@ -714,7 +809,7 @@ var __ch_ca = e => {
           }
         });
       }
-    }), null), e;
+     }), null), __ch_v(e, __ch_u(__ch_proxyControls, { onAdd: () => C(void 0, !0) }), null), e;
   })();
 };
 var __ch_la = __ch_g(`<div class="flex items-center gap-2"><code class="rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2.5 py-1 font-mono text-[11px] text-v2-text-text-base">`);
@@ -5439,7 +5534,7 @@ var zo = g(`<img loading=lazy>`, !0, !1, !1),
   rs = g(`<textarea class="min-h-0 flex-1 resize-none rounded-[8px] border border-v2-border-border-muted bg-v2-background-bg-base p-3 font-mono text-[12px] leading-5 text-v2-text-text-base outline-none focus:border-v2-border-border-focus">`),
   is = g(`<label class="flex items-center gap-2 text-[12px] text-v2-text-text-muted"><input type=checkbox><span>`),
   as = g(`<div class=settings-tab-header><div class=settings-tab-header-row><div class="flex min-w-0 flex-col gap-1"><h2 class=settings-tab-title></h2><span class="text-11-regular text-v2-text-text-muted"></span></div><div class="flex shrink-0 items-center gap-2">`),
-  os = g(`<div class=gb-market-key-bar><input type=password class="gb-market-search gb-market-search--plain flex-1 font-mono">`),
+  os = g(`<div class=gb-market-key-bar data-cathorizon-marketplace-key><label class="flex min-w-0 flex-1 flex-col gap-1"><span class="text-[11px] font-medium text-v2-text-text-muted"></span><input type=password autocomplete=new-password aria-describedby=ch-marketplace-key-help class="gb-market-search gb-market-search--plain font-mono"></label><p id=ch-marketplace-key-help class="w-full text-[12px] text-v2-text-text-muted" style="order:1">Esta chave pertence à sua conta no Marketplace externo. A chave dos modelos fica em Provedores. O catálogo público continua disponível sem chave. <a href=https://gambiarraapi.cloud target=_blank rel="noopener noreferrer" class=settings-link>Obter chave no Marketplace externo</a> · <a href=/docs/#marketplace target=_blank rel="noopener noreferrer" class=settings-link>Entender as chaves</a></p>`),
   ss = g(`<div class=gb-market-chips><button type=button class=gb-market-chip>`),
   cs = g(`<div class=gb-market-grid>`),
   ls = g(`<div class=gb-market-pagination><span> / <!> (<!>)</span><div class="flex items-center gap-2">`),
@@ -5969,6 +6064,8 @@ var Os = e => {
     });
   },
   Ms = () => {
+    let apiRequest = 0, jbRequest = 0, apiController, jbController, catalogDisposed = !1;
+    a(() => { catalogDisposed = !0; apiController?.abort(); jbController?.abort(); });
     let e = U(),
       t = W(),
       r = gt(),
@@ -6007,7 +6104,7 @@ var Os = e => {
       [pe, me] = o(),
       [he, ge] = o(``),
       [_e, B] = o(``),
-      [ve, ye] = o(`popular`),
+      [ve, ye] = o(`recent`),
       [be, xe] = o(1),
       [Se, Ce] = o([]),
       [we, Te] = o(),
@@ -6017,6 +6114,18 @@ var Os = e => {
       [Me, Ne] = o([]),
       [Pe, Fe] = o(`auto`),
       [Ie, Le] = o(!1),
+      [apiMetadata, setApiMetadata] = o(),
+      [jbMetadata, setJbMetadata] = o(),
+      [marketStatusError, setMarketStatusError] = o(!1),
+      catalogLabel = () => {
+        const metadata = I() === `apis` ? apiMetadata() : jbMetadata();
+        if (I() === `installed`) return `Perfis locais. Suas edições são preservadas.`;
+        const source = (metadata?.source === `public-site` ? `Catálogo público · sem chave do Marketplace` : `Catálogo do Marketplace`) + (marketStatusError() ? ` · status da chave indisponível` : ``);
+        const refresh = metadata?.refresh;
+        if (refresh?.status === `stale` || refresh?.status === `backoff`) return `${source} · cópia em cache; nova consulta pendente`;
+        if (Number.isFinite(refresh?.checkedAt) && refresh.checkedAt > 0) return `${source} · consultado às ${new Date(refresh.checkedAt).toLocaleTimeString()}`;
+        return `${source} · atualização automática enquanto esta tela estiver aberta`;
+      },
       Re = e => {
         e && (r.openLink ? r.openLink(e) : window.open(e, `_blank`, `noopener,noreferrer`));
       },
@@ -6026,10 +6135,12 @@ var Os = e => {
         } catch {}
       },
       Be = async () => {
+        if (catalogDisposed) return;
+        Ve(), He(1), Ue(1), We();
         try {
           let e = await i.request(`/_larpcode/marketplace/status`);
-          h(e.configured), _(e.keyPreview), x(e.jbDir), e.configured && (Ve(), He(1)), Ue(1), !e.configured && ee(`jailbreaks`), We();
-        } catch {}
+          if (!catalogDisposed) h(e.configured), _(e.keyPreview), x(e.jbDir), setMarketStatusError(!1);
+        } catch { if (!catalogDisposed) setMarketStatusError(!0); }
       },
       Ve = async () => {
         try {
@@ -6037,25 +6148,30 @@ var Os = e => {
           te(Array.isArray(e.data) ? e.data : []);
         } catch {}
       },
-      He = async (e = ae()) => {
-        if (d()) {
-          fe(!0), me(void 0);
-          try {
-            let t = new URLSearchParams({
-              page: String(e),
-              perPage: `12`
-            });
-            re().trim() && t.set(`q`, re().trim()), z() && t.set(`category`, z());
-            let n = await i.request(`/_larpcode/marketplace/apis?${t.toString()}`);
-            ce(Array.isArray(n.data) ? n.data : []), ue(n.pagination);
-          } catch (e) {
-            me(e instanceof Error ? e.message : String(e));
-          } finally {
-            fe(!1);
-          }
+      He = async (e = ae(), refresh = !1) => {
+        if (catalogDisposed) return;
+        const request = ++apiRequest;
+        apiController?.abort();
+        const controller = apiController = new AbortController();
+        fe(!0), me(void 0);
+        try {
+          let t = new URLSearchParams({ page: String(e), perPage: `12` });
+          refresh && t.set(`refresh`, `1`);
+          re().trim() && t.set(`q`, re().trim()), z() && t.set(`category`, z());
+          let n = await i.request(`/_larpcode/marketplace/apis?${t.toString()}`, { signal: controller.signal });
+          if (catalogDisposed || request !== apiRequest) return;
+          ce(Array.isArray(n.data) ? n.data : []), ue(n.pagination), setApiMetadata({ source: n.source, refresh: n.refresh });
+        } catch (e) {
+          if (!catalogDisposed && request === apiRequest && !controller.signal.aborted) me(e instanceof Error ? e.message : String(e));
+        } finally {
+          if (!catalogDisposed && request === apiRequest) fe(!1);
         }
       },
-      Ue = async (e = be()) => {
+      Ue = async (e = be(), refresh = !1) => {
+        if (catalogDisposed) return;
+        const request = ++jbRequest;
+        jbController?.abort();
+        const controller = jbController = new AbortController();
         De(!0), ke(void 0);
         try {
           let t = new URLSearchParams({
@@ -6063,13 +6179,15 @@ var Os = e => {
             perPage: `12`,
             sort: ve()
           });
+          refresh && t.set(`refresh`, `1`);
           he().trim() && t.set(`q`, he().trim()), _e().trim() && t.set(`model`, _e().trim());
-          let n = await i.request(`/_larpcode/marketplace/jailbreaks?${t.toString()}`);
-          Ce(Array.isArray(n.data) ? n.data : []), Te(n.pagination);
+          let n = await i.request(`/_larpcode/marketplace/jailbreaks?${t.toString()}`, { signal: controller.signal });
+          if (catalogDisposed || request !== jbRequest) return;
+          Ce(Array.isArray(n.data) ? n.data : []), Te(n.pagination), setJbMetadata({ source: n.source, refresh: n.refresh });
         } catch (e) {
-          ke(e instanceof Error ? e.message : String(e));
+          if (!catalogDisposed && request === jbRequest && !controller.signal.aborted) ke(e instanceof Error ? e.message : String(e));
         } finally {
-          De(!1);
+          if (!catalogDisposed && request === jbRequest) De(!1);
         }
       },
       We = async () => {
@@ -6082,7 +6200,18 @@ var Os = e => {
         }
       };
     n(() => void Be()), p(() => {
-      i.connection() && Be();
+      const server = i.connection();
+      if (server) queueMicrotask(() => { if (!catalogDisposed) void Be(); });
+    });
+    n(() => {
+      const refreshVisible = () => {
+        if (document.hidden || !i.connection()) return;
+        if (I() === `apis` && !de()) void He();
+        else if (I() === `jailbreaks` && !Ee()) void Ue();
+      };
+      const timer = setInterval(refreshVisible, 60000);
+      document.addEventListener(`visibilitychange`, refreshVisible);
+      a(() => { clearInterval(timer); document.removeEventListener(`visibilitychange`, refreshVisible); });
     });
     let Ge = async e => {
         k(!0), j(void 0);
@@ -6093,7 +6222,7 @@ var Os = e => {
               apiKey: e.trim()
             })
           });
-          h(t.configured), _(t.keyPreview), x(t.jbDir), D(``), P(!1), window.dispatchEvent(new CustomEvent(`gambiarracode:jb-updated`)), t.configured && (Ve(), He(1)), Ue(1);
+          h(t.configured), _(t.keyPreview), x(t.jbDir), D(``), P(!1), window.dispatchEvent(new CustomEvent(`gambiarracode:jb-updated`)), Ve(), He(1), Ue(1);
         } catch (e) {
           j(e instanceof Error ? e.message : String(e));
         } finally {
@@ -6135,7 +6264,7 @@ var Os = e => {
           }), R({
             title: t.t(`gb.market.remove`),
             description: n
-          }), await Promise.all([We(), d() ? Ue(be()) : Promise.resolve()]), window.dispatchEvent(new CustomEvent(`gambiarracode:jb-updated`));
+          }), await Promise.all([We(), Ue(be())]), window.dispatchEvent(new CustomEvent(`gambiarracode:jb-updated`));
         } catch (e) {
           R({
             variant: `error`,
@@ -6168,7 +6297,7 @@ var Os = e => {
         }
       },
       Ye = t => {
-        e.show(() => u(Fa, {
+        e.show(() => u(__ch_sa, {
           baseUrlHint: `Deixado vazio de propósito — cole a Base URL oficial que o site desta API fornece.`,
           get initial() {
             return {
@@ -6206,7 +6335,15 @@ var Os = e => {
         r = n.firstChild,
         i = r.nextSibling,
         a = n.nextSibling;
-      return v(r, () => t.t(`gb.market.title`)), v(i, () => t.t(`gb.market.subtitle`)), v(a, u(c, {
+      return v(r, () => t.t(`gb.market.title`)), v(i, catalogLabel), v(a, u(G, {
+        size: `normal`, variant: `outline`, "data-cathorizon-market-action": `refresh`,
+        get disabled() { return de() || Ee() || Ie(); },
+        onClick: () => I() === `apis` ? He(ae(), !0) : I() === `jailbreaks` ? Ue(be(), !0) : We(),
+        children: `Atualizar catálogo`
+      }), null), v(a, u(G, {
+        size: `normal`, variant: `ghost-muted`, onClick: () => P(!N()),
+        get children() { return d() ? t.t(`gb.market.changeKey`) : `Chave opcional`; }
+      }), null), v(a, u(c, {
         get when() {
           return d();
         },
@@ -6215,16 +6352,9 @@ var Os = e => {
             get children() {
               return g();
             }
-          }), u(G, {
-            size: `normal`,
-            variant: `ghost-muted`,
-            onClick: () => P(!N()),
-            get children() {
-              return t.t(`gb.market.changeKey`);
-            }
           })];
         }
-      })), e;
+      }), null), e;
     })(), (() => {
       var n = ms(),
         r = n.firstChild,
@@ -6243,8 +6373,10 @@ var Os = e => {
         get children() {
           return [(() => {
             var e = os(),
-              n = e.firstChild;
-            return n.$$keydown = e => {
+              label = e.firstChild,
+              title = label.firstChild,
+              n = title.nextSibling;
+            return v(title, () => t.t(`gb.market.unlock.label`)), n.$$keydown = e => {
               e.key === `Enter` && E().trim() && Ge(E());
             }, n.$$input = e => D(e.currentTarget.value), v(e, u(G, {
               size: `normal`,
@@ -6335,7 +6467,7 @@ var Os = e => {
         }
       }), null), v(n, u(c, {
         get when() {
-          return d() || I() === `jailbreaks` || I() === `installed`;
+          return I() === `apis` || I() === `jailbreaks` || I() === `installed`;
         },
         get fallback() {
           return (() => {
@@ -6497,7 +6629,7 @@ var Os = e => {
                                 },
                                 get children() {
                                   var e = Vo();
-                                  return v(e, () => n.category), e;
+                                   return v(e, () => typeof n.category === `object` ? n.category.name : n.category), e;
                                 }
                               }), null), v(f, u(c, {
                                 get when() {
@@ -7045,7 +7177,7 @@ var Ns = g(`<svg width=14 height=14 viewBox="0 0 24 24"fill=none stroke=currentC
   Is = g(`<div class=gb-mac-key-row><div class="gb-mac-input-box gb-mac-key-input"><svg class=gb-mac-field-icon width=15 height=15 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round stroke-linejoin=round aria-hidden=true><circle cx=7.5 cy=15.5 r=4.5></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg><code class=gb-mac-key-code></code></div><div class=gb-mac-key-btns><button type=button class="gb-mac-btn gb-mac-btn--ghost"></button><button type=button class="gb-mac-btn gb-mac-btn--primary">`),
   Ls = g(`<div class=gb-mac-metrics-row><span class=gb-mac-metric-chip>Limite <strong> req/min</strong></span><span class=gb-mac-metric-chip>Requisições <strong></strong></span><span class=gb-mac-metric-chip>Criada em <strong>`),
   Rs = g(`<div class=gb-profile-roles-list>`),
-  zs = g(`<div class=gb-mac-profile-page><section class=gb-mac-profile-hero><div class=gb-mac-profile-banner><div class=gb-mac-profile-banner-scrim aria-hidden=true></div><div class=gb-mac-profile-banner-actions><button type=button class="gb-mac-btn gb-mac-btn--glass gb-mac-btn--sm"><svg width=13 height=13 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=2.1 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg><span></span></button></div></div><div class=gb-mac-profile-identity><div class=gb-mac-avatar-ring><img class=gb-mac-avatar-img><span></span></div><div class=gb-mac-identity-copy><div class=gb-mac-name-line><h2 class=gb-mac-display-name></h2></div><div class=gb-mac-sub-line><span class=gb-mac-handle>@</span><span class=gb-mac-dot-sep>·</span><span></span><span class=gb-mac-dot-sep>·</span><span></span></div></div></div></section><section class=gb-mac-section><h3 class=gb-mac-section-label>Informações da conta</h3><div class=gb-mac-fields-grid><div class=gb-mac-field><span class=gb-mac-field-title>E-mail</span><div class=gb-mac-input-box><svg class=gb-mac-field-icon width=15 height=15 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round stroke-linejoin=round aria-hidden=true><rect x=2 y=4 width=20 height=16 rx=3></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span class=gb-mac-input-text></span></div></div><div class=gb-mac-field><span class=gb-mac-field-title>Discord ID</span><div class=gb-mac-input-box><svg class=gb-mac-field-icon width=15 height=15 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round stroke-linejoin=round aria-hidden=true><line x1=4 y1=9 x2=20 y2=9></line><line x1=4 y1=15 x2=20 y2=15></line><line x1=10 y1=3 x2=8 y2=21></line><line x1=16 y1=3 x2=14 y2=21></line></svg><span class="gb-mac-input-text font-mono"></span><button type=button class=gb-mac-eye-btn></button><button type=button class=gb-mac-inline-pill></button></div></div><div class=gb-mac-field><span class=gb-mac-field-title>Membro desde</span><div class=gb-mac-input-box><svg class=gb-mac-field-icon width=15 height=15 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round stroke-linejoin=round aria-hidden=true><rect x=3 y=4 width=18 height=18 rx=3></rect><line x1=16 y1=2 x2=16 y2=6></line><line x1=8 y1=2 x2=8 y2=6></line><line x1=3 y1=10 x2=21 y2=10></line></svg><span class=gb-mac-input-text></span></div></div><div class=gb-mac-field><span class=gb-mac-field-title>Atividade</span><div class=gb-mac-input-box><svg class=gb-mac-field-icon width=15 height=15 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round stroke-linejoin=round aria-hidden=true><circle cx=12 cy=12 r=9></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg><span class=gb-mac-input-text> logins · </span></div></div><div class="gb-mac-field gb-mac-field--full"><span class=gb-mac-field-title>Contribuições no GambiarraAPI</span><div class=gb-mac-input-box><svg class=gb-mac-field-icon width=15 height=15 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 3l2.4 5.5L20 11l-5.6 2.5L12 19l-2.4-5.5L4 11l5.6-2.5L12 3z"></path></svg><span class=gb-mac-input-text> jailbreaks publicados · <!> comentários</span></div></div></div></section><section class=gb-mac-card><div class=gb-mac-card-head><div><h3 class=gb-mac-card-title>Chave da API</h3><p class=gb-mac-card-desc>Sincronizada automaticamente com o Marketplace do app.</p></div><span><span class=gb-mac-status-pill-dot></span></span></div></section><section class=gb-mac-card><div class=gb-mac-card-head><div><h3 class=gb-mac-card-title>Cargos no servidor</h3><p class=gb-mac-card-desc>Cargos sincronizados do servidor oficial no Discord.</p></div><button type=button class="gb-mac-btn gb-mac-btn--ghost gb-mac-btn--sm"><span>Painel no site</span><svg width=12 height=12 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=2.1 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></button></div></section><div class=gb-mac-profile-actions><button type=button class="gb-mac-btn gb-mac-btn--danger">Sair da conta</button><button type=button class="gb-mac-btn gb-mac-btn--primary">`),
+  zs = g(`<div class=gb-mac-profile-page><section class=gb-mac-profile-hero><div class=gb-mac-profile-banner><div class=gb-mac-profile-banner-scrim aria-hidden=true></div><div class=gb-mac-profile-banner-actions><button type=button class="gb-mac-btn gb-mac-btn--glass gb-mac-btn--sm"><svg width=13 height=13 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=2.1 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg><span></span></button></div></div><div class=gb-mac-profile-identity><div class=gb-mac-avatar-ring><img class=gb-mac-avatar-img><span></span></div><div class=gb-mac-identity-copy><div class=gb-mac-name-line><h2 class=gb-mac-display-name></h2></div><div class=gb-mac-sub-line><span class=gb-mac-handle>@</span><span class=gb-mac-dot-sep>·</span><span></span><span class=gb-mac-dot-sep>·</span><span></span></div></div></div></section><section class=gb-mac-section><h3 class=gb-mac-section-label>Informações da conta</h3><div class=gb-mac-fields-grid><div class=gb-mac-field><span class=gb-mac-field-title>E-mail</span><div class=gb-mac-input-box><svg class=gb-mac-field-icon width=15 height=15 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round stroke-linejoin=round aria-hidden=true><rect x=2 y=4 width=20 height=16 rx=3></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span class=gb-mac-input-text></span></div></div><div class=gb-mac-field><span class=gb-mac-field-title>Discord ID</span><div class=gb-mac-input-box><svg class=gb-mac-field-icon width=15 height=15 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round stroke-linejoin=round aria-hidden=true><line x1=4 y1=9 x2=20 y2=9></line><line x1=4 y1=15 x2=20 y2=15></line><line x1=10 y1=3 x2=8 y2=21></line><line x1=16 y1=3 x2=14 y2=21></line></svg><span class="gb-mac-input-text font-mono"></span><button type=button class=gb-mac-eye-btn></button><button type=button class=gb-mac-inline-pill></button></div></div><div class=gb-mac-field><span class=gb-mac-field-title>Membro desde</span><div class=gb-mac-input-box><svg class=gb-mac-field-icon width=15 height=15 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round stroke-linejoin=round aria-hidden=true><rect x=3 y=4 width=18 height=18 rx=3></rect><line x1=16 y1=2 x2=16 y2=6></line><line x1=8 y1=2 x2=8 y2=6></line><line x1=3 y1=10 x2=21 y2=10></line></svg><span class=gb-mac-input-text></span></div></div><div class=gb-mac-field><span class=gb-mac-field-title>Atividade</span><div class=gb-mac-input-box><svg class=gb-mac-field-icon width=15 height=15 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round stroke-linejoin=round aria-hidden=true><circle cx=12 cy=12 r=9></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg><span class=gb-mac-input-text> logins · </span></div></div><div class="gb-mac-field gb-mac-field--full"><span class=gb-mac-field-title>Contribuições no Marketplace</span><div class=gb-mac-input-box><svg class=gb-mac-field-icon width=15 height=15 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 3l2.4 5.5L20 11l-5.6 2.5L12 19l-2.4-5.5L4 11l5.6-2.5L12 3z"></path></svg><span class=gb-mac-input-text> jailbreaks publicados · <!> comentários</span></div></div></div></section><section class=gb-mac-card><div class=gb-mac-card-head><div><h3 class=gb-mac-card-title>Chave da API</h3><p class=gb-mac-card-desc>Sincronizada automaticamente com o Marketplace do app.</p></div><span><span class=gb-mac-status-pill-dot></span></span></div></section><section class=gb-mac-card><div class=gb-mac-card-head><div><h3 class=gb-mac-card-title>Cargos no servidor</h3><p class=gb-mac-card-desc>Cargos sincronizados do servidor oficial no Discord.</p></div><button type=button class="gb-mac-btn gb-mac-btn--ghost gb-mac-btn--sm"><span>Painel no site</span><svg width=12 height=12 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=2.1 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></button></div></section><div class=gb-mac-profile-actions><button type=button class="gb-mac-btn gb-mac-btn--danger">Sair da conta</button><button type=button class="gb-mac-btn gb-mac-btn--primary">`),
   Bs = g(`<svg width=14 height=14 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx=12 cy=12 r=3>`),
   Vs = g(`<div class=gb-mac-key-empty><p>Gere sua credencial em 1 clique direto pelo app — ela já fica vinculada à sua conta e ativa no Marketplace.</p><button type=button class="gb-mac-btn gb-mac-btn--primary">`),
   Hs = g(`<p class=gb-profile-roles-empty>`),
@@ -11998,7 +12130,7 @@ var Ud = g(`<span>Discord`),
 function Gd() {
   const node = Wd();
   const logo = document.createElement('img');
-  logo.src = '/gambiarra-logo.png';
+  logo.src = '/docs/cathorizon-icon.png';
   logo.alt = 'CatHorizon';
   logo.width = 112;
   logo.height = 112;
@@ -14563,6 +14695,7 @@ function __ch_keyPoolCard(props) {
   });
   const count = document.createElement('span');
   __ch_m(() => {
+    if (area.value !== props.value) area.value = props.value;
     area.disabled = props.disabled();
     reveal.disabled = props.disabled();
     count.textContent = props.count() + ' chave(s) no pool; a chave principal permanece no campo acima.';

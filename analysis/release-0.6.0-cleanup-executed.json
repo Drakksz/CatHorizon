@@ -1,0 +1,134 @@
+{
+  "executed": true,
+  "kept_latest_builds": 1,
+  "kept_releases": [
+    "release-0.6.0",
+    "release-0.6.0-candidate-3"
+  ],
+  "directories": [
+    {
+      "path": "source/.cathorizon-build/20261210-215039-e3e706",
+      "bytes": 8632150,
+      "files": 480,
+      "removed": true
+    },
+    {
+      "path": "source/.cathorizon-build/20261210-213428-701a1d",
+      "bytes": 694990358,
+      "files": 1323,
+      "removed": true
+    },
+    {
+      "path": "source/.cathorizon-build/20261210-205326-7731e1",
+      "bytes": 694989334,
+      "files": 1323,
+      "removed": true
+    },
+    {
+      "path": "source/.cathorizon-build/20261210-131131-9ef338",
+      "bytes": 694366642,
+      "files": 1323,
+      "removed": true
+    },
+    {
+      "path": "source/.cathorizon-build/20261210-124234-8e5bc2",
+      "bytes": 694361290,
+      "files": 1323,
+      "removed": true
+    },
+    {
+      "path": "source/.cathorizon-build/20261209-074252-8af68c",
+      "bytes": 694262804,
+      "files": 1318,
+      "removed": true
+    },
+    {
+      "path": "source/.cathorizon-build/20261208-234406-26cff4",
+      "bytes": 693766367,
+      "files": 1317,
+      "removed": true
+    },
+    {
+      "path": "source/.cathorizon-build/20261208-063904-492b34",
+      "bytes": 647388386,
+      "files": 1317,
+      "removed": true
+    },
+    {
+      "path": "source/.cathorizon-build/20261208-062132-b077d4",
+      "bytes": 647385314,
+      "files": 1317,
+      "removed": true
+    },
+    {
+      "path": "source/.cathorizon-build/20261207-072223-8bf0ed",
+      "bytes": 645151665,
+      "files": 1311,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.2.0",
+      "bytes": 1307692032,
+      "files": 48,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.3.0",
+      "bytes": 1347700144,
+      "files": 56,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.3.0-package-attempt-1",
+      "bytes": 1263843530,
+      "files": 42,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.3.0-package-attempt-2",
+      "bytes": 1347488258,
+      "files": 49,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.4.0-candidate-1",
+      "bytes": 1259346435,
+      "files": 42,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.5.0",
+      "bytes": 1343702296,
+      "files": 55,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.5.0-candidate-1",
+      "bytes": 1264371462,
+      "files": 42,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.6.0-candidate-2",
+      "bytes": 1349522296,
+      "files": 48,
+      "removed": true
+    },
+    {
+      "path": "native/desktop/target",
+      "bytes": 3060336537,
+      "files": 6746,
+      "removed": true
+    },
+    {
+      "path": "native/installer/target",
+      "bytes": 4722341822,
+      "files": 5386,
+      "removed": true
+    }
+  ],
+  "candidate_bytes": 24381639122,
+  "removed_bytes": 24381639122,
+  "source_files_removed": false,
+  "reference_files_removed": false
+}

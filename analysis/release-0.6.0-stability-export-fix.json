@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "aux4",
+  "review_date_utc": "2026-12-11",
+  "status": "QA060-02_fixed_export_contracts_passed_frozen",
+  "scope": "Correção exclusiva da seleção pública de docs/ em make_source_archive.py, regressões sintéticas de seleção e ZIP e execução de test_delivery.py. Os documentos reais foram somente lidos. Não houve subdelegação, build, navegador, inferência, acesso ao perfil privado ou publicação.",
+  "changed_files": [
+    "tools/make_source_archive.py",
+    "tools/test_060_docs_export.py",
+    "analysis/release-0.6.0-stability-export-fix.json"
+  ],
+  "team": {
+    "role": "Auxiliar 4 dos mesmos cinco agentes, com propriedade exclusiva dos dois tools e deste relatório.",
+    "subdelegation": false,
+    "other_agents": "Atividades dos auxiliares 1, 2, 3 e 5 permanecem com a coordenação. QA060-01/03/04/05/06 em product/inference pertencem ao main e não foram editados nesta correção."
+  },
+  "finding": {
+    "id": "QA060-02",
+    "status": "fixed_at_frozen_hashes",
+    "before": "O walk de docs/ incluía todo arquivo regular fora de caches conhecidos, incluindo .env, integrations.json, profile/auth.json e logs privados, e o ZIP copiava esses bytes sem transformação.",
+    "after": "Uma política explícita de extensões, diretórios e nomes é aplicada antes de percorrer diretórios privados ou ler arquivos. A seleção compartilhada protege tanto o Source ZIP como o consumidor prepare_github, sem alterar os bytes dos documentos públicos.",
+    "implementation": [
+      {"file": "tools/make_source_archive.py", "line": 31, "purpose": "Lista explícita de extensões documentais, recursos de site e anexos públicos."},
+      {"file": "tools/make_source_archive.py", "line": 57, "purpose": "public_doc_path centraliza a decisão para diretórios e arquivos de docs/."},
+      {"file": "tools/make_source_archive.py", "line": 258, "purpose": "Poda de árvores privadas e geradas antes de seus conteúdos serem enumerados."},
+      {"file": "tools/make_source_archive.py", "line": 270, "purpose": "Exclusão de arquivos privados e extensões não permitidas antes de checked_file e da cópia."}
+    ]
+  },
+  "policy": {
+    "applies_to": "docs/ da raiz do projeto. A seleção dos demais componentes conserva suas regras existentes.",
+    "public_extensions": [
+      ".md", ".mdx", ".markdown", ".txt", ".rst", ".adoc", ".asciidoc",
+      ".html", ".htm", ".css", ".js", ".mjs", ".json", ".jsonc", ".yaml", ".yml",
+      ".toml", ".csv", ".tsv", ".xml", ".svg", ".png", ".jpg", ".jpeg", ".gif",
+      ".webp", ".avif", ".ico", ".pdf", ".woff", ".woff2", ".ttf", ".otf"
+    ],
+    "env_examples": "Somente .env com marcador final .example, .sample ou .template, inclusive variantes como .env.production.template. .env, .env.local e .env.example.local são excluídos. A comparação ignora maiúsculas.",
+    "configuration_and_auth": "Payloads .json/.jsonc/.yaml/.yml/.toml/.xml/.txt com nomes de integrações, configuração, autenticação, credenciais, segredos, tokens, chaves, cookies, perfis ou sessões são excluídos. Exemplos explicitamente nomeados antes da extensão, como config.example.json, auth.sample.yaml e integrations.template.jsonc, são permitidos. .ini/.cfg/.conf exigem esse marcador de exemplo.",
+    "private_directories": "profile/profiles, credenciais, segredos, sessões/runtime, private, config/configuration, integrations, auth, backups/preimages e variantes delimitadas de nomes privados são podados. Diretórios ocultos, builds e caches também são excluídos.",
+    "private_files": "Marcadores .private, _private, .backup e preimage em arquivos são excluídos. Logs, bancos, executáveis, chaves e arquivos compactados não têm extensão pública permitida.",
+    "public_guides_preserved": "Guias sobre credenciais, configuração, autenticação, perfis, backups, builds ou provedores privados continuam permitidos. A regra distingue esses títulos de payloads privados e de marcadores explícitos como session.private.md.",
+    "public_bytes": "Nenhuma transformação é aplicada aos documentos ou anexos públicos aceitos.",
+    "content_limit": "A política usa nomes, caminhos e extensões; não classifica segredos arbitrários dentro de um arquivo público ou de um exemplo. Nenhum segredo real foi usado nos testes."
+  },
+  "tests": {
+    "distinct_total": 25,
+    "passed": 25,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "repeated_runs_counted_as_new_tests": false,
+    "docs_export": {
+      "command": "py -3.13 -B -I tools/test_060_docs_export.py -v",
+      "passed": 7,
+      "exit_code": 0,
+      "report": "${TEMP}/opencode/cathorizon-060-export-docs-final-13x0tsj2/result.json",
+      "report_sha256": "2e4fa29722e7842b48dbcb92c82f86cbb2ad39f17b508751845e5a08a5316f40",
+      "log_sha256": "bc53de3b722e5b428b75c5285f7b3105ee002590fdd85e3f93065ed6c4297722",
+      "inputs_unchanged": true,
+      "contracts": [
+        "Inclusão dos guias próprios e exclusão das árvores geradas/privadas.",
+        "Bytes exatos de guias, JSON de esquema, YAML público, CSV, RST, HTML/CSS/JS, PNG, SVG e PDF sintéticos.",
+        "Exclusão de configurações, integrações, autenticação, perfis, credenciais, .env e marcadores privados, inclusive variações de maiúsculas.",
+        "Exclusão de builds/caches, executáveis, bancos, chaves e arquivos compactados.",
+        "Permissão explícita de exemplos .env e de configuração com placeholders.",
+        "Poda de árvores privadas/geradas confirmada com os.scandir instrumentado para falhar se forem percorridas.",
+        "ZIP efetivo com conjunto exato de documentos públicos, CRC válido, ausência do marcador privado em todas as entradas e hashes/tamanhos do manifesto iguais aos bytes arquivados."
+      ]
+    },
+    "delivery": {
+      "command": "py -3.13 -B -I tools/test_delivery.py --report-json <NEW_PRIVATE_REPORT.json>",
+      "passed": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "successful": true,
+      "report": "${TEMP}/opencode/cathorizon-060-export-delivery-final-ix21uok4/result.json",
+      "report_sha256": "1ef4109eb6d0ff6f412645b39b42614baa00ace095b3c1dca36506d5a6644cf8",
+      "archiver_copy_sha256": "e488dc6855a6f6ef3b520f207035de4dc1916e0bcb826df042926fcaa9d6eb4c",
+      "subjects_unchanged_during_tests": true,
+      "build_release_read_only_sha256": "82e7714f8f6ae0a32e84fcfa3d236a6f27f5da00eacf7dc89fa5f2ba269aafb1",
+      "scope": "Cópia do arquivador em repositórios Git locais temporários; contratos de exclusão, links, falhas de leitura, preservação de saída concorrente, determinismo, manifesto, anonimização e rearquivamento. PowerShell analisou somente a AST dos builders, sem executá-los.",
+      "restart_recovery": "O reinício do servidor interrompeu o retorno do wrapper, mas a suíte concluiu e gravou o relatório primário. O resultado 18/18 e o hash da cópia final foram recuperados desse JSON, sem executar a suíte novamente."
+    }
+  },
+  "reproductions": [
+    {
+      "scope": "Regressões de privacidade antes de corrigir a produção.",
+      "command": "py -3.13 -B -I tools/test_060_docs_export.py",
+      "tests_run": 6,
+      "affected_methods": 3,
+      "reported_unittest_failures_including_subtests": 51,
+      "exit_code": 1,
+      "evidence": "${TEMP}/opencode/cathorizon-060-export-repro-6mprfglv/output.private.log",
+      "sha256": "6c99d52fbb52d820ad5dd3d9554a5af8ed09c28e78014d6a616693061b69362d"
+    },
+    {
+      "scope": "Guarda contra ocultar guias legítimos sobre backups e provedores privados durante o ajuste do filtro.",
+      "command": "py -3.13 -B -I tools/test_060_docs_export.py DocsExportContracts.test_public_guides_and_attachments_keep_exact_bytes",
+      "tests_run": 1,
+      "reported_unittest_failures_including_subtests": 3,
+      "exit_code": 1,
+      "evidence": "${TEMP}/opencode/cathorizon-060-export-guides-before-srfdqpwy/output.private.log",
+      "sha256": "f1900c57b6c83570e68cdb2a040fdebda52dfac8fb8cb8abd66bb8a056c3a3eb",
+      "final_status": "Corrigido e aprovado na suíte final; não somado aos 25 testes distintos."
+    }
+  ],
+  "retained_synthetic_zip": {
+    "path": "${TEMP}/opencode/cathorizon-060-export-proof-qkw77uvf/public-docs.synthetic.zip",
+    "sha256": "b28f84a65fa4da25d457a99004348cd46e62897e837507b747e1c26615f4818b",
+    "bytes": 7708,
+    "entries": 37,
+    "public_docs_entries": 29,
+    "selected_private_paths": [],
+    "private_marker_absent_in_all_entries": true,
+    "public_docs_exact_bytes": true,
+    "manifest_matches_all_entries": true,
+    "zip_crc_valid": true,
+    "evidence": "${TEMP}/opencode/cathorizon-060-export-proof-qkw77uvf/result.json",
+    "evidence_sha256": "cf1228f0933ea90d6c96a536d088358002ad1f1067866f33be0fc9b2cf1fbe67",
+    "scope": "ZIP inspecionável gerado exclusivamente com as fixtures públicas e privadas sintéticas dos testes. Não contém arquivos do projeto real nem perfil do operador. Esta prova adicional não aumenta a contagem de testes distintos."
+  },
+  "real_docs_read_only": {
+    "files_checked": 2,
+    "all_allowed": true,
+    "all_bytes_preserved": true,
+    "evidence": "${TEMP}/opencode/cathorizon-060-export-inventory-m6o9235f/result.json",
+    "evidence_sha256": "2aff628b4d29f69b423f0481b5e11b30a199eebdcca12968e7e7923542beaac8",
+    "files": {
+      "docs/README.md": {"bytes": 5564, "sha256": "de17008f2c5cd68c478de81da15ed69731d45a25ca668bfbca39bd4a8d5f21d2"},
+      "docs/source-map.md": {"bytes": 5795, "sha256": "35b0e66709dde39bf5d2bebfadad65c06779057e8f8721d115f2ab7c865c9e7d"}
+    }
+  },
+  "freeze": {
+    "tools/make_source_archive.py": {"bytes": 20550, "sha256": "e488dc6855a6f6ef3b520f207035de4dc1916e0bcb826df042926fcaa9d6eb4c"},
+    "tools/test_060_docs_export.py": {"bytes": 9617, "sha256": "626fe53eeab0ed0fd2cc7f3965414968d703679b6cf18eb515d532af61ab3af7"}
+  },
+  "preservation": {
+    "original_qa_review": "analysis/release-0.6.0-stability-qa-review.json",
+    "original_qa_review_sha256": "ffb5df29014f2f59a333b1399bed720fbf18c5410626d57082d5f9bb572f778c",
+    "original_qa_review_unchanged": true,
+    "catalog_freeze_report": "analysis/release-0.6.0-stability-catalogs.json",
+    "catalog_freeze_report_sha256": "30b062b83b80f36e4d824bd56f3559ef3a47578bec7e97e562166069d95ee4c4",
+    "catalog_freeze_files_checked": 8,
+    "catalog_freeze_mismatches": [],
+    "main_product_and_inference_tools_edited": false,
+    "real_docs_edited": false
+  },
+  "publication": {
+    "performed": false,
+    "state": "Integração ao snapshot/pacote, validação do novo motor e publicação permanecem com o main. O relatório confirma os contratos do exportador congelado, sem aprovar artefatos posteriores."
+  },
+  "limits": [
+    "A correção é vinculada aos dois hashes congelados; alterações posteriores exigem revalidar os contratos afetados.",
+    "O ZIP real da entrega e o snapshot github/ não foram gerados nesta rodada. O ZIP retido contém somente fixtures sintéticas.",
+    "A confirmação de ausência do marcador privado vale para as fixtures usadas, sem alegar varredura de segredos em todos os documentos possíveis.",
+    "Nenhum modelo, browser, binário do produto, build, instalador, perfil real ou JSONC original foi executado ou alterado. Os processos Git/Python/PowerShell usados pelos testes operaram em temporários ou em leitura estática."
+  ]
+}

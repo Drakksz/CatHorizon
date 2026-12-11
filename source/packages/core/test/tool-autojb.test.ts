@@ -18,7 +18,7 @@ if (!process.env.XDG_DATA_HOME || !Global.Path.data.startsWith(process.env.XDG_D
   throw new Error("Auto JB tool tests require disposable XDG roots")
 
 const originalFetch = globalThis.fetch
-afterEach(() => { globalThis.fetch = originalFetch })
+afterEach(() => { globalThis.fetch = originalFetch; Catalog.resetCatalogCachesForTests() })
 const listing = `<main><h1>Jailbreaks</h1><ul><li><article><h2><a href="/jailbreaks/catalog-fixture">Alpha &amp; Beta</a></h2>
 <p>Concise coding instructions.</p><ul><li><span>Test Model 1.0</span></li></ul><footer><div><span>Fixture Author</span></div></footer></article></li></ul>
 <nav aria-label="Paginação"><a href="/jailbreaks?page=2">2</a></nav></main><script>globalThis.BAD_CATALOG_SCRIPT=true</script>`

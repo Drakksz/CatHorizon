@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "recorded_date_utc": "2026-12-10",
+  "responsible": "coordinator",
+  "success": true,
+  "scope": "CLI web HTTP handler under Bun 1.4.4 with injected static assets and a disposable profile. No compiled engine or installed UI.",
+  "command": "bun test test/web-ui.test.ts",
+  "working_directory": "source/packages/cli",
+  "environment": "Unique LOCALAPPDATA/Temp/opencode profile; XDG_CONFIG_HOME, XDG_DATA_HOME, XDG_CACHE_HOME, XDG_STATE_HOME, OPENCODE_CONFIG_DIR and OPENCODE_DB isolated; original config import disabled",
+  "tests": 4,
+  "expect_calls": 115,
+  "failed": 0,
+  "duration_seconds": 6.29,
+  "checks": [
+    "Own docs index served at /docs, /docs/ and /docs/index.html",
+    "HTML delivered decoded with self CSP, HTML content type and no-cache",
+    "HEAD returns headers without a body",
+    "Docs JS revalidates instead of using the immutable app asset policy",
+    "Missing docs return 404 rather than the app shell",
+    "Provider-proxy management routes reach the authenticated API graph instead of the SPA shell",
+    "API authentication, SPA routes, missing app assets and Brotli negotiation regressions preserved"
+  ],
+  "subjects": [
+    {"path": "source/packages/cli/src/services/web-ui.ts", "sha256": "689bf798330e26ba71081558eef76ad9b05d718d0c51f2da11393c5e2007992a"},
+    {"path": "source/packages/cli/test/web-ui.test.ts", "sha256": "94e09c7a36382bd50686d30a4a918050230ac197711f7f1e9dbe62cc182b994c"}
+  ],
+  "limits": ["Static fixture docs only; final content, layout and installed delivery require separate checks", "No real provider, network rotation, compilation, installation or publication"]
+}

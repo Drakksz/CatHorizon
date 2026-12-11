@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.6.0",
+  "responsible": "aux3",
+  "session": "ses_da3102fc0ffeUWDObwGa9VdugD",
+  "recorded_at_utc": "2026-12-11T10:00:08.1233907Z",
+  "status": "sources_frozen_offline_checks_passed_rust_and_final_artifact_validation_pending",
+  "scope": {
+    "task": "Estabilização delimitada do host, instalador e rede; revisão somente leitura do publicador privado.",
+    "changed_production_files": 3,
+    "changed_test_files": 3,
+    "unchanged_support_files_frozen": 3,
+    "subdelegated_agents": 0,
+    "cargo_build_install_network_profile_actions_executed": false,
+    "versions_locks_provenance_snapshot_or_main_qa_changed": false
+  },
+  "team": {
+    "authority": "analysis/release-0.6.0-team.json",
+    "coordinator": "ses_da7d97228ffeSTLlfQIJGvBLXZ",
+    "helpers": [
+      {"number": 1, "session": "ses_da31068acfferfJg5SEIzBl9o3", "role": "Compatibilidade, provedores e proxy", "result": "Conclusão não aferida por este auxiliar; integração sob responsabilidade do main."},
+      {"number": 2, "session": "ses_da3104d70ffeXxE43fY7EZykax", "role": "Interface e produto", "result": "Achado sobre URLs relativas encaminhado ao main para sincronização; conclusão não aferida por este auxiliar."},
+      {"number": 3, "session": "ses_da3102fc0ffeUWDObwGa9VdugD", "role": "Host, instalador e rede", "result": "Seis arquivos corrigidos/preparados; 127 casos executados aprovados, dois testes Rust preparados e não executados; freeze neste relatório."},
+      {"number": 4, "session": "ses_da31015b4ffeI5peuiVK04yc1g", "role": "Catálogos e validação independente", "result": "Conclusão não aferida por este auxiliar; QA compilada sob responsabilidade do main."},
+      {"number": 5, "session": "ses_da30ff5acffezKuEZdxYklT5Z0", "role": "Documentação e registros de entrega", "result": "Conclusão não aferida por este auxiliar; documentos não editados nesta revisão."}
+    ],
+    "note": "São os mesmos cinco auxiliares registrados pelo main. Este relatório não declara revisão ou aprovação pelos demais."
+  },
+  "findings": [
+    {
+      "id": "NATIVE-060-01",
+      "severity": "P2",
+      "path": "native/installer/src/windows/network.ps1",
+      "symbol": "Invoke-WarpStartup",
+      "problem": "O relatório conservava gui.running observado antes de Connect-Warp; uma GUI encerrada durante a conexão podia ser reportada como executando.",
+      "reproduction": "Duas regressões adicionadas falharam contra o fonte anterior: 82 PASS e 2 FAIL. Uma encerra a GUI simulada no comando connect; outra impede sua reabertura.",
+      "fix": "Confirma novamente a GUI após conexão e inicialização do proxy, antes de retornar sucesso; reabre quando necessário e propaga a falha. Preserva reused=false quando esta chamada abriu uma GUI nova.",
+      "status": "fixed_in_source_offline_regressions_passed",
+      "real_gui_or_connection_tested": false
+    },
+    {
+      "id": "NATIVE-060-02",
+      "severity": "P2",
+      "path": "native/desktop/src/bridge.js",
+      "symbol": "openExternal",
+      "problem": "A bridge encaminhava /docs/ relativo ao IPC, cujo external_url usa Url::parse e exige URL absoluta.",
+      "reproduction": "O teste VM anterior ao patch falhou para documentação relativa; a tentativa ficou incompleta ao aguardar uma Promise inválida e seus dois processos Node próprios foram encerrados por identidade verificada.",
+      "fix": "Resolve URLs relativas contra config.origin, independente da página corrente ou document.baseURI. Valida tipo, vazio, caracteres de controle, limite de 8192 antes/depois da normalização, esquemas http/https/mailto e ausência de credenciais. Conserva a validação Rust.",
+      "status": "fixed_in_source_bridge_suite_passed",
+      "ui_dependency": "O wrapper da UI pode rejeitar URLs relativas antes de chegar à bridge. Aux2/main devem normalizar os callers; fonte da UI não editado por aux3.",
+      "compiled_host_or_system_browser_tested": false
+    },
+    {
+      "id": "NATIVE-060-03",
+      "severity": "P2",
+      "path": "native/installer/src/windows/mod.rs",
+      "symbol": "persist_network_preferences / initialize_network_preferences",
+      "problem": "A reinstalação inseria autoRotate/forceTor/egress a partir das opções do wizard e substituía preferências salvas, inclusive OFF e rota Tor.",
+      "evidence": "Confirmação por leitura do fluxo anterior de inserção e publicação de JSON; regressão Rust preparada, sem execução permitida neste auxiliar.",
+      "fix": "Arquivo regular preexistente permanece intacto, sem ler ou validar seu JSON. Somente perfil sem arquivo recebe os defaults do wizard. Criação exclusiva e FILE_FLAG_OPEN_REPARSE_POINT seguem o padrão de initialize_auto_jb; links/junctions e caminhos inválidos são recusados.",
+      "status": "fixed_in_source_rust_execution_required",
+      "tests_prepared": [
+        "network_initialization_preserves_saved_off_route_and_all_existing_bytes",
+        "network_initialization_publishes_fresh_defaults_once_under_concurrency"
+      ],
+      "test_coverage_prepared": "Três conteúdos existentes por quatro combinações de opções; quatro defaults novos com oito threads e uma única criação; destino não regular e traversal.",
+      "rust_tests_or_reinstallation_executed": false
+    }
+  ],
+  "checks": [
+    {
+      "id": "network_reproduction_before_fix",
+      "command": "powershell -NoProfile -File tools/test_installer_network.ps1 -ReportDirectory <TEMP>/opencode/cathorizon-060-native-repro-564af5cfe2f24e4698d707729a08b181",
+      "passed": 82,
+      "failed": 2,
+      "elapsed_ms": 3422,
+      "source_sha256": "394f3d5b337aee20514ab97e9f8f77352df7a98933b3633f2c11f667b051b53c",
+      "evidence": "<TEMP>/opencode/cathorizon-060-native-repro-564af5cfe2f24e4698d707729a08b181/warp-validation.json",
+      "evidence_sha256": "583156dc3d1c408c6284790c9595e87f4b737fad68b19e7097e3348497a2b2fa",
+      "decisive_errors": ["Startup aceitou o estado antigo da GUI, encerrada durante connect.", "Falha esperada sem sucesso: "],
+      "counted_in_final_aggregate": false
+    },
+    {
+      "id": "network_final_offline",
+      "command": "powershell -NoProfile -File tools/test_installer_network.ps1 -ReportDirectory <TEMP>/opencode/cathorizon-060-native-final-890e962e3197400cba6db654ed3176df",
+      "passed": 84,
+      "failed": 0,
+      "elapsed_ms": 13575,
+      "source_sha256": "71fdc1c982d48404300b2efd4a68bd6f42037c00adf4068ca56ca3e2c65fc07f",
+      "source_unchanged_during_run": true,
+      "evidence": "<TEMP>/opencode/cathorizon-060-native-final-890e962e3197400cba6db654ed3176df/warp-validation.json",
+      "evidence_sha256": "bbe55a675b1a551e393b19efa35ca4a29a631d1402a8caf63af45146c3667d25",
+      "scope": "Funções de produção extraídas por AST com dependências simuladas; mutex real em runspaces. Inclui conexão, assinatura/MSI/UAC simulados, erros, Tor/OFF, reuso, abertura e reabertura da GUI.",
+      "live_warp_connected": false
+    },
+    {
+      "id": "launcher_contract",
+      "command": "powershell -NoProfile -File tools/cathorizon-launch-egress-fixture.ps1",
+      "passed": 33,
+      "failed": 0,
+      "selection_cases": 19,
+      "guarded_tor_branch_cases": 3,
+      "warp_gui_launcher_cases": 10,
+      "ordering_cases": 1,
+      "network_selection_parity": true,
+      "environment_restored": true,
+      "network_requests": 0,
+      "real_processes_started": 0,
+      "real_profile_read_or_written": false
+    },
+    {
+      "id": "bridge_vm",
+      "command": "node --test native/desktop/tests/bridge.cjs",
+      "passed": 10,
+      "failed": 0,
+      "elapsed_ms": 277.8289,
+      "scope": "IPC/aliases existentes, documentação com query/hash, origem fixa, URL absoluta/mailto, rejeição de esquemas/credenciais/controles/entradas inválidas e URLs excessivas após normalização.",
+      "system_browser_opened": false
+    },
+    {
+      "id": "powershell_ast",
+      "command": "Management.Automation.Language.Parser::ParseFile nos cinco arquivos PowerShell congelados",
+      "files": 5,
+      "errors": 0,
+      "status": "PASS",
+      "operational_switch_or_real_harness_executed": false
+    },
+    {
+      "id": "rust_syntax_and_format",
+      "command": "rustfmt --check --edition 2021 --config skip_children=true native/installer/src/windows/mod.rs; rustfmt --check --edition 2021 --config skip_children=true native/installer/src/tests/mod.rs",
+      "files": 2,
+      "status": "PASS",
+      "cargo_or_rustc_executed": false,
+      "compiled_tests_executed": false
+    }
+  ],
+  "aggregate": {
+    "final_cases_passed": 127,
+    "final_cases_failed": 0,
+    "executed_suites": 3,
+    "new_rust_tests_prepared_but_not_counted": 2,
+    "reruns_or_historical_suites_counted_as_new": false
+  },
+  "native_read_only_review": {
+    "direct_host": "network.rs embute network.ps1 e usa prazo total de 90 s, cancelamento, arquivos temporários com limite de 64 KiB e validação de conexão/modo/proxy/GUI. A shell própria fica fora do Job Object do motor.",
+    "shortcut_cli": "launch.ps1 chama startup-warp-gui antes de CLI/app; launch.vbs permanece sem console e espera o launcher. Seleção Tor/egress e ambiente temporário têm fixtures próprias.",
+    "installer_destination": "publish_staged conserva backup/reversão e fallback para raiz mantida aberta; não foi modificado e não encerra processos alheios.",
+    "updates": "verify_staged_installer mantém versão estrita, cache local sem links, repo fixo, tamanho/hash e cabeçalho PE32+ AMD64 antes de spawn_as_invoker. Não alterado nem executado.",
+    "limits": "Leitura delimitada, sem auditoria integral nem prova de ausência de todo deadlock; startup Tor direto e limites reais continuam dependentes do artefato final."
+  },
+  "publisher_read_only_review": {
+    "file": "<TEMP>/opencode/publish_cathorizon_060.py",
+    "sha256": "4aee28ec503773eddfb5fe00faef632babe6c589412bec030cc7e7454a9a7349",
+    "lines": 225,
+    "executed_or_imported": false,
+    "edited": false,
+    "status": "journal_recovery_finding_closed_by_source_review_remaining_limits_recorded",
+    "confirmed": [
+      "Linhas 65-86: recover_journal exige identidade do plano, checked_file e release_id inteiro positivo; aceita temporário completo compatível com avanço de release_id/success e preserva divergência de ID ou regressão de sucesso.",
+      "Linhas 149-155: save_journal usa criação exclusiva, flush/fsync e os.replace; o bloqueio anterior por igualdade byte a byte entre estados antigo/novo foi removido.",
+      "Linhas 139-141: sem --execute encerra antes de criar destinos ou realizar writes remotos.",
+      "Linhas 109-120 e 157-163: os cinco artefatos/manifestos canônicos vêm da release verificada, têm hashes/tamanhos do plano e o staging é revalidado antes do push.",
+      "Linhas 172-185: release_id salvo é consultado diretamente; sem ID, a listagem paginada inclui drafts e evita nova criação quando a release já existe.",
+      "Linhas 186-208: assets são verificados por ID/digest/tamanho; upload só dos ausentes em draft, sem clobber; manifestos baixados devem ser iguais antes da promoção e stable/latest são reconferidos."
+    ],
+    "remaining_observations": [
+      {
+        "severity": "P3",
+        "lines": "165-171",
+        "finding": "Não há guard explícito da URL de push do remote origin no helper; as APIs fixas são conferidas após git push.",
+        "current_checkout_evidence": "git -C github remote get-url origin retornou https://github.com/Drakksz/CatHorizon.git. Nenhuma origem incorreta observada nesta revisão.",
+        "recommendation_to_main": "Vincular origin/pushurl ao destino esperado antes do primeiro push; este auxiliar não altera o helper."
+      },
+      {
+        "severity": "P3",
+        "lines": "134-138, 214-217",
+        "finding": "Recibo existente valida commit/tag/success, mas o helper não cruza seu inventário de assets com o plano atual; recibos são gravados depois da promoção.",
+        "recommendation_to_main": "Na retomada, validar a identidade dos assets de recibos existentes e conservar recorded_at_utc legítimo. Sem receipt/publicação real executados neste auxiliar."
+      }
+    ],
+    "limits": "A correção do journal foi conferida somente por leitura dos bytes identificados. Não foram executados helper, testes de recuperação, gh, push, downloads ou publicação."
+  },
+  "files": [
+    {"path": "native/installer/src/windows/network.ps1", "role": "production_changed", "bytes": 24754, "sha256": "71fdc1c982d48404300b2efd4a68bd6f42037c00adf4068ca56ca3e2c65fc07f"},
+    {"path": "native/desktop/src/bridge.js", "role": "production_changed", "bytes": 4061, "sha256": "c784775d3fccbaf9b7809d184e49cbb9eefad4f852c76b05d1d0e215150910fd"},
+    {"path": "native/installer/src/windows/mod.rs", "role": "production_changed", "bytes": 34838, "sha256": "8d99c50e0b9f74f66518bcdc19da67272dd64d66737a24532967757746ab37c0"},
+    {"path": "tools/test_installer_network.ps1", "role": "test_changed", "bytes": 42590, "sha256": "9107be17365cb647b0fb332a1769e6c9e793346a7625cff08849515958d2610d"},
+    {"path": "native/desktop/tests/bridge.cjs", "role": "test_changed", "bytes": 8304, "sha256": "fd12b397569782dc4c8c22605eb8ba206995c19aa5494933946e56685214fcef"},
+    {"path": "native/installer/src/tests/mod.rs", "role": "test_changed", "bytes": 17681, "sha256": "94473905ae9048841bb4efabe0f6bf25b794c204804e35ece5e1bde7bad408a0"},
+    {"path": "native/installer/src/windows/launch.ps1", "role": "unchanged_support", "bytes": 6872, "sha256": "79926e3569f7643f57f130f4d3b8054425bfdffa32cca18dd9d148cd6fa97f99"},
+    {"path": "tools/cathorizon-launch-egress-fixture.ps1", "role": "unchanged_support_test", "bytes": 9924, "sha256": "3f8f9425deb806a88a4096fa99d015fa9c15b2bbf4fa2d231b222464df49da19"},
+    {"path": "tools/check_060_warp_startup.ps1", "role": "unchanged_real_harness_not_executed", "bytes": 21504, "sha256": "645432bc60e4b708490f939d63836a5a5509430c45950c2e3977b314e1c51f91"}
+  ],
+  "freeze": {
+    "source_and_test_paths": 9,
+    "production_edits_complete": true,
+    "cargo_running_by_aux3": false,
+    "no_further_source_edits_planned": true,
+    "baseline_binary_validates_these_changes": false,
+    "main_may_start_serial_native_validation_against_these_hashes": true
+  },
+  "baseline_reported_by_main_only": {
+    "version": "0.6.0",
+    "engine_build": "20261210-215422-29dd25",
+    "engine_sha256": "75d0e17721089772a92eaa3a650a4af84dc30d7ea3129de314eea4342f980611",
+    "installed_ui_checks_passed": 11,
+    "profile_and_sessions_preserved": true,
+    "warp_existing_gui_reused_without_kill": true,
+    "applies_to_new_sources": false
+  },
+  "required_main_validation": [
+    "Executar serialmente os testes Rust do instalador, incluindo os dois testes network_initialization_* novos; sintaxe/formatação não provam tipos ou execução.",
+    "Recompilar host/instalador e reempacotar network.ps1; include_str incorpora mudanças somente no novo build. UI/Docs devem acompanhar o freeze dos responsáveis.",
+    "Testar instalação/reinstalação reais e preservação byte a byte das preferências; cenários de destino aberto/bloqueado conforme o fluxo existente.",
+    "Validar Docs via host compilado e wrappers da UI, executável direto/atalho/CLI, Tor/OFF e erros. Preservar GUI WARP preexistente; não fechar processo alheio para simular ausência.",
+    "Rodar somente se deliberadamente necessário o harness real preparado, com hashes do artefato aprovado; ausência/reabertura não observadas continuam sem prova.",
+    "Revalidar pacote/snapshot e executar a publicação somente pelo main; este relatório não aprova a entrega estável."
+  ],
+  "limits": [
+    "Os 127 casos aprovados são funções/contratos de fonte e VM/mocks. Não comprovam GUI WARP real, assinatura real, MSI/UAC, egress, inferência ou instalação do novo artefato.",
+    "Não houve Cargo, rustc, build, execução do produto, pedido de rede, comando WARP, leitura/escrita do perfil do operador ou alteração de registro/ambiente persistente.",
+    "Somente dois processos Node do teste anterior incompleto foram encerrados após conferir parentesco, comando, horário e handle; nenhum processo alheio ou GUI WARP foi encerrado.",
+    "Preferências e sessões do operador permanecem fora das fixtures. Fontes Cargo/lock, versões, procedência, QA principal e snapshot não foram editados.",
+    "Provas históricas e a primeira correção intermediária da rede não foram somadas aos testes finais nem reclassificadas."
+  ],
+  "publication": {"executed_by_aux3": false, "state_reported_by_main": "0.6.0_installed_under_stabilization_not_published", "stable_release_acceptance": "pending_main_final_artifact_evidence"}
+}

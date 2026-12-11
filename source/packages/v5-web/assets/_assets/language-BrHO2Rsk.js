@@ -3,7 +3,7 @@ import { H as e, N as t, P as n, T as r, f as i, h as a, k as o, v as s, y as c 
 import { r as l, t as u } from "./store-Dd_eI9Ib.js";
 import { Aa as d, At as ee, Dt as f, Ea as p, Hi as m, Ht as h, In as g, It as _, Pt as v, Qr as y, Rr as b, Rt as x, Sn as S, St as C, Tn as w, V as T, Vi as E, Vt as D, Xn as O, Yn as k, Zn as A, _n as te, aa as j, an as ne, ba as M, ca as re, ct as ie, dt as ae, et as oe, ft as se, ia as ce, jt as N, la as le, na as ue, ni as de, on as fe, pt as pe, rn as me, sn as he, ua as ge, xn as _e } from "./dist-B9YgRPxJ.js";
 import { t as ve } from "./helper-lIsiF35T.js";
-import { a as ye, n as be, r as xe, t as Se } from "./i18n-Ce8SjTLp.js";
+import { a as ye, cathorizonServiceLabel, n as be, r as xe, t as Se } from "./i18n-Ce8SjTLp.js";
 import { n as Ce } from "./toast-BWEndE8g.js";
 import { r as we } from "./encode-DO9V0ZMq.js";
 import { t as Te } from "./path-m0dFCAHb.js";
@@ -927,15 +927,15 @@ var Qt = {
     "gb.market.tab.jailbreaks": `Jailbreaks`,
     "gb.market.tab.installed": `Installed (/jb)`,
     "gb.market.newLocalJb": `New Local JB`,
-    "gb.market.changeKey": `Change key`,
-    "gb.market.removeKey": `Remove key`,
-    "gb.market.saveKey": `Save key`,
+    "gb.market.changeKey": `Change Marketplace key`,
+    "gb.market.removeKey": `Remove Marketplace key`,
+    "gb.market.saveKey": `Save Marketplace key`,
     "gb.market.validating": `Validating…`,
-    "gb.market.unlock.title": `Unlock Gambiarra Marketplace`,
-    "gb.market.unlock.desc": `Enter your GambiarraAPI key to browse free APIs, install JBs into /jb, and enable Smart Auto JB matching.`,
-    "gb.market.unlock.label": `GambiarraAPI Key`,
+    "gb.market.unlock.title": `Open CatHorizon Marketplace`,
+    "gb.market.unlock.desc": `Browse public APIs, install JBs into /jb, and enable Smart Auto JB matching. A provider key may still be required when using an API.`,
+    "gb.market.unlock.label": `External Marketplace key (optional)`,
     "gb.market.unlock.placeholder": `gbr_your_api_key_here`,
-    "gb.market.unlock.getKey": `Get your key at gambiarraapi.cloud`,
+    "gb.market.unlock.getKey": `Get key on the external Marketplace`,
     "gb.market.unlock.button": `Unlock`,
     "gb.market.apis.search": `Search free APIs (e.g. gemini, deepseek, groq)…`,
     "gb.market.apis.allCategories": `All`,
@@ -997,9 +997,9 @@ var Qt = {
     "gb.gateway.copy": `Copy`,
     "gb.gateway.copied": `Copied`,
     "gb.gateway.modelsCount": `{{count}} text models exposed`,
-    "gb.image.title": `GambiarraImage`,
+    "gb.image.title": `CatHorizon Image`,
     "gb.image.subtitle": `Dedicated image generation studio. Every prompt creates an image — no text chat.`,
-    "gb.image.openStudio": `Open GambiarraImage`,
+    "gb.image.openStudio": `Open CatHorizon Image`,
     "gb.image.backToChat": `Back to Chat`,
     "gb.image.settings": `Image Settings`,
     "gb.image.promptPlaceholder": `Describe the image you want to generate…`,
@@ -1011,10 +1011,10 @@ var Qt = {
     "gb.image.context": `Visual context`,
     "gb.image.contextTip": `Keep continuity with previous prompts in this session`,
     "gb.image.clear": `Clear gallery`,
-    "gb.image.emptyTitle": `Create images with GambiarraImage`,
+    "gb.image.emptyTitle": `Create images with CatHorizon Image`,
     "gb.image.emptyDesc": `Type any description below. Free Pollinations models work out of the box, or add custom Image APIs in Settings → Images.`,
-    "gb.image.configTitle": `GambiarraImage`,
-    "gb.image.configDesc": `Manage image-only APIs and keys. Image models only appear in GambiarraImage and are never exposed on the local text gateway.`,
+    "gb.image.configTitle": `CatHorizon Image`,
+    "gb.image.configDesc": `Manage image-only APIs and keys. Image models only appear in CatHorizon Image and are never exposed on the local text gateway.`,
     "gb.image.builtinFree": `Built-in Free`,
     "gb.image.addProvider": `Add Image API`,
     "gb.image.customSection": `Custom Image APIs`,
@@ -2007,7 +2007,7 @@ Error: {{error}}`,
     "larpcode.version.aria": `Current version v{{version}} — click to copy`,
     "larpcode.version.label": `v{{version}}`,
     "larpcode.version.copied": `copied`,
-    "settings.about.website": `github.com/Tazmyan/GambiarraCode`,
+    "settings.about.website": `github.com/Drakksz/CatHorizon`,
     "settings.about.description": `CatHorizon, the open-source coding agent`,
     "settings.about.typeset": `Typeset in Inter and IBM Plex Mono`,
     "settings.about.notices.title": `Third-party notices`,
@@ -2747,6 +2747,10 @@ var xn = bn() ?? _n(),
 function Cn() {
   return Sn;
 }
+// Replace product labels before interpolation so real folder names stay intact.
+function __ch_brandTranslation(value) {
+  return typeof value === `string` ? cathorizonServiceLabel(value).replace(/\bCatHorizon Image\b/g, `CatHorizon Imagem`) : value;
+}
 var {
   use: wn,
   provider: Tn
@@ -2813,13 +2817,13 @@ var {
       E = c(() => C.direction ? C.direction === `rtl` ? `ar` : `en` : S()),
       D = (e, t) => {
         let n = x()[e];
-        return n === void 0 ? n : xe(n, t);
+        return n === void 0 ? n : xe(__ch_brandTranslation(n), t);
       },
       O = (e, t, n) => {
         let r = x(),
           i = `${e}.${t}`,
           a = `${e}.other`;
-        return xe(r[i] ?? r[a] ?? a, n);
+        return xe(__ch_brandTranslation(r[i] ?? r[a] ?? a), n);
       },
       k = (e, t, n) => O(e, be(S(), t), {
         ...n,
@@ -2833,8 +2837,8 @@ var {
           shells: n
         }) : t ?? n ?? ``;
       },
-      te = (e, t, n) => S().toLowerCase().split(`-`)[0] === `en` ? xe(t, n) : D(e, n),
-      j = (e, t) => cn(x()[e] ?? e, t),
+      te = (e, t, n) => S().toLowerCase().split(`-`)[0] === `en` ? xe(__ch_brandTranslation(t), n) : D(e, n),
+      j = (e, t) => cn(__ch_brandTranslation(x()[e] ?? e), t),
       ne = (e, t) => !e.subagents || !e.shells ? t(A(e)) : j(`session.activity.summary`, {
         subagents: t(A({
           subagents: e.subagents,
@@ -2854,7 +2858,7 @@ var {
     }), s(() => {
       if (!a.onNativeTranslations) return;
       let e = x();
-      a.onNativeTranslations(Oe(b(), t => e[t] ?? je[t]));
+      a.onNativeTranslations(Oe(b(), t => __ch_brandTranslation(e[t] ?? je[t])));
     }), s(t(() => l.locale, e => v({
       type: `locale.synced`,
       locale: e,

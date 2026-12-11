@@ -89,12 +89,12 @@ var i = {
     "ui.sessionTurn.budgetLimit.modelsUntilReset": `Model budget reached · this model is paused until it resets`,
     "ui.sessionTurn.budgetLimit.useFreeModel": `Use a free model`,
     "ui.sessionTurn.budgetLimit.switchModel": `Switch model`,
-    "ui.sessionTurn.goLimit.title": `You've reached your GambiarraCode Go usage limit.`,
-    "ui.sessionTurn.goLimit.lineReset": `You've reached your GambiarraCode Go usage limit. It resets at {{time}}.`,
+    "ui.sessionTurn.goLimit.title": `You've reached your CatHorizon Go usage limit.`,
+    "ui.sessionTurn.goLimit.lineReset": `You've reached your CatHorizon Go usage limit. It resets at {{time}}.`,
     "ui.sessionTurn.error.freeUsageExceeded": `Free usage exceeded`,
     "ui.sessionTurn.error.addCredits": `Add credits`,
     "dialog.usageExceeded.freeTier.title": `Free limit reached`,
-    "dialog.usageExceeded.freeTier.description": `Subscribe to GambiarraCode Go for reliable access to the best open-source models for $10/month.`,
+    "dialog.usageExceeded.freeTier.description": `Subscribe to CatHorizon Go for reliable access to the best open-source models for $10/month.`,
     "dialog.usageExceeded.freeTier.reset": `Your free messages reset at {{time}}.`,
     "dialog.usageExceeded.freeTier.actionLabel": `Subscribe`,
     "ui.sessionTurn.status.delegating": `Delegating work`,
@@ -392,7 +392,12 @@ function c(e, t, n) {
     a = r.findLastIndex((e, n) => n < i && e.type === `element` && e.value === String(t - 1));
   return r.slice(a + 1, i).map(e => e.value).join(``);
 }
+function cathorizonServiceLabel(value) {
+  // These are external services. Normalize the template before inserting user values.
+  return typeof value === `string` ? value.replace(/\bCatHorizon (Go|Console|Zen)/g, `OpenCode $1`) : value;
+}
 function l(e, t) {
+  e = cathorizonServiceLabel(e);
   return t ? e.replace(/{{\s*([^}]+?)\s*}}/g, (e, n) => {
     let r = t[String(n)];
     return r === void 0 ? `` : String(r);
@@ -441,4 +446,4 @@ function p(e) {
 function m() {
   return e(f);
 }
-export { i as a, m as i, o as n, l as r, p as t };
+export { i as a, cathorizonServiceLabel, m as i, o as n, l as r, p as t };

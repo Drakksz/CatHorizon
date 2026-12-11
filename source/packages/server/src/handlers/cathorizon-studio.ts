@@ -35,7 +35,7 @@ export const CatHorizonStudioLayer = HttpRouter.use((router) =>
       "/_larpcode/studio/catalog/job",
       "/_larpcode/studio/catalog/cancel",
       "/_larpcode/studio/catalog/test-mcp",
-    ]
+    ] as const
     for (const route of routes) {
       yield* router.add("OPTIONS", route, larpcodePreflight)
     }

@@ -67,6 +67,14 @@ class SourceArchiveTests(unittest.TestCase):
         self.write("source/.gitignore", b".ignored-cache/\nnode_modules/\n.cathorizon-build/\n")
         self.write("source/src/tracked.ts", b"export const fixture = 'commit';\n")
         self.write("source/removed.ts", b"// Removido na arvore de trabalho.\n")
+        # Modern exports require an explicit integration inventory. Keep the
+        # disposable tree valid before exercising archive/rollback counterexamples.
+        self.write("source/packages/v5-recovery/integration.json", json.dumps({
+            "version": "0.6.0", "deliveryInputs": [{
+                "path": "tools/make_source_archive.py", "sha256": digest(ARCHIVER_BYTES),
+                "bytes": len(ARCHIVER_BYTES),
+            }],
+        }).encode("utf-8"))
         environment = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
         global_config = self.root / "empty-gitconfig"
         global_config.write_bytes(b"")

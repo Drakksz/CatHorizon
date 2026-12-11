@@ -4701,7 +4701,7 @@ var lo = g(`<img loading=lazy>`, !0, !1, !1),
   Oo = g(`<textarea class="min-h-0 flex-1 resize-none rounded-[8px] border border-v2-border-border-muted bg-v2-background-bg-base p-3 font-mono text-[12px] leading-5 text-v2-text-text-base outline-none focus:border-v2-border-border-focus">`),
   ko = g(`<label class="flex items-center gap-2 text-[12px] text-v2-text-text-muted"><input type=checkbox><span>`),
   Ao = g(`<div class=settings-tab-header><div class=settings-tab-header-row><div class="flex min-w-0 flex-col gap-1"><h2 class=settings-tab-title></h2><span class="text-11-regular text-v2-text-text-muted"></span></div><div class="flex shrink-0 items-center gap-2">`),
-  jo = g(`<div class=gb-market-key-bar><input type=password class="gb-market-search gb-market-search--plain flex-1 font-mono">`),
+  jo = g(`<div class=gb-market-key-bar data-cathorizon-marketplace-key><label class="flex min-w-0 flex-1 flex-col gap-1"><span class="text-[11px] font-medium text-v2-text-text-muted"></span><input type=password autocomplete=new-password aria-describedby=ch-marketplace-key-help class="gb-market-search gb-market-search--plain font-mono"></label><p id=ch-marketplace-key-help class="w-full text-[12px] text-v2-text-text-muted" style="order:1">Esta chave pertence à sua conta no Marketplace externo. A chave dos modelos fica em Provedores. O catálogo público continua disponível sem chave. <a href=https://gambiarraapi.cloud target=_blank rel="noopener noreferrer" class=settings-link>Obter chave no Marketplace externo</a> · <a href=/docs/#marketplace target=_blank rel="noopener noreferrer" class=settings-link>Entender as chaves</a></p>`),
   Mo = g(`<div class=gb-market-chips><button type=button class=gb-market-chip>`),
   No = g(`<div class=gb-market-grid>`),
   Po = g(`<div class=gb-market-pagination><span> / <!> (<!>)</span><div class="flex items-center gap-2">`),
@@ -5491,8 +5491,10 @@ var $o = e => {
         get children() {
           return [(() => {
             var e = jo(),
-              n = e.firstChild;
-            return n.$$keydown = e => {
+              label = e.firstChild,
+              title = label.firstChild,
+              n = title.nextSibling;
+            return v(title, () => t.t(`gb.market.unlock.label`)), n.$$keydown = e => {
               e.key === `Enter` && T().trim() && H(T());
             }, n.$$input = e => E(e.currentTarget.value), v(e, u(G, {
               size: `normal`,
@@ -12631,7 +12633,7 @@ var cd = g(`<span class=project-settings-extension-row-description>`),
                 get action() {
                   return u(Bt, {
                     class: `settings-extension-link`,
-                    href: `https://discord.gg/gambiarra`,
+                    href: `/docs/#problemas`,
                     get children() {
                       return t.t(`settings.extensions.addSkills`);
                     }

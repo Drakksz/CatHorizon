@@ -269,9 +269,16 @@ function Start-WarpGui([string] $Cli) {
     if (-not (Test-Path -LiteralPath $gui -PathType Leaf)) { throw 'Interface Cloudflare WARP ausente. Repare a instalação Cloudflare.' }
     if (((Get-Item -LiteralPath $gui -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Link recusado na interface WARP.' }
     $locked = [IO.File]::Open($gui, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
+    $mutex = $null
+    $acquired = $false
     try {
         Assert-CloudflareSignature $gui
         $session = [Diagnostics.Process]::GetCurrentProcess().SessionId
+        # Launcher and direct host may start together in the same desktop session.
+        $mutex = New-Object Threading.Mutex($false, ('Local\CatHorizon-WarpGui-' + $session))
+        try { $acquired = $mutex.WaitOne(10000) }
+        catch [Threading.AbandonedMutexException] { $acquired = $true }
+        if (-not $acquired) { throw 'Outra inicialização da interface WARP não terminou em 10 segundos.' }
         $existing = @(Get-Process -Name 'Cloudflare WARP' -ErrorAction SilentlyContinue | Where-Object {
             $_.SessionId -eq $session -and $_.Path -eq $gui
         })
@@ -279,14 +286,20 @@ function Start-WarpGui([string] $Cli) {
         $process = Start-Process -FilePath $gui -WorkingDirectory (Split-Path -Parent $gui) -PassThru
         try {
             # O cliente pode transferir a janela à sua instância única e sair.
-            Start-Sleep -Seconds 1
-            $running = @(Get-Process -Name 'Cloudflare WARP' -ErrorAction SilentlyContinue | Where-Object {
-                $_.SessionId -eq $session -and $_.Path -eq $gui
-            })
-            if ($running.Count -eq 0) { throw 'A interface WARP encerrou durante a inicialização.' }
-            [pscustomobject]@{ running = $true; reused = $false; pid = $running[0].Id }
+            for ($attempt = 0; $attempt -lt 25; $attempt++) {
+                Start-Sleep -Milliseconds 200
+                $running = @(Get-Process -Name 'Cloudflare WARP' -ErrorAction SilentlyContinue | Where-Object {
+                    $_.SessionId -eq $session -and $_.Path -eq $gui
+                })
+                if ($running.Count -gt 0) { return [pscustomobject]@{ running = $true; reused = $false; pid = $running[0].Id } }
+            }
+            throw 'A interface WARP encerrou durante a inicialização ou não confirmou execução em 5 segundos.'
         } finally { $process.Dispose() }
-    } finally { $locked.Dispose() }
+    } finally {
+        if ($acquired) { $mutex.ReleaseMutex() }
+        if ($null -ne $mutex) { $mutex.Dispose() }
+        $locked.Dispose()
+    }
 }
 
 function Get-LocalProxyHealth([Uri] $Uri) {
@@ -352,40 +365,69 @@ function Invoke-LocalProxyStartup {
     [pscustomobject]@{ skipped = $false; healthy = $true; reused = [bool]$reused; address = $uri.GetLeftPart([UriPartial]::Authority) }
 }
 
-function Invoke-WarpStartup {
-    $localProxy = Invoke-LocalProxyStartup
-    if ($env:CATHORIZON_WARP_AUTOSTART -eq '0') { return [pscustomobject]@{ skipped = $true; reason = 'autostart disabled'; local_proxy = $localProxy } }
+function Get-NetworkEgress([object] $Settings) {
+    # Keep precedence and accepted values identical to the engine's resolved().egress.
+    $selected = ([string]$env:LARPCODE_EGRESS).Trim().ToLowerInvariant()
+    if ($selected -in @('warp', 'tor')) { return $selected }
+    $forced = ([string]$env:LARPCODE_FORCE_TOR).Trim().ToLowerInvariant()
+    if ($forced -in @('1', 'true', 'yes', 'on')) { return 'tor' }
+    if ($forced -in @('0', 'false', 'no', 'off')) { return 'warp' }
+    if ($Settings.egress -is [string] -and $Settings.egress -cin @('warp', 'tor')) { return $Settings.egress }
+    if ($Settings.forceTor -is [bool] -and $Settings.forceTor) { return 'tor' }
+    return 'warp'
+}
+
+function Get-WarpStartupPolicy {
+    if (([string]$env:CATHORIZON_WARP_AUTOSTART).Trim().ToLowerInvariant() -in @('0','false','no','off')) {
+        return [pscustomobject]@{ skipped = $true; reason = 'autostart disabled' }
+    }
     $settings = $null
     $settingsPath = Join-Path $env:CATHORIZON_PROFILE_ROOT 'data\opencode\larpcode-settings.json'
-    if (Test-Path -LiteralPath $settingsPath -PathType Leaf) {
-        $settings = Get-Content -LiteralPath $settingsPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    }
-    $tor = if ($env:LARPCODE_EGRESS) { $env:LARPCODE_EGRESS -eq 'tor' }
-        elseif ($env:LARPCODE_FORCE_TOR -in @('1','true')) { $true }
-        elseif ($env:LARPCODE_FORCE_TOR -in @('0','false')) { $false }
-        elseif ($settings.egress) { $settings.egress -eq 'tor' }
-        else { $settings.forceTor -eq $true }
-    if ($tor) { return [pscustomobject]@{ skipped = $true; reason = 'Tor selected'; local_proxy = $localProxy } }
+    try {
+        if (Test-Path -LiteralPath $settingsPath -PathType Leaf) {
+            $settings = Get-Content -LiteralPath $settingsPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        }
+    } catch { $settings = $null }
+    if ((Get-NetworkEgress $settings) -eq 'tor') { return [pscustomobject]@{ skipped = $true; reason = 'Tor selected' } }
     $configured = $false
     if ($env:CATHORIZON_NETWORK_CONFIG -and (Test-Path -LiteralPath $env:CATHORIZON_NETWORK_CONFIG -PathType Leaf)) {
         $config = Get-Content -LiteralPath $env:CATHORIZON_NETWORK_CONFIG -Raw -Encoding UTF8 | ConvertFrom-Json
-        if ($config.connect_warp -ne $true) { return [pscustomobject]@{ skipped = $true; reason = 'optimized connection disabled'; local_proxy = $localProxy } }
+        if ($config.connect_warp -ne $true) { return [pscustomobject]@{ skipped = $true; reason = 'optimized connection disabled' } }
         $configured = $true
     }
-    $installed = Get-WarpInstallation
-    if ($null -eq $installed) {
-        if ($configured) { throw 'WARP configurado, mas ausente. Execute o instalador com Conexão otimizada.' }
-        return [pscustomobject]@{ skipped = $true; reason = 'WARP not installed'; local_proxy = $localProxy }
+    [pscustomobject]@{ skipped = $false; configured = $configured }
+}
+
+function Invoke-WarpStartup([switch] $GuiOnly) {
+    $policy = Get-WarpStartupPolicy
+    $gui = $null
+    $connection = $null
+    if (-not $policy.skipped) {
+        $installed = Get-WarpInstallation
+        if ($null -eq $installed) {
+            if ($policy.configured) { throw 'WARP configurado, mas ausente. Execute o instalador com Conexão otimizada.' }
+            $policy = [pscustomobject]@{ skipped = $true; reason = 'WARP not installed' }
+        } else {
+            # GUI is independent of connection progress and must also run on a reused engine launch.
+            $gui = Start-WarpGui $installed.cli
+            if (-not $GuiOnly) { $connection = Connect-Warp }
+        }
     }
-    $connection = Connect-Warp
-    $gui = Start-WarpGui $installed.cli
-    [pscustomobject]@{ skipped = $false; connection = $connection; gui = $gui; local_proxy = $localProxy }
+    $localProxy = if ($GuiOnly) { [pscustomobject]@{ skipped = $true } } else { Invoke-LocalProxyStartup }
+    if ($null -ne $gui -and -not $GuiOnly) {
+        # Connection/proxy setup can take time or restart the UI. Confirm its current state before success.
+        $previouslyReused = $gui.reused
+        $gui = Start-WarpGui $installed.cli
+        $gui.reused = [bool]($previouslyReused -and $gui.reused)
+    }
+    [pscustomobject]@{ skipped = $policy.skipped; reason = $policy.reason; connection = $connection; gui = $gui; local_proxy = $localProxy }
 }
 
 try {
     switch ($env:CATHORIZON_NETWORK_OPERATION) {
         'setup-warp' { Invoke-WarpSetup ($env:CATHORIZON_INSTALL_WARP -eq '1') ($env:CATHORIZON_CONNECT_WARP -eq '1') | ConvertTo-Json -Depth 4 -Compress }
         'startup-warp' { Invoke-WarpStartup | ConvertTo-Json -Depth 4 -Compress }
+        'startup-warp-gui' { Invoke-WarpStartup -GuiOnly | ConvertTo-Json -Depth 4 -Compress }
         default { throw 'Operação de rede inválida.' }
     }
 } catch {

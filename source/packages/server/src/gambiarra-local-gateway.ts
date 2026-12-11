@@ -1,6 +1,7 @@
 import fs from "node:fs"
 import http from "node:http"
 import path from "node:path"
+import type { Socket } from "node:net"
 import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto"
 import {
   ai,
@@ -17,6 +18,7 @@ import { LarpcodeAbliterated } from "@opencode/core/larpcode-abliterated"
 import { App } from "@opencode/core/app"
 import { CathorizonGatewayContext } from "@opencode/core/cathorizon-gateway-context"
 import { CathorizonGatewayRequest } from "@opencode/core/cathorizon-gateway-request"
+import { isProviderProxyURL } from "@opencode/core/cathorizon-provider-proxy"
 import { PluginHooks } from "@opencode/core/plugin/hooks"
 import * as LarpcodeFast from "@opencode/core/larpcode-fast"
 import { Location } from "@opencode/core/location"
@@ -375,6 +377,14 @@ let running = false
 let startedAt = 0
 let lastError: string | undefined
 let activeBridge: RuntimeBridge | undefined
+const gatewayConnections = new WeakMap<http.Server, { sockets: Set<Socket>; requests: Set<AbortController> }>()
+let gatewayTransition: Promise<void> = Promise.resolve()
+
+function transitionGateway<T>(operation: () => T | Promise<T>): Promise<T> {
+  const result = gatewayTransition.then(operation)
+  gatewayTransition = result.then(() => {}, () => {})
+  return result
+}
 
 const telemetryStats = {
   requests: 0,
@@ -530,6 +540,7 @@ export function gatewayModelAllowed(providerID: string, baseURL?: string, port =
   const provider = providerID.toLowerCase()
   if (excludedGatewayProviders.some((id) => provider === id) || provider === "cathorizon-local") return false
   if (!baseURL) return true
+  if (isProviderProxyURL(baseURL)) return false
   try {
     const url = new URL(baseURL)
     if (!["http:", "https:"].includes(url.protocol)) return false
@@ -800,7 +811,7 @@ function parseChatInputs(payload: Record<string, unknown>): {
   return { system, messages, parsedTools, toolChoice, temperature, maxTokens, reasoningEffort }
 }
 
-async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse) {
+async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse, controller: AbortController) {
   setCors(res)
   if (req.method === "OPTIONS") {
     res.writeHead(204)
@@ -965,11 +976,6 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
     const completionId = `chatcmpl-${randomUUID().replace(/-/g, "").slice(0, 24)}`
       .replace(/^chatcmpl-/, protocol === "messages" ? "msg_" : protocol === "responses" ? "resp_" : "chatcmpl-")
     const created = Math.floor(Date.now() / 1000)
-    const controller = new AbortController()
-    const disconnect = () => { if (!res.writableEnded) controller.abort() }
-    res.once("close", disconnect)
-    res.once("finish", () => res.off("close", disconnect))
-
     let lastStatus = 500
     let lastMessage = "All upstream gateway attempts failed"
 
@@ -1087,26 +1093,53 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
   sendJson(res, 404, { error: { message: `Not found: ${pathname}`, type: "invalid_request_error" } })
 }
 
-export async function stopGateway(): Promise<void> {
+async function stopGatewayListener(): Promise<void> {
   const current = server
   server = undefined
   running = false
   startedAt = 0
   if (!current) return
-  await new Promise<void>((resolve) => {
+  const closed = new Promise<void>((resolve) => {
     current.close(() => resolve())
   })
+  // Stop only this listener's upstream requests and sockets, including unfinished SSE and uploads.
+  const connections = gatewayConnections.get(current)
+  for (const controller of connections?.requests ?? []) controller.abort()
+  for (const socket of connections?.sockets ?? []) socket.destroy()
+  await closed
+  gatewayConnections.delete(current)
 }
 
-export async function startGateway(port = LarpcodeSettings.resolved().localGatewayPort): Promise<GatewayStatus> {
-  await stopGateway()
+export function stopGateway(): Promise<void> {
+  return transitionGateway(stopGatewayListener)
+}
+
+async function startGatewayListener(port: number): Promise<GatewayStatus> {
+  await stopGatewayListener()
   if (!LarpcodeSettings.resolved().localGatewayApiKey)
     LarpcodeSettings.set({ localGatewayApiKey: `cathorizon-${randomBytes(24).toString("hex")}` })
   loadCooldownsFromDisk()
   lastError = undefined
   activePort = port
+  const connections = { sockets: new Set<Socket>(), requests: new Set<AbortController>() }
   const next = http.createServer((req, res) => {
-    void handleRequest(req, res)
+    const controller = new AbortController()
+    connections.requests.add(controller)
+    const disconnect = () => {
+      if (!res.writableEnded) controller.abort()
+      connections.requests.delete(controller)
+    }
+    res.once("close", disconnect)
+    res.once("finish", () => { res.off("close", disconnect); connections.requests.delete(controller) })
+    void handleRequest(req, res, controller).catch(() => {
+      if (controller.signal.aborted || res.headersSent) { res.destroy(); return }
+      sendJson(res, 500, { error: { type: "server_error", message: "The CatHorizon gateway request failed" } })
+    })
+  })
+  gatewayConnections.set(next, connections)
+  next.on("connection", (socket) => {
+    connections.sockets.add(socket)
+    socket.once("close", () => connections.sockets.delete(socket))
   })
   return new Promise((resolve) => {
     next.once("error", (err) => {
@@ -1125,16 +1158,22 @@ export async function startGateway(port = LarpcodeSettings.resolved().localGatew
   })
 }
 
-export async function syncGateway(): Promise<GatewayStatus> {
-  const cfg = LarpcodeSettings.resolved()
-  if (!cfg.localGatewayEnabled) {
-    await stopGateway()
-    return getGatewayStatus()
-  }
-  if (!cfg.localGatewayApiKey)
-    LarpcodeSettings.set({ localGatewayApiKey: `cathorizon-${randomBytes(24).toString("hex")}` })
-  if (running && activePort === cfg.localGatewayPort) return getGatewayStatus()
-  return startGateway(cfg.localGatewayPort)
+export function startGateway(port = LarpcodeSettings.resolved().localGatewayPort): Promise<GatewayStatus> {
+  return transitionGateway(() => startGatewayListener(port))
+}
+
+export function syncGateway(): Promise<GatewayStatus> {
+  return transitionGateway(async () => {
+    const cfg = LarpcodeSettings.resolved()
+    if (!cfg.localGatewayEnabled) {
+      await stopGatewayListener()
+      return getGatewayStatus()
+    }
+    if (!cfg.localGatewayApiKey)
+      LarpcodeSettings.set({ localGatewayApiKey: `cathorizon-${randomBytes(24).toString("hex")}` })
+    if (running && activePort === cfg.localGatewayPort) return getGatewayStatus()
+    return startGatewayListener(cfg.localGatewayPort)
+  })
 }
 
 export function getGatewayStatus(): GatewayStatus {

@@ -136,6 +136,30 @@ function readApiKey(): string {
   return LarpcodeSettings.resolved().marketplaceApiKey
 }
 
+/** Public catalog reads are independent of Marketplace credentials and never connect a provider. */
+export async function publicCatalogRequest(kind: "apis" | "api" | "categories" | "models", url: URL, signal?: AbortSignal) {
+  if (kind === "api") return GambiarraJbCatalog.publicApiDetail(decodeURIComponent(url.pathname.split("/").pop() ?? ""), signal)
+  const result = await GambiarraJbCatalog.publicApis({ q: url.searchParams.get("q") ?? "",
+    category: url.searchParams.get("category") ?? "", page: Number(url.searchParams.get("page") ?? 1),
+    perPage: Number(url.searchParams.get("perPage") ?? 12), refresh: url.searchParams.get("refresh") === "1" }, signal)
+  if (kind === "apis") return result
+  const data = kind === "categories" ? result.categories : result.models
+  return { ok: true, data, source: result.source, refresh: result.refresh, requiresMarketplaceKey: false,
+    providerCredentialMayBeRequired: true, grantsInfinite: false, inferenceVerified: false }
+}
+
+function publicCatalogResponse(kind: Parameters<typeof publicCatalogRequest>[0]) {
+  return Effect.gen(function* () {
+    const request = yield* HttpServerRequest.HttpServerRequest
+    const result = yield* Effect.result(Effect.tryPromise({
+      try: (signal) => publicCatalogRequest(kind, new URL(request.url, "http://localhost"), signal), catch: (cause) => cause,
+    }))
+    return result._tag === "Failure" ? jsonError(502, "public_catalog_unavailable", result.failure instanceof Error
+      ? result.failure.message : "Public catalog is unavailable")
+      : HttpServerResponse.jsonUnsafe(result.success, { headers: { "cache-control": "no-store" } })
+  })
+}
+
 function jsonError(status: number, code: string, message: string) {
   return HttpServerResponse.jsonUnsafe({ ok: false, error: { code, message } }, { status })
 }
@@ -218,7 +242,9 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
         return HttpServerResponse.jsonUnsafe({
           ok: true,
           configured: Boolean(key),
-          publicJbsAvailable: true,
+           publicJbsAvailable: true,
+           publicApisAvailable: true,
+           requiresMarketplaceKeyForBrowsing: false,
           keyPreview: keyPreview(key),
           jbDir: GambiarraJbStore.dir(),
           installedCount: installed.length,
@@ -279,7 +305,7 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
       "/_larpcode/marketplace/categories",
       Effect.gen(function* () {
         const key = readApiKey()
-        if (!key) return jsonError(401, "missing_api_key", "Configure your GambiarraAPI key first.")
+        if (!key) return yield* publicCatalogResponse("categories")
         const res = yield* Effect.result(
           Effect.tryPromise({
             try: () => fetchGambiarraApi(key, "/categories"),
@@ -296,7 +322,7 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
       "/_larpcode/marketplace/apis",
       Effect.gen(function* () {
         const key = readApiKey()
-        if (!key) return jsonError(401, "missing_api_key", "Configure your GambiarraAPI key first.")
+        if (!key) return yield* publicCatalogResponse("apis")
         const request = yield* HttpServerRequest.HttpServerRequest
         const url = new URL(request.url, "http://localhost")
         const res = yield* Effect.result(
@@ -354,7 +380,7 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
       "/_larpcode/marketplace/apis/:slug",
       Effect.gen(function* () {
         const key = readApiKey()
-        if (!key) return jsonError(401, "missing_api_key", "Configure your GambiarraAPI key first.")
+        if (!key) return yield* publicCatalogResponse("api")
         const request = yield* HttpServerRequest.HttpServerRequest
         const url = new URL(request.url, "http://localhost")
         const slug = decodeURIComponent(url.pathname.split("/").pop() ?? "").trim()
@@ -393,7 +419,7 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
       "/_larpcode/marketplace/models",
       Effect.gen(function* () {
         const key = readApiKey()
-        if (!key) return jsonError(401, "missing_api_key", "Configure your GambiarraAPI key first.")
+        if (!key) return yield* publicCatalogResponse("models")
         const request = yield* HttpServerRequest.HttpServerRequest
         const url = new URL(request.url, "http://localhost")
         const res = yield* Effect.result(
@@ -428,7 +454,8 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
 
         const res = yield* Effect.result(
           Effect.tryPromise({
-            try: (signal) => GambiarraJbCatalog.search({ q, model, sort, page, perPage }, signal),
+            try: (signal) => GambiarraJbCatalog.search({ q, model, sort, page, perPage,
+              public: url.searchParams.get("source") === "public", refresh: url.searchParams.get("refresh") === "1" }, signal),
             catch: (cause) => cause,
           }),
         )

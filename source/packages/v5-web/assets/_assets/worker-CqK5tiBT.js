@@ -2946,7 +2946,7 @@ function Pt(e) {
 }
 var Ft = `/_assets/worker-AgjTSOCS.js`,
   It = {
-    name: `GambiarraCode`,
+    name: `CatHorizon`,
     appearance: `dark`,
     cssVariables: {
       prefix: `--`

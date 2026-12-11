@@ -9,7 +9,7 @@ param(
     [string]$SourceBuildInputs,
     [string]$InstallerPath,
     [string]$InstallerSha256,
-    [string]$Version = '0.5.0',
+    [string]$Version = '0.6.0',
     [string]$OutputDirectory
 )
 

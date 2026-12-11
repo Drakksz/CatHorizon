@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.6.0",
+  "responsible": "aux3",
+  "session": "ses_da3102fc0ffeUWDObwGa9VdugD",
+  "recorded_at_utc": "2026-12-11T10:14:13.7403905Z",
+  "status": "both_p3_findings_fixed_offline_tests_passed_private_helper_frozen",
+  "scope": {
+    "authorization": "Main cedeu edição exclusiva dos dois arquivos privados para fechar os guards de origin e recibos existentes, acrescentar testes offline e revisar retomada.",
+    "private_helper": "<TEMP>/opencode/publish_cathorizon_060.py",
+    "private_tests": "<TEMP>/opencode/test_publish_cathorizon_060.py",
+    "production_sources_changed": false,
+    "cargo_build_install_or_real_publication_executed": false,
+    "credentials_read": false,
+    "subdelegated_agents": 0
+  },
+  "team": {
+    "reference": "analysis/release-0.6.0-team.json",
+    "same_five_helpers": true,
+    "aux1": "Provedores/proxy; resultado próprio não reavaliado neste escopo.",
+    "aux2": "Interface/produto; resultado próprio não reavaliado neste escopo.",
+    "aux3": "Publicador privado e testes offline concluídos neste relatório.",
+    "aux4": "Catálogos/QA; resultado próprio não reavaliado neste escopo.",
+    "aux5": "Documentação; resultado próprio não reavaliado neste escopo.",
+    "main": "Build nativo serial e publicação continuam com a coordenação. Nenhum Cargo iniciado por aux3."
+  },
+  "closed_findings": [
+    {
+      "id": "PUBLISHER-060-P3-ORIGIN",
+      "severity": "P3",
+      "previous_evidence": "analysis/release-0.6.0-stability-native.json: publisher_read_only_review.remaining_observations",
+      "problem": "O helper enviava main/tag para origin antes de conferir a identidade desse remote; as APIs posteriores estavam fixadas em Drakksz/CatHorizon.",
+      "fix": "verify_origin consulta as URLs efetivas de fetch e push com git remote get-url --all e --push. Exige um único destino ASCII para Drakksz/CatHorizon, por HTTPS ou SSH canônicos, com .git opcional. Refusa outros hosts/repos, múltiplos destinos, URLs ambíguas e userinfo em HTTPS, sem reproduzir o valor recusado no erro.",
+      "placement": "Linhas 150 e 221: preflight antes de criar staging/Desktop e nova conferência imediatamente antes de git push na linha 222.",
+      "rewrite_behavior": "get-url expande as regras insteadOf/pushInsteadOf do Git. O teste fornece sua saída por mock; nenhuma configuração Git real foi consultada nesta rodada.",
+      "status": "closed_in_source_offline_tests_passed"
+    },
+    {
+      "id": "PUBLISHER-060-P3-RECEIPTS",
+      "severity": "P3",
+      "previous_evidence": "analysis/release-0.6.0-stability-native.json: publisher_read_only_review.remaining_observations",
+      "problem": "Recibos existentes aceitavam commit/tag/success sem cruzar o inventário com o plano. Interrupção entre as duas cópias podia produzir timestamps diferentes na retomada.",
+      "reproduction": "Antes do patch, três testes de fluxo falharam: recibo com hash divergente foi aceito; cópia faltante não conservou os bytes originais; retomada após a primeira cópia gerou outro timestamp.",
+      "fix": "validate_receipt cruza identidade da release, flags de conclusão, timestamp UTC e inventário exato de nomes/tamanhos/SHA-256/contagens com os bytes já validados contra o plano. Recusa faltas, extras, duplicatas, tipos incorretos ou digest não confirmado. A ordem da lista não altera a identidade.",
+      "preservation": "Recibos válidos existentes conservam todos os bytes e o timestamp. Quando só uma cópia existe, a outra recebe esses mesmos bytes após a nova verificação remota. Divergência ou alteração concorrente causa falha sem sobrescrever o arquivo.",
+      "placement": "Linhas 183-190: validação antes de --execute produzir writes. Linhas 267-273: preservação e criação da cópia faltante após conferência stable/latest.",
+      "status": "closed_in_source_offline_tests_passed"
+    }
+  ],
+  "resume_review": {
+    "journal": "recover_journal, release_id positivo, recusa de plano/ID divergente, preservação de temporário parcial e avanço monotônico de sucesso mantidos. Os seis testes anteriores foram preservados e reexecutados.",
+    "preflight": "Sem --execute, testa identidade/origin/assets/recibos e termina sem criar staging/Desktop ou escrever no remoto. Origin inválido ou recibo divergente também interrompem antes desses writes.",
+    "staging": "Mantidos o vínculo dos cinco artefatos/manifestos à release verificada e verify(stage) antes de tag/push. A verificação de ZIPs/artefatos foi simulada nos testes deste helper.",
+    "draft_resume": "ID salvo consulta diretamente a mesma release. Sem ID, draft existente é reutilizado. Apenas assets ausentes são enviados no fluxo simulado; digest divergente bloqueia upload/promoção e release publicada incompleta não é alterada.",
+    "manifest_and_promotion": "Mantidos confronto byte a byte de release.json/SHA256SUMS baixados e gates de stable/latest. Publicação já completa passa por nova leitura/verificação, sem criar draft, reenviar assets ou repetir promoção no cenário testado.",
+    "receipt_interruption": "Interrupção simulada após gravar o primeiro recibo retomou sem reenvio/promoção e copiou os mesmos bytes/timestamp para o destino faltante.",
+    "limits": "Fluxos externos são mocks. Temporário/recibo parcial ou divergente permanece preservado e bloqueia a retomada; o helper não inventa recuperação de dados incompletos."
+  },
+  "checks": [
+    {
+      "id": "counterexamples_before_fix",
+      "command": "python -B -m unittest -q test_publish_cathorizon_060.OriginGuards test_publish_cathorizon_060.ExistingReceipts test_publish_cathorizon_060.MockedPublication.test_divergent_existing_receipt_aborts_before_writes_and_is_preserved test_publish_cathorizon_060.MockedPublication.test_published_resume_recovers_success_and_copies_original_receipt_bytes test_publish_cathorizon_060.MockedPublication.test_interruption_after_first_receipt_resumes_with_the_same_timestamp",
+      "test_methods": 9,
+      "exit_code": 1,
+      "result": "Três falhas de asserção nos fluxos de recibo, mais 57 erros de subcasos que aguardavam as novas funções verify_origin/validate_receipt. Não são 60 testes distintos.",
+      "evidence": "<TEMP>/opencode/cathorizon-060-publisher-before-bde9e1aaae094dd28120973dae551910.log",
+      "counted_in_final_total": false
+    },
+    {
+      "id": "final_offline_unit_and_flow_tests",
+      "cwd": "<TEMP>/opencode",
+      "command": "python -B -c \"import sys, unittest; suite = unittest.defaultTestLoader.loadTestsFromName('test_publish_cathorizon_060'); result = unittest.TextTestRunner(stream=sys.stdout, verbosity=2).run(suite); sys.exit(not result.wasSuccessful())\"",
+      "passed": 22,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0,
+      "elapsed_seconds": 0.782,
+      "existing_journal_test_methods": 6,
+      "new_test_methods": 16,
+      "breakdown": {"journals": 6, "origin": 2, "receipt_validation": 4, "mocked_publication_resume": 10},
+      "evidence": "<TEMP>/opencode/cathorizon-060-publisher-offline-de05866edab644ae8bda6ab8db3c50cd.log",
+      "evidence_sha256": "fad5c3c2441ff1b3439cffc4f25d6192ca3b32e2ac25f3852427804ca2541dc7",
+      "source_hashes_match_completed_tests": true,
+      "isolation": "Fixtures sob <TEMP>/opencode; command, api, existing_release e verify simulados. subprocess.run lança AssertionError caso seja alcançado nos testes de fluxo. USERPROFILE é substituído e restaurado somente no processo de teste; nenhum Desktop/perfil real é usado.",
+      "real_git_gh_or_network_commands": 0,
+      "product_or_installer_execution": false
+    }
+  ],
+  "coverage": [
+    "HTTPS e SSH canônicos; rejeição de fetch/push externos, múltiplas URLs, userinfo HTTPS, query, host semelhante e caracteres Unicode ambíguos.",
+    "Mudança da URL entre preflight e conferência imediatamente anterior ao push causa falha antes de qualquer comando remoto simulado.",
+    "Inventário de recibo em ordem diferente é válido; falta/extra/duplicata/hash/tamanho/tipo/flags/identidade/contagem/timestamp divergentes são recusados.",
+    "Preflight sem --execute não cria destinos nem chama API; recibo divergente é preservado e bloqueia o fluxo.",
+    "Release completa com ID salvo e journal temporário de sucesso retoma sem novo draft/upload/promoção, mantendo recibo original byte a byte.",
+    "Draft parcial envia somente os dois assets ausentes no cenário simulado; draft sem ID salvo é reutilizado e registra seu ID.",
+    "Interrupção após primeiro recibo, digest remoto divergente e release publicada incompleta têm resultados detectáveis e preservação apropriada."
+  ],
+  "files": [
+    {
+      "path": "<TEMP>/opencode/publish_cathorizon_060.py",
+      "role": "private_helper_changed",
+      "bytes": 15626,
+      "sha256": "32cc9297c2efcad17615849ab0b02f44ce26114867570ca7b4d6829b470d45d3",
+      "previous_reviewed_sha256": "4aee28ec503773eddfb5fe00faef632babe6c589412bec030cc7e7454a9a7349"
+    },
+    {
+      "path": "<TEMP>/opencode/test_publish_cathorizon_060.py",
+      "role": "private_offline_tests_extended",
+      "bytes": 22372,
+      "sha256": "9ff8a850c9c2288eff8dbff6fcb0fa07f9017d60c6b29b7c08b8e08b26271166"
+    }
+  ],
+  "freeze": {
+    "private_files": 2,
+    "edits_complete": true,
+    "no_further_helper_edits_planned": true,
+    "hashes_rechecked_after_server_restart": true,
+    "tests_rerun_after_server_restart": false,
+    "helper_returned_to_main_for_serial_integration": true
+  },
+  "native_report_preservation": {
+    "path": "analysis/release-0.6.0-stability-native.json",
+    "bytes": 16811,
+    "sha256": "0b44997303958f0243ac5007fd3b157ebded4c6bd927d65c5bfdb467082a7441",
+    "unchanged": true,
+    "native_sources_edited_in_this_followup": false,
+    "cargo_started_by_aux3": false
+  },
+  "limits": [
+    "22 são métodos de teste distintos, incluindo os seis anteriores. Reexecuções, subcasos e os 127 testes nativos não foram somados a esse total.",
+    "As verificações de ZIP, executáveis, Git, GitHub, downloads e promoção são simuladas neste escopo. Os testes não comprovam upload real, digest remoto real ou publicação estável.",
+    "Nenhum gh, git push, GitHub ou publicador real foi executado. main() foi exercitado somente nas fixtures isoladas com dependências externas simuladas e subprocessos bloqueados.",
+    "Nenhuma credencial foi lida; não foram alterados perfil, instalação, GUI WARP, registry, configurações persistentes, fontes nativas, versões, locks, snapshot ou relatórios anteriores.",
+    "O helper e seus testes continuam privados sob <TEMP>/opencode; o novo relatório contém somente evidências sanitizadas e hashes."
+  ],
+  "publication": {
+    "executed_by_aux3": false,
+    "remote_state_read_by_aux3": false,
+    "final_artifact_and_publication_acceptance": "Responsabilidade do main após seus gates do artefato final; este freeze aprova somente o escopo offline do helper."
+  }
+}

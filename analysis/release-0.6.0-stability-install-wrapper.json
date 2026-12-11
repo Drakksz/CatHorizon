@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "auxiliar-5",
+  "recorded_date_utc": "2026-12-11",
+  "status": "wrapper_frozen_syntax_and_mock_contracts_passed",
+  "success": true,
+  "scope": "Correção exclusiva do wrapper temporário de instalação e testes com fixtures isoladas. Não certifica execução real de instalação ou preservação do perfil do operador.",
+  "subjects": [
+    {
+      "path": "%LOCALAPPDATA%/Temp/opencode/install_cathorizon_060_preserved.py",
+      "sha256": "7b34a5b559bb0492d454e54505fceca9d21110d4783f990577e4f338c3f17a85",
+      "bytes": 19360
+    },
+    {
+      "path": "%LOCALAPPDATA%/Temp/opencode/test_install_cathorizon_060_preserved.py",
+      "sha256": "c8fe3279647bd16fb9326fabaf3e2c653148c3452ce8969eb6a71dcd64290e86",
+      "bytes": 15025
+    }
+  ],
+  "changes": [
+    "Try/finally grava result.json em falhas após criar uma saída privada exclusiva. Erros detalhados e observações CIM ficam em arquivos privados; stdout contém somente resultado resumido.",
+    "Instalação e reinstalação são chamadas serialmente via install_real_test.install, sem executar seu main. Cada etapa compara configurações, origens externas e DB/WAL com o estado anterior e com o baseline inicial; qualquer falha bloqueia a próxima etapa.",
+    "O inventário inclui cathorizon-provider-proxy.json, jb/.model-bindings.json, perfis JSON/Markdown/TXT, contas, configurações de imagem, janela/tema e arquivos pertinentes na raiz, data/opencode e config. Links/junctions e inventários excessivos são recusados.",
+    "A origem JSON/JSONC vem de integrations.json.opencodeConfigFile, com proteção adicional das origens explícitas do ambiente. Não presume o caminho padrão do OpenCode, não resolve referências de segredos e não imprime corpos de configuração.",
+    "Antes/depois de cada etapa e ao redor dos snapshots, consulta CIM somente Name, ProcessId e ExecutablePath. Bloqueia processos CatHorizon identificados por nome/caminho e caminhos ilegíveis. Não encerra processos no guard.",
+    "O manifesto é lido do payload ZIP aprovado antes da instalação, com SHA-256 explícito do setup/payload, inventário e embedding verificados. validate_installed recebe esse manifesto; o manifesto instalado não substitui a autoridade aprovada.",
+    "Exige 100%, inventário completo e confirmação de encerramento do setup pertencente ao helper antes de considerar uma etapa aprovada."
+  ],
+  "contract_sources_read_only": [
+    "source/packages/util/src/cathorizon-config.ts:15",
+    "source/packages/core/src/cathorizon-provider-proxy.ts:34",
+    "source/packages/core/src/gambiarra-jb-store.ts:336",
+    "tools/install_real_test.py",
+    "tools/check_050_installed_ui.py",
+    "tools/verify_release.py"
+  ],
+  "validation": {
+    "syntax": "compile(bytes, filename, 'exec') sem executar o código; wrapper e testes aprovados",
+    "command": "py -3.13 -B %LOCALAPPDATA%/Temp/opencode/test_install_cathorizon_060_preserved.py",
+    "tests": 15,
+    "passed": 15,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "mock_scope": "install, validate_installed, CIM e verificadores de release substituídos; somente arquivos sintéticos sob Temp/opencode. Qualquer subprocesso real durante os testes é bloqueado.",
+    "covered_failures": ["Alteração de WAL na primeira etapa antes de eventual restauração na segunda", "Configuração nova, proxy/bindings e alteração da origem selecionada", "Timeout, recibo inválido e falha de snapshot", "Manifesto instalado divergente do ZIP aprovado", "Aplicativo ativo antes/depois, CIM indisponível e caminho de processo ilegível", "Cleanup do setup não confirmado", "Hash de payload incorreto", "Saída existente preservada"],
+    "private_receipt": "%LOCALAPPDATA%/Temp/opencode/cathorizon-060-install-wrapper-unit-final.json",
+    "private_test_log_sha256": "48140fbf3fa913fc5b19ca806fcce61e386a3196f901825e2dcc4dfdab8d9e8c",
+    "frozen_document_subjects_verified": 13,
+    "frozen_document_subjects_changed": 0,
+    "repeated_runs_counted_as_new_tests": false
+  },
+  "invocation_change": {
+    "new_required_argument": "--payload-sha256 <SHA-256 aprovado pelo main>",
+    "optional_payload_path": "--payload <ZIP aprovado>; padrão CatHorizon-Payload.zip ao lado do setup",
+    "example_not_executed": "py -3.13 -B <TEMP_ROOT>/install_cathorizon_060_preserved.py --setup <SETUP> --sha256 <SETUP_SHA256> --payload <PAYLOAD_ZIP> --payload-sha256 <PAYLOAD_SHA256> --output <NOVA_SAIDA_PRIVADA>"
+  },
+  "boundaries": {
+    "real_product_or_installer_executed": false,
+    "real_profile_or_jsonc_read": false,
+    "real_cim_query_executed": false,
+    "model_called": false,
+    "build_install_publish_cleanup_executed": false,
+    "repository_sources_tools_versions_or_frozen_docs_changed": false,
+    "subdelegation": false
+  },
+  "limits": [
+    "Mocks comprovam os contratos do wrapper, não a instalação real. A próxima execução pertence ao main.",
+    "CIM comprova o estado nos checkpoints; não impede um lançamento concorrente entre consultas.",
+    "DB, WAL e journal são comparados por bytes sem abrir SQLite. SHM volátil fica excluído; não há nova prova separada de consultas lógicas às sessões.",
+    "Relatório garantido para falhas tratadas após criar a saída privada; saída inválida/existente é recusada sem sobrescrita. Encerramento forçado do processo ou armazenamento indisponível pode impedir a gravação."
+  ]
+}

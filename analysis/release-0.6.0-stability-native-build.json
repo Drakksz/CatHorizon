@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "coordinator",
+  "recorded_date_utc": "2026-12-11",
+  "status": "passed_native_build_and_installer_library_tests",
+  "host": {
+    "command": "powershell -NoProfile -File tools/build_native_desktop.ps1 -Configuration Release",
+    "artifact": "dist/native/CatHorizon.exe",
+    "bytes": 2111488,
+    "sha256": "8f1a2c6a9d2f124ab01241765159b50bf1ff981ec786c461df64d09c092b4977",
+    "bridge_tests_passed": 10,
+    "rust_unit_tests_passed": 8,
+    "rust_integration_tests_passed": 20,
+    "failed": 0,
+    "self_test": {"ok": true, "host_version": "0.6.0+local", "engine_started": false, "profile_modified": false},
+    "log_sha256": "11011cf806f570ac4f927083089064955579aafbd0a3750e85229c3732da605a"
+  },
+  "installer_library": {
+    "command": "cargo test --locked --manifest-path native/installer/Cargo.toml --lib",
+    "passed": 13,
+    "failed": 0,
+    "coverage": ["Saved OFF, route and existing preference bytes preserved", "Fresh network defaults created once under concurrent writers", "Reinstallation into an open directory", "Rollback after a locked file", "Manifest, ZIP and path guards"],
+    "log_sha256": "3e14f698edb9c44ebc0f0912425ed2e30eb22884bd37e0044897d67b84169333",
+    "payload_input": "Previously verified baseline payload used only to satisfy compile-time input; the final setup is not produced by this test"
+  },
+  "frozen_sources": {
+    "native/desktop/src/bridge.js": "c784775d3fccbaf9b7809d184e49cbb9eefad4f852c76b05d1d0e215150910fd",
+    "native/installer/src/windows/network.ps1": "71fdc1c982d48404300b2efd4a68bd6f42037c00adf4068ca56ca3e2c65fc07f",
+    "native/installer/src/windows/mod.rs": "8d99c50e0b9f74f66518bcdc19da67272dd64d66737a24532967757746ab37c0"
+  },
+  "limits": ["Build and unit tests do not approve a final setup, real installation, WARP startup or model inference.", "The final compiled engine, payload, installation and publication require separate exact-artifact evidence.", "Native sources were frozen by auxiliary 3; these serial runs were executed by the coordinator."]
+}

@@ -68,7 +68,7 @@ var e = {
   "ui.sessionTurn.error.freeUsageExceeded": `เกินขีดจำกัดการใช้งานฟรี`,
   "ui.sessionTurn.error.addCredits": `เพิ่มเครดิต`,
   "dialog.usageExceeded.freeTier.title": `ถึงขีดจำกัดฟรีแล้ว`,
-  "dialog.usageExceeded.freeTier.description": `สมัครสมาชิก GambiarraCode Go ในราคา $10/เดือน เพื่อการเข้าถึงโมเดลโอเพนซอร์สที่ดีที่สุดอย่างเชื่อถือได้`,
+  "dialog.usageExceeded.freeTier.description": `สมัครสมาชิก CatHorizon Go ในราคา $10/เดือน เพื่อการเข้าถึงโมเดลโอเพนซอร์สที่ดีที่สุดอย่างเชื่อถือได้`,
   "dialog.usageExceeded.freeTier.actionLabel": `สมัครสมาชิก`,
   "ui.sessionTurn.status.delegating": `กำลังมอบหมายงาน`,
   "ui.sessionTurn.status.planning": `กำลังวางแผนขั้นตอนถัดไป`,

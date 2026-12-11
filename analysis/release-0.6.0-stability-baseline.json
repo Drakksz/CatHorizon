@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "coordinator",
+  "recorded_date_utc": "2026-12-11",
+  "scope": "Installed and compiled baseline before the new stability patches; these results do not validate later source changes",
+  "identity": {
+    "host_sha256": "040da460ef03a5a9307256b445ad92232f36ec0ab8dc86513851d046464cb21b",
+    "engine_sha256": "75d0e17721089772a92eaa3a650a4af84dc30d7ea3129de314eea4342f980611",
+    "compiled_inputs_sha256": "4ca13720129b9d64b7c1dd6eebf63fc4b3b1d26f9b03e0698c37075344fa8cb6"
+  },
+  "installed_webview2": {
+    "status": "passed_read_only_ui",
+    "command": "py -3.13 -B tools/run_060_installed_ui.py --execute --host-sha256 <exact> --engine-sha256 <exact> --compiled-inputs analysis/release-0.6.0-engine-inputs.json --compiled-inputs-sha256 <exact> --output <new-private-output>",
+    "checks_passed": 11,
+    "checks_total": 11,
+    "configuration_and_logical_sessions_preserved": true,
+    "source_receipt_sha256": "d9ef9efce2f935f6ccddc089f5f9baf6557f1c874b82a89d633c94e1aa470bf8",
+    "model_called": false,
+    "screenshots_exported": false
+  },
+  "compiled_product": {
+    "status": "passed_compiled_product_contracts",
+    "command": "py -3.13 -B tools/check_060_product.py --execute --live-catalogs --engine <exact> --engine-sha256 <exact> --compiled-inputs analysis/release-0.6.0-engine-inputs.json --compiled-inputs-sha256 <exact> --output <new-private-output>",
+    "checks_passed": 31,
+    "checks_total": 31,
+    "coverage": ["Own docs HTTP, cache, CSP, HEAD, missing-resource 404 and exact embedded hashes", "Responses, Chat Completions and Gemini relay bytes/headers/SSE through loopback upstream", "Anonymous access rejected, HTTP 429 retained and proxy OFF persisted", "Real GitHub and Marketplace metadata reads without a Marketplace key", "Own docs search, official icon and mobile layout"],
+    "page_errors": 0,
+    "console_errors": 0,
+    "outbound_browser_requests": 0,
+    "external_model_calls": 0,
+    "jb_body_downloads": 0,
+    "personal_profile_used": false,
+    "cleanup_confirmed": true,
+    "first_attempt": "Harness stopped after 12 passed checks because it expected a data envelope on a management endpoint that returns status. The helper was corrected; no product change or false success was recorded."
+  },
+  "limits": ["Relay responses came from a local fixture; only catalog metadata was read remotely.", "The newly corrected catalog, proxy, UI and native sources require a fresh build and validation."]
+}

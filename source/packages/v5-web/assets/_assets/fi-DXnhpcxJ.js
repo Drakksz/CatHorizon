@@ -104,7 +104,7 @@ var e = {
   "ui.sessionTurn.error.freeUsageExceeded": `Ilmainen käyttöraja ylitetty`,
   "ui.sessionTurn.error.addCredits": `Lisää krediittejä`,
   "dialog.usageExceeded.freeTier.title": `Ilmainen raja saavutettu`,
-  "dialog.usageExceeded.freeTier.description": `Tilaa GambiarraCode Go 10 dollarilla kuukaudessa saadaksesi luotettavan pääsyn parhaisiin avoimen lähdekoodin malleihin.`,
+  "dialog.usageExceeded.freeTier.description": `Tilaa CatHorizon Go 10 dollarilla kuukaudessa saadaksesi luotettavan pääsyn parhaisiin avoimen lähdekoodin malleihin.`,
   "dialog.usageExceeded.freeTier.actionLabel": `Tilaa`,
   "ui.sessionTurn.status.delegating": `Työn delegointi`,
   "ui.sessionTurn.status.planning": `Seuraavien vaiheiden suunnittelu`,

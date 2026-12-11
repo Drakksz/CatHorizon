@@ -1,0 +1,75 @@
+{
+    "schema_version":  1,
+    "version":  "0.6.0",
+    "started_at_utc":  "2026-12-10T23:37:10.1696316Z",
+    "status":  "passed_preexisting_reuse_only",
+    "success":  true,
+    "scope":  "Frozen production WARP GUI functions with real local OS dependencies; no host/engine execution.",
+    "operation":  "Invoke-WarpStartup -GuiOnly",
+    "hashes":  {
+                   "harness":  {
+                                   "sha256":  "645432bc60e4b708490f939d63836a5a5509430c45950c2e3977b314e1c51f91",
+                                   "bytes":  21504
+                               },
+                   "network_script":  {
+                                          "sha256":  "394f3d5b337aee20514ab97e9f8f77352df7a98933b3633f2c11f667b051b53c",
+                                          "bytes":  24446
+                                      },
+                   "network_options":  {
+                                           "sha256":  "c9ad0bcf0df724c2cbae184b29baddc82ac1fba7875fd179f2cef5772a1e6ffc",
+                                           "bytes":  346
+                                       },
+                   "warp_cli":  {
+                                    "sha256":  "47edbb43ca1ee17c3f244b46b120d564547b886643078ee84813db9c968fd973",
+                                    "bytes":  14562936
+                                },
+                   "warp_service":  {
+                                        "sha256":  "f4a56949fa90edb181b52ffac223cc1067500cbdc822813e8fbf62cc8208ad61",
+                                        "bytes":  73160312
+                                    },
+                   "warp_gui":  {
+                                    "sha256":  "2a852c531ff45333f6fdef81d4004fbf5cdc5a6d61d5d85d160cfe98442411b9",
+                                    "bytes":  413816
+                                }
+               },
+    "signature_verified":  {
+                               "warp_cli":  true,
+                               "warp_service":  true,
+                               "warp_gui":  true
+                           },
+    "preexisting_gui_count":  1,
+    "opened_when_absent":  false,
+    "reused_existing_gui":  true,
+    "repeat_call_reused_gui":  true,
+    "owned_reopen_requested":  false,
+    "owned_reopen_exercised":  false,
+    "owned_reopen_not_exercised_reason":  "preexisting_gui_preserved",
+    "preexisting_gui_close_attempted":  false,
+    "final_gui_running":  true,
+    "process":  {
+                    "pid":  57168,
+                    "current_session_verified":  true,
+                    "official_path_verified":  true,
+                    "signature_verified":  true
+                },
+    "skipped_reason":  null,
+    "preference_files_unchanged":  true,
+    "inherited_network_environment_restored":  true,
+    "error_stage":  null,
+    "boundaries":  {
+                       "warp_cli_commands_executed":  0,
+                       "connection_or_rotation_requested":  false,
+                       "service_start_or_stop_requested":  false,
+                       "preferences_written":  false,
+                       "external_proxy_started":  false,
+                       "host_engine_build_or_model_executed":  false
+                   },
+    "limits":  [
+                   "Process/session/path/signature are checked; panel visibility, connectivity and new IPs are not proved.",
+                   "A preexisting GUI is only reused; its closing/reopening is deliberately unexercised.",
+                   "Owned reopening requires the same retained process identity; a single-instance handoff does not confer ownership.",
+                   "The approved script functions are exercised directly; compiled desktop, VBS and launcher integration require separate main QA.",
+                   "Cloudflare GUI internals may contact Cloudflare; this harness issues no HTTP requests or WARP commands."
+               ],
+    "finished_at_utc":  "2026-12-10T23:37:13.5809056Z"
+}

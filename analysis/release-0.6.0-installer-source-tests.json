@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "coordinator",
+  "recorded_date_utc": "2026-12-10",
+  "success": true,
+  "command": "cargo test --locked --manifest-path native/installer/Cargo.toml --no-default-features --lib",
+  "tests": 10,
+  "failed": 0,
+  "scope": "Installer library source contracts with disposable ZIPs and directories; no product installer UI or real installation",
+  "coverage": ["Open destination directory and locked-file rollback", "User file and previous installation preservation", "Manifest, path, ZIP and IPC validation", "Auto JB fresh default and preservation of existing bytes and concurrent writers"],
+  "earlier_attempt": {
+    "command": "cargo test --locked --manifest-path native/installer/Cargo.toml",
+    "exit_code": 101,
+    "status": "failed_before_tests",
+    "error": "Payload real ausente",
+    "cause": "The default bundled target requires a real payload. No 0.6.0 payload had been generated; the follow-up used the documented library-only target."
+  },
+  "limits": ["This source suite does not approve the final setup or payload", "Installation, reinstallation, WebView2, WARP and inference require separate runtime evidence"]
+}

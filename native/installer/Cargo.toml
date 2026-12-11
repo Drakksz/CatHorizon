@@ -1,6 +1,6 @@
 [package]
 name = "cathorizon-installer"
-version = "0.5.0"
+version = "0.6.0"
 edition = "2021"
 publish = false
 description = "Instalador Windows independente do CatHorizon"

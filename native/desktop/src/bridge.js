@@ -25,11 +25,26 @@
     if (payload.ok) entry.resolve(payload.result);
     else entry.reject(new Error(payload.error || "Native IPC error"));
   }});
+  const openExternal = value => {
+    try {
+      if (typeof value !== "string" || !value.trim() || value.length > 8192 || /[\x00-\x1f\x7f-\x9f]/.test(value)) {
+        throw new Error("Invalid external URL");
+      }
+      // Documentation links can be relative. Pin their base to this engine, not the current page or a <base> element.
+      const url = new URL(value, config.origin + "/");
+      if (url.href.length > 8192 || !["http:", "https:", "mailto:"].includes(url.protocol) || url.username || url.password) {
+        throw new Error("Unsupported external URL");
+      }
+      return invoke("openExternal", { url: url.href });
+    } catch (error) {
+      return Promise.reject(error);
+    }
+  };
   const native = Object.freeze({
     version: config.version,
     implementation: "independent-cathorizon-host",
     engine: "rust-webview2",
-    openExternal: url => invoke("openExternal", { url }),
+    openExternal,
     openDirectory: path => invoke("openDirectory", { path }),
     openPath: path => invoke("openPath", { path }),
     revealPath: path => invoke("revealPath", { path }),

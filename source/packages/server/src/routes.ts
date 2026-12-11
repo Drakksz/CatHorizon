@@ -56,6 +56,8 @@ import { GambiarraPrereleaseLayer } from "./handlers/gambiarra-prerelease"
 import { CatHorizonExtensionsApiLayer } from "./handlers/cathorizon-extensions-api"
 import { CatHorizonStudioLayer } from "./handlers/cathorizon-studio"
 import { CatHorizonSystemLayer } from "./handlers/cathorizon-system"
+import { CathorizonProviderProxyLayer } from "./handlers/cathorizon-provider-proxy"
+import { acquireProviderProxy } from "@opencode/core/cathorizon-provider-proxy"
 import { GambiarraGatewayLifecycle } from "./gambiarra-local-gateway"
 import { LarpcodeEvent } from "@opencode/schema/larpcode-event"
 import * as LarpcodeImpersonateFetch from "@opencode/util/larpcode-impersonate-fetch"
@@ -220,6 +222,11 @@ function makeRoutes<AuthError, AuthServices>(
         CatHorizonExtensionsApiLayer,
         CatHorizonStudioLayer,
         CatHorizonSystemLayer,
+        CathorizonProviderProxyLayer,
+        Layer.effectDiscard(Effect.acquireRelease(
+          Effect.promise(() => acquireProviderProxy()),
+          (scope) => Effect.promise(() => scope.release()),
+        )),
         Layer.effectDiscard(GambiarraGatewayLifecycle).pipe(Layer.provide(services)),
         // LarpCode: the fetch override is plain async code, so it reports a
         // fallback through this listener and the route graph forwards it to

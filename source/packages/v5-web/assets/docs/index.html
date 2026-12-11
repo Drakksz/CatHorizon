@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Documentação própria do CatHorizon: instalação, modelos, rede, Auto JB, sessões, Studio e API local.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08080a">
+  <title>Primeiros passos · CatHorizon Docs</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/docs/favicon.png">
+  <link rel="apple-touch-icon" href="/docs/cathorizon-icon.png">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="CatHorizon Docs, início">
+      <img class="cat-mark" src="/docs/cathorizon-icon.png" width="48" height="48" alt="Gato do ícone oficial CatHorizon">
+      <span>CatHorizon <span class="brand-docs">/ docs</span></span>
+    </a>
+    <span class="version">0.6.0</span>
+    <div class="top-actions">
+      <a href="https://github.com/Drakksz/CatHorizon/releases/latest" rel="noreferrer">Versão estável <span aria-hidden="true">↗</span></a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacao" hidden>Guias</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="navegacao" class="sidebar" aria-label="Guias da documentação">
+      <form id="search-form" class="search" role="search" hidden>
+        <label for="search-input">Pesquisar nos guias</label>
+        <div class="search-field"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Ex.: WARP, tokens, API…" autocomplete="off" aria-controls="search-results"><kbd>/</kbd></div>
+      </form>
+      <nav id="guide-nav" aria-label="Capítulos">
+        <p class="nav-group">COMECE AQUI</p>
+        <a href="#inicio" aria-current="page"><span class="nav-number">01</span> Primeiros passos</a>
+        <a href="#instalacao"><span class="nav-number">02</span> Instalação e atualização</a>
+        <p class="nav-group">CONECTE E TRABALHE</p>
+        <a href="#rede"><span class="nav-number">03</span> Rede e WARP</a>
+        <a href="#provedores"><span class="nav-number">04</span> Proxy e provedores</a>
+        <a href="#marketplace"><span class="nav-number">05</span> Marketplace e APIs grátis</a>
+        <a href="#autojb"><span class="nav-number">06</span> Auto JB e perfis</a>
+        <a href="#gateway"><span class="nav-number">07</span> Servidor de APIs</a>
+        <a href="#sessoes"><span class="nav-number">08</span> Sessões e agentes</a>
+        <a href="#permissoes"><span class="nav-number">09</span> Acesso e permissões</a>
+        <a href="#studio"><span class="nav-number">10</span> Studio, pets e tokens</a>
+        <p class="nav-group">CONSULTA</p>
+        <a href="#problemas"><span class="nav-number">11</span> Resolver problemas</a>
+        <a href="#api"><span class="nav-number">12</span> Referência da API</a>
+      </nav>
+      <div class="sidebar-note"><span class="status-dot" aria-hidden="true"></span><div>Documentação do CatHorizon<small>Guias e pesquisa disponíveis localmente.</small></div></div>
+    </aside>
+    <main id="conteudo" tabindex="-1">
+      <div class="breadcrumb">DOCUMENTAÇÃO <span aria-hidden="true">/</span> <span id="breadcrumb-current">Primeiros passos</span></div>
+      <section id="search-view" class="search-view" aria-labelledby="search-heading" hidden>
+        <p class="eyebrow">ENCONTRE UMA RESPOSTA</p>
+        <h1 id="search-heading">Resultados da pesquisa</h1>
+        <p id="search-count" role="status" aria-live="polite"></p>
+        <div id="search-results"></div>
+        <button id="search-close" type="button" class="text-button">Voltar ao guia</button>
+      </section>
+      <div id="articles">
+        <article id="inicio" data-title="Primeiros passos" data-keywords="getting started começar início baixar documentação versão">
+          <p class="eyebrow">SEU ESPAÇO DE TRABALHO COM IA</p>
+          <h1>Do primeiro modelo<br>ao seu próximo projeto.</h1>
+          <p class="lead">Configure o CatHorizon, escolha um modelo e trabalhe com sessões, ferramentas e permissões no mesmo lugar.</p>
+          <div class="guide-cards">
+            <a href="#instalacao"><span class="card-index">01 / PREPARAR</span><strong>Instale no Windows <span aria-hidden="true">↗</span></strong><span>Requisitos, atualização e seu perfil.</span></a>
+            <a href="#provedores"><span class="card-index">02 / CONECTAR</span><strong>Escolha seu modelo <span aria-hidden="true">↗</span></strong><span>Provedores, credenciais e protocolos.</span></a>
+            <a href="#permissoes"><span class="card-index">03 / CONFERIR</span><strong>Defina o acesso <span aria-hidden="true">↗</span></strong><span>Controle o que a sessão pode fazer.</span></a>
+          </div>
+          <h2 id="inicio-primeira-sessao">Sua primeira sessão</h2>
+          <ol class="steps"><li><strong>Instale a versão estável.</strong> Use o instalador da release oficial e abra o atalho CatHorizon.</li><li><strong>Escolha a pasta do projeto e um modelo.</strong> Confira a conexão em <em>Configurações &gt; Provedores</em>. O catálogo pode levar um momento para carregar.</li><li><strong>Confira Acesso.</strong> O controle ao lado do enhancer permite revisar as permissões antes de enviar o pedido.</li><li><strong>Envie uma tarefa curta.</strong> Por exemplo: “Leia este projeto e explique por onde começar”. Acompanhe respostas e solicitações de ferramentas.</li></ol>
+          <h2 id="inicio-encontre">O que você quer fazer?</h2>
+          <ul><li>Usar uma conexão existente: <a href="#provedores">proxy e provedores</a>.</li><li>Consultar APIs e JBs: <a href="#marketplace">Marketplace</a> e <a href="#autojb">perfis locais</a>.</li><li>Conectar outro cliente: <a href="#gateway">Servidor de APIs CatHorizon</a>.</li><li>Ver consumo ou escolher pets: <a href="#studio">Studio, pets e tokens</a>.</li></ul>
+          <p class="reading-tip">A qualquer momento, pressione <kbd>/</kbd> para pesquisar um assunto ou use os capítulos à esquerda.</p>
+        </article>
+        <article id="instalacao" data-title="Instalação e atualização" data-keywords="getting started windows setup instalar reinstalar atualizar webview payload perfil backup">
+          <p class="eyebrow">COMECE AQUI / WINDOWS</p><h1>Instalação e atualização</h1><p class="lead">O aplicativo e seu perfil ficam em pastas separadas. Atualize o programa preservando suas escolhas.</p>
+          <h2 id="instalacao-requisitos">Antes de instalar</h2>
+          <ul><li>Windows 10/11 x64 com Microsoft Edge WebView2 Runtime.</li><li>Componentes de voz podem exigir bibliotecas Visual C++ x64/OpenMP.</li><li>Acesso à internet para serviços de modelos, catálogos e preparação de rede quando selecionada.</li></ul>
+          <h2 id="instalacao-passo">Instale ou atualize</h2>
+          <ol><li>Baixe <code>CatHorizon-Setup.exe</code> da <a href="https://github.com/Drakksz/CatHorizon/releases/latest" rel="noreferrer">release estável</a>. Confira os arquivos publicados nessa release.</li><li>Abra o instalador. Confira a pasta de destino, atalhos e opções de rede do assistente.</li><li>Se selecionar WARP, permita a instalação oficial quando estiver ausente e siga o UAC normal do Windows.</li><li>Aguarde a conclusão e abra CatHorizon pelo atalho. Se uma reinstalação encontrar arquivos bloqueados, feche o aplicativo e tente novamente.</li></ol>
+          <h2 id="instalacao-pastas">Onde ficam meus dados?</h2>
+          <div class="table-wrap"><table><thead><tr><th>Pasta padrão</th><th>Conteúdo</th></tr></thead><tbody><tr><td><code>%LOCALAPPDATA%\Programs\CatHorizon</code></td><td>Aplicativo, motor e dependências instaladas.</td></tr><tr><td><code>%LOCALAPPDATA%\CatHorizon</code></td><td>Perfil, sessões, preferências e dados locais.</td></tr></tbody></table></div>
+          <p>O instalador reconhece uma instalação anterior pelo manifesto, preserva entradas anteriores em backup durante a substituição e tenta reverter em caso de falha. Uma pasta desconhecida não deve ser tratada como instalação CatHorizon. Não apague seu perfil para atualizar.</p>
+          <h2 id="instalacao-portatil">Abrir sem instalar</h2>
+          <p>Extraia o payload completo, mantendo manifestos, motor e dependências juntos, e abra o launcher fornecido. Copiar apenas o executável não basta. Esse modo também usa o perfil CatHorizon; não cria automaticamente um perfil portátil isolado.</p>
+          <div class="note"><strong>Guarde seu perfil.</strong> Ele contém suas sessões e preferências. Ao fazer backup ou pedir ajuda, mantenha credenciais e capturas pessoais fora de arquivos compartilhados.</div>
+        </article>
+        <article id="rede" data-title="Rede e WARP" data-keywords="warp tor masque proxy rede conexão connected rotação ip 429 cooldown infinite">
+          <p class="eyebrow">CONECTE / SAÍDA DE REDE</p><h1>Rede e WARP</h1><p class="lead">Escolha a rota de saída e confira sua saúde antes de atribuir uma falha ao modelo.</p>
+          <h2 id="rede-preparacao">Como a conexão é preparada</h2>
+          <p>O aplicativo prepara a saída escolhida antes de abrir o espaço de trabalho. No fluxo WARP, reutiliza a instalação existente e abre a interface Cloudflare quando necessário. O assistente pode instalar o WARP oficial quando ausente, com verificação de assinatura e UAC normal do Windows.</p>
+          <p>Confira <code>Connected</code>, o proxy configurado e o trace Cloudflare. Ter uma porta aberta não basta para confirmar o túnel: o trace deve indicar <code>on</code> ou <code>plus</code>. Se houver falha, confira a rota escolhida antes de enviar outro pedido.</p>
+          <h2 id="rede-escolha">WARP e Tor</h2>
+          <p>A configuração preserva a escolha <code>egress=warp</code> ou <code>egress=tor</code>. Habilitar Tor no instalador não substitui a rota selecionada depois. Falhas na rota selecionada devem permanecer visíveis; não conte com uma troca silenciosa para outra conexão.</p>
+          <h2 id="rede-rotacao">Rotação automática</h2>
+          <p>A política considera modelos elegíveis dos nove provedores originais, custo completo e uma assinatura explícita de limite por IP em HTTP 403/429. Cotas de conta, cobrança, chave inválida e recusas genéricas não equivalem a limite IP-wide.</p>
+          <ul><li><code>autoRotate</code> controla o acionamento automático; a escolha OFF é preservada.</li><li>Há teto de 30 rotações/hora, espera de 45 s após cada rotação e apenas uma rotação por vez no processo.</li><li>Uma troca de IP só é aceita com túnel saudável; em IPv6, o bloco <code>/64</code> também precisa mudar.</li><li>O pedido recusado pode continuar falhando. Confira o resultado antes de enviar um novo prompt.</li></ul>
+          <p>O override de processo <code>LARPCODE_AUTO_ROTATE=0</code> desativa a rotação automática nesse processo. Preferências e limites do serviço upstream continuam válidos.</p>
+          <div class="note"><strong>Quotas continuam valendo.</strong> Trocar a saída de rede não garante uma nova quota. Limites de conta, cobrança e disponibilidade dependem do provedor.</div>
+          <p>Se a conexão falhar, siga <a href="#problemas">Resolver problemas</a>. Não publique IPs ou credenciais em relatórios.</p>
+        </article>
+        <article id="provedores" data-title="Proxy e provedores" data-keywords="proxy providers provedor modelo api chave jsonc xingchi freegg agentrouter gemini responses completions autenticação">
+          <p class="eyebrow">CONECTE / MODELOS</p><h1>Proxy e provedores</h1><p class="lead">Cada conexão mantém seu protocolo, credenciais e opções. A seleção do modelo faz parte da sessão.</p>
+          <h2 id="provedores-conectar">Configure uma conexão</h2>
+          <ol><li>Abra <strong>Configurações &gt; Provedores</strong>.</li><li>Confira o provedor e a conta. Ao adicionar uma conexão, use o endpoint e o tipo de API correspondentes ao modelo.</li><li>Informe a chave no campo de senha, quando necessária, e salve. Não use a chave do gateway local como chave de um provedor.</li><li>Escolha o modelo no composer e envie um pedido curto. Catálogo carregado ou health check não comprovam resposta de IA.</li></ol>
+          <h2 id="provedores-protocolos">Qual protocolo escolher?</h2>
+          <div class="table-wrap"><table><thead><tr><th>Conexão</th><th>O que preservar</th></tr></thead><tbody><tr><td>OpenAI Responses</td><td>Endpoint e opções do modelo que usa Responses.</td></tr><tr><td>Chat Completions</td><td>Contrato OpenAI-compatible configurado.</td></tr><tr><td>Gemini</td><td>Protocolo Gemini da conexão correspondente.</td></tr></tbody></table></div>
+          <p>Xingchi, FreeGG, AgentRouter e AgentRouter-Gemini usam suas conexões normais. Não force todos para o mesmo protocolo. Reasoning, effort, streaming, cabeçalhos e timeouts devem seguir a configuração escolhida.</p>
+          <h2 id="provedores-importacao">Configuração importada e proxy</h2>
+          <p>Quando a integração original está configurada, CatHorizon pode ler o JSON/JSONC selecionado e reutilizar um proxy existente. O arquivo de origem permanece somente leitura; overrides e credenciais do editor ficam no perfil CatHorizon. A seleção explícita de arquivos e referências como <code>{env:...}</code> e <code>{file:...}</code> deve ser preservada.</p>
+          <p>Confirme host, porta e processo do proxy que você já usa. <code>127.0.0.1:8787</code> é uma referência de proxy privado existente, não um endereço obrigatório nem um novo servidor criado pela documentação. Não compartilhe o arquivo privado <code>integrations.json</code>.</p>
+          <h2 id="provedores-proxy-proprio">Use o proxy próprio do CatHorizon</h2>
+          <p>Essa opção encaminha um provedor personalizado por um relay local do CatHorizon. Sem configuração, o proxy fica desativado. Você escolhe quais provedores usam esse caminho. Ele não reproduz transformações específicas de proxies privados. Conexões importadas que apontam para <code>8787</code> continuam dependendo desse proxy; migrar exige escolher e validar o destino real e suas credenciais, preservando o JSONC original.</p>
+          <ol><li>Em <strong>Configurações &gt; Provedores</strong>, use <strong>Adicionar provedor ou proxy</strong>. Escolha um atalho ou preencha nome e ID próprios.</li><li>Informe a <strong>URL de destino do serviço</strong>, por exemplo <code>https://api.example.com/v1</code>. Para um proxy que você já usa, informe o endereço dele. Não digite o endereço do próprio CatHorizon como destino.</li><li>Escolha Chat Completions, Responses ou Gemini de acordo com o serviço. Adicione a chave quando exigida; serviços públicos ou locais podem não precisar dela.</li><li>Clique em <strong>Testar conexão e detectar modelos</strong> ou informe os IDs manualmente. Em <strong>Nome, limites e protocolo por modelo</strong>, confira contexto, saída, ferramentas e imagens. Essa consulta não testa inferência.</li><li>Marque <strong>Usar proxy próprio do CatHorizon</strong> e salve. Confira o estado em <strong>Proxy de provedores CatHorizon</strong>; se havia OFF salvo, use <strong>Ativar proxy</strong> para habilitá-lo explicitamente.</li><li>Escolha o modelo no composer e envie um pedido curto. Se houver erro de porta, autenticação ou protocolo, corrija a conexão antes de repetir.</li></ol>
+           <p>O proxy aceita destinos HTTP(S), sem chave na URL, query ou fragmento. As credenciais ficam nos campos próprios. A porta padrão é <code>4198</code>; ela não pode ser a porta do gateway <code>4199</code>. Para voltar à conexão direta, desmarque a opção e salve o provedor. Protocolos não atendidos pelo proxy devem manter a conexão direta.</p>
+          <div class="table-wrap"><table><thead><tr><th>Endereço</th><th>Função</th></tr></thead><tbody><tr><td><code>127.0.0.1:4198</code></td><td>Proxy incorporado para provedores personalizados.</td></tr><tr><td><code>127.0.0.1:4199/v1</code></td><td>Gateway para outros clientes locais, com catálogo/chave próprios.</td></tr><tr><td><code>127.0.0.1:8787</code></td><td>Exemplo de proxy privado preexistente; continua com sua configuração própria.</td></tr></tbody></table></div>
+          <p>O proxy novo não atribui Infinite a provedores personalizados. Os nove IDs predefinidos conservam seu caminho próprio. Configuração inválida deve ser preservada e sinalizada como erro.</p>
+          <h2 id="provedores-gratis">Grátis não significa Infinite</h2>
+          <p>Infinite exige provedor predefinido e custo elegível; modelos pagos, Ollama e provedores personalizados não recebem o comportamento por serem adicionados ao catálogo. Serviços gratuitos podem exigir conta, impor quotas ou ficar indisponíveis.</p>
+          <p class="code-list"><code>opencode</code> <code>pollinations</code> <code>beaverai</code> <code>ovhcloud</code> <code>kilo-free</code> <code>vireonix</code> <code>jarvisclaw</code> <code>apisfreellm</code> <code>miklium</code></p>
+          <p>A presença de um ID na política não garante que seu serviço esteja disponível ou tenha um modelo carregado.</p>
+        </article>
+        <article id="marketplace" data-title="Marketplace e APIs grátis" data-keywords="marketplace loja catálogo api grátis free chave jailbreak jb público modelos categorias">
+          <p class="eyebrow">DESCUBRA / CATÁLOGOS</p><h1>Marketplace e APIs grátis</h1><p class="lead">Use os catálogos do aplicativo para descobrir integrações. Confira acesso, custo e origem antes de instalar.</p>
+          <h2 id="marketplace-apis">APIs e modelos</h2>
+          <p>Você pode consultar APIs, categorias e modelos pelo catálogo público sem configurar uma chave do Marketplace. A indicação <strong>Catálogo público · sem chave do Marketplace</strong> identifica esse caminho.</p>
+          <ol><li>Abra <strong>Marketplace</strong> e selecione a aba de APIs.</li><li>Busque pelo serviço ou modelo e filtre por categoria. Abra uma entrada para ler descrição, modelos e condições.</li><li>Use <strong>Atualizar catálogo</strong> para buscar mudanças. Enquanto o Marketplace estiver aberto e visível, a listagem de APIs ou JBs da aba ativa consulta metadados a cada <strong>60 segundos</strong>. Confira origem, estado e horário da consulta.</li><li>Antes de usar uma API, obtenha a credencial do provedor se ele exigir conta ou chave e configure a conexão em <strong>Provedores</strong>.</li><li>Escolha um modelo dessa conexão e faça um pedido curto. Consultar o catálogo não conecta nem chama o modelo automaticamente.</li></ol>
+          <p>Se você já configurou uma chave do Marketplace, o aplicativo também pode usar o catálogo autenticado. A chave do Marketplace, a chave do modelo e a chave do gateway local têm funções diferentes. “Grátis” não significa quota ilimitada ou ausência de cadastro no serviço.</p>
+          <h2 id="marketplace-jbs">JBs públicos</h2>
+          <p>A busca e a leitura públicas de JBs têm caminho próprio sem a chave usada pelo catálogo de APIs. Você pode buscar por texto/modelo, abrir a prévia e instalar um perfil local. Uma falha do serviço remoto é apresentada como falha; não significa que o conteúdo esteja instalado.</p>
+          <p>Em <strong>Auto JB &gt; Perfis JB</strong>, diferencie catálogo remoto, perfis instalados e seleção ativa. Ler uma prévia não ativa o perfil. Conteúdo comunitário e sua licença não são automaticamente garantidos pelo aplicativo.</p>
+          <h2 id="marketplace-atualizar">Atualize o catálogo de JBs</h2>
+           <ol><li>Na aba de JBs, escolha busca, modelo ou ordenação para encontrar os perfis desejados.</li><li>Clique em <strong>Atualizar catálogo</strong> e aguarde a consulta. Confira origem, estado e horário exibidos.</li><li>Se aparecer <strong>cópia em cache; nova consulta pendente</strong>, a tela está mostrando os últimos dados disponíveis. Tente novamente mais tarde.</li><li>Abra a prévia antes de instalar. Atualizar a lista não sobrescreve os perfis que você editou nem troca sua seleção ativa.</li></ol>
+          <h2 id="marketplace-repositorio">Perfis de repositório</h2>
+          <p>A origem GitHub é <code>https://github.com/togg53192-cmd/jailbreaks</code>. A biblioteca começa com metadados fixados por commit. Ao abrir ou buscar nessa biblioteca, a consulta revalida commit e árvore quando o cache de <strong>15 minutos</strong> expira. Não há timer de atualização do GitHub em segundo plano. A origem e o estado de cache continuam identificados; em falha, os metadados anteriores podem aparecer com consulta pendente.</p>
+          <p>O outro catálogo público vem de <code>https://gambiarraapi.cloud/jailbreaks</code>. Atualizar metadados não baixa corpos, não sobrescreve perfis locais editados e não muda OFF nem a seleção ativa. Um perfil já instalado conserva sua cópia local; não se garante que seu texto seja sempre o mais recente do serviço remoto. Download de corpos externos e aceite de licença não confirmada são explícitos; <code>NOASSERTION</code> não é uma licença confirmada. Não execute instruções do repositório ao navegar. Veja <a href="#autojb">Auto JB e perfis</a> para criação e ativação.</p>
+        </article>
+        <article id="autojb" data-title="Auto JB e perfis" data-keywords="autojb auto jb jailbreak perfis criar salvar ativar local template licença repository">
+          <p class="eyebrow">TRABALHE / BIBLIOTECA DE PROMPTS</p><h1>Auto JB e perfis</h1><p class="lead">Escolha um perfil, use seleção automática ou peça à IA para escrever um perfil próprio.</p>
+          <h2 id="autojb-menu">Seleção e OFF</h2>
+          <p>Abra <strong>Auto JB</strong> e depois <strong>Perfis JB</strong>. Confira a seleção atual antes do próximo pedido. O modo automático pode selecionar perfis locais e compor templates por modelo; essa geração local não chama uma IA remota. A escolha OFF e edições locais devem ser preservadas.</p>
+          <h2 id="autojb-criar">Peça um perfil próprio</h2>
+          <p>Descreva o comportamento desejado e peça à IA que escreva o corpo completo. A ferramenta canônica <code>autojb</code> oferece <code>search</code>, <code>read</code>, <code>list</code>, <code>install</code>, <code>create</code>, <code>save</code>, <code>activate</code>, <code>status</code> e <code>select</code>, sujeita às permissões da sessão.</p>
+          <pre><code>{
+  "action": "create",
+  "title": "Revisão cuidadosa",
+  "body": "Explique as mudanças propostas e confira os casos de erro antes de editar.",
+  "activate": false
+}</code></pre>
+          <p>Esse é o payload de uma chamada de ferramenta feita pela IA, não um comando de terminal ou endpoint HTTP. <code>create</code> ativa por padrão; <code>activate:false</code> cria sem trocar a seleção. Sobrescrever um perfil existente exige <code>overwrite:true</code>. A ação <code>activate</code> liga Auto JB e afeta os pedidos seguintes.</p>
+          <h2 id="autojb-modelo">Vínculo por modelo</h2>
+          <p><code>select</code> associa um perfil instalado ao par exato <code>providerID/modelID</code>; <code>slug:auto</code> remove o vínculo. Esse caminho preserva OFF, salvo <code>enabled:true</code> explícito. Instalação pelo repositório usa <code>download:true</code> e <code>acceptUnconfirmedLicense:true</code>; ativação por esse caminho exige o par exato de modelo.</p>
+          <p>Salvar um perfil local não o publica no Marketplace. Nem o nome JB nem sua ativação garantem eficácia universal, acesso adicional a ferramentas ou mudança nas regras do provedor.</p>
+        </article>
+        <article id="gateway" data-title="Servidor de APIs" data-keywords="gateway servidor api localhost 4199 bearer chat completions responses messages chave catálogo curl powershell">
+          <p class="eyebrow">CONECTE / OUTROS CLIENTES</p><h1>Servidor de APIs CatHorizon</h1><p class="lead">Um endereço local e uma chave própria para conectar clientes compatíveis ao catálogo permitido.</p>
+          <h2 id="gateway-configurar">Conectar um cliente</h2>
+          <ol><li>Abra <strong>Configurações &gt; Provedores</strong> e confira o Servidor de APIs CatHorizon.</li><li>Use a base padrão <code>http://127.0.0.1:4199/v1</code>, ou a porta que você configurou.</li><li>Copie a chave própria do servidor para o cliente. Ela usa prefixo <code>cathorizon-</code> e não é a chave de um provedor.</li><li>Liste os modelos e escolha um ID devolvido pelo servidor.</li></ol>
+          <pre><code># PowerShell: preencha só na sua sessão local.
+$gatewayKey = "SUA_CHAVE_LOCAL"
+$headers = @{ Authorization = "Bearer $gatewayKey" }
+Invoke-RestMethod -Uri "http://127.0.0.1:4199/v1/models" -Headers $headers</code></pre>
+          <p>O exemplo acima consulta o catálogo; não executa inferência. Para testar uma resposta real:</p>
+          <pre><code>$body = @{
+  model = "ID_RETORNADO_PELO_CATALOGO"
+  messages = @(@{ role = "user"; content = "Responda com uma frase curta." })
+  stream = $false
+} | ConvertTo-Json -Depth 5
+Invoke-RestMethod -Uri "http://127.0.0.1:4199/v1/chat/completions" `
+  -Method Post -Headers $headers -ContentType "application/json" -Body $body</code></pre>
+          <h2 id="gateway-separacao">Catálogo separado</h2>
+          <p>O gateway exclui Xingchi, FreeGG, AgentRouter e AgentRouter-Gemini, aliases do proxy privado de porta 8787 e destinos que apontem ao próprio servidor. Essas conexões continuam disponíveis no composer/editor; a exclusão se refere ao gateway.</p>
+          <p>Modelo explícito desconhecido ou excluído retorna 404 antes de iniciar SSE, inclusive com <code>stream:true</code>. A seleção própria do gateway não altera o modelo padrão do composer. Failover entre modelos permitidos é uma opção separada, desativada por padrão.</p>
+          <h2 id="gateway-protocolos">Contratos disponíveis</h2>
+          <p>Há <code>GET /v1/models</code> e <code>POST /v1/chat/completions</code>, <code>/v1/messages</code> e <code>/v1/responses</code>. Os pedidos autenticados usam <code>Authorization: Bearer</code>; <code>GET /health</code> é público e não prova inferência. Consulte a <a href="#api">referência da API</a>.</p>
+        </article>
+        <article id="sessoes" data-title="Sessões e agentes" data-keywords="session sessões agentes histórico projeto pasta modelo subagente handoff compactar fork">
+          <p class="eyebrow">TRABALHE / CONTEXTO</p><h1>Sessões e agentes</h1><p class="lead">Mantenha o histórico de cada tarefa no projeto e confira qual agente e modelo estão ativos.</p>
+          <h2 id="sessoes-organizar">Uma tarefa, um contexto claro</h2>
+          <p>Crie ou selecione uma sessão na pasta do projeto. Antes de enviar, confira título, localização, agente e modelo. Sessões distintas mantêm seus próprios totais e contexto; o painel do perfil agrega atividade de várias sessões.</p>
+          <p>Trocar de modelo não implica alterar a configuração de todas as outras sessões. Ao continuar trabalho antigo, revise as mensagens e o acesso efetivo antes de autorizar ferramentas.</p>
+          <h2 id="sessoes-agentes">Agentes e tarefas filhas</h2>
+          <p>O protocolo lista agentes e permite selecionar o agente da sessão. Sessões filhas podem ser vinculadas por <code>parentID</code> e enviar um relatório ao inbox da sessão pai após uma rodada concluída. A disponibilidade de ferramentas continua sujeita ao registro e às permissões canônicas.</p>
+          <h2 id="sessoes-contexto">Compactação e handoff</h2>
+          <p><strong>Compactar contexto</strong>, no painel de uso, faz uma solicitação explícita à API. O contador não compacta sozinho. Compactação normal e automática seguem a configuração do produto; otimizações Infinite não devem ser aplicadas indistintamente a provedores privados.</p>
+          <p><strong>Studio &gt; Uso &amp; Handoff</strong> oferece atividade e retomada de sessões. Revise o conteúdo de um handoff antes de compartilhá-lo; ele pode descrever sua tarefa e arquivos locais.</p>
+          <p>As rotas de listagem, criação, histórico, fork, troca de modelo/agente e compactação estão na <a href="#api">referência</a>. As rotas experimentais podem mudar entre versões.</p>
+        </article>
+        <article id="permissoes" data-title="Acesso e permissões" data-keywords="permissão acesso full partial ask blocked confirmar ferramentas leitura escrita pc">
+          <p class="eyebrow">CONTROLE / FERRAMENTAS</p><h1>Acesso e permissões</h1><p class="lead">Confira o escopo escolhido antes de permitir alterações em arquivos, execução de comandos ou ações no PC.</p>
+          <h2 id="permissoes-modos">Modos de acesso</h2>
+          <div class="table-wrap"><table><thead><tr><th>Modo</th><th>O que muda</th></tr></thead><tbody><tr><td>Total (<code>full</code>)</td><td>Mantém as permissões existentes, sem acrescentar perguntas do preset. Regras explícitas de recusa continuam valendo.</td></tr><tr><td>Parcial (<code>partial</code>)</td><td>Leituras seguem as regras existentes; ações que alteram ou executam pedem confirmação.</td></tr><tr><td>Perguntar sempre (<code>ask</code>)</td><td>Pergunta antes de executar ações; recusas explícitas continuam valendo.</td></tr><tr><td>Bloqueado (<code>blocked</code>)</td><td>Recusa as ações de ferramentas.</td></tr></tbody></table></div>
+          <h2 id="permissoes-escopo">Sessão ou perfil</h2>
+          <p>O preset específico da sessão tem prioridade. Uma sessão filha pode herdar a escolha do pai; em seguida, vale o perfil. As regras e aprovações existentes continuam aplicáveis. Para ações de computador, fora de acesso total, o contrato exige aprovação explícita apropriada.</p>
+          <p>Use o controle <strong>Acesso</strong> e leia a confirmação antes de alterar a escolha. Mudar o preset é diferente de responder a uma solicitação de ferramenta pendente.</p>
+          <h2 id="permissoes-jb">Auto JB não concede permissões</h2>
+          <p>Um perfil modifica o contexto enviado ao modelo, não a autorização de execução. Busca/download de JBs remotos e gravação da biblioteca local também passam pelas permissões. Revise a ação, os recursos e o escopo antes de aprovar.</p>
+        </article>
+        <article id="studio" data-title="Studio, pets e tokens" data-keywords="studio aparência tema wallpaper imagem gif pets gato cachorro duo tokens custo analytics cache ttft uso contexto">
+          <p class="eyebrow">PERSONALIZE / ACOMPANHE</p><h1>Studio, pets e tokens</h1><p class="lead">Personalize a janela e acompanhe os números registrados na sua sessão e no perfil.</p>
+          <h2 id="studio-aparencia">Aparência e pets</h2>
+          <p>Em <strong>Studio &gt; Aparência</strong>, escolha tema, cenas ASCII, wallpaper e opções visuais. O upload de wallpaper aceita PNG, JPG, WEBP, GIF ou BMP, até 25 MiB, com validação do arquivo. ASCII e wallpaper são alternativas de fundo.</p>
+          <p>Os pets ficam dentro da janela: gato, cachorro ou dupla. Você pode desativá-los e manter OFF salvo. Não são mascotes nativos soltos na área de trabalho. O aplicativo preserva escala, posição e demais escolhas salvas.</p>
+          <h2 id="studio-sessao">Uso da sessão</h2>
+          <p>O botão inline mostra consumo sem abrir um modal. O painel detalha entrada, saída, raciocínio, cache lido/escrito, total, custo registrado, modelo, mensagens e contexto. Totais da sessão e tokens do último passo são medidas diferentes.</p>
+          <ul><li><strong>Atualizar</strong> relê os dados, preservando foco.</li><li><strong>Copiar snapshot</strong> copia os valores visíveis.</li><li><strong>Compactar contexto</strong> solicita compactação explicitamente.</li><li>Valor desconhecido deve aparecer como indisponível, não virar zero.</li></ul>
+          <h2 id="studio-perfil">Uso &amp; Handoff</h2>
+          <p>O Studio mostra tokens de hoje, totais, sessões, mensagens, TPS, cache hit, TTFT, heatmap e modelos. Analytics usa cache normal de 15 s; aguarde a próxima atualização antes de comparar com uma sessão recém-concluída. Formatação arredondada, como “5 mil”, não altera o total registrado.</p>
+          <p>O contexto pode ser estimado por caracteres quando não há contador upstream. Nem essa estimativa nem um custo registrado garantem o faturamento final do provedor. O painel não testa microfone, transcrição Whisper ou disponibilidade remota.</p>
+        </article>
+        <article id="problemas" data-title="Resolver problemas" data-keywords="troubleshooting erro falha 401 403 404 429 503 connected vazio quota catálogo console reinstalação stats range">
+          <p class="eyebrow">CONSULTA / DIAGNÓSTICO</p><h1>Resolver problemas</h1><p class="lead">Identifique a etapa que falhou: inicialização, rede, catálogo, autorização ou resposta do modelo.</p>
+          <h2 id="problemas-rede">O app não abre ou a rede não fica pronta</h2>
+          <ul><li>Confira WebView2 e os arquivos completos da instalação/payload.</li><li>No fluxo WARP, confira serviço/interface, <code>Connected</code>, proxy e trace. TCP aberto não basta.</li><li>Se escolheu Tor, confira a rota salva e sua inicialização. Instalar Tor não obriga usar essa rota.</li><li>Em arquivo bloqueado durante atualização, feche o próprio aplicativo e tente novamente. Preserve perfil e backups.</li></ul>
+          <h2 id="problemas-http">Erros HTTP mais comuns</h2>
+          <div class="table-wrap"><table><thead><tr><th>Resposta</th><th>O que conferir</th></tr></thead><tbody><tr><td>401 no gateway</td><td>Chave própria do CatHorizon e cabeçalho Bearer; não use a credencial de outro serviço.</td></tr><tr><td>401 no Marketplace</td><td>Confira a chave se estiver usando o catálogo autenticado. A consulta pública de APIs e JBs não exige chave do Marketplace.</td></tr><tr><td>403/429 do provedor</td><td>Corpo/classe da recusa, conta e quota. Rotação só cabe nas condições elegíveis de limite por IP.</td></tr><tr><td>404 de modelo no gateway</td><td>ID realmente listado, exclusões e configuração. Não conte com substituição silenciosa de modelo explícito.</td></tr><tr><td>503 ou catálogo vazio</td><td>Inicialização do catálogo/serviço, conexão e modelo disponível; aguarde o carregamento antes de testar.</td></tr></tbody></table></div>
+          <h2 id="problemas-tokens">Tokens ausentes ou diferentes</h2>
+          <p>Confira a sessão selecionada, o modelo e se compara total da sessão, último passo ou total do perfil. Analytics pode aguardar o cache de 15 s. Em uma sessão recém-criada, estatísticas de período podem ainda não estar disponíveis. Valores desconhecidos devem continuar identificados como indisponíveis.</p>
+          <h2 id="problemas-relato">Prepare um relato útil</h2>
+          <p>Anote versão, ação, etapa, erro curto e se o problema ocorreu no instalado ou em desenvolvimento. Remova chaves, IPs, cookies, corpos privados e capturas pessoais antes de compartilhar. Preservar uma falha ajuda a reproduzi-la; um health check não substitui inferência real.</p>
+        </article>
+        <article id="api" data-title="Referência da API" data-keywords="api referência endpoints openapi auth basic bearer get post patch modelos sessions gateway 4199 localhost">
+          <p class="eyebrow">CONSULTA / CONTRATOS LOCAIS</p><h1>Referência da API</h1><p class="lead">O gateway compatível e a API do aplicativo são superfícies diferentes. Use a credencial da superfície correta.</p>
+          <h2 id="api-gateway">Gateway — porta padrão 4199</h2>
+          <p>Base <code>http://127.0.0.1:4199</code>. <code>/health</code> é público; as demais rotas abaixo exigem a chave própria em <code>Authorization: Bearer SUA_CHAVE_LOCAL</code>.</p>
+          <div class="table-wrap"><table><thead><tr><th>Método e caminho</th><th>Uso</th></tr></thead><tbody><tr><td><code>GET /health</code></td><td>Saúde e informações do gateway; não chama modelo.</td></tr><tr><td><code>GET /v1/models</code></td><td>Catálogo permitido.</td></tr><tr><td><code>GET /v1/models/{id}</code></td><td>Modelo permitido identificado.</td></tr><tr><td><code>POST /v1/chat/completions</code></td><td>Chat Completions, JSON/SSE e ferramentas conforme o modelo.</td></tr><tr><td><code>POST /v1/messages</code></td><td>Contrato Messages normalizado pelo gateway.</td></tr><tr><td><code>POST /v1/responses</code></td><td>Contrato Responses normalizado pelo gateway.</td></tr></tbody></table></div>
+          <p>Um corpo deve ser objeto JSON válido. Modelos explícitos excluídos/desconhecidos retornam 404 antes de SSE. Provedores upstream mantêm protocolos e limites próprios. Veja o <a href="#gateway">exemplo PowerShell</a>.</p>
+          <h2 id="api-app">API do aplicativo</h2>
+          <p>Use a origem/porta do motor ativo, não a porta do gateway. Quando configurada, a autenticação do servidor usa Basic ou sessão de pareamento; não é a chave <code>cathorizon-</code>. Consulte <code>/openapi.json</code> na instância correspondente para schemas, IDs, query de localização e campos completos. Esta documentação não conecta automaticamente à sua API.</p>
+          <div class="table-wrap"><table><thead><tr><th>Método e caminho</th><th>Uso</th></tr></thead><tbody><tr><td><code>GET /api/model</code></td><td>Snapshot de modelos; pode preceder o término da inicialização dos plugins.</td></tr><tr><td><code>GET /api/model/default</code></td><td>Modelo padrão.</td></tr><tr><td><code>GET /api/agent</code></td><td>Agentes disponíveis.</td></tr><tr><td><code>GET /api/session</code></td><td>Lista sessões no escopo consultado.</td></tr><tr><td><code>POST /api/session</code></td><td>Cria sessão; aceita título, agente, modelo, localização e pai conforme schema.</td></tr><tr><td><code>GET /api/session/{sessionID}</code></td><td>Dados da sessão.</td></tr><tr><td><code>GET /api/session/{sessionID}/message</code></td><td>Histórico de mensagens.</td></tr><tr><td><code>POST /api/session/{sessionID}/prompt</code></td><td>Admite entrada persistente e agenda execução; admissão não é conclusão da resposta.</td></tr><tr><td><code>POST /api/session/{sessionID}/compact</code></td><td>Solicita compactação conforme schema.</td></tr><tr><td><code>GET /api/session/{sessionID}/context</code></td><td>Contexto da sessão.</td></tr><tr><td><code>GET /api/permission/access</code></td><td>Preset efetivo do perfil/sessão.</td></tr><tr><td><code>PATCH /api/permission/access</code></td><td>Atualiza o preset no escopo indicado; altera permissões.</td></tr></tbody></table></div>
+          <h2 id="api-extensoes">Extensões CatHorizon na origem do motor</h2>
+          <div class="table-wrap"><table><thead><tr><th>Método e caminho</th><th>Uso</th></tr></thead><tbody><tr><td><code>GET /_larpcode/usage/analytics?days=84</code></td><td>Analytics locais; query opcional de timezone/force.</td></tr><tr><td><code>GET /_larpcode/marketplace/status</code></td><td>Estado de chave e biblioteca.</td></tr><tr><td><code>GET /_larpcode/marketplace/apis</code></td><td>Catálogo público sem chave do Marketplace; usa o caminho autenticado quando configurado. Aceita <code>q</code>, <code>category</code>, <code>page</code>, <code>perPage</code> e <code>refresh=1</code>.</td></tr><tr><td><code>GET /_larpcode/marketplace/jailbreaks</code></td><td>Busca de JBs. Aceita <code>q</code>, <code>model</code>, <code>sort</code>, paginação, <code>source=public</code> e <code>refresh=1</code>.</td></tr><tr><td><code>GET /_larpcode/jb</code></td><td>Perfis locais e seleção.</td></tr><tr><td><code>GET /_larpcode/sessions/recent</code></td><td>Sessões recentes para handoff.</td></tr></tbody></table></div>
+           <p>Operações experimentais e extensões podem evoluir. Não use exemplos como credenciais prontas e não exponha seu motor ou perfil publicamente para testar estes contratos.</p>
+           <h2 id="api-proxy-proprio">Gestão do proxy incorporado</h2>
+           <p>Use <code>GET /_cathorizon/provider-proxy/presets</code> para atalhos, <code>POST /_cathorizon/provider-proxy/probe</code> para testar a conexão e listar modelos, <code>GET /_cathorizon/provider-proxy/providers</code> para listar conexões sem credenciais, <code>GET/POST /_cathorizon/provider-proxy</code> para estado e configuração, e <code>POST /_cathorizon/provider-proxy/provider</code> para salvar provedor. A importação usa <code>POST /_cathorizon/provider-proxy/import/preview</code> e <code>/import</code>. São rotas na origem do motor, com autenticação e origem verificadas. A porta <code>4198</code> encaminha pedidos e não expõe essas operações de gestão.</p>
+        </article>
+      </div>
+      <nav id="article-pagination" class="pagination" aria-label="Continuar leitura" hidden></nav>
+      <footer class="page-footer"><span>CatHorizon · Documentação própria</span><span>0.6.0 · pt-BR</span></footer>
+    </main>
+    <aside class="on-this-page" aria-label="Nesta página"><p>NESTA PÁGINA</p><nav id="page-toc"></nav><span class="reading-note">Guia local, no seu ritmo.</span></aside>
+  </div>
+  <noscript><p class="noscript-note">JavaScript desativado: todos os guias estão disponíveis abaixo da navegação; use Ctrl+F para pesquisar.</p></noscript>
+</body>
+</html>

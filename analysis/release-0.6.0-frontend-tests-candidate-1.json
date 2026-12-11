@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "recorded_at_utc": "2026-12-11T01:07:58.130324+00:00",
+  "success": true,
+  "scope": "0.6.0 source frontend under isolated HTTP fixtures; no compiled product, personal profile, external provider or model inference",
+  "checks": 56,
+  "passed": 56,
+  "failed": 0,
+  "groups": {
+    "base": 27,
+    "additional": 25,
+    "regression": 4
+  },
+  "page_errors": 0,
+  "console_errors": 0,
+  "external_requests": [],
+  "screenshots": [
+    {
+      "name": "session-usage.png",
+      "sha256": "776851fcc298d4f688c65fe6f51471b5bd644e6aee28d2cc92b6d8640b914504"
+    },
+    {
+      "name": "composer-live-counter.png",
+      "sha256": "2c718a4c0a0e74d8ed1c31d898a33747ff1220412438b9d70a12f0f2c0855dc9"
+    },
+    {
+      "name": "home-usage-analytics.png",
+      "sha256": "19709514243d79a674723d5ad8ef492c8989acd15c64b4ad9ba1a3c4f1372450"
+    },
+    {
+      "name": "mobile-usage.png",
+      "sha256": "3b325cd106de40ab123b7aba37e7dbe9c16f5a740fc8f7117da5fbd85baaa5a2"
+    },
+    {
+      "name": "extra-composer-automatic.png",
+      "sha256": "ac696f30cec369ba262ade6b0d67aa78e0531e1f505b71b835e9b4cfc590adaf"
+    },
+    {
+      "name": "extra-studio-scroll.png",
+      "sha256": "8a86d7f07395a133a529fbc2b831630717858c32cb3905971253843c5116374f"
+    },
+    {
+      "name": "extra-onboarding-focus.png",
+      "sha256": "d8a33fcaad6b479d36aa918affbd55d8d05efbd09d2176008253d86e8634ab20"
+    },
+    {
+      "name": "extra-mobile-usage-scrolled.png",
+      "sha256": "0dfc5bca9efece591692a4c68ea0af59c0e46cd5f670c718b377c2afa5af511c"
+    },
+    {
+      "name": "extra-composer-cat-dog.png",
+      "sha256": "327eab3c80f6511690f0a3aa83e3987bea824b5c59f2224b365851db624bc164"
+    },
+    {
+      "name": "extra-composer-pets-off.png",
+      "sha256": "c80212320e749575f0e4adb1bd4b8db259c1ab42ddde9015d6ad997448a6d44d"
+    },
+    {
+      "name": "new-session-equal-times.png",
+      "sha256": "dd8b1854a26a0d704ac445a29c3acb3ce18648cfbebedd702fadab1e4c4803e3"
+    }
+  ],
+  "inputs_before_sha256": {
+    "source/packages/v5-web/assets/_assets/cathorizon-usage.js": "98e28dc7e167c5b1bad55abd8e13cd654c6af1c79480aa379297ebb01aada5a1",
+    "source/packages/v5-web/assets/_assets/cathorizon-usage.css": "35ef19f6ea071eacf9d143272f8d66fa0b91beb937a2ee2fcc4cce333a29ed75",
+    "source/packages/v5-web/assets/_assets/logo-_3Tz97HL.js": "58ba8ac8e0c9658954bcb028d4fc8fce7f0a31a686ba799ee368bdfa08e18def",
+    "source/packages/v5-web/assets/_assets/cathorizon-studio.js": "85c0fe43d17d3275042b740cffe3be93532077a429f3e924643a60a636551efa",
+    "source/packages/v5-web/assets/_assets/cathorizon-studio.css": "9a7d77972e63783a8f7030966b9aea67f6012526980c2e242a8c5eec0c5804fd",
+    "source/packages/v5-web/assets/_assets/cathorizon-onboarding.js": "a1d77dfec03bae0fc4108d63c14b1a48f8759ca5299962f321b9437bf6ccdae6",
+    "source/packages/v5-web/assets/_assets/cathorizon-onboarding.css": "5e9986215bd596cd21fdaadf19c9c60da785766ba013475a78eba3409c641d1b",
+    "source/packages/v5-web/assets/_assets/index-DwT3m3xH.js": "d4ce520d328038392ca54f6382903ef7aed65f75a73073b8c2f9ae5fb723876e",
+    "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js": "23fa94e37b03cf8f590d505b6cfa9cf78f37ea9241b08db0653e7c7301cd5b69",
+    "source/packages/v5-web/assets/_assets/index-DQ8o4doe.js": "689629d3a18232f7f75578fbdc841576ade2e9a0e10d24761679a72a94659e81",
+    "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js": "67a39159e434f9f8f324e4593bff2294d4108e0a01340b2896eb0f9ba18252dd",
+    "source/packages/v5-web/assets/_assets/br-CjnH2Nes.js": "6656a329205fe939515fefb2c48850e6e364d4a375ecdf7fd8296a27c0b823ce",
+    "source/packages/v5-web/assets/_assets/br-DHLElVy-.js": "6c1e57742bfb90e96ac2602bca490afd125fbf9806499764a820cd9b83c84fcc",
+    "source/packages/v5-web/assets/_assets/language-BrHO2Rsk.js": "6ee18799a29a8f8e5a3c6d1197d50ede943caaaae11135ecd66272048e41ddec",
+    "source/packages/v5-web/assets/_assets/language-B_v-O6-g.js": "69a64d3bb73402c9a8e46fa817db5f7932a2ebe6859fece4fa3b7cc5325dad0d",
+    "tools/check_060_frontend.py": "da9408d00387f60e1805c3697465e523526e0c8fbdb4a981470d15cd0ac4d376"
+  },
+  "inputs_after_sha256": {
+    "source/packages/v5-web/assets/_assets/cathorizon-usage.js": "98e28dc7e167c5b1bad55abd8e13cd654c6af1c79480aa379297ebb01aada5a1",
+    "source/packages/v5-web/assets/_assets/cathorizon-usage.css": "35ef19f6ea071eacf9d143272f8d66fa0b91beb937a2ee2fcc4cce333a29ed75",
+    "source/packages/v5-web/assets/_assets/logo-_3Tz97HL.js": "58ba8ac8e0c9658954bcb028d4fc8fce7f0a31a686ba799ee368bdfa08e18def",
+    "source/packages/v5-web/assets/_assets/cathorizon-studio.js": "85c0fe43d17d3275042b740cffe3be93532077a429f3e924643a60a636551efa",
+    "source/packages/v5-web/assets/_assets/cathorizon-studio.css": "9a7d77972e63783a8f7030966b9aea67f6012526980c2e242a8c5eec0c5804fd",
+    "source/packages/v5-web/assets/_assets/cathorizon-onboarding.js": "a1d77dfec03bae0fc4108d63c14b1a48f8759ca5299962f321b9437bf6ccdae6",
+    "source/packages/v5-web/assets/_assets/cathorizon-onboarding.css": "5e9986215bd596cd21fdaadf19c9c60da785766ba013475a78eba3409c641d1b",
+    "source/packages/v5-web/assets/_assets/index-DwT3m3xH.js": "d4ce520d328038392ca54f6382903ef7aed65f75a73073b8c2f9ae5fb723876e",
+    "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js": "23fa94e37b03cf8f590d505b6cfa9cf78f37ea9241b08db0653e7c7301cd5b69",
+    "source/packages/v5-web/assets/_assets/index-DQ8o4doe.js": "689629d3a18232f7f75578fbdc841576ade2e9a0e10d24761679a72a94659e81",
+    "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js": "67a39159e434f9f8f324e4593bff2294d4108e0a01340b2896eb0f9ba18252dd",
+    "source/packages/v5-web/assets/_assets/br-CjnH2Nes.js": "6656a329205fe939515fefb2c48850e6e364d4a375ecdf7fd8296a27c0b823ce",
+    "source/packages/v5-web/assets/_assets/br-DHLElVy-.js": "6c1e57742bfb90e96ac2602bca490afd125fbf9806499764a820cd9b83c84fcc",
+    "source/packages/v5-web/assets/_assets/language-BrHO2Rsk.js": "6ee18799a29a8f8e5a3c6d1197d50ede943caaaae11135ecd66272048e41ddec",
+    "source/packages/v5-web/assets/_assets/language-B_v-O6-g.js": "69a64d3bb73402c9a8e46fa817db5f7932a2ebe6859fece4fa3b7cc5325dad0d",
+    "tools/check_060_frontend.py": "da9408d00387f60e1805c3697465e523526e0c8fbdb4a981470d15cd0ac4d376"
+  },
+  "inputs_unchanged": true,
+  "raw_fixture_status": "passed_source_frontend_fixture",
+  "limits": [
+    "Fixtures validate frontend behavior only; the separately hashed compiled engine and installed application require their own checks.",
+    "Screenshots and raw fixture report remain in the private temporary directory."
+  ]
+}

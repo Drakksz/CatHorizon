@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "coordinator",
+  "recorded_date_utc": "2026-12-11",
+  "status": "product_accepted_for_final_packaging_and_authorized_publication",
+  "identity": {
+    "engine_sha256": "aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b",
+    "engine_bytes": 309555712,
+    "host_sha256": "8f1a2c6a9d2f124ab01241765159b50bf1ff981ec786c461df64d09c092b4977",
+    "compiled_inputs_sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8",
+    "setup_sha256": "9a0b8869a4aab73a627d09d59c812544c5c2b3aa9ad13f0575c76086eea4b227",
+    "payload_sha256": "709d945cf5e0b3a257b6dee323e05001bacddb8c878de14509dfcff57fb9c316"
+  },
+  "five_reused_helpers": [
+    {"number": 1, "session": "ses_da31068acfferfJg5SEIzBl9o3", "result": "Five provider/gateway fixes, 65 source tests/437 assertions; STT type corrections, 8 speech postprocessing tests, server graph 1209 files without errors; independent validator review; one real configured Xingchi response, 23 checks", "reports": ["stability-providers", "stability-stt", "stability-validator-review", "stability-configured-inference"]},
+    {"number": 2, "session": "ses_da3104d70ffeXxE43fY7EZykax", "result": "Nine UI fixes; stability 15, companion 22, regression 56 and URL adapters 28 checks; source, compiled and installed capture reviews with no blocker in their scopes", "reports": ["stability-ui", "stability-visual-review", "stability-installed-visual-review"]},
+    {"number": 3, "session": "ses_da3102fc0ffeUWDObwGa9VdugD", "result": "Three native/startup/reinstall fixes, 127 offline checks; two publisher findings closed and 22 offline tests", "reports": ["stability-native", "stability-publisher"]},
+    {"number": 4, "session": "ses_da31015b4ffeI5peuiVK04yc1g", "result": "Eight catalog fixes, 54 tests/427 assertions; six QA findings; docs export privacy correction with 7 docs and 18 delivery tests; real ZIP review", "reports": ["stability-catalogs", "stability-qa-review", "stability-export-fix", "stability-package-review"]},
+    {"number": 5, "session": "ses_da30ff5acffezKuEZdxYklT5Z0", "result": "Own docs, 63 static/browser conditions, cleanup inventory, installation wrapper corrections and 15 mock tests; final noncompiled documents prepared separately", "reports": ["stability-docs", "stability-install-wrapper"]}
+  ],
+  "coordinator_validation": {
+    "native_host": "10 bridge, 8 Rust unit, 20 integration and self-test passed",
+    "installer_rust": "13 passed including open-directory, locked-file rollback and preference-preservation tests",
+    "provenance": "12 synthetic contracts; completed seal and check-only with no planned writes",
+    "verifier_regressions": "7 passed, including stale catalog, overwritten bytes, final model mismatch and wrong Gemini auth/envelope",
+    "compiled_product": "31/31; native relay envelopes/authentication/SSE through fixtures and fresh GitHub/Marketplace metadata",
+    "compiled_sessions": "15/15; local SSE, 4950 tokens and normal analytics cache",
+    "compiled_gateway": "56 baseline plus 54 protocol checks passed with local fixtures",
+    "setup_webview2": "13/13 on the exact final setup",
+    "install_and_reinstall": "100%, 39 files each; 18 config files, 2 DB/WAL files and 1 original origin preserved after each phase",
+    "installed_webview2": "15/15 including own Docs, local search, 60x55 painted cat/dog duo, menu/access and preference/session preservation"
+  },
+  "known_limits_retained": [
+    {"scope": "Remote OVH GPT-OSS", "finding": "One real request returned HTTP 429 with Retry-After 1776533 seconds; no response or success claimed, no route change/rotation/replay", "report": "analysis/release-0.6.0-stability-compiled.json"},
+    {"scope": "Reference preservation", "finding": "17/19 identical; external reference executable and launcher differ from the original manifest. Exit 1 remains; neither is restored, overwritten or republished", "report": "analysis/release-0.6.0-stability-reference-preservation.json"},
+    {"scope": "Minor presentation", "finding": "Joined words in Docs search excerpts and a truncated usage-card suffix remain readable; no blocker in reviewed captures", "report": "analysis/release-0.6.0-stability-visual-review.json"},
+    {"scope": "Conservative provenance P3", "finding": "Own Docs HTML/CSS/JS retain NOASSERTION without an independent-origin entry. Attribution follow-up requires a new provenance/build; recovered material is not relicensed", "report": "analysis/release-0.6.0-stability-package-review.json"},
+    {"scope": "Installed test cleanup", "finding": "Owned Job was force closed after WM_CLOSE, root exit 1; two post-cleanup CDP TargetClosedError warnings retained, no page/console/HTTP error during checks", "report": "analysis/release-0.6.0-stability-installed.json"}
+  ],
+  "publication": {"authorized": true, "performed_by_this_report": false, "required": "Final delivery-only seal, regenerated Source ZIP, snapshot review, commit/push/tag/upload and exact remote hash/state verification"},
+  "limits": ["Acceptance applies to the exact tested host/engine/setup/payload and recorded scopes; final Source ZIP and publication require their own integrity proof.", "One configured model response does not certify all providers, quotas or the physical model behind a proxy.", "No new WARP GUI absent/reopening or MSI/UAC proof, Whisper transcription, antivirus, unlimited quota or complete runtime parity is claimed.", "Counts from distinct suites are kept separate; reruns and historical checks are not added as new tests.", "Private profiles, keys, responses and installed captures remain outside publication."]
+}

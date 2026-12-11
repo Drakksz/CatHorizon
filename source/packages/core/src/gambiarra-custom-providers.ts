@@ -6,6 +6,7 @@ import { applyEdits, modify, parse, type ParseError } from "jsonc-parser"
 import { Global } from "@opencode/util/global"
 import { isInheritedOpenCodeConfig } from "@opencode/util/cathorizon-config"
 import { ConfigNormalize } from "./config/normalize.js"
+import { CathorizonProviderProxy } from "./cathorizon-provider-proxy.js"
 
 const CONFIG_NAMES = ["opencode.json", "opencode.jsonc"] as const
 const PROVIDER_ID_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/i
@@ -75,6 +76,7 @@ export type CustomProviderRecord = {
   models: CustomProviderModelInput[]
   imported?: boolean
   overridden?: boolean
+  proxy?: boolean
 }
 
 export function configFilePath(): string {
@@ -91,7 +93,8 @@ function readRawConfig(filepath: string): { text: string; data: Record<string, u
   try {
     if (fs.existsSync(filepath)) text = fs.readFileSync(filepath, "utf8")
   } catch {
-    /* create fresh config if unreadable */
+    // Existing unreadable configuration must never be replaced by an empty document.
+    throw new Error("Provider configuration could not be read; the file was preserved.")
   }
   const errors: ParseError[] = []
   const parsed = parse(text, errors, { allowTrailingComma: true }) as unknown
@@ -222,14 +225,76 @@ export function list(): { configPath: string; providers: CustomProviderRecord[] 
 
   for (const [id, raw] of Object.entries(providers)) {
     const parsed = parseProviderEntry(id, raw)
+    const binding = parsed && CathorizonProviderProxy.bindingFor(id, parsed.baseURL)
+    const headers = { ...parsed?.headers }
+    for (const name of Object.keys(headers)) {
+      if (name.toLowerCase() === CathorizonProviderProxy.AUTH_HEADER) delete headers[name]
+    }
     if (parsed) out.set(id, {
-      ...parsed,
+      ...parsed, ...(binding ? { baseURL: binding.baseURL, proxy: true } : {}),
+      headers: Object.keys(headers).length ? headers : undefined,
       ...(pools[id.toLowerCase()]?.length ? { apiKeys: pools[id.toLowerCase()] } : {}),
       imported: Object.hasOwn(inherited, id), overridden: Object.hasOwn(localProviders, id),
     })
   }
 
   return { configPath: filepath, providers: Array.from(out.values()) }
+}
+
+/** Parse a user-supplied document in memory. No file path is accepted and no credentials are returned by the preview API. */
+export function importCandidates(document: unknown): CustomProviderRecord[] {
+  let data = document
+  if (typeof document === "string") {
+    if (Buffer.byteLength(document) > 1024 * 1024) throw new Error("A configuração excede 1 MiB.")
+    const errors: ParseError[] = []
+    data = parse(document, errors, { allowTrailingComma: true })
+    if (errors.length) throw new Error("JSON/JSONC inválido.")
+  }
+  const providers = providerEntries(object(data))
+  const candidates: CustomProviderRecord[] = []
+  for (const [id, value] of Object.entries(providers)) {
+    if (!PROVIDER_ID_RE.test(id)) throw new Error("ID do provedor inválido.")
+    const record = parseProviderEntry(id, value)
+    if (record) candidates.push(record)
+  }
+  if (!candidates.length) throw new Error("Nenhum provedor foi encontrado na configuração.")
+  return candidates
+}
+
+/** Import one explicitly selected provider, preserving all native options. Relative file references stay in their original source. */
+export function importProvider(document: unknown, selectedID: string, proxy = false) {
+  if (selectedID !== selectedID.toLowerCase()) throw new Error("Use um ID de provedor em letras minúsculas.")
+  const candidate = importCandidates(document).find((entry) => entry.id === selectedID)
+  if (!candidate) throw new Error("Selecione um provedor presente na configuração.")
+  const errors: ParseError[] = []
+  const data = typeof document === "string" ? parse(document, errors, { allowTrailingComma: true }) : document
+  const entry = object(providerEntries(object(data))[selectedID])
+  if (/\{file:/i.test(JSON.stringify(entry))) {
+    throw new Error("Referências de arquivo exigem a importação somente leitura do arquivo original, preservando seu diretório.")
+  }
+  // Validate the complete input before writing the selected entry. Unknown native options stay verbatim in this owned overlay.
+  const url = URL.parse(candidate.baseURL)
+  if (!url || !["http:", "https:"].includes(url.protocol) || url.username || url.password || url.hash || url.search) {
+    throw new Error("Configure uma URL base HTTP(S) sem credenciais na URL.")
+  }
+  if (proxy) CathorizonProviderProxy.validateRoute({ id: selectedID.toLowerCase(), baseURL: candidate.baseURL,
+    protocols: CathorizonProviderProxy.protocolsForPackages([candidate.package, ...candidate.models.flatMap((model) => model.package ? [model.package] : [])]) })
+  const filepath = configFilePath()
+  const original = readRawConfig(filepath)
+  const localErrors: ParseError[] = []
+  parse(original.text, localErrors, { allowTrailingComma: true })
+  if (localErrors.length) throw new Error("O JSONC local é inválido; o arquivo foi preservado.")
+  const updated = applyEdits(original.text, modify(original.text, ["providers", selectedID], entry,
+    { formattingOptions: { tabSize: 2, insertSpaces: true } }))
+  writeRawConfig(filepath, updated)
+  try {
+    const saved = upsert({ ...candidate, proxy })
+    if (!proxy) CathorizonProviderProxy.removeBinding(selectedID)
+    return saved
+  } catch (error) {
+    writeRawConfig(filepath, original.text)
+    throw error
+  }
 }
 
 export function upsert(input: CustomProviderRecord): { configPath: string; provider: CustomProviderRecord } {
@@ -243,7 +308,7 @@ export function upsert(input: CustomProviderRecord): { configPath: string; provi
     throw new Error("Provider ID must use letters, numbers, dashes, dots, or underscores.")
   }
   const name = input.name.trim() || id
-  const baseURL = input.baseURL.trim().replace(/\/+$/, "")
+  let baseURL = input.baseURL.trim().replace(/\/+$/, "")
   const reference = /\{(?:env|file):[^{}\r\n]+\}/.test(baseURL) && !/[\r\n]/.test(baseURL)
   if (!baseURL || !reference && !URL.canParse(baseURL)) {
     throw new Error("A valid http(s) Base URL is required.")
@@ -255,7 +320,11 @@ export function upsert(input: CustomProviderRecord): { configPath: string; provi
   const { filepath, local, localProviders, inherited, providers } = configurations()
   const previous = object(providers[id])
   const localEntry = object(localProviders[id])
+  const previousRecord = parseProviderEntry(id, previous)
+  const previousBinding = previousRecord && CathorizonProviderProxy.bindingFor(id, previousRecord.baseURL)
+  if (previousBinding && baseURL === previousRecord?.baseURL) baseURL = previousBinding.baseURL
   const pkg = input.package.trim() || String(previous.package ?? "@opencode/ai/providers/openai-compatible")
+  const proxyPackages = new Set([pkg])
   const modelsRecord: Record<string, Record<string, unknown>> = Object.create(null)
   const cleanedModels: CustomProviderModelInput[] = []
   for (const rawModel of input.models ?? []) {
@@ -280,6 +349,8 @@ export function upsert(input: CustomProviderRecord): { configPath: string; provi
       else delete entry.package
     } else if (rawModel.package?.trim()) entry.package = rawModel.package.trim()
     else if (previousModel.package) entry.package = previousModel.package
+    // Routing uses the effective package even when the overlay leaves its value in the inherited source.
+    if (typeof entry.package === "string") proxyPackages.add(entry.package)
     if (Object.hasOwn(inherited, id)) {
       const localModel = object(object(localEntry.models)[modelId])
       if (rawModel.package !== null && entry.package === previousModel.package && !Object.hasOwn(localModel, "package"))
@@ -318,7 +389,6 @@ export function upsert(input: CustomProviderRecord): { configPath: string; provi
     apiKey: input.apiKey ?? "",
   }
   // Unchanged inherited references must keep resolving beside their original file.
-  const previousRecord = parseProviderEntry(id, previous)
   if (Object.hasOwn(inherited, id)) {
     if (previousRecord?.apiKey === input.apiKey && !("apiKey" in object(localEntry.settings))) delete settings.apiKey
     if (previousRecord?.baseURL.replace(/\/+$/, "") === baseURL && !("baseURL" in object(localEntry.settings))) delete settings.baseURL
@@ -339,6 +409,23 @@ export function upsert(input: CustomProviderRecord): { configPath: string; provi
     configEntry.headers = input.headers
   }
 
+  const proxyEnabled = input.proxy ?? Boolean(previousBinding)
+  if (proxyEnabled && cleanedModels.some((model) => {
+    const endpoint = object(object(object(previous.models)[model.id]).settings).baseURL
+    return endpoint !== undefined
+  })) throw new Error("Modelos com URL base própria devem manter a conexão direta; nenhuma rota foi alterada.")
+  const binding = proxyEnabled ? CathorizonProviderProxy.prepareBinding({ id, baseURL,
+    protocols: CathorizonProviderProxy.protocolsForPackages([...proxyPackages]) }) : undefined
+  const headers = { ...object(configEntry.headers) }
+  for (const name of Object.keys(headers)) {
+    if (name.toLowerCase() === CathorizonProviderProxy.AUTH_HEADER) delete headers[name]
+  }
+  if (binding) {
+    settings.baseURL = binding.baseURL
+    Object.assign(headers, binding.headers)
+  }
+  if (binding || previousBinding) configEntry.headers = headers
+
   const { text } = local
   const parseErrors: ParseError[] = []
   parse(text, parseErrors, { allowTrailingComma: true })
@@ -347,7 +434,18 @@ export function upsert(input: CustomProviderRecord): { configPath: string; provi
     formattingOptions: { tabSize: 2, insertSpaces: true },
   })
   const updated = applyEdits(text, edits)
-  writeRawConfig(filepath, updated)
+  // Register first so a completed config write never points at a missing route. Restore only our own preimage on failure.
+  if (binding) CathorizonProviderProxy.writeConfiguration(binding.next)
+  try {
+    writeRawConfig(filepath, updated)
+  } catch (error) {
+    if (binding) {
+      if (binding.previous.token) CathorizonProviderProxy.writeConfiguration(binding.previous)
+      else fs.unlinkSync(CathorizonProviderProxy.configPath())
+    }
+    throw error
+  }
+  if (!binding && previousBinding) CathorizonProviderProxy.removeBinding(id)
   const pool = readKeyPool()
   if (keys !== undefined) {
     if (keys.length) pool[id] = keys
@@ -372,6 +470,7 @@ export function upsert(input: CustomProviderRecord): { configPath: string; provi
       models: cleanedModels,
       imported: Object.hasOwn(inherited, id),
       overridden: true,
+      ...(binding ? { proxy: true } : input.proxy === false ? { proxy: false } : {}),
     },
   }
 }
@@ -396,6 +495,7 @@ export function remove(id: string): { configPath: string; removed: boolean } {
   }
 
   if (removed) writeRawConfig(filepath, nextText)
+  if (removed) CathorizonProviderProxy.removeBinding(safe.toLowerCase())
   const pool = readKeyPool()
   if (Object.hasOwn(pool, safe.toLowerCase())) {
     delete pool[safe.toLowerCase()]
@@ -412,34 +512,60 @@ function tokenLimit(value: unknown): number | undefined {
 export async function probeModels(
   baseURL: string,
   apiKey?: string,
+  options: { package?: string; headers?: Record<string, string> } = {},
 ): Promise<CustomProviderModelInput[]> {
   const cleaned = baseURL.trim().replace(/\/+$/, "")
   if (!cleaned || !URL.canParse(cleaned)) throw new Error("Invalid Base URL")
   const url = new URL(cleaned)
-  if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error("Base URL must use http or https")
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.search || url.hash) {
+    throw new Error("Base URL must use http or https without credentials, query or fragment")
+  }
+  const protocols = CathorizonProviderProxy.protocolsForPackages([options.package ?? "@opencode/ai/providers/openai-compatible"])
+  CathorizonProviderProxy.validateRoute({ id: "cathorizon-discovery", baseURL: cleaned, protocols })
+  const gemini = protocols.includes("gemini")
 
-  const headers: Record<string, string> = { accept: "application/json" }
-  if (apiKey && apiKey.trim()) headers.authorization = `Bearer ${apiKey.trim()}`
+  const headers = new Headers(options.headers)
+  headers.set("accept", "application/json")
+  for (const name of ["cookie", "host", "proxy-authorization", CathorizonProviderProxy.AUTH_HEADER]) headers.delete(name)
+  if (apiKey?.trim()) headers.set(gemini ? "x-goog-api-key" : "authorization", gemini ? apiKey.trim() : `Bearer ${apiKey.trim()}`)
+  for (const value of headers.values()) {
+    if (/\{(?:env|file):/.test(value)) throw new Error("Resolve credential references in the canonical provider configuration before discovery")
+  }
 
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 12_000)
   try {
-    const res = await fetch(`${cleaned}/models`, { headers, signal: controller.signal })
+    const res = await fetch(`${cleaned}/models`, { headers, signal: controller.signal, redirect: "manual" })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const json = (await res.json()) as { data?: Array<Record<string, unknown>> } | Array<Record<string, unknown>>
-    const items = Array.isArray(json) ? json : Array.isArray(json?.data) ? json.data : []
+    const reader = res.body?.getReader()
+    const chunks: Uint8Array[] = []
+    let bytes = 0
+    if (reader) while (true) {
+      const chunk = await reader.read()
+      if (chunk.done) break
+      bytes += chunk.value.byteLength
+      if (bytes > 2 * 1024 * 1024) { await reader.cancel(); throw new Error("Model catalog exceeds 2 MiB") }
+      chunks.push(chunk.value)
+    }
+    const json = JSON.parse(Buffer.concat(chunks).toString("utf8")) as unknown
+    const catalog = object(json)
+    const items: unknown[] = Array.isArray(json) ? json : Array.isArray(catalog[gemini ? "models" : "data"])
+      ? catalog[gemini ? "models" : "data"] as unknown[] : []
     return items
       .flatMap((item) => {
-        if (!item || typeof item !== "object") return []
-        const id = typeof item.id === "string" ? item.id.trim() : ""
+        if (!item || typeof item !== "object" || Array.isArray(item)) return []
+        const row = object(item)
+        const rawID = gemini ? row.name : row.id
+        const id = typeof rawID === "string" ? gemini ? rawID.trim().replace(/^models\//, "") : rawID.trim() : ""
         if (!id) return []
-        const name = typeof item.name === "string" && item.name.trim() ? item.name.trim() : undefined
-        const top = object(item.top_provider)
-        const context = tokenLimit(item.context_length) ?? tokenLimit(top.context_length) ?? tokenLimit(item.max_model_len)
-        const output = tokenLimit(top.max_completion_tokens)
-        const inputs = object(item.architecture).input_modalities
+        const rawName = gemini ? row.displayName : row.name
+        const name = typeof rawName === "string" && rawName.trim() ? rawName.trim() : undefined
+        const top = object(row.top_provider)
+        const context = tokenLimit(row.context_length) ?? tokenLimit(top.context_length) ?? tokenLimit(row.max_model_len) ?? tokenLimit(row.inputTokenLimit)
+        const output = tokenLimit(top.max_completion_tokens) ?? tokenLimit(row.outputTokenLimit)
+        const inputs = object(row.architecture).input_modalities
         const vision = Array.isArray(inputs) ? inputs.includes("image") : undefined
-        const tools = Array.isArray(item.supported_parameters) ? item.supported_parameters.includes("tools") : undefined
+        const tools = Array.isArray(row.supported_parameters) ? row.supported_parameters.includes("tools") : undefined
         return [{ id, name, context, output, tools, vision }]
       })
       .sort((a, b) => a.id.localeCompare(b.id))

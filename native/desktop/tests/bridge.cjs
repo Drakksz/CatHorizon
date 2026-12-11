@@ -13,7 +13,8 @@ function context(origin = "http://127.0.0.1:43210", childFrame = false) {
     addEventListener: (event, callback) => listeners.set(event, callback),
   };
   window.top = childFrame ? {} : window;
-  const runtime = vm.createContext({ window, location: { origin }, console, setTimeout: () => 1, clearTimeout: () => {} });
+  const runtime = vm.createContext({ window, location: { origin, href: origin + "/project/session/fixture" },
+    document: { baseURI: "https://foreign-base.example.test/" }, URL, console, setTimeout: () => 1, clearTimeout: () => {} });
   const configuration = { origin: "http://127.0.0.1:43210", token: "private-window-capability", version: "5.0.0+test" };
   const source = fs.readFileSync(path.join(__dirname, "../src/bridge.js"), "utf8").replaceAll("__BUILD_CONFIG__", JSON.stringify(configuration));
   vm.runInContext(source, runtime);
@@ -120,4 +121,31 @@ test("openWebsite opens Drakksz/CatHorizon GitHub repository", async () => {
   assert.deepEqual(request.params, { url: "https://github.com/Drakksz/CatHorizon" });
   window.__catHorizonIpcResolve({ id: request.id, ok: true, result: { ok: true }, error: null });
   assert.deepEqual(await promise, { ok: true });
+});
+
+test("native documentation links resolve against the pinned engine origin", async () => {
+  const { window, messages } = context();
+  for (const [input, expected] of [
+    ["/docs/", "http://127.0.0.1:43210/docs/"],
+    ["/docs/#problemas", "http://127.0.0.1:43210/docs/#problemas"],
+    ["docs/?q=rede#warp", "http://127.0.0.1:43210/docs/?q=rede#warp"],
+    ["https://github.com/Drakksz/CatHorizon/issues", "https://github.com/Drakksz/CatHorizon/issues"],
+    ["mailto:maintainer@example.test", "mailto:maintainer@example.test"],
+  ]) {
+    const pending = window.__CATHORIZON_NATIVE__.openExternal(input);
+    const request = messages.shift();
+    assert.equal(request.method, "openExternal");
+    assert.equal(request.params.url, expected);
+    window.__catHorizonIpcResolve({ id: request.id, ok: true, result: { ok: true } });
+    assert.equal((await pending).ok, true);
+  }
+});
+
+test("normalizing a relative external URL does not allow executable schemes or credentials", { timeout: 5000 }, async () => {
+  const { window, messages } = context();
+  for (const input of ["javascript:alert(1)", "file:///C:/private.txt", "data:text/html,fixture", "https://user:secret@example.test/", "/docs/\nprivate", "https://bad host.test", "", " ", "/docs/" + "x".repeat(8192), "/docs/" + "ç".repeat(1500), null, undefined, 42, {}]) {
+    const pending = window.__CATHORIZON_NATIVE__.openExternal(input);
+    assert.equal(messages.length, 0);
+    await assert.rejects(pending);
+  }
 });

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "coordinator",
+  "recorded_date_utc": "2026-12-11",
+  "scope": "Own documentation export and Studio route type correction; no new compiled artifact approved",
+  "findings": [
+    {"file": "tools/make_source_archive.py", "status": "fixed_in_source", "problem": "Root docs/ maintenance guides were absent from the source ZIP and publication snapshot.", "fix": "Include the optional docs tree with the same regular-file and generated-directory guards."},
+    {"file": "source/packages/server/src/handlers/cathorizon-studio.ts", "status": "fixed_in_source", "problem": "OPTIONS route paths widened to string and failed the router PathInput contract.", "fix": "Preserve literal route types using as const."}
+  ],
+  "checks": [
+    {"command": "python -B tools/test_060_docs_export.py", "passed": 1, "failed": 0},
+    {"command": "node <private-focused-checker> server src/handlers/cathorizon-studio.ts", "target_files": 1, "reached_source_files": 120, "diagnostics": 0, "global_typecheck": false},
+    {"command": "python -B tools/test_delivery.py --report-json analysis/release-0.6.0-stability-delivery-tests-fixed.json", "passed": 18, "failed": 0}
+  ],
+  "subjects": {
+    "source/packages/server/src/handlers/cathorizon-studio.ts": "f48e952c56d8f46da134de0f642b882f2271b2fab8e3bcefc22912777e102b6a",
+    "tools/make_source_archive.py": "df0d61ccfffe29cc20ac5c5cb80e1258bc7e402b5026a96f19761cd0c9ea3c2f",
+    "tools/test_060_docs_export.py": "8da851a9d8b4ebefde9c3c3c1da5423376cd9ec03d8055f3a2c2fd790a987787"
+  },
+  "failed_attempts_preserved": ["The first focused checker lacked Bun type roots and Markdown declarations; those checker options were corrected.", "The preexisting delivery fixtures lacked the now-required integration manifest, so 10 of 18 cases stopped before the intended checks. The disposable fixtures were updated; production export validation remains strict.", "A read-only export enumeration correctly refused release notes edited after their earlier seal. The final provenance synchronization remains pending until all owners freeze."]
+}

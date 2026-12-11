@@ -1,17 +1,46 @@
-# Usar CatHorizon 0.5.0
+# Usar CatHorizon — 0.6.0
+
+A `0.6.0` está validada localmente e preparada para publicação autorizada,
+ainda pendente. A estável/latest remota é `0.5.0`. O motor final da revisão
+`20261211-072633-2a65ba`, selo `060-stable-candidate-4`, passou em produto 31/31,
+sessões 15/15 e gateway 56+54. Instalação e reinstalação concluíram em 100%,
+com 39 arquivos por execução e preservação de 18 configurações, dois arquivos
+DB/WAL e uma origem JSONC após cada etapa. Setup UI 13/13 e WebView2 instalada
+15/15 têm provas próprias; a dupla gato/cachorro apareceu em dois canvases de 60×55.
+A documentação própria é acessível por `/docs/`, com pesquisa local. O conteúdo canônico está em
+`source/packages/v5-web/assets/docs/`; [prévia estática](docs/README.md).
+Os ensaios locais e as leituras de catálogos não demonstram inferência remota.
+OVH GPT-OSS devolveu 429, com `Retry-After` de 1776533 s, sem fallback, rotação
+ou nova tentativa OVH. A prova real separada `xingchi/gpt-6.1-sol` passou 23/23,
+um prompt e um HTTP 200 Responses SSE em 4,01 s, sem retry, fallback ou
+ferramentas. A identidade configurada e o texto foram conferidos, sem atestar
+o modelo físico atrás do proxy ou a disponibilidade de outros provedores. A UI testada
+foi encerrada pelo próprio Job após `WM_CLOSE`, com dois avisos `TargetClosedError`
+após o fechamento, sem alegação de saída natural. Estado e limites em
+`analysis/version-0.6.0-validation.md`. O motor `75d0e177…` citado no baseline
+anterior não é a identidade final; consulte `ENTREGA.md`.
+
+Os resultados e caminhos de artefatos nas seções de baseline abaixo são históricos.
+A limpeza autorizada removeu builds e releases locais antigos; documentos
+disponíveis estão em `analysis/build-output-history/`. Caminhos antigos não
+indicam binários ainda presentes. Provas em `analysis/` e no snapshot `github/`
+continuam identificadas pela versão original.
+
+## Baseline estável 0.5.0
 
 A `0.5.0` foi aprovada como produto para entrega estável/latest. Instalação e
 reinstalação reais concluíram em 100%, com 39 arquivos por execução, 21 arquivos
 protegidos e DB/WAL preservados antes da abertura. A WebView2 instalada passou
-11/11, preservando configurações e sessões. Use o setup final identificado em
+11/11, preservando configurações e sessões. Naquela entrega foi usado o setup identificado em
 `ENTREGA.md`; o setup `cd57…` da tentativa anterior não é a entrega final.
 
 O motor final é `20261210-131131-9ef338`, SHA-256
 `aeea40249db788a1e9d2cfda689d0e12874a53eaa61bc2233d7e20b044f02fee`, com
 selo `050-stable-candidate-5`. Seus testes finais estão em
-`analysis/version-0.5.0-validation.md`. Publicação ainda será finalizada pelo
-main; consulte o registro externo `dist/release-0.5.0/publication-verification.json`.
-Destino previsto: tag GitHub `v0.5.0` e `%USERPROFILE%\Desktop\CatHorizon-0.5.0`.
+`analysis/version-0.5.0-validation.md`. Publicação confirmada stable/latest no
+commit `0072ef9d7798d17e3a2aa468039b3462b1d41f65`, 23 assets conferidos em
+`analysis/build-output-history/dist/release-0.5.0/publication-verification.json`. Destino histórico daquela entrega:
+tag GitHub `v0.5.0` e `%USERPROFILE%\Desktop\CatHorizon-0.5.0`.
 
 ## Uso de tokens
 
@@ -35,7 +64,7 @@ com criação/atualização iguais não consultam um intervalo inválido de esta
 tokens, custo, modelo e analytics continuam disponíveis. A UI fonte passou 56/56
 (`27+25+4`) em `analysis/release-0.5.0-usage-empty-range.json`.
 
-No motor final, o runtime de sessão passou 15/15: duas sessões com totais próprios
+No motor final `0.5.0`, o runtime de sessão passou 15/15: duas sessões com totais próprios
 e 4.950 tokens em analytics/API/UI, após 2,020 s na amostra, sem force e com TTL
 de cache de 15 s. Dados do perfil podem levar até a renovação do cache para
 aparecer. Esse ensaio usa SSE local; a inferência remota tem prova separada.
@@ -49,7 +78,7 @@ sem trocar as escolhas salvas. Capturas do perfil instalado permanecem privadas.
 ## Infinite e rotação automática de IP
 
 Infinite mantém somente os nove provedores originais com custo elegível. No motor
-final instalado, `ovhcloud/gpt-oss-20b` respondeu por HTTPS/TLS via WarpProxy,
+final instalado da `0.5.0`, `ovhcloud/gpt-oss-20b` respondeu por HTTPS/TLS via WarpProxy,
 sem fallback ou ferramenta: 6/6 checks, 43 bytes em 2,625 s. É uma amostra,
 sem garantia de tempo ou disponibilidade. As duas recusas DeepSeek 429 anteriores
 continuam falhas registradas; o sucesso usa o modelo GPT-OSS escolhido explicitamente.
@@ -71,8 +100,8 @@ conteúdo de sessões ou capturas privadas. Whisper e antivírus não foram test
 não se declara paridade integral ou eficácia universal de JB/Infinite.
 
 O baseline [v0.4.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.4.0)
-permanece histórico. `v0.2.0` era latest na conferência anterior à promoção
-planejada da `0.5.0`; o estado remoto atual depende do relatório de publicação.
+permanece histórico. `v0.2.0` era latest na conferência anterior à publicação
+confirmada da `0.5.0`. Nenhum desses resultados aprova a `0.6.0`.
 
 ## Recursos e provas do baseline 0.4.0
 
@@ -144,7 +173,7 @@ execução, e abertura básica em 8/8. Os bugs posteriormente relatados pelo
 usuário não foram exercitados por aquele smoke. A instalação foi atualizada
 para `0.4.0`; a release `0.3.0` não foi criada e seu reempacotamento foi
 interrompido. Registro histórico da `0.4.0`:
-`analysis/version-0.4.0-validation.md`. A versão atual é `0.5.0`.
+`analysis/version-0.4.0-validation.md`. A estável remota é `0.5.0`; a `0.6.0` está validada localmente, com publicação pendente.
 
 ## Uso herdado e evidências 0.3.0
 
@@ -180,7 +209,7 @@ O inventário estático preserva os 8.787 IDs de modelo da referência entre
 8.790 do CatHorizon e os três JBs embutidos. Isso não comprova disponibilidade
 ou inferência remota em cada modelo; o catálogo remoto do Marketplace é dinâmico.
 
-O pacote usa `dist/release-0.3.0`, com hashes em `release.json` e `SHA256SUMS`.
+O pacote histórico usava `dist/release-0.3.0`, com hashes em `release.json` e `SHA256SUMS`.
 O Source ZIP `119621e6…` identifica somente a tentativa anterior preservada;
 não o use como hash da embalagem atual.
 O smoke inicial do setup falhou em `document_title_cathorizon`, uma asserção
@@ -195,7 +224,7 @@ bridge Rust, motor em Job Object próprio, ausência de botões promocionais e
 preferência/bytes Auto JB preservados, sem requisição de modelo, conforme
 `analysis/release-0.3.0-installed-smoke/result.json`. A reabertura pelo launcher
 padrão fica com a coordenação. O destino Desktop da entrega é
-`%USERPROFILE%\Desktop\CatHorizon030`; `CatHorizon020` permanece preservado.
+`%USERPROFILE%\Desktop\CatHorizon030`; `CatHorizon020` era uma cópia histórica, sem garantia de presença atual.
 Evidências e limites: `analysis/version-0.3.0-validation.md`.
 
 O push dos fontes `c9802ec5104f61d366aa802e799d4b96ee208362` foi informado
@@ -229,8 +258,11 @@ permanece em `analysis/version-0.1.2-validation.md` e
 
 ## Instalar
 
-Para avaliar o baseline publicado, use `CatHorizon-Setup.exe` da release
-`v0.4.0` ou de `dist/release-0.4.0`. Não há setup `0.5.0` validado nesta rodada.
+Para obter a versão estável publicada, use `CatHorizon-Setup.exe` de
+`https://github.com/Drakksz/CatHorizon/releases/latest`. O setup local `0.6.0`
+foi usado na instalação/reinstalação comprovada; sua identidade está em
+`ENTREGA.md`. Ele ainda não foi publicado. A pasta `dist/release-0.5.0/` foi
+removida na limpeza; não é uma origem local para instalação.
 O destino padrão é
 `%LOCALAPPDATA%\Programs\CatHorizon`; o botão **Alterar** permite outro destino.
 
@@ -324,8 +356,22 @@ e execução real.
 ## Marketplace e criação pela IA
 
 Abra **Marketplace > Jailbreaks** para buscar, filtrar por modelo, ler o prompt
-completo e instalar na biblioteca local. Esse catálogo usa as páginas públicas
-do serviço e não exige chave. A aba de APIs conserva sua autenticação própria.
+completo e instalar na biblioteca local. A origem pública é
+`https://gambiarraapi.cloud/jailbreaks`, sem chave do Marketplace. A aba de APIs
+também oferece consulta pública sem essa chave; o provedor listado pode exigir
+conta, credencial e quotas próprias. Uma listagem não comprova inferência nem
+concede Infinite.
+
+Em **Auto JB > Perfis JB**, a origem GitHub é `togg53192-cmd/jailbreaks`.
+A biblioteca começa com metadados fixados por commit. Ao abrir ou buscar,
+revalida commit/árvore depois do TTL de 15 minutos; não há timer do GitHub em
+segundo plano. O Marketplace consulta metadados da listagem ativa de APIs ou JBs
+a cada 60 segundos, somente enquanto aberto e visível. Origem e cache aparecem
+na interface. Atualizar a lista não baixa corpos de perfis, não altera OFF,
+não ativa uma seleção e não sobrescreve conteúdo local editado. Download de
+corpos GitHub exige `download:true` e `acceptUnconfirmedLicense:true` explícitos;
+uma licença `NOASSERTION` continua não confirmada. A cópia instalada não acompanha
+automaticamente o corpo mais recente do remoto. Confira a origem antes de instalar.
 
 A IA recebe a ferramenta `autojb` no chat. Você pode pedir:
 
@@ -451,6 +497,20 @@ O comparativo histórico da `0.1.2` está em `analysis/provider-latency-comparis
 com uma amostra por cliente/modelo. Não mede a abertura
 da `0.1.3` nem garante velocidade igual ou superior em todas as solicitações.
 
+## Proxy próprio de provedores
+
+Em **Configurações > Provedores**, use **Adicionar provedor ou proxy**, informe
+URL real de destino, protocolo e credencial quando exigida. Use **Testar conexão
+e detectar modelos** ou informe os IDs. Marque **Usar proxy próprio do CatHorizon**
+para encaminhar esse provedor pelo relay local, cuja porta padrão é `4198`.
+O controle **Ativar proxy** respeita OFF; conferir modelos não executa inferência.
+
+O relay suporta os protocolos configurados Responses, Chat Completions e Gemini;
+não implementa equivalência prometida às transformações de proxies privados.
+Uma conexão importada que aponta a `8787` ainda depende desse proxy. A migração
+exige escolher e validar explicitamente o upstream e suas credenciais, preservando
+o JSONC original. `4198` não substitui automaticamente `8787` nem o gateway `4199`.
+
 ## Servidor de APIs CatHorizon
 
 O servidor separado é controlado em **Configurações > Provedores**, na
@@ -571,12 +631,12 @@ registram as origens e os hashes.
 bytes do payload embutidos no setup. Hashes verificam consistência dos
 arquivos; esta entrega não possui assinatura Authenticode própria.
 A captura histórica `v0.2.0` conserva o nome `CatHorizon-0.2.0.png`.
-A captura histórica real aprovada `0.3.0` está em `analysis/CatHorizon-0.3.0.png` e
-`dist/release-0.3.0/CatHorizon-0.3.0.png`, SHA-256
+A captura histórica real aprovada `0.3.0` está em `analysis/CatHorizon-0.3.0.png`;
+a cópia de `dist/release-0.3.0/CatHorizon-0.3.0.png` foi removida na limpeza. SHA-256
 `450212389a4bd381ab712680ba221a5d63be98e4bac069b39cd08afd34b035fc`.
 Ela provém do frontend compilado em QA, sem demonstrar instalação `0.3.0`.
 O destino `%USERPROFILE%\Desktop\CatHorizon030` pertence à rodada histórica
-`0.3.0`; a cópia `CatHorizon020` permanece preservada. As capturas publicadas da
+`0.3.0`; a cópia `CatHorizon020` era histórica. As capturas publicadas da
 `0.4.0` estão identificadas em seu `publication-verification.json`. As capturas
 da WebView2 instalada `0.5.0` permanecem privadas, sem exportação. `v0.2.0` era
 latest na conferência histórica anterior à promoção planejada da `0.5.0`.

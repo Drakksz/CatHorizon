@@ -56,7 +56,7 @@ describe("web UI", () => {
             )
           }),
       )
-      yield* Effect.forEach(["/api", "/api/info", "/api/event", "/api/missing", "/openapi.json"], (pathname) =>
+      yield* Effect.forEach(["/api", "/api/info", "/api/event", "/api/missing", "/_cathorizon/provider-proxy", "/openapi.json"], (pathname) =>
         Effect.gen(function* () {
           const response = yield* Effect.promise(() => fetch(new URL(pathname, origin)))
           expect(response.status).toBe(401)
@@ -129,6 +129,48 @@ describe("web UI", () => {
           const page = yield* get("/", "br")
           expect(page.headers.get("content-encoding")).toBeNull()
           expect(new TextDecoder().decode(page.body)).toBe(html)
+        }),
+      ).pipe(Effect.provide(NodeFileSystem.layer)),
+    )
+  })
+
+  test("serves own offline documentation without a SPA fallback or stale immutable cache", async () => {
+    const html = "<!doctype html><title>CatHorizon Documentation</title>"
+    const script = "document.title = 'CatHorizon Documentation'"
+    await Effect.runPromise(
+      Effect.scoped(
+        Effect.gen(function* () {
+          const transform = yield* WebUi.handler({
+            assets: { "index.html": "application", "docs/index.html": html, "docs/docs.js": script },
+            brotli: { "docs/index.html": brotliCompressSync(html), "docs/docs.js": brotliCompressSync(script) },
+          })
+          const http = yield* NodeHttpServer.make(createServer, { host: "127.0.0.1", port: 0 })
+          yield* http.serve(transform(Effect.succeed(HttpServerResponse.empty({ status: 401 }))))
+          const origin = HttpServer.formatAddress(http.address)
+          yield* Effect.forEach(["/docs", "/docs/", "/docs/index.html"], (pathname) =>
+            Effect.gen(function* () {
+              const response = yield* Effect.promise(() => fetch(`${origin}${pathname}`))
+              expect(response.status).toBe(200)
+              expect(response.headers.get("content-type")).toContain("text/html")
+              expect(response.headers.get("cache-control")).toBe("no-cache")
+              expect(response.headers.get("content-security-policy")).toContain("script-src 'self'")
+              expect(response.headers.get("content-encoding")).toBeNull()
+              expect(yield* Effect.promise(() => response.text())).toBe(html)
+            }),
+          )
+          const head = yield* Effect.promise(() => fetch(`${origin}/docs/`, { method: "HEAD" }))
+          expect(head.status).toBe(200)
+          expect(yield* Effect.promise(() => head.text())).toBe("")
+          const asset = yield* Effect.promise(() => fetch(`${origin}/docs/docs.js`))
+          expect(asset.headers.get("cache-control")).toBe("no-cache")
+          expect(yield* Effect.promise(() => asset.text())).toBe(script)
+          const missing = yield* Effect.promise(() => fetch(`${origin}/docs/missing.js`))
+          expect(missing.status).toBe(404)
+          expect(yield* Effect.promise(() => missing.text())).toBe("")
+          const api = yield* Effect.promise(() => fetch(`${origin}/api/info`))
+          expect(api.status).toBe(401)
+          const proxy = yield* Effect.promise(() => fetch(`${origin}/_cathorizon/provider-proxy`))
+          expect(proxy.status).toBe(401)
         }),
       ).pipe(Effect.provide(NodeFileSystem.layer)),
     )

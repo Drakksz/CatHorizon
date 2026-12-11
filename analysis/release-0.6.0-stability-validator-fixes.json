@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "coordinator",
+  "recorded_date_utc": "2026-12-11",
+  "status": "source_counterexamples_passed_compiled_execution_pending",
+  "reviews_preserved": ["analysis/release-0.6.0-stability-qa-review.json", "analysis/release-0.6.0-stability-validator-review.json"],
+  "resolved": [
+    {"id": "QA060-01", "fix": "Live catalog checks require successful fresh revalidation, checkedAt, repository commit/tree and public metadata contracts; bundled/stale/backoff cannot pass."},
+    {"id": "QA060-02", "fix": "Public documentation selection and effective synthetic ZIP verified by auxiliary 4; exact evidence in stability-export-fix.json."},
+    {"id": "QA060-03", "fix": "Engine digest repeated inside its write/delete lock before spawning; manifest hash and parser consume the same bytes."},
+    {"id": "QA060-04", "fix": "Private Job Object contains the blocked wrapper before it can create the engine; cleanup checks descendants even after root exit."},
+    {"id": "QA060-05", "fix": "Fixture shutdown skips an unstarted worker, always closes its server and records cleanup failure without suppressing the report."},
+    {"id": "QA060-06", "fix": "Seeded edited local body, JSON, model binding, OFF and selected profile are compared by hashes before startup and after catalog reads."},
+    {"id": "VALIDATOR060-01", "fix": "Final assistant model must match the exact requested provider/model; empty, failed, extra-assistant and tool outcomes are rejected."},
+    {"id": "VALIDATOR060-02", "fix": "Separate native Responses, Chat and Gemini request envelopes, authentication and SSE bytes. Gemini requires contents/generationConfig and x-goog-api-key. The upstream fixture rejects mismatches."}
+  ],
+  "checks": {"command": "python -B tools/test_060_validation.py", "passed": 7, "failed": 0, "models_or_product_started": false},
+  "subjects": {
+    "tools/check_060_product.py": "633685ec2408b5af9004acb19bce33e96a99fe509ccafffd61c1998fa381d364",
+    "tools/check_060_inference.py": "c802111c653577e77798123c4dd4afd06b3314df7c308388d2a3170d6fe8e0cd",
+    "tools/test_060_validation.py": "260796d6169e8ff8cc41eadd8b6f2dbb8beb38cbf1006becf47e309250d7c7c0"
+  },
+  "limits": ["Counterexamples exercise verifier helpers, not the final product or remote inference.", "The relay test proves configured management routes, native envelope/authentication byte preservation and fixture SSE transport; it does not use a remote Gemini or OpenAI service.", "New compiled and installed results will be recorded separately with the exact engine identity."]
+}

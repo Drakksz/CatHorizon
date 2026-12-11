@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "coordinator",
+  "recorded_date_utc": "2026-12-10",
+  "success": true,
+  "command": "powershell -NoLogo -NoProfile -File tools/build_native_desktop.ps1 -Configuration Release",
+  "scope": "Serial Windows x64 host build, Rust tests, IPC bridge tests and self-test; no application UI or model launched",
+  "checks": {"rust_fmt": true, "bridge_tests": 8, "rust_unit_tests": 8, "rust_integration_tests": 20, "failures": 0, "locked_build": true, "release_build": true},
+  "self_test": {"ok": true, "host_version": "0.6.0+local", "engine_started": false, "profile_modified": false},
+  "host": {"path": "dist/native/CatHorizon.exe", "bytes": 2110464, "sha256": "040da460ef03a5a9307256b445ad92232f36ec0ab8dc86513851d046464cb21b"},
+  "inputs": [
+    {"path": "native/desktop/Cargo.toml", "sha256": "554881551ffa6ab4179dbd80a97cbff6eee7b7b632edb4774059782fe5e277ba"},
+    {"path": "native/desktop/Cargo.lock", "sha256": "a934c09d14b6cd4ae1163693e9b7018891935f9208224cb176d7ceb0b80f65ac"},
+    {"path": "native/desktop/src/network.rs", "sha256": "ce4020b910fa403555815d3eaf5994653cebcdc6536572039d3e83a506a2bec4"},
+    {"path": "native/installer/src/windows/network.ps1", "sha256": "394f3d5b337aee20514ab97e9f8f77352df7a98933b3633f2c11f667b051b53c"}
+  ],
+  "limits": ["The included WARP script is new; real GUI/connectivity and startup require separate checks", "No engine, installer, installation, inference, network rotation or antivirus validation in this report"]
+}

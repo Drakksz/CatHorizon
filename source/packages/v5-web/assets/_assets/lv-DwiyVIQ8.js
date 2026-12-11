@@ -69,7 +69,7 @@ var e = {
   "ui.sessionTurn.error.freeUsageExceeded": `Bezmaksas limits pārsniegts`,
   "ui.sessionTurn.error.addCredits": `Pievienot kredītus`,
   "dialog.usageExceeded.freeTier.title": `Sasniegts bezmaksas limits`,
-  "dialog.usageExceeded.freeTier.description": `Abonē GambiarraCode Go par $10/mēn., lai iegūtu uzticamu piekļuvi labākajiem atvērtā koda modeļiem.`,
+  "dialog.usageExceeded.freeTier.description": `Abonē CatHorizon Go par $10/mēn., lai iegūtu uzticamu piekļuvi labākajiem atvērtā koda modeļiem.`,
   "dialog.usageExceeded.freeTier.actionLabel": `Abonēt`,
   "ui.sessionTurn.status.delegating": `Deleģē darbu`,
   "ui.sessionTurn.status.planning": `Plāno nākamos soļus`,

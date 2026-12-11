@@ -473,51 +473,88 @@ fn persist_network_preferences(request: &InstallRequest) -> Result<(), String> {
     // AppPaths do host define XDG_DATA_HOME=<LOCALAPPDATA>/CatHorizon/data;
     // roots("opencode").data acrescenta exatamente o segmento opencode.
     let directory = profile_root()?.join("data/opencode");
-    let destination = directory.join("larpcode-settings.json");
-    for ancestor in destination.ancestors() {
-        match fs::symlink_metadata(ancestor) {
-            Ok(metadata) if package::is_link(&metadata) => {
-                return Err("Perfil contém link/junction; preferências não serão alteradas.".into())
-            }
-            Err(e) if e.kind() != std::io::ErrorKind::NotFound => {
-                return Err(error("Inspecionar perfil CatHorizon", e))
-            }
-            _ => {}
-        }
+    initialize_network_preferences(&directory, request).map(|_| ())
+}
+
+pub(crate) fn initialize_network_preferences(
+    directory: &Path,
+    request: &InstallRequest,
+) -> Result<bool, String> {
+    use std::io::Write;
+    use std::os::windows::fs::OpenOptionsExt;
+    if !directory.is_absolute()
+        || directory
+            .components()
+            .any(|c| matches!(c, Component::ParentDir | Component::CurDir))
+    {
+        return Err("Diretório de preferências precisa ser absoluto e sem traversal.".into());
     }
-    let mut settings = match fs::read(&destination) {
-        Ok(bytes) => serde_json::from_slice::<serde_json::Value>(&bytes)
-            .map_err(|e| error("Preferências existentes inválidas; arquivo preservado", e))?,
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => serde_json::json!({}),
-        Err(e) => return Err(error("Ler preferências próprias de rede", e)),
+    let destination = directory.join("larpcode-settings.json");
+    let inspect = || -> Result<bool, String> {
+        for ancestor in destination.ancestors() {
+            match fs::symlink_metadata(ancestor) {
+                Ok(metadata) if package::is_link(&metadata) => {
+                    return Err(
+                        "Perfil contém link/junction; preferências não serão alteradas.".into(),
+                    )
+                }
+                Err(e) if e.kind() != std::io::ErrorKind::NotFound => {
+                    return Err(error("Inspecionar perfil CatHorizon", e))
+                }
+                _ => {}
+            }
+        }
+        match fs::metadata(&destination) {
+            Ok(metadata) if metadata.is_file() => Ok(true),
+            Ok(_) => Err("Preferência de rede existente não é arquivo regular; preservada.".into()),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(false),
+            Err(e) => Err(error("Inspecionar preferência de rede existente", e)),
+        }
     };
-    let object = settings
-        .as_object_mut()
-        .ok_or("Preferências existentes não são um objeto JSON; arquivo preservado.")?;
-    object.insert(
-        "autoRotate".into(),
-        serde_json::json!(request.connect_warp || request.enable_tor_auto),
-    );
+    // Setup selects initial defaults. Upgrades never opt an existing profile into
+    // automatic rotation or replace its saved route, including unreadable/invalid JSON.
+    if inspect()? {
+        return Ok(false);
+    }
+    let mut settings = serde_json::json!({
+        "autoRotate": request.connect_warp || request.enable_tor_auto
+    });
     if request.connect_warp || request.enable_tor_auto {
         let force_tor = !request.connect_warp && request.enable_tor_auto;
-        object.insert("forceTor".into(), serde_json::json!(force_tor));
-        object.insert(
-            "egress".into(),
-            serde_json::json!(if force_tor { "tor" } else { "warp" }),
-        );
+        settings["forceTor"] = serde_json::json!(force_tor);
+        settings["egress"] = serde_json::json!(if force_tor { "tor" } else { "warp" });
     }
-    fs::create_dir_all(&directory).map_err(|e| error("Criar perfil próprio CatHorizon", e))?;
-    let stage = fresh_directory(&directory, "prefs")?;
-    let _cleanup = OwnedDirectory(stage.clone());
-    let temporary = stage.join("larpcode-settings.json");
-    fs::write(
-        &temporary,
-        serde_json::to_vec_pretty(&settings).map_err(|e| e.to_string())?,
-    )
-    .map_err(|e| e.to_string())?;
-    fs::rename(temporary, destination)
-        .map_err(|e| error("Publicar preferências próprias de rede", e))?;
-    Ok(())
+    fs::create_dir_all(directory).map_err(|e| error("Criar perfil próprio CatHorizon", e))?;
+    if inspect()? {
+        return Ok(false);
+    }
+    // A preference created concurrently wins; existing bytes are never replaced.
+    match fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .custom_flags(0x00200000)
+        .open(&destination)
+    {
+        Ok(mut file) => {
+            let bytes = serde_json::to_vec_pretty(&settings).map_err(|e| e.to_string())?;
+            file.write_all(&bytes)
+                .map_err(|e| error("Inicializar preferências de rede; instalação incompleta", e))?;
+            file.sync_all()
+                .map_err(|e| error("Persistir preferências de rede; instalação incompleta", e))?;
+            Ok(true)
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
+            if inspect()? {
+                Ok(false)
+            } else {
+                Err("Preferência de rede concorrente desapareceu; nenhuma foi sobrescrita.".into())
+            }
+        }
+        Err(e) => Err(error(
+            "Inicializar preferências de rede sem sobrescrever existente",
+            e,
+        )),
+    }
 }
 
 fn update_user_path(destination: &Path) -> Result<(), String> {

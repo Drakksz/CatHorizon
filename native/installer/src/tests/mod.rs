@@ -406,3 +406,78 @@ fn auto_jb_initialization_creates_fresh_default_and_preserves_existing_bytes_and
     assert!(initialize_auto_jb(&blocked).is_err());
     assert_eq!(fs::read(blocked).unwrap(), b"preserve");
 }
+
+#[cfg(windows)]
+#[test]
+fn network_initialization_preserves_saved_off_route_and_all_existing_bytes() {
+    use crate::windows::initialize_network_preferences;
+    let target = TestDirectory::new();
+    let directory = target.0.join("data/opencode");
+    fs::create_dir_all(&directory).unwrap();
+    let file = directory.join("larpcode-settings.json");
+    for existing in [
+        b"{\n  \"autoRotate\": false, \"egress\": \"tor\", \"forceTor\": true, \"keep\": [1,2]\n}\n".as_slice(),
+        b"{\"autoRotate\":true,\"egress\":\"warp\",\"forceTor\":false}",
+        b"invalid JSON must remain untouched",
+    ] {
+        for flags in 0_u8..4 {
+            fs::write(&file, existing).unwrap();
+            let request = InstallRequest {
+                cmd: "install".into(),
+                install_warp: true,
+                connect_warp: flags & 1 != 0,
+                enable_tor_auto: flags & 2 != 0,
+                desktop_shortcut: false,
+                add_path: false,
+                install_dir: target.0.join("application"),
+            };
+            assert!(!initialize_network_preferences(&directory, &request).unwrap());
+            assert_eq!(fs::read(&file).unwrap(), existing);
+        }
+    }
+}
+
+#[cfg(windows)]
+#[test]
+fn network_initialization_publishes_fresh_defaults_once_under_concurrency() {
+    use crate::windows::initialize_network_preferences;
+    let target = TestDirectory::new();
+    for flags in 0_u8..4 {
+        let directory = target.0.join(format!("case-{flags}/data/opencode"));
+        let request = InstallRequest {
+            cmd: "install".into(),
+            install_warp: false,
+            connect_warp: flags & 1 != 0,
+            enable_tor_auto: flags & 2 != 0,
+            desktop_shortcut: false,
+            add_path: false,
+            install_dir: target.0.join("application"),
+        };
+        let outcomes = std::thread::scope(|scope| {
+            let handles = (0..8)
+                .map(|_| scope.spawn(|| initialize_network_preferences(&directory, &request)))
+                .collect::<Vec<_>>();
+            handles
+                .into_iter()
+                .map(|handle| handle.join().unwrap().unwrap())
+                .collect::<Vec<_>>()
+        });
+        assert_eq!(outcomes.iter().filter(|created| **created).count(), 1);
+        let value: serde_json::Value =
+            serde_json::from_slice(&fs::read(directory.join("larpcode-settings.json")).unwrap())
+                .unwrap();
+        assert_eq!(value["autoRotate"], flags != 0);
+        if flags != 0 {
+            assert_eq!(value["forceTor"], flags == 2);
+            assert_eq!(value["egress"], if flags == 2 { "tor" } else { "warp" });
+        } else {
+            assert!(value.get("egress").is_none());
+        }
+        let blocked = target.0.join(format!("blocked-{flags}"));
+        fs::create_dir_all(blocked.join("larpcode-settings.json")).unwrap();
+        assert!(initialize_network_preferences(&blocked, &request).is_err());
+        assert!(
+            initialize_network_preferences(&target.0.join("data/../escape"), &request).is_err()
+        );
+    }
+}

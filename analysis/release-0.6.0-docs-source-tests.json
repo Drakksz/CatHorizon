@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "recorded_date_utc": "2026-12-10",
+  "responsible": "auxiliar-5",
+  "success": true,
+  "scope": "Site Docs estático em Chromium isolado; conteúdo congelado da candidata local, layout, CSP, navegação, pesquisa, favicon e links locais. Sem runtime, perfil, instalação, aceite final ou publicação.",
+  "report_source": "%LOCALAPPDATA%/Temp/opencode/cathorizon-060-docs-themed-qa/report-final.json",
+  "checks": 56,
+  "passed": 56,
+  "local_links_or_resources": 34,
+  "broken_links_or_resources": 0,
+  "external_requests": 0,
+  "unexpected_errors": 0,
+  "private_screenshots_exported": false,
+  "freeze": {
+    "status": "docs_source_frozen",
+    "package_acceptance": "pending",
+    "compiled_sources_edited": false,
+    "subjects_match_current_checkout": true,
+    "package_must_be_rechecked_after_docs_only_freeze": true
+  },
+  "checks_include": [
+    "12 capítulos e âncoras",
+    "navegação, deep links, voltar, Escape e atalho de pesquisa /",
+    "pesquisa local sem acentos e consulta tratada como texto",
+    "CSP self, CSS/JS externos, /docs e /docs/",
+    "tema Padrão CatHorizon e logo/favicon oficiais",
+    "viewport móvel sem overflow, menu móvel e leitura sem JavaScript",
+    "recurso ausente em 404"
+  ],
+  "subjects": [
+    {
+      "path": "source/packages/v5-web/assets/docs/index.html",
+      "sha256": "4c3a8f6f20f826b4183ed86da557e63dc781c7cea4f59e0407b4e796a5b8106f"
+    },
+    {
+      "path": "source/packages/v5-web/assets/docs/docs.css",
+      "sha256": "bbd6c644240ffc233cfb0e3de92fc35553cc61c0f8d442bd304b704888ddb34f"
+    },
+    {
+      "path": "source/packages/v5-web/assets/docs/docs.js",
+      "sha256": "daa501025d11fefcec9fa2ed5b56c6d8a7ebd858b7fe24bd6beba1839db0a022"
+    },
+    {
+      "path": "source/packages/v5-web/assets/docs/cathorizon-icon.png",
+      "sha256": "ea6d2292e45d3564aec036eabe684a63dc91805b1ff9fb6cde2c768a6e4f9d43",
+      "matches": "assets/icon-256.png"
+    },
+    {
+      "path": "source/packages/v5-web/assets/docs/favicon.png",
+      "sha256": "edbeb6f03308cb1f6eaf703ff5a2da4126eb9cb2a812341ed7774221dff1cf91",
+      "matches": "assets/icon-32.png"
+    }
+  ],
+  "limits": [
+    "The browser proof uses an isolated static server and does not certify runtime, installation, final acceptance or publication.",
+    "Package inventory and artifact integrity are reported separately in dist/release-0.6.0/integrity-verification.json.",
+    "Shared browser tab was not manipulated; screenshots from the main remain private."
+  ]
+}

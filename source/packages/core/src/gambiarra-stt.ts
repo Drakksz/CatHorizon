@@ -251,7 +251,7 @@ const HALLUCINATION_PATTERNS = [
  * Corrects Brazilian-accented phonetic transcriptions of common English gaming, reverse-engineering,
  * AI, and software development terms back into their canonical spelling while keeping the text in Portuguese.
  */
-const TECH_PHONETIC_RULES: Array<[RegExp, string]> = [
+const TECH_PHONETIC_RULES: Array<[RegExp, string | ((match: string) => string)]> = [
   // Informal PT-BR & Dev contractions
   [/\bfazum\b/gi, "faz um"],
   [/\bcriaum\b/gi, "cria um"],
@@ -320,7 +320,9 @@ const TECH_PHONETIC_RULES: Array<[RegExp, string]> = [
 export function applySmartTechDictionary(text: string): string {
   let out = text
   for (const [pattern, replacement] of TECH_PHONETIC_RULES) {
-    out = out.replace(pattern, replacement as string)
+    out = typeof replacement === "string"
+      ? out.replace(pattern, replacement)
+      : out.replace(pattern, replacement)
   }
   return out
 }
@@ -404,7 +406,7 @@ export async function transcribeWavBase64(wavBase64: string, language = "pt", _c
     if (port) {
       try {
         const form = new FormData()
-        form.append("file", new Blob([wav], { type: "audio/wav" }), "audio.wav")
+        form.append("file", new Blob([new Uint8Array(wav)], { type: "audio/wav" }), "audio.wav")
         form.append("language", lang)
         form.append("response_format", "json")
         form.append("temperature", "0.0")

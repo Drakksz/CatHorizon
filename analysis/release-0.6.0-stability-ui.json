@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.6.0",
+  "recorded_date_utc": "2026-12-11",
+  "responsible": "auxiliary-2",
+  "session": "ses_da3104d70ffeXxE43fY7EZykax",
+  "scope": "Frontend source stability fixes, isolated browser fixtures, platform-adapter dispatch tests and read-only JB origin checks.",
+  "status": "source_frozen_fixtures_passed_installed_validation_pending",
+  "success": true,
+  "team": {
+    "coordination_record": "analysis/release-0.6.0-team.json",
+    "assigned_team_size": 5,
+    "subdelegation_performed": false,
+    "reporting_limit": "This report records auxiliary 2 results only. Other auxiliaries' outcomes and installed-product acceptance belong to the coordinator."
+  },
+  "installed_baseline_reported_by_coordinator": {
+    "build": "20261210-215422-29dd25",
+    "engine_sha256": "75d0e17721089772a92eaa3a650a4af84dc30d7ea3129de314eea4342f980611",
+    "manifest": "analysis/release-0.6.0-engine-inputs.json",
+    "validates_current_changes": false,
+    "new_build_required": true
+  },
+  "findings": [
+    {
+      "id": "UI-STAB-01",
+      "status": "fixed_source_and_fixture",
+      "location": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+      "trigger": "Detect models for an imported provider that requires custom request headers.",
+      "problem": "A local variable named e shadowed component props. The discovery body omitted the existing provider headers.",
+      "change": "Use a distinct server variable so discovery retains the imported headers and selected protocol.",
+      "verification": "discovery_preserves_imported_provider_headers"
+    },
+    {
+      "id": "UI-STAB-02",
+      "status": "fixed_source_and_fixture",
+      "location": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+      "trigger": "Enter additional API keys, then choose a different provider preset before saving.",
+      "problem": "The previous provider's additional key pool remained selected and the textarea did not follow programmatic state changes.",
+      "change": "Clear additional keys when changing the preset and synchronize the masked textarea with reactive state.",
+      "verification": "changing_provider_preset_clears_old_key_pool"
+    },
+    {
+      "id": "UI-STAB-03",
+      "status": "fixed_source_and_fixture",
+      "location": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+      "trigger": "Apply proxy settings when the backend returns HTTP 503 with the resulting listener status.",
+      "problem": "The UI threw before accepting returned status and continued to display the previous state.",
+      "change": "Accept returned status before displaying the operation error.",
+      "verification": "failed_proxy_start_displays_returned_status"
+    },
+    {
+      "id": "UI-STAB-04",
+      "status": "fixed_source_and_fixture",
+      "location": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+      "trigger": "Change a Marketplace filter while refresh is pending.",
+      "problem": "The busy guard dropped the new request and rendered results for the previous filter.",
+      "change": "Abort superseded API/JB requests, reject stale responses and cancel pending requests on unmount. Keep timer refresh from interrupting active work.",
+      "verification": "filter_change_during_refresh_keeps_latest_selection"
+    },
+    {
+      "id": "UI-STAB-05",
+      "status": "fixed_source_and_fixture",
+      "location": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+      "trigger": "Open Marketplace while the optional key-status endpoint fails.",
+      "problem": "The public catalog waited for a successful key-status response and remained empty.",
+      "change": "Load catalog data independently and display key-status unavailability without blocking public browsing. Read connection changes without tracking filter/loading state as effect dependencies.",
+      "verification": "public_catalog_still_loads_when_key_status_fails"
+    },
+    {
+      "id": "UI-STAB-06",
+      "status": "fixed_source_and_fixture",
+      "locations": ["source/packages/v5-web/assets/_assets/i18n-Ce8SjTLp.js", "source/packages/v5-web/assets/_assets/language-BrHO2Rsk.js"],
+      "trigger": "Render external paid-service names after broad product branding replacement.",
+      "problem": "Translations described nonexistent CatHorizon Go/Console/Zen services, including paid-plan text.",
+      "change": "Restore external OpenCode service names during template formatting, before user paths and other interpolation values are inserted. The CatHorizon application identity remains distinct.",
+      "verification": "external_paid_services_keep_their_real_names",
+      "translation_files_exercised": 65,
+      "raw_dictionary_note": "Recovered dictionary templates retain their existing bytes. Shared runtime formatting corrects the service labels; this is not a claim that every raw string was rewritten."
+    },
+    {
+      "id": "UI-STAB-07",
+      "status": "fixed_source_and_dispatch_fixture",
+      "locations": ["source/packages/v5-web/assets/_assets/index-DwT3m3xH.js", "source/packages/v5-web/assets/_assets/index-DQ8o4doe.js"],
+      "trigger": "Pass a root-relative /docs/ link to a platform openExternal adapter.",
+      "problem": "URL.canParse without a base silently rejected relative documentation links, including existing links in the alternative UI.",
+      "change": "Resolve string inputs against the current page before HTTP/HTTPS/mailto protocol checks and native/browser dispatch.",
+      "verification": "tools/test_060_ui_links.cjs: 28/28 after correction; 20/28 before correction",
+      "host_integration": "The UI now dispatches an absolute URL on the current origin. Real native host behavior remains for auxiliary 3/coordinator validation."
+    },
+    {
+      "id": "UI-STAB-08",
+      "status": "fixed_source_and_fixture",
+      "trigger": "Open the optional Marketplace credential form.",
+      "problem": "Labels called the credential a provider key, and the old key-acquisition link had been replaced by provider setup help.",
+      "change": "Label the exact external Marketplace credential, explain its distinction from model credentials, preserve the official https://gambiarraapi.cloud acquisition link and provide /docs/#marketplace help. Apply label/link fixes to both UI variants and English/Portuguese dictionaries.",
+      "backend_contract_read_only": "POST /_larpcode/marketplace/key writes marketplaceApiKey; it does not write model-provider credentials.",
+      "verification": ["marketplace_key_is_labeled_and_official_key_link_preserved", "marketplace_key_save_remove_never_changes_model_credentials"]
+    },
+    {
+      "id": "UI-STAB-09",
+      "status": "fixed_source_and_fixture",
+      "location": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+      "trigger": "Save and then remove the optional Marketplace key without leaving the screen.",
+      "problem": "A Solid conditional insertion owned the whole header-actions container. Removing the key also removed refresh and optional-key controls.",
+      "change": "Use a separate insertion marker so conditional key-preview updates preserve adjacent controls.",
+      "verification": "marketplace_key_save_remove_never_changes_model_credentials and marketplace-key-removed-controls.png"
+    }
+  ],
+  "changed_assets": [
+    {"path": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js", "sha256": "f98cd1a11dc8f5b52b7d63aa61164f8fd8d3a9d5b87384390faae71581c530e4", "bytes": 533372},
+    {"path": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js", "sha256": "46879dd12adbf0ef2f769ea2cc538bd09823e3dbc6327dc8974cc8056a3269bb", "bytes": 457437},
+    {"path": "source/packages/v5-web/assets/_assets/i18n-Ce8SjTLp.js", "sha256": "175b1579ec4c2e41155e03f11990e1d47725e783ecd8a40729c8ee7b7e0b74a8", "bytes": 22552},
+    {"path": "source/packages/v5-web/assets/_assets/language-BrHO2Rsk.js", "sha256": "0294401a20ea357c846426dab0f5e9132717a09d6ae8c2c39ba5f8f8de88bee9", "bytes": 145274},
+    {"path": "source/packages/v5-web/assets/_assets/language-B_v-O6-g.js", "sha256": "6b882e06665ef8fd258e1097a73bf378f2e4988e2c1e46f8dc774987b8bbaf15", "bytes": 145135},
+    {"path": "source/packages/v5-web/assets/_assets/br-CjnH2Nes.js", "sha256": "a8f74951164f32a85ac383f7b94925f2b40adaaf7fab5de52d0c7101cf747c72", "bytes": 64750},
+    {"path": "source/packages/v5-web/assets/_assets/br-DHLElVy-.js", "sha256": "583d84bfc13d9f3d1f630e75e3040c5c1d76df41faa4b58ef885a276df9db162", "bytes": 64628},
+    {"path": "source/packages/v5-web/assets/_assets/index-DwT3m3xH.js", "sha256": "43893f82ceb32ac41c410818ed57c4e7652ed5324db72f3029458377380e6291", "bytes": 1423434},
+    {"path": "source/packages/v5-web/assets/_assets/index-DQ8o4doe.js", "sha256": "cae844a953649e7c2778dafb79f1cfb47dc02b6c2d7c5f99c931127dee29881d", "bytes": 1407752}
+  ],
+  "new_test_tools": [
+    {"path": "tools/check_060_stability_ui.py", "sha256": "0d01ccdc52ecfaaae74c5b7ecad181cdbf5baedfd5f1366dfdde73feaca6ed3b", "bytes": 27092},
+    {"path": "tools/test_060_ui_links.cjs", "sha256": "b6e76e83190bbd56cb9108ae73adace0f45816e1f281f0dbf64029e1925722db", "bytes": 3291}
+  ],
+  "preservation_checks": {
+    "workspace": "Real API-routed session, long folder name containing GambiarraInfinite preserved at 1440/800/390 px with no horizontal text clipping.",
+    "pets": "Saved OFF loads without a write. Companion suite checks 60x55 base through 72x66 rendering at saved scale 1.2, cat/dog duo, left position, explicit OFF and reload. Existing regression also exercises each pet selection and OFF.",
+    "composer": "Existing frontend regression covers Usage, Auto JB profiles and Access adjacent to the prompt enhancer using the existing DOM slots.",
+    "about": "Exact phrase Aqui é o Brasil caralho, official local cat image and no promotional controls.",
+    "legacy_identifiers": "Existing DOM slots, storage keys and __GAMBIARRA_RUST__ bridge identity were retained. Product-label formatting occurs before user values are interpolated."
+  },
+  "tests": {
+    "stability": {
+      "command": "py -3.13 -B tools/check_060_stability_ui.py",
+      "success": true,
+      "passed": 15,
+      "failed": 0,
+      "private_receipt": "cathorizon-060-stability-ui-k1hrmlse/result.json",
+      "receipt_sha256": "fcc986c37cb5ea3f87119d897c21bf9253cbb3d88a30a598e9fd89b682104b16",
+      "inputs_unchanged": true,
+      "page_errors": [],
+      "unexpected_console_errors": [],
+      "external_requests": [],
+      "expected_http_errors": "Three HTTP 503 console entries were deliberately induced for proxy failure and Marketplace status failure.",
+      "automatic_refresh": {"scheduled_interval_ms": 60000, "real_wait_ms": 59000, "network_request_observed": true, "interval_cleared_on_unmount": true}
+    },
+    "companion_ui": {
+      "command": "py -3.13 -B <temporary>/check_cathorizon_060_ui.py",
+      "success": true,
+      "passed": 22,
+      "failed": 0,
+      "private_receipt": "cathorizon-060-ui-k2jf1fxc/result.json",
+      "receipt_sha256": "60f4b9362aaea2c1c605331c826fe47cb0717f52569fae6d737da126ddebe87a",
+      "inputs_unchanged": true,
+      "page_errors": [],
+      "console_errors": [],
+      "external_requests": [],
+      "harness_limit": "Supplemental harness remains in the private temporary directory; committed stability and existing frontend tools provide reproducible source checks."
+    },
+    "links": {
+      "command": "node tools/test_060_ui_links.cjs <new-temporary-report.json>",
+      "success": true,
+      "passed": 28,
+      "failed": 0,
+      "private_receipt": "cathorizon-060-stability-links-after.json",
+      "receipt_sha256": "6c3be212c359049e732a07357e7996acf2732dd1a07e748e2e7dc26cde93c245",
+      "limit": "Exact adapter bodies run with native/browser dispatch spies. No real host or system browser was started."
+    },
+    "regression": {
+      "command": "py -3.13 -B tools/check_060_frontend.py --report <new-temporary-report.json>",
+      "success": true,
+      "passed": 56,
+      "failed": 0,
+      "groups": {"base": 27, "additional": 25, "regression": 4},
+      "private_receipt": "cathorizon-060-stability-regression-serial-final.json",
+      "receipt_sha256": "8171b8dc4d06fa6ae42aa09b4e34e7548a3a4f6da18bf14161baf2c174ecd937",
+      "inputs_unchanged": true,
+      "page_errors": 0,
+      "console_errors": 0,
+      "external_requests": [],
+      "run_mode": "Serial retry on final frozen source assets after the incomplete click-timeout attempt."
+    },
+    "syntax": {
+      "command": "node --check <each of the nine changed JS assets>",
+      "passed": 9,
+      "failed": 0,
+      "python_ast": "tools/check_060_stability_ui.py parsed successfully without creating bytecode caches"
+    }
+  },
+  "preserved_failed_attempts": [
+    {
+      "private_receipt": "cathorizon-060-stability-ui-7xgthhpu/result.json",
+      "sha256": "1e573f68fb33b907f4cc7d47fbff36c09123ef80c30d52af7547759239f8934b",
+      "result": "Before the first fixes: 4 passed, 6 failed. Six reported behaviors were reproduced."
+    },
+    {
+      "private_receipt": "cathorizon-060-stability-links-before.json",
+      "sha256": "15fa4a07dbf85f17b669e3edb1c12f383985d41800a2d8009024e9cbd86c65d6",
+      "result": "20 passed, 8 failed before relative-link resolution was corrected."
+    },
+    {
+      "private_receipt": "cathorizon-060-stability-ui-0c6rdwaq/result.json",
+      "result": "Initial navigation timed out before checks. Navigation allowance was raised to 20 seconds."
+    },
+    {
+      "private_receipt": "cathorizon-060-stability-ui-6484ptzt/result.json",
+      "result": "Installing the Playwright clock before app startup caused a navigation/control timeout. The final timer check uses real time and observes intervals without accelerating them."
+    },
+    {
+      "private_receipt": "cathorizon-060-stability-ui-0ju2llui/result.json",
+      "result": "Optional-key regression: 11 passed, 4 failed; removing the key removed header controls and blocked dependent checks. Corrected with a Solid insertion marker."
+    },
+    {
+      "private_receipt": "cathorizon-060-stability-ui-wkye821k/result.json",
+      "result": "Key-removal failure reproduced. An immediate viewport measurement also failed; final workspace checks await settled geometry and always restore viewport size."
+    },
+    {
+      "private_receipt": "cathorizon-060-stability-regression-controls-final.json",
+      "sha256": "519f41d4ed87029783b4b533342cbe6155ffb1fb19cd3f20cd026b9061cad3da",
+      "result": "Incomplete run: two checks passed, then persisted-session selection timed out while waiting for a stable clickable row. No page/console error; inputs unchanged. Kept as failed evidence and retried serially."
+    }
+  ],
+  "visual_review": {
+    "screenshots_private": true,
+    "fixture_only": true,
+    "stability_captures": 9,
+    "findings": "Reviewed workspace, key form, restored controls, cache/status and About captures. Key form identifies the external account and preserves public cards. No blocker observed in the reviewed captures.",
+    "examples": [
+      {"name": "marketplace-optional-key.png", "sha256": "44a908722daa83484519dd6adb4b3c37883fbfdadc41fcba548caca32864da69"},
+      {"name": "marketplace-key-removed-controls.png", "sha256": "5360b2e4b77c637d54c78768029a3280a39080406d4718ab89c8ad42a5520305"},
+      {"name": "workspace-390.png", "sha256": "e9530c24045d9347bd460e864aac11405609377b86ff3357dcceff5e8a384b29"},
+      {"name": "about-own-brand.png", "sha256": "1eabbf179892bbc1cb07a6c43e4e5f0f782b5871df41e60facaf6f34740a731f"}
+    ]
+  },
+  "jb_origins_read_only": {
+    "public_marketplace": "https://gambiarraapi.cloud/jailbreaks",
+    "public_implementation": "source/packages/core/src/gambiarra-jb-catalog.ts",
+    "repository": "togg53192-cmd/jailbreaks",
+    "repository_url": "https://github.com/togg53192-cmd/jailbreaks",
+    "bundled_metadata_commit": "a62a6ca25a5d3233a98e6b4ec86c743e8b04b712",
+    "bundled_metadata_tree": "b72d1ecb96adbaca76c6c2c423e72c992fddba3a",
+    "repository_implementation": "source/packages/core/src/cathorizon-jb-repository.ts",
+    "catalog": "source/packages/core/src/cathorizon-jb-repository-catalog.ts",
+    "license": "NOASSERTION",
+    "limit": "Source identity verified only. No remote availability, new commit, downloaded prompt body or universal JB efficacy is established by this UI report."
+  },
+  "limits": [
+    "Fixtures exercise current source assets, not the installed engine or real WebView2.",
+    "No real provider inference, proxy relay, native import dialog, installation, build, cleanup or publication was run by this auxiliary.",
+    "Provider tests use imported-record fixtures. Dedicated provider import management APIs have no existing UI action in the inspected assets; no new import feature was added.",
+    "External key-acquisition and documentation link destinations are checked without sending credentials or visiting external services.",
+    "Alternative UI key-label changes are syntax-checked; complete browser scenarios run on the current primary UI.",
+    "The nine changed assets differ from the installed baseline manifest and need coordinator sealing, recompilation and installed validation.",
+    "No overall stable-release or GitHub publication acceptance is granted by source fixtures alone."
+  ],
+  "freeze": {
+    "source_edits_complete": true,
+    "hashes_verified": "Nine changed assets and both new test tools match the full SHA-256 values and byte sizes recorded above.",
+    "pending": ["Coordinator sealing, rebuild and installed validation", "Coordinator snapshot and publication verification"],
+    "publication": "Not performed; coordinator owns snapshot, release and remote verification."
+  }
+}

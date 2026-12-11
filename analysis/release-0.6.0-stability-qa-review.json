@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "aux4",
+  "review_date_utc": "2026-12-11",
+  "status": "review_complete_with_open_findings",
+  "scope": "Revisão independente dos quatro tools solicitados pelo main, com leitura pontual dos helpers chamados. Nenhum arquivo de implementação foi alterado. Foram executadas somente sondagens sintéticas de seleção, predicados e cleanup, sem motor, navegador, modelo, build ou acesso ao perfil real.",
+  "changed_files": ["analysis/release-0.6.0-stability-qa-review.json"],
+  "team": {
+    "role": "Auxiliar 4 dos mesmos cinco agentes já coordenados pelo main.",
+    "subdelegation": false,
+    "other_auxiliaries": "As atividades e os resultados dos auxiliares 1, 2, 3 e 5 continuam sob coordenação do main; não foram reexecutados nem aprovados nesta revisão."
+  },
+  "summary": {
+    "open_findings": 6,
+    "P1": 2,
+    "P2": 4,
+    "source_fixes_applied": 0,
+    "catalog_freeze_preserved": true,
+    "compiled_product_executed": false,
+    "inference_executed": false,
+    "browser_started": false,
+    "build_executed": false,
+    "network_requested": false,
+    "private_profile_read": false,
+    "actual_private_data_disclosure_demonstrated": false
+  },
+  "findings": [
+    {
+      "id": "QA060-01",
+      "severity": "P1",
+      "status": "open_at_reviewed_hash",
+      "file": "tools/check_060_product.py",
+      "line": 216,
+      "title": "Catálogo de fallback pode passar como leitura remota válida",
+      "trigger": "GET do catálogo GitHub devolve HTTP 200 com o snapshot incorporado não vazio após erro de rede, rate limit ou metadados inválidos.",
+      "observed": "O predicado live_catalog_* verifica somente isinstance(rows, list) e len(rows) > 0. refresh.status é copiado para detail, mas checkedAt, error e stale/backoff não participam do aceite.",
+      "evidence": "A avaliação do predicado extraído por AST aceitou uma lista com um item sintético incorporado. Repository.list usa seed: bundled e conserva esse catálogo quando o refresh falha; portanto esse resultado é alcançável pelo backend real sem uma leitura remota bem-sucedida.",
+      "related_locations": [
+        {"file": "source/packages/core/src/cathorizon-jb-repository.ts", "line": 97},
+        {"file": "tools/check_060_product.py", "line": 218}
+      ],
+      "impact": "O resumo pode registrar passed_compiled_product_contracts e live_catalog_github aprovado quando somente o fallback local foi entregue. Isso não demonstra acesso bem-sucedido ao GitHub pelo novo motor.",
+      "suggested_fix": "Exigir refresh.error ausente/nulo, checkedAt válido e status compatível com revalidação bem-sucedida; recusar stale/backoff. Registrar commit e árvore para GitHub, origem pública e contrato sem body para JBs, e flags de chave/Infinite/inferência para APIs públicas.",
+      "suggested_regression": "Um payload HTTP 200 não vazio com refresh.status=stale, checkedAt=null e error=upstream_failed deve reprovar o check remoto. Uma atualização válida deve aprovar."
+    },
+    {
+      "id": "QA060-02",
+      "severity": "P1",
+      "status": "open_at_reviewed_hash",
+      "file": "tools/make_source_archive.py",
+      "line": 194,
+      "title": "A nova varredura de docs inclui arquivos privados sem filtro",
+      "trigger": "A árvore docs contém .env, integrations.json, profile/auth.json ou evidence.private.log junto da documentação pública.",
+      "observed": "O walk inclui qualquer arquivo regular sob docs, exceto os nomes de diretórios gerados listados em EXCLUDED_DIRECTORIES. Não aplica regras para perfis, integrações, .env ou logs privados. public_report_content só transforma analysis/ e retorna os bytes de docs sem alteração.",
+      "evidence": "Em uma raiz temporária sintética, os quatro caminhos docs/.env, docs/integrations.json, docs/profile/auth.json e docs/evidence.private.log foram selecionados. Os quatro conteúdos também permaneceram idênticos após public_report_content. Não foi usado nem procurado segredo real.",
+      "related_locations": [
+        {"file": "tools/make_source_archive.py", "line": 32},
+        {"file": "tools/make_source_archive.py", "line": 212},
+        {"file": "tools/make_source_archive.py", "line": 283},
+        {"file": "tools/test_060_docs_export.py", "line": 29},
+        {"file": "tools/test_060_docs_export.py", "line": 41},
+        {"file": "tools/prepare_github.py", "line": 40}
+      ],
+      "impact": "O Source ZIP publica esses bytes caso os arquivos estejam presentes. prepare_github usa a mesma seleção; seu .gitignore não protege o ZIP, e integrações/perfis JSON também não são excluídos por essa lista de ignore. A prova demonstra a seleção insegura, não um vazamento atual de dados do operador.",
+      "suggested_fix": "Restringir docs aos documentos e anexos públicos declarados, ou aplicar uma política de exclusão compartilhada para perfis, integrações, .env não exemplificativos e logs privados antes de copiar. Manter exemplos públicos explicitamente autorizados.",
+      "suggested_regression": "Adicionar fixtures privadas dentro de docs e subdiretórios, além de arquivos públicos permitidos. Validar a seleção e as entradas efetivas de um ZIP sintético; o teste atual cobre caches e dist/recovered na raiz, mas não esses casos."
+    },
+    {
+      "id": "QA060-03",
+      "severity": "P2",
+      "status": "open_at_reviewed_hash",
+      "file": "tools/check_060_inference.py",
+      "line": 71,
+      "title": "O hash do motor é validado antes de adquirir o lock",
+      "trigger": "O executável no mesmo caminho é substituído depois de qa.digest(engine), por exemplo durante as verificações WARP anteriores ao lock, e antes de lock_image(engine). O substituto continua anunciando 0.6.0.",
+      "observed": "qa.digest(engine) é chamado na linha 37. O lock só é adquirido na linha 71, e não há nova leitura do hash depois dele. smoke_engine.lock_image bloqueia alterações futuras, mas não verifica que os bytes bloqueados são os mesmos já conferidos.",
+      "evidence": "AST confirmou chamadas qa.digest nas linhas 37 e 38, ambas anteriores ao lock, e nenhuma chamada posterior. O helper lock_image apenas abre o handle sem compartilhamento de escrita/exclusão. A checagem de PID, imagem e versão prova o processo no caminho, mas não recupera a identidade dos bytes substituídos.",
+      "related_locations": [
+        {"file": "tools/check_060_inference.py", "line": 37},
+        {"file": "tools/check_060_inference.py", "line": 90},
+        {"file": "tools/smoke_engine.py", "line": 96},
+        {"file": "tools/check_060_product.py", "line": 142}
+      ],
+      "impact": "Uma resposta real pode ser atribuída ao SHA-256 e manifesto de outro motor. A revisão é estática; nenhuma substituição de executável ou inferência foi executada.",
+      "suggested_fix": "Recalcular e comparar o SHA-256 dentro do lock, imediatamente antes de criar o motor, como já faz check_060_product com LockedImage.fingerprint. Para o manifesto, calcular o hash dos mesmos bytes usados no parse evita uma janela equivalente entre digest e read_bytes.",
+      "suggested_regression": "Com helpers simulados, trocar a identidade entre a conferência inicial e a aquisição do lock deve impedir a criação do processo."
+    },
+    {
+      "id": "QA060-04",
+      "severity": "P2",
+      "status": "open_at_reviewed_hash",
+      "file": "tools/check_060_product.py",
+      "line": 254,
+      "title": "Cleanup aprova árvore encerrada apenas porque a raiz terminou",
+      "trigger": "O motor cria um descendente e encerra antes do finally, deixando o descendente vivo.",
+      "observed": "O produto é iniciado por subprocess.Popen sem Job Object. infra.stop_owned_process inicializa tree_termination_confirmed com process.poll() is not None e pula a tentativa de encerrar/verificar descendentes quando a raiz já saiu.",
+      "evidence": "A função real stop_owned_process, extraída por AST e chamada com uma raiz sintética cujo poll() devolve 0, retornou tree_termination_confirmed=true e exited=true sem consultar inventário de filhos. Nenhum processo real foi iniciado.",
+      "related_locations": [
+        {"file": "tools/check_060_product.py", "line": 145},
+        {"file": "tools/check_studio_020.py", "line": 109},
+        {"file": "tools/check_studio_020.py", "line": 110},
+        {"file": "tools/check_050_infinite.py", "line": 1225}
+      ],
+      "impact": "O relatório pode confirmar cleanup e preservar status de sucesso sem comprovar que listeners ou descendentes do teste foram encerrados.",
+      "suggested_fix": "Usar o helper de Job Object que contém o processo antes de criar o motor, já usado na inferência, e verificar Job vazio. Proteger cada etapa de cleanup com try/finally para sempre encerrar a fixture e gravar o relatório mesmo se o encerramento do motor falhar.",
+      "suggested_regression": "Simular raiz encerrada com descendentes ainda presentes: o cleanup deve removê-los pelo Job próprio ou reprovar, nunca confirmar somente por poll()."
+    },
+    {
+      "id": "QA060-05",
+      "severity": "P2",
+      "status": "open_at_reviewed_hash",
+      "file": "tools/check_060_product.py",
+      "line": 258,
+      "title": "Falha de Thread.start pode bloquear o cleanup indefinidamente",
+      "trigger": "A criação do servidor local funciona, mas worker.start() falha antes de executar serve_forever, por exemplo por indisponibilidade de threads.",
+      "observed": "fixture já está atribuído e o finally chama fixture.shutdown() incondicionalmente. BaseServer.shutdown espera o evento de saída de serve_forever; esse evento começa desmarcado e nunca será sinalizado se a thread não iniciou. O mesmo caminho existe em ProductRelay.start/shutdown chamado pelo helper novo de inferência.",
+      "evidence": "Uma instância de socketserver.BaseServer sem socket ou thread começou com __is_shut_down desmarcado. Substituindo somente seu Event.wait por um observador imediato, shutdown chamou wait mesmo sem serve_forever iniciado. A operação bloqueante real não foi executada.",
+      "related_locations": [
+        {"file": "tools/check_060_product.py", "line": 118},
+        {"file": "tools/check_060_inference.py", "line": 61},
+        {"file": "tools/check_060_inference.py", "line": 125},
+        {"file": "tools/check_050_infinite.py", "line": 724},
+        {"file": "tools/check_050_infinite.py", "line": 728}
+      ],
+      "impact": "A execução pode não produzir result.json nem retornar ao coordenador. O try/except em torno de relay.shutdown não limita uma espera que não lança exceção.",
+      "suggested_fix": "Registrar o estado de inicialização da thread e chamar shutdown somente quando o loop foi efetivamente iniciado; sempre fechar o socket em finally. Tratar a falha de start dentro do próprio wrapper do servidor.",
+      "suggested_regression": "Injetar falha em Thread.start, usando servidor/threads simulados, e confirmar que o cleanup fecha a fixture e termina com relatório failed sem chamar uma espera por serve_forever inexistente."
+    },
+    {
+      "id": "QA060-06",
+      "severity": "P2",
+      "status": "open_at_reviewed_hash",
+      "file": "tools/check_060_product.py",
+      "line": 219,
+      "title": "A prova de preservação local compara somente nomes de arquivos",
+      "trigger": "Uma leitura de catálogo sobrescreve um perfil já existente com o mesmo nome, ou muda OFF/seleção sem criar arquivos novos em jb.",
+      "observed": "before e after contêm somente path.name. Não há hash do corpo/JSON, fixture local editada nem comparação de larpcode-abliterated.json e bindings. OFF e seleção também não são estabelecidos pelo teste de catálogo.",
+      "evidence": "O predicado original extraído por AST aprovou os mesmos nomes sintéticos independentemente dos corpos. Os hashes dos dois corpos de fixture eram diferentes. Não houve leitura ou alteração do perfil real.",
+      "impact": "catalog_reads_do_not_install_profiles pode aprovar uma reinstalação/sobrescrita com nomes estáveis. A suíte compilada atual não demonstra a preservação de corpos, OFF ou seleção exigida para os catálogos novos.",
+      "suggested_fix": "Semear um perfil sintético editado e configuração OFF com seleção/bindings explícitos, registrar hashes dos arquivos e comparar bytes e estado após as três leituras. Manter a verificação de que nenhum arquivo adicional surgiu.",
+      "suggested_regression": "Alteração simulada do corpo com nomes idênticos e alteração de OFF/seleção devem reprovar separadamente; uma consulta somente de metadados deve preservar todos."
+    }
+  ],
+  "resolved_or_not_findings": [
+    {
+      "topic": "relay.stop inexistente na inferência",
+      "status": "resolved_in_current_file_before_report",
+      "evidence": "A versão atual chama relay.shutdown, depois do cleanup do motor, e protege as duas operações com try/except. O achado intermediário baseado na leitura anterior foi retirado. O deadlock condicional de Thread.start descrito em QA060-05 é um caso separado."
+    },
+    {
+      "topic": "Envelope status versus data em api_json",
+      "status": "coordinator_fix_confirmed_by_reading",
+      "evidence": "api_json retorna o payload completo; os chamadores de status acessam payload['status']. Não foi reaplicada a suposição de envelope data."
+    },
+    {
+      "topic": "Isolamento dos dois perfis novos",
+      "status": "no_direct_private_profile_access_found_in_reviewed_path",
+      "evidence": "Os helpers de ambiente herdam somente variáveis de sistema permitidas e redirecionam HOME, USERPROFILE, APPDATA, LOCALAPPDATA e XDG para o temporário privado. A importação OpenCode é desativada. Isso é leitura de código, não uma execução de produto nem uma certificação de sandbox."
+    },
+    {
+      "topic": "Inferência baseada só no HTTP 200 ou modelo selecionado",
+      "status": "not_found",
+      "evidence": "O helper exige resposta concluída não vazia, uma única resposta de assistente, modelo de sessão exato e verify_relay_identity. Este último cruza host/modelo fixados, TLS, WarpProxy, término SSE e hash/tamanho do texto real com o texto da sessão. Isso sustenta o desenho da verificação; não é prova de uma chamada remota nesta rodada."
+    }
+  ],
+  "verification": {
+    "commands_executed": [
+      {
+        "command": "py -3.13 -B -",
+        "kind": "Sondagens sintéticas com import de make_source_archive, ROOT/git/deliveryInputs simulados e AST de predicados/helpers. Nenhum entry point main foi chamado.",
+        "shell_id": "sh_264898f240010KDZZdUvEQp0Xe",
+        "outcome": "Quatro caminhos privados sintéticos selecionados sem transformação; predicado não vazio aprovado; cleanup de raiz já encerrada aprovado sem inventário; nenhuma chamada digest depois do lock na inferência; zero divergências do freeze de catálogos."
+      },
+      {
+        "command": "py -3.13 -B -",
+        "kind": "AST de oito tools, predicado de nomes de perfil e BaseServer com espera substituída por observador, sem socket/thread.",
+        "outcome": "Oito arquivos com sintaxe válida; predicado de nomes aprovou corpos diferentes; shutdown tentou esperar um servidor que nunca executou serve_forever."
+      }
+    ],
+    "synthetic_results": {
+      "private_docs_selected_unchanged": [
+        "docs/.env",
+        "docs/integrations.json",
+        "docs/profile/auth.json",
+        "docs/evidence.private.log"
+      ],
+      "nonempty_catalog_predicate_accepted": true,
+      "exited_root_cleanup": {"tree_termination_confirmed": true, "exited": true},
+      "inference_digest_lines": [37, 38],
+      "inference_lock_line": 71,
+      "inference_digest_lines_after_lock": [],
+      "profile_name_predicate_accepted_with_different_body_hashes": true,
+      "fixture_body_before_sha256": "223d942314187a15952aee74b162513f9f194671d32a2ee157e28104134b3543",
+      "fixture_body_after_sha256": "29f0af14f449f4f609d65e17519886d1150a023dff90ef7bacfd23d42811efba",
+      "unstarted_server_shutdown_event_set": false,
+      "shutdown_called_wait_without_started_server": true,
+      "catalog_freeze_mismatches": []
+    },
+    "not_executed": [
+      "check_060_product.py main",
+      "check_060_inference.py main",
+      "test_060_docs_export.py entry point",
+      "make_source_archive.py archive/main",
+      "prepare_github.py main",
+      "motor instalado ou novo",
+      "modelos, navegadores, build, instalação, publicação ou comandos WARP"
+    ]
+  },
+  "reviewed_sha256": {
+    "tools/check_060_product.py": "02e547eee74ad3b6455b657023208ed9fce82891182b528d4a367573efc6868b",
+    "tools/check_060_inference.py": "65be1f3e097074eaab733bf623f16ca25a51feb2c0074b462acf7132d1bacfd6",
+    "tools/make_source_archive.py": "df0d61ccfffe29cc20ac5c5cb80e1258bc7e402b5026a96f19761cd0c9ea3c2f",
+    "tools/test_060_docs_export.py": "8da851a9d8b4ebefde9c3c3c1da5423376cd9ec03d8055f3a2c2fd790a987787",
+    "tools/check_050_infinite.py": "8925494720508de0d60e29a625460bc61c0e50727933fe2e37f5507663b169f6",
+    "tools/check_studio_020.py": "9db90a3455bf2f70dfa22ee91304576e5dfe23c6c7e2651f5bfa44112e431611",
+    "tools/smoke_engine.py": "480a463a944203f83093ce695405cedec30e513cec1824a77c641a6bb9b0b02c",
+    "tools/prepare_github.py": "805da05e45863d14b33cd8012bc4caf35f8ae1a0b99c0cb54a2c9555351c693c"
+  },
+  "catalog_freeze": {
+    "report": "analysis/release-0.6.0-stability-catalogs.json",
+    "report_sha256": "30b062b83b80f36e4d824bd56f3559ef3a47578bec7e97e562166069d95ee4c4",
+    "files_checked": 8,
+    "mismatches": [],
+    "production_or_test_files_changed_by_this_review": false,
+    "prior_source_tests": "54 testes / 427 asserções da rodada anterior; não foram recontados como testes novos nesta revisão."
+  },
+  "compiled_validation": {
+    "coordinator_reported_baseline": "31/31 no motor antigo 75d0e17721089772a92eaa3a650a4af84dc30d7ea3129de314eea4342f980611, conforme mensagem do main. Não foi reexecutado ou auditado como evidência primária nesta revisão.",
+    "new_engine": "Aguardando origem e identidade do novo motor fornecidas pelo main após os demais freezes.",
+    "source_or_static_review_approves_new_engine": false
+  },
+  "publication": {
+    "performed_by_this_review": false,
+    "state": "0.6.0 ainda em estabilização; integração, correções dos tools, validação compilada e publicação pertencem ao main."
+  },
+  "limits": [
+    "Os achados estão vinculados aos hashes revisados. Alterações concorrentes posteriores exigem nova leitura dos trechos relevantes.",
+    "As sondagens não executam o fluxo completo dos quatro tools. Reprodução de predicados e seleção não equivale a inferência, prova compilada ou empacotamento real.",
+    "O caso de exportação usa apenas marcadores sintéticos; não foi demonstrada nem pesquisada a presença de segredo real em docs.",
+    "O caso de deadlock deriva do contrato do BaseServer e foi observado com Event.wait substituído, sem provocar uma espera real indefinida.",
+    "Não foram modificados os oito fixes congelados, os helpers do main, documentos, inventários, versões, perfis, JSONC original ou referências preservadas."
+  ]
+}

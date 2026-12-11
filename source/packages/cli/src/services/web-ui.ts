@@ -36,6 +36,8 @@ export const handler = Effect.fn("cli.web-ui.handler")(function* (options?: {
         url.pathname.startsWith("/api/") ||
         url.pathname.startsWith("/auth/") ||
         url.pathname.startsWith("/_larpcode/") ||
+        // CatHorizon management routes share the authenticated API graph.
+        url.pathname.startsWith("/_cathorizon/") ||
         url.pathname === "/openapi.json"
       )
         return yield* api.pipe(
@@ -51,20 +53,22 @@ function serveUI(
   assets: AssetMap,
   brotli: BrotliMap | undefined,
 ) {
-  const key = url.pathname.replace(/^\//, "")
+  const key = url.pathname === "/docs" || url.pathname === "/docs/"
+    ? "docs/index.html"
+    : url.pathname.replace(/^\//, "")
   // A browser that takes brotli gets the embedded bytes as they are, so the server decompresses nothing. The HTML stays
   // decoded, because its CSP hashes the inline theme script.
-  const encoded = key !== "index.html" && acceptsBrotli(request.headers["accept-encoding"]) ? brotli?.[key] : undefined
+  const encoded = !key.endsWith(".html") && acceptsBrotli(request.headers["accept-encoding"]) ? brotli?.[key] : undefined
   const requested = encoded ?? assets[key]
-  if ((key.startsWith("_assets/") || key.startsWith("icons/")) && requested === undefined)
+  if ((key.startsWith("_assets/") || key.startsWith("icons/") || key.startsWith("docs/")) && requested === undefined)
     return Effect.succeed(HttpServerResponse.empty({ status: 404, headers: { "cache-control": "no-store" } }))
   const name = requested !== undefined ? key : "index.html"
   const file = requested ?? assets["index.html"]
   if (file === undefined) return Effect.succeed(HttpServerResponse.empty({ status: 404 }))
   if (request.method !== "GET" && request.method !== "HEAD")
     return Effect.succeed(HttpServerResponse.empty({ status: 405 }))
-  const html = name === "index.html"
-  const revalidate = html || name === "sw.js" || name === "registerSW.js"
+  const html = name.endsWith(".html")
+  const revalidate = html || name.startsWith("docs/") || name === "sw.js" || name === "registerSW.js"
   const headers = {
     "content-type": FSUtil.mimeType(name),
     "cache-control": revalidate ? "no-cache" : "public, max-age=31536000, immutable",

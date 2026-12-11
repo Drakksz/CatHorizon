@@ -22,11 +22,12 @@ function Test-Case([string] $Id, [scriptblock] $Body) {
 }
 
 function Invoke-Scenario([string] $Operation, [hashtable] $Options = @{}, [hashtable] $Replies = @{}) {
-    $config = @{ Installed=$true; AfterMsi=$true; MsiExit=0; RejectSignature=''; DownloadFailure=$false; ProxyFailure=$false; ServiceState='Running'; ForeignService=$false; GuiRunning=$false; GuiExit=$false; Autostart='1'; Egress='warp'; Network=$true; LocalProxy=$false; LocalProxyHealthy=$true; LocalProxyMissing=$false; LocalProxyForeignUrl=$false }
+    $config = @{ Installed=$true; AfterMsi=$true; MsiExit=0; RejectSignature=''; DownloadFailure=$false; ProxyFailure=$false; ServiceState='Running'; ForeignService=$false; GuiRunning=$false; GuiExit=$false; GuiStartFailure=$false; GuiExitOnConnect=$false; GuiRestartFailure=$false; GuiDelay=0; GuiOtherSession=$false; GuiOtherPath=$false; Autostart='1'; Egress='warp'; ForceTor=$null; Settings=$null; CorruptSettings=$false; Network=$true; LocalProxy=$false; LocalProxyHealthy=$true; LocalProxyMissing=$false; LocalProxyForeignUrl=$false }
     foreach ($key in $Options.Keys) { $config[$key] = $Options[$key] }
     $state = [pscustomobject]@{ Steps=(New-Object 'Collections.Generic.List[string]'); Commands=(New-Object 'Collections.Generic.List[string]'); Output=(New-Object 'Collections.Generic.List[object]'); Counts=@{}; Downloads=0; MsiCalls=0; SleepCalls=0; ProxyCalls=0; Error=$null; Present=$config.Installed; ServiceState=$config.ServiceState }
     $state | Add-Member -NotePropertyName GuiRunning -NotePropertyValue $config.GuiRunning
     $state | Add-Member -NotePropertyName GuiLaunches -NotePropertyValue 0
+    $state | Add-Member -NotePropertyName GuiQueries -NotePropertyValue 0
     $state | Add-Member -NotePropertyName LocalProxyHealthy -NotePropertyValue $config.LocalProxyHealthy
     $state | Add-Member -NotePropertyName LocalProxyLaunches -NotePropertyValue 0
     $root = Join-Path $script:TemporaryRoot ([Guid]::NewGuid().ToString('N'))
@@ -59,7 +60,13 @@ function Invoke-Scenario([string] $Operation, [hashtable] $Options = @{}, [hasht
         [IO.File]::WriteAllText($env:CATHORIZON_NETWORK_CONFIG, ('{"connect_warp":'+$config.Network.ToString().ToLowerInvariant()+'}'))
         $env:CATHORIZON_WARP_AUTOSTART = $config.Autostart
         $env:LARPCODE_EGRESS = $config.Egress
-        Remove-Item Env:LARPCODE_FORCE_TOR -ErrorAction SilentlyContinue
+        $env:LARPCODE_FORCE_TOR = $config.ForceTor
+        if ($config.Settings -or $config.CorruptSettings) {
+            $settingsDirectory = Join-Path $root 'data\opencode'
+            $null = [IO.Directory]::CreateDirectory($settingsDirectory)
+            $settingsText = if ($config.CorruptSettings) { '{invalid-json' } else { $config.Settings | ConvertTo-Json -Compress }
+            [IO.File]::WriteAllText((Join-Path $settingsDirectory 'larpcode-settings.json'), $settingsText)
+        }
         $module = New-Module -Name ('CatHorizonOffline_'+[Guid]::NewGuid().ToString('N')) -ArgumentList $script:Definitions,$state,$config,$Replies,$cli -ScriptBlock {
             param($Definitions,$State,$Config,$Replies,$Cli)
             . ([scriptblock]::Create($Definitions))
@@ -99,7 +106,11 @@ function Invoke-Scenario([string] $Operation, [hashtable] $Options = @{}, [hasht
             }
             function Get-Process([string] $Name) {
                 if ($Name -ne 'Cloudflare WARP') { throw 'Consulta de processo inesperada.' }
-                if ($script:State.GuiRunning) { [pscustomobject]@{SessionId=[Diagnostics.Process]::GetCurrentProcess().SessionId;Path=(Join-Path (Split-Path -Parent $script:Cli) 'Cloudflare WARP.exe');Id=12345} }
+                $script:State.GuiQueries++
+                if ($script:State.GuiLaunches -eq 0 -and ($script:Config.GuiOtherSession -or $script:Config.GuiOtherPath)) {
+                    [pscustomobject]@{SessionId=([Diagnostics.Process]::GetCurrentProcess().SessionId + [int]$script:Config.GuiOtherSession);Path=$(if ($script:Config.GuiOtherPath) { 'C:\fixture-foreign\Cloudflare WARP.exe' } else { Join-Path (Split-Path -Parent $script:Cli) 'Cloudflare WARP.exe' });Id=54321}
+                }
+                if ($script:State.GuiRunning -and $script:State.GuiQueries -gt $script:Config.GuiDelay) { [pscustomobject]@{SessionId=[Diagnostics.Process]::GetCurrentProcess().SessionId;Path=(Join-Path (Split-Path -Parent $script:Cli) 'Cloudflare WARP.exe');Id=12345} }
             }
             function Get-LocalProxyHealth([Uri] $Uri) {
                 if ($Uri.Host -ne '127.0.0.1') { throw 'Health externo recusado pelo mock.' }
@@ -112,6 +123,8 @@ function Invoke-Scenario([string] $Operation, [hashtable] $Options = @{}, [hasht
             }
             function Start-Process([string] $FilePath,[string] $ArgumentList,[string] $Verb,[string] $WorkingDirectory,[switch] $Wait,[switch] $PassThru) {
                 if ($FilePath -eq (Join-Path (Split-Path -Parent $script:Cli) 'Cloudflare WARP.exe')) {
+                    if ($script:Config.GuiStartFailure -or ($script:Config.GuiRestartFailure -and $script:State.GuiLaunches -gt 0)) { throw 'Falha simulada ao abrir interface WARP.' }
+                    $script:State.Steps.Add('gui-start-mock')
                     $script:State.GuiLaunches++
                     $script:State.GuiRunning = -not $script:Config.GuiExit
                     $result=[pscustomobject]@{Id=12345}
@@ -144,6 +157,7 @@ function Invoke-Scenario([string] $Operation, [hashtable] $Options = @{}, [hasht
             function Invoke-Warp([string] $Cli,[string[]] $Arguments) {
                 if ($Cli -ne $script:Cli) { throw 'warp-cli real bloqueado.' }
                 $key=$Arguments -join ' '
+                if ($key -eq 'connect' -and $script:Config.GuiExitOnConnect) { $script:State.GuiRunning=$false }
                 $script:State.Commands.Add($key); $script:State.Steps.Add($key)
                 if (-not $script:Replies.ContainsKey($key)) { throw "Comando não permitido pelo mock: $key" }
                 $index=0
@@ -172,6 +186,9 @@ function Invoke-Scenario([string] $Operation, [hashtable] $Options = @{}, [hasht
                 'install-only' { Invoke-WarpSetup $true $false }
                 'connect-only' { Invoke-WarpSetup $false $true }
                 'startup' { Invoke-WarpStartup }
+                'gui-only' { Invoke-WarpStartup -GuiOnly }
+                'gui-repeated' { Invoke-WarpStartup -GuiOnly; Invoke-WarpStartup -GuiOnly }
+                'gui-reopened' { Invoke-WarpStartup -GuiOnly; $script:State.GuiRunning=$false; Invoke-WarpStartup -GuiOnly }
                 'local-proxy' { Invoke-LocalProxyStartup }
             } } $Operation | ForEach-Object { $state.Output.Add($_) }
         } catch { $state.Error=$_.Exception.Message }
@@ -197,7 +214,7 @@ $sourceHash=Get-BytesHash $sourceBytes
 $tokens=$null; $errors=$null
 $ast=[Management.Automation.Language.Parser]::ParseInput([Text.Encoding]::UTF8.GetString($sourceBytes).TrimStart([char]0xfeff),$sourceFullPath,[ref]$tokens,[ref]$errors)
 Assert-Check ($errors.Count -eq 0) 'network.ps1 inválido; nada carregado.'
-$names=@('Assert-OfficialUri','Assert-CloudflareSignature','Get-WarpInstallation','Install-Warp','Invoke-WarpMsi','Test-WarpProxySettings','Connect-Warp','Invoke-WarpSetup','Start-WarpGui','Invoke-WarpStartup','Get-LocalProxyHealth','Start-LocalProxyLauncher','Invoke-LocalProxyStartup')
+$names=@('Assert-OfficialUri','Assert-CloudflareSignature','Get-WarpInstallation','Install-Warp','Invoke-WarpMsi','Test-WarpProxySettings','Connect-Warp','Invoke-WarpSetup','Start-WarpGui','Get-NetworkEgress','Get-WarpStartupPolicy','Invoke-WarpStartup','Get-LocalProxyHealth','Start-LocalProxyLauncher','Invoke-LocalProxyStartup')
 $nodes=@($ast.FindAll({param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst]},$false))
 $definitions=@(); $records=@()
 foreach ($name in $names) {
@@ -282,7 +299,8 @@ try {
     Test-Case 'startup-reconnects-and-launches-signed-gui-without-msi' {
         $result=Invoke-Scenario 'startup'
         $evidence=Assert-Scenario $result $order
-        Assert-Check ($result.Output[0].connection.connected -and $result.Output[0].gui.running -and $result.GuiLaunches -eq 1) 'Startup não confirmou GUI e conexão.'
+        Assert-Check ($result.Output[0].connection.connected -and $result.Output[0].gui.running -and $result.GuiLaunches -eq 1 -and -not $result.Output[0].gui.reused) 'Startup não confirmou GUI nova e conexão.'
+        Assert-Check ($result.Steps.IndexOf('gui-start-mock') -lt $result.Steps.IndexOf('--version')) 'Conexão tentou iniciar antes da GUI.'
         $evidence
     }
     Test-Case 'startup-reuses-existing-gui' {
@@ -290,6 +308,16 @@ try {
         $evidence=Assert-Scenario $result $order
         Assert-Check ($result.GuiLaunches -eq 0 -and $result.Output[0].gui.reused) 'Interface duplicada.'
         $evidence
+    }
+    Test-Case 'startup-reopens-gui-that-exited-while-connecting' {
+        $result=Invoke-Scenario 'startup' @{GuiExitOnConnect=$true}
+        $evidence=Assert-Scenario $result $order
+        Assert-Check ($result.GuiLaunches -eq 2 -and $result.GuiRunning -and $result.Output[0].gui.running -and -not $result.Output[0].gui.reused) 'Startup aceitou o estado antigo da GUI, encerrada durante connect.'
+        $evidence
+    }
+    Test-Case 'startup-fails-if-gui-cannot-reopen-after-connect' {
+        $result=Invoke-Scenario 'startup' @{GuiExitOnConnect=$true;GuiRestartFailure=$true}
+        Assert-Scenario $result $order 'Falha simulada ao abrir interface WARP.'
     }
     foreach ($option in @(@{Autostart='0'},@{Egress='tor'},@{Network=$false})) {
         Test-Case ('startup-skips-'+($option.Keys -join '-')) {
@@ -303,10 +331,113 @@ try {
         Assert-Scenario (Invoke-Scenario 'startup' @{Installed=$false}) @() 'WARP configurado, mas ausente'
     }
     Test-Case 'startup-rejects-unsigned-gui' {
-        Assert-Scenario (Invoke-Scenario 'startup' @{RejectSignature='Cloudflare WARP.exe'}) $order 'Assinatura simulada inválida'
+        Assert-Scenario (Invoke-Scenario 'startup' @{RejectSignature='Cloudflare WARP.exe'}) @() 'Assinatura simulada inválida'
     }
     Test-Case 'startup-reports-gui-exit-as-failure' {
-        Assert-Scenario (Invoke-Scenario 'startup' @{GuiExit=$true}) $order 'interface WARP encerrou'
+        Assert-Scenario (Invoke-Scenario 'startup' @{GuiExit=$true}) @() 'interface WARP encerrou'
+    }
+    Test-Case 'startup-gui-opens-before-a-connection-failure' {
+        $result=Invoke-Scenario 'startup' @{} @{'connect'=@{ExitCode=5;Text='Denied'}}
+        $evidence=Assert-Scenario $result $order[0..7] 'connect falhou'
+        Assert-Check ($result.GuiLaunches -eq 1 -and $result.GuiRunning) 'GUI não abriu antes da conexão falhar.'
+        $evidence
+    }
+    Test-Case 'startup-gui-start-error-is-detectable' {
+        Assert-Scenario (Invoke-Scenario 'startup' @{GuiStartFailure=$true}) @() 'Falha simulada ao abrir interface'
+    }
+    Test-Case 'gui-only-does-not-connect-or-start-external-proxy' {
+        $result=Invoke-Scenario 'gui-only' @{LocalProxy=$true;LocalProxyHealthy=$false;LocalProxyMissing=$true}
+        $evidence=Assert-Scenario $result @()
+        Assert-Check ($result.GuiLaunches -eq 1 -and $result.Output[0].gui.running -and $null -eq $result.Output[0].connection -and $result.LocalProxyLaunches -eq 0) 'Fase GUI alterou transporte ou dependeu do proxy externo.'
+        $evidence
+    }
+    Test-Case 'gui-only-repeated-launch-reuses-gui' {
+        $result=Invoke-Scenario 'gui-repeated'
+        Assert-Check (-not $result.Error -and $result.Output.Count -eq 2 -and $result.Commands.Count -eq 0 -and $result.GuiLaunches -eq 1 -and $result.Output[1].gui.reused) 'Duas aberturas duplicaram a interface WARP.'
+    }
+    Test-Case 'gui-only-reopens-after-user-closed-it-with-engine-alive' {
+        $result=Invoke-Scenario 'gui-reopened'
+        Assert-Check (-not $result.Error -and $result.Output.Count -eq 2 -and $result.Commands.Count -eq 0 -and $result.GuiLaunches -eq 2 -and $result.Output[1].gui.running) 'Reabertura não restaurou a GUI ausente.'
+    }
+    Test-Case 'gui-only-allows-delayed-single-instance-handoff' {
+        $result=Invoke-Scenario 'gui-only' @{GuiDelay=6}
+        $evidence=Assert-Scenario $result @()
+        Assert-Check ($result.GuiLaunches -eq 1 -and $result.SleepCalls -eq 6 -and $result.Output[0].gui.running) 'Handoff lento gerou duplicação ou falso erro.'
+        $evidence
+    }
+    Test-Case 'gui-concurrent-callers-launch-only-one-instance' {
+        $guiDirectory=Join-Path $script:TemporaryRoot 'concurrent-gui'
+        $null=[IO.Directory]::CreateDirectory($guiDirectory)
+        [IO.File]::WriteAllText((Join-Path $guiDirectory 'Cloudflare WARP.exe'), 'NON EXECUTABLE GUI fixture')
+        $shared=[hashtable]::Synchronized(@{running=$false;launches=0})
+        $gate=New-Object Threading.CountdownEvent(2)
+        $workers=New-Object 'Collections.Generic.List[object]'
+        $guiDefinition=($nodes | Where-Object {$_.Name -ceq 'Start-WarpGui'}).Extent.Text
+        $workerScript={
+            param($Definition,$Shared,$Gate,$Cli)
+            $ErrorActionPreference='Stop'
+            . ([scriptblock]::Create($Definition))
+            $script:GuiFixture=$Shared
+            $script:GuiPath=Join-Path (Split-Path -Parent $Cli) 'Cloudflare WARP.exe'
+            function Assert-CloudflareSignature([string] $Path) { if ($Path -cne $script:GuiPath) { throw 'Unexpected signature fixture path' } }
+            function Get-Process([string] $Name) {
+                if ($Name -cne 'Cloudflare WARP') { throw 'Unexpected process lookup' }
+                if ($script:GuiFixture.running) { [pscustomobject]@{SessionId=[Diagnostics.Process]::GetCurrentProcess().SessionId;Path=$script:GuiPath;Id=12345} }
+            }
+            function Start-Process([string] $FilePath,[string] $WorkingDirectory,[switch] $PassThru) {
+                if ($FilePath -cne $script:GuiPath -or -not $PassThru) { throw 'Real process blocked by fixture' }
+                $script:GuiFixture.launches++
+                $script:GuiFixture.running=$true
+                $result=[pscustomobject]@{Id=12345}
+                $result | Add-Member ScriptMethod Dispose {}
+                return $result
+            }
+            function Start-Sleep([int] $Milliseconds) { if ($Milliseconds -ne 200) { throw 'Unexpected fixture wait' } }
+            $null=$Gate.Signal()
+            if (-not $Gate.Wait(5000)) { throw 'Concurrent fixture did not synchronize' }
+            Start-WarpGui $Cli
+        }
+        try {
+            foreach ($index in 1..2) {
+                $shell=[PowerShell]::Create()
+                $null=$shell.AddScript($workerScript.ToString()).AddArgument($guiDefinition).AddArgument($shared).AddArgument($gate).AddArgument((Join-Path $guiDirectory 'warp-cli.exe'))
+                $workers.Add([pscustomobject]@{shell=$shell;pending=$shell.BeginInvoke()})
+            }
+            $outputs=@(foreach ($worker in $workers) {
+                Assert-Check ($worker.pending.AsyncWaitHandle.WaitOne(15000)) 'Concurrent GUI fixture timed out.'
+                $worker.shell.EndInvoke($worker.pending)
+                Assert-Check (-not $worker.shell.HadErrors) 'Concurrent GUI fixture failed.'
+            })
+            Assert-Check ($shared.launches -eq 1 -and $outputs.Count -eq 2 -and @($outputs | Where-Object {$_.running -eq $true}).Count -eq 2 -and @($outputs | Where-Object {$_.reused -eq $true}).Count -eq 1) 'Concurrent callers duplicated or lost the GUI.'
+            @{concurrent_callers=2;gui_launches_mocked=$shared.launches;running_reports=$outputs.Count;real_processes_started=0}
+        } finally {
+            foreach ($worker in $workers) { $worker.shell.Dispose() }
+            $gate.Dispose()
+        }
+    }
+    foreach ($option in @(@{GuiOtherSession=$true},@{GuiOtherPath=$true})) {
+        Test-Case ('gui-only-does-not-reuse-'+($option.Keys -join '-')) {
+            $result=Invoke-Scenario 'gui-only' $option
+            $evidence=Assert-Scenario $result @()
+            Assert-Check ($result.GuiLaunches -eq 1 -and -not $result.Output[0].gui.reused) 'GUI de outra sessão ou caminho foi aceita.'
+            $evidence
+        }
+    }
+    foreach ($option in @(@{Autostart='0'},@{Autostart=' FALSE '},@{Autostart='off'},@{Autostart='No'},@{Egress=' ToR '},@{Egress='';Settings=@{egress='tor';forceTor=$false}},@{Egress='invalid';ForceTor=' Yes ';Settings=@{egress='warp'}},@{Network=$false})) {
+        Test-Case ('gui-only-skips-preference-'+($option | ConvertTo-Json -Compress)) {
+            $result=Invoke-Scenario 'gui-only' $option
+            $evidence=Assert-Scenario $result @()
+            Assert-Check ($result.Output[0].skipped -and $result.GuiLaunches -eq 0 -and $result.LocalProxyLaunches -eq 0) 'Preferência OFF/Tor ignorada.'
+            $evidence
+        }
+    }
+    foreach ($option in @(@{Egress='warp';ForceTor='true';Settings=@{egress='tor'}},@{Egress='invalid';ForceTor=' OFF ';Settings=@{egress='tor'}},@{Egress='';Settings=@{egress='warp';forceTor=$true}},@{Egress='';CorruptSettings=$true})) {
+        Test-Case ('gui-only-canonical-egress-'+($option | ConvertTo-Json -Compress)) {
+            $result=Invoke-Scenario 'gui-only' $option
+            $evidence=Assert-Scenario $result @()
+            Assert-Check (-not $result.Output[0].skipped -and $result.GuiLaunches -eq 1) 'Precedência canônica WARP divergente.'
+            $evidence
+        }
     }
     Test-Case 'auto-existing-signed-no-download-no-msi-no-new-registration' {
         $result=Invoke-Scenario 'auto'

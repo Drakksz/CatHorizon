@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "status": "passed_metadata_reads",
+  "recorded_at_utc": "2026-12-10T23:37:53.311Z",
+  "responsible": "auxiliary-4; summarized by coordinator",
+  "scope": "Real read-only metadata HTTP requests through source catalog handlers with an isolated profile; no compiled product or inference",
+  "http_200_requests": 9,
+  "credentials_used": false,
+  "jb_prompt_bodies_downloaded": false,
+  "external_model_called": false,
+  "installed_profile_count_before": 0,
+  "installed_profile_count_after": 0,
+  "autojb_selection_preserved": "auto",
+  "autojb_enabled_preserved": false,
+  "repository": {
+    "repository": "togg53192-cmd/jailbreaks",
+    "commit": "a62a6ca25a5d3233a98e6b4ec86c743e8b04b712",
+    "tree_entries": 94,
+    "available_profile_metadata": 68,
+    "tree_metadata_sha256": "face2a1c445b6f05f29cd7b2d961d2b460e22c5cbecea4e772fcfa4000dca426",
+    "refresh_after_conditional_check": "not_modified"
+  },
+  "public_apis": {
+    "requires_marketplace_key": false,
+    "available_metadata_entries": 48,
+    "entries_read": 12,
+    "categories": 3,
+    "models": 118,
+    "metadata_sha256": "b266a31242fab03e2bae06405b0cc1a49ce6039806e6ddbe69d84304763339eb",
+    "provider_credentials_may_still_be_required": true,
+    "grants_infinite": false,
+    "inference_verified": false
+  },
+  "public_jailbreaks": {
+    "available_metadata_entries": 63,
+    "entries_read": 12,
+    "metadata_sha256": "be8210c5e460b9be3944ef662df846c14288f0b47908f5a225b47120882e1c45",
+    "automatic_local_overwrite": false
+  },
+  "source_report_sha256": "6c931f3255c666a03c06c6a9b44858235772b7b294c2c6356c3c50309ebda9ef",
+  "limits": [
+    "Counts are remote catalog metadata observed in one run, not a guarantee of current availability.",
+    "A free-tier listing may still require a provider account/key and may enforce quotas.",
+    "No JB body, ComboStore content, private key, model call, installation or publication was accessed."
+  ]
+}

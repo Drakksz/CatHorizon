@@ -105,7 +105,7 @@ var e = {
   "ui.sessionTurn.error.freeUsageExceeded": `Gratis gebruik overschreden`,
   "ui.sessionTurn.error.addCredits": `Tegoed toevoegen`,
   "dialog.usageExceeded.freeTier.title": `Gratis limiet bereikt`,
-  "dialog.usageExceeded.freeTier.description": `Abonneer je voor $ 10 per maand op GambiarraCode Go voor betrouwbare toegang tot de beste open-sourcemodellen.`,
+  "dialog.usageExceeded.freeTier.description": `Abonneer je voor $ 10 per maand op CatHorizon Go voor betrouwbare toegang tot de beste open-sourcemodellen.`,
   "dialog.usageExceeded.freeTier.actionLabel": `Abonneer je`,
   "ui.sessionTurn.status.delegating": `Werk delegeren`,
   "ui.sessionTurn.status.planning": `Volgende stappen plannen`,

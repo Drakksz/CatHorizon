@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "reviewed_date_utc": "2026-12-11",
+  "responsible": "auxiliary-2",
+  "status": "no_visual_blocker_in_reviewed_captures_installed_validation_pending",
+  "scope": "Leitura de dois recibos e oito PNGs existentes de product/session; nenhuma execução do produto ou navegador.",
+  "identity_from_receipts": {
+    "engine_sha256": "aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b",
+    "compiled_inputs_sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8",
+    "both_receipts_agree": true,
+    "binary_rehashed_by_reviewer": false
+  },
+  "evidence": {
+    "private_directory_basename": "cathorizon-060-stability-artifact-final-1",
+    "receipts": [
+      {"path": "product/result.json", "sha256": "258f04c3a39d5ea1ab40e253073aed21db391bd3b8add62554df5710ea668df8", "recorded_passes": 31, "recorded_checks": 31},
+      {"path": "session/result.json", "sha256": "dc00a9c7f0d1908135212437b2f8bec76e60b0ab0ee24f3ece424c0afe359e9e", "recorded_passes": 15, "recorded_checks": 15}
+    ],
+    "captures_reviewed": [
+      "product/compiled-docs-search.png",
+      "product/compiled-docs-mobile.png",
+      "session/session-first-inline.png",
+      "session/session-first-panel.png",
+      "session/session-second-inline.png",
+      "session/session-second-panel.png",
+      "session/canonical-session-return.png",
+      "session/profile-analytics-real-4950.png"
+    ],
+    "all_eight_png_hashes_and_sizes_match_receipts": true,
+    "page_and_console_errors_in_both_receipts": [],
+    "outbound_browser_requests_in_both_receipts": [],
+    "tests_reexecuted": 0,
+    "captures_published": false
+  },
+  "observations": {
+    "docs": "Docs servidos pelo motor compilado e capturados em navegador headless. Busca WARP mostra três resultados; marca de gato, títulos, campo de busca e navegação estão legíveis. O quadro móvel de Proxy e provedores tem texto legível e sem corte horizontal aparente no trecho capturado.",
+    "usage": "Painéis mostram totais de sessão 1.910 e 4.930 com entrada, saída, reasoning, cache e custo legíveis. A segunda captura inline mostra 4,9 mil no composer e Acesso junto ao Enhancer. Analytics posterior mostra 5 mil para total/hoje, modelo verifier/usage-fixture e heatmap; o recibo registra 4.950 tokens após atualização normal do cache.",
+    "cache_timing": "Os dois painéis iniciais ainda mostram perfil com zero tokens; a captura posterior e o recibo mostram a atualização para 4.950. Não foi tratado como total de sessão perdido.",
+    "pets": "O botão Pets aparece nas capturas de sessão, mas nenhum mascote está desenhado. Estas imagens não comprovam frajola, dimensões 60x55, dupla, movimento ou persistência de OFF.",
+    "session_navigation": "A captura de retorno mostra duas abas e a sessão A selecionada. A distinção de totais entre sessões é resultado do recibo 15/15, não inferência de todos os estados a partir de uma imagem."
+  },
+  "findings": {
+    "blockers": 0,
+    "major": 0,
+    "minor": [
+      {"area": "Docs: excerpts de busca", "capture": "product/compiled-docs-search.png", "observation": "Há junções de palavras, como Windows.Aguarde e Rede e WARPEscolha. Limite conhecido, sem impedir leitura dos títulos ou seleção dos resultados; nenhuma alteração de fonte nesta revisão."},
+      {"area": "Uso: cartão do total", "capture": "session/session-second-panel.png", "observation": "O sufixo inclui cache termina em reticências. O número 4.930 e o rótulo explicativo inferior permanecem legíveis; achado menor de apresentação."}
+    ]
+  },
+  "limits": [
+    "Revisão visual restrita aos quadros fornecidos e aos resultados já registrados; não aprova todas as telas ou o aplicativo inteiro.",
+    "Docs compilados em headless não constituem prova do host nativo ou da aplicação instalada. Validação nativa instalada permanece pendente com o main.",
+    "Sessão usa SSE de fixture local com persistência real do produto; não demonstra inferência upstream.",
+    "Sem nova consulta de catálogo, modelo, perfil, logs, fontes, build ou instalação. Resultados de gateway informados pelo main não foram revalidados aqui.",
+    "Ausência de pets nestes quadros não comprova preferência OFF persistida nem falha do renderer."
+  ],
+  "freeze": {
+    "previous_nine_assets_unchanged_by_this_review": true,
+    "sources_rechecked": false,
+    "only_file_written": "analysis/release-0.6.0-stability-visual-review.json",
+    "subdelegation_performed": false,
+    "source_change_requested": false,
+    "next_owner": "Main: validação nativa instalada e aceite final do produto."
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "review_date_utc": "2026-12-11",
+  "responsible": "aux4",
+  "status": "targeted_real_zip_checks_passed_with_provenance_note",
+  "scope": "Revisão independente e somente leitura dos ZIPs e manifestos do candidato 4. Conferência dos documentos reais, exclusões de caminhos, bytes selecionados ligados ao motor compilado, origem declarada e scan limitado de marcadores nos relatórios novos arquivados. Não foi repetido verify_release.py completo.",
+  "changed_files": ["analysis/release-0.6.0-stability-package-review.json"],
+  "team": {
+    "role": "Auxiliar 4 da equipe existente de cinco, sem subdelegação.",
+    "other_agents": "Os trabalhos dos demais auxiliares e os resultados de runtime, host, instalador e publicação permanecem sob responsabilidade da coordenação."
+  },
+  "summary": {
+    "docs_exact_bytes": true,
+    "private_or_generated_selection_paths_present": 0,
+    "docs_paths_rejected_by_public_policy": 0,
+    "targeted_compiled_files_checked": 12,
+    "targeted_compiled_hash_mismatches": 0,
+    "compiled_manifest_exact_local_and_zip_bytes": true,
+    "payload_engine_matches_compiled_manifest": true,
+    "artifact_hashes_match_operator_release_and_sums": true,
+    "limited_marker_scan_findings": 0,
+    "blocking_findings_in_targeted_checks": 0,
+    "nonblocking_provenance_notes": 1,
+    "final_source_zip_approved": false
+  },
+  "candidate": {
+    "directory": "dist/release-0.6.0-stability-candidate-4",
+    "state": "Candidato identificado, anterior ao fechamento documental final. O main informou que este Source ZIP será histórico e que gerará outro preservando setup e payload.",
+    "artifacts": {
+      "CatHorizon-Source.zip": {
+        "bytes": 84831227,
+        "sha256": "f06525c30196190e51cbe371c032883321ffe979b3a3424836adb52da1af8d11",
+        "hash_computed_this_review": true,
+        "release_and_SHA256SUMS_match": true,
+        "stable_during_read": true
+      },
+      "CatHorizon-Payload.zip": {
+        "bytes": 352965626,
+        "sha256": "709d945cf5e0b3a257b6dee323e05001bacddb8c878de14509dfcff57fb9c316",
+        "hash_computed_this_review": true,
+        "release_and_SHA256SUMS_match": true,
+        "stable_during_read": true
+      },
+      "CatHorizon-Setup.exe": {
+        "bytes": 354768384,
+        "sha256": "9a0b8869a4aab73a627d09d59c812544c5c2b3aa9ad13f0575c76086eea4b227",
+        "hash_computed_this_review": true,
+        "release_and_SHA256SUMS_match": true,
+        "stable_during_read": true,
+        "executed": false
+      }
+    },
+    "release_json_sha256": "04768acd64dd5aa6234ec893d30280fe30db065c3da8420a13db28a29914955d",
+    "SHA256SUMS_sha256": "82e09cee44cdf6d8c54eb935003583dcdccf4c645f903f0de237d9b061e436ad"
+  },
+  "existing_integrity_receipt": {
+    "path": "dist/release-0.6.0-stability-candidate-4/integrity-verification.json",
+    "sha256": "98a7940982f56e1f62ddab165ff2380b2b913559220f0c14cb82e4813b43f4e2",
+    "success": true,
+    "payload_files": 39,
+    "source_files": 12984,
+    "required_inputs": 4768,
+    "source_inputs": 1822,
+    "web_inputs": 2976,
+    "setup_contains_exact_payload": true,
+    "scope": "Recibo primário existente lido e vinculado aos hashes do candidato. Não foram repetidos a verificação completa de todos os arquivos nem o teste de embedding do payload no setup."
+  },
+  "real_zip_docs": {
+    "checks": "Bytes lidos do ZIP real e comparados ao source-manifest, aos documentos locais somente em leitura e aos hashes registrados no freeze de exportação.",
+    "documents": [
+      {
+        "path": "docs/README.md",
+        "bytes": 5564,
+        "sha256": "de17008f2c5cd68c478de81da15ed69731d45a25ca668bfbca39bd4a8d5f21d2",
+        "source_manifest_matches": true,
+        "local_document_exact_bytes": true,
+        "export_freeze_matches": true
+      },
+      {
+        "path": "docs/source-map.md",
+        "bytes": 5795,
+        "sha256": "35b0e66709dde39bf5d2bebfadad65c06779057e8f8721d115f2ab7c865c9e7d",
+        "source_manifest_matches": true,
+        "local_document_exact_bytes": true,
+        "export_freeze_matches": true
+      }
+    ],
+    "canonical_docs_assets_checked": 5,
+    "official_icon_copies": [
+      {"docs": "source/packages/v5-web/assets/docs/cathorizon-icon.png", "brand": "assets/icon-256.png", "exact_archived_bytes": true},
+      {"docs": "source/packages/v5-web/assets/docs/favicon.png", "brand": "assets/icon-32.png", "exact_archived_bytes": true}
+    ],
+    "historical_docs_status_in_zip": "docs_source_frozen_new_artifact_and_publication_pending",
+    "final_documentation_closure_included": false
+  },
+  "real_zip_path_policy": {
+    "zip_entries_including_source_manifest": 12985,
+    "source_manifest_files": 12984,
+    "duplicate_casefold_paths": 0,
+    "unsafe_absolute_parent_traversal_control_or_backslash_paths": [],
+    "symlink_entries": [],
+    "source_manifest_extra_paths": [],
+    "unmanifested_paths_except_source_manifest": [],
+    "actual_top_level_docs_paths": ["docs/README.md", "docs/source-map.md"],
+    "canonical_docs_prefix": "source/packages/v5-web/assets/docs/",
+    "actual_docs_paths_checked_against_policy": 7,
+    "actual_docs_paths_rejected": [],
+    "blocked_fixture_spellings_checked": 57,
+    "blocked_fixture_spellings_present_in_real_zip": [],
+    "blocked_fixture_source": "PRIVATE_DOCS e GENERATED_DOCS de tools/test_060_docs_export.py, lidos por AST; nenhuma fixture foi adicionada ao projeto real.",
+    "generated_or_reference_selection_paths_present": [],
+    "selection_path_scope": "Nomes de referências recovered/, saídas dist/, snapshots github/, bancos .git, node_modules, target/out, caches/builds e logs .private.log; subárvores privadas de analysis/ também não apareceram.",
+    "nested_private_analysis_paths_present": [],
+    "limit": "A ausência no ZIP real comprova o conteúdo deste artefato. O comportamento diante de entradas privadas é coberto pelas regressões sintéticas anteriores, sem repetição nesta rodada."
+  },
+  "compiled_binding": {
+    "manifest_path": "analysis/release-0.6.0-engine-inputs.json",
+    "manifest_bytes": 889765,
+    "manifest_sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8",
+    "manifest_exact_local_and_archived_bytes": true,
+    "release_sourceBuildInputs_matches": true,
+    "version": "0.6.0",
+    "source_root": "source",
+    "source_inputs_declared": 1822,
+    "web_inputs_declared": 2976,
+    "engine": {
+      "payload_entry": "engine/opencode-cli.exe",
+      "bytes": 309555712,
+      "sha256": "aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b",
+      "stream_hash_computed_from_payload_zip": true,
+      "compiled_manifest_matches": true,
+      "operator_identity_matches": true,
+      "executed": false
+    },
+    "selected_archived_input_bytes": [
+      {"path": "source/packages/core/src/cathorizon-jb-repository-cache.ts", "bytes": 8843, "sha256": "5fdecd5ab9ba5dc78414a01918628a1e403693ebbaaafbcbe2271fb36fc5ca61"},
+      {"path": "source/packages/core/src/cathorizon-jb-repository.ts", "bytes": 14193, "sha256": "b18dd8b5bf9796b0c0184bfd06866d7a4aee55afb51c5267cf75fe854ba25a41"},
+      {"path": "source/packages/core/src/cathorizon-jb-repository-catalog.ts", "bytes": 10681, "sha256": "98f3a83d1347830a0e2dc9b41acf3afea57e45d79bd1884407e8485aa665c71f"},
+      {"path": "source/packages/core/src/gambiarra-jb-catalog.ts", "bytes": 21675, "sha256": "50d59690f41ea2083fc5e88338eac81305d403d1a20c938ea7c4648743f9a341"},
+      {"path": "source/packages/core/src/gambiarra-jb-store.ts", "bytes": 20341, "sha256": "3761ebf71dd61b51077bbcf41ce5451e675bf4f4622b1fc24cacf04d22457b12"},
+      {"path": "source/packages/server/src/handlers/cathorizon-jb-repository.ts", "bytes": 11383, "sha256": "8551809b369e843cebf248c342f5a03229576859bc1c0b9889e4e830e59243dc"},
+      {"path": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "bytes": 56496, "sha256": "c226b42d8110707f1be5d882910157086450519355fa79fb7e6e55f0f62e58a2"},
+      {"path": "source/packages/v5-web/assets/docs/cathorizon-icon.png", "bytes": 33117, "sha256": "ea6d2292e45d3564aec036eabe684a63dc91805b1ff9fb6cde2c768a6e4f9d43"},
+      {"path": "source/packages/v5-web/assets/docs/docs.css", "bytes": 11727, "sha256": "bbd6c644240ffc233cfb0e3de92fc35553cc61c0f8d442bd304b704888ddb34f"},
+      {"path": "source/packages/v5-web/assets/docs/docs.js", "bytes": 6097, "sha256": "daa501025d11fefcec9fa2ed5b56c6d8a7ebd858b7fe24bd6beba1839db0a022"},
+      {"path": "source/packages/v5-web/assets/docs/favicon.png", "bytes": 1979, "sha256": "edbeb6f03308cb1f6eaf703ff5a2da4126eb9cb2a812341ed7774221dff1cf91"},
+      {"path": "source/packages/v5-web/assets/docs/index.html", "bytes": 41939, "sha256": "a082938dce2a2c6942ac508b8b09f82cd318b5742bb033c259675c3f648de5e4"}
+    ],
+    "selected_inputs_match_both_compiled_and_source_manifests": true,
+    "scope": "Hashes dos bytes reais de sete módulos de catálogo/handlers e cinco assets Docs. Os demais inputs compilados não foram novamente percorridos em conteúdo; a verificação completa existente conserva seu alcance."
+  },
+  "declared_origin": {
+    "source_manifest_upstream": "https://github.com/ArthurSimin/GambiarraInfinite",
+    "source_manifest_upstream_commit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+    "release_baseCommit_matches": true,
+    "recovery_product_version": "0.6.0",
+    "recovery_upstream_version": "5.0.1",
+    "recovery_base_commit_matches": true,
+    "recovery_license": "NOASSERTION",
+    "recovered_source_modules_declared": 1517,
+    "web_license_counts": {"NOASSERTION": 2964, "MIT": 12},
+    "originalExecutableUsedAsProduct": false,
+    "runtimeParityVerified": false,
+    "scope": "Conferência das declarações serializadas no ZIP. Não houve nova análise de binários de referência, recálculo de toda a procedência ou alteração de licença."
+  },
+  "findings": [
+    {
+      "id": "PKG060-01",
+      "severity": "P3",
+      "status": "nonblocking_provenance_note_for_coordinator",
+      "title": "A procedência dos recursos autorais dos Docs permanece sem distinção explícita",
+      "file": "source/packages/v5-web/provenance.json",
+      "paths": ["docs/index.html", "docs/docs.css", "docs/docs.js"],
+      "observed": "Os três registros arquivados contêm somente path, license=NOASSERTION, sha256 e bytes. Não há origem independente ou licenseFile nesses registros. integration.json não tem manualAdaptations para docs/, e independentSources descreve apenas os cinco arquivos do browser externo.",
+      "expected_context": "O escopo documental e o guia do projeto descrevem HTML/CSS/JS próprios. O inventário do candidato não torna essa origem distinguível do material recuperado.",
+      "impact": "Lacuna descritiva de atribuição. Os bytes, a presença dos recursos e o vínculo com o motor novo passaram; este achado não é falha de integridade nem reclassificação permissiva de material recuperado.",
+      "suggested_followup": "O main deve avaliar a declaração pontual da origem e da licença confirmada dos três recursos autorais na próxima atualização de procedência. Preservar NOASSERTION dos materiais recuperados e o manifesto compilado histórico; não presumir MIT para todo o inventário."
+    }
+  ],
+  "limited_new_report_marker_scan": {
+    "scope": "Somente analysis/release-0.6.0-stability*.json/.md contidos neste Source ZIP.",
+    "files_scanned": 18,
+    "total_bytes": 171877,
+    "rules": [
+      {"id": "github-token", "shape": "Prefixos ghp/gho/ghu/ghs/ghr seguidos por underscore e ao menos 30 caracteres alfanuméricos."},
+      {"id": "github-fine-grained", "shape": "Prefixo github_pat_ seguido por ao menos 50 caracteres alfanuméricos/underscore."},
+      {"id": "private-key", "shape": "Cabeçalho PEM de chave privada RSA, EC, OPENSSH ou genérica."},
+      {"id": "aws-access-key", "shape": "Identificador AKIA com 16 caracteres adicionais, fora de base64; o exemplo público conhecido é ignorado."}
+    ],
+    "findings": [],
+    "matched_values_retained": false,
+    "all_scanned_json_valid": true,
+    "all_scanned_hashes_and_sizes_match_source_manifest": true,
+    "absolute_windows_user_home_markers_found": 0,
+    "archived_reports": [
+      {"path": "analysis/release-0.6.0-stability-baseline.json", "bytes": 2507, "sha256": "d2acc1874cf3126a598edadad764ca913a476ff62c9682ccfa6c45e70f39ff50"},
+      {"path": "analysis/release-0.6.0-stability-catalogs.json", "bytes": 14147, "sha256": "30b062b83b80f36e4d824bd56f3559ef3a47578bec7e97e562166069d95ee4c4"},
+      {"path": "analysis/release-0.6.0-stability-coordinator-source.json", "bytes": 2122, "sha256": "ee4484dff5e3a9b0c3d560ad1636a95b050f115cfa9becb3d1c826baa6929254"},
+      {"path": "analysis/release-0.6.0-stability-delivery-tests-fixed.json", "bytes": 4976, "sha256": "4bb585695322dab12e6d903275096ae498ab35fa16906c8a465cfa7645195290"},
+      {"path": "analysis/release-0.6.0-stability-delivery-tests.json", "bytes": 18765, "sha256": "e049cd9b8ea92adcdb512adedad310882802fa7f3b555a2a787b300a79362928"},
+      {"path": "analysis/release-0.6.0-stability-docs.json", "bytes": 13992, "sha256": "1f094142d35aee733805ad1489e4a901e70f19095e65211278a60f1f975e3a06"},
+      {"path": "analysis/release-0.6.0-stability-export-fix.json", "bytes": 11450, "sha256": "98991e67d3fe9ba5b5510b1a11631ba6dc7b9bfeb5fbeac460901219ec7fde04"},
+      {"path": "analysis/release-0.6.0-stability-native-build.json", "bytes": 2086, "sha256": "3291c6b061e8240052080d297f77731d1d5ac373295628fcfa6fddec33190b80"},
+      {"path": "analysis/release-0.6.0-stability-native.json", "bytes": 16811, "sha256": "0b44997303958f0243ac5007fd3b157ebded4c6bd927d65c5bfdb467082a7441"},
+      {"path": "analysis/release-0.6.0-stability-provenance-tests.json", "bytes": 574, "sha256": "74242355c53ee3936ce280da075e1a2c2680d2cb0be7270b4932a917637ec44d"},
+      {"path": "analysis/release-0.6.0-stability-providers.json", "bytes": 15461, "sha256": "24a46eac74a28721b41e11f7ff090d085c459bbc40a6b0447b85d664b6210b8f"},
+      {"path": "analysis/release-0.6.0-stability-publisher.json", "bytes": 11061, "sha256": "567391f1a0ad8db9d46e3d1557e426bb8b321bd847c7682fb173d78db38b6117"},
+      {"path": "analysis/release-0.6.0-stability-qa-review.json", "bytes": 19310, "sha256": "ffb5df29014f2f59a333b1399bed720fbf18c5410626d57082d5f9bb572f778c"},
+      {"path": "analysis/release-0.6.0-stability-reference-preservation.json", "bytes": 1713, "sha256": "fd8fcf4ff91c4d2897e8b462947ab485338f85b85b6a7423f27a111adb72361c"},
+      {"path": "analysis/release-0.6.0-stability-stt.json", "bytes": 8493, "sha256": "37f216d7bcfd276c8f6dd92166f3123d7f6bcc0814421c99859e1fd895ef5bd5"},
+      {"path": "analysis/release-0.6.0-stability-ui.json", "bytes": 17724, "sha256": "f1e874c863679e57fd764d899405b76f576c2a0a7e0379a67677608ac93e6aae"},
+      {"path": "analysis/release-0.6.0-stability-validator-fixes.json", "bytes": 2598, "sha256": "0fc1362ac1671f83600c765e7a4598eee3603e692a2433ff24fb6efa08bbe9f5"},
+      {"path": "analysis/release-0.6.0-stability-validator-review.json", "bytes": 8087, "sha256": "0cb350958d7e6c9fc8707e1fda0ab9c84797ba09aede1bce3968eeaa0e5af221"}
+    ],
+    "limits": "Scan textual de quatro formatos conhecidos, sem valores em saída. Não é busca exaustiva por credenciais, não examina todo o código nem relatórios gerados depois deste ZIP e não certifica ausência universal de segredos."
+  },
+  "preserved_export_freeze_in_real_zip": {
+    "tools/make_source_archive.py": {"bytes": 20550, "sha256": "e488dc6855a6f6ef3b520f207035de4dc1916e0bcb826df042926fcaa9d6eb4c", "matches_frozen_report_and_source_manifest": true},
+    "tools/test_060_docs_export.py": {"bytes": 9617, "sha256": "626fe53eeab0ed0fd2cc7f3965414968d703679b6cf18eb515d532af61ab3af7", "matches_frozen_report_and_source_manifest": true},
+    "qa_review_original_sha256": "ffb5df29014f2f59a333b1399bed720fbf18c5410626d57082d5f9bb572f778c",
+    "export_fix_report_sha256": "98991e67d3fe9ba5b5510b1a11631ba6dc7b9bfeb5fbeac460901219ec7fde04",
+    "integration_delivery_inputs_match_export_tools_and_report": true,
+    "prior_7_docs_and_18_delivery_tests_rerun": false
+  },
+  "execution": {
+    "commands": "Sondagens Python py -3.13 -B - via stdin, com leitura de ZIP/JSON, hashlib, AST dos nomes das fixtures e política local congelada. Nenhum entry point de build, produto, testes ou publicação foi invocado.",
+    "new_test_suite_executions": 0,
+    "verify_release_full_rerun": false,
+    "network_requests": false,
+    "models_called": false,
+    "browsers_started": false,
+    "build_or_installation_executed": false,
+    "snapshot_refreshed": false,
+    "private_profile_read": false,
+    "sources_or_inventories_edited": false,
+    "subagents_started": 0,
+    "setup_or_payload_modified": false
+  },
+  "operator_reported_runtime_context": {
+    "source": "Mensagem atual do main; não reexecutado nem convertido em prova desta revisão estática.",
+    "docs_and_relay": "31/31 no motor novo, conforme main.",
+    "session": "15, conforme main.",
+    "gateway": "56+54, conforme main; escopos distintos preservados.",
+    "OVH": "HTTP 429 permanece falha upstream. Esta revisão não prova inferência."
+  },
+  "pending_for_main": [
+    "Gerar o Source ZIP final após o fechamento documental, conservando este candidato e seus hashes como histórico.",
+    "Preservar setup e payload identificados; vincular a revisão final ao novo hash do ZIP de fontes sem modificar o manifesto compilado histórico.",
+    "Avaliar a nota P3 de procedência dos três recursos autorais Docs. A presente revisão não altera inventários."
+  ],
+  "publication": {"performed_by_this_review": false, "approved_by_this_report": false},
+  "limits": [
+    "O aceite se limita aos checks selecionados no candidato de SHA-256 f06525c30196190e51cbe371c032883321ffe979b3a3424836adb52da1af8d11. Um ZIP posterior exige sua própria identidade e conferência dos itens alterados.",
+    "Não foram repetidos todos os hashes individuais dos 39 arquivos de payload, 12.984 arquivos de fonte ou 4.768 inputs requeridos. O recibo completo existente continua sendo a prova desses escopos.",
+    "A leitura do motor dentro do payload prova identidade de bytes, sem execução, inferência, instalação ou paridade funcional.",
+    "A única escrita desta revisão é este novo relatório; artefatos candidatos, fontes, inventários, relatórios anteriores, JSONC e perfil do operador permanecem preservados."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "coordinator",
+  "recorded_date_utc": "2026-12-11",
+  "status": "passed_real_install_reinstall_and_installed_webview2",
+  "identity": {
+    "setup_sha256": "9a0b8869a4aab73a627d09d59c812544c5c2b3aa9ad13f0575c76086eea4b227",
+    "payload_sha256": "709d945cf5e0b3a257b6dee323e05001bacddb8c878de14509dfcff57fb9c316",
+    "host_sha256": "8f1a2c6a9d2f124ab01241765159b50bf1ff981ec786c461df64d09c092b4977",
+    "engine_sha256": "aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b",
+    "compiled_inputs_sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8"
+  },
+  "installation": {
+    "command": "py -3.13 -B <private>/install_cathorizon_060_preserved.py --setup <exact-setup> --sha256 <exact> --payload-sha256 <exact> --output <new-private-output>",
+    "receipt_sha256": "57f46cda711fe3ae82b28d0ccb83fec5cd05e8b15398373c92b377df648966c0",
+    "success": true,
+    "runs": [
+      {"phase": "install", "progress": "100%", "verified_payload_files": 39, "configuration_bytes_preserved": true, "database_and_wal_bytes_preserved": true, "original_jsonc_preserved": true, "protected_configuration_files": 18, "protected_database_files": 2, "protected_external_origins": 1, "owned_setup_stopped": true},
+      {"phase": "reinstall", "progress": "100%", "verified_payload_files": 39, "configuration_bytes_preserved": true, "database_and_wal_bytes_preserved": true, "original_jsonc_preserved": true, "protected_configuration_files": 18, "protected_database_files": 2, "protected_external_origins": 1, "owned_setup_stopped": true}
+    ],
+    "manifest_authority": "Previously approved payload ZIP, compared byte for byte with the installed manifest",
+    "uninstall_registry_path_and_shortcuts_verified": true,
+    "graphical_shortcut_without_console": true,
+    "cli_interactive_shortcut_preserved": true,
+    "installed_launchers_match_source": true,
+    "application_stopped_at_all_eight_checkpoints": true,
+    "guard_processes_terminated": 0,
+    "screenshots_exported": false
+  },
+  "installed_ui": {
+    "command": "py -3.13 -B <private>/check_cathorizon_060_installed_docs.py --execute --host-sha256 <exact> --engine-sha256 <exact> --compiled-inputs analysis/release-0.6.0-engine-inputs.json --compiled-inputs-sha256 <exact> --output <new-private-output>",
+    "receipt_sha256": "4f71b5a971c83bb96c09a2f14692403a265dfe669108488f1996b233568bf2cc",
+    "status": "passed_read_only_ui",
+    "passed": 15,
+    "failed": 0,
+    "coverage": ["Actual installed host bridge, exact API version/PID and served asset hashes", "Empty draft, usage counter, focus and three Auto JB menu cycles with embedded library", "Saved cat/dog duo painted on two 60x55 canvases", "Access confirmation and unchanged Auto JB/Access/Studio preferences", "Own Docs served in the installed WebView2, official icon, five exact compiled assets and local search"],
+    "page_errors": 0,
+    "console_errors": 0,
+    "http_errors": 0,
+    "external_browser_requests": 0,
+    "blocked_mutations": 0,
+    "configuration_and_logical_sessions_preserved": true,
+    "profile_preserved_across_owned_launch": true,
+    "owned_host_stopped": true,
+    "owned_job_force_closed_after_wm_close": true,
+    "owned_host_exit_code_during_cleanup": 1,
+    "cleanup_warning": "After owned host/Job cleanup, Playwright printed two asynchronous TargetClosedError warnings. The receipt records no page/console/HTTP errors during the 15 checks; warnings are retained without claiming graceful natural exit.",
+    "private_screenshots": 5,
+    "screenshots_exported": false,
+    "model_called": false,
+    "rotation_requested": false
+  },
+  "limits": ["Installation compares DB/WAL bytes while stopped at checkpoints; no OS lock prevents concurrent external application launches.", "Installed UI permits automatic local Whisper warmup without audio and local worktree metadata refresh. It compares logical session tables and configuration rather than requiring every database byte to remain static during a normal launch.", "Real WARP GUI absence/reopening, a new Cloudflare MSI/UAC installation, remote quota renewal, antivirus and Whisper transcription are not established by these checks.", "Screenshots and detailed profile evidence remain private; no user session, key or prompt body is exported."]
+}

@@ -12591,7 +12591,7 @@ function jc() {
   });
 }
 const Mc = {
-  name: `GambiarraCode`,
+  name: `CatHorizon`,
   appearance: `dark`,
   cssVariables: {
     prefix: `--`

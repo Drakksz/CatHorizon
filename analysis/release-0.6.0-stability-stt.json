@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "owner": "auxiliar 1",
+  "status": "passed_scoped_stt_type_fixes",
+  "freeze": true,
+  "recorded_at_utc": "2026-12-11T10:09:02.829427+00:00",
+  "scope": {
+    "request": "Corrigir somente os três diagnósticos TS2322/TS7006 do STT que bloqueavam o grafo server, preservando comportamento, bytes e Whisper.",
+    "product_files_modified": ["source/packages/core/src/gambiarra-stt.ts"],
+    "test_files_modified": ["source/packages/core/test/v5-local-features.test.ts"],
+    "subdelegation": false,
+    "external_network_used": false,
+    "model_or_transcription_executed": false,
+    "whisper_process_started": false,
+    "engine_started": false,
+    "build_installation_publication_executed": false,
+    "operator_profile_read_or_written": false,
+    "private_audio_retained": false,
+    "provider_report_modified": false,
+    "eight_frozen_provider_files_modified": false
+  },
+  "analysis": [
+    {
+      "original_line": 267,
+      "codes": [2322, 7006],
+      "cause": "TECH_PHONETIC_RULES declarava somente substituições string, mas uma regra existente usa callback. O callback não recebia tipagem contextual e replacement as string ocultava a divergência no consumidor.",
+      "fix": "A tabela aceita string ou callback (match: string) => string; o consumidor discrimina a união antes de chamar replace, preservando as duas sobrecargas e o comportamento existente.",
+      "current_lines": [254, 323],
+      "regexes_and_replacement_values_changed": false
+    },
+    {
+      "original_line": 407,
+      "codes": [2322],
+      "cause": "Buffer<ArrayBufferLike> pode ter armazenamento compartilhado, enquanto BlobPart no contrato DOM usado pelo server exige ArrayBuffer não compartilhado.",
+      "fix": "new Uint8Array(wav) cria armazenamento próprio somente com os bytes da fatia WAV antes de construir o Blob. MIME audio/wav e nome audio.wav permanecem idênticos.",
+      "current_line": 409,
+      "unsafe_cast_used": false,
+      "audio_bytes_or_pcm_preparation_changed": false
+    }
+  ],
+  "reproduction": {
+    "runtime": "Node 26.13.1",
+    "cwd": "source/packages/server",
+    "command": "node <TEMP_ROOT>/check_cathorizon_060_types.cjs server ../core/src/gambiarra-stt.ts",
+    "exit_code": 1,
+    "reached_files": 1,
+    "diagnostics": [
+      { "path": "source/packages/core/src/gambiarra-stt.ts", "line": 267, "code": 2322 },
+      { "path": "source/packages/core/src/gambiarra-stt.ts", "line": 267, "code": 7006 },
+      { "path": "source/packages/core/src/gambiarra-stt.ts", "line": 407, "code": 2322 }
+    ],
+    "source_sha256": "dd2a324a9435c40d5741f79bb2971fcb1f5f12f82de074c34a3f075d245e0c0e",
+    "evidence": "${TEMP_ROOT}/cathorizon060-stability-stt-repro-obn62eic/execution.json",
+    "evidence_sha256": "a0d5ca98cb421881832493b54de72ca0d6d88f6f4f9567fccecd8c5b84c0603e"
+  },
+  "validation": {
+    "checker": "${TEMP_ROOT}/check_cathorizon_060_types.cjs",
+    "checker_sha256": "c753dcdb179de5f79edda3fa243c55e21afa31ce45a6e3c5cbed2d19d56f5842",
+    "checker_modified": false,
+    "focused_node_typecheck": {
+      "cwd": "source/packages/server",
+      "command": "node <TEMP_ROOT>/check_cathorizon_060_types.cjs server ../core/src/gambiarra-stt.ts",
+      "exit_code": 0,
+      "reached_files": 1,
+      "diagnostics": [],
+      "evidence": "${TEMP_ROOT}/cathorizon060-stability-stt-types-focused-9i4vuazw/execution.json",
+      "evidence_sha256": "73a6ee54a824ad6ddc04012e6523159498424acf94b07330ac503cd40a451f22"
+    },
+    "server_graph_node_typecheck": {
+      "cwd": "source/packages/server",
+      "command": "node <TEMP_ROOT>/check_cathorizon_060_types.cjs server src/handlers/cathorizon-provider-proxy.ts src/gambiarra-local-gateway.ts src/routes.ts test/cathorizon-provider-proxy.test.ts test/cathorizon-gateway-stability.test.ts",
+      "target_files": 5,
+      "reached_files": 1209,
+      "exit_code": 0,
+      "diagnostics": [],
+      "started_at_utc": "2026-12-11T10:05:34.881552+00:00",
+      "finished_at_utc": "2026-12-11T10:08:03.845174+00:00",
+      "evidence": "${TEMP_ROOT}/cathorizon060-stability-stt-types-server-graph-uguglep_/execution.json",
+      "evidence_sha256": "31ffca39ce37ca773ebb151d56a6a012cac607a3a697a2ba28890f6d76eb8591"
+    },
+    "existing_stt_postprocessing_tests": {
+      "runtime": "Bun 1.4.4",
+      "cwd": "source/packages/core",
+      "command": "bun test --preload <TEMP_FIXTURE>/loopback-only.ts --timeout=12000 test/v5-local-features.test.ts --test-name-pattern 'V5 local speech postprocessing'",
+      "passed": 8,
+      "failed": 0,
+      "assertions": 8,
+      "filtered_unrelated_tests": 8,
+      "new_cases": 3,
+      "coverage": "Limpeza existente, supressão de artefatos, repetição, callback sem captura e substituições string com grupos.",
+      "evidence": "${TEMP_ROOT}/cathorizon060-stability-stt-postprocessing-p6r8r8i4/execution.json",
+      "evidence_sha256": "2367ba747bfc78caef4aa9128fbd99d09352bedaf536c5c7ceea3c9c47b7d43a"
+    },
+    "synthetic_multipart_bytes": {
+      "runtime": "Node 26.13.1",
+      "cwd": "source/packages/core",
+      "command": "node <TEMP_ROOT>/cathorizon060-stt-bytes-fixture.cjs",
+      "fixture_sha256": "2534a39443b0d9303e218255febfe79410d55522984c1eefbee911658374a994",
+      "exit_code": 0,
+      "cases": ["pooled-buffer-slice", "shared-buffer-slice"],
+      "assertions": 12,
+      "wav_bytes_per_case": 3244,
+      "wav_sha256": "25754be3cffac9ab695cf352923d768887c28544c525d80eaa86953aa797e0aa",
+      "source_statement_extracted_with_ast": true,
+      "scope": "Apenas o append multipart real foi avaliado em memória. O entrypoint de transcrição não foi chamado.",
+      "verified": ["bytes idênticos sem prefixo/sufixo do backing buffer", "MIME audio/wav", "nome audio.wav", "tamanho exato", "snapshot preservado após mutação do buffer original"],
+      "evidence": "${TEMP_ROOT}/cathorizon060-stt-byte-evidence-cw8j5_ei/execution.json",
+      "evidence_sha256": "2d981e7ee13fb1ebc70110bcd35b77ea21144ca76c868ebe7c73e37362859de8"
+    }
+  },
+  "files": {
+    "source/packages/core/src/gambiarra-stt.ts": {
+      "sha256": "ec43e9f3b559a0c42d4dd316c0d06dd099b3f27312755738851250bdf2a1e696",
+      "bytes": 16169,
+      "before_sha256": "dd2a324a9435c40d5741f79bb2971fcb1f5f12f82de074c34a3f075d245e0c0e",
+      "before_bytes": 16051
+    },
+    "source/packages/core/test/v5-local-features.test.ts": {
+      "sha256": "75449e68bcf8d936d2bc93e44fb7f5c656d5a724ef18662cc603afddde5cf770",
+      "bytes": 7830,
+      "before_sha256": "3e38e432dad363ffdd0141d7eb28f8d72af8049a0f20ffcf844b5de13fd4e358",
+      "before_bytes": 7680
+    }
+  },
+  "preservation": {
+    "source_preimage": "${TEMP_ROOT}/cathorizon060-stt-typefix-preimage-knw5uwak/preimage.json",
+    "only_three_approved_source_edits_verified": true,
+    "method": "Ao reverter em memória somente a declaração da união, o narrowing de replace e a cópia no Blob, o texto é exatamente igual à preimage STT.",
+    "whisper_paths_models_flags_timeouts_queue_and_pcm_unchanged": true,
+    "frozen_provider_report": "analysis/release-0.6.0-stability-providers.json",
+    "frozen_provider_report_sha256": "24a46eac74a28721b41e11f7ff090d085c459bbc40a6b0447b85d664b6210b8f",
+    "frozen_provider_report_and_eight_files_hashes_reverified": true,
+    "prior_provider_report_blocker_resolution": "O relatório providers congelado foi preservado. Seus três bloqueios STT estão resolvidos pelo novo check server registrado neste relatório."
+  },
+  "isolation": {
+    "TEMP_ROOT": "%LOCALAPPDATA%/Temp/opencode",
+    "all_XDG_CATHORIZON_HOME_profile_config_and_DB_paths_temporary": true,
+    "environment_secrets_inherited": false,
+    "CATHORIZON_IMPORT_OPENCODE": "0",
+    "OPENCODE_DISABLE_MODELS_FETCH": "1",
+    "core_database": "O runner configura SQLite temporário; o preload core usa :memory:.",
+    "postprocessing_fetch_forbidden": true,
+    "synthetic_fixture_network_used": false
+  },
+  "blockers_in_authorized_scope": [],
+  "limitations": [
+    "Checagem de tipos e fixtures não comprovam transcrição Whisper, qualidade de áudio ou funcionamento no executável recompilado.",
+    "Nenhum binário Whisper, modelo, serviço STT, perfil real, build, instalador ou publicação foi executado nesta tarefa.",
+    "O grafo server direcionado foi aprovado; esse resultado não é uma checagem global de todos os pacotes do repositório.",
+    "Compilação e validação do novo artefato permanecem com a coordenação."
+  ]
+}

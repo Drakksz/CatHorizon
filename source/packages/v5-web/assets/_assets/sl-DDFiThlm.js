@@ -96,7 +96,7 @@ var e = {
   "ui.sessionTurn.error.freeUsageExceeded": `Brezplačna uporaba je presežena`,
   "ui.sessionTurn.error.addCredits": `Dodajte kredite`,
   "dialog.usageExceeded.freeTier.title": `Brezplačna omejitev je dosežena`,
-  "dialog.usageExceeded.freeTier.description": `Naročite se na GambiarraCode Go za zanesljiv dostop do najboljših odprtokodnih modelov za 10 $/mesec.`,
+  "dialog.usageExceeded.freeTier.description": `Naročite se na CatHorizon Go za zanesljiv dostop do najboljših odprtokodnih modelov za 10 $/mesec.`,
   "dialog.usageExceeded.freeTier.actionLabel": `Naročite se`,
   "ui.sessionTurn.status.delegating": `Delegiranje dela`,
   "ui.sessionTurn.status.planning": `Načrtovanje naslednjih korakov`,

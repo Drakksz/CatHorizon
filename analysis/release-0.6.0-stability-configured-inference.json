@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "auxiliar 1 dos mesmos cinco; sem subdelegação",
+  "recorded_at_utc": "2026-12-11T10:41:57.773844+00:00",
+  "status": "passed_real_configured_inference",
+  "checks": [
+    {
+      "name": "locked_final_engine_hash_and_size",
+      "passed": true
+    },
+    {
+      "name": "compiled_manifest_hash",
+      "passed": true
+    },
+    {
+      "name": "configured_native_responses_provider",
+      "passed": true
+    },
+    {
+      "name": "configured_endpoint_explicit",
+      "passed": true
+    },
+    {
+      "name": "no_file_secret_reference_needed",
+      "passed": true
+    },
+    {
+      "name": "no_external_config_plugins_or_mcp",
+      "passed": true
+    },
+    {
+      "name": "configured_auth_environment_available",
+      "passed": true
+    },
+    {
+      "name": "exact_owned_engine_pid_image_version",
+      "passed": true
+    },
+    {
+      "name": "configured_model_in_catalog",
+      "passed": true
+    },
+    {
+      "name": "retry_and_http_guard_active_before_prompt",
+      "passed": true
+    },
+    {
+      "name": "owned_session_created",
+      "passed": true
+    },
+    {
+      "name": "exact_session_model",
+      "passed": true
+    },
+    {
+      "name": "single_prompt_admitted",
+      "passed": true
+    },
+    {
+      "name": "turn_within_175_seconds",
+      "passed": true
+    },
+    {
+      "name": "single_successful_final_assistant_exact_model_no_tools",
+      "passed": true
+    },
+    {
+      "name": "one_primary_http_request_no_secondary_or_blocked_requests",
+      "passed": true
+    },
+    {
+      "name": "no_retry_or_fallback_observed",
+      "passed": true
+    },
+    {
+      "name": "configured_endpoint_and_native_request_preserved",
+      "passed": true
+    },
+    {
+      "name": "configured_canonical_authentication_present",
+      "passed": true
+    },
+    {
+      "name": "one_real_http_200_native_sse_response",
+      "passed": true
+    },
+    {
+      "name": "completed_native_wire_text_equals_final_session",
+      "passed": true
+    },
+    {
+      "name": "owned_process_tree_terminated",
+      "passed": true
+    },
+    {
+      "name": "original_config_bytes_preserved_under_readonly_lock",
+      "passed": true
+    }
+  ],
+  "changed_files": [
+    "analysis/release-0.6.0-stability-configured-inference.json"
+  ],
+  "scope": "Uma única inferência real Xingchi pelo endpoint configurado e API do motor final; perfil descartável e ferramentas negadas.",
+  "identity": {
+    "engine_sha256": "aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b",
+    "engine_bytes": 309555712,
+    "compiled_inputs_sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8",
+    "build": "20261211-072633-2a65ba",
+    "requested_model": "xingchi/gpt-6.1-sol"
+  },
+  "prompt_submissions": 1,
+  "turn_timeout_seconds": 175,
+  "response_body_exported": false,
+  "response_body_retained": false,
+  "configuration_copied_to_report": false,
+  "original_profile_modified": false,
+  "installed_product_used": false,
+  "ovh_requested": false,
+  "fallback_requested": false,
+  "rotation_requested": false,
+  "network_settings_changed": false,
+  "build_or_installation_executed": false,
+  "publication_executed": false,
+  "tools_permission": "deny para toda ação e recurso, no perfil, agente e sessão",
+  "elapsed_seconds": 4.01,
+  "response": {
+    "bytes": 2,
+    "sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+    "nonempty": true,
+    "assistant_count": 1,
+    "final_model_exact": true,
+    "tool_parts": 0,
+    "http_status": 200,
+    "protocol": "OpenAI Responses SSE",
+    "native_terminal_verified": true,
+    "wire_text_matches_session": true
+  },
+  "transport": {
+    "primaryRequests": 1,
+    "otherRequests": 0,
+    "blockedRequests": 0,
+    "retryDecisionsBlocked": 0,
+    "endpointMatchesConfigured": true,
+    "configuredReasoningPreserved": true,
+    "streamComplete": true,
+    "wireBytes": 27966,
+    "wireSha256": "9bbd40bff5114fe0fb9d80b0eba692e316352b6242a6cfbf33bd48a7bfe70e98",
+    "sseFrames": 12
+  },
+  "real_configured_endpoint_response_verified": true,
+  "cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true,
+    "scope": "private Job assigned before engine creation",
+    "forced_owned_job": true
+  },
+  "original_configuration": {
+    "opened_read_only": true,
+    "write_delete_sharing_denied_during_run": true,
+    "sha256_before": "118aa73b33b2f8ee671bee970d7019ba50b3ba96758d7a8c28385c6c75ae7f93",
+    "sha256_after": "118aa73b33b2f8ee671bee970d7019ba50b3ba96758d7a8c28385c6c75ae7f93",
+    "bytes_preserved": true,
+    "configuration_copied": false,
+    "credentials_exported": false
+  },
+  "temporary_profile_and_database_removed": true,
+  "evidence": {
+    "root": "${TEMP_ROOT}/cathorizon060-configured-inference-0dog9bq9/attempt-2",
+    "helper_sha256": "50c57ed02c9c84c8ee7a29b7a55a03e3e374ebaf51f21ffea51963e63c0570e1",
+    "observer_sha256": "4a3d2d2ba3a08ea7a18f5a7770c7684e7ceab5485ddc116cec008e2677d14f74",
+    "metadata_logs_only": true,
+    "raw_engine_logs_discarded": true,
+    "files": {
+      "events.private.jsonl": {
+        "sha256": "5c3475fa371a4748d58a451343aa304d51b339b5d2ce20c6e795d2283ee7b055",
+        "bytes": 252
+      },
+      "transport.private.json": {
+        "sha256": "1d878f11ebac298aaaeea45c2cd3dee194c2c6b7570d4af7995696a8098b016e",
+        "bytes": 611
+      },
+      "stdout.private.jsonl": {
+        "sha256": "7f07abbdbc459a3e8c1303c3aaf29ad7c5c64df03d64696d217827dab1c5955a",
+        "bytes": 116
+      },
+      "stderr.private.jsonl": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "private_result_sha256": "8dfeeba9b582a2ef97f1d118922a4fd0616979415ee46d811847227f54a3a021",
+    "single_prompt_launcher_sha256": "34b8fdbf253543a850478b94455555d94224ce85d7d77bca781b0d7190714d02"
+  },
+  "commands": [
+    "py -3.13 -B <TEMP_ROOT>/cathorizon060-configured-inference-0dog9bq9/run_first_prompt.py",
+    "<FINAL_ENGINE> serve --hostname 127.0.0.1 --port <OWNED_PORT>"
+  ],
+  "limits": [
+    "Amostra única pelo endpoint Xingchi já configurado; não valida OVH, quota universal, outros modelos ou disponibilidade futura.",
+    "A identidade final da sessão e o pedido configurado são verificados; não há atestado independente do modelo físico atrás do endpoint/proxy.",
+    "Contagem de pedidos observada no transporte do produto; comportamento interno de eventuais serviços upstream não é auditado.",
+    "Permissões deny e configuração de QA pertencem somente ao perfil descartável; protocolo, endpoint e opções de reasoning do provedor são preservados.",
+    "Nenhum bloco QA já aprovado pelo main foi reexecutado; os resultados product/session/gateway e a recusa OVH são evidências separadas do main."
+  ],
+  "publication_state": "Nenhuma publicação por este auxiliar; instalação e integração final pertencem ao main.",
+  "prior_preflight_failure": {
+    "status": "failed",
+    "prompt_submissions": 0,
+    "checks_passed": 9,
+    "checks_total": 10,
+    "failure_stage": "configured_catalog",
+    "failed_check": "retry_and_http_guard_active_before_prompt",
+    "cause": "O helper indicava arquivo de plugin; o loader canônico aceita diretório na configuração e descartava o arquivo.",
+    "source_contract": "source/packages/core/src/config/plugin/source.ts:155",
+    "fix_scope": "Somente helper privado em Temp/opencode: plugin como diretório com exports, espera limitada da ativação e cleanup do perfil.",
+    "cleanup": {
+      "exited": true,
+      "tree_termination_confirmed": true,
+      "scope": "private Job assigned before engine creation",
+      "forced_owned_job": true
+    },
+    "initial_profile_cleanup_error": "PermissionError",
+    "profile_cleanup_completed_later": true,
+    "original_configuration_preserved": true,
+    "original_report": "${TEMP_ROOT}/cathorizon060-configured-inference-0dog9bq9/attempt-1-result.private.json",
+    "original_report_sha256": "076d129c7511cb1939a609ee3f24d54f91b5f3eb2aeed50038547bde665b3f6e",
+    "reclassified_as_pass": false
+  },
+  "attempts": {
+    "owned_engine_starts": 2,
+    "preflight_failures_without_prompt": 1,
+    "total_prompt_submissions": 1,
+    "inference_replays": 0
+  },
+  "changes_applied_to_source_or_frozen_tools": false,
+  "team_context": {
+    "auxiliar_1": "Esta inferência configurada, sem subdelegação; as demais provas deste auxiliar permanecem separadas.",
+    "auxiliares_2_4_5": "Resultados e integração sob coordenação do main; não reexecutados nem auditados nesta inferência.",
+    "auxiliar_3": "Main informou instalação e reinstalação finais em 100%, 39 arquivos em cada fase; não executadas por este auxiliar."
+  }
+}

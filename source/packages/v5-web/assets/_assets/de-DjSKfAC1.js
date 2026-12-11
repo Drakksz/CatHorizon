@@ -104,7 +104,7 @@ var e = {
   "ui.sessionTurn.error.freeUsageExceeded": `Kostenloses Nutzungslimit überschritten`,
   "ui.sessionTurn.error.addCredits": `Guthaben aufladen`,
   "dialog.usageExceeded.freeTier.title": `Kostenloses Limit erreicht`,
-  "dialog.usageExceeded.freeTier.description": `GambiarraCode Go für 10 $ pro Monat abonnieren und zuverlässigen Zugriff auf die besten Open-Source-Modelle erhalten.`,
+  "dialog.usageExceeded.freeTier.description": `CatHorizon Go für 10 $ pro Monat abonnieren und zuverlässigen Zugriff auf die besten Open-Source-Modelle erhalten.`,
   "dialog.usageExceeded.freeTier.actionLabel": `Abonnieren`,
   "ui.sessionTurn.status.delegating": `Arbeit wird delegiert`,
   "ui.sessionTurn.status.planning": `Nächste Schritte werden geplant`,

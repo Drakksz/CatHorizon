@@ -749,7 +749,7 @@ html[data-ch-bg-active="1"] .gb-void-ambient {
   z-index: 9850;
   display: none;
   align-items: flex-end;
-  gap: 8px;
+  gap: 6px;
   pointer-events: none;
 }
 
@@ -1034,4 +1034,102 @@ html[data-ch-bg-active="1"] .gb-void-ambient {
   animation: none !important;
   opacity: 1;
   transform: translateX(-50%);
+}
+
+/* Keep the active workspace readable, including long, unbroken folder names. */
+body .session-header-layout {
+  flex-wrap: wrap;
+  block-size: auto;
+  min-block-size: 48px;
+  padding-block: 4px;
+  row-gap: 4px;
+}
+
+body .session-header-layout .session-header-location {
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+}
+
+body .session-location-tooltip,
+body [data-slot="session-location-trigger"],
+body .session-header-layout .session-location-tooltip,
+body .session-header-layout [data-slot="session-location-trigger"] {
+  flex-shrink: 1;
+  max-inline-size: 100%;
+  block-size: auto;
+  min-block-size: 28px;
+  overflow: visible;
+}
+
+body [data-slot="session-location-trigger"] {
+  flex-wrap: wrap;
+  padding-block: 3px;
+}
+
+body .session-header-layout .session-location-label,
+body .session-header-layout[data-location-collapse] .session-location-label,
+body [data-slot="session-location-project"],
+body [data-slot="session-location-worktree"] {
+  position: static;
+  visibility: visible;
+  pointer-events: auto;
+  flex: 0 1 auto;
+  inline-size: auto;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+
+body .session-header-title {
+  min-inline-size: min(160px, 100%);
+}
+
+body .session-header-actions {
+  margin-inline-start: auto;
+}
+
+body [data-slot="session-location-bar"] {
+  block-size: auto;
+  min-block-size: 36px;
+  padding-block: 4px;
+}
+
+body .session-header-fade {
+  top: var(--ch-session-header-height, 48px);
+}
+
+body [data-action="prompt-project"] {
+  block-size: auto;
+  min-block-size: 28px;
+  max-inline-size: 100%;
+  text-align: start;
+}
+
+body [data-action="prompt-project"] > span,
+body .new-session-location-name .palette-menu-title,
+body [data-slot="session-location-path"],
+body [data-slot="session-location-path"] > span,
+body [data-slot="new-session-location-path"] {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+
+body .new-session-location-name {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+body [data-slot="new-session-location-path"] {
+  direction: ltr;
+  text-align: end;
+}
+
+@media (max-width: 640px) {
+  body .session-header-layout .session-header-location {
+    flex-basis: 100%;
+  }
 }

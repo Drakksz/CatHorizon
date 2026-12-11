@@ -1174,7 +1174,7 @@ function Bs(e) {
     };
   return {
     id: `larpcode-${e.id}`,
-    name: `Gambiarra · Ink`,
+    name: `CatHorizon · Ink`,
     light: n,
     dark: n
   };
@@ -10433,7 +10433,7 @@ var H_ = [.5, .67, .75, .8, .9, 1, 1.1, 1.25, 1.5, 1.75, 2],
     items: [{
       type: `item`,
       labelKey: `desktop.menu.documentation`,
-      href: `https://gambiarraapi.cloud`
+      href: new URL(`/docs/`, window.location.origin).href
     }, {
       type: `item`,
       labelKey: `desktop.menu.supportForum`,
@@ -10492,14 +10492,14 @@ function X_() {
 var Z_ = M(`<svg width=18 height=18 viewBox="0 0 24 24"fill=currentColor aria-hidden=true><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z">`),
   Q_ = M(`<button type=button class=gb-login-discord-btn><span>`),
   $_ = M(`<div class=gb-login-gate data-testid=gambiarra-login-gate><div class=gb-login-stage><div class=gb-login-card><div class=gb-login-card-beam aria-hidden=true></div><div class=gb-login-card-inner><div class=gb-login-brand><p class=gb-login-subtitle>Conecte sua conta do Discord para liberar o motor, sincronizar seus cargos e carregar sua chave do Marketplace automaticamente.`),
-  ev = M(`<div class=gb-login-checking><span class=gb-login-spinner></span><span>Verificando sua sessão com GambiarraAPI...`),
+  ev = M(`<div class=gb-login-checking><span class=gb-login-spinner></span><span>Verificando sua sessão no Marketplace...`),
   tv = M(`<div class=gb-login-waiting><div class=gb-login-waiting-head><span class=gb-login-spinner></span><span>Aguardando autorização no navegador...</span></div><p class=gb-login-waiting-hint>Conclua o login no Discord na aba que abrimos. Assim que aprovar, o app libera sozinho.</p><div class=gb-login-waiting-actions><button type=button class=gb-login-btn-secondary>Abrir navegador novamente</button><button type=button class=gb-login-btn-secondary></button><button type=button class=gb-login-btn-ghost>Cancelar`),
   nv = M(`<button type=button class=gb-login-retry>Tentar novamente`),
   rv = M(`<div class=gb-login-error role=alert><span>`),
   iv = g();
 function av() {
   let e = m(iv);
-  if (!e) throw Error(`useGambiarraAuth must be used inside GambiarraAuthProvider`);
+  if (!e) throw Error(`useCatHorizonAuth must be used inside CatHorizonAuthProvider`);
   return e;
 }
 var ov = e => S(iv.Provider, {
@@ -41120,8 +41120,8 @@ function QY(e) {
     }
   });
 }
-var $Y = M(`<button type=button data-slot=gambiarra-discord-pill aria-label=Discord title=discord.gg/gambiarra class="group inline-flex h-8 cursor-pointer appearance-none items-center gap-1.5 rounded-full border border-v2-border-border-muted bg-v2-background-bg-layer-02 px-3 text-[11px] leading-4 font-[530] text-v2-text-text-muted no-underline shadow-sm transition-[background-color,border-color,color] duration-150 ease-out hover:border-v2-border-border-base hover:bg-v2-background-bg-layer-03 hover:text-v2-text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-v2-border-border-focus motion-reduce:transition-none [app-region:no-drag]"><span class=whitespace-nowrap>Discord`),
-  eX = M(`<button type=button data-slot=larpcode-website-pill aria-label="Open GambiarraAPI"title="Visitar GambiarraAPI"class="group fixed bottom-4 left-[9.5rem] z-[9999] inline-flex h-8 cursor-pointer appearance-none items-center gap-1.5 rounded-full border border-v2-border-border-muted bg-v2-background-bg-layer-02 px-3 text-[11px] leading-4 font-[530] text-v2-text-text-muted no-underline shadow-sm transition-[background-color,border-color,color] duration-150 ease-out hover:border-v2-border-border-base hover:bg-v2-background-bg-layer-03 hover:text-v2-text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-v2-border-border-focus motion-reduce:transition-none [app-region:no-drag]"><span class="flex h-4 w-4 shrink-0 items-center justify-center"><svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 16 16"fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round stroke-linejoin=round class="h-3.5 w-3.5"aria-hidden=true><circle cx=8 cy=8 r=6.5></circle><path d="M1.5 8h13"></path><path d="M8 1.5c1.8 2 2.75 4.1 2.75 6.5S9.8 12.5 8 14.5"></path><path d="M8 1.5c-1.8 2-2.75 4.1-2.75 6.5S6.2 12.5 8 14.5"></path></svg></span><span class=whitespace-nowrap>GambiarraAPI`),
+var $Y = M(`<button type=button data-slot=cathorizon-community-pill aria-label=CatHorizon title=CatHorizon class="group inline-flex h-8 cursor-pointer appearance-none items-center gap-1.5 rounded-full border border-v2-border-border-muted bg-v2-background-bg-layer-02 px-3 text-[11px] leading-4 font-[530] text-v2-text-text-muted no-underline shadow-sm transition-[background-color,border-color,color] duration-150 ease-out hover:border-v2-border-border-base hover:bg-v2-background-bg-layer-03 hover:text-v2-text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-v2-border-border-focus motion-reduce:transition-none [app-region:no-drag]"><span class=whitespace-nowrap>Discord`),
+  eX = M(`<button type=button data-slot=cathorizon-marketplace-pill aria-label="Open CatHorizon Marketplace"title="Visitar CatHorizon Marketplace"class="group fixed bottom-4 left-[9.5rem] z-[9999] inline-flex h-8 cursor-pointer appearance-none items-center gap-1.5 rounded-full border border-v2-border-border-muted bg-v2-background-bg-layer-02 px-3 text-[11px] leading-4 font-[530] text-v2-text-text-muted no-underline shadow-sm transition-[background-color,border-color,color] duration-150 ease-out hover:border-v2-border-border-base hover:bg-v2-background-bg-layer-03 hover:text-v2-text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-v2-border-border-focus motion-reduce:transition-none [app-region:no-drag]"><span class="flex h-4 w-4 shrink-0 items-center justify-center"><svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 16 16"fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round stroke-linejoin=round class="h-3.5 w-3.5"aria-hidden=true><circle cx=8 cy=8 r=6.5></circle><path d="M1.5 8h13"></path><path d="M8 1.5c1.8 2 2.75 4.1 2.75 6.5S9.8 12.5 8 14.5"></path><path d="M8 1.5c-1.8 2-2.75 4.1-2.75 6.5S6.2 12.5 8 14.5"></path></svg></span><span class=whitespace-nowrap>CatHorizon Marketplace`),
   tX = M(`<svg><path d="M3 8.5l3 3 7-7"></svg>`, !1, !0, !1),
   nX = M(`<svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 16 16"fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round stroke-linejoin=round class="h-3.5 w-3.5"aria-hidden=true>`),
   rX = M(`<button data-slot=larpcode-reset-pill type=button aria-label="Reset usage and restart with a fresh client identity"class="group fixed bottom-4 left-4 z-[9999] inline-flex h-8 w-[8rem] items-center gap-1.5 rounded-full border border-v2-border-border-muted bg-v2-background-bg-layer-02 px-3 text-[11px] leading-4 font-[530] text-v2-text-text-muted shadow-sm transition-[background-color,border-color,color] duration-150 ease-out hover:border-v2-border-border-base hover:bg-v2-background-bg-layer-03 hover:text-v2-text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-v2-border-border-focus disabled:cursor-wait disabled:opacity-70 motion-reduce:transition-none [app-region:no-drag]"><span class="flex h-4 w-4 shrink-0 items-center justify-center"></span><span class=whitespace-nowrap>`),
@@ -41744,8 +41744,8 @@ function iZ() {
 function aZ(e) {
   let t = iZ(),
     n = e => {
-      if (!URL.canParse(e)) return;
-      let t = new URL(e);
+      if (typeof e !== `string` || !URL.canParse(e, window.location.href)) return;
+      let t = new URL(e, window.location.href);
       if (t.protocol !== `http:` && t.protocol !== `https:` && t.protocol !== `mailto:`) return;
       let n = iZ();
       if (n?.openExternal) {
@@ -41841,7 +41841,7 @@ var fZ = e({
     dict: () => pZ
   }),
   pZ = {
-    "desktop.menu.app": `GambiarraCode`,
+    "desktop.menu.app": `CatHorizon`,
     "desktop.menu.file": `文件`,
     "desktop.menu.edit": `编辑`,
     "desktop.menu.view": `视图`,
@@ -41880,18 +41880,18 @@ var fZ = e({
     "desktop.menu.nextProject": `下一个项目`,
     "desktop.menu.minimize": `最小化`,
     "desktop.menu.maximize": `最大化`,
-    "desktop.menu.documentation": `GambiarraCode 文档`,
+    "desktop.menu.documentation": `CatHorizon 文档`,
     "desktop.menu.supportForum": `支持论坛`,
     "desktop.menu.shareFeedback": `提供反馈`,
     "desktop.menu.reportBug": `报告错误`,
-    "desktop.menu.ariaLabel": `GambiarraCode 菜单`,
+    "desktop.menu.ariaLabel": `CatHorizon 菜单`,
     "desktop.recovery.action.relaunch": `重新启动`,
     "desktop.recovery.action.exportLogs": `导出日志`,
     "desktop.recovery.action.keepWaiting": `继续等待`,
     "desktop.recovery.action.quit": `退出`,
-    "desktop.recovery.loadFailed": `GambiarraCode 加载失败`,
-    "desktop.recovery.terminated": `GambiarraCode 窗口意外终止`,
-    "desktop.recovery.unresponsive": `GambiarraCode 未响应`,
+    "desktop.recovery.loadFailed": `CatHorizon 加载失败`,
+    "desktop.recovery.terminated": `CatHorizon 窗口意外终止`,
+    "desktop.recovery.unresponsive": `CatHorizon 未响应`,
     "desktop.recovery.unresponsive.detail": `你可以重新启动应用、打开日志或继续等待。`,
     "desktop.recovery.loadFailed.detail": `窗口：{{window}}
 URL：{{url}}
@@ -41989,7 +41989,7 @@ URL：{{url}}
     "dialog.model.empty": `未找到模型`,
     "dialog.model.manage": `管理模型`,
     "dialog.model.manage.description": `自定义模型选择器中显示的模型。`,
-    "dialog.model.unpaid.freeModels.title": `GambiarraCode 提供的免费模型`,
+    "dialog.model.unpaid.freeModels.title": `CatHorizon 提供的免费模型`,
     "dialog.model.unpaid.addMore.title": `从热门提供商添加更多模型`,
     "dialog.model.unpaid.viewMoreProviders": `查看另外 70 多个提供商`,
     "dialog.provider.viewAll": `查看更多提供商`,
@@ -41999,7 +41999,7 @@ URL：{{url}}
     "provider.connect.status.inProgress": `正在授权…`,
     "provider.connect.status.waiting": `等待授权…`,
     "provider.connect.status.failed": `授权失败：{{error}}`,
-    "provider.connect.apiKey.description": `输入你的 {{provider}} API 密钥以连接账户，并在 GambiarraCode 中使用 {{provider}} 模型。`,
+    "provider.connect.apiKey.description": `输入你的 {{provider}} API 密钥以连接账户，并在 CatHorizon 中使用 {{provider}} 模型。`,
     "provider.connect.apiKey.label": `{{provider}} API 密钥`,
     "provider.connect.apiKey.placeholder": `API 密钥`,
     "provider.connect.apiKey.required": `API 密钥为必填项`,
@@ -42117,7 +42117,7 @@ URL：{{url}}
     "error.page.action.checking": `检查中…`,
     "error.page.action.checkUpdates": `检查更新`,
     "error.page.action.updateTo": `更新到 {{version}}`,
-    "error.page.report.prefix": `请将此错误报告给 GambiarraCode 团队`,
+    "error.page.report.prefix": `请将此错误报告给 CatHorizon 团队`,
     "error.page.report.discord": `在 Discord 上`,
     "error.page.version": `版本：{{version}}`,
     "error.dev.rootNotFound": `未找到根元素。你是不是忘了把它添加到 index.html？或者 id 属性拼写错了？`,
@@ -42132,7 +42132,7 @@ URL：{{url}}
     "error.chain.didYouMean": `你是不是想输入：{{suggestions}}`,
     "error.chain.modelNotFound": `未找到模型：{{provider}}/{{model}}`,
     "error.chain.checkConfig": `请检查你的配置 (opencode.json) 中的 provider/model 名称`,
-    "error.chain.mcpFailed": `MCP 服务器 "{{name}}" 启动失败。注意：GambiarraCode 暂不支持 MCP 认证。`,
+    "error.chain.mcpFailed": `MCP 服务器 "{{name}}" 启动失败。注意：CatHorizon 暂不支持 MCP 认证。`,
     "error.chain.providerAuthFailed": `提供商认证失败（{{provider}}）：{{message}}`,
     "error.chain.providerInitFailed": `无法初始化提供商 "{{provider}}"。请检查凭据和配置。`,
     "error.chain.configJsonInvalid": `配置文件 {{path}} 不是有效的 JSON(C)`,
@@ -42206,15 +42206,15 @@ URL：{{url}}
     "settings.general.section.notifications": `系统通知`,
     "settings.general.section.sounds": `音效`,
     "settings.general.row.language.title": `语言`,
-    "settings.general.row.language.description": `更改 GambiarraCode 的显示语言`,
+    "settings.general.row.language.description": `更改 CatHorizon 的显示语言`,
     "settings.general.row.shell.title": `终端 Shell`,
     "settings.general.row.shell.description": `选择终端使用的 shell。兼容的 shell 也会用于智能体工具调用。`,
     "settings.general.row.shell.autoDefault": `自动（默认）`,
     "settings.general.row.shell.terminalOnly": `仅终端`,
     "settings.general.row.colorScheme.title": `配色方案`,
-    "settings.general.row.colorScheme.description": `选择 GambiarraCode 跟随系统、浅色或深色主题`,
+    "settings.general.row.colorScheme.description": `选择 CatHorizon 跟随系统、浅色或深色主题`,
     "settings.general.row.theme.title": `主题`,
-    "settings.general.row.theme.description": `自定义 GambiarraCode 的主题。`,
+    "settings.general.row.theme.description": `自定义 CatHorizon 的主题。`,
     "settings.general.row.font.title": `代码字体`,
     "settings.general.row.font.description": `自定义代码块使用的字体`,
     "settings.general.row.terminalFont.title": `终端字体`,
@@ -42448,7 +42448,7 @@ URL：{{url}}
     "desktop.cli.failed.message": `安装 CLI 失败：{{error}}`,
     "command.project.copyID": `复制项目 ID`,
     "command.session.copyID": `复制会话 ID`,
-    "server.row.incompatible": `此服务器正在运行 GambiarraCode {{version}}，与此应用不兼容。请升级到 GambiarraCode V2 以继续。`,
+    "server.row.incompatible": `此服务器正在运行 CatHorizon {{version}}，与此应用不兼容。请升级到 CatHorizon V2 以继续。`,
     "toast.session.copyID.failed.title": `复制会话 ID 失败`,
     "toast.session.copyID.failed.description": `复制会话 ID 时出错`,
     "toast.project.copyID.failed.title": `复制项目 ID 失败`,
@@ -42457,7 +42457,7 @@ URL：{{url}}
     "error.page.description.status": `服务器返回了 HTTP {{status}} 响应。`,
     "error.page.action.reload": `重新加载`,
     "session.error.incompatible": `不支持此服务器版本`,
-    "session.error.incompatible.description": `{{server}} 正在运行 GambiarraCode {{version}}，与此应用不兼容。请将服务器升级到 GambiarraCode V2 以继续。`,
+    "session.error.incompatible.description": `{{server}} 正在运行 CatHorizon {{version}}，与此应用不兼容。请将服务器升级到 CatHorizon V2 以继续。`,
     "session.background.moveInline": `按 {{keybind}} 将正在运行的任务移至后台`,
     "dialog.server.menu.hide": `从项目列表中隐藏`,
     "dialog.server.menu.show": `在项目列表中显示`,
@@ -42509,8 +42509,8 @@ URL：{{url}}
     "settings.about.otherContributor.other": `其他{{count}}人`,
     "settings.about.firstPublished": `首次在美国密苏里州发布`,
     "settings.about.firstIllustrated": `首次在英国伦敦展出`,
-    "settings.about.website": `github.com/Tazmyan/GambiarraCode`,
-    "settings.about.description": `GambiarraCode ，开源编码代理`,
+    "settings.about.website": `github.com/Drakksz/CatHorizon`,
+    "settings.about.description": `CatHorizon ，开源编码代理`,
     "settings.about.typeset": `Inter和IBM Plex Mono中的排版`,
     "settings.about.tagline": `没有您，人工智能无法构建出色的软件`,
     "settings.about.copyright": `© Anomaly Innovations, Inc.`,
@@ -42558,7 +42558,7 @@ URL：{{url}}
     "server.connect.failed": `无法连接。请检查服务器地址和密码，然后重试。`,
     "server.connect.scan": `扫描二维码`,
     "server.connect.scan.description": `将摄像头对准 opencode pair 显示的二维码。`,
-    "server.connect.scan.invalid": `这不是 GambiarraCode 配对码。请扫描 opencode pair 显示的二维码。`,
+    "server.connect.scan.invalid": `这不是 CatHorizon 配对码。请扫描 opencode pair 显示的二维码。`,
     "server.connect.camera": `正在配对摄像头`,
     "server.connect.camera.starting": `正在打开摄像头…`,
     "server.connect.mixedContent": `无法从 HTTPS 页面连接此 HTTP 服务器。请使用 HTTPS 服务器地址。`,
@@ -42594,18 +42594,18 @@ URL：{{url}}
     "settings.server.preferences.websearch.description": `选择代理用来在网络上搜索的搜索提供商`,
     "settings.projects.search.placeholder": `搜索项目`,
     "project.settings.name.title": `项目名称`,
-    "project.settings.name.description": `在 GambiarraCode 中此项目显示的名称`,
+    "project.settings.name.description": `在 CatHorizon 中此项目显示的名称`,
     "project.settings.icon.description": `建议：128×128 像素。点击或拖动上传图片。`,
     "project.settings.color.description": `当未设置自定义图片时用于项目图标`,
     "project.settings.worktree.startup.description": `在创建新工作树后运行一次`,
     "project.settings.worktree.startup.hint.base": `使用 $OPENCODE_WORKTREE_BASE 作为基础工作树。`,
     "project.settings.worktree.startup.hint.new": `使用 $OPENCODE_WORKTREE_PATH 作为新工作树。`,
     "project.settings.extensions.empty.mcps.title": `尚无 MCP`,
-    "project.settings.extensions.empty.mcps.description": `可用于 GambiarraCode 的 MCP 将显示在这里`,
+    "project.settings.extensions.empty.mcps.description": `可用于 CatHorizon 的 MCP 将显示在这里`,
     "project.settings.extensions.empty.plugins.title": `尚无插件`,
-    "project.settings.extensions.empty.plugins.description": `可用于 GambiarraCode 的插件将显示在这里`,
+    "project.settings.extensions.empty.plugins.description": `可用于 CatHorizon 的插件将显示在这里`,
     "project.settings.extensions.empty.skills.title": `尚无技能`,
-    "project.settings.extensions.empty.skills.description": `可用于 GambiarraCode 的技能将显示在这里`,
+    "project.settings.extensions.empty.skills.description": `可用于 CatHorizon 的技能将显示在这里`,
     "project.settings.extensions.lsp.configured": `已配置的语言服务器`,
     "project.settings.extensions.lsp.status.enabled": `在配置中启用`,
     "project.settings.extensions.lsp.status.disabled": `在配置中禁用`,
@@ -42625,7 +42625,7 @@ URL：{{url}}
     "settings.timeline.collapsed.label": `{{activity}} 已折叠`,
     "session.new.workspace.search.empty": `没有匹配的工作树`,
     "settings.workspaces.description": `查看工作树并管理磁盘使用`,
-    "settings.workspaces.empty.description": `在 GambiarraCode 中创建的工作树将显示在此处`,
+    "settings.workspaces.empty.description": `在 CatHorizon 中创建的工作树将显示在此处`,
     "settings.workspaces.sessions.filtered.one": `{{count}} 个会话`,
     "settings.workspaces.sessions.filtered.other": `{{count}} 个会话`,
     "settings.workspaces.deleteAll.confirm.one": `这将永久删除 {{count}} 个选定的工作树。`,

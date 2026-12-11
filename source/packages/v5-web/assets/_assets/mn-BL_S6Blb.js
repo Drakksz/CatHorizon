@@ -68,7 +68,7 @@ var e = {
   "ui.sessionTurn.error.freeUsageExceeded": `Үнэгүй хэрэглээ хэтэрсэн`,
   "ui.sessionTurn.error.addCredits": `Кредит нэмэх`,
   "dialog.usageExceeded.freeTier.title": `Үнэгүй хязгаарт хүрсэн`,
-  "dialog.usageExceeded.freeTier.description": `GambiarraCode Go-д сард 10 доллараар бүртгүүлж, нээлттэй эхийн шилдэг загваруудад найдвартай хандаарай.`,
+  "dialog.usageExceeded.freeTier.description": `CatHorizon Go-д сард 10 доллараар бүртгүүлж, нээлттэй эхийн шилдэг загваруудад найдвартай хандаарай.`,
   "dialog.usageExceeded.freeTier.actionLabel": `Бүртгүүлэх`,
   "ui.sessionTurn.status.delegating": `Ажлыг шилжүүлэх`,
   "ui.sessionTurn.status.planning": `Дараагийн алхамуудыг төлөвлөх`,

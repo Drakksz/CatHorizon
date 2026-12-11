@@ -126,6 +126,9 @@ describe("V5 local speech postprocessing", () => {
     ["legendas pela comunidade Amara.org", ""],
     ["teste Привет teste", "teste teste"],
     ["olá olá olá olá", "olá"],
+    ["TITI pro exemplo", "cheat pro exemplo"],
+    ["tite frio e sheet de exemplo", "cheat free e cheat de exemplo"],
+    ["modo frio", "modo free"],
   ])("cleans the Whisper transcript without launching inference: %s", (input, expected) => {
     expect(GambiarraStt.cleanWhisperText(input)).toBe(expected)
   })

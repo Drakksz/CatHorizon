@@ -12,6 +12,33 @@ function Get-LaunchEgress([object] $Settings) {
     return 'warp'
 }
 
+function Invoke-LaunchNetworkScript([string] $Script) {
+    $powershell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    $output = & $powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $Script
+    if ($LASTEXITCODE -ne 0) { throw 'Não foi possível preparar a interface WARP. Consulte o erro de inicialização.' }
+    $output | ConvertFrom-Json
+}
+
+function Invoke-LaunchWarpGui([string] $Root, [string] $ProfileRoot, [string] $NetworkConfig) {
+    $startup = Join-Path $Root 'network\start-warp.ps1'
+    if (-not (Test-Path -LiteralPath $startup -PathType Leaf)) { throw 'Script de inicialização WARP ausente. Reinstale o CatHorizon.' }
+    $prior = @{}
+    foreach ($name in @('CATHORIZON_NETWORK_OPERATION','CATHORIZON_PROFILE_ROOT','CATHORIZON_NETWORK_CONFIG')) {
+        $prior[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
+    }
+    try {
+        $env:CATHORIZON_NETWORK_OPERATION = 'startup-warp-gui'
+        $env:CATHORIZON_PROFILE_ROOT = $ProfileRoot
+        $env:CATHORIZON_NETWORK_CONFIG = $NetworkConfig
+        $report = Invoke-LaunchNetworkScript $startup
+        if ($report.skipped -isnot [bool] -or (-not $report.skipped -and ($report.gui.running -isnot [bool] -or -not $report.gui.running))) {
+            throw 'A interface WARP não confirmou execução.'
+        }
+    } finally {
+        foreach ($name in $prior.Keys) { [Environment]::SetEnvironmentVariable($name, $prior[$name], 'Process') }
+    }
+}
+
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $configPath = Join-Path $PSScriptRoot 'network.json'
 $tor = $null
@@ -23,6 +50,8 @@ try {
     $env:XDG_CACHE_HOME = Join-Path $profileRoot 'cache'
     $env:OPENCODE_CONFIG_DIR = Join-Path $env:XDG_CONFIG_HOME 'opencode'
     $config = Get-Content -LiteralPath $configPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    # Run on every shortcut launch, even when the application reuses a live engine.
+    Invoke-LaunchWarpGui $root $profileRoot $configPath
     $settings = $null
     if ($config.enable_tor_auto) {
         # A capacidade instalada não substitui a saída escolhida. O leitor canônico

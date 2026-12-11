@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "aux4",
+  "review_date_utc": "2026-12-11",
+  "status": "source_fixes_verified_compiled_catalog_check_pending",
+  "scope": "Revisão e correções dos catálogos JB/Marketplace, cache e armazenamento local. Auxiliar 4 dos mesmos cinco, sem subdelegação.",
+  "changed_files": [
+    "source/packages/core/src/cathorizon-jb-repository-cache.ts",
+    "source/packages/core/src/gambiarra-jb-catalog.ts",
+    "source/packages/core/src/gambiarra-jb-store.ts",
+    "source/packages/core/test/cathorizon-public-catalogs.test.ts",
+    "analysis/release-0.6.0-stability-catalogs.json"
+  ],
+  "findings": [
+    {
+      "id": "CAT-STAB-01",
+      "severity": "P1",
+      "status": "fixed_in_source",
+      "file": "source/packages/core/src/gambiarra-jb-store.ts",
+      "line": 229,
+      "trigger": "JSON de perfil repository corrompido com Markdown companheiro ainda válido.",
+      "before": "get recusava o JSON, mas listFull convertia o Markdown em perfil custom, perdendo a origem e permitindo seleção automática por afinidade de modelo.",
+      "after": "A presença do JSON reserva a identidade também quando ilegível. Seu companheiro não é promovido a perfil custom. Arquivos permanecem intactos e a importação recusa sobrescrita."
+    },
+    {
+      "id": "CAT-STAB-02",
+      "severity": "P2",
+      "status": "fixed_in_source",
+      "file": "source/packages/core/src/gambiarra-jb-store.ts",
+      "line": 152,
+      "trigger": "Edição direta do Markdown com mtime 20 ms posterior ao JSON.",
+      "before": "Uma tolerância de 100 ms fazia o produto continuar usando o corpo anterior.",
+      "after": "Markdown com mtime igual ou posterior ao JSON é lido sem a tolerância de 100 ms. Edição vazia permanece vazia e não reaparece pela listagem de arquivos avulsos."
+    },
+    {
+      "id": "CAT-STAB-03",
+      "severity": "P2",
+      "status": "fixed_in_source",
+      "file": "source/packages/core/src/gambiarra-jb-store.ts",
+      "line": 143,
+      "trigger": "JSON identity-a.json declara slug identity-b.",
+      "before": "get(identity-a) devolvia um perfil com outra identidade e apontava ao Markdown identity-b.",
+      "after": "A identidade é vinculada ao nome do arquivo. Slug divergente e JSON array são recusados sem modificar os arquivos."
+    },
+    {
+      "id": "CAT-STAB-04",
+      "severity": "P2",
+      "status": "fixed_in_source",
+      "file": "source/packages/core/src/gambiarra-jb-catalog.ts",
+      "line": 139,
+      "trigger": "Página JB com seletores alterados e a frase Nenhum jailbreak encontrado dentro de um trecho de artigo.",
+      "before": "O parser descartava o artigo malformado e aprovava catálogo vazio usando a frase do próprio artigo como marcador de ausência de resultados.",
+      "after": "Artigos incompletos invalidam a página. O marcador de ausência é lido fora dos artigos. Uma busca realmente sem resultados continua válida."
+    },
+    {
+      "id": "CAT-STAB-05",
+      "severity": "P2",
+      "status": "fixed_in_source",
+      "file": "source/packages/core/src/cathorizon-jb-repository-cache.ts",
+      "line": 64,
+      "trigger": "Refresh forçado falha antes de terminar o TTL da última resposta válida.",
+      "before": "Depois do backoff, uma consulta normal usava o TTL antigo e marcava os dados como cached mesmo com erro pendente. nextCheckAt também adiava a próxima consulta até o TTL antigo.",
+      "after": "Erros pendentes impedem o atalho do TTL. A próxima consulta ocorre após retryAt e uma resposta válida limpa o erro."
+    },
+    {
+      "id": "CAT-STAB-06",
+      "severity": "P2",
+      "status": "fixed_in_source",
+      "file": "source/packages/core/src/cathorizon-jb-repository-cache.ts",
+      "line": 150,
+      "trigger": "Upstream devolve 304 na primeira consulta sem If-None-Match.",
+      "before": "O snapshot GitHub incorporado era marcado como remotamente verificado sem o upstream apresentar sua identidade.",
+      "after": "304 sem ETag solicitado é invalid_catalog. O snapshot anterior continua disponível como stale, sem checkedAt falso."
+    },
+    {
+      "id": "CAT-STAB-07",
+      "severity": "P2",
+      "status": "fixed_in_source",
+      "file": "source/packages/core/src/gambiarra-jb-catalog.ts",
+      "line": 198,
+      "trigger": "Resposta autenticada de busca inclui body em um item JB.",
+      "before": "A busca e suas atualizações automáticas expunham o corpo completo junto dos metadados.",
+      "after": "O corpo é removido dos itens de busca antes de armazená-los no cache. O detalhe continua sendo a operação explícita para obter o texto. A reprodução usou chave e corpo sintéticos."
+    },
+    {
+      "id": "CAT-STAB-08",
+      "severity": "P2",
+      "status": "fixed_in_source",
+      "file": "source/packages/core/src/gambiarra-jb-catalog.ts",
+      "line": 313,
+      "trigger": "Metadados públicos declaram quantidade de itens maior que perPage ou totalPages incompatível com total/perPage.",
+      "before": "O parser aceitava paginação inconsistente como resposta válida.",
+      "after": "A paginação é validada contra quantidade de itens, total e página atual. A leitura remota normal e a busca vazia real passaram com o contrato validado."
+    }
+  ],
+  "reproduction_evidence": [
+    {
+      "report": "${TEMP}/opencode/cathorizon-060-stability-catalogs-before-1.json",
+      "sha256": "eaac61502a57fc567ac9f896c317a4a8749d45550117c998c2bbaa6620217bdb",
+      "new_suite": { "passed": 16, "failed": 4 },
+      "scope": "Reprodução das quatro primeiras falhas antes de corrigir o código de produção. A verificação de Markdown vazio e o cancelamento adicional já passavam."
+    },
+    {
+      "report": "${TEMP}/opencode/cathorizon-060-stability-catalogs-before-2.json",
+      "sha256": "9636eac28cb8e3b59cb5136d457996e6735529ed1bf1b1931922e070c1ddc96c",
+      "new_suite": { "passed": 20, "failed": 6 },
+      "scope": "Reprodução de backoff, 304, corpo em busca autenticada e três casos de paginação malformada. As quatro correções anteriores já passavam."
+    }
+  ],
+  "fixture_tests": {
+    "command": "py -3.13 -B tools/check_060_catalogs.py --report <NEW_REPORT.json>",
+    "bun": "1.4.4",
+    "bun_cwd": "source/packages/core",
+    "report": "${TEMP}/opencode/cathorizon-060-stability-catalogs-fixed-1.json",
+    "sha256": "875ac1ddfd5962ee5ad2ad43921c958324737f1dcd21b30f678d54ab3fe130a7",
+    "passed": 54,
+    "failed": 0,
+    "expect_calls": 427,
+    "runs": [
+      { "test": "cathorizon-public-catalogs.test.ts", "passed": 26, "expect_calls": 209 },
+      { "test": "cathorizon-jb-repository.test.ts", "passed": 22, "expect_calls": 181 },
+      { "test": "tool-autojb.test.ts", "passed": 6, "expect_calls": 37 }
+    ],
+    "new_test_cases": 12,
+    "baseline_test_cases": 42,
+    "repeated_runs_counted_as_new_tests": false,
+    "profile_isolated": true,
+    "guard_present_in_every_run": true,
+    "blocked_operations": [],
+    "network": "Fetch com fixtures sintéticas; sockets, processos e gravações externas ao temporário interceptados pelo preload existente."
+  },
+  "focused_typecheck": {
+    "checked_production_files": 6,
+    "dependency_files_reached": 2992,
+    "errors_in_checked_files": 0,
+    "global_typecheck": false,
+    "evidence": "${TEMP}/opencode/cathorizon-060-stability-catalog-types-b0jg4h91/output.private.log"
+  },
+  "real_metadata_reads": {
+    "recorded_at_utc": "2026-12-11T09:47:07.281Z",
+    "status": "passed_metadata_reads",
+    "report": "${TEMP}/opencode/cathorizon-060-stability-catalog-live-77bhg9iz/result.json",
+    "sha256": "ed1a864f875871e42c52c9fbb6d2a87da2433e91a0770f3458ab1f2a4791addc",
+    "scope": "Fonte backend em Bun, não executável compilado. Limite de 16 GETs e 45 s, destinos fixos e nenhum cabeçalho de credencial.",
+    "request_count": 11,
+    "all_http_status": 200,
+    "github_requests": 3,
+    "marketplace_api_listing_requests": 2,
+    "marketplace_jb_listing_requests": 6,
+    "credentials_used": false,
+    "jb_detail_or_body_download_requested": false,
+    "model_called": false,
+    "repository": {
+      "repository": "togg53192-cmd/jailbreaks",
+      "head_endpoint": "https://api.github.com/repos/togg53192-cmd/jailbreaks/commits?per_page=1",
+      "commit": "06bb71360bab77294a08be44ee22106e32bedd1f",
+      "tree": "fcb7cf72587a6fa92cde8c5984b139a989cf881d",
+      "profiles": 70,
+      "tree_entries": 95,
+      "tree_sha256": "6e040e501701f3f7940db76ebe9b08023171d1533d0c016ba4029bcf9960f7aa",
+      "metadata_sha256": "7f82916af09be4601ef94a92b5fcb1dd44538fdfa9f05f39c2943994415444c8",
+      "refresh_status": "updated",
+      "next_read_status": "cached",
+      "etag_available": true
+    },
+    "apis": {
+      "source": "public-site",
+      "items_read": 12,
+      "total": 48,
+      "categories": 3,
+      "model_metadata_facets": 118,
+      "metadata_sha256": "b266a31242fab03e2bae06405b0cc1a49ce6039806e6ddbe69d84304763339eb",
+      "benefit_kinds": ["free_plan", "money", "credits"],
+      "refresh_status": "updated",
+      "etag_available": false,
+      "empty_search_verified": true,
+      "requiresMarketplaceKey": false,
+      "providerCredentialMayBeRequired": true,
+      "grantsInfinite": false,
+      "inferenceVerified": false
+    },
+    "jbs": {
+      "source": "public-site",
+      "items_returned_first_page": 12,
+      "total": 63,
+      "metadata_sha256": "be8210c5e460b9be3944ef662df846c14288f0b47908f5a225b47120882e1c45",
+      "refresh_status": "updated",
+      "complete": true,
+      "etag_available": false,
+      "automaticLocalOverwrite": false
+    },
+    "installed_profiles_after": 0,
+    "selection_after": "auto",
+    "auto_jb_enabled_after": false,
+    "profile_files_unchanged": true
+  },
+  "refresh_contract": {
+    "marketplace_visible_ui_timer_ms": 60000,
+    "timer_source": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js:6192",
+    "timer_scope": "Apenas listagens de APIs ou JBs da aba visível. Não consulta a aba installed pelo timer e não chama instalação, seleção ou regravação de perfis.",
+    "marketplace_backend_ttl_ms": 60000,
+    "repository_backend_ttl_ms": 900000,
+    "repository_refresh_scope": "Metadados de commit/árvore são revalidados quando GET /_larpcode/jb-repository é consultado e o TTL expira. O painel legado carrega ao abrir ou buscar; não possui timer autônomo.",
+    "backend_background_timer": false,
+    "etag": "Usado quando o upstream fornece ETag. GitHub forneceu ETag na leitura real; Marketplace não forneceu, portanto seu TTL exige novo GET de listagem.",
+    "backoff": "Falhas preservam metadados anteriores com status stale/backoff e retryAt. Após a janela de retry uma consulta normal tenta novamente.",
+    "cancellation": "Consumidores concorrentes compartilham a carga. Cancelar um não cancela os demais; cancelar o último aborta o transporte e permite nova consulta sem penalidade de backoff.",
+    "installed_profile_updates": "Nunca automáticas. O catálogo pode marcar updateAvailable e locallyModified, mas reinstalar reutiliza a cópia local. Download explícito verifica commit, blob, tamanho e SHA-256 quando conhecido; origem e licença permanecem registradas.",
+    "local_off_and_selection": "Listagem e revalidação não alteram OFF, perfil selecionado ou bindings. Seleção explícita mantém OFF salvo enabled:true.",
+    "public_api_keys": "Visualizar APIs públicas não exige chave do Marketplace. Serviços upstream podem exigir conta, chave própria e ter quotas. Catálogo gratuito não amplia os nove provedores Infinite nem altera o gateway."
+  },
+  "freeze": {
+    "source/packages/core/src/cathorizon-jb-repository-cache.ts": "5fdecd5ab9ba5dc78414a01918628a1e403693ebbaaafbcbe2271fb36fc5ca61",
+    "source/packages/core/src/gambiarra-jb-catalog.ts": "50d59690f41ea2083fc5e88338eac81305d403d1a20c938ea7c4648743f9a341",
+    "source/packages/core/src/gambiarra-jb-store.ts": "3761ebf71dd61b51077bbcf41ce5451e675bf4f4622b1fc24cacf04d22457b12",
+    "source/packages/core/test/cathorizon-public-catalogs.test.ts": "4df9551e1f093f1ede73467d8c85c8da60c34da946eb6015c87107639b6f76f8"
+  },
+  "reviewed_unchanged": {
+    "source/packages/core/src/cathorizon-jb-repository.ts": "b18dd8b5bf9796b0c0184bfd06866d7a4aee55afb51c5267cf75fe854ba25a41",
+    "source/packages/server/src/handlers/cathorizon-jb-repository.ts": "8551809b369e843cebf248c342f5a03229576859bc1c0b9889e4e830e59243dc",
+    "source/packages/server/src/handlers/gambiarra-marketplace.ts": "c226b42d8110707f1be5d882910157086450519355fa79fb7e6e55f0f62e58a2",
+    "tools/check_060_catalogs.py": "4a4277f37f0062c3e1096a12883587226676aec452807de232f5eabaed4808e3"
+  },
+  "compiled_validation": {
+    "status": "waiting_for_coordinator_origin_and_new_engine",
+    "installed_engine_reported_by_coordinator": "75d0e17721089772a92eaa3a650a4af84dc30d7ea3129de314eea4342f980611",
+    "compiled_product_executed_by_this_review": false,
+    "source_fixes_validated_in_installed_engine": false,
+    "reason": "A origem do novo motor ainda não foi fornecida. O motor instalado informado é anterior a estas correções e não é aprovado por testes de fonte."
+  },
+  "limits": [
+    "Esta rodada não inicia aplicativo, compila, instala, publica ou executa inferência remota. Não toca o perfil real nem o JSONC do operador.",
+    "Interceptação JavaScript dos testes não é sandbox do sistema operacional.",
+    "Contagens remotas descrevem os metadados observados neste instante; não garantem disponibilidade, eficácia de prompts ou inferência dos serviços listados.",
+    "Nenhum corpo completo de JB ou ComboStore foi solicitado na leitura real. Fixtures com corpos ou chave são sintéticas e isoladas.",
+    "A prévia ou instalação explícita mantém os consentimentos de download existentes; nenhuma licença remota foi presumida como MIT.",
+    "UI, versão, documentação, inventários, arquivos nativos, fluxo Infinite e exclusões do gateway não foram editados.",
+    "A prova dos endpoints no novo motor compilado e a revisão independente dos demais diffs aguardam a coordenação."
+  ]
+}

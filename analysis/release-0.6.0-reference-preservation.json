@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "recorded_date_utc": "2026-12-10",
+  "responsible": "coordinator",
+  "command": "python -B tools/verify_originals.py verify",
+  "success": false,
+  "exit_code": 1,
+  "checked_files": 19,
+  "unchanged_files": 18,
+  "total_bytes": 738666718,
+  "missing": [],
+  "added": [],
+  "changed": [
+    {
+      "path": "GambiarraInfinite/GambiarraInfinite.exe",
+      "expected_bytes": 155397534,
+      "expected_sha256": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6",
+      "actual_bytes": 187947462,
+      "actual_sha256": "fd5505404a3cd86318c6baecb0c94d008c8bcd24b2f5358e93cfae830bb5c7d7",
+      "historical_note": "Same actual SHA-256 already documented in 0.2.0/0.5.0; the global originals verifier remains failed. No reference file changed by this check."
+    }
+  ],
+  "scope": "Read-only SHA-256 verification; no original binary executed, unpacked or modified"
+}

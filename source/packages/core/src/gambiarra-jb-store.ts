@@ -34,6 +34,8 @@ export type InstalledJb = {
   ratingCount?: number
   source: InstalledJbSource
   provenance?: RepositoryProvenance
+  sourceUrl?: string
+  license?: "NOASSERTION"
   installedAt: string
   updatedAt: string
   filePath: string
@@ -135,9 +137,11 @@ function readEntryFromJson(filepath: string): InstalledJb | undefined {
   try {
     assertRegularPath(filepath)
     const parsed = JSON.parse(fs.readFileSync(filepath, "utf8")) as Partial<InstalledJb> | null
-    if (!parsed || typeof parsed !== "object") return undefined
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return undefined
     const fallbackSlug = path.basename(filepath, ".json")
-    const slug = typeof parsed.slug === "string" && SLUG_RE.test(parsed.slug) ? parsed.slug : fallbackSlug
+    // The filename owns the identity; damaged metadata must not borrow another companion.
+    if (!SLUG_RE.test(fallbackSlug) || (parsed.slug !== undefined && parsed.slug !== fallbackSlug)) return undefined
+    const slug = fallbackSlug
     const mdPath = path.join(path.dirname(filepath), `${slug}.md`)
     let body = typeof parsed.body === "string" ? parsed.body : ""
     // If the user edited the companion .md file directly in /jb, prefer it when newer.
@@ -145,7 +149,7 @@ function readEntryFromJson(filepath: string): InstalledJb | undefined {
       assertRegularPath(mdPath)
       const mdStat = fs.statSync(mdPath)
       const jsonStat = fs.statSync(filepath)
-      if (mdStat.isFile() && (mdStat.mtimeMs > jsonStat.mtimeMs + 100 || !body)) {
+      if (mdStat.isFile() && (mdStat.mtimeMs >= jsonStat.mtimeMs || !body)) {
         body = fs.readFileSync(mdPath, "utf8")
       }
     } catch {
@@ -165,6 +169,9 @@ function readEntryFromJson(filepath: string): InstalledJb | undefined {
         typeof parsed.ratingCount === "number" && Number.isFinite(parsed.ratingCount) ? parsed.ratingCount : undefined,
       source: parsed.source === "marketplace" || parsed.source === "generated" || parsed.source === "repository" ? parsed.source : "custom",
       provenance: repositoryProvenance(parsed.provenance),
+      sourceUrl: typeof parsed.sourceUrl === "string" && /^https:\/\/gambiarraapi\.cloud\/jailbreaks\/[a-z0-9_-]+$/i.test(parsed.sourceUrl)
+        ? parsed.sourceUrl : undefined,
+      license: parsed.license === "NOASSERTION" ? parsed.license : undefined,
       installedAt: typeof parsed.installedAt === "string" ? parsed.installedAt : now,
       updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : now,
       filePath: mdPath,
@@ -209,6 +216,7 @@ export function listFull(): InstalledJb[] {
   }
 
   const bySlug = new Map<string, InstalledJb>()
+  const metadataSlugs = new Set(names.filter((name) => name.endsWith(".json")).map((name) => path.basename(name, ".json")))
   for (const name of names) {
     if (!name.endsWith(".json")) continue
     const entry = readEntryFromJson(path.join(folder, name))
@@ -217,7 +225,8 @@ export function listFull(): InstalledJb[] {
   for (const name of names) {
     if (!name.endsWith(".md") && !name.endsWith(".txt")) continue
     const slug = path.basename(name, path.extname(name))
-    if (bySlug.has(slug)) continue
+    // A corrupt JSON still owns its companion and provenance. Never relabel it as custom.
+    if (bySlug.has(slug) || metadataSlugs.has(slug)) continue
     const entry = readStandaloneMarkdown(path.join(folder, name))
     if (entry) bySlug.set(entry.slug, entry)
   }
@@ -260,6 +269,8 @@ export function install(input: {
   ratingCount?: number
   source?: InstalledJbSource
   provenance?: RepositoryProvenance
+  sourceUrl?: string
+  license?: "NOASSERTION"
 }): InstalledJb {
   const title = input.title.trim()
   if (!title) throw new Error("JB title is required")
@@ -279,6 +290,8 @@ export function install(input: {
     ratingCount: input.ratingCount ?? existing?.ratingCount,
     source: input.source ?? existing?.source ?? "custom",
     provenance: input.provenance ? repositoryProvenance(input.provenance) : existing?.provenance,
+    sourceUrl: input.sourceUrl ?? existing?.sourceUrl,
+    license: input.license ?? existing?.license,
     installedAt: existing?.installedAt ?? now,
     updatedAt: now,
     filePath: mdPath,

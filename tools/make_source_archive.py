@@ -26,6 +26,62 @@ BLOCK_SIZE = 1024 * 1024
 EXCLUDED_DIRECTORIES = {".git", "node_modules", "target", "dist", "out", "__pycache__", ".cache", ".cathorizon-build", ".current-build"}
 REPARSE_POINT = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
 
+# docs/ is public prose, site resources and attachments, not a recursive export
+# of arbitrary files. Configuration examples require an explicit example marker.
+DOCS_PUBLIC_EXTENSIONS = {
+    ".md", ".mdx", ".markdown", ".txt", ".rst", ".adoc", ".asciidoc",
+    ".html", ".htm", ".css", ".js", ".mjs", ".json", ".jsonc", ".yaml", ".yml",
+    ".toml", ".csv", ".tsv", ".xml", ".svg", ".png", ".jpg", ".jpeg", ".gif",
+    ".webp", ".avif", ".ico", ".pdf", ".woff", ".woff2", ".ttf", ".otf",
+}
+DOCS_EXCLUDED_DIRECTORIES = EXCLUDED_DIRECTORIES | {
+    "build", "builds", "cache", "caches", "coverage", "htmlcov", "venv", "env",
+    "tmp", "temp", "logs", "log", "runtime", "sessions", "session",
+    "profile", "profiles", "credentials", "secrets", "private", "backups", "backup",
+    "preimage", "preimages", "config", "configuration", "integrations", "auth",
+}
+DOCS_PRIVATE_MARKER = re.compile(
+    r"(?:^|[._ -])(?:private|backup|backups|preimage|preimages)(?:$|[._ -])", re.IGNORECASE)
+DOCS_PRIVATE_FILE_MARKER = re.compile(
+    r"[._](?:private|backup|backups|preimage|preimages)(?:$|[._-])", re.IGNORECASE)
+DOCS_PRIVATE_DIRECTORY = re.compile(
+    r"(?:^|[._ -])(?:profiles?|credentials?|secrets?|sessions?)(?:$|[._ -])", re.IGNORECASE)
+DOCS_PRIVATE_DATA_NAME = re.compile(
+    r"(?:^|[._ -])(?:auth|authentication|credentials?|secrets?|tokens?|api[-_]?keys?|cookies?|"
+    r"config(?:uration)?|settings?|integrations?|profiles?|sessions?|opencode)(?:$|[._ -])",
+    re.IGNORECASE)
+DOCS_DATA_EXTENSIONS = {".json", ".jsonc", ".yaml", ".yml", ".toml", ".xml", ".txt", ".ini", ".cfg", ".conf"}
+DOCS_EXAMPLE_MARKER = re.compile(r"(?:^|[._-])(?:example|sample|template)$", re.IGNORECASE)
+
+
+def public_doc_path(relative: Path, *, directory: bool = False) -> bool:
+    """Select public docs by path; this does not classify secrets in their content."""
+    parts = relative.parts
+    if not parts or any(part in {".", ".."} for part in parts):
+        return False
+    directories = parts if directory else parts[:-1]
+    for part in directories:
+        if (part.startswith(".") or part.casefold() in DOCS_EXCLUDED_DIRECTORIES
+                or DOCS_PRIVATE_DIRECTORY.search(part) or DOCS_PRIVATE_MARKER.search(part)):
+            return False
+    if directory:
+        return True
+    name = parts[-1].casefold()
+    if DOCS_PRIVATE_FILE_MARKER.search(name):
+        return False
+    if name == ".env" or name.startswith(".env."):
+        return bool(DOCS_EXAMPLE_MARKER.search(name))
+    if name.startswith("."):
+        return False
+    suffix = relative.suffix.lower()
+    example = bool(DOCS_EXAMPLE_MARKER.search(relative.stem))
+    if suffix not in DOCS_PUBLIC_EXTENSIONS and not (example and suffix in DOCS_DATA_EXTENSIONS):
+        return False
+    # Guides such as credentials.md remain public; payloads such as
+    # credentials.json require the explicit credentials.example.json spelling.
+    return (suffix not in DOCS_DATA_EXTENSIONS or not DOCS_PRIVATE_DATA_NAME.search(relative.stem)
+            or example)
+
 
 def public_report_content(name: str, content: bytes, *, root: Path | None = None) -> bytes:
     """Preserva os relatórios locais e anonimiza seus caminhos nos dois exportadores."""
@@ -191,12 +247,17 @@ def source_files() -> list[tuple[str, Path]]:
         selected["source/" + relative.as_posix()] = path
 
     # A marca publicada vem de assets; as referências antigas ficam fora da distribuição.
-    for folder in ("native", "tools", "notices"):
+    for folder in ("native", "tools", "notices", "docs"):
         base = ROOT / folder
+        if folder == "docs" and not base.exists():
+            continue
         checked_directory(base)
         for directory, subdirectories, names in os.walk(base, followlinks=False, onerror=raise_walk_error):
             for name in list(subdirectories):
                 child = Path(directory) / name
+                if folder == "docs" and not public_doc_path(child.relative_to(base), directory=True):
+                    subdirectories.remove(name)
+                    continue
                 metadata = child.lstat()
                 if stat.S_ISLNK(metadata.st_mode) or getattr(metadata, "st_file_attributes", 0) & REPARSE_POINT:
                     raise ValueError(f"Link não permitido: {child}.")
@@ -206,6 +267,8 @@ def source_files() -> list[tuple[str, Path]]:
                 if name.casefold() in EXCLUDED_DIRECTORIES:
                     continue
                 path = Path(directory) / name
+                if folder == "docs" and not public_doc_path(path.relative_to(base)):
+                    continue
                 checked_file(path)
                 selected[path.relative_to(ROOT).as_posix()] = path
 

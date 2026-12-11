@@ -295,6 +295,9 @@ def verify_source_inputs(archive: zipfile.ZipFile, index: dict) -> int:
         if tuple(map(int, version.split("."))) >= (0, 5, 0) and not {
                 "tools/sync_050_provenance.py", "tools/test_050_provenance.py"} <= delivery_paths:
             raise ValueError("Sincronizador e contratos 0.5.0 ausentes dos inputs de entrega.")
+        if tuple(map(int, version.split("."))) >= (0, 6, 0) and not {
+                "tools/sync_060_provenance.py", "tools/test_060_provenance.py"} <= delivery_paths:
+            raise ValueError("Sincronizador e contratos 0.6.0 ausentes dos inputs de entrega.")
         declared_reports = {name for name in delivery_paths if name.startswith("analysis/") and name.count("/") > 1}
         archived_reports = {name.casefold() for name in index if name.startswith("analysis/") and name.count("/") > 1}
         if declared_reports != archived_reports:

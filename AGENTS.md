@@ -77,6 +77,8 @@ auxiliares cumprem seus escopos sem criar uma segunda equipe.
 - `source/packages/core/`, `cli/`, `util/` e `ai/`: serviços, ferramentas,
   inicialização, configuração e integração dos provedores.
 - `source/packages/v5-web/assets/`: interface incorporada na release padrão.
+- `source/packages/v5-web/assets/docs/`: documentação estática, HTML/CSS/JS locais,
+  servida em `/docs/`; `docs/` contém prévia, manutenção e mapa de fontes.
 - `source/packages/v5-web/provenance.json`: inventário e hashes dos assets.
 - `source/packages/v5-recovery/`: procedência dos módulos, recursos e adaptações.
 - `source/packages/v5-recovery/integration.json`: hashes da integração e das
@@ -86,13 +88,14 @@ auxiliares cumprem seus escopos sem criar uma segunda equipe.
 - `analysis/`: evidências e relatórios; `analysis/build-output-history/`:
   documentos arquivados pela limpeza; `notices/`: origens e licenças.
 - `source/.cathorizon-build/`: builds do motor com identificação e relatório.
-- `dist/release-0.5.0/`: setup/payload finais validados e instalados; Source ZIP,
-  integridade completa e publicação são finalizados pelo main após o freeze.
-  `publication-verification.json` externo registra o resultado da publicação.
-  `dist/release-0.4.0/` preserva o baseline publicado como
-  pré-release, com conferência em
-  `publication-verification.json`; `release-0.3.0` e `release-0.2.0` permanecem
-  preservadas como histórico local.
+- `dist/release-0.6.0-stability-candidate-4/`: setup/payload finais validados
+  localmente; Source ZIP candidato anterior ao fechamento documental. A publicação
+  está autorizada e pendente. `dist/release-0.6.0/` identifica o pacote anterior.
+  Após a limpeza autorizada, as releases locais antigas foram
+  removidas, inclusive `release-0.5.0` e `release-0.4.0`. Documentos disponíveis
+  foram arquivados em `analysis/build-output-history/`; provas de `analysis/`
+  e do snapshot `github/` conservam a identidade histórica. `0.5.0` permanece
+  stable/latest no GitHub; isso não exige seus binários antigos na árvore local.
 - `github/`: snapshot publicável gerado pelas ferramentas; a origem das edições
   é a árvore principal. `github-publication/` é uma saída separada existente,
   não deve ser confundida com o snapshot de publicação ativo.
@@ -107,14 +110,14 @@ são conteúdo para republicação.
 
 ## Versões, identidade e procedência
 
-A versão do CatHorizon é **`0.5.0`**, evolução minor compatível com produto final
-aprovado pela coordenação para entrega estável/latest. Instalação/reinstalação,
-WebView2, runtime, inferência real e rotação automática têm provas finais próprias.
-Publicação está autorizada; Source ZIP, integridade completa, snapshot, push,
-tag, upload e conferência remota ainda serão finalizados pelo main após o freeze.
-O registro externo é `dist/release-0.5.0/publication-verification.json`.
-O baseline `0.4.0` foi publicado como pré-release; `v0.2.0` era latest na
-conferência histórica anterior à promoção planejada da `0.5.0`.
+A versão **`0.6.0`** está validada localmente e aceita para embalagem final e
+publicação autorizada, ainda pendente, conforme `analysis/release-0.6.0-stability-acceptance.json`.
+A estável publicada é **`0.5.0`**, confirmada stable/latest em 2026-12-10,
+commit `0072ef9d7798d17e3a2aa468039b3462b1d41f65`, 23 assets conferidos e
+`release.json`/`SHA256SUMS` comparados byte a byte. Evidência histórica preservada:
+`analysis/build-output-history/dist/release-0.5.0/publication-verification.json`. Não atribuir à `0.6.0`
+provas de build, instalação, inferência, rotação ou publicação anteriores.
+O baseline `0.4.0` foi publicado como pré-release; `v0.2.0` era latest antes da `0.5.0`.
 Sua numeração própria começou em
 `0.1.0`; `5.0.1` identifica a referência atual e `5.0.0`, a referência histórica.
 Não substitua versões
@@ -124,16 +127,52 @@ Cada nova entrega de atualização exige uma nova versão; nunca reutilize o
 rótulo de uma entrega anterior. Aplique SemVer conforme o alcance: patch para
 correções, minor para funcionalidades compatíveis e major para mudanças
 incompatíveis. O coordenador avalia e registra a escolha. A entrega em curso é
-`0.5.0`, evolução minor compatível posterior ao baseline `0.4.0`, mantendo a
-recuperação selada `5.0.1-recovered.2`. O escopo solicitado é tornar pets
-reconhecíveis, colocar **Perfis JB** dentro de **Auto JB**, manter **Acesso** ao
-lado do enhancer, examinar **ComboStore** e avaliar melhorias compatíveis
-inspiradas em Kore/OpenNexus, incluindo indicadores de tokens. Os resultados e
-limites desse escopo estão discriminados na validação final. Não há exigência de login Discord.
+`0.6.0`, posterior ao baseline publicado `0.5.0`, mantendo a recuperação selada
+`5.0.1-recovered.2`. Este auxiliar produz o site próprio `/docs/`, com navegação,
+pesquisa local e guias baseados no source. O restante do escopo e a equipe são
+mantidos pelo main em `analysis/release-0.6.0-team.json`; a área documental não
+declara resultados dos demais auxiliares. Não há exigência de login Discord.
 Preserve Studio, Auto JB, marca de gato, Infinite restrito, permissões e
 exclusões do gateway. Preserve as nove identidades Infinite já documentadas;
 testes de inferência/rotação não ampliam o grupo nem prometem quota ilimitada.
 Edições internas da mesma revisão não exigem incremento por arquivo ou etapa.
+
+Estado final local confirmado em 2026-12-11: motor `20261211-072633-2a65ba`,
+309.555.712 bytes, SHA-256
+`aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b`;
+manifesto compilado `8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8`,
+1.822 fontes/2.976 assets. Selo `060-stable-candidate-4`, `check-only []`.
+Host `8f1a2c6a9d2f124ab01241765159b50bf1ff981ec786c461df64d09c092b4977`,
+2.111.488 bytes, com 10 bridge, 8 unitários Rust, 20 integração e self-test PASS.
+Biblioteca Rust do instalador: 13/13. Motor final: produto 31/31, sessões 15/15,
+gateway 56+54; catálogos remotos de 70 perfis GitHub, 63 JBs e 48 APIs.
+Instalação e reinstalação: 100%/39 arquivos cada; 18 configurações, dois arquivos
+DB/WAL e uma origem JSONC intactos após cada etapa. Setup UI 13/13; WebView2
+instalada 15/15, perfil/sessões preservados, dupla gato/cachorro em dois canvases 60×55.
+O cleanup exigiu encerrar o Job próprio após `WM_CLOSE`, exit 1, com dois avisos
+`TargetClosedError` após fechamento. Não o descrever como saída natural.
+
+Xingchi `xingchi/gpt-6.1-sol` passou 23/23 no motor final, em 4,01 s, um prompt
+e um HTTP 200 Responses SSE, sem fallback, retry ou ferramenta, com cabeçalhos,
+reasoning, modelo final e igualdade de texto no transporte/sessão conferidos.
+JSONC somente leitura preservado e perfil/DB temporários removidos. É amostra
+do endpoint configurado, sem atestado do modelo físico atrás do proxy.
+OVH GPT-OSS continua falha 429, `Retry-After` 1776533 s, sem nova tentativa OVH,
+fallback ou rotação. A falha preliminar do helper Xingchi com zero prompts foi
+mantida. O baseline `75d0e177…` não é a identidade final.
+
+Originais atuais: 17/19, exit 1, por divergências externas de executável e `.cmd`;
+18/19 é histórico. Docs HTML/CSS/JS conservam `NOASSERTION`, sem origem
+independente explícita no inventário: nota P3 conservadora, sem reclassificação.
+Os inputs compilados e assets estão congelados. Esta etapa só permite os oito
+documentos não compilados autorizados e o novo relatório documental. O main
+regenerará Source ZIP/snapshot após o freeze, preservando setup/payload.
+Publicação somente será declarada após recibo remoto. Provas e limites em
+`analysis/version-0.6.0-validation.md` e `analysis/release-0.6.0-stability-docs-final.json`.
+
+Nos históricos abaixo, caminhos de builds/releases/Desktop são os da época.
+A limpeza removeu os binários antigos; preserve os relatórios e hashes
+arquivados sem alegar que esses caminhos ainda contêm os artefatos.
 
 O uso de tokens da `0.5.0` tem contador inline **Uso da sessão** no composer e
 analytics **Uso & Atividade** no Studio. A referência visual/funcional é assumida
@@ -146,18 +185,37 @@ A `0.3.0` foi instalada/reinstalada em 100% com 39 arquivos por execução e
 passou no smoke básico 8/8. O usuário relatou depois falhas não exercitadas,
 portanto essas provas não aprovam a nova versão nem todos os fluxos do app.
 Sua release não foi criada. Reempacotamento/publicação `0.3.0` pendentes foram
-interrompidos; preserve setup `1fa7a702…`, payload `a68fe4a6…` e Source ZIP
+interrompidos; preserve os registros de setup `1fa7a702…`, payload `a68fe4a6…` e Source ZIP
 `7c34a2db…`, além de `analysis/release-0.3.0-engine-inputs.json` e relatórios
 históricos. O push `c9802ec5104f61d366aa802e799d4b96ee208362` é anterior às
 correções `0.4.0`; não o apresente como publicação delas.
 
-Nesta retomada, o auxiliar 5 é dono exclusivo de `AGENTS.md`, `README.md`,
-`USO.md`, `ENTREGA.md`, `analysis/version-0.5.0-validation.md`,
-`analysis/release-0.5.0-team.json` e as notes já atribuídas em
-`analysis/release-0.5.0-release-notes.md`. Não edita versões, tools, assets,
-inventários, fontes funcionais nem operações de snapshot/build/instalação/
-publicação. Main finaliza a distribuição serialmente após este freeze. Não declare
-resultados sem evidência nem use provas `0.4.0` para aprovar `0.5.0`.
+Nesta retomada `0.6.0`, o auxiliar 5 é dono exclusivo de `docs/`, novos arquivos
+em `source/packages/v5-web/assets/docs/`, `AGENTS.md`, `README.md`, `USO.md`,
+`ENTREGA.md`, `analysis/version-0.6.0-validation.md` e notes novas se necessárias.
+Não edita UI existente, backend, native, versões, ferramentas, inventários,
+snapshot ou relatórios `0.5.0` selados. Main mantém rota estática e empacotamento;
+auxiliar 2 aponta os links da UI para `/docs/`. A equipe `0.6.0` é do main.
+Não subdelegar, publicar ou executar build nesta área documental.
+
+O site deve permanecer autocontido, pt-BR, com CSS/JS externos e recursos
+absolutos `/docs/` para funcionar sem redirect em `/docs`. O main informou
+handler para `/docs` e `/docs/`, cache revalidado/no-cache, HTML com CSP `self`
+e 404 de arquivo ausente. Conteúdo sem chamadas ao perfil/API ou serviços
+externos de pesquisa. Mapa de fontes e instruções em `docs/`; só documentar
+contratos encontrados, separando leitura estática de validação compilada.
+Usar o gato oficial existente no logo/favicon, por cópias exatas de
+`assets/icon-256.png` e `assets/icon-32.png`; não redesenhar a marca. O tema dos
+Docs acompanha a paleta pública Padrão CatHorizon (escuro/violeta), sem ler
+preferências privadas. Os guias do site explicam uso e escolhas; provas, hashes
+e detalhes de coordenação ficam em `analysis/` e `docs/README.md`.
+Os contratos de proxy/catálogos já foram documentados. O badge é neutro `0.6.0`;
+detalhes de QA ficam nos relatórios. Os cinco recursos Docs estão vinculados
+ao motor final e não podem ser alterados neste fechamento. As provas estáticas
+56/56 e 63/63 permanecem em seus relatórios, sem nova execução. O novo freeze
+dos oito documentos usa `analysis/release-0.6.0-stability-docs-final.json`.
+
+### Histórico validado e publicado 0.5.0
 
 O fallback de versão em `source/packages/cli/script/v5-web-assets.ts` e os
 metadados de versão foram trabalho histórico anterior desta candidata; não são
@@ -237,14 +295,15 @@ Whisper e antivírus não foram testados; não se declara paridade integral, quo
 universal ilimitada ou eficácia universal. A aprovação do produto foi informada
 pelo main após as provas finais.
 
-Somente os sete documentos deste auxiliar ficam congelados nesta etapa. Main
-finaliza Source ZIP, integridade, snapshot, push/tag/upload e conferência, usando
-`--delivery-only --compiled-inputs` sem alterar motor/manifesto compilado.
-Não incluir hash do Source ZIP final nos documentos contidos nele. Estado da
-publicação em relatório externo `dist/release-0.5.0/publication-verification.json`;
-tag prevista `v0.5.0`, Desktop previsto `%USERPROFILE%\Desktop\CatHorizon-0.5.0`.
+O freeze documental `0.5.0` foi seguido pela finalização serial da distribuição,
+integridade, snapshot, push/tag/upload e conferência. A publicação stable/latest
+é comprovada em `analysis/build-output-history/dist/release-0.5.0/publication-verification.json`.
+Tag `v0.5.0`, destino Desktop daquela entrega
+`%USERPROFILE%\Desktop\CatHorizon-0.5.0`. Preserve o conteúdo selado, preimages e
+os relatórios com seus números e hashes. Não incluir hash do Source ZIP final
+nos documentos que compõem o próprio ZIP.
 
-Os cinco auxiliares foram retomados nas mesmas sessões, com IDs no relatório da
+Na rodada `0.5.0`, os cinco auxiliares foram retomados nas mesmas sessões, com IDs no relatório da
 equipe: auxiliar 1, harness Infinite; auxiliar 2, frontend/revalidação; auxiliar
 3, rede; auxiliar 4, QA instalada; auxiliar 5, documentos e notes. Não subdelegar.
 
@@ -458,13 +517,13 @@ de entrega usam `--delivery-only --compiled-inputs` sob responsabilidade da
 coordenação, reconferindo todos os inputs capturados. Não reaplique o selo
 completo sobre o motor congelado para anexar relatórios ou documentos novos.
 
-As versões próprias `source/VERSION` e
-`native/{desktop,installer}/Cargo.{toml,lock}` são `0.5.0`;
-somente a versão do pacote CatHorizon mudou nos lockfiles, não as dependências.
-O host e o motor final V5 `20261210-131131-9ef338` têm evidências separadas.
+No histórico `0.5.0`, `source/VERSION` e os metadados próprios Cargo foram
+atualizados sem alterar as dependências nativas. Para a `0.6.0`, main informou
+versão fonte/Cargo e defaults de build atualizados; este auxiliar não os edita.
+O host e o motor final V5 `0.5.0`/`20261210-131131-9ef338` têm evidências separadas.
 Setup/payload, runtime, instalação/reinstalação, WebView2, inferência e rotação
 passaram nos escopos finais registrados. A distribuição completa e sua publicação
-são finalizadas pelo main após o freeze documental.
+foram finalizadas e conferidas pelo main no relatório de publicação `0.5.0`.
 No baseline `0.4.0`, o host serial do main passou em oito checks bridge, oito testes Rust unitários,
 vinte de integração e self-test `0.4.0+local`, sem iniciar motor ou tocar perfil
 nessa prova. Tem 2.108.416 bytes e SHA-256
@@ -568,8 +627,8 @@ O push dos fontes `c9802ec5104f61d366aa802e799d4b96ee208362` foi informado
 pela coordenação; a release ainda não foi criada. O resultado de publicação
 exige conferência própria em `publication-verification.json`; o push dos
 fontes e os arquivos locais não comprovam publicação dos artefatos.
-Preserve `%USERPROFILE%\Desktop\CatHorizon020`; o destino da nova entrega é
-`%USERPROFILE%\Desktop\CatHorizon030`. O lead finaliza a embalagem e os relatórios
+Naquela rodada, `%USERPROFILE%\Desktop\CatHorizon020` foi preservado; o destino era
+`%USERPROFILE%\Desktop\CatHorizon030`. O lead finalizou a embalagem e os relatórios
 de entrega após o freeze dos cinco auxiliares, sem alterar inputs compilados.
 
 O lead concluiu instalação congelada serial Bun `1.4.4`; o checker
@@ -782,6 +841,19 @@ O catálogo de JBs também usa as páginas públicas do Marketplace. Preserve bu
 prévia, leitura, instalação local e ativação, incluindo navegação pública sem
 chave. Não publique perfis baixados ou criados no computador junto com os fontes.
 
+As origens documentadas são `togg53192-cmd/jailbreaks` no GitHub e
+`https://gambiarraapi.cloud/jailbreaks` no Marketplace. O refresh consulta
+metadados de commit/árvore ou listagem; não sobrescreve corpos locais editados,
+não muda OFF e não ativa perfis. Download do repositório e reconhecimento da
+licença não confirmada exigem escolha explícita. Não reclassifique `NOASSERTION`.
+Marketplace consulta a listagem ativa a cada 60 s enquanto visível. GitHub
+revalida na consulta após TTL de 15 min, sem timer em segundo plano. Corpos
+instalados não são atualizados automaticamente para a última revisão remota.
+A consulta pública de APIs também dispensa chave do Marketplace, mas cada
+serviço pode exigir conta/credencial própria. Catálogo não prova inferência nem
+concede Infinite. O relay opcional `4198` não promete as transformações de `8787`;
+conexões legadas exigem validação e migração manuais, com JSONC original intacto.
+
 A ferramenta `autojb` deve continuar no registro canônico de ferramentas, com
 as permissões da sessão e a atividade de execução visível nos fluxos existentes.
 Ela permite buscar, ler, instalar, salvar conteúdo escrito pela IA e ativar
@@ -831,14 +903,15 @@ fontes e confirmar o manifesto antigo, aplique o selo novo. A partir da raiz:
 ```powershell
 $bun = "$env:LOCALAPPDATA\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe"
 & $bun install --cwd source --frozen-lockfile --ignore-scripts
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.5.0 -BunPath $bun -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.5.0
-python -B tools\verify_release.py dist\release-0.5.0
+powershell -NoProfile -File tools\build_release.ps1 -Version 0.6.0 -BunPath $bun -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.6.0-novo-build
+python -B tools\verify_release.py dist\release-0.6.0-novo-build
 ```
 
 Após a limpeza de `node_modules`, targets Cargo e do package extraído, reinstale
-as dependências do lockfile e recupere os helpers de `engine/deps` pelo ZIP
-preservado da `0.1.2`. Use uma pasta de extração livre, sem alterar o ZIP.
-O build final da `0.1.2` permanece referência histórica. O comando de release
+as dependências do lockfile e use os helpers instalados de `engine/deps` ou
+extraia-os de um payload previamente verificado. Em checkout limpo, obtenha o
+payload da release indicada no README; não presuma um ZIP antigo ainda local.
+Use uma pasta de extração livre, sem alterar o ZIP. O comando de release
 exige esses helpers; consulte `README.md` e `USO.md`. A saída deve estar livre: o script
 recusa diretórios existentes. Use uma saída identificada para um novo build e
 preserve o build final anterior até validar sua substituição.
@@ -846,7 +919,7 @@ preserve o build final anterior até validar sua substituição.
 Para reconstruir somente o instalador a partir de um payload validado:
 
 ```powershell
-powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.5.0\CatHorizon-Payload.zip -OutputPath .\dist\release-0.5.0\CatHorizon-Setup.exe
+powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.6.0\CatHorizon-Payload.zip -OutputPath .\dist\release-0.6.0\CatHorizon-Setup.exe
 ```
 
 Rode testes proporcionais às mudanças e as verificações exigidas pelo componente,
@@ -898,10 +971,11 @@ Após validação do pacote e snapshot, a publicação está autorizada. Faça c
 `https://github.com/Drakksz/CatHorizon`, preservando alterações alheias. Atualize
 a release correspondente à versão atual com os artefatos finais e os documentos
 pertinentes, conferindo `release.json`, `SHA256SUMS`, setup, payload e ZIP de
-fontes. O produto final `0.5.0` foi aprovado; a promoção para `v0.5.0`
-estável/latest está autorizada, com provas próprias de inferência, rotação,
-instalação e WebView2. A publicação ainda exige integridade completa e conferência
-remota no relatório externo. A autorização já foi
+fontes. A publicação `v0.5.0` está confirmada e deve ser preservada. A `0.6.0`
+está validada localmente e aceita para embalagem final/publicação autorizada,
+ainda pendente. O Source ZIP final e a conferência remota têm provas próprias. A integração
+e a publicação desta rodada pertencem ao main, não aos auxiliares documentais.
+Conferir integridade completa e relatório remoto da versão nova. A autorização já foi
 concedida; não criar nova etapa de permissão. Se as provas falharem, corrigir e
 validar antes da entrega estável. Confirme o estado exibido e confira os hashes dos
 arquivos publicados contra os locais. Uma atualização apenas local, um commit
@@ -913,7 +987,7 @@ Use `tools/clean_build_outputs.py` para selecionar builds e releases antigos por
 seus manifestos e relatórios. Comece sempre pelo plano sem exclusão:
 
 ```powershell
-python -B tools\clean_build_outputs.py --keep-builds 2 --keep-release release-0.5.0 --keep-release release-0.4.0 --keep-release release-0.3.0 --keep-release release-0.2.0 --keep-release release-0.1.3
+python -B tools\clean_build_outputs.py --keep-builds 1 --keep-release release-0.6.0
 ```
 
 Confira os candidatos e, quando a limpeza fizer parte do trabalho solicitado,
@@ -1438,16 +1512,40 @@ Diferencie sempre:
   rotação automática real 10/10 por 429 local e inferência real GPT-OSS 20B 6/6.
   Instalação/reinstalação 100%/39 arquivos cada, 21 protegidos e DB/WAL preservados;
   WebView2 instalada 11/11 com dupla desenhada e capturas privadas.
-  Produto aprovado e promoção stable/latest autorizada; Source ZIP, integridade
-  completa, snapshot e publicação ficam com o main após o freeze. Falhas,
+  Produto aprovado, distribuição concluída e publicação stable/latest confirmada
+  no commit `0072ef9d7798d17e3a2aa468039b3462b1d41f65`, 23 assets conferidos. Falhas,
   preimages, candidato `a257…`, discrepância de horário da rede e baselines
   anteriores preservados. Whisper/antivírus não testados; sem garantia de paridade
   integral ou quota universal. Evidências em `analysis/version-0.5.0-validation.md`; equipe em
   `analysis/release-0.5.0-team.json`.
-- **Estado atual:** produto `0.5.0` aprovado e instalado, com promoção stable/latest
-  autorizada; publicação ainda não conferida. O resultado remoto fica em
-  `dist/release-0.5.0/publication-verification.json`, externo aos documentos selados.
+- **0.6.0 — 2026-12-10:** minor compatível em desenvolvimento definida pelo main;
+  documentação própria estática `/docs/`, navegação e pesquisa locais, guias
+  baseados no source. Main mantém handler/inventários/build, auxiliar 2 links da
+  UI, auxiliar 5 site e docs raiz. Resultados próprios em
+  `analysis/version-0.6.0-validation.md`; não herda aprovação `0.5.0`.
+- **2026-12-11 — estabilização `0.6.0`:** instalação/reinstalação 100%/39 arquivos;
+  runtime compilado 15/15, setup UI 13/13 e UI instalada baseline 11/11 no motor
+  `75d0e177…`, sem inferência. Esse baseline antecedeu os patches e o motor final.
+  Builds/releases antigos removidos pela limpeza autorizada; documentos
+  disponíveis arquivados em `analysis/build-output-history/`. O main mantém
+  a correção da exportação de `docs/`, ferramentas, QA final e publicação.
+- **2026-12-11 — aceite local `0.6.0`:** selo `060-stable-candidate-4`,
+  motor `aa6882c7…`/309.555.712 bytes, manifesto `8a80704d…`, host `8f1a2c6a…`.
+  Produto 31/31, sessões 15/15, gateway 56+54, setup 13/13, instalação/reinstalação
+  100%/39 arquivos cada e WebView2 instalada 15/15. Xingchi configurado 23/23,
+  um prompt/HTTP 200, 4,01 s; OVH 429 preservado. Nove correções UI, cinco de
+  provedores/gateway, oito de catálogos e três nativas, além de STT, exportação,
+  validadores e recibos do publicador. Fonte STT 8 PASS/grafo 1.209 sem erros;
+  exportação 7+18; publicador 22 offline. Originais atuais 17/19; nota P3 Docs
+  `NOASSERTION` e avisos após cleanup preservados. Cinco capturas instaladas
+  revisadas, sem blocker no escopo, com junção de palavras na busca Docs ainda visível.
+- **Estado atual:** `0.6.0` validada localmente, aceita para embalagem final e
+  publicação autorizada ainda pendente; Source ZIP/snapshot serão regenerados.
+  `0.5.0` continua publicada stable/latest,
+  commit `0072ef9d7798d17e3a2aa468039b3462b1d41f65`, 23 assets conferidos em
+  `analysis/build-output-history/dist/release-0.5.0/publication-verification.json`. Os documentos selados
+  dessa versão e seus relatórios permanecem preservados.
   Baseline `0.4.0` publicado como pré-release com 21
   assets conferidos no commit `650bb59d73d71e3ec97f5940689270ef3ac594d8`;
-  latest era `v0.2.0` na conferência anterior à promoção planejada. Preserve artefatos e provas anteriores,
+  latest era `v0.2.0` na conferência anterior à publicação `0.5.0`. Preserve registros e provas anteriores,
   inclusive as falhas históricas da `0.3.0`, cuja release não foi criada.

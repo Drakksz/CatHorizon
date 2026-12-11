@@ -1,0 +1,14 @@
+{
+  "version": "0.6.0",
+  "recorded_at_utc": "2026-12-11T00:46:09.608454+00:00",
+  "success": true,
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "scope": "Synthetic trees and archives; no model, product, build or installation",
+  "subjects": {
+    "tools/sync_060_provenance.py": "b86f13b18548024c61e702fb63fa91e6358bd8f22edbeb80bb19357db6d981ff",
+    "tools/test_060_provenance.py": "08967e622661805b20b407fd6a699a79ae175b508b72e53688d10d4b19bdc40c",
+    "tools/verify_release.py": "2ace3b53e191efe95eb00ae103d9ac440bec62476cb1362fe0a79248fd581891"
+  }
+}

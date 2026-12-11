@@ -96,7 +96,7 @@ var e = {
   "ui.sessionTurn.error.freeUsageExceeded": `Перевищено ліміт безкоштовного використання`,
   "ui.sessionTurn.error.addCredits": `Додати кредити`,
   "dialog.usageExceeded.freeTier.title": `Безкоштовний ліміт вичерпано`,
-  "dialog.usageExceeded.freeTier.description": `Підпишіться на GambiarraCode Go за $10 на місяць для надійного доступу до найкращих моделей із відкритим кодом.`,
+  "dialog.usageExceeded.freeTier.description": `Підпишіться на CatHorizon Go за $10 на місяць для надійного доступу до найкращих моделей із відкритим кодом.`,
   "dialog.usageExceeded.freeTier.actionLabel": `Підписатися`,
   "ui.sessionTurn.status.delegating": `Делегування роботи`,
   "ui.sessionTurn.status.planning": `Планування наступних кроків`,

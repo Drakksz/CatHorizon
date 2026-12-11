@@ -1,0 +1,10 @@
+[
+  {"path":"packages/core/src/cathorizon-provider-proxy.ts","reason":"New optional transparent CatHorizon provider relay with owned lifecycle, authentication and protocol preservation","origin":"independent_cathorizon_implementation","license":"MIT","licenseFile":"LICENSE"},
+  {"path":"packages/core/src/cathorizon-jb-repository-cache.ts","reason":"New bounded metadata cache with TTL, ETag, abort and stale/backoff contracts","origin":"independent_cathorizon_implementation","license":"MIT","licenseFile":"LICENSE"},
+  {"path":"packages/server/src/handlers/cathorizon-provider-proxy.ts","reason":"New authenticated management API for the optional CatHorizon provider relay","origin":"independent_cathorizon_implementation","license":"MIT","licenseFile":"LICENSE"},
+  {"path":"packages/core/test/cathorizon-provider-proxy.test.ts","reason":"Local provider relay, saved configuration preservation and concurrent lifecycle regressions"},
+  {"path":"packages/core/test/cathorizon-model-discovery.test.ts","reason":"Bounded model discovery and protocol/header preservation fixtures"},
+  {"path":"packages/core/test/cathorizon-public-catalogs.test.ts","reason":"Public catalog refresh, local edited body preservation, cache and invalid metadata regressions"},
+  {"path":"packages/server/test/cathorizon-provider-proxy.test.ts","reason":"Authenticated management to actual loopback relay contracts and concurrent OFF/ON regressions"},
+  {"path":"packages/server/test/cathorizon-gateway-stability.test.ts","reason":"Gateway SSE cancellation, lifecycle ownership and concurrent listener regressions"}
+]

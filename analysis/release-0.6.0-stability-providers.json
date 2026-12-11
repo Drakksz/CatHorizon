@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "owner": "auxiliar 1",
+  "status": "scoped_tests_passed_external_typecheck_blocker",
+  "freeze": true,
+  "scope": {
+    "task": "Estabilizar provedores, importação, relay privado e ciclo de vida do gateway com correções reproduzidas em fixtures isoladas.",
+    "subdelegation": false,
+    "operator_profile_read_or_written": false,
+    "external_inference": false,
+    "egress_changed": false,
+    "engine_started": false,
+    "build_or_installation_started": false,
+    "publication_started": false,
+    "team_json_modified": false,
+    "fixture_network": "Somente listeners HTTP/TCP de loopback pertencentes aos testes; fetch externo bloqueado pelo preload.",
+    "baseline_engine_sha256": "75d0e17721089772a92eaa3a650a4af84dc30d7ea3129de314eea4342f980611",
+    "baseline_engine_validates_these_fixes": false
+  },
+  "findings": [
+    {
+      "id": "PROVIDER-STABILITY-01",
+      "severity": "P1",
+      "path": "source/packages/server/src/gambiarra-local-gateway.ts",
+      "line": 1096,
+      "problem": "stopGateway aguardava server.close indefinidamente enquanto uma resposta SSE permanecia aberta; o upstream não recebia cancelamento.",
+      "reproduction": "Um bridge de fixture emite o primeiro delta e aguarda abort. Antes do patch, o fechamento não termina em 500 ms sem o cliente fechar sua conexão.",
+      "fix": "O listener mantém seus próprios sockets e AbortControllers. O fechamento cancela requests e destrói somente sockets desse listener antes de aguardar close.",
+      "status": "fixed_and_tested",
+      "regression": "source/packages/server/test/cathorizon-gateway-stability.test.ts:63",
+      "coverage": ["Chat Completions SSE", "Responses SSE", "Messages SSE", "cancelamento do upstream sem intervenção do cliente"]
+    },
+    {
+      "id": "PROVIDER-STABILITY-02",
+      "severity": "P1",
+      "path": "source/packages/server/src/gambiarra-local-gateway.ts",
+      "line": 1161,
+      "problem": "Dois startGateway concorrentes podiam abrir dois listeners e conservar apenas o segundo no singleton; stopGateway deixava o primeiro órfão.",
+      "reproduction": "Promise.all de dois starts em portas temporárias deixava ambos os servidores escutando antes do patch.",
+      "fix": "start, stop e sync do gateway compartilham uma fila de transições; o listener anterior encerra antes de iniciar o seguinte.",
+      "status": "fixed_and_tested",
+      "regression": "source/packages/server/test/cathorizon-gateway-stability.test.ts:95"
+    },
+    {
+      "id": "PROVIDER-STABILITY-03",
+      "severity": "P2",
+      "path": "source/packages/core/src/cathorizon-provider-proxy.ts",
+      "line": 368,
+      "problem": "Controles OFF e ON concorrentes podiam terminar com configuração enabled=true e listener encerrado por uma transição anterior.",
+      "reproduction": "Duas chamadas configureProviderProxy concorrentes reproduziram enabled=true/running=false antes do patch.",
+      "fix": "Configuração e stop explícito usam a fila dos scopes. ProviderProxy.stop desanexa o listener que encerra antes de qualquer await.",
+      "status": "fixed_and_tested",
+      "regressions": [
+        "source/packages/core/test/cathorizon-provider-proxy.test.ts:304",
+        "source/packages/server/test/cathorizon-provider-proxy.test.ts:196"
+      ],
+      "http_relay_verified_after_transition": true
+    },
+    {
+      "id": "PROVIDER-STABILITY-04",
+      "severity": "P2",
+      "path": "source/packages/core/src/gambiarra-custom-providers.ts",
+      "line": 353,
+      "problem": "O cálculo dos protocolos do proxy usava o overlay já reduzido. Um modelo Responses herdado de JSONC em um provedor Chat perdia a rota Responses apesar de manter seu package canônico.",
+      "reproduction": "Antes do patch, a fixture herdada gerava protocols=[chat] em vez de [chat,responses].",
+      "fix": "O conjunto de packages efetivos é coletado antes da remoção das propriedades que continuam herdadas do arquivo original.",
+      "status": "fixed_and_tested",
+      "regression": "source/packages/core/test/cathorizon-provider-proxy.test.ts:332",
+      "http_response_route_verified": true,
+      "inherited_source_bytes_preserved": true
+    },
+    {
+      "id": "PROVIDER-STABILITY-05",
+      "severity": "P1",
+      "path": "source/packages/core/src/gambiarra-custom-providers.ts",
+      "line": 97,
+      "problem": "Falha de leitura de configuração existente era tratada como documento vazio; salvar um provedor substituía preferências e provedores anteriores.",
+      "reproduction": "A fixture lança EACCES no readFileSync do JSONC existente. Antes do patch, upsert concluía e substituía o arquivo.",
+      "fix": "A falha de leitura agora retorna erro fixo e interrompe a gravação; ausência inicial de arquivo continua permitida.",
+      "status": "fixed_and_tested",
+      "regression": "source/packages/core/test/cathorizon-provider-proxy.test.ts:377",
+      "existing_bytes_preserved": true
+    }
+  ],
+  "validation": {
+    "runtime": "Bun 1.4.4",
+    "core": {
+      "cwd": "source/packages/core",
+      "command": "bun test --preload <TEMP_FIXTURE>/loopback-only.ts --timeout=12000 test/cathorizon-provider-proxy.test.ts test/cathorizon-model-discovery.test.ts",
+      "passed": 44,
+      "failed": 0,
+      "assertions": 232,
+      "started_at_utc": "2026-12-11T09:55:10.603715+00:00",
+      "finished_at_utc": "2026-12-11T09:55:18.316241+00:00",
+      "evidence": "${TEMP_ROOT}/cathorizon060-stability-final-core-v2-hsjhwvjv/execution.json",
+      "evidence_sha256": "584977d733ed3bf1ffef032777266314b5432e8c191f49bad4502a1282f07296",
+      "log_sha256": "540f3ad46852c7f8ecafdbbff0a59e1b8a85e2cb2feb7236b7d2502d4d6c6fb7"
+    },
+    "server": {
+      "cwd": "source/packages/server",
+      "command": "bun test --preload <TEMP_FIXTURE>/loopback-only.ts --timeout=12000 test/cathorizon-provider-proxy.test.ts test/cathorizon-provider-editor.test.ts test/cathorizon-gateway-stability.test.ts test/cathorizon-gateway-failover.test.ts",
+      "passed": 21,
+      "failed": 0,
+      "assertions": 205,
+      "started_at_utc": "2026-12-11T09:55:10.276067+00:00",
+      "finished_at_utc": "2026-12-11T09:55:17.873161+00:00",
+      "evidence": "${TEMP_ROOT}/cathorizon060-stability-final-server-v2-tkyr9j74/execution.json",
+      "evidence_sha256": "f83e1d6b06bcf5a650c51b7f1bc4d257700aa8c6804aaa5f803f27ca89aff900",
+      "log_sha256": "c330987f5b82cd1f295bf2f3d5aac4ce9ab15d96d469b87edb7c4db4c9e0c486"
+    },
+    "total_distinct_tests": 65,
+    "total_assertions": 437,
+    "counts_exclude_repeated_runs_and_reproductions": true,
+    "reproductions_preserved": [
+      "${TEMP_ROOT}/cathorizon060-stability-repro-core-v2-ubyow2ir/execution.json",
+      "${TEMP_ROOT}/cathorizon060-stability-repro-gateway-v2-okri0kbc/execution.json",
+      "${TEMP_ROOT}/cathorizon060-stability-repro-config-4hoggr6i/execution.json"
+    ],
+    "fixture_setup_failures": "As primeiras execuções recusaram um os.tmpdir mais estreito que os diretórios XDG. O runner foi corrigido para manter todos os caminhos sob Temp/opencode; esses resultados não contam como reprodução de produto.",
+    "typechecks": {
+      "status": "owned_files_clean_server_graph_blocked_outside_ownership",
+      "checker": "${TEMP_ROOT}/check_cathorizon_060_types.cjs",
+      "checker_modified": false,
+      "initial_attempts": "O checker sob Bun excedeu 90 segundos em core e server. A primeira chamada core com um teste fora de rootDir retornou TS6059; foi corrigida separando a checagem das fontes e dos testes. Nenhum desses resultados foi interpretado como aprovação.",
+      "current_runtime": "Node 26.13.1",
+      "body_init_fix": "O checker Node encontrou incompatibilidade de BodyInit no relay. O corpo agora é um Uint8Array<ArrayBuffer> próprio, com bytes preservados; as duas suítes funcionais foram executadas novamente após o ajuste.",
+      "core_sources": {
+        "command": "node <TEMP_ROOT>/check_cathorizon_060_types.cjs core src/cathorizon-provider-proxy.ts src/gambiarra-custom-providers.ts",
+        "reached_files": 1092,
+        "diagnostics": [],
+        "exit_code": 0,
+        "evidence": "${TEMP_ROOT}/cathorizon060-stability-types-core-source-final-u_9gmqjr/execution.json",
+        "evidence_sha256": "622f71f3a36cbc3a300063cb7437ced27acddafdefaa156b82910e5258b5e05d"
+      },
+      "core_tests": {
+        "command": "bun check --no-script --no-pretty -p tsconfig.tests.json test/cathorizon-provider-proxy.test.ts",
+        "reached_files": 8,
+        "diagnostics": [],
+        "exit_code": 0,
+        "evidence": "${TEMP_ROOT}/cathorizon060-stability-types-core-tests-final-yj5d4emc/execution.json",
+        "evidence_sha256": "0998463844f4cc341a136dcbe15d734b74263fdf780426ec6d4cb3636dbaad9e"
+      },
+      "server": {
+        "command": "node <TEMP_ROOT>/check_cathorizon_060_types.cjs server src/handlers/cathorizon-provider-proxy.ts src/gambiarra-local-gateway.ts src/routes.ts test/cathorizon-provider-proxy.test.ts test/cathorizon-gateway-stability.test.ts",
+        "reached_files": 1209,
+        "owned_file_diagnostics": [],
+        "exit_code": 1,
+        "evidence": "${TEMP_ROOT}/cathorizon060-stability-types-server-final-qjy034hy/execution.json",
+        "evidence_sha256": "7c9aa2782fefce7ec9b133d9ab45929a4f7d3a0137b2d3b26f012cedff270fd4",
+        "outside_ownership_diagnostics": [
+          { "path": "source/packages/core/src/gambiarra-stt.ts", "line": 267, "code": 2322, "message": "Type '(m: any) => any' is not assignable to type 'string'." },
+          { "path": "source/packages/core/src/gambiarra-stt.ts", "line": 267, "code": 7006, "message": "Parameter 'm' implicitly has an 'any' type." },
+          { "path": "source/packages/core/src/gambiarra-stt.ts", "line": 407, "code": 2322, "message": "Type 'Buffer<ArrayBufferLike>' is not assignable to type 'BlobPart'." }
+        ],
+        "outside_ownership_files_modified": false
+      }
+    },
+    "isolation": {
+      "root": "${TEMP_ROOT}",
+      "TEMP_ROOT": "%LOCALAPPDATA%/Temp/opencode",
+      "all_xdg_roots_temporary": true,
+      "CATHORIZON_HOME_temporary": true,
+      "CATHORIZON_PROFILE_ROOT_temporary": true,
+      "OPENCODE_CONFIG_DIR_temporary": true,
+      "OPENCODE_DB_temporary": true,
+      "database_detail": "O runner passa arquivo SQLite sob TEMP_ROOT; o preload core substitui OPENCODE_DB por :memory:. Nenhum banco do operador é aberto.",
+      "HOME_USERPROFILE_APPDATA_LOCALAPPDATA_temporary": true,
+      "CATHORIZON_IMPORT_OPENCODE": "0",
+      "OPENCODE_DISABLE_MODELS_FETCH": "1",
+      "operator_secrets_inherited": false,
+      "external_fetch_blocked": true
+    }
+  },
+  "request_evidence": {
+    "class_handle_only": false,
+    "real_http_relay_protocols": ["Responses", "Chat Completions", "Gemini streaming"],
+    "real_http_tests": "source/packages/core/test/cathorizon-provider-proxy.test.ts:170",
+    "management_save_to_relay_to_upstream": "source/packages/server/test/cathorizon-provider-proxy.test.ts:196",
+    "verified": [
+      "Uma requisição upstream por chamada explícita.",
+      "Corpo e modelo exatos, incluindo reasoning e orçamento de saída.",
+      "Authorization, autenticação Gemini e cabeçalhos nativos preservados.",
+      "Credencial local do relay removida antes de chegar ao upstream.",
+      "Código HTTP, Content-Type e bytes SSE preservados.",
+      "Credencial canônica preservada quando a atualização autenticada omite apiKey.",
+      "Nenhuma chave retornada pelo endpoint de gestão.",
+      "JSONC herdado mantém bytes e referências originais.",
+      "Dois scopes compartilham listener e stream; release duplicado é idempotente.",
+      "OFF persistido, conflito de porta e configuração inválida permanecem detectáveis.",
+      "Gateway preserva failover opt-in e 404 pré-SSE para modelos excluídos."
+    ],
+    "compiled_engine_execution": false
+  },
+  "files": {
+    "source/packages/core/src/cathorizon-provider-proxy.ts": { "sha256": "98e64b57faaac046a93ee2b8d14dd51d7a174294103a9d87e8763d4b3e037754", "bytes": 20357, "changed_in_this_review": true },
+    "source/packages/core/src/gambiarra-custom-providers.ts": { "sha256": "7d51db484e434ae5b76c4be60c1e98d04fecbed2769214d0a971090b2ecdb6e4", "bytes": 25649, "changed_in_this_review": true },
+    "source/packages/server/src/handlers/cathorizon-provider-proxy.ts": { "sha256": "ce5acbc6c90194e67efb05021126cb7e820812aece9c0d2dc46d526b29a35510", "bytes": 12137, "changed_in_this_review": false },
+    "source/packages/server/src/gambiarra-local-gateway.ts": { "sha256": "d22bfc5dd0ee1b944d03236d12aefa384a067ed3c3a1d3cffd5d9128ec731e2f", "bytes": 59445, "changed_in_this_review": true },
+    "source/packages/server/src/routes.ts": { "sha256": "165e08cad4f96042fa1864adff0420d4f191650555b961fee402d5296551dde8", "bytes": 11292, "changed_in_this_review": false },
+    "source/packages/core/test/cathorizon-provider-proxy.test.ts": { "sha256": "aa835d0a0268205b57b29476e8df2702adf58828f7ed251fc59ef740f5ed7d67", "bytes": 35316, "changed_in_this_review": true },
+    "source/packages/server/test/cathorizon-provider-proxy.test.ts": { "sha256": "a8c40dfc6125bf249e00b1e5201a051bb3921d1ef50b8dc5db8b79d13f3a2134", "bytes": 15547, "changed_in_this_review": true },
+    "source/packages/server/test/cathorizon-gateway-stability.test.ts": { "sha256": "785340d15b41c8bd77042fe045d80d2c64c12d5517397011b6358cea57a853c8", "bytes": 4803, "changed_in_this_review": true }
+  },
+  "preserved_contracts": [
+    "Exatamente nove IDs Infinite; nenhum personalizado ganha elegibilidade Infinite.",
+    "Quatro provedores privados, aliases do 8787 e relay próprio permanecem excluídos do gateway 4199.",
+    "Relay 4198 preserva protocolos, headers, reasoning, streaming e cancelamento do cliente canônico.",
+    "Configuração e preferências são gravadas somente no perfil CatHorizon selecionado.",
+    "Nenhuma feature nova ou mudança de versão, UI, native, JB, build, procedência ou publicação."
+  ],
+  "limitations": [
+    "Os testes exercitam fontes com fixtures HTTP locais; não aprovam um novo executável, instalação ou inferência remota.",
+    "O baseline instalado 75d0e177 não contém automaticamente os patches desta revisão; recompilação e fixture no novo engine ficam com main.",
+    "O relay é opcional e transparente. Conexões antigas em 8787 continuam dependendo do proxy externo até migração explícita, sem equivalência de transformações privadas.",
+    "Presets são somente Responses, Chat e Gemini; nenhum upstream ou segredo privado é distribuído.",
+    "Studio.ts:40 pertence ao main; a correção do array routes as const foi informada pelo coordenador.",
+    "Resultados anteriores 0.5.0 e 0.6.0 não substituem as validações desta revisão."
+  ],
+  "coordination": {
+    "post_validation_edit": "Após as execuções finais, somente o comentário do catch de leitura foi corrigido para descrever a preservação do arquivo; nenhum comportamento ou teste foi alterado.",
+    "blockers": ["O grafo server continua com TS2322/TS7006 em core/src/gambiarra-stt.ts:267 e TS2322 em :407, fora da propriedade; nenhum erro nos arquivos próprios."],
+    "next": "Main resolve os diagnósticos fora da propriedade, recompila e executa fixtures no novo engine antes de publicar.",
+    "publication": "Não executada por este auxiliar; team.json, versão e procedência pertencem ao main."
+  }
+}

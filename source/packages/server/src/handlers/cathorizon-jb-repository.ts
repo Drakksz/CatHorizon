@@ -140,7 +140,11 @@ export function registerRepositoryRoutes(router: HttpRouter.HttpRouter) {
     yield* router.add("GET", RepositoryRoute, Effect.gen(function* () {
       const request = yield* HttpServerRequest.HttpServerRequest
       const params = new URL(request.url, "http://localhost").searchParams
-      const result = yield* Effect.result(Effect.try(() => Repository.catalog({ q: params.get("q") ?? "", model: params.get("model") ?? "" })))
+      const result = yield* Effect.result(Effect.tryPromise({
+        try: (signal) => Repository.list({ q: params.get("q") ?? "", model: params.get("model") ?? "",
+          refresh: params.get("refresh") === "0" ? false : params.get("refresh") === "1" ? true : undefined }, signal),
+        catch: (cause) => cause,
+      }))
       return result._tag === "Failure" ? error(result.failure) : json({ ok: true, ...result.success })
     }))
     for (const action of ["preview", "install", "select"] as const)

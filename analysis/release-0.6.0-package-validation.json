@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "success": true,
+  "recorded_date_utc": "2026-12-11",
+  "responsible": "coordinator",
+  "command": "python -B tools/verify_release.py dist/release-0.6.0",
+  "source_build": {
+    "revision": "20261210-205326-7731e1",
+    "bun": "1.4.4",
+    "engine": {
+      "path": "source/.cathorizon-build/20261210-205326-7731e1/cli/cli-windows-x64/bin/cathorizon.exe",
+      "bytes": 309547008,
+      "sha256": "6dc275826a3de958cc6a40c3c250383fd9bfabe9644099ec444e4a87e6c1a7b0"
+    },
+    "compiled_input_manifest": {
+      "path": "analysis/release-0.6.0-engine-inputs.json",
+      "sha256": "070e3c0f766af3c9cccb33dff945819853dd1700d38d4d439f10ef7ec8b35f93",
+      "source_inputs": 1822,
+      "web_inputs": 2976
+    }
+  },
+  "payload": {
+    "path": "dist/release-0.6.0/CatHorizon-Payload.zip",
+    "files": 39,
+    "bytes": 352959429,
+    "sha256": "97f4c5423d4edfdb08de1f3315b76a0149436265bd1f6c47c909a3c36f9ae45f",
+    "engine_hash_matches_compiled_manifest": true,
+    "warp_startup_script_included": true
+  },
+  "setup": {
+    "path": "dist/release-0.6.0/CatHorizon-Setup.exe",
+    "bytes": 354761728,
+    "sha256": "625103089328b5007cb73275d1941a5e9f57cff353f44b56d50ad847040bdc74",
+    "authenticode": "NotSigned"
+  },
+  "source_archive": {
+    "path": "dist/release-0.6.0/CatHorizon-Source.zip",
+    "files": 12945,
+    "bytes": 84438692,
+    "sha256": "2f833c56911091f54d2979a42681b45b32724abf5ad7ad8f3f329abf4570fa9f",
+    "compiled_inputs_verified": 4729
+  },
+  "verification": {
+    "archive_hashes_and_manifests": true,
+    "setup_contains_exact_payload_bytes": true,
+    "setup_payload_offset": 1043392,
+    "runtime_parity_verified": false,
+    "product_executed_by_package_verifier": false
+  },
+  "limits": [
+    "This verifies package structure, exact files and compiled-input bindings, not runtime behavior or installation.",
+    "The release setup is not Authenticode signed.",
+    "WARP GUI, connection, MSI installation, real provider inference, desktop installation and publication require separate evidence."
+  ]
+}

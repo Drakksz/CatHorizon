@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "coordinator",
+  "recorded_date_utc": "2026-12-11",
+  "status": "passed_real_setup_webview2_smoke",
+  "command": "py -3.13 -B tools/smoke_installer_ui.py --exe dist/release-0.6.0-stability-candidate-4/CatHorizon-Setup.exe --expected-sha256 9a0b8869a4aab73a627d09d59c812544c5c2b3aa9ad13f0575c76086eea4b227 --output <new-private-output>",
+  "setup_sha256": "9a0b8869a4aab73a627d09d59c812544c5c2b3aa9ad13f0575c76086eea4b227",
+  "setup_bytes": 354768384,
+  "payload_sha256": "709d945cf5e0b3a257b6dee323e05001bacddb8c878de14509dfcff57fb9c316",
+  "payload_bytes": 352965626,
+  "engine_sha256": "aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b",
+  "passed": 13,
+  "failed": 0,
+  "metadata_version": "0.6.0",
+  "visible_title": "CatHorizon 0.6.0",
+  "coverage": ["Actual WebView2 880x610, official logos and version", "Original checkbox defaults and native IPC flag serialization", "Expected disposable destination and restored UI after capture", "No observed console errors or installation in the disposable destination"],
+  "receipt_sha256": "cab163edc57c064a543521c8fc4e8b436454ed2581fe0619c695419d91221173",
+  "installation_executed": false,
+  "product_modified": false,
+  "screenshots_exported": false,
+  "limits": ["This proof opens the final setup; installation/reinstallation require separate results.", "No new WARP installation, UAC, connectivity or model response is demonstrated by setup UI.", "Environment isolation is not a separate Windows account; no OS-wide side-effect trace is claimed."]
+}

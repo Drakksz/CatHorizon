@@ -7,11 +7,19 @@ $tree = [Management.Automation.Language.Parser]::ParseFile($source, [ref]$tokens
 if ($parseErrors.Count) { throw 'launch.ps1 syntax failed' }
 $selection = $tree.FindAll({param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Get-LaunchEgress'}, $true)[0]
 . ([ScriptBlock]::Create($selection.Extent.Text))
+$networkSource = Join-Path $Project 'native\installer\src\windows\network.ps1'
+$networkTree = [Management.Automation.Language.Parser]::ParseFile($networkSource, [ref]$tokens, [ref]$parseErrors)
+if ($parseErrors.Count) { throw 'network.ps1 syntax failed' }
+$networkSelection = $networkTree.FindAll({param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Get-NetworkEgress'}, $true)[0]
+if (-not $networkSelection) { throw 'Network egress resolver not found' }
+. ([ScriptBlock]::Create($networkSelection.Extent.Text))
+$guiStartup = $tree.FindAll({param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Invoke-LaunchWarpGui'}, $true)[0]
+if (-not $guiStartup) { throw 'Launcher WARP GUI startup not found' }
 $try = $tree.EndBlock.Statements | Where-Object {$_ -is [Management.Automation.Language.TryStatementAst]} | Select-Object -First 1
 $branch = $try.Body.Statements | Where-Object {$_ -is [Management.Automation.Language.IfStatementAst] -and $_.Extent.Text -like '*Get-LaunchEgress*'} | Select-Object -First 1
 if (-not $branch) { throw 'Tor startup guard not found' }
 $prior = @{}
-foreach ($name in @('LARPCODE_EGRESS','LARPCODE_FORCE_TOR','XDG_DATA_HOME','CATHORIZON_TOR_AUTO','CATHORIZON_TOR_PROXY','LARPCODE_TOR_BIN','LARPCODE_TOR_GEOIP')) {
+foreach ($name in @('LARPCODE_EGRESS','LARPCODE_FORCE_TOR','XDG_DATA_HOME','CATHORIZON_TOR_AUTO','CATHORIZON_TOR_PROXY','LARPCODE_TOR_BIN','LARPCODE_TOR_GEOIP','CATHORIZON_NETWORK_OPERATION','CATHORIZON_PROFILE_ROOT','CATHORIZON_NETWORK_CONFIG')) {
     $prior[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
 }
 $rows = @(
@@ -41,6 +49,7 @@ try {
         [Environment]::SetEnvironmentVariable('LARPCODE_EGRESS', $row.egress, 'Process')
         [Environment]::SetEnvironmentVariable('LARPCODE_FORCE_TOR', $row.force, 'Process')
         if ((Get-LaunchEgress $row.settings) -cne $row.expected) { throw ('Selection mismatch: '+$count) }
+        if ((Get-NetworkEgress $row.settings) -cne $row.expected) { throw ('Network/launcher selection mismatch: '+$count) }
         $count++
     }
     $fixtureModule = New-Module -ScriptBlock {
@@ -83,10 +92,61 @@ try {
         } $selection.Extent.Text $branch.Extent.Text $case
         $count++
     }
+    $launchCalls = @($try.Body.Statements | Where-Object { $_.Extent.Text -match '^Invoke-LaunchWarpGui\b' })
+    $targetBranch = @($try.Body.Statements | Where-Object { $_ -is [Management.Automation.Language.IfStatementAst] -and $_.Extent.Text -match '^if \(\$Cli\)' })
+    if ($launchCalls.Count -ne 1 -or $targetBranch.Count -ne 1 -or $launchCalls[0].Extent.StartOffset -ge $targetBranch[0].Extent.StartOffset) {
+        throw 'GUI startup must run before launching CLI or desktop, including a reused engine'
+    }
+    $count++
+    $launcherModule = New-Module -ScriptBlock {
+        function Test-Path { return -not $script:Case.missing }
+        function Invoke-LaunchNetworkScript([string] $Script) {
+            $script:Calls++
+            if ($Script -cne 'C:\fixture only (060)\network\start-warp.ps1') { throw 'Wrong bundled network startup path' }
+            if ($env:CATHORIZON_NETWORK_OPERATION -cne 'startup-warp-gui' -or
+                $env:CATHORIZON_PROFILE_ROOT -cne 'C:\fixture profile (060)' -or
+                $env:CATHORIZON_NETWORK_CONFIG -cne 'C:\fixture only (060)\installer\network.json') { throw 'Launcher network contract mismatch' }
+            if ($script:Case.error) { throw 'mock network failure' }
+            return $script:Case.report
+        }
+    }
+    $launcherCases = @(
+        @{report=@{skipped=$false;gui=@{running=$true}};calls=1;ok=$true},
+        @{report=@{skipped=$true;reason='Tor selected'};calls=1;ok=$true},
+        @{report=@{skipped=$true;reason='autostart disabled'};calls=1;ok=$true},
+        @{report=@{skipped=$false;gui=@{running=$false}};calls=1;ok=$false},
+        @{report=@{skipped=$false};calls=1;ok=$false},
+        @{report=@{skipped='true'};calls=1;ok=$false},
+        @{report=@{skipped=$false;gui=@{running='true'}};calls=1;ok=$false},
+        @{report=@{};calls=1;ok=$false},
+        @{error=$true;calls=1;ok=$false},
+        @{missing=$true;calls=0;ok=$false}
+    )
+    foreach ($case in $launcherCases) {
+        & $launcherModule {
+            param($Definition,$Case)
+            . ([ScriptBlock]::Create($Definition))
+            $script:Case=$Case
+            $script:Calls=0
+            $env:CATHORIZON_NETWORK_OPERATION='fixture-prior-operation'
+            $env:CATHORIZON_PROFILE_ROOT='fixture-prior-profile'
+            $env:CATHORIZON_NETWORK_CONFIG='fixture-prior-config'
+            $failed=$false
+            try { Invoke-LaunchWarpGui 'C:\fixture only (060)' 'C:\fixture profile (060)' 'C:\fixture only (060)\installer\network.json' }
+            catch { $failed=$true }
+            if ($failed -eq $Case.ok -or $script:Calls -ne $Case.calls) { throw 'Launcher result/error propagation differs' }
+            if ($env:CATHORIZON_NETWORK_OPERATION -cne 'fixture-prior-operation' -or
+                $env:CATHORIZON_PROFILE_ROOT -cne 'fixture-prior-profile' -or
+                $env:CATHORIZON_NETWORK_CONFIG -cne 'fixture-prior-config') { throw 'Launcher changed inherited network environment' }
+        } $guiStartup.Extent.Text $case
+        $count++
+    }
 } finally {
+    if ($launcherModule) { Remove-Module -ModuleInfo $launcherModule -Force }
+    if ($fixtureModule) { Remove-Module -ModuleInfo $fixtureModule -Force }
     foreach ($name in $prior.Keys) { [Environment]::SetEnvironmentVariable($name, $prior[$name], 'Process') }
 }
 foreach ($name in $prior.Keys) {
     if ([Environment]::GetEnvironmentVariable($name, 'Process') -cne $prior[$name]) { throw 'Fixture environment not restored' }
 }
-[ordered]@{success=$true;syntax='PASS';cases=$count;selection_cases=$rows.Count;guarded_tor_branch_cases=3;environment_restored=$true;real_processes_started=0;real_profile_read_or_written=$false;network_requests=0} | ConvertTo-Json -Compress
+[ordered]@{success=$true;syntax='PASS';cases=$count;selection_cases=$rows.Count;network_selection_parity=$true;guarded_tor_branch_cases=3;warp_gui_launcher_cases=$launcherCases.Count;gui_before_target_branch=$true;environment_restored=$true;real_processes_started=0;real_profile_read_or_written=$false;network_requests=0} | ConvertTo-Json -Compress

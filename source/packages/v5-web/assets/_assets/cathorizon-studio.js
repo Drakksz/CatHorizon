@@ -574,8 +574,8 @@
   }
 
   function drawCompanion(canvas, kind, blink, step, jump, scale, activity = {}) {
-    const width = Math.round(84 * scale);
-    const height = Math.round(77 * scale);
+    const width = Math.round(60 * scale);
+    const height = Math.round(55 * scale);
     const density = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
     const bitmapWidth = Math.round(width * density);
     const bitmapHeight = Math.round(height * density);
@@ -593,10 +593,10 @@
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     const cat = kind === "cat";
-    const ink = cat ? "#392d53" : "#51372b";
-    const fur = cat ? "#b7a1ee" : "#e8b679";
-    const shade = cat ? "#9380ca" : "#c68b50";
-    const cream = cat ? "#f6edff" : "#fff0d7";
+    const ink = cat ? "#101319" : "#51372b";
+    const fur = cat ? "#1c2129" : "#e8b679";
+    const shade = cat ? "#343d49" : "#c68b50";
+    const cream = cat ? "#fafbf9" : "#fff0d7";
     const sleeping = activity.mode === "sleeping";
     const walking = activity.mode === "walking";
     const breath = Math.sin(step * 0.16) * 0.45;
@@ -625,9 +625,9 @@
     companionPath(ctx, "M36 66 L35 77 Q32 82 38 83 L44 83 Q48 82 46 77 L45 68 M53 68 L52 77 Q50 82 55 83 L61 83 Q67 82 63 77 L62 66", fur, ink, 1.8);
     companionOval(ctx, 40 + stride, 80 - Math.max(0, stride), 7, 3.6, cream, ink, 1.5);
     companionOval(ctx, 58 - stride, 80 - Math.max(0, -stride), 7, 3.6, cream, ink, 1.5);
-    companionPath(ctx, "M38 80 L38 82 M42 80 L42 82 M56 80 L56 82 M60 80 L60 82", null, cat ? "#a398bb" : "#c9a784", 1);
+    companionPath(ctx, "M38 80 L38 82 M42 80 L42 82 M56 80 L56 82 M60 80 L60 82", null, cat ? "#89929c" : "#c9a784", 1);
 
-    companionPath(ctx, "M32 61 Q48 65 65 61 L64 67 Q48 72 33 67 Z", activity.autoJB ? "#bb4b87" : cat ? "#7651b5" : "#318d93", ink, 1.5);
+    companionPath(ctx, "M32 61 Q48 65 65 61 L64 67 Q48 72 33 67 Z", activity.autoJB ? "#bb4b87" : cat ? "#4b9ca5" : "#318d93", ink, 1.5);
     companionOval(ctx, 49, 68, 3.3, 3.8, "#f7d37b", ink, 1.1);
     companionPath(ctx, "M50 65.8 Q46.5 68 50 70.3 Q47 70.4 47 68 Q47 65.7 50 65.8", "#fff7d6");
 
@@ -636,14 +636,14 @@
     ctx.rotate(sleeping ? -0.07 : Math.sin(step * 0.1) * (cat ? 0.012 : 0.02));
     ctx.translate(-48, -60);
     if (cat) {
-      companionPath(ctx, "M20 36 L22 11 Q22 7 26 10 L40 22 Q48 20 56 22 L70 10 Q74 7 74 12 L77 36 Q83 42 80 51 Q79 62 65 65 Q48 70 31 65 Q16 62 16 48 Q15 41 20 36 Z", fur, ink, 2.2);
+      companionPath(ctx, "M20 36 L22 11 Q22 7 26 10 L40 22 Q48 20 56 22 L70 10 Q74 7 74 12 L77 36 Q83 42 80 51 Q79 62 65 65 Q48 70 31 65 Q16 62 16 48 Q15 41 20 36 Z", fur, "#778391", 1.7);
       companionPath(ctx, "M25 15 L27 32 L37 25 Z M70 15 L60 25 L71 32 Z", "#e7a9c7", ink, 1.2);
-      companionPath(ctx, "M21 39 Q25 33 28 34 M67 34 Q73 34 76 40", null, "#ddd0ff", 2.2);
-      companionPath(ctx, "M42 24 L45 30 M48 23 L48 31 M54 24 L51 30", null, "#8e73c1", 2.3);
+      companionPath(ctx, "M21 39 Q25 33 28 34 M67 34 Q73 34 76 40", null, "#747f8e", 1.7);
+      companionPath(ctx, "M48 23 C44 33 42 38 39 46 Q38 51 39 55 L57 55 Q58 51 57 46 C53 38 52 33 48 23 Z", cream);
       companionOval(ctx, 39, 55, 9, 6, cream);
       companionOval(ctx, 56, 55, 9, 6, cream);
       if (blink || sleeping) {
-        companionPath(ctx, "M28 44 Q33 48 39 44 M57 44 Q62 48 68 44", null, ink, 2.2);
+        companionPath(ctx, "M28 44 Q33 48 39 44 M57 44 Q62 48 68 44", null, cream, 2.2);
       } else {
         companionPath(ctx, "M27 43 Q32 36 40 42 Q39 50 31 48 Q28 47 27 43 Z M56 42 Q64 36 69 43 Q68 48 62 48 Q57 48 56 42 Z", "#bce8c5", ink, 1.5);
         companionOval(ctx, 34, 43, 1.8, 4.3, ink);
@@ -653,7 +653,7 @@
       }
       companionPath(ctx, "M44 51 Q48 49 52 51 L48 55 Z", "#cf83a7", ink, 1.1);
       companionPath(ctx, "M48 55 L48 57 M41 57 Q44 61 48 57 Q52 61 55 57", null, ink, 1.3);
-      companionPath(ctx, "M27 52 L14 49 M27 56 L12 56 M28 60 L17 63 M68 52 L81 49 M69 56 L84 56 M67 60 L78 63", null, ink, 1.2);
+      companionPath(ctx, "M27 52 L14 49 M27 56 L12 56 M28 60 L17 63 M68 52 L81 49 M69 56 L84 56 M67 60 L78 63", null, "#bdc5ce", 1.2);
     } else {
       companionPath(ctx, "M25 25 Q15 22 11 33 Q6 52 17 57 Q25 61 29 42 L31 29 Z M66 25 Q77 22 82 33 Q88 53 77 57 Q69 61 65 42 L62 29 Z", "#ad703e", ink, 2.2);
       companionPath(ctx, "M24 32 Q24 21 46 20 Q68 19 73 32 L76 45 Q78 58 64 64 Q47 71 31 64 Q18 60 19 47 Z", fur, ink, 2.2);
@@ -683,7 +683,7 @@
     ctx.restore();
     ctx.restore();
     if (sleeping) {
-      companionPath(ctx, "M78 16 L85 16 L78 23 L85 23 M85 8 L90 8 L85 13 L90 13", null, cat ? "#9b87d1" : "#bd8b54", 1.7);
+      companionPath(ctx, "M78 16 L85 16 L78 23 L85 23 M85 8 L90 8 L85 13 L90 13", null, cat ? "#9fa9b7" : "#bd8b54", 1.7);
     }
     if (activity.autoJB) {
       companionPath(ctx, "M10 15 L11.5 19 L16 20.5 L11.5 22 L10 26 L8.5 22 L4 20.5 L8.5 19 Z", "#efb9dc", "#96537a", 1);
@@ -1401,7 +1401,7 @@
     el("div", { className: "ch-st-modal", role: "dialog", "aria-modal": "true", "aria-label": "CatHorizon Studio" },
       el("div", { className: "ch-st-header" },
         el("div", { className: "ch-st-brand" },
-          el("img", { src: "/gambiarra-logo.png", alt: "CatHorizon" }),
+          el("img", { src: "/docs/cathorizon-icon.png", alt: "CatHorizon" }),
           el("div", null,
             el("div", { className: "ch-st-brand-title" }, "CatHorizon Studio"),
             el("div", { className: "ch-st-brand-sub" }, "Aparência, Uso, Auto JB+, Catálogo Curado, Scanner Offline & Diagnóstico"),

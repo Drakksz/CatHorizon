@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "candidate": "candidate-1",
+  "responsible": "aux3",
+  "recorded_at_utc": "2026-12-10T23:25:22.9492342Z",
+  "status": "warp_launcher_source_frozen_offline_tests_passed",
+  "scope": {
+    "task": "Abrir ou reutilizar a interface WARP em cada inicialização autorizada, inclusive pelo launcher com motor já ativo, preservando preferências e transportes.",
+    "delegated_subagents": 0,
+    "team": "Auxiliar 3 dos mesmos cinco; resultados dos demais pertencem à coordenação.",
+    "production_file_count": 2,
+    "test_file_count": 2,
+    "docs_versions_provenance_build_tools_changed": false
+  },
+  "diagnosis": [
+    "O host direto já chamava network::prepare em cada inicialização e embutia network.ps1, mas a GUI só era aberta depois de Connect-Warp.",
+    "launch.ps1 não preparava a GUI antes de delegar ao executável ou CLI; a abertura podia depender de outro processo de inicialização.",
+    "Invoke-WarpStartup tinha um resolvedor de egress com valores e precedência diferentes do motor e de Get-LaunchEgress.",
+    "Start-WarpGui fazia uma única observação após um segundo e não serializava dois chamadores concorrentes."
+  ],
+  "implementation": {
+    "network_source": "native/installer/src/windows/network.ps1",
+    "gui_function": "Start-WarpGui",
+    "gui_operation": "startup-warp-gui",
+    "full_operation": "startup-warp",
+    "behavior": [
+      "Get-NetworkEgress segue a precedência do motor: env egress válido, env forceTor reconhecido, egress salvo válido, forceTor salvo booleano, padrão WARP.",
+      "CATHORIZON_WARP_AUTOSTART aceita 0, false, no ou off, sem distinguir maiúsculas e ignorando espaços periféricos.",
+      "Tor e connect_warp salvo como OFF não abrem nem conectam WARP. Falha de leitura das preferências usa os padrões do resolvedor canônico.",
+      "GUI assinada e do caminho oficial abre antes de conectar; falha de assinatura, execução ou confirmação permanece detectável.",
+      "Mutex Local por sessão serializa launcher e host. Processos só são reutilizados quando sessão e caminho correspondem.",
+      "Após abrir a GUI, o fluxo consulta o processo a cada 200 ms, até 25 vezes; não cria outra GUI para cada consulta.",
+      "A operação só de GUI não conecta, reconfigura, instala WARP nem inicia o launcher de proxy externo.",
+      "launch.ps1 chama a operação só de GUI antes da escolha entre CLI e app, em toda abertura, sem depender do estado do motor.",
+      "O launcher valida booleanos do relatório e restaura as três variáveis de rede temporárias também quando a operação falha.",
+      "O caminho completo mantém assinatura, UAC normal, detecção de registro, preservação de binding e verificação SOCKS5 existentes."
+    ],
+    "unchanged_consumers": [
+      {
+        "path": "native/desktop/src/network.rs",
+        "contract": "include_str de network.ps1; prepare continua executando startup-warp e exigindo conexão, modo, proxy e GUI. Incorpora o script novo no próximo build."
+      },
+      {
+        "path": "native/installer/src/windows/launch.vbs",
+        "contract": "Permanece sem console e espera o PowerShell, preservando lifetime do Tor e tratamento de erros."
+      },
+      {
+        "path": "tools/package_release.py",
+        "contract": "Já copia network.ps1 para network/start-warp.ps1 e inventaria seus bytes. O launcher novo usa esse caminho; nenhum arquivo de suporte extra precisa ser gerado."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "installer_network_offline",
+      "command": "powershell -NoProfile -File tools/test_installer_network.ps1 -ReportDirectory <TEMP>/opencode/<isolated-report-directory>",
+      "invocation_observed": "tools/test_installer_network.ps1 -ReportDirectory <TEMP>/opencode/cathorizon-060-network-dad8b8f9704b4b87b82f6a0ad98b6b36",
+      "cwd": "CatHorizon",
+      "passed": 82,
+      "failed": 0,
+      "elapsed_ms": 8624,
+      "source_unchanged_during_run": true,
+      "loading": "Somente FunctionDefinitionAst; switch operacional, downloader e runner de processos não executados.",
+      "evidence": "<TEMP>/opencode/cathorizon-060-network-dad8b8f9704b4b87b82f6a0ad98b6b36/warp-validation.json",
+      "coverage": [
+        "Regressões existentes de assinatura, URI oficial, instalação MSI, UAC, registro, serviço, modo, porta e falhas, com dependências simuladas.",
+        "GUI antes da conexão, falha de conexão depois de abrir GUI e falha de abertura sem sucesso inventado.",
+        "Reuso, fechamento e reabertura da GUI, processo em outra sessão/caminho e handoff lento.",
+        "Dois runspaces simultâneos executaram a função de produção com mutex real e dependências simuladas: uma abertura, dois relatórios running, um reused.",
+        "OFF e Tor por env e preferências salvas, precedência egress/forceTor e preferências ilegíveis.",
+        "Operação só de GUI independe dos arquivos e health do proxy externo."
+      ]
+    },
+    {
+      "id": "launcher_egress_and_gui_contract",
+      "command": "powershell -NoProfile -File tools/cathorizon-launch-egress-fixture.ps1",
+      "invocation_observed": "tools/cathorizon-launch-egress-fixture.ps1",
+      "cwd": "CatHorizon",
+      "passed": 33,
+      "failed": 0,
+      "selection_cases": 19,
+      "guarded_tor_branch_cases": 3,
+      "warp_gui_launcher_cases": 10,
+      "ordering_cases": 1,
+      "syntax": "PASS",
+      "network_selection_parity": true,
+      "environment_restored": true,
+      "coverage": [
+        "Resolvedores de egress do launcher e da rede produzem as mesmas 19 escolhas.",
+        "Ramo Tor existente preserva capacidade instalada e seleção atual, com processos simulados.",
+        "A operação de GUI precede o lançamento de CLI ou app na árvore sintática.",
+        "Relatório válido, skip Tor/OFF, booleanos inválidos, ausência de running, falha do adaptador e script empacotado ausente.",
+        "Ambiente herdado restaurado em sucesso e falha."
+      ]
+    }
+  ],
+  "aggregate": {
+    "cases_passed": 115,
+    "cases_failed": 0,
+    "suites": 2,
+    "repeated_runs_counted_as_new_cases": false,
+    "rust_compilation_or_tests_run": false
+  },
+  "provider_proxy_contract_proposed_to_main_and_aux1": {
+    "status": "awaiting_lifecycle_ownership_alignment",
+    "implementation_owner": "aux1",
+    "module_observed_read_only": "source/packages/core/src/cathorizon-provider-proxy.ts",
+    "start": "startProviderProxy()",
+    "stop": "stopProviderProxy()",
+    "service": "cathorizon-provider-proxy",
+    "host": "127.0.0.1",
+    "default_port": 4198,
+    "configuration": "Global.Path.data/cathorizon-provider-proxy.json",
+    "opt_out_observed": "CATHORIZON_PROVIDER_PROXY_AUTOSTART=0",
+    "proposal": "O motor deve iniciar o proxy após fixar o perfil e antes do readiness do servidor, respeitando enabled/OFF. Seu lifecycle encerra apenas a instância própria. Não precisa de runtime, repo ou credenciais externas no instalador.",
+    "lifecycle_edited_by_aux3": false,
+    "packaging_diff_needed_for_warp": "Nenhum: package_release.py já inclui o script compartilhado. Recompilar host/instalador para os include_str atualizados e reempacotar o script novo é trabalho serial do main.",
+    "packaging_for_provider_proxy": "Confirmar a ligação do novo módulo ao motor pelo lifecycle acordado. Não copiar o repo externo nem segredos; o motor compilado leva o código próprio.",
+    "legacy_external_proxy": "O caminho antigo só é acionado quando configurado explicitamente no perfil. Não foi removido nem convertido silenciosamente; não é requisito do proxy novo."
+  },
+  "files": [
+    {
+      "path": "native/installer/src/windows/network.ps1",
+      "role": "production",
+      "bytes": 24446,
+      "sha256": "394f3d5b337aee20514ab97e9f8f77352df7a98933b3633f2c11f667b051b53c"
+    },
+    {
+      "path": "native/installer/src/windows/launch.ps1",
+      "role": "production",
+      "bytes": 6872,
+      "sha256": "79926e3569f7643f57f130f4d3b8054425bfdffa32cca18dd9d148cd6fa97f99"
+    },
+    {
+      "path": "tools/test_installer_network.ps1",
+      "role": "test",
+      "bytes": 41636,
+      "sha256": "97c3588e99d2d620224eacfc0ca788e04ddeafd9813d24873a2ebd287ad5b0e9"
+    },
+    {
+      "path": "tools/cathorizon-launch-egress-fixture.ps1",
+      "role": "test",
+      "bytes": 9924,
+      "sha256": "3f8f9425deb806a88a4096fa99d015fa9c15b2bbf4fa2d231b222464df49da19"
+    }
+  ],
+  "freeze": {
+    "frozen_paths": 4,
+    "source_changes_after_tests": 0,
+    "cargo_version_inputs_untouched": true,
+    "docs_ui_jb_provenance_untouched": true
+  },
+  "limits": [
+    "Os testes executam funções de produção com mocks em temporários e não demonstram janela WARP real, assinatura Cloudflare real, MSI/UAC, conexão física ou UI instalada.",
+    "Reabertura com motor ativo é exercitada pelo contrato do launcher e pela função de GUI com processo simulado; o host recompilado ainda requer validação real serial.",
+    "A concorrência usa runspaces e mutex real, com Get-Process e Start-Process simulados; não executa dois hosts compilados.",
+    "Nenhum Cargo, build, instalação, serviço real, comando WARP, pedido HTTP, modelo remoto, registro do Windows ou perfil do operador foi executado ou alterado.",
+    "O proxy do auxiliar1 foi somente lido para propor o contrato; o startup integrado dele não foi implementado nem certificado por esta entrega.",
+    "GUI running significa processo da sessão/caminho confirmado; não comprova posição da janela, painel visível ou conectividade. O teste real deve observar esses resultados no próximo artefato.",
+    "Resultados 0.5.0 permanecem históricos; não validam a nova 0.6.0."
+  ]
+}

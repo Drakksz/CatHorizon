@@ -68,7 +68,7 @@ beforeEach(() => {
     expect(options?.credentials).toBe("omit")
     const prefix = Repository.downloadResource
     expect(target.startsWith(prefix)).toBe(true)
-    const name = target.slice(prefix.length).split("/").map(decodeURIComponent).join("/")
+    const name = target.slice(prefix.length).split("/").slice(1).map(decodeURIComponent).join("/")
     const text = fixtures.get(name)
     if (mode === "http-error") return new Response("PRIVATE_RESPONSE_SENTINEL", { status: 401 })
     if (mode === "oversize") return new Response("x".repeat(Repository.MaxDownloadBytes + 1))
@@ -267,7 +267,7 @@ describe("Pinned external JB repository", () => {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
     }))
     try {
-      const browse = await local.handler(new Request("http://127.0.0.1/_larpcode/jb-repository?model=gemini-4-carbon"))
+      const browse = await local.handler(new Request("http://127.0.0.1/_larpcode/jb-repository?refresh=0&model=gemini-4-carbon"))
       expect(await browse.json()).toMatchObject({ ok: true, enabled: false, total: 1 })
       expect(calls).toHaveLength(0)
       expect((await post("install", { slug: carbon.slug })).status).toBe(400)

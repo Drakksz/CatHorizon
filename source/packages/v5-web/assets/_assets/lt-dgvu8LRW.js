@@ -70,7 +70,7 @@ var e = {
   "ui.sessionTurn.error.freeUsageExceeded": `Viršytas nemokamas naudojimas`,
   "ui.sessionTurn.error.addCredits": `Pridėkite kreditų`,
   "dialog.usageExceeded.freeTier.title": `Pasiektas nemokamas limitas`,
-  "dialog.usageExceeded.freeTier.description": `Prenumeruokite GambiarraCode Go už 10 USD per mėnesį ir gaukite patikimą prieigą prie geriausių atvirojo kodo modelių.`,
+  "dialog.usageExceeded.freeTier.description": `Prenumeruokite CatHorizon Go už 10 USD per mėnesį ir gaukite patikimą prieigą prie geriausių atvirojo kodo modelių.`,
   "dialog.usageExceeded.freeTier.actionLabel": `Prenumeruoti`,
   "ui.sessionTurn.status.delegating": `Darbų delegavimas`,
   "ui.sessionTurn.status.planning": `Kitų žingsnių planavimas`,

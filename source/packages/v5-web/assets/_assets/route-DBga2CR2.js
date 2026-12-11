@@ -8933,6 +8933,8 @@ function zm() {
         actionsWidth: 0
       },
       a = () => {
+        const fade = n.closest(`[data-session-title]`)?.nextElementSibling;
+        if (fade?.classList.contains(`session-header-fade`)) fade.style.setProperty(`--ch-session-header-height`, `${n.getBoundingClientRect().height}px`);
         let a = n.querySelector(`.session-header-location`),
           s = n.querySelector(`.session-header-title`),
           c = n.querySelector(`.session-header-title-measure > span`),

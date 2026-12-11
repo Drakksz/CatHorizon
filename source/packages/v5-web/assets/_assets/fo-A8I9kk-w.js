@@ -68,7 +68,7 @@ var e = {
   "ui.sessionTurn.error.freeUsageExceeded": `Ókeypis nýtsla er farin uppum`,
   "ui.sessionTurn.error.addCredits": `Legg stig til`,
   "dialog.usageExceeded.freeTier.title": `Frítt mark er nátt`,
-  "dialog.usageExceeded.freeTier.description": `Tekna teg til GambiarraCode Go fyri $10 um mánaðin og fá álítandi atgongd til bestu open-source modellini.`,
+  "dialog.usageExceeded.freeTier.description": `Tekna teg til CatHorizon Go fyri $10 um mánaðin og fá álítandi atgongd til bestu open-source modellini.`,
   "dialog.usageExceeded.freeTier.actionLabel": `Tekna teg`,
   "ui.sessionTurn.status.delegating": `At útnevna arbeiði`,
   "ui.sessionTurn.status.planning": `Planleggja næstu stig`,

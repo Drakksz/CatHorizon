@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "reviewed_date_utc": "2026-12-11",
+  "responsible": "auxiliary-2",
+  "status": "no_visual_blocker_in_reviewed_installed_captures",
+  "scope": "Leitura de cinco PNGs privados existentes e metadados selecionados do recibo da UI instalada real. Nenhum processo do produto ou navegador foi iniciado por este revisor.",
+  "identity_from_receipt": {
+    "host_sha256": "8f1a2c6a9d2f124ab01241765159b50bf1ff981ec786c461df64d09c092b4977",
+    "engine_sha256": "aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b",
+    "compiled_inputs_sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8",
+    "binaries_rehashed_by_reviewer": false
+  },
+  "evidence": {
+    "receipt_name": "runner-result.json",
+    "receipt_sha256": "4f71b5a971c83bb96c09a2f14692403a265dfe669108488f1996b233568bf2cc",
+    "receipt_status": "passed_read_only_ui",
+    "recorded_checks": 15,
+    "recorded_passes": 15,
+    "captures_reviewed": [
+      {"name": "composer-tokens-pets.png", "sha256": "aa43af106c81876dfc3806828420c052ad7747c6317cc90e399d262aec40e1af"},
+      {"name": "usage-analytics.png", "sha256": "0595dd9bfe2f9586c38fc8a146473691deceb6d4014644dd30bffc9e13a63159"},
+      {"name": "autojb-menu.png", "sha256": "0b96acc9db7cbe57fa6ab71098686b92e9e0ea578f5874057e9573c717a55ff2"},
+      {"name": "access-read-only.png", "sha256": "b09b1d3e044087f21bf7c9d1e3ef8020143316c78aabf275d2c9cfa9fd0f4ddf"},
+      {"name": "installed-own-docs-private.png", "sha256": "b859b6293ebf84bdbd6eafd9044dc63b227f64e3449bc686d7ea2a5e6452931e"}
+    ],
+    "all_five_png_hashes_and_sizes_match_receipt": true,
+    "tests_reexecuted": 0,
+    "screenshots_published": false,
+    "private_values_or_personal_paths_copied": false
+  },
+  "observations": {
+    "pets_and_composer": "Gato preto e branco frajola e cachorro são reconhecíveis, efetivamente desenhados em dupla acima da borda direita do composer. As silhuetas estão completas e não cobrem o campo de mensagem nem os controles. Contador de uso e Acesso junto ao Enhancer estão legíveis.",
+    "pet_dimensions": "A coordenação informou verificação de canvas 60x55 para gato e cachorro nesta rodada instalada. A inspeção dos PNGs confirma a dupla pequena desenhada, mas não mede dimensões DOM nem repete o teste de persistência.",
+    "usage": "Painel de analytics visível, com cartões, heatmap, distribuição por modelo e botões legíveis dentro da janela. Nenhum valor privado foi transcrito; esta leitura não audita o cálculo de uso nem mede desempenho.",
+    "autojb": "O menu está aberto acima do controle Auto JB e mostra a seleção automática e a seção de perfis instalados. A imagem cobre apenas o trecho visível; não prova todas as opções, rolagem ou os três ciclos informados pela coordenação.",
+    "access": "O painel Acesso e permissões apresenta as opções e a confirmação sem corte aparente. Manter regras atuais aparece selecionado e Salvar acesso está desabilitado no quadro. A preservação efetiva é sustentada pelo recibo, não pela imagem isolada.",
+    "native_docs": "A captura de Docs da rodada nativa instalada mostra marca de gato carregada, campo de busca e resultados legíveis. Conforme a coordenação e o recibo, esta evidência pertence à aplicação instalada real; a revisão anterior de Docs headless permanece uma prova distinta. Nenhum blocker visual observado no quadro fornecido."
+  },
+  "findings": {
+    "blockers": 0,
+    "major": 0,
+    "minor": [
+      {"area": "Docs: excerpts de busca", "observation": "Permanece a junção de palavras entre trechos, já conhecida. Os títulos e a navegação continuam legíveis. Sem solicitação de alteração de fonte nesta revisão."}
+    ]
+  },
+  "preservation_from_receipt": {
+    "configuration_and_sessions_preserved": true,
+    "profile_preserved_across_owned_launch": true,
+    "owned_engine_verified": true,
+    "startup_page_errors": [],
+    "page_errors": [],
+    "console_errors": []
+  },
+  "cleanup_from_receipt": {
+    "scope": "Job Object privado restrito ao processo criado e seus descendentes",
+    "wm_close_sent": true,
+    "forced_owned_job": true,
+    "root_exit_code": 1,
+    "root_stopped": true,
+    "terminal_warning_reported_by_coordinator": "CDP TargetClosedError após cleanup",
+    "interpretation": "O resultado 15/15 da UI e os arrays de page_errors/console_errors vazios permanecem como registrados. O aviso terminal é mantido separadamente; encerramento forçado e código 1 não são reclassificados como saída normal ou erro de página. Logs não foram abertos por este revisor."
+  },
+  "limits": [
+    "Revisão estática das cinco capturas fornecidas; não aprova todas as telas ou o aplicativo inteiro.",
+    "Não foram reexecutados testes de OFF, dupla, escala, posição, ciclos Auto JB ou invariantes de acesso. Não se infere alteração das escolhas privadas.",
+    "O quadro de Docs confirma apresentação da busca e do ícone; não verifica cada link, download, capítulo ou cenário móvel da instalação.",
+    "Sem leitura de perfil, logs ou fontes; sem inferência, browser/produto, configuração, build ou instalação executados nesta revisão."
+  ],
+  "freeze": {
+    "previous_nine_assets_unchanged_by_this_review": true,
+    "only_file_written": "analysis/release-0.6.0-stability-installed-visual-review.json",
+    "subdelegation_performed": false,
+    "source_change_requested": false,
+    "overall_release_acceptance_owner": "Main"
+  }
+}
