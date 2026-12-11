@@ -88,14 +88,15 @@ auxiliares cumprem seus escopos sem criar uma segunda equipe.
 - `analysis/`: evidências e relatórios; `analysis/build-output-history/`:
   documentos arquivados pela limpeza; `notices/`: origens e licenças.
 - `source/.cathorizon-build/`: builds do motor com identificação e relatório.
-- `dist/release-0.6.0-stability-candidate-4/`: setup/payload finais validados
-  localmente; Source ZIP candidato anterior ao fechamento documental. A publicação
-  está autorizada e pendente. `dist/release-0.6.0/` identifica o pacote anterior.
-  Após a limpeza autorizada, as releases locais antigas foram
+- `dist/release-0.6.0/`: distribuição final publicada stable/latest, com recibo
+  canônico `publication-verification.json`. Setup/payload são os bytes validados;
+  tag, Source ZIP e assets permanecem imutáveis. O diretório
+  `release-0.6.0-stability-candidate-4` e o baseline anterior foram removidos
+  na limpeza base, com documentos arquivados. As releases locais antigas foram
   removidas, inclusive `release-0.5.0` e `release-0.4.0`. Documentos disponíveis
   foram arquivados em `analysis/build-output-history/`; provas de `analysis/`
-  e do snapshot `github/` conservam a identidade histórica. `0.5.0` permanece
-  stable/latest no GitHub; isso não exige seus binários antigos na árvore local.
+  e do snapshot `github/` conservam a identidade histórica. `0.6.0` é a
+  stable/latest atual; `0.5.0` mantém seu recibo como baseline histórico.
 - `github/`: snapshot publicável gerado pelas ferramentas; a origem das edições
   é a árvore principal. `github-publication/` é uma saída separada existente,
   não deve ser confundida com o snapshot de publicação ativo.
@@ -110,9 +111,16 @@ são conteúdo para republicação.
 
 ## Versões, identidade e procedência
 
-A versão **`0.6.0`** está validada localmente e aceita para embalagem final e
-publicação autorizada, ainda pendente, conforme `analysis/release-0.6.0-stability-acceptance.json`.
-A estável publicada é **`0.5.0`**, confirmada stable/latest em 2026-12-10,
+A versão **`0.6.0`** está publicada stable/latest, tag `v0.6.0`, commit
+`965f798da2c1fe623b1619802c751fd3ba097dc2`, com 27 assets conferidos em
+2026-12-11T11:02:59.933383+00:00. Recibo público
+`analysis/release-0.6.0-publication-verification.json` idêntico ao canônico
+`dist/release-0.6.0/publication-verification.json`. A cópia Desktop passou
+27/27 re-hashes e tem recibo idêntico. O snapshot publicado tinha 12.994
+arquivos, igual ao inventário do Source ZIP de 12.995 arquivos, exceto o
+relatório próprio de preparação; 1.822 fontes e 2.976 assets vinculados ao motor.
+
+A publicação anterior **`0.5.0`** foi confirmada stable/latest em 2026-12-10,
 commit `0072ef9d7798d17e3a2aa468039b3462b1d41f65`, 23 assets conferidos e
 `release.json`/`SHA256SUMS` comparados byte a byte. Evidência histórica preservada:
 `analysis/build-output-history/dist/release-0.5.0/publication-verification.json`. Não atribuir à `0.6.0`
@@ -164,11 +172,36 @@ mantida. O baseline `75d0e177…` não é a identidade final.
 Originais atuais: 17/19, exit 1, por divergências externas de executável e `.cmd`;
 18/19 é histórico. Docs HTML/CSS/JS conservam `NOASSERTION`, sem origem
 independente explícita no inventário: nota P3 conservadora, sem reclassificação.
-Os inputs compilados e assets estão congelados. Esta etapa só permite os oito
-documentos não compilados autorizados e o novo relatório documental. O main
-regenerará Source ZIP/snapshot após o freeze, preservando setup/payload.
-Publicação somente será declarada após recibo remoto. Provas e limites em
-`analysis/version-0.6.0-validation.md` e `analysis/release-0.6.0-stability-docs-final.json`.
+Os inputs compilados, a tag, o Source ZIP e os assets publicados estão congelados.
+Os documentos nesses artefatos retratam o freeze pré-publicação, identificado
+por `analysis/release-0.6.0-stability-docs-final.json`, que continua intacto.
+Os oito textos não compilados atuais da árvore de fontes registram o recibo
+remoto e a limpeza posterior. Sua sincronização documental na branch preserva
+o commit da tag, o Source ZIP e os assets testados. Este freeze não declara
+commit ou push posterior dos documentos; o auxiliar não edita `github/`.
+As notas públicas da release vieram de `analysis/release-0.6.0-publication-notes.md`.
+
+`analysis/release-0.6.0-stability-publication-recovery.json` preserva a falha
+inicial `ValueError: Expected release unavailable` depois da criação do draft,
+com zero uploads. O mesmo plano, commit e draft `478045323` foram reutilizados,
+sem sobrescrita; o sucesso posterior não apaga a falha ou estabelece sua causa.
+
+Limpeza pós-publicação concluída nos dois escopos identificados e disjuntos:
+base de 9.956.850.947 bytes lógicos, seis binários e cinco diretórios, e
+10.909.239.116 bytes lógicos de 440/440 binários com hash exato em 20 backups
+ocultos `.cathorizon-backup-*`, sem candidatos ignorados. Total:
+20.866.090.063 bytes lógicos (20,866 GB; 19,433 GiB), em
+`analysis/release-0.6.0-stability-cleanup-total.json`. Os recibos individuais são
+`analysis/release-0.6.0-stability-cleanup.json` e
+`analysis/release-0.6.0-stability-install-backup-cleanup.json`.
+As 20 pastas de backup, os 331 arquivos listados fora da seleção e todos os
+não listados foram preservados, incluindo pessoais, alterados, documentos e
+manifestos. Build final `20261211-072633-2a65ba`, distribuição canônica,
+instalação, perfis, fontes, originais e evidências permanecem preservados;
+o recibo confirma o motor instalado `aa6882c7…` intacto. O total não mede espaço
+físico liberado nem representa limpeza de todo o PC. O freeze dos oito textos
+pós-publicação é registrado em `analysis/release-0.6.0-stability-docs-published.json`.
+Provas e limites atuais em `analysis/version-0.6.0-validation.md`.
 
 Nos históricos abaixo, caminhos de builds/releases/Desktop são os da época.
 A limpeza removeu os binários antigos; preserve os relatórios e hashes
@@ -212,8 +245,10 @@ e detalhes de coordenação ficam em `analysis/` e `docs/README.md`.
 Os contratos de proxy/catálogos já foram documentados. O badge é neutro `0.6.0`;
 detalhes de QA ficam nos relatórios. Os cinco recursos Docs estão vinculados
 ao motor final e não podem ser alterados neste fechamento. As provas estáticas
-56/56 e 63/63 permanecem em seus relatórios, sem nova execução. O novo freeze
-dos oito documentos usa `analysis/release-0.6.0-stability-docs-final.json`.
+56/56 e 63/63 permanecem em seus relatórios, sem nova execução. O freeze
+pré-publicação em `analysis/release-0.6.0-stability-docs-final.json` continua
+histórico; os oito textos atuais têm identidade própria em
+`analysis/release-0.6.0-stability-docs-published.json`.
 
 ### Histórico validado e publicado 0.5.0
 
@@ -971,9 +1006,9 @@ Após validação do pacote e snapshot, a publicação está autorizada. Faça c
 `https://github.com/Drakksz/CatHorizon`, preservando alterações alheias. Atualize
 a release correspondente à versão atual com os artefatos finais e os documentos
 pertinentes, conferindo `release.json`, `SHA256SUMS`, setup, payload e ZIP de
-fontes. A publicação `v0.5.0` está confirmada e deve ser preservada. A `0.6.0`
-está validada localmente e aceita para embalagem final/publicação autorizada,
-ainda pendente. O Source ZIP final e a conferência remota têm provas próprias. A integração
+fontes. A publicação `v0.5.0` conserva seu recibo histórico. A `v0.6.0` está
+publicada stable/latest, com 27 assets conferidos. Os artefatos/tag publicados
+ficam imutáveis; recibos e documentos posteriores são atualizados na branch. A integração
 e a publicação desta rodada pertencem ao main, não aos auxiliares documentais.
 Conferir integridade completa e relatório remoto da versão nova. A autorização já foi
 concedida; não criar nova etapa de permissão. Se as provas falharem, corrigir e
@@ -1539,9 +1574,26 @@ Diferencie sempre:
   exportação 7+18; publicador 22 offline. Originais atuais 17/19; nota P3 Docs
   `NOASSERTION` e avisos após cleanup preservados. Cinco capturas instaladas
   revisadas, sem blocker no escopo, com junção de palavras na busca Docs ainda visível.
-- **Estado atual:** `0.6.0` validada localmente, aceita para embalagem final e
-  publicação autorizada ainda pendente; Source ZIP/snapshot serão regenerados.
-  `0.5.0` continua publicada stable/latest,
+- **2026-12-11 — publicação `0.6.0`:** stable/latest verificada, tag `v0.6.0`,
+  commit `965f798da2c1fe623b1619802c751fd3ba097dc2`, 27 assets, Desktop 27/27,
+  manifestos baixados byte a byte iguais e recibos canônico/público idênticos.
+  Primeira falha após criação do draft preservada; retomada no mesmo plano/draft
+  sem sobrescrita. Artefatos/tag/Source ZIP permanecem retrato pré-publicação.
+  Limpeza base: 9.956.850.947 bytes lógicos; a conclusão da seleção de backups
+  tem recibo próprio e está discriminada no registro posterior.
+- **2026-12-11 — limpeza identificada concluída e documentos pós-publicação:**
+  440/440 binários removidos dos 20 backups, 10.909.239.116 bytes lógicos,
+  sem candidatos ignorados. Preservadas as 20 pastas, 331 arquivos listados
+  fora da seleção e todos os não listados. Somados aos 9.956.850.947 bytes
+  da base disjunta, total de 20.866.090.063 bytes lógicos (20,866 GB; 19,433 GiB).
+  Motor instalado, build final, distribuição, perfis, fontes e evidências intactos.
+  Os oito textos atuais da branch registram esses recibos; tag/ZIP/assets da
+  release mantêm o retrato imutável do freeze pré-publicação.
+- **Estado atual:** `0.6.0` publicada stable/latest; atualização documental da
+  branch registra publicação verificada e limpeza concluída nos escopos
+  identificados, com freeze em `analysis/release-0.6.0-stability-docs-published.json`.
+  Este registro não declara push dos documentos posteriores nem limpeza de todo o PC.
+  `0.5.0` permanece publicação histórica,
   commit `0072ef9d7798d17e3a2aa468039b3462b1d41f65`, 23 assets conferidos em
   `analysis/build-output-history/dist/release-0.5.0/publication-verification.json`. Os documentos selados
   dessa versão e seus relatórios permanecem preservados.

@@ -1,7 +1,9 @@
 # Usar CatHorizon — 0.6.0
 
-A `0.6.0` está validada localmente e preparada para publicação autorizada,
-ainda pendente. A estável/latest remota é `0.5.0`. O motor final da revisão
+A `0.6.0` está publicada stable/latest, tag `v0.6.0`, commit
+`965f798da2c1fe623b1619802c751fd3ba097dc2`. A conferência de 27 assets em
+2026-12-11T11:02:59.933383+00:00 está em
+`analysis/release-0.6.0-publication-verification.json`. O motor final da revisão
 `20261211-072633-2a65ba`, selo `060-stable-candidate-4`, passou em produto 31/31,
 sessões 15/15 e gateway 56+54. Instalação e reinstalação concluíram em 100%,
 com 39 arquivos por execução e preservação de 18 configurações, dois arquivos
@@ -19,6 +21,21 @@ foi encerrada pelo próprio Job após `WM_CLOSE`, com dois avisos `TargetClosedE
 após o fechamento, sem alegação de saída natural. Estado e limites em
 `analysis/version-0.6.0-validation.md`. O motor `75d0e177…` citado no baseline
 anterior não é a identidade final; consulte `ENTREGA.md`.
+
+Os documentos da tag, do Source ZIP e dos assets retratam o freeze pré-publicação
+e permanecem imutáveis. Os textos atuais da árvore de fontes registram os
+recibos posteriores, sem substituir os artefatos testados; consulte `release.json`
+e `SHA256SUMS` da release para suas identidades.
+
+A limpeza identificada foi concluída: 20.866.090.063 bytes lógicos (20,866 GB;
+19,433 GiB), conforme `analysis/release-0.6.0-stability-cleanup-total.json`.
+A base removeu 9.956.850.947 bytes em seis binários e cinco diretórios;
+a seleção disjunta dos backups removeu 10.909.239.116 bytes em 440/440 binários,
+sem candidatos ignorados. As 20 pastas de backup, 331 arquivos listados fora
+da seleção e todos os não listados foram preservados. Arquivos pessoais,
+alterados, documentos, manifestos, perfis e o build/pacote/instalação atuais
+permaneceram intactos. O total mede comprimentos lógicos dos arquivos removidos;
+não mede alocação física liberada nem comprova limpeza de todo o PC.
 
 Os resultados e caminhos de artefatos nas seções de baseline abaixo são históricos.
 A limpeza autorizada removeu builds e releases locais antigos; documentos
@@ -173,7 +190,7 @@ execução, e abertura básica em 8/8. Os bugs posteriormente relatados pelo
 usuário não foram exercitados por aquele smoke. A instalação foi atualizada
 para `0.4.0`; a release `0.3.0` não foi criada e seu reempacotamento foi
 interrompido. Registro histórico da `0.4.0`:
-`analysis/version-0.4.0-validation.md`. A estável remota é `0.5.0`; a `0.6.0` está validada localmente, com publicação pendente.
+`analysis/version-0.4.0-validation.md`. A estável/latest atual é `0.6.0`; essas provas permanecem históricas.
 
 ## Uso herdado e evidências 0.3.0
 
@@ -260,8 +277,8 @@ permanece em `analysis/version-0.1.2-validation.md` e
 
 Para obter a versão estável publicada, use `CatHorizon-Setup.exe` de
 `https://github.com/Drakksz/CatHorizon/releases/latest`. O setup local `0.6.0`
-foi usado na instalação/reinstalação comprovada; sua identidade está em
-`ENTREGA.md`. Ele ainda não foi publicado. A pasta `dist/release-0.5.0/` foi
+foi usado na instalação/reinstalação comprovada e publicado com os mesmos bytes;
+sua identidade está em `ENTREGA.md`. A pasta `dist/release-0.5.0/` foi
 removida na limpeza; não é uma origem local para instalação.
 O destino padrão é
 `%LOCALAPPDATA%\Programs\CatHorizon`; o botão **Alterar** permite outro destino.

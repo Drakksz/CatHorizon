@@ -1,8 +1,10 @@
 # Fontes dos guias CatHorizon
 
-Mapa de fontes dos guias e das provas finais locais da `0.6.0`. O motor final
-`20261211-072633-2a65ba` tem resultados compilados e instalados próprios;
-publicação continua pendente. A leitura deste mapa não executa o produto.
+Mapa de fontes dos guias e das provas da `0.6.0` publicada stable/latest.
+O motor `20261211-072633-2a65ba` conserva seus resultados compilados/instalados.
+O recibo `analysis/release-0.6.0-publication-verification.json` confirma tag
+`v0.6.0`, commit `965f798da2c1fe623b1619802c751fd3ba097dc2` e 27 assets.
+A leitura deste mapa não executa o produto ou faz consultas de rede.
 
 | Guia | Evidência fonte consultada, relativa à raiz |
 | --- | --- |
@@ -46,14 +48,31 @@ exatos, navegação e pesquisa. O baseline `75d0e177…` conserva escopo anterio
 `analysis/release-0.6.0-stability-package-review.json` conferiu os guias `docs/`
 no ZIP candidato e registra a nota P3: HTML/CSS/JS Docs continuam `NOASSERTION`,
 sem origem independente explícita no inventário. Preservar essa declaração;
-os textos de manutenção finais serão exportados pelo main após o freeze.
+os textos do ZIP publicado continuam como retrato imutável do freeze.
 O aceite local está em `analysis/release-0.6.0-stability-acceptance.json`.
 A prova separada `analysis/release-0.6.0-stability-configured-inference.json`
 registra Xingchi 23/23, uma resposta Responses SSE no motor final; OVH 429
 continua falha em `stability-compiled.json`. Não há atestado do modelo físico
 atrás do proxy nem comprovação de disponibilidade de todos os provedores.
 `analysis/release-0.6.0-stability-docs-final.json` identifica os oito documentos
-e sua verificação local, sem reeditar os assets ou repetir testes de navegador.
+antes da publicação e continua histórico. Os documentos atuais da branch
+acrescentam os recibos posteriores, sem reeditar assets, Source ZIP, tag ou
+arquivos da distribuição. O hash do Source ZIP fica nos manifestos externos
+`release.json`/`SHA256SUMS`, sem autorreferência nos textos.
+
+`analysis/release-0.6.0-stability-publication-recovery.json` preserva a falha
+inicial de lookup após criação do draft e sua retomada no mesmo plano/draft.
+`analysis/release-0.6.0-stability-cleanup.json` comprova a limpeza base de
+9.956.850.947 bytes lógicos. `analysis/release-0.6.0-stability-install-backup-cleanup.json`
+comprova a remoção de 440/440 binários com hash exato em 20 backups,
+10.909.239.116 bytes lógicos, sem candidatos ignorados. As 20 pastas, 331
+arquivos listados fora da seleção e todos os não listados permanecem preservados.
+`analysis/release-0.6.0-stability-cleanup-total.json` agrega os escopos disjuntos:
+20.866.090.063 bytes lógicos (20,866 GB; 19,433 GiB). Não mede espaço físico
+liberado nem comprova limpeza de todo o PC. O relatório
+`analysis/release-0.6.0-stability-docs-published.json` identifica o freeze dos
+oito textos atuais da branch, mantendo o freeze pré-publicação e os artefatos
+da release imutáveis.
 
 As referências por símbolo prevalecem sobre números de linha quando os demais
 responsáveis atualizam seus módulos. O site não carrega esses módulos nem lê

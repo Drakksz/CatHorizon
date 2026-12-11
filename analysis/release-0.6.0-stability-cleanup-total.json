@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-11T11:14:50.649130+00:00",
+  "status": "identified_build_and_installation_backup_binary_cleanup_completed",
+  "executed": true,
+  "removed_bytes": 20866090063,
+  "removed_gb": 20.866,
+  "removed_gib": 19.433,
+  "disjoint_scopes": [
+    {
+      "receipt": "analysis/release-0.6.0-stability-cleanup.json",
+      "sha256": "d4217b8559cd4e9184d5740325c886c09c7cb2e1bf915bbe5a13cb4dd2f201f0",
+      "removed_bytes": 9956850947,
+      "scope": "Manifest-selected workspace builds/releases/Cargo caches and six exact Desktop/QA binaries"
+    },
+    {
+      "receipt": "analysis/release-0.6.0-stability-install-backup-cleanup.json",
+      "sha256": "660e441c3818ba2074d4fec398f0817f660681900fe4f1e7f8ccebea9e4e89ae",
+      "removed_bytes": 10909239116,
+      "scope": "Only manifest-matching binary/runtime files inside hidden installation backup directories"
+    }
+  ],
+  "installed_engine_sha256": "aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b",
+  "final_release": "dist/release-0.6.0",
+  "final_build": "source/.cathorizon-build/20261211-072633-2a65ba",
+  "limits": [
+    "Byte totals are logical file lengths, not measured physical disk allocation.",
+    "No all-disk scan is claimed. Source archives, private profiles, original references and unique evidence were preserved.",
+    "Installation backup directories and their nonselected or modified files are preserved; only identified obsolete/duplicate binaries are removed."
+  ]
+}

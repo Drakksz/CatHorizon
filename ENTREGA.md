@@ -1,13 +1,17 @@
-# CatHorizon 0.6.0 — validada localmente, publicação pendente
+# CatHorizon 0.6.0 — publicação stable/latest conferida
 
-A entrega `0.6.0` está validada localmente e preparada para publicação autorizada,
-ainda pendente. O motor final é `20261211-072633-2a65ba`, selo
+A entrega `0.6.0` foi publicada e conferida stable/latest em
+2026-12-11T11:02:59.933383+00:00, tag `v0.6.0`, commit
+`965f798da2c1fe623b1619802c751fd3ba097dc2`, com 27 assets verificados.
+O recibo canônico é `dist/release-0.6.0/publication-verification.json`; sua cópia
+pública idêntica está em `analysis/release-0.6.0-publication-verification.json`.
+O motor final é `20261211-072633-2a65ba`, selo
 `060-stable-candidate-4`, com `check-only []`. Produto compilado passou 31/31,
 sessões 15/15 e gateway 56+54; setup UI, 13/13. Instalação e reinstalação reais
 concluíram em 100%, com 39 arquivos conferidos por execução. Após cada etapa,
 18 configurações, dois arquivos DB/WAL e uma origem JSONC ficaram intactos.
 A WebView2 instalada passou 15/15, com perfil/sessões preservados e dupla
-gato/cachorro em dois canvases de 60×55. `0.5.0` continua stable/latest remota.
+gato/cachorro em dois canvases de 60×55. `0.5.0` permanece baseline histórico publicado.
 
 | Identidade local conferida | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -17,13 +21,18 @@ gato/cachorro em dois canvases de 60×55. `0.5.0` continua stable/latest remota.
 | `CatHorizon-Payload.zip` | 352.965.626 | `709d945cf5e0b3a257b6dee323e05001bacddb8c878de14509dfcff57fb9c316` |
 | `CatHorizon-Setup.exe` | 354.768.384 | `9a0b8869a4aab73a627d09d59c812544c5c2b3aa9ad13f0575c76086eea4b227` |
 
-Os artefatos validados estão em `dist/release-0.6.0-stability-candidate-4/`.
-Setup e payload ficam preservados; o Source ZIP e o snapshot finais serão
-regenerados após este freeze documental, sem alterar inputs do motor. A revisão
-do ZIP candidato já confirmou os dois guias `docs/` e os cinco assets canônicos;
-isso não aprova o Source ZIP ainda a gerar. Sua identidade ficará em recibos
-externos; não se inclui seu hash nos documentos que o compõem. O baseline
-`75d0e177…` e o pacote anterior `dist/release-0.6.0/` conservam escopo histórico.
+Os artefatos finais estão em `dist/release-0.6.0/`, com setup/payload exatos já
+validados. O Source ZIP publicado contém 12.995 arquivos; o snapshot de 12.994
+arquivos coincide com seu inventário, exceto o relatório de preparação próprio.
+Seu hash fica em `release.json` e `SHA256SUMS` externos, sem autorreferência aqui.
+A cópia Desktop passou 27/27 re-hashes e tem recibo idêntico ao da release.
+
+A tag, o Source ZIP e os assets publicados permanecem imutáveis e retratam o
+freeze pré-publicação. Estes documentos atuais da árvore de fontes registram
+o recibo remoto e a limpeza posterior; sua atualização na branch não modifica
+os artefatos testados. O diretório candidato `release-0.6.0-stability-candidate-4`
+e o build baseline `75d0e177…` foram removidos pela limpeza identificada, com
+documentos/manifestos arquivados. As provas anteriores conservam sua identidade.
 O main mantém ferramentas, versões, inventários, runtime e publicação. A equipe
 é registrada em `analysis/release-0.6.0-team.json`; o auxiliar 5 não o edita.
 
@@ -35,7 +44,9 @@ Os links usam caminhos absolutos `/docs/` para a rota com e sem barra final. Con
 conferido no motor final: recursos revalidados, HTML com CSP `self`, arquivo
 ausente retorna 404; os cinco hashes também passaram na WebView2 instalada.
 Mapa de fontes e prévia: `docs/`; evidências desta rodada:
-`analysis/version-0.6.0-validation.md` e `analysis/release-0.6.0-stability-docs-final.json`.
+`analysis/version-0.6.0-validation.md`. O freeze pré-publicação está em
+`analysis/release-0.6.0-stability-docs-final.json`; seus hashes continuam identificando
+aquele retrato. A conferência publicada tem recibo próprio citado acima.
 
 Provas primárias: `analysis/release-0.6.0-stability-compiled.json`,
 `analysis/release-0.6.0-stability-setup.json`,
@@ -62,8 +73,8 @@ O aceite em `analysis/release-0.6.0-stability-acceptance.json` aprova localmente
 os artefatos exatos para embalagem final/publicação autorizada. A revisão
 `analysis/release-0.6.0-stability-installed-visual-review.json` não encontrou
 blocker nas cinco capturas privadas instaladas: frajola e cachorro reconhecíveis,
-com junção menor de palavras na busca Docs preservada. Publicação só será
-declarada após o recibo remoto; as capturas privadas não são exportadas.
+com junção menor de palavras na busca Docs preservada. O recibo remoto posterior
+confirma a publicação sem substituir essas provas; as capturas privadas não são exportadas.
 
 `analysis/release-0.6.0-stability-reference-preservation.json` registra agora
 17/19 originais iguais, exit 1, por divergências externas em
@@ -73,7 +84,33 @@ HTML/CSS/JS dos Docs como `NOASSERTION`, sem origem independente explícita no
 inventário. Essa limitação conservadora de atribuição foi mantida, sem
 reclassificar licenças nem reconstruir os artefatos validados.
 
-A limpeza autorizada removeu builds e releases locais antigos, inclusive
+A primeira tentativa de publicação falhou em `ValueError: Expected release unavailable`
+após push/tag e criação do draft, antes de enviar assets. A retomada reutilizou
+o mesmo plano, commit, hashes e draft `478045323`, sem sobrescrita; a falha
+continua preservada, sem causa presumida, em
+`analysis/release-0.6.0-stability-publication-recovery.json`.
+
+A limpeza base após publicação removeu 9.956.850.947 bytes lógicos (9,957 GB;
+9,273 GiB): seis cópias binárias e cinco diretórios, conforme
+`analysis/release-0.6.0-stability-cleanup.json`. Conservou somente o build final
+`20261211-072633-2a65ba` entre os builds selecionados, a distribuição canônica
+`dist/release-0.6.0/` e a instalação atual, além de perfis, fontes e evidências.
+A seleção disjunta nos 20 backups ocultos `.cathorizon-backup-*` também foi
+concluída: 440/440 binários com hash exato removidos, 10.909.239.116 bytes lógicos,
+sem candidatos ignorados. Prova: `analysis/release-0.6.0-stability-install-backup-cleanup.json`.
+As 20 pastas, 331 arquivos listados fora da seleção e todos os não listados
+foram preservados, incluindo pessoais, alterados, documentos e manifestos.
+
+O agregado `analysis/release-0.6.0-stability-cleanup-total.json` vincula os
+recibos individuais e soma os dois escopos disjuntos: **20.866.090.063 bytes
+lógicos (20,866 GB; 19,433 GiB)**. O motor instalado `aa6882c7…`, o build final,
+a distribuição canônica, perfis, fontes e evidências continuam intactos.
+Não há declaração de limpeza de todo o PC nem de espaço físico liberado igual
+à soma lógica. O freeze dos oito textos pós-publicação está em
+`analysis/release-0.6.0-stability-docs-published.json`; os documentos atuais da
+branch não substituem o Source ZIP, a tag ou os assets publicados.
+
+A limpeza autorizada anterior removeu builds e releases locais antigos, inclusive
 `dist/release-0.5.0/` e `dist/release-0.4.0/`. Documentos e manifestos disponíveis
 foram arquivados em `analysis/build-output-history/`; o snapshot `github/`
 continua contendo provas históricas `0.5.0`. As seções abaixo descrevem os

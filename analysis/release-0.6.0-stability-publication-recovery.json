@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "coordinator",
+  "recorded_date_utc": "2026-12-11",
+  "status": "completed_publication_after_preserved_initial_failure",
+  "release_commit": "965f798da2c1fe623b1619802c751fd3ba097dc2",
+  "release_id": 478045323,
+  "first_attempt": {
+    "result": "failed",
+    "error": "ValueError: Expected release unavailable",
+    "stage": "After successful branch/tag push and draft creation; immediate release listing did not return the created draft",
+    "uploads_completed": 0,
+    "reclassified_as_pass": false
+  },
+  "recovery": {
+    "read_only_checks": "gh release view identified the draft; a separate REST list returned ID 478045323, tag v0.6.0, draft=true and zero assets",
+    "cause_established": false,
+    "same_publication_plan": true,
+    "same_commit_and_artifact_hashes": true,
+    "existing_draft_reused": true,
+    "helper_source_modified": false,
+    "helper_sha256": "32cc9297c2efcad17615849ab0b02f44ce26114867570ca7b4d6829b470d45d3"
+  },
+  "final_result": {
+    "success": true,
+    "stable": true,
+    "latest": true,
+    "draft": false,
+    "assets_verified": 27,
+    "downloaded_release_json_and_sha256sums_byte_equal": true,
+    "desktop_assets_independently_rehashed": 27,
+    "desktop_and_release_receipts_byte_equal": true,
+    "receipt": "analysis/release-0.6.0-publication-verification.json",
+    "recorded_at_utc": "2026-12-11T11:02:59.933383+00:00",
+    "release_url": "https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0"
+  },
+  "source_snapshot": {
+    "files": 12994,
+    "equal_to_source_zip_records_except_own_preparation_report": true,
+    "compiled_source_inputs_verified": 1822,
+    "compiled_web_inputs_verified": 2976,
+    "secret_marker_findings": [],
+    "git_diff_check": "PASS with CRLF recognized by per-command core.whitespace=trailing-space,space-before-tab,cr-at-eol; exact source bytes preserved"
+  },
+  "limits": [
+    "The initial draft lookup failure remains recorded; later success does not reclassify that attempt.",
+    "The recorded evidence does not establish the cause of the temporary draft listing discrepancy.",
+    "GitHub asset sizes and SHA-256 digests were checked; release.json and SHA256SUMS were also downloaded and compared byte for byte.",
+    "Publication metadata and later cleanup documentation are added to the source branch after release publication; the tested release artifacts and tag remain immutable."
+  ]
+}

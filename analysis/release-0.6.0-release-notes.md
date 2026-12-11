@@ -1,12 +1,15 @@
-# CatHorizon 0.6.0 — validada localmente, publicação pendente
+# CatHorizon 0.6.0 — publicada stable/latest
 
-`0.6.0` foi aceita localmente para embalagem final e publicação autorizada,
-ainda pendente, conforme `analysis/release-0.6.0-stability-acceptance.json`.
+`0.6.0` foi publicada stable/latest como `v0.6.0`, commit
+`965f798da2c1fe623b1619802c751fd3ba097dc2`, com 27 assets conferidos em
+2026-12-11T11:02:59.933383+00:00. Recibo público:
+`analysis/release-0.6.0-publication-verification.json`, idêntico ao canônico em
+`dist/release-0.6.0/publication-verification.json`. O aceite local anterior
+continua em `analysis/release-0.6.0-stability-acceptance.json`.
 Motor final `20261211-072633-2a65ba`, SHA-256
 `aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b`,
-selo `060-stable-candidate-4`, com `check-only []`. Latest remota continua
-`0.5.0`. O destino `https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0`
-é futuro; publicação só será declarada após recibo remoto.
+selo `060-stable-candidate-4`, com `check-only []`. Release publicada:
+`https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0`.
 
 ## Documentação própria
 
@@ -100,11 +103,37 @@ preliminar de plugin do helper ocorreu com zero prompts e foi mantida.
 Não há atestado independente do modelo físico atrás do endpoint/proxy.
 
 A revisão real do ZIP candidato confirmou os guias `docs/README.md` e
-`docs/source-map.md` em bytes exatos. O Source ZIP e o snapshot finais serão
-regenerados após este freeze documental, preservando setup, payload e inputs
-compilados. O hash do Source ZIP fica nos recibos externos, sem autorreferência
-nestas notas. Os oito textos finais e seus links locais são identificados em
-`analysis/release-0.6.0-stability-docs-final.json`, sem alteração de assets.
+`docs/source-map.md` em bytes exatos. O Source ZIP final foi publicado com 12.995
+arquivos e o snapshot de 12.994 arquivos corresponde ao seu inventário, exceto
+o relatório de preparação próprio. Setup/payload publicados mantêm os bytes
+validados; suas identidades e a do Source ZIP ficam em `release.json` e
+`SHA256SUMS` externos, sem autorreferência nestas notas.
+
+A tag, o Source ZIP e os assets da release são retratos imutáveis do freeze
+pré-publicação, registrado em `analysis/release-0.6.0-stability-docs-final.json`.
+Este texto atual da branch acrescenta o recibo remoto e a limpeza posterior;
+não substitui os documentos arquivados. O asset público de notas foi preparado
+separadamente em `analysis/release-0.6.0-publication-notes.md`.
+
+A primeira publicação falhou em `ValueError: Expected release unavailable`
+depois de criar o draft e antes de uploads. A retomada reutilizou plano,
+commit/hashes e draft `478045323`, sem sobrescrita. O recibo final confirma
+stable/latest, 27 assets e `release.json`/`SHA256SUMS` baixados byte a byte iguais.
+Desktop passou 27/27 re-hashes e tem recibo idêntico. A falha não foi apagada:
+`analysis/release-0.6.0-stability-publication-recovery.json`.
+
+A limpeza pós-publicação foi concluída em dois escopos disjuntos. A base
+removeu 9.956.850.947 bytes lógicos de seis binários e cinco diretórios;
+a seleção dos 20 backups removeu 440/440 binários com hash exato,
+10.909.239.116 bytes lógicos, sem candidatos ignorados. O total é
+**20.866.090.063 bytes lógicos (20,866 GB; 19,433 GiB)**, registrado em
+`analysis/release-0.6.0-stability-cleanup-total.json` com os hashes dos recibos
+individuais. As 20 pastas de backup, 331 arquivos listados fora da seleção e
+todos os não listados foram preservados; perfis, fontes, pessoais/alterados,
+documentos e manifestos permanecem intactos. O total não mede espaço físico
+liberado nem representa limpeza de todo o PC. Os oito documentos atuais da
+branch têm freeze próprio em `analysis/release-0.6.0-stability-docs-published.json`,
+preservando a tag, o Source ZIP, os assets e os relatórios anteriores.
 
 ## Histórico e limites
 

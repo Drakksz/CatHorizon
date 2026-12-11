@@ -27,8 +27,11 @@ O motor final `20261211-072633-2a65ba`, selo `060-stable-candidate-4`, incorpora
 os cinco recursos Docs. As provas compiladas passaram 31/31; a WebView2 real
 instalada passou 15/15, incluindo quatro checks Docs e onze regressões do app.
 A instalação/reinstalação chegou a 100% com 39 arquivos cada e preservação
-após cada etapa. A entrega está validada localmente, com publicação autorizada
-e pendente; latest remota continua `0.5.0`. As provas estão em
+após cada etapa. A entrega foi publicada stable/latest como `v0.6.0`, commit
+`965f798da2c1fe623b1619802c751fd3ba097dc2`, com 27 assets conferidos em
+2026-12-11T11:02:59.933383+00:00. Recibo público:
+`analysis/release-0.6.0-publication-verification.json`, idêntico ao canônico em
+`dist/release-0.6.0/publication-verification.json`. As provas locais estão em
 `analysis/release-0.6.0-stability-compiled.json`,
 `analysis/release-0.6.0-stability-installed.json` e
 `analysis/release-0.6.0-stability-setup.json`. O aceite local está em
@@ -74,11 +77,30 @@ consentimentos de download continuam explícitos. O contrato detalhado está em
 O main corrigiu a seleção de `docs/README.md` e `docs/source-map.md`, ausentes do
 Source ZIP/snapshot anterior. Exportação 7/7 e entrega 18/18 constam em
 `analysis/release-0.6.0-stability-export-fix.json`; a revisão do ZIP candidato
-confirmou ambos em bytes exatos. O Source ZIP final será regenerado com estes
-documentos após o freeze, preservando setup, payload e inputs do motor.
-Hashes dos oito documentos e checagem de links desta etapa ficam em
-`analysis/release-0.6.0-stability-docs-final.json`; a prova estática 63/63 anterior
-continua em `analysis/release-0.6.0-stability-docs.json`, sem nova execução.
+confirmou ambos em bytes exatos. O Source ZIP final foi publicado com 12.995
+arquivos, preservando setup, payload e inputs do motor. O snapshot de 12.994
+arquivos corresponde ao ZIP, exceto seu relatório de preparação próprio.
+As identidades externas estão em `release.json` e `SHA256SUMS` da release.
+
+Os oito documentos da tag, do Source ZIP e dos assets conservam o freeze
+pré-publicação identificado por `analysis/release-0.6.0-stability-docs-final.json`.
+Os textos atuais da árvore de fontes registram publicação e limpeza posteriores,
+sem alterar aquele retrato, os assets ou o motor. As notas públicas enviadas à
+release são `analysis/release-0.6.0-publication-notes.md`; não substituem o
+histórico dos relatórios de freeze. A prova estática 63/63 anterior permanece
+em `analysis/release-0.6.0-stability-docs.json`, sem nova execução.
+
+A limpeza pós-publicação foi concluída nos escopos identificados: base de
+9.956.850.947 bytes lógicos, seis binários e cinco diretórios, mais
+10.909.239.116 bytes de 440/440 binários com hash exato nos 20 backups, sem
+candidatos ignorados. O total disjunto é 20.866.090.063 bytes lógicos
+(20,866 GB; 19,433 GiB), em `analysis/release-0.6.0-stability-cleanup-total.json`.
+As 20 pastas de backup, 331 arquivos listados fora da seleção e todos os não
+listados foram preservados, assim como fontes, perfis, pessoais/alterados,
+documentos e manifestos. Não é medida de espaço físico liberado ou limpeza
+de todo o PC. Os oito textos atuais da branch e sua verificação local constam
+em `analysis/release-0.6.0-stability-docs-published.json`; o freeze anterior e
+os artefatos publicados continuam intactos, sem nova rodada de testes do produto.
 
 ## Prévia isolada
 

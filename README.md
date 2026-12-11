@@ -1,4 +1,4 @@
-# CatHorizon 0.6.0 — validada localmente, publicação pendente
+# CatHorizon 0.6.0 — publicada stable/latest
 
 <p align="center"><img src="assets/cathorizon-cat.png" width="220" alt="Gato CatHorizon com óculos pixelados" /></p>
 
@@ -6,12 +6,16 @@ Aplicativo de programação com IA para Windows x64, com CLI, Auto JB, Auto WARP
 sessões, agentes, CatHorizon Studio, scanner estático offline, extensões, imagem
 e transcrição local Whisper.
 
-**[Release estável 0.5.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.5.0)**
+**[Release estável 0.6.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0)**
 · **[Baseline 0.4.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.4.0)**
 · **[Todas as releases](https://github.com/Drakksz/CatHorizon/releases)**
 
-A `0.6.0` está validada localmente e preparada para publicação autorizada,
-ainda pendente. O motor final `20261211-072633-2a65ba` tem SHA-256
+A `0.6.0` foi publicada e conferida como stable/latest em
+2026-12-11T11:02:59.933383+00:00, tag `v0.6.0`, commit
+`965f798da2c1fe623b1619802c751fd3ba097dc2`, com 27 assets verificados.
+O [recibo público](analysis/release-0.6.0-publication-verification.json) coincide
+byte a byte com o canônico em `dist/release-0.6.0/publication-verification.json`.
+O motor final `20261211-072633-2a65ba` tem SHA-256
 `aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b`,
 sob o selo `060-stable-candidate-4`, com `check-only []`. No motor exato,
 produto passou 31/31, sessões 15/15 e gateway 56+54, com respostas de fixtures
@@ -19,7 +23,7 @@ locais e leitura remota de metadados dos catálogos. Instalação e reinstalaç�
 chegaram a 100%, com 39 arquivos conferidos e 18 configurações, dois arquivos
 DB/WAL e uma origem JSONC intactos após cada etapa. Setup UI passou 13/13;
 WebView2 instalada, 15/15, com perfil/sessões preservados e dupla gato/cachorro
-em dois canvases de 60×55. A estável/latest remota continua `0.5.0`.
+em dois canvases de 60×55. O baseline publicado `0.5.0` permanece histórico.
 
 O fechamento da UI de teste exigiu encerrar seu próprio Job após `WM_CLOSE`,
 com dois avisos assíncronos `TargetClosedError` após o fechamento; não foi saída
@@ -40,13 +44,24 @@ e o gato dos ícones oficiais existentes no logo e favicon. Prévia e manutenç�
 [docs/README.md](docs/README.md); estado em
 [validação 0.6.0](analysis/version-0.6.0-validation.md).
 
-O handler, os inventários, a incorporação dos Docs e a publicação ficam com o
-main. A rodada documental preserva as provas históricas. Após a limpeza
-autorizada, os builds e pacotes locais antigos foram removidos; os documentos
-disponíveis foram arquivados em `analysis/build-output-history/`. Caminhos de
-builds, releases e cópias Desktop nas seções históricas identificam a localização
-da época, sem afirmar que os binários ainda existem. As provas do snapshot
-`github/` e de `analysis/` permanecem separadas do estado atual.
+O setup e o payload publicados são os artefatos exatos validados. Os documentos
+da tag, do Source ZIP e dos assets registram o freeze pré-publicação e permanecem
+imutáveis. Estes textos da árvore de fontes acrescentam os recibos posteriores;
+uma atualização documental da branch não substitui os artefatos testados.
+Identidades estão no `release.json` e em `SHA256SUMS` da release.
+
+A limpeza após a publicação removeu **20.866.090.063 bytes lógicos
+(20,866 GB; 19,433 GiB)** em dois escopos disjuntos: 9.956.850.947 bytes de
+seis cópias binárias e cinco diretórios identificados, mais 10.909.239.116 bytes
+de 440/440 binários com hash exato nos 20 backups ocultos `.cathorizon-backup-*`.
+Não houve candidatos ignorados. O [recibo total](analysis/release-0.6.0-stability-cleanup-total.json)
+vincula as duas execuções. As 20 pastas de backup, 331 arquivos listados fora
+da seleção e todos os não listados foram preservados, incluindo pessoais,
+alterados, documentos e manifestos. Build final, `dist/release-0.6.0/`, instalação,
+fontes, perfis e evidências permaneceram intactos. O total não é medida do
+espaço físico liberado nem equivale a limpeza de todo o PC. Documentos arquivados
+estão em `analysis/build-output-history/`; caminhos nas seções históricas
+identificam a localização da época.
 
 Auto JB consulta metadados de `togg53192-cmd/jailbreaks` no GitHub e o catálogo
 público do Marketplace em `https://gambiarraapi.cloud/jailbreaks`. Atualizar os
@@ -75,15 +90,19 @@ do proxy privado `8787`. Conexões antigas exigem revisão e migração explíci
   publicador verificam identidade, metadados remotos, processos próprios e recibos de retomada.
 
 As [notas da versão](analysis/release-0.6.0-release-notes.md) detalham os resultados.
-O [aceite local](analysis/release-0.6.0-stability-acceptance.json) autoriza a
-embalagem final e publicação. Cinco capturas da UI instalada foram revisadas,
+O [aceite local](analysis/release-0.6.0-stability-acceptance.json) registra a
+aprovação dos artefatos depois publicados. Cinco capturas da UI instalada foram revisadas,
 sem blocker no escopo; persiste a junção menor de palavras nos trechos da busca Docs.
 Originais agora conferem 17/19, exit 1, por duas divergências externas; 18/19 é
 histórico. A revisão do pacote conserva `NOASSERTION` para HTML/CSS/JS dos Docs,
 sem origem independente explícita no inventário; não houve reclassificação.
-O Source ZIP final será regenerado após este fechamento documental. O destino
-[v0.6.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0) é futuro,
-sem publicação comprovada por este documento.
+A [publicação v0.6.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0)
+inclui o Source ZIP de 12.995 arquivos. O snapshot de 12.994 arquivos coincide
+com seu inventário, exceto o próprio relatório de preparação. A cópia Desktop
+teve 27/27 assets re-hasheados e recibo idêntico. A primeira tentativa falhou em
+`ValueError: Expected release unavailable` após criar o draft; a retomada reutilizou
+o mesmo plano e draft `478045323`, sem sobrescrever artefatos. Essa falha foi
+preservada em `analysis/release-0.6.0-stability-publication-recovery.json`.
 
 ## Baseline 0.5.0 — estável publicada
 
@@ -546,10 +565,11 @@ identificados; não são instalados ou conectados pelo build.
 o fluxo e preserva resultados anteriores para diagnóstico. Gerar esses
 arquivos não declara paridade funcional com o V5; consulte os relatórios de
 validação e suas limitações.
-A tag prevista é `v0.6.0`, ainda não publicada. O motor, setup e payload finais
-estão validados localmente; a coordenação regenerará o Source ZIP e o snapshot
-após o freeze dos documentos e conferirá o recibo remoto. Os artefatos validados
-estão identificados em `ENTREGA.md`; não sobrescreva uma saída existente.
+A tag `v0.6.0` e os artefatos finais já foram publicados e conferidos. A tag,
+o Source ZIP e os assets da release permanecem como retrato imutável do freeze
+pré-publicação. Correções documentais posteriores pertencem à branch de fontes;
+as identidades dos artefatos estão em `ENTREGA.md` e nos recibos externos.
+Não sobrescreva uma saída existente.
 O comando acima é referência para uma reconstrução futura pela coordenação.
 Capturas privadas da instalação não devem ser exportadas.
 

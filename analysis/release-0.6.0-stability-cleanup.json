@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-11T11:04:10.192056+00:00",
+  "status": "authorized_cleanup_completed_after_verified_publication",
+  "executed": true,
+  "removed_bytes": 9956850947,
+  "binary_copies": {
+    "version": "0.6.0",
+    "recorded_at_utc": "2026-12-11T11:03:42.206801+00:00",
+    "executed": true,
+    "files": [
+      {
+        "path": "%USERPROFILE%\\Desktop\\CatHorizon-0.5.0\\CatHorizon-Payload.zip",
+        "bytes": 350339717,
+        "sha256": "fbf6eb7b9f1ffaf48728e05a197e8c09bd1443fd58c577843083d9ed90c47c3f",
+        "removed": true
+      },
+      {
+        "path": "%USERPROFILE%\\Desktop\\CatHorizon-0.5.0\\CatHorizon-Setup.exe",
+        "bytes": 352138752,
+        "sha256": "6a60776ab268d44563c8c9a7f3ea67b921d5a46dcbf7456a5ec854d3ac2b5444",
+        "removed": true
+      },
+      {
+        "path": "%LOCALAPPDATA%/Temp/opencode\\cathorizon-060-installer-ui-53d82ee26354480797490d8c09ce3d83\\snapshot\\CatHorizon-Setup.exe",
+        "bytes": 354761728,
+        "sha256": "625103089328b5007cb73275d1941a5e9f57cff353f44b56d50ad847040bdc74",
+        "removed": true
+      },
+      {
+        "path": "%LOCALAPPDATA%/Temp/opencode\\cathorizon-060-installer-ui-candidate-3-6131d63e42b349c9a9b5263cbb428136\\snapshot\\CatHorizon-Setup.exe",
+        "bytes": 354762752,
+        "sha256": "d18e54c332d289cfb4d1fbd48e2cd9a2f1b99492cb7c91a228cba1dd8c60b7c1",
+        "removed": true
+      },
+      {
+        "path": "%LOCALAPPDATA%/Temp/opencode\\cathorizon-060-installer-ui-final-392d470a19bc4929ba817bfd4f485aae\\snapshot\\CatHorizon-Setup.exe",
+        "bytes": 354763264,
+        "sha256": "407b3ba003138d31ab593c82dbfb2eef84430ccfe139c41dd3352c235311bf36",
+        "removed": true
+      },
+      {
+        "path": "%LOCALAPPDATA%/Temp/opencode\\cathorizon-060-stability-setup-ui-final-1\\snapshot\\CatHorizon-Setup.exe",
+        "bytes": 354768384,
+        "sha256": "9a0b8869a4aab73a627d09d59c812544c5c2b3aa9ad13f0575c76086eea4b227",
+        "removed": true
+      }
+    ],
+    "candidate_bytes": 2121534597,
+    "removed_bytes": 2121534597,
+    "reports_screenshots_sources_profiles_and_references_removed": false,
+    "limit": "Logical file lengths; no all-disk scan or guarantee of physical allocation reclaimed"
+  },
+  "builds_and_caches": {
+    "executed": true,
+    "kept_latest_builds": 1,
+    "kept_releases": [
+      "release-0.6.0"
+    ],
+    "directories": [
+      {
+        "path": "source/.cathorizon-build/20261210-215422-29dd25",
+        "bytes": 694990358,
+        "files": 1323,
+        "removed": true
+      },
+      {
+        "path": "dist/release-0.6.0-baseline-candidate-3",
+        "bytes": 1349523790,
+        "files": 48,
+        "removed": true
+      },
+      {
+        "path": "dist/release-0.6.0-stability-candidate-4",
+        "bytes": 1349933363,
+        "files": 48,
+        "removed": true
+      },
+      {
+        "path": "native/desktop/target",
+        "bytes": 1599714300,
+        "files": 2880,
+        "removed": true
+      },
+      {
+        "path": "native/installer/target",
+        "bytes": 2841154539,
+        "files": 3040,
+        "removed": true
+      }
+    ],
+    "candidate_bytes": 7835316350,
+    "removed_bytes": 7835316350,
+    "source_files_removed": false,
+    "reference_files_removed": false
+  },
+  "preserved": {
+    "final_release": "dist/release-0.6.0",
+    "final_build": "source/.cathorizon-build/20261211-072633-2a65ba",
+    "installed_engine_sha256": "aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b",
+    "private_profiles_sources_references_and_unique_evidence": true
+  },
+  "publication_receipt_sha256": "2f1d4ac0351c08fe8f0df99a268536b17b8bdc7a1c69ce57912699f43b8fbc63",
+  "limits": [
+    "Reported bytes are logical file lengths, not measured physical disk allocation.",
+    "Only identified builds, cache directories and six exact binaries were removed; no all-disk scan was performed.",
+    "Historical JSON/Markdown documents were archived by the build cleanup tool; private screenshots and profile files were preserved."
+  ],
+  "removed_gb": 9.957,
+  "removed_gib": 9.273
+}

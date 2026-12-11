@@ -22096,7 +22096,7 @@
     }
   ],
   "sourceArchive": {
-    "requiredInputFiles": 4781,
+    "requiredInputFiles": 4787,
     "missingOrExcluded": [],
     "externalRecoveredTreeRequiredForBuild": false,
     "compiledInputManifest": "analysis/release-0.6.0-engine-inputs.json",
@@ -23070,10 +23070,10 @@
       "path": "analysis/release-0.6.0-adaptations-stability.json",
       "sha256": "d2c1875a37d7b2ecc733bab939f138e564044605f0adace766acadeccd1cbdfd",
       "bytes": 1597,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "d2c1875a37d7b2ecc733bab939f138e564044605f0adace766acadeccd1cbdfd",
       "localBytes": 1597,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-catalog-fixture-tests.json",
@@ -23115,10 +23115,10 @@
       "path": "analysis/release-0.6.0-engine-inputs-baseline-candidate-3.json",
       "sha256": "4ca13720129b9d64b7c1dd6eebf63fc4b3b1d26f9b03e0698c37075344fa8cb6",
       "bytes": 889765,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "4ca13720129b9d64b7c1dd6eebf63fc4b3b1d26f9b03e0698c37075344fa8cb6",
       "localBytes": 889765,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-installer-source-tests.json",
@@ -23169,9 +23169,18 @@
       "path": "analysis/release-0.6.0-publication-notes.md",
       "sha256": "4da4bc151891a163cbdfcb29faf25bb010322acad8f7ed233c26f98715e146ee",
       "bytes": 2431,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "4da4bc151891a163cbdfcb29faf25bb010322acad8f7ed233c26f98715e146ee",
       "localBytes": 2431,
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
+    },
+    {
+      "path": "analysis/release-0.6.0-publication-verification.json",
+      "sha256": "2f1d4ac0351c08fe8f0df99a268536b17b8bdc7a1c69ce57912699f43b8fbc63",
+      "bytes": 5984,
+      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "2f1d4ac0351c08fe8f0df99a268536b17b8bdc7a1c69ce57912699f43b8fbc63",
+      "localBytes": 5984,
       "publicReportSanitized": false
     },
     {
@@ -23185,11 +23194,11 @@
     },
     {
       "path": "analysis/release-0.6.0-release-notes.md",
-      "sha256": "8a365cfe128778709ade638435ae68aca63720e8ee4f82dab14124929aa401ea",
-      "bytes": 8814,
+      "sha256": "3f22da5696c73ec1e290e8180aa605cc58b57db8b7568a312f3b6b8cda163ee5",
+      "bytes": 10689,
       "reason": "0.6.0 changes and documented limitations",
-      "localSha256": "8a365cfe128778709ade638435ae68aca63720e8ee4f82dab14124929aa401ea",
-      "localBytes": 8814,
+      "localSha256": "3f22da5696c73ec1e290e8180aa605cc58b57db8b7568a312f3b6b8cda163ee5",
+      "localBytes": 10689,
       "publicReportSanitized": false
     },
     {
@@ -23205,253 +23214,298 @@
       "path": "analysis/release-0.6.0-stability-acceptance.json",
       "sha256": "3510f46b5a13796878bf9f1829fdfcdf83a2d1c48b6767bb98bc2b4812c8c60e",
       "bytes": 5672,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "3510f46b5a13796878bf9f1829fdfcdf83a2d1c48b6767bb98bc2b4812c8c60e",
       "localBytes": 5672,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-baseline.json",
       "sha256": "d2acc1874cf3126a598edadad764ca913a476ff62c9682ccfa6c45e70f39ff50",
       "bytes": 2507,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "d2acc1874cf3126a598edadad764ca913a476ff62c9682ccfa6c45e70f39ff50",
       "localBytes": 2507,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-catalogs.json",
       "sha256": "30b062b83b80f36e4d824bd56f3559ef3a47578bec7e97e562166069d95ee4c4",
       "bytes": 14147,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "30b062b83b80f36e4d824bd56f3559ef3a47578bec7e97e562166069d95ee4c4",
       "localBytes": 14147,
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
+    },
+    {
+      "path": "analysis/release-0.6.0-stability-cleanup-total.json",
+      "sha256": "6399273caefb06270e4bbdb6c44806812c70460181f371b4dcc76bca5ce06c02",
+      "bytes": 1592,
+      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "6399273caefb06270e4bbdb6c44806812c70460181f371b4dcc76bca5ce06c02",
+      "localBytes": 1592,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.6.0-stability-cleanup.json",
+      "sha256": "d4217b8559cd4e9184d5740325c886c09c7cb2e1bf915bbe5a13cb4dd2f201f0",
+      "bytes": 4155,
+      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "d4217b8559cd4e9184d5740325c886c09c7cb2e1bf915bbe5a13cb4dd2f201f0",
+      "localBytes": 4155,
       "publicReportSanitized": false
     },
     {
       "path": "analysis/release-0.6.0-stability-compiled.json",
       "sha256": "4055119504d6b1099f9363034a347a93b8d40c5bd372fcce4e345de97a795aef",
       "bytes": 5412,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "4055119504d6b1099f9363034a347a93b8d40c5bd372fcce4e345de97a795aef",
       "localBytes": 5412,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-configured-inference.json",
       "sha256": "6a37cec2090dfdefba4c09e842307e5d6bd6312a9402f5e2213315d643162315",
       "bytes": 9026,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "6a37cec2090dfdefba4c09e842307e5d6bd6312a9402f5e2213315d643162315",
       "localBytes": 9026,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-coordinator-source.json",
       "sha256": "ee4484dff5e3a9b0c3d560ad1636a95b050f115cfa9becb3d1c826baa6929254",
       "bytes": 2122,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "ee4484dff5e3a9b0c3d560ad1636a95b050f115cfa9becb3d1c826baa6929254",
       "localBytes": 2122,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-delivery-tests-fixed.json",
       "sha256": "4bb585695322dab12e6d903275096ae498ab35fa16906c8a465cfa7645195290",
       "bytes": 4976,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "4bb585695322dab12e6d903275096ae498ab35fa16906c8a465cfa7645195290",
       "localBytes": 4976,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-delivery-tests.json",
       "sha256": "e049cd9b8ea92adcdb512adedad310882802fa7f3b555a2a787b300a79362928",
       "bytes": 18765,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "883cad70bb8b337c10a209dccc9be34ebe17061f66cbb8e0ef912f1e4e0b2e9b",
       "localBytes": 19499,
-      "publicReportSanitized": true
+      "publicReportSanitized": true,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-docs-final.json",
       "sha256": "08c20fdc19ae1748a1f50c509f6d5250305969c8d627dd848c2256faa6fbd737",
       "bytes": 10049,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "08c20fdc19ae1748a1f50c509f6d5250305969c8d627dd848c2256faa6fbd737",
       "localBytes": 10049,
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
+    },
+    {
+      "path": "analysis/release-0.6.0-stability-docs-published.json",
+      "sha256": "0851f16951db87a4dd883d397259244cf46eff7bbf56ba4b9ab55f501b7df539",
+      "bytes": 10275,
+      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "0851f16951db87a4dd883d397259244cf46eff7bbf56ba4b9ab55f501b7df539",
+      "localBytes": 10275,
       "publicReportSanitized": false
     },
     {
       "path": "analysis/release-0.6.0-stability-docs.json",
       "sha256": "1f094142d35aee733805ad1489e4a901e70f19095e65211278a60f1f975e3a06",
       "bytes": 13992,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "1f094142d35aee733805ad1489e4a901e70f19095e65211278a60f1f975e3a06",
       "localBytes": 13992,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-export-fix.json",
       "sha256": "98991e67d3fe9ba5b5510b1a11631ba6dc7b9bfeb5fbeac460901219ec7fde04",
       "bytes": 11450,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "98991e67d3fe9ba5b5510b1a11631ba6dc7b9bfeb5fbeac460901219ec7fde04",
       "localBytes": 11450,
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
+    },
+    {
+      "path": "analysis/release-0.6.0-stability-install-backup-cleanup.json",
+      "sha256": "660e441c3818ba2074d4fec398f0817f660681900fe4f1e7f8ccebea9e4e89ae",
+      "bytes": 4429,
+      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "660e441c3818ba2074d4fec398f0817f660681900fe4f1e7f8ccebea9e4e89ae",
+      "localBytes": 4429,
       "publicReportSanitized": false
     },
     {
       "path": "analysis/release-0.6.0-stability-install-wrapper.json",
       "sha256": "6da7442f29539a98ef44e1ad09cd8575757c1b6fc1ce8ad2ea6c0a3c4405c26d",
       "bytes": 5481,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "6da7442f29539a98ef44e1ad09cd8575757c1b6fc1ce8ad2ea6c0a3c4405c26d",
       "localBytes": 5481,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-installed-visual-review.json",
       "sha256": "43485126d23c4409ebea3a20a18ff9f02b58f39a21ea3b1dc81b71c0721a2986",
       "bytes": 5518,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "43485126d23c4409ebea3a20a18ff9f02b58f39a21ea3b1dc81b71c0721a2986",
       "localBytes": 5518,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-installed.json",
       "sha256": "e43e7b451055089d68322235adab09112f0debb5b74cd3e4541c1d3b53fae6f2",
       "bytes": 4346,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "e43e7b451055089d68322235adab09112f0debb5b74cd3e4541c1d3b53fae6f2",
       "localBytes": 4346,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-native-build.json",
       "sha256": "3291c6b061e8240052080d297f77731d1d5ac373295628fcfa6fddec33190b80",
       "bytes": 2086,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "3291c6b061e8240052080d297f77731d1d5ac373295628fcfa6fddec33190b80",
       "localBytes": 2086,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-native.json",
       "sha256": "0b44997303958f0243ac5007fd3b157ebded4c6bd927d65c5bfdb467082a7441",
       "bytes": 16811,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "0b44997303958f0243ac5007fd3b157ebded4c6bd927d65c5bfdb467082a7441",
       "localBytes": 16811,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-package-review.json",
       "sha256": "e77042e80454e35924df11ee1c2165f98c3e48dc90dbc21ce10a6d2d91a5cd95",
       "bytes": 18490,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "e77042e80454e35924df11ee1c2165f98c3e48dc90dbc21ce10a6d2d91a5cd95",
       "localBytes": 18490,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-provenance-tests.json",
       "sha256": "74242355c53ee3936ce280da075e1a2c2680d2cb0be7270b4932a917637ec44d",
       "bytes": 574,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "74242355c53ee3936ce280da075e1a2c2680d2cb0be7270b4932a917637ec44d",
       "localBytes": 574,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-providers.json",
       "sha256": "24a46eac74a28721b41e11f7ff090d085c459bbc40a6b0447b85d664b6210b8f",
       "bytes": 15461,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "24a46eac74a28721b41e11f7ff090d085c459bbc40a6b0447b85d664b6210b8f",
       "localBytes": 15461,
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
+    },
+    {
+      "path": "analysis/release-0.6.0-stability-publication-recovery.json",
+      "sha256": "0a6b6d8199b41444403169cdad1c8d2653be258b55ea83b29ae56aaa6e857722",
+      "bytes": 2451,
+      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "0a6b6d8199b41444403169cdad1c8d2653be258b55ea83b29ae56aaa6e857722",
+      "localBytes": 2451,
       "publicReportSanitized": false
     },
     {
       "path": "analysis/release-0.6.0-stability-publisher.json",
       "sha256": "567391f1a0ad8db9d46e3d1557e426bb8b321bd847c7682fb173d78db38b6117",
       "bytes": 11061,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "567391f1a0ad8db9d46e3d1557e426bb8b321bd847c7682fb173d78db38b6117",
       "localBytes": 11061,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-qa-review.json",
       "sha256": "ffb5df29014f2f59a333b1399bed720fbf18c5410626d57082d5f9bb572f778c",
       "bytes": 19310,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "ffb5df29014f2f59a333b1399bed720fbf18c5410626d57082d5f9bb572f778c",
       "localBytes": 19310,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-reference-preservation.json",
       "sha256": "fd8fcf4ff91c4d2897e8b462947ab485338f85b85b6a7423f27a111adb72361c",
       "bytes": 1713,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "fd8fcf4ff91c4d2897e8b462947ab485338f85b85b6a7423f27a111adb72361c",
       "localBytes": 1713,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-setup.json",
       "sha256": "8e7f9b2b35f9843cd2319d6cdf6ff5ad436239799068453120e4309620491d1f",
       "bytes": 1582,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "8e7f9b2b35f9843cd2319d6cdf6ff5ad436239799068453120e4309620491d1f",
       "localBytes": 1582,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-stt.json",
       "sha256": "37f216d7bcfd276c8f6dd92166f3123d7f6bcc0814421c99859e1fd895ef5bd5",
       "bytes": 8493,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "37f216d7bcfd276c8f6dd92166f3123d7f6bcc0814421c99859e1fd895ef5bd5",
       "localBytes": 8493,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-ui.json",
       "sha256": "f1e874c863679e57fd764d899405b76f576c2a0a7e0379a67677608ac93e6aae",
       "bytes": 17724,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "f1e874c863679e57fd764d899405b76f576c2a0a7e0379a67677608ac93e6aae",
       "localBytes": 17724,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-validator-fixes.json",
       "sha256": "0fc1362ac1671f83600c765e7a4598eee3603e692a2433ff24fb6efa08bbe9f5",
       "bytes": 2598,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "0fc1362ac1671f83600c765e7a4598eee3603e692a2433ff24fb6efa08bbe9f5",
       "localBytes": 2598,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-validator-review.json",
       "sha256": "0cb350958d7e6c9fc8707e1fda0ab9c84797ba09aede1bce3968eeaa0e5af221",
       "bytes": 8087,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "0cb350958d7e6c9fc8707e1fda0ab9c84797ba09aede1bce3968eeaa0e5af221",
       "localBytes": 8087,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-stability-visual-review.json",
       "sha256": "255c495a803ac5c84a818424c01a34871c9bcaabc485f91c749811c02ec2de21",
       "bytes": 4670,
-      "reason": "Public 0.6.0 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "255c495a803ac5c84a818424c01a34871c9bcaabc485f91c749811c02ec2de21",
       "localBytes": 4670,
-      "publicReportSanitized": false
+      "publicReportSanitized": false,
+      "reason": "Historical evidence: Public 0.6.0 evidence selected by the coordinator; retain scope and failures"
     },
     {
       "path": "analysis/release-0.6.0-warp-gui-real-candidate-1.json",
@@ -23500,11 +23554,11 @@
     },
     {
       "path": "analysis/version-0.6.0-validation.md",
-      "sha256": "29388cec389a3bf0436f56404f2902d5375a5aecdb10fa7d9e7244a84316e4cf",
-      "bytes": 30359,
+      "sha256": "8b1d7db857e91a0c2d3470e1b3f333ba7e4aa49e8bc76714c7f1ab9a98700048",
+      "bytes": 34442,
       "reason": "0.6.0 evidence and limitations; previous results remain historical",
-      "localSha256": "29388cec389a3bf0436f56404f2902d5375a5aecdb10fa7d9e7244a84316e4cf",
-      "localBytes": 30359,
+      "localSha256": "8b1d7db857e91a0c2d3470e1b3f333ba7e4aa49e8bc76714c7f1ab9a98700048",
+      "localBytes": 34442,
       "publicReportSanitized": false
     },
     {

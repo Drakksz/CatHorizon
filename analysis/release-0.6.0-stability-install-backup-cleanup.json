@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "version": "0.6.0",
+  "executed": true,
+  "started_at_utc": "2026-12-11T11:13:23.983341+00:00",
+  "plan_sha256": "17fbcd5504cce17cf146b79f003cecca960596fd38fce0073c1f629f0803bd51",
+  "helper_sha256": "85ab3c8bd68d4abcf81470381f3590e4305c29a30d8d95179536dd2f9c2d3e4c",
+  "publication_receipt_sha256": "2f1d4ac0351c08fe8f0df99a268536b17b8bdc7a1c69ce57912699f43b8fbc63",
+  "installed_engine_sha256": "aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b",
+  "installed_host_sha256": "8f1a2c6a9d2f124ab01241765159b50bf1ff981ec786c461df64d09c092b4977",
+  "removed_bytes": 10909239116,
+  "removed_files": 440,
+  "backup_directories_checked": 20,
+  "backup_results": [
+    {
+      "backup": ".cathorizon-backup-10404-1796639200489705500-0",
+      "removed_files": 22,
+      "removed_bytes": 535929847,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-13040-1796601384987201600-0",
+      "removed_files": 22,
+      "removed_bytes": 535928311,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-1544-1796723505496930500-0",
+      "removed_files": 22,
+      "removed_bytes": 535935479,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-24556-1796602893854049300-0",
+      "removed_files": 22,
+      "removed_bytes": 535929847,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-2560-1796807866110570000-0",
+      "removed_files": 22,
+      "removed_bytes": 556643831,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-27900-1796951565021977700-0",
+      "removed_files": 22,
+      "removed_bytes": 557154295,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-32956-1796951549477867200-0",
+      "removed_files": 22,
+      "removed_bytes": 556894199,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-36752-1796599738414073500-0",
+      "removed_files": 22,
+      "removed_bytes": 535894519,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-36904-1796813813815842800-0",
+      "removed_files": 22,
+      "removed_bytes": 556846071,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-37464-1796599724098045700-0",
+      "removed_files": 22,
+      "removed_bytes": 535892983,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-38008-1796602880257462400-0",
+      "removed_files": 22,
+      "removed_bytes": 535928311,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-3992-1796985528977629500-0",
+      "removed_files": 22,
+      "removed_bytes": 557154295,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-41132-1796919393628962400-0",
+      "removed_files": 22,
+      "removed_bytes": 556846071,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-41544-1796985543843245600-0",
+      "removed_files": 22,
+      "removed_bytes": 557163511,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-42156-1796919406159052500-0",
+      "removed_files": 22,
+      "removed_bytes": 556894199,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-43952-1796813800448817000-0",
+      "removed_files": 22,
+      "removed_bytes": 556643831,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-4456-1796723519701909600-0",
+      "removed_files": 22,
+      "removed_bytes": 536864759,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-49952-1796639212640901800-0",
+      "removed_files": 22,
+      "removed_bytes": 535935479,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-56656-1796807852098576200-0",
+      "removed_files": 22,
+      "removed_bytes": 536864759,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-58248-1796601370743054500-0",
+      "removed_files": 22,
+      "removed_bytes": 535894519,
+      "preserved": {}
+    }
+  ],
+  "status": "completed",
+  "skipped_or_preserved": {
+    "counts": {
+      "listed_outside_binary_selection": 331
+    },
+    "all_directories_preserved": true,
+    "unlisted_files": "All preserved; contents not read or inventoried.",
+    "profiles_configs_documents_manifests_icons_scripts": "All preserved."
+  },
+  "limits": "Logical byte lengths from exact removed files only. No directories removed; no all-PC cleanup claim.",
+  "finished_at_utc": "2026-12-11T11:13:42.240732+00:00"
+}
