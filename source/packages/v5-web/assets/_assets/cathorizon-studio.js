@@ -1,3 +1,5 @@
+import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-client-integrations.js";
+
 /* CatHorizon Studio 0.2.0 — Modular Web UI Enhancement Layer
  * CSP 'self' compliant ES module; zero mutation to recovered SolidJS chunks.
  * Safe DOM helpers (textContent only for all dynamic/API strings) to prevent XSS.
@@ -1392,6 +1394,8 @@
   ];
 
   const tabButtons = new Map();
+  let disposeSystemUpdates = () => {};
+  let updateNotice = null;
   const modalBody = el("div", { className: "ch-st-body", "data-scrollable": true });
   const modalBackdrop = el("div", {
     className: "ch-st-backdrop",
@@ -1453,6 +1457,7 @@
   }
 
   function closeModal() {
+    disposeSystemUpdates();
     modalOpen = false;
     modalBackdrop.hidden = true;
     studioTrigger.setAttribute("aria-expanded", "false");
@@ -1464,6 +1469,7 @@
   }
 
   function selectTab(id) {
+    disposeSystemUpdates();
     activeTab = id;
     stopPreviewLoop();
     stopCatalogPoll();
@@ -2782,60 +2788,123 @@
       diagBox.replaceChildren(wrap.childNodes.length ? wrap : el("span", { className: "ch-st-muted" }, "Diagnóstico concluído sem pendências."));
     };
 
-    const loadUpdates = async (postCheck = false) => {
-      const res = await apiJson(postCheck ? "/_larpcode/updates/check" : "/_larpcode/updates/status", postCheck ? { method: "POST", body: JSON.stringify({}) } : {}).catch(() => ({ ok: false }));
-      if (!res.ok || !res.data) {
-        updBox.replaceChildren(el("span", { className: "ch-st-muted" }, "Verificador de atualizações GitHub indisponível nesta sessão."));
-        return;
-      }
-      const u = res.data;
-      const stMsg = el("div", { className: "ch-st-status-line" });
-      const downloadedPath = u.stagedPath || u.downloadedPath || u.installerPath || "";
-      const updateAvailable = u.available ?? u.updateAvailable;
-      setChildren(
-        updBox,
-        el("div", { className: "ch-st-row" },
-          el("span", { className: "ch-st-badge", dataset: { tone: updateAvailable ? "warn" : "ok" } }, updateAvailable ? `Nova versão: ${u.latestVersion || u.latest}` : `Atualizado (${u.currentVersion || "0.2.0"})`),
-          u.repo ? el("span", { className: "ch-st-muted" }, String(u.repo)) : null,
-        ),
-        el("div", { className: "ch-st-row", style: { marginTop: "8px" } },
-          el("button", { type: "button", className: "ch-st-btn", onClick: () => loadUpdates(true) }, "Verificar Atualizações"),
-          updateAvailable
-            ? el("button", {
-                type: "button",
-                className: "ch-st-btn ch-st-btn-primary",
-                onClick: async () => {
-                  stMsg.textContent = "Baixando e verificando SHA-256…";
-                  const dl = await apiJson("/_larpcode/updates/download", { method: "POST", body: JSON.stringify({}) });
-                  stMsg.textContent = dl.ok ? "Setup verificado pronto para instalar." : (dl.data?.error?.message || "Falha ao baixar atualização.");
-                  stMsg.dataset.err = dl.ok ? "0" : "1";
-                  if (dl.ok) loadUpdates(false);
-                },
-              }, "Baixar & Verificar SHA-256")
-            : null,
-          downloadedPath
-            ? el("button", {
-                type: "button",
-                className: "ch-st-btn ch-st-btn-primary",
-                onClick: async () => {
-                  if (window.__CATHORIZON_NATIVE__ && typeof window.__CATHORIZON_NATIVE__.launchVerifiedInstaller === "function") {
-                    try {
-                      await window.__CATHORIZON_NATIVE__.launchVerifiedInstaller(u.latestVersion || u.verified?.version);
-                      stMsg.textContent = "Instalador verificado iniciado.";
-                    } catch (err) {
-                      stMsg.textContent = String(err);
-                      stMsg.dataset.err = "1";
-                    }
-                  } else {
-                    stMsg.textContent = `Instalador salvo em: ${downloadedPath}`;
-                  }
-                },
-              }, "Executar Instalador Verificado")
-            : null,
-        ),
-        stMsg,
-      );
+    const updateAbort = new AbortController();
+    const dismissedKey = "cathorizon.update.dismissed.v1";
+    let updateStatus = null, updatePending = false, updateAlive = true, failedUpdateAction = "status";
+    const validVersion = value => typeof value === "string" && /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(value)
+      && value.split(".").every(part => Number.isSafeInteger(Number(part)));
+    const releaseLink = value => {
+      if (!validVersion(value?.latestVersion) || value.repo !== "Drakksz/CatHorizon") return null;
+      const url = `https://github.com/Drakksz/CatHorizon/releases/tag/v${value.latestVersion}`;
+      return !value.releaseUrl || value.releaseUrl === url ? url : null;
     };
+    const verifiedInstaller = value => value?.ready === true && typeof value.stagedPath === "string" && value.stagedPath.length > 0
+      && value.verified?.repo === "Drakksz/CatHorizon" && value.verified?.file === "CatHorizon-Setup.exe"
+      && validVersion(value.verified?.version) && value.verified.version === value.latestVersion
+      && /^[a-fA-F0-9]{64}$/.test(value.verified.sha256) && Number.isSafeInteger(value.verified.size) && value.verified.size >= 1024;
+    const deferred = version => { try { return localStorage.getItem(dismissedKey) === version; } catch { return false; } };
+    const closeUpdateNotice = () => { updateNotice?.close(); updateNotice?.remove(); updateNotice = null; };
+    const deferVersion = version => {
+      if (!validVersion(version)) return;
+      try { localStorage.setItem(dismissedKey, version); } catch {}
+      closeUpdateNotice();
+      drawUpdates();
+    };
+    const showUpdateNotice = () => {
+      const value = updateStatus;
+      if (!updateAlive || !value?.available || !releaseLink(value) || deferred(value.latestVersion) || updateNotice) return;
+      updateNotice = el("dialog", { className: "ch-st-update-dialog", "aria-label": `Atualização CatHorizon ${value.latestVersion}` },
+        el("h2", null, `CatHorizon ${value.latestVersion} disponível`),
+        el("p", { className: "ch-st-muted" }, "Você pode atualizar quando quiser. As opções continuam disponíveis na aba Sistema."),
+        el("div", { className: "ch-st-row" },
+          el("button", { type: "button", className: "ch-st-btn", onClick: () => deferVersion(value.latestVersion) }, `Adiar v${value.latestVersion}`),
+          el("button", { type: "button", className: "ch-st-btn ch-st-btn-primary", onClick: closeUpdateNotice }, "Ver opções")));
+      updateNotice.addEventListener("cancel", event => { event.preventDefault(); deferVersion(value.latestVersion); });
+      document.body.append(updateNotice);
+      updateNotice.showModal();
+    };
+    const updateMessage = (message, failure = false) => {
+      const node = updBox.querySelector("[data-update-result]");
+      if (!node) return;
+      node.textContent = message;
+      node.dataset.err = failure ? "1" : "0";
+      node.setAttribute("role", failure ? "alert" : "status");
+    };
+    const failUpdate = (action, error) => {
+      failedUpdateAction = action;
+      drawUpdates();
+      updateMessage(error.message || "Não foi possível concluir a atualização.", true);
+      const retry = el("button", { type: "button", className: "ch-st-btn", "data-update-retry": action,
+        onClick: () => void loadUpdates(failedUpdateAction) }, "Tentar novamente");
+      updBox.append(retry);
+      retry.scrollIntoView({ block: "nearest", inline: "nearest" });
+    };
+    const launchInstaller = async () => {
+      if (updatePending || !verifiedInstaller(updateStatus)) return;
+      updatePending = true;
+      drawUpdates();
+      try {
+        if (typeof window.__CATHORIZON_NATIVE__?.launchVerifiedInstaller !== "function") throw Error("Abra o CatHorizon desktop para iniciar o instalador verificado.");
+        await window.__CATHORIZON_NATIVE__.launchVerifiedInstaller(updateStatus.verified.version);
+        if (updateAlive) updateMessage("Instalador verificado iniciado.");
+      } catch (error) { if (updateAlive) updateMessage(error.message || String(error), true); }
+      finally { updatePending = false; updBox.querySelectorAll("button").forEach(node => { node.disabled = false; }); }
+    };
+    const drawUpdates = () => {
+      if (!updateAlive) return;
+      const value = updateStatus;
+      const version = value?.latestVersion;
+      const url = releaseLink(value);
+      const controls = el("div", { className: "ch-st-row" },
+        el("button", { type: "button", className: "ch-st-btn", onClick: () => void loadUpdates("check") }, "Verificar Atualizações"));
+      const message = el("div", { className: "ch-st-status-line", "data-update-result": true, "aria-live": "polite" });
+      updBox.replaceChildren(el("p", { className: "ch-st-muted" }, value?.available && validVersion(version) ? `Nova versão: ${version}`
+        : value?.checkedAt ? `Versão atual: ${value.currentVersion || "indisponível"}` : "Nenhuma verificação concluída nesta sessão."), controls, message);
+      if (value?.available && url) {
+        controls.append(el("button", { type: "button", className: "ch-st-btn ch-st-btn-primary", onClick: () => void loadUpdates("download") }, "Baixar & Verificar SHA-256"));
+        const link = el("a", { className: "ch-st-btn", href: url, target: "_blank", rel: "noopener noreferrer", onClick: async event => {
+          updateMessage("Download manual pela release não verifica SHA-256 no CatHorizon.");
+          if (typeof window.__CATHORIZON_NATIVE__?.openExternal === "function") {
+            event.preventDefault();
+            try { await window.__CATHORIZON_NATIVE__.openExternal(url); }
+            catch (error) { if (updateAlive) updateMessage(error.message || "Não foi possível abrir a release.", true); }
+          }
+        } }, "Abrir release");
+        controls.append(link);
+        controls.append(el("button", { type: "button", className: "ch-st-btn", onClick: () => {
+          if (deferred(version)) { try { localStorage.removeItem(dismissedKey); } catch {} showUpdateNotice(); }
+          else deferVersion(version);
+        } }, deferred(version) ? `Mostrar aviso de v${version}` : `Adiar v${version}`));
+        if (deferred(version)) updBox.append(el("p", { className: "ch-st-muted", "data-update-deferred": version }, `Aviso de v${version} adiado. Download e suporte continuam disponíveis.`));
+      }
+      if (verifiedInstaller(value)) controls.append(el("button", { type: "button", className: "ch-st-btn ch-st-btn-primary", onClick: () => void launchInstaller() }, "Executar Instalador Verificado"));
+      if (value?.ready && !verifiedInstaller(value)) updateMessage("O motor não confirmou os metadados do instalador. Verifique a atualização novamente.", true);
+      for (const control of controls.querySelectorAll("button")) control.disabled = updatePending || value?.busy === true;
+    };
+    async function loadUpdates(action = "status") {
+      if (!updateAlive || updatePending) return;
+      updatePending = true;
+      drawUpdates();
+      updateMessage(action === "download" ? "Baixando e verificando SHA-256…" : "Consultando atualizações…");
+      try {
+        const res = await apiJson(`/_larpcode/updates/${action}`, {
+          ...(action === "status" ? {} : { method: "POST", body: JSON.stringify({}) }), signal: updateAbort.signal,
+        });
+        if (!updateAlive) return;
+        if (!res.ok || res.data?.ok !== true) throw Error(typeof res.data?.error === "string" ? res.data.error : res.data?.error?.message || res.data?.message || "Verificador de atualizações indisponível.");
+        if (res.data.repo !== "Drakksz/CatHorizon") throw Error("Origem de atualização não reconhecida.");
+        updateStatus = res.data;
+        if (action === "download" && !verifiedInstaller(updateStatus)) throw Error("O download não confirmou um instalador verificado.");
+        updatePending = false;
+        drawUpdates();
+        if (action === "download") updateMessage("Setup verificado pronto para instalar.");
+        if (action !== "download") showUpdateNotice();
+      } catch (error) {
+        updatePending = false;
+        if (updateAlive && error.name !== "AbortError") failUpdate(action, error);
+      } finally { updatePending = false; }
+    }
+    disposeSystemUpdates = () => { updateAlive = false; updateAbort.abort(); closeUpdateNotice(); };
 
     modalBody.append(
       el("div", { className: "ch-st-card" },
@@ -2853,14 +2922,14 @@
         ),
         diagBox,
       ),
-      el("div", { className: "ch-st-card" },
+      el("div", { className: "ch-st-card", "data-cathorizon-updates": true },
         el("h3", { className: "ch-st-card-title" }, "Atualizações Verificadas (Drakksz/CatHorizon)"),
         updBox,
       ),
     );
 
     loadGateway();
-    loadUpdates(false);
+    loadUpdates();
   }
 
   // --- Mount Triggers cleanly without disturbing SolidJS ---
@@ -2936,6 +3005,7 @@
     }
   };
   const onKeyDown = (e) => {
+    if (updateNotice?.open) return;
     if (modalOpen && e.key === "Tab") {
       const dialog = modalBackdrop.querySelector(".ch-st-modal");
       const focusable = [...dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
@@ -3008,6 +3078,9 @@
   }, 25000);
 
   const mo = new MutationObserver(queueDomSync);
+  const ownsUiPreferencesSync = !getUiPreferencesSync();
+  let uiPreferencesSync;
+  try { uiPreferencesSync = startUiPreferencesSync(); } catch { /* Rendering remains available through the current session cookie. */ }
 
   function boot() {
     if (disposed) return;
@@ -3039,6 +3112,8 @@
     getState: () => structuredClone(state),
     dispose() {
       disposed = true;
+      disposeSystemUpdates();
+      if (ownsUiPreferencesSync) uiPreferencesSync?.dispose();
       mo.disconnect();
       clearInterval(petTimer);
       clearInterval(hudTimer);

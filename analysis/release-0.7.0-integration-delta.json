@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.7.0",
+  "responsible": "aux3 na investigação/implementação inicial; aux5 nas duas correções P2 com propriedade exclusiva transferida pelo main",
+  "team": "Mesmos cinco auxiliares de analysis/release-0.7.0-team.json; nenhuma subdelegação.",
+  "status": "two_accepted_p2_fixed_source_tests_and_targeted_types_passed_frozen",
+  "scope": "Rede, launcher, quatro integrações de clientes, hooks/configuração/rotas/estado e atualização. Referências tratadas como dados, sem executar/importar código recuperado.",
+  "reference": {
+    "root": "../gambiarra source/updates/20261211-reference",
+    "version": "5.6.0",
+    "engine_sha256_reported_by_sealed_inventory": "4148af9e929976586c9cb7fc6ec8d3261d1dc5ea21f479dd99693cb1129bc28c",
+    "engine_bytes_reported": 270848512,
+    "original_sourcemaps": 0,
+    "representation": "JS armazenado e derivação estrutural REA/Wakaru, não TS/TSX autoral. As linhas abaixo identificam o derivado; offsets character_begin identificam o JS original.",
+    "rea_live_tools_available": false,
+    "rea_method": "Reutilização de evidências REA seladas e leitura normal de arquivos. Nenhuma nova análise REA, instalação de ferramenta, attach ou instrumentação.",
+    "evidence_files": [
+      {"path":"analysis/features/features-5.6.0-completed.json","bytes":2214424,"sha256":"f9415308b5e52e1e891cfd488361b2b1ef49904d6545c97d149ea6f29e224307"},
+      {"path":"analysis/features/generated-mechanic-traces.json","bytes":610618,"sha256":"dc0ba88641e3f57474bee05a6699244ffca938f71481b959cb45ed6c1c26231c"},
+      {"path":"analysis/features/generated-mechanic-followup.json","bytes":427837,"sha256":"8d9a7149f81c2b639eeb62fc9a3aa569257133bf82f18064a5afae79d0aaf63d"},
+      {"path":"analysis/rea/structural-index.json","bytes":1355533,"sha256":"1ebba4532c6d45cf665075d47efa0547d7985c3d9244c1d918c73b3edc5f8f65"}
+    ],
+    "source_identities": [
+      {"id":"R560-CLIENTS","path":"raw/generated-js/chunk-t8sj69tp.js","bytes":1395655,"sha256":"5ee1241880f0ca2c6cb8e839313e57a95e5dc37b5c631edeccfb33d92543721e","engine_offset":187511502,"inventory_evidence_id":"ev_88a8a8a96a2149598abc2ed8ac1f75aa224e875ad052a582f64a0609248101ee"},
+      {"id":"D560-CLIENTS","path":"raw/structural-js/linuxfs-batch-024/modules/chunk-t8sj69tp.js","bytes":2505853,"sha256":"96449755ac7a47a137aeb271cd10b471d3202c4627828ba6515fdb4e3ee93d78","derivation_evidence_id":"ev_60533adbdac5c112177adccf267ad3ad2e3b1be938dbd896a6acfd76567a81e1","original_byte_range":[0,1395655]},
+      {"id":"R560-UPDATER","path":"raw/generated-js/chunk-krekx8nt.js","bytes":138325,"sha256":"bef6794a1a1edf5bfc3363942c1b64d1452aa4441d3f883d38630bc6553b0189"},
+      {"id":"D560-UPDATER","path":"raw/structural-js/linuxfs-batch-002/modules/chunk-krekx8nt.js","bytes":247088,"sha256":"d3890785929639e71b39442c3406bac7ded926ba8a89ac29ca4b9c36feb8b68b","derivation_evidence_id":"ev_2ed766907a52da1ed35aac19e48abdb6268e39397d1069bcc190ffa5ef922ded"},
+      {"id":"R501-CLIENTS","root":"../gambiarra source","path":"raw/stored/bun-modules/412","bytes":1149480,"sha256":"2ea753a973d31b1d60421fac6e02bb6892e5256a1ab01658a28380c295b9a5e2","source_name":"B:/~BUN/root/chunk-yyq7phpz.js","engine_sha256_reported":"769867c4d69ac644710922c4905adfae3286a27b3e615cc6aed64056930c0820"},
+      {"id":"R501-UPDATER","root":"../gambiarra source","path":"raw/stored/bun-modules/38","bytes":130790,"sha256":"b0a3ff583ce93083cfc5f98c83b75479155d05760f515bddb4472eff5930d2df","source_name":"B:/~BUN/root/chunk-ahen7bbd.js"}
+    ]
+  },
+  "old_and_current_behavior": {
+    "reference_501": "Gateway multiprotocolo, seleção de egress, hooks e subagentes já existiam. Busca direta nos dois módulos antigos identificados: zero /_larpcode/unlimited, GAMBIARRA_INFINITE_UNLIMITED, /api/oauth/usage e /backend-api/wham/usage. A consolidação selada amplia a ausência literal Unlimited ao corpus inventariado, sem afirmar ausência universal de comportamento.",
+    "cathorizon_060": "Gateway próprio autenticado 4199 com models, Chat Completions, Messages e Responses; proxy transparente de provedores 4198; Claude CLI status/uso local; importação de agentes. Não possui gerenciador dos quatro clientes ou handlers Unlimited no grafo lido.",
+    "existing_claude_status": {"path":"source/packages/server/src/cathorizon-claude-status.ts","line":147,"behavior":"Executa --version/auth status somente quando solicitado; campos de exibição e agregação JSONL. Não escreve configuração nem cria integração gateway. Não foi invocado nesta análise."},
+    "legacy_usage_overlay": {"path":"source/packages/core/src/usage-limits.ts","line":20,"behavior":"LARPCODE_SPOOF_UNLIMITED já oferece overlay sintético opt-in, padrão OFF, sem mudar enforcement remoto. Não é novidade nem prova de quota e não deve ser usado como fonte de status real da integração."}
+  },
+  "client_flows": [
+    {
+      "id":"claude-code",
+      "reference_protocol":"anthropic",
+      "reference_configuration":"Qb/ghe: ~/.claude/settings.json; model/availableModels e env ANTHROPIC_BASE_URL/defaults Opus/Sonnet/Haiku. Escreve token literal local, remove ANTHROPIC_MODEL; pode também substituir env em settings.local.json, ANTHROPIC_BASE_URL em HKCU/Environment e hasCompletedOnboarding em ~/.claude.json.",
+      "reference_network":"s_e/n_e encaminham /v1/messages e /v1/messages/count_tokens para gateway local; substituem modelo sem namespace pelo modelo escolhido e propagam esforço. /api/oauth/usage recebe utilização zero produzida localmente, não consulta de quota upstream.",
+      "reference_launch":"Detecta CLI/Desktop/MSIX; CLI não é lançada por xhe. Desktop pode receber política egressProxyUrl HKCU, proxy e CA, com encerramento prévio por NO.",
+      "cat_delta":"Configuração explícita do endpoint Anthropic e chave própria do gateway é aproveitável. Não transportar token fixo, onboarding, política de registro, CA ou quota fabricada. Suporte de count_tokens ainda precisa contrato separado; não declarar Claude Desktop idêntico ao CLI.",
+      "evidence":[{"source":"R560-CLIENTS","character_begin":1108897,"symbol":"ghe"},{"source":"D560-CLIENTS","line":61007},{"source":"D560-CLIENTS","line":66232}],
+      "parity":"not_established"
+    },
+    {
+      "id":"codex",
+      "reference_protocol":"openai-responses",
+      "reference_configuration":"Qb/$O/hhe: ~/.codex/config.toml com blocos delimitados e model_providers.gambiarra, wire_api=responses, requires_openai_auth=false e bearer literal. Gera gambiarra-models.json, declara contexto 128000, truncamento 10000 e esforço low para todos os modelos, além de instruções próprias de ferramentas.",
+      "reference_network":"p_e/n_e encaminham api.openai.com /v1/responses, /v1/chat/completions e /v1/models para gateway. Uso ChatGPT /backend-api/wham/usage é substituído por permitido/zero com plano local.",
+      "reference_launch":"Desktop/MSIX recebe proxy/CA e CDP 4197; o loop yG injeta logo/branding. Isso é separado do suporte de provider TOML da CLI.",
+      "cat_delta":"Provider Responses explícito, catálogo próprio e chave real do gateway; preservar reasoning, contexto e demais tabelas existentes. Não generalizar capacidade de modelos nem substituir autenticação da conta OpenAI. Não transportar CDP/branding/usage sintético.",
+      "evidence":[{"source":"R560-CLIENTS","character_begin":1110565,"symbol":"$O"},{"source":"R560-CLIENTS","character_begin":1111731,"symbol":"hhe"},{"source":"D560-CLIENTS","line":67649}],
+      "parity":"not_established"
+    },
+    {
+      "id":"cursor",
+      "reference_protocol":"openai-chat_plus_private_connect_protobuf_bridge",
+      "reference_configuration":"_he escreve APPDATA/Cursor/User/settings.json com cursor.openaiBaseUrl, overrideOpenAIBaseUrl, openaiApiKey, customModels e disableHttp2. A leitura desses nomes no JS distribuído não prova suporte atual oficial em todo Cursor.",
+      "reference_network":"r_e traduz AvailableModels/GetUsableModels, BidiAppend e RunSSE/StreamUnifiedChat para gateway; mantém filas por conversa e mensagens. Também fabrica membershipType=pro/subscriptionStatus=active e usage zero.",
+      "reference_launch":"NO encerra Cursor por nome; xhe inicia com proxy/CA/SPKI/CDP 4196; wG injeta seletor de esforço/modelo e troca textos/links de plano.",
+      "cat_delta":"Compatibilidade limitada e exportação manual documentada enquanto baseURL suportada não for demonstrada. Não implementar ponte privada que dependa de impersonar membership, CA ou modificar UI de terceiro.",
+      "evidence":[{"source":"R560-CLIENTS","character_begin":1113870,"symbol":"_he"},{"source":"R560-CLIENTS","character_begin":1239723,"symbol":"r_e","trace_id":"UNLIMITED-CURSOR-PROFILE","function_sha256":"6d99d3a19ec09046f1cb21a3e9c7c05805b2812bb9c8024460e14fa810fc523d"},{"source":"D560-CLIENTS","line":67709}],
+      "parity":"limited_manual_configuration_only"
+    },
+    {
+      "id":"antigravity",
+      "reference_protocol":"openai-chat_from_google_content_translation",
+      "reference_configuration":"bhe grava ~/.gemini/antigravity/gambiarra-unlimited.json com URLs Anthropic/OpenAI e catálogo. Não foi encontrado consumidor independente comprovando que esse arquivo sozinho configure a API oficial.",
+      "reference_network":"u_e intercepta googleapis :generateContent/:streamGenerateContent e converte mensagens/system/tools/effort para Chat Completions; converte resposta/thoughts/funções para o formato Google. loadCodeAssist/retrieveUserQuota recebem tier e quotas locais; countTokens é estimado pelo tamanho, não medido pelo tokenizer.",
+      "reference_launch":"xhe inicia com proxy/CA/SPKI/CDP 4195; SG injeta nG. nG substitui fetch GetUserStatus, teamsTier e quotaInfo inclusive de modelos anteriores; não é autorização do Google.",
+      "cat_delta":"Exportação manual genérica e compatibilidade limitada. Exibir protocolo, catálogo e chave local como configuração CatHorizon; não afirmar que o cliente lê arquivo próprio ou concede tier/quota Google.",
+      "evidence":[{"source":"R560-CLIENTS","character_begin":1114142,"symbol":"bhe"},{"source":"R560-CLIENTS","character_begin":1243187,"symbol":"u_e"},{"source":"D560-CLIENTS","line":63542},{"source":"D560-CLIENTS","line":67761}],
+      "parity":"limited_manual_configuration_only"
+    }
+  ],
+  "shared_state_routes_and_effects": {
+    "state":"xs.data/unlimited/state.json e backups por cliente; enabled/selectedModel/syncedModelsCount/enabledAt/launchedPids. Seleção inválida pode cair no primeiro modelo preferido por Wb; estado local não é quota remota.",
+    "routes":[
+      {"method":"GET","path":"/_larpcode/unlimited","source":"R560-CLIENTS","character_begin":1379312,"effect":"Ln pode iniciar gateway/proxy; syncAllActiveAgents reescreve configurações habilitadas; listAgentsWithQuotas lê fontes locais quando OFF e sintetiza quando ON. GET não é passivo."},
+      {"method":"POST","path":"/_larpcode/unlimited/toggle","source":"R560-CLIENTS","character_begin":1379688,"effect":"Habilita gateway, inicia proxy/CA, encerra clientes, aplica/restaura configurações e possivelmente relança. autoLaunch=false ainda não evita todos os outros efeitos."},
+      {"method":"POST","path":"/_larpcode/unlimited/model","source":"R560-CLIENTS","character_begin":1381223,"effect":"Seleciona modelo e reaplica configuração quando habilitado."},
+      {"method":"POST","path":"/_larpcode/unlimited/sync","source":"R560-CLIENTS","character_begin":1381700,"effect":"Ln e reescrita de todos os clientes ativos; não é download/dry-run."}
+    ],
+    "quota_readers":"UO retorna FO sintético imediatamente quando habilitado: 100%/infinito. OFF: Claude lê histórico local/metadata de plano; Codex lê auth.json/JWT sem verificação e JSONL rate_limits; Cursor lê SQLite/LevelDB/logs; Antigravity lê daemon local/CSRF e consulta GetUserStatus, depois caches. Evidência histórica/cache não certifica limite upstream atual.",
+    "hooks":"Não há hooks Claude/Codex UserPromptSubmit/PreToolUse no trecho do gerenciador lido. Hooks AutoJB/http.request e herança de modelo dos subagentes já existiam. Os hooks novos relevantes aqui são window.fetch/DOM/CDP e proxy HTTP, não ferramentas canônicas do CatHorizon.",
+    "restoration_risk":"mhe salva primeiro preimage; fhe restaura conteúdo inteiro e remove backup no finally, sem comparar edições feitas depois. Políticas/env/onboarding auxiliares não têm todos os preimages correspondentes. Portar literalmente arriscaria configurações pessoais.",
+    "process_risk":"NO usa taskkill por PID e por /IM para nomes globais e título de janela. Não exige propriedade do processo; não será portado.",
+    "ca_and_proxy":"gG gera/importa CA em Root máquina/usuário e remove certificados anteriores por rótulo. b_e faz CONNECT/TLS em hosts selecionados, encaminha demais destinos; proxy começa em 4198 e tenta 12 portas seguintes. CDP consulta 4197/4196/4195 a cada 3000 ms sem vínculo comprovado ao processo criado.",
+    "evidence":[{"source":"R560-CLIENTS","character_begin":1107466,"symbol":"UO"},{"source":"R560-CLIENTS","character_begin":1108075,"symbol":"fhe"},{"source":"R560-CLIENTS","character_begin":1117806,"symbol":"NO"},{"source":"D560-CLIENTS","line":64338},{"source":"D560-CLIENTS","line":67813},{"source":"D560-CLIENTS","line":67853}]
+  },
+  "integration_constraints": [
+    {"id":"AUTH","path":"source/packages/server/src/gambiarra-local-gateway.ts","line":843,"finding":"Gateway CatHorizon exige chave própria. Bearer literal da referência e fetch internos sem a chave retornariam 401. Reutilizar o token real do gateway somente para seu endpoint, sem expô-lo em status/planos públicos."},
+    {"id":"PORT","path":"source/packages/core/src/cathorizon-provider-proxy.ts","line":9,"finding":"4198 já pertence ao relay transparente CatHorizon. Não iniciar o proxy de interceptação da referência nem substituir seu lifecycle."},
+    {"id":"CATALOG","path":"source/packages/server/src/gambiarra-local-gateway.ts","line":539,"finding":"Catálogo próprio mantém exclusões Xingchi/FreeGG/AgentRouter, aliases 8787 e autorreferência. Não copiar listModels amplo da referência para contornar esse filtro."},
+    {"id":"QUOTA","path":"source/packages/core/src/cathorizon-infinite.ts","line":3,"finding":"Preservar exatamente nove IDs Infinite e filtro de custo existente. Cliente externo não transforma modelo privado em Infinite nem renova quotas remotas."},
+    {"id":"TOKEN_COUNT","path":"source/packages/server/src/gambiarra-local-gateway.ts","line":882,"finding":"O parser atual reconhece messages/responses/chat, não /messages/count_tokens. Limite de compatibilidade Claude deve permanecer explícito até um contrato proporcional específico."},
+    {"id":"CONSENT","finding":"Status e plano serão passivos; sync/restauração dependem de alvo canônico e plano aprovado. Não aceitar caminho, segredo, host ou porta arbitrários por HTTP. Mapper/acesso a cliente é opt-in; sem autostart, spawn, registry, CA ou modificação de contas."}
+  ],
+  "network_and_updates": {
+    "network_delta":"A comparação selada identifica WARP/Tor/SOCKS/autoRotate/renewAllowance em ambas as referências. A novidade confirmada no escopo são proxy/CA/egress dos clientes, sem evidência de que seja necessário substituir a rede nativa CatHorizon.",
+    "preserve_paths":["native/installer/src/windows/network.ps1","native/installer/src/windows/launch.ps1","native/desktop/src/network.rs","source/packages/util/src/larpcode-settings.ts","source/packages/util/src/larpcode-egress.ts","source/packages/util/src/larpcode-account-renewal.ts"],
+    "preserve_behavior":"WARP GUI/reuso, Tor/OFF e JSONC original somente leitura; cooldown/singleflight e teto automático de 30/h; resultados rotated/same_ip/unverified e recusa upstream continuam reais.",
+    "updater_reference":"Endpoint oficial Gambiarra, canonicalização, assinatura Ed25519, download permitido, tamanho e anti-downgrade já constam do fluxo antigo. Traces UPDATER-SIGNATURE/UPDATER-DOWNGRADE atuais confirmam checagens; não são evidência de update remoto executado.",
+    "updater_anchors":[{"source":"R560-UPDATER","character_begin":84665,"symbol":"Nr","sha256":"804336aa55b360070c55036fdc7bb275bcac31c119454cae48a3533add8d900d"},{"source":"R560-UPDATER","character_begin":85536,"symbol":"Ir","sha256":"908664684b3cb8fa4ee43f8e13f3d4d1d11c11c0f4036873e85c15b4281e3b6d"}],
+    "cathorizon_action":"Manter updater GitHub/Drakksz CatHorizon e validação Rust de hash/tamanho/PE64; manter os guards origin/journal/recibos do publicador. Não substituir por endpoint/chave/lease da referência.",
+    "launcher_delta":"distribution-delta.md descreve mudança de caminho absoluto de outra máquina no .cmd; não é launcher portátil novo a ser adotado. Host nativo completo continua desconhecido."
+  },
+  "implementation_targets_authorized_after_analysis": [
+    {"path":"source/packages/core/src/cathorizon-client-integrations.ts","purpose":"Quatro IDs, capacidades honestas, configurações canônicas, dry-plan, exportação, aplicação e restauração com backup e detecção de divergência; import sem I/O."},
+    {"path":"source/packages/server/src/handlers/cathorizon-client-integrations.ts","purpose":"Layer autenticado e com origem validada para status/plan/export/sync; nenhuma escrita com caminho HTTP arbitrário. Integração em routes.ts pertence ao main."},
+    {"path":"source/packages/core/test/cathorizon-client-integrations.test.ts","purpose":"Fixtures temporárias: preservação/backup/restauração, planos concorrentes/desatualizados, JSONC/TOML, destinos inválidos, segredos e limites de clientes."},
+    {"path":"source/packages/server/test/cathorizon-client-integrations.test.ts","purpose":"Web handler em memória: autenticação/origem/consentimento, modelos do catálogo, rejeição de caminhos/segredos extras e nenhuma execução de cliente."}
+  ],
+  "tests_needed": [
+    "Status/plan não escrevem nem leem perfis antes de opt-in; importar módulo não resolve perfil nem inicia proxy/processo.",
+    "Claude e Codex usam endpoint e token próprios do gateway; preview/status não ecoam token ou conteúdo pessoal.",
+    "Merge preserva configurações desconhecidas, reasoning/effort, contas, JSONC e TOML; backup registra bytes exatos; restore recusa mudanças concorrentes.",
+    "Nenhum HTTP permite caminho/root/secret arbitrário; links/junctions/traversal e colisões são recusados em diretórios conhecidos sob HOME.",
+    "Cursor/Antigravity permanecem limitados/exportação manual; nenhuma quota/membership remota inventada, CA, registry, CDP ou taskkill.",
+    "Sync exige plano explícito e fingerprint atual; sem modelo novo silencioso, escopo Infinite ampliado ou catálogo privado.",
+    "Regressões existentes WARP/Tor/gateway/transportes continuam a cargo da integração serial do main; prova 0.6.0 não aprova artefato 0.7.0."
+  ],
+  "limits": [
+    "Observação estática rastreável, não execução dos quatro clientes, rede, autenticação ou quota remota.",
+    "Derivados estruturais podem renomear bindings e não têm equivalência de runtime demonstrada. Âncoras de JS original e hashes foram mantidos separadamente.",
+    "Nenhum original, evidência selada, binário, configuração pessoal, VS environment, conta, perfil, GUI, CA ou registro foi alterado.",
+    "Nenhum Cargo, build, instalação, publicação, cleanup, modelo, attach ou subdelegação. Mudanças de versão/procedência e integração do router pertencem ao main."
+  ],
+  "runtimeParityVerified": false,
+  "implementation_validation": {
+    "recorded_at_utc": "2026-12-11T21:57:07.856432+00:00",
+    "status": "p2_corrected_isolated_source_tests_and_targeted_types_passed",
+    "prior_validation_recorded_at_utc": "2026-12-11T21:39:31.500472+00:00",
+    "current_check_ids": ["client_integrations_p2_core_and_http_final", "client_integrations_p2_targeted_types_final"],
+    "prior_checks_are_historical_not_additive": true,
+    "contract": "analysis/release-0.7.0-client-integrations.md",
+    "exports": {
+      "core_factory": "createClientIntegrations(dependencies)",
+      "server_layer": "CatHorizonClientIntegrationsLayer",
+      "server_test_factory": "makeClientIntegrationsLayer(manager)"
+    },
+    "implemented_behavior": [
+      "Quatro IDs com capabilities honestas. Status sem segredo, caminho local ou corpo de configuração; consulta somente estado próprio, gateway e catálogo permitido. Inspeção dos metadados de cliente exige alvo e consentimento explícitos.",
+      "Prefixos /_cathorizon/client-integrations e /_larpcode/unlimited compartilham handlers. GET é passivo; /plan, /toggle, /model e /restore geram plano. /sync exige client, planId, planHash e confirm=true. Modelo inicial é explícito, sem seleção automática do primeiro item.",
+      "Plano permanece em memória por dez minutos, com hash e preimages; sync confere prazo novamente após catálogo assíncrono. Reinício exige revisar novo plano. Concorrência local serializa o estado e recusa planos desatualizados.",
+      "Claude Code: merge JSONC nos campos de endpoint/modelo/chave do gateway, preservando comentários, hooks, esforço e campos desconhecidos. Codex: provider Responses e perfil adicional cathorizon, usado manualmente com codex --profile cathorizon; perfil padrão e reasoning anteriores preservados.",
+      "Backups privados guardam bytes anteriores e fingerprint. Restauração recupera os bytes exatos ou remove somente o arquivo que a integração criou, mantendo sua pasta. Edição posterior ou backup alterado bloqueia a operação; backup não é apagado ao restaurar.",
+      "Cada configure/restore persiste um journal com a preimage imediata, operação, hash posterior e vínculo ao backup original; o estado referencia seu ID/SHA-256 antes de trocar o alvo. A recuperação explícita após reinício aceita somente os bytes anterior/posterior daquela transação pendente, com journal e backup íntegros. A -> B retém A sem substituir o backup original O. O vínculo pendente só é retirado depois da troca do alvo; journals antigos não autorizam restauração de uma terceira versão editada. Falha no alvo tenta repor o estado anterior e preserva backup/journal; falha na finalização mantém transação detectável, sem anunciar conclusão. São interrupções lógicas, não teste de queda de energia do Windows.",
+      "Cursor/Antigravity: canSync=false, exportação manual genérica, sem afirmar que o cliente reconhece o documento. Nenhum perfil desses clientes é lido ou alterado por exportação. Export inclui placeholder por padrão e chave real apenas quando includeCredential=true na ação confirmada.",
+      "HTTP exige autenticação configurada, origem local e mesma origem; MaxBodySize limita a leitura a 8192 bytes antes da concatenação final, inclusive em chunks sem Content-Length. Excesso mantém rejeição HTTP 400, campos extras não são aceitos e recusas não ecoam parâmetros. Caminhos, HOME, baseURL e chaves não são parâmetros de escrita HTTP.",
+      "Nenhum processo, navegador, autostart, CA, política de registro, resposta de quota/membership ou token de conta foi portado. Rede nativa, launcher, settings, gateway, versões, locks e publicador não foram editados por aux3."
+    ],
+    "checks": [
+      {
+        "id": "client_integrations_core_and_http_final",
+        "runtime": "Bun 1.4.4 (38afee6c8)",
+        "cwd": "source/packages/core",
+        "command": "<BUN_1_4_4> test ./test/cathorizon-client-integrations.test.ts ../server/test/cathorizon-client-integrations.test.ts",
+        "environment": "XDG_CONFIG_HOME, XDG_DATA_HOME, XDG_STATE_HOME, XDG_CACHE_HOME e OPENCODE_CONFIG_DIR sob <TEMP>/opencode/cathorizon-070-client-final-c8b07ea86a0e4984a4346dae2bb8138e; OPENCODE_DB=:memory:; cada manager recebe HOME próprio de fixture.",
+        "passed": 33,
+        "failed": 0,
+        "expect_calls": 201,
+        "core_test_methods": 23,
+        "http_test_methods": 10,
+        "elapsed_seconds_reported": 1.87,
+        "exit_code": 0,
+        "evidence": "<TEMP>/opencode/cathorizon-070-client-final-c8b07ea86a0e4984a4346dae2bb8138e/tests.log",
+        "evidence_sha256": "a7ac8d6e31b22367771b0451feddfe8d13136e3b74f211b4d3be16e7da080829",
+        "network_or_listener_started": false,
+        "client_processes_started": 0,
+        "model_called": false,
+        "real_profile_used": false
+      },
+      {
+        "id": "changed_files_targeted_types",
+        "compiler": "TypeScript 6.0.3",
+        "method": "createProgram com os quatro arquivos TS novos, strict/noUnusedLocals/noEmit, module Preserve e moduleResolution Bundler. getPreEmitDiagnostics retorna zero diagnósticos, inclusive no grafo carregado desta consulta.",
+        "files": 4,
+        "changed_file_errors": 0,
+        "other_diagnostics": 0,
+        "exit_code": 0,
+        "no_emit": true,
+        "global_project_typecheck": false,
+        "evidence": "Registro de ferramenta shell sh_2670ab8d0002WsEHY3IE1lwjKo",
+        "evidence_sha256": "354208c3639dff15414f730810b51b23a062e390e9b29f8d8ba91e55770485c6"
+      },
+      {
+        "id": "client_integrations_p2_core_and_http_final",
+        "responsible": "aux5",
+        "recorded_at_utc": "2026-12-11T21:56:41.758766+00:00",
+        "runtime": "Bun 1.4.4 (38afee6c8)",
+        "cwd": "source/packages/core",
+        "command": "<BUN_1_4_4> test --no-env-file --no-install --timeout=15000 --preload <PROJECT>/tools/test_current_integration.preload.ts ./test/cathorizon-client-integrations.test.ts ../server/test/cathorizon-client-integrations.test.ts",
+        "environment": "Allowlist de tools/test_current_integration.environment, com HOME/USERPROFILE/APPDATA/LOCALAPPDATA/XDG/config/temporários sob <TEMP>/opencode/cathorizon-070-client-p2-final-4k6fb39k e OPENCODE_DB=:memory:. Cada manager usa ainda HOME explícito de fixture; nenhum perfil real é consultado.",
+        "passed": 43,
+        "failed": 0,
+        "expect_calls": 260,
+        "core_test_methods": 31,
+        "http_test_methods": 12,
+        "base_test_cases_included": 33,
+        "new_regression_test_cases": 10,
+        "counts_summed_with_prior_runs": false,
+        "elapsed_seconds_reported": 20.7,
+        "exit_code": 0,
+        "evidence": "<TEMP>/opencode/cathorizon-070-client-p2-final-4k6fb39k/tests.log",
+        "evidence_sha256": "c1a0057585a33302f8f3ae259b920b99981017705cdd9ec6a22e27164bfd34e0",
+        "guard_evidence": "<TEMP>/opencode/cathorizon-070-client-p2-final-4k6fb39k/guard.json",
+        "guard_sha256": "c5aaaaeeb4ff33d07740acd9b3b136315ccaa2b3745a67be0ff7b701f5cb59a8",
+        "installed_guards": 51,
+        "blocked_operations": [],
+        "source_imports_audited_by_preload": 0,
+        "guard_limit": "Interceptações JavaScript, não sandbox do sistema operacional; Bun.fetch/Bun.dns não instrumentados. Zero imports capturados não significa auditoria independente dos módulos carregados.",
+        "network_or_listener_started": false,
+        "client_processes_started": 0,
+        "model_called": false,
+        "real_profile_used": false
+      },
+      {
+        "id": "client_integrations_p2_targeted_types_final",
+        "responsible": "aux5",
+        "recorded_at_utc": "2026-12-11T21:57:07.856432+00:00",
+        "compiler": "TypeScript 6.0.3",
+        "method": "createProgram dos quatro arquivos TS cedidos com strict/noUnusedLocals/noEmit, module Preserve/moduleResolution Bundler, lib ESNext/DOM/DOM.Iterable, skipLibCheck e sem composite/incremental. getPreEmitDiagnostics retornou zero diagnósticos no grafo carregado da consulta.",
+        "cwd": "source/packages/core",
+        "command": "node < <TEMP>/opencode/cathorizon-070-client-p2-types-_6r4po7g/typecheck.js",
+        "environment": "Allowlist e diretórios descartáveis próprios via tools/test_current_integration.environment; somente leitura de fontes e dependências, sem emitir arquivos ou alterar configuração persistente.",
+        "files": 4,
+        "loaded_graph_files": 2992,
+        "changed_file_errors": 0,
+        "other_diagnostics": 0,
+        "exit_code": 0,
+        "no_emit": true,
+        "global_project_typecheck": false,
+        "elapsed_seconds_reported": 46.88,
+        "evidence": "<TEMP>/opencode/cathorizon-070-client-p2-types-_6r4po7g/types.log",
+        "evidence_sha256": "7b4fb03d92835c5a244817c9b9e65c5894f4c36bf7f16e0e9ca5c85be74faf53",
+        "script_sha256": "30c5acd9664b31bb10c1c867a5c3c3a83330f09afc211427ce9f9f33eccbe357"
+      }
+    ],
+    "coverage": [
+      "Import/factory sem I/O; GET não abre configurações de cliente nem retorna token/caminho/corpo privado; metadata inspection explícita.",
+      "Claude JSONC com comentários e hooks; Codex TOML aditivo; modelo atualizado sem duplicar bloco e restauração byte a byte.",
+      "Arquivo originalmente ausente, backup grande válido, JSONC/TOML inválido, chaves JSON duplicadas, encoding inválido, perfil Codex em conflito, junction e hardlink.",
+      "Consentimento, ID e hash de plano, expiração inclusive durante leitura assíncrona, replay, concorrência, arquivo editado, gateway desabilitado/chave rotacionada e modelo excluído/removido.",
+      "Exportação redigida versus chave deliberada, clientes manuais, estado e backup adulterados, falha de escrita e recuperação lógica de interrupção.",
+      "Autenticação/origem, tipo/tamanho do corpo, campos extras, aliases coerentes e payloads de sync/restore/export alinhados à UI. Handlers HTTP em memória, sem ouvir portas.",
+      "A -> B interrompido antes do alvo em Claude/Codex com reinício do manager, restauração de O e backup original intacto; interrupção após o alvo, nova reconfiguração depois do reinício e restauração interrompida antes/depois da remoção do arquivo originalmente ausente.",
+      "Journal ausente/adulterado, backup original adulterado e terceira versão editada recusados; journal revalidado entre plano e sync; preimages de transações concluídas não autorizam sobrescrever uma versão antiga reintroduzida pelo usuário.",
+      "Stream HTTP sem Content-Length interrompido ao exceder 8192 bytes, com cancelamento antes do terceiro chunk; JSON válido de exatamente 8192 bytes continua aceito como plano passivo."
+    ],
+    "earlier_attempts_preserved": [
+      "Primeira suíte core: 21/21 PASS, 111 expect; a suíte final acrescentou dois casos de prazo assíncrono/backup grande. Não somar reexecuções.",
+      "Primeira suíte HTTP: 6 PASS e 4 FAIL, 60 expect. Effect.tryPromise encapsulava recusas de domínio e retornava 400 genérico. Handler passou a preservar o erro tipado com catch explícito; rodada corrigida 10/10 PASS, 86 expect.",
+      "Primeira checagem de tipos: TS2345 em router.add com caminho string concatenado. Template literal de rotas corrigiu o tipo PathInput. A checagem final retornou zero erros.",
+      "Rodada P2 inicial de aux5: 40 PASS/2 FAIL, 249 expect, exit 1, 15.86 s. As duas fixtures de interrupção interceptavam rename mas não unlink: rollback de estado inicialmente ausente concluía, e restore de arquivo criado não era interrompido. Fixture passou a interceptar ambos; a rodada final inclui também retry de reconfiguração após reinício. A falha anterior permanece identificada, sem soma ou reclassificação como PASS. Log <TEMP>/opencode/cathorizon-070-client-p2-qiewl8pz/tests.log, SHA-256 d8504d4e957d3aa9dbbb5ea55ee80790d79ea155dd50d841c6bbe03ea20d4a41."
+    ],
+    "files": [
+      {"path":"source/packages/core/src/cathorizon-client-integrations.ts","role":"production","bytes":29817,"sha256":"cc253a6cd7c7cc019a4b96c1be8cf833259fa746f27c400383bf79ed0a2893fa"},
+      {"path":"source/packages/server/src/handlers/cathorizon-client-integrations.ts","role":"production","bytes":8353,"sha256":"7a625e0d047d897605f9407bef0a25907a72c76760e4d589e91bcdb848cc4cb1"},
+      {"path":"source/packages/core/test/cathorizon-client-integrations.test.ts","role":"test","bytes":25035,"sha256":"508214030e53d06980a134be875ad728ff0c57137b0a9c703e2182a1ee12a4b1"},
+      {"path":"source/packages/server/test/cathorizon-client-integrations.test.ts","role":"test","bytes":12378,"sha256":"de4aa209502b012d0f83758a33292f0551277839040cb677626ac67139544a7b"},
+      {"path":"analysis/release-0.7.0-client-integrations.md","role":"api_contract","bytes":7342,"sha256":"db9c5d4fe73bf79e3ba04cca7ad87df52919f6cf1393bccd6069a80124278625"}
+    ],
+    "integration_read_only_confirmation": {
+      "main_router": "source/packages/server/src/routes.ts já importa/registra CatHorizonClientIntegrationsLayer; não editado por aux3.",
+      "aux2_ui": "createClientIntegrationsPanel no novo asset usa /plan e /sync/export com clientId, planId, planHash, confirm e includeCredential, conforme o contrato lido. Não editado nem renderizado por aux3.",
+      "main_and_aux2_message": "01a2670b-70f5-7cc0-85a2-61f128d906c5",
+      "source_freeze": true,
+      "no_more_source_edits_planned": true
+    },
+    "limits": [
+      "43 testes/260 expect e tipos são provas de fonte com arquivos privados de fixture e HTTP em memória; a rodada 33/201 é histórica e não somada. Não validam as quatro aplicações reais, sua versão instalada, inferência, catálogo remoto ou quota.",
+      "Não foi consultada configuração real de cliente, gateway ou conta. Nenhum original ou binário de recovery foi executado/reutilizado; referência selada preservada.",
+      "Status configurado deriva do registro próprio; plano/sync conferem o arquivo externo. Erros de validação permanecem detectáveis. Não há promessa de compatibilidade do Desktop nem implementação de count_tokens nesta mudança.",
+      "Troca de arquivos usa journal fsync, preimages, fingerprints e publicação por rename/unlink; não constitui transação distribuída entre processos adversários ou teste de queda de energia. Fixtures cobrem interrupções lógicas, reinício do manager e alterações externas entre plano e sync, sem provar toda corrida de filesystem.",
+      "O token real do gateway fica nos arquivos privados selecionados por sync; exportação pode incluí-lo somente por ação confirmada. As contas remotas e sua autenticação não são substituídas.",
+      "UI executada, screenshots, build, instalação, gateway compilado e publicação 0.7.0 pertencem aos gates finais do main; nenhuma prova 0.6.0 foi atribuída ao artefato novo."
+    ]
+  },
+  "p2_correction_followup": {
+    "responsible": "aux5",
+    "session": "ses_da30ff5acffezKuEZdxYklT5Z0",
+    "status": "both_accepted_p2_closed_in_source_with_isolated_regressions",
+    "ownership": "Main transferiu exclusivamente os quatro arquivos TS, este relatório e o contrato client-integrations.md para aux5; aux3 mantém sync070/test070. Nenhum subagente criado.",
+    "public_api_changed": false,
+    "original_review_report_sha256": "977e0f7f6e1352fb848011f578f6fcaaae9fc96fb7cf723a6e78db707dec3cd5",
+    "pre_fix_freeze_files": [
+      {"path":"source/packages/core/src/cathorizon-client-integrations.ts","bytes":25963,"sha256":"eba5ec4a5b9ee0da50782fbf07dd6058ea78e9e0662227d447f62226bf1c3ad4"},
+      {"path":"source/packages/server/src/handlers/cathorizon-client-integrations.ts","bytes":8245,"sha256":"52941907ec5eb7f8ef12cfc5ba2b43c0d7268392e6e47f875b5a85038fe9ef9d"},
+      {"path":"source/packages/core/test/cathorizon-client-integrations.test.ts","bytes":16808,"sha256":"1b11cecc5037f129474fdb0fe694d55e064b973cdfabc08dfe848e65806dfcbc"},
+      {"path":"source/packages/server/test/cathorizon-client-integrations.test.ts","bytes":10237,"sha256":"d983bdcf70d08edc5f939cefd8d1151ee211fc36ed8c7553e80070a4ba603b5e"},
+      {"path":"analysis/release-0.7.0-client-integrations.md","bytes":5311,"sha256":"8d3bf7703c28942733dca76e2fd46b4c860c5f72d04c5fe54a9f0d755e4fd0e3"}
+    ],
+    "findings": [
+      {
+        "id": "CLIENT-P2-RECONFIGURATION-RECOVERY",
+        "previous_location": "source/packages/core/src/cathorizon-client-integrations.ts:371",
+        "trigger": "Após aplicar A sobre O, a reconfiguração B persiste afterHash=B e é interrompida antes da troca do alvo. O arquivo ainda contém A, e o backup contém O; o guard anterior recusava A e bloqueava qualquer novo plano.",
+        "fix": "Journal próprio por configure/restore com preimage imediata, hash posterior, operação e vínculo ao backup O. Estado aponta ao journal antes de tocar o alvo; recuperação valida Schema/hashes/limites, permite somente as duas versões daquela transação ainda pendente e preserva O. Finalizar remove a autorização pendente do estado, conservando os journals como evidência privada.",
+        "regressions": "Claude/Codex A -> B antes do alvo, Codex depois do alvo, retry após reinício, restore antes/depois da remoção, recusa de terceira versão/journal ausente ou adulterado/backup adulterado, revalidação no sync e recusa de preimages históricas após commit concluído.",
+        "source_closed": true
+      },
+      {
+        "id": "CLIENT-P2-HTTP-UNBOUNDED-BODY",
+        "previous_location": "source/packages/server/src/handlers/cathorizon-client-integrations.ts:71",
+        "trigger": "Sem Content-Length, request.text acumulava o corpo inteiro antes de comparar seu tamanho com 8192; o limite Effect padrão é indefinido.",
+        "fix": "request.text recebe HttpServerRequest.MaxBodySize=ByteSize.bytes(8192), que limita a leitura antes da concatenação, preservando HTTP 400 e o payload público existente.",
+        "regressions": "Stream sem Content-Length com chunks de 8192+1 bytes é cancelado antes de um terceiro chunk; JSON válido de exatamente 8192 bytes é aceito como plano sem escrever configuração.",
+        "source_closed": true
+      }
+    ],
+    "preserved_docs_confirmation": {
+      "checked_at_utc": "2026-12-11T21:58:10.103966+00:00",
+      "freeze": "analysis/release-0.7.0-docs.json",
+      "sha256": "6390a2388f54bda9aad672e6ffd50fc0e0fb26c0ba7f49633abc7f4d8d6e886f",
+      "subjects_checked": 10,
+      "mismatches": [],
+      "docs_root_site_reference_plan_or_prior_reports_edited": false
+    },
+    "boundaries": {
+      "real_client_home_or_configuration_read": false,
+      "product_model_client_browser_network_or_listener_started": false,
+      "build_installation_or_github": false,
+      "versions_locks_tools_provenance_or_reference_written": false,
+      "public_plan_sync_export_contract_preserved": true,
+      "source_freeze": true,
+      "compiled_engine_validated": false
+    }
+  }
+}

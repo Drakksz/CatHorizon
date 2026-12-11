@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "status": "passed_scoped_stable_release_acceptance",
+  "success": true,
+  "recorded_at_utc": "2026-12-11T23:22:06.016436+00:00",
+  "checks": [
+    {
+      "name": "exact_release_manifest",
+      "passed": true
+    },
+    {
+      "name": "exact_installed_package_version_payload_and_setup",
+      "passed": true
+    },
+    {
+      "name": "current_artifact_CatHorizon-Setup.exe",
+      "passed": true
+    },
+    {
+      "name": "current_artifact_CatHorizon-Payload.zip",
+      "passed": true
+    },
+    {
+      "name": "new_engine_build",
+      "passed": true
+    },
+    {
+      "name": "compiled-product-final",
+      "passed": true
+    },
+    {
+      "name": "compiled-product-final_exact_identity",
+      "passed": true
+    },
+    {
+      "name": "compiled-sessions",
+      "passed": true
+    },
+    {
+      "name": "compiled-sessions_exact_identity",
+      "passed": true
+    },
+    {
+      "name": "setup-ui",
+      "passed": true
+    },
+    {
+      "name": "setup_bound_to_installed_bytes",
+      "passed": true
+    },
+    {
+      "name": "installed-ui-accepted",
+      "passed": true
+    },
+    {
+      "name": "installed_ui_profile_and_root_preserved",
+      "passed": true
+    },
+    {
+      "name": "installed-ui-accepted_exact_identity",
+      "passed": true
+    },
+    {
+      "name": "gateway_56_and_54",
+      "passed": true
+    },
+    {
+      "name": "install_reinstall_profile_preservation",
+      "passed": true
+    },
+    {
+      "name": "configured_xingchi_response",
+      "passed": true
+    },
+    {
+      "name": "inference_exact_identity_and_preservation",
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "analysis/release-0.7.0-engine-build.json",
+      "sha256": "981900cb00cd504985f691faa59b6c7ee06e74ee41c244a58ba357a155584013",
+      "bytes": 2913
+    },
+    {
+      "path": "analysis/release-0.7.0-compiled-product-final.json",
+      "sha256": "e4b19eff826893cf5f19ada515800a426c0717790b05002d86826300c154ea3e",
+      "bytes": 30520
+    },
+    {
+      "path": "analysis/release-0.7.0-compiled-sessions.json",
+      "sha256": "f9c5727c05d053835a6880f7eebadbd038f5ee223bde8b6960995c026dfae100",
+      "bytes": 21959
+    },
+    {
+      "path": "analysis/release-0.7.0-setup-ui.json",
+      "sha256": "be98c0b4535a553f6d2fd02b5442c6e533c4b6cf9e0c727decabb9a4335c7f25",
+      "bytes": 10706
+    },
+    {
+      "path": "analysis/release-0.7.0-installed-ui-accepted.json",
+      "sha256": "84e8690c1431a9d1ef4845e147e63f05b8b7ff26bff8505cbb31fd601c21022c",
+      "bytes": 36786
+    },
+    {
+      "path": "analysis/release-0.7.0-compiled-gateway.json",
+      "sha256": "0523f27c5b540ad2c769011faa522ef62ded0ff546cc5ea4c2518aca05fac28e",
+      "bytes": 19949
+    },
+    {
+      "path": "analysis/release-0.7.0-installation.json",
+      "sha256": "935a9f0c8947fa92181fbaed0c71b030eb1e57da6600f339446cdcf672a2cedd",
+      "bytes": 3985
+    },
+    {
+      "path": "analysis/release-0.7.0-configured-inference.json",
+      "sha256": "248dfe6bac4c5e44f01d060bf94ee5e9521ac56f73200c979f926f93101e62a8",
+      "bytes": 6550
+    }
+  ],
+  "engine": {
+    "sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+    "bytes": 309900800
+  },
+  "compiled_inputs_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+  "source_inputs": 1828,
+  "web_inputs": 2979,
+  "publication": "Separate remote release receipt required; this decision does not declare an upload.",
+  "limits": [
+    "Local protocol/browser fixtures and one configured Xingchi response have their own scopes.",
+    "No real Web Models account/login, remote quota refresh, Cursor/Antigravity client consumption or universal parity is established.",
+    "Two legacy transport test failures reproduced in the 0.6.0 source and the 17/19 original-file check remain recorded.",
+    "No new antivirus or Whisper transcription proof is claimed. Private installed screenshots remain local."
+  ]
+}

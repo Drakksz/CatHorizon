@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "success": true,
+  "status": "engine_compiled_not_runtime_acceptance",
+  "started_at_utc": "2026-12-11T22:39:04.456589+00:00",
+  "command": "powershell -NoProfile -File tools/build_source.ps1 -Target Cli -Version 0.7.0",
+  "source_seal_revision": "070-stable-candidate-1",
+  "product_started_by_build": false,
+  "personal_profile_used": false,
+  "exit_code": 0,
+  "cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true,
+    "scope": "private Job assigned before engine creation",
+    "forced_owned_job": true
+  },
+  "build": {
+    "source": "ArthurSimin/GambiarraInfinite",
+    "baseCommit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+    "provenance": "Public MIT base plus recovered V5 source integration; see sourceProvenance for per-file origins.",
+    "reconstruction": "V5 stored-source differences with verified reconstructed web assets; not the original binary.",
+    "buildRevision": "20261211-193904-153b53",
+    "variant": "V5",
+    "sourceProvenance": "${PROJECT_ROOT}\\source\\packages\\v5-recovery\\provenance.json",
+    "webProvenance": "${PROJECT_ROOT}\\source\\packages\\v5-web\\provenance.json",
+    "target": "Cli",
+    "version": "0.7.0",
+    "bun": "1.4.4",
+    "started": "2026-12-11T19:39:04.9757447-03:00",
+    "finished": "2026-12-11T19:40:29.8536998-03:00",
+    "success": true,
+    "exitCode": 0,
+    "failure": null,
+    "log": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261211-193904-153b53\\build.log",
+    "webOutput": "${PROJECT_ROOT}\\source\\packages\\v5-web\\assets",
+    "desktopOutput": null,
+    "artifacts": [
+      {
+        "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261211-193904-153b53\\cli\\cli-windows-x64\\bin\\cathorizon.exe",
+        "sha256": "C37C655F33F010B69E11DA232FFA6DB396AA4011CCB26C7F3D84DD2D3ED65537",
+        "bytes": 309900800
+      },
+      {
+        "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261211-193904-153b53\\cli\\cli-windows-x64\\bin\\opencode.exe",
+        "sha256": "C37C655F33F010B69E11DA232FFA6DB396AA4011CCB26C7F3D84DD2D3ED65537",
+        "bytes": 309900800
+      }
+    ],
+    "testsRun": false,
+    "productStarted": false,
+    "dependenciesInstalled": false
+  },
+  "finished_at_utc": "2026-12-11T22:40:29.897871+00:00",
+  "log_sha256": "de267b280f23046cf3005d0f8ea150c8ea0f18c0011e9d7ce05740a8671fddc3",
+  "limits": [
+    "Compilation alone does not prove runtime, installation, inference or publication.",
+    "A private Windows Job owns the build tree, including Bun; timeout remains a failed build."
+  ]
+}

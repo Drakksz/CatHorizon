@@ -1,0 +1,908 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "status": "passed_local_session_runtime",
+  "private": true,
+  "recorded_at_utc": "2026-12-11T22:42:48.523186+00:00",
+  "checks": [
+    {
+      "check": "authenticated_owned_engine_version",
+      "passed": true,
+      "evidence": {
+        "pid": 33568,
+        "job_verified": true
+      }
+    },
+    {
+      "check": "public_model_catalog_provider_id",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "check": "first_turn_inline_counter_matches_real_get",
+      "passed": true,
+      "evidence": {
+        "total": 1910
+      }
+    },
+    {
+      "check": "panel_session_total_input_output_reasoning_cache",
+      "passed": true,
+      "evidence": {
+        "observed": [
+          1910,
+          1200,
+          350,
+          80,
+          240,
+          40
+        ],
+        "expected": [
+          1910,
+          1200,
+          350,
+          80,
+          240,
+          40
+        ]
+      }
+    },
+    {
+      "check": "panel_cost_matches_recorded_session",
+      "passed": true,
+      "evidence": {
+        "displayed": 0.0021,
+        "session_cost": 0.00214
+      }
+    },
+    {
+      "check": "panel_refresh_keeps_button_focus",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "check": "second_turn_accumulates_without_modal_or_manual_refresh",
+      "passed": true,
+      "evidence": {
+        "before": 1910,
+        "after": 4930,
+        "modal_opened": false
+      }
+    },
+    {
+      "check": "panel_session_total_input_output_reasoning_cache",
+      "passed": true,
+      "evidence": {
+        "observed": [
+          4930,
+          3200,
+          900,
+          170,
+          550,
+          110
+        ],
+        "expected": [
+          4930,
+          3200,
+          900,
+          170,
+          550,
+          110
+        ]
+      }
+    },
+    {
+      "check": "panel_cost_matches_recorded_session",
+      "passed": true,
+      "evidence": {
+        "displayed": 0.0055,
+        "session_cost": 0.0055325
+      }
+    },
+    {
+      "check": "panel_refresh_keeps_button_focus",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "check": "canonical_two_session_switch_keeps_distinct_totals",
+      "passed": true,
+      "evidence": {
+        "session_a_total": 4930,
+        "session_b_total": 20
+      }
+    },
+    {
+      "check": "profile_analytics_total_today_and_model_after_normal_cache",
+      "passed": true,
+      "evidence": {
+        "total": 4950,
+        "todayTokens": 4950,
+        "observed_delay_seconds": 2.017,
+        "force_requested": false
+      }
+    },
+    {
+      "check": "reopened_usage_shows_real_profile_analytics",
+      "passed": true,
+      "evidence": {
+        "api_total": 4950,
+        "displayed_total_and_today": "5 mil",
+        "model": "verifier/usage-fixture"
+      }
+    },
+    {
+      "check": "exactly_three_local_fixture_calls",
+      "passed": true,
+      "evidence": {
+        "calls": [
+          "USAGE_FIXTURE_FIRST_050",
+          "USAGE_FIXTURE_SECOND_050",
+          "USAGE_FIXTURE_OTHER_050"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "check": "zero_browser_errors_or_external_requests",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "session-first-inline.png",
+      "sha256": "9b5f5aee8ba98e26d2a80359148af19eef94323da3b8e37683d106cb60dc2c98",
+      "bytes": 103369
+    },
+    {
+      "name": "session-first-panel.png",
+      "sha256": "27a475f3c4c42175eb7c853cae9c7597c89a27737a27c5502745acf6bfa31aa1",
+      "bytes": 125024
+    },
+    {
+      "name": "session-second-inline.png",
+      "sha256": "28e7bf86a6ab98315ae0b8731753536d986996a8a9a29b6c73ddeb114f941843",
+      "bytes": 105006
+    },
+    {
+      "name": "session-second-panel.png",
+      "sha256": "fd22c1c47ef131e132c7df408090a1c6d8779f4b16580c316b23064918415732",
+      "bytes": 126512
+    },
+    {
+      "name": "canonical-session-return.png",
+      "sha256": "403ce99dddeec498d8784348e554e4df599fcb285bfe224aa9967cefbe139789",
+      "bytes": 114482
+    },
+    {
+      "name": "profile-analytics-real-4950.png",
+      "sha256": "e05af10abe2986b5c7b277da4920db9f018d61e880e94fe552ab55a311ad3b90",
+      "bytes": 135701
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "console_error_details": [],
+  "http_error_responses": [],
+  "external_requests": [],
+  "unexpected_ui_mutations": [],
+  "local_warmup_requests": [
+    {
+      "method": "POST",
+      "path": "/_larpcode/stt/warmup",
+      "operation": "local_whisper_warmup",
+      "audio_submitted": false,
+      "transcription_validated": false
+    },
+    {
+      "method": "POST",
+      "path": "/_larpcode/stt/warmup",
+      "operation": "local_whisper_warmup",
+      "audio_submitted": false,
+      "transcription_validated": false
+    },
+    {
+      "method": "POST",
+      "path": "/_larpcode/stt/warmup",
+      "operation": "local_whisper_warmup",
+      "audio_submitted": false,
+      "transcription_validated": false
+    }
+  ],
+  "disposable_preference_sync_requests": 1,
+  "fixture_model_called": true,
+  "remote_model_called": false,
+  "personal_profile_used": false,
+  "isolated_profile": true,
+  "network_rotation_requested": false,
+  "identity": {
+    "engine_sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+    "compiled_inputs_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09"
+  },
+  "limits": [
+    "Local SSE fixtures, not upstream inference; exactly three explicit fixture turns.",
+    "JavaScript browser routing is not a backend network sandbox.",
+    "Local Whisper warmup remains permitted; no audio or transcription check.",
+    "Appearance sync writes only in this disposable profile; installed QA enforces byte preservation."
+  ],
+  "stage": "disposable_browser_and_session_assertions",
+  "verified_assets": {
+    "_assets/cathorizon-access.css": {
+      "sha256": "3daf3c39bdfa5825e3b219c2acbfe47ba4376060fe7bef456a13e719c81defdc",
+      "bytes": 1652
+    },
+    "_assets/cathorizon-access.js": {
+      "sha256": "ec60efa2d8a4b793d638f8a117e35ce5041f7b9bbc681b2b43859c22dc00ebf9",
+      "bytes": 7728
+    },
+    "_assets/cathorizon-composer-actions.js": {
+      "sha256": "630627e523c92a0927ef1dddf05aa78129e65852a667d829de21177fb21e6d42",
+      "bytes": 3718
+    },
+    "_assets/cathorizon-jb-library.css": {
+      "sha256": "3c10ebecd712b437781d7c5ca218bedfef863095d2d4467e58fe1620a587a109",
+      "bytes": 955
+    },
+    "_assets/cathorizon-jb-library.js": {
+      "sha256": "eecb17ab164700e8819e96d9c8508d6fa0d9f7f68ad3f174381edd71a3e28a5a",
+      "bytes": 2524
+    },
+    "_assets/cathorizon-onboarding.css": {
+      "sha256": "5e9986215bd596cd21fdaadf19c9c60da785766ba013475a78eba3409c641d1b",
+      "bytes": 3562
+    },
+    "_assets/cathorizon-onboarding.js": {
+      "sha256": "a1d77dfec03bae0fc4108d63c14b1a48f8759ca5299962f321b9437bf6ccdae6",
+      "bytes": 10958
+    },
+    "_assets/cathorizon-studio.css": {
+      "sha256": "bae25f077c4e6496949fb292f4423c3fa6796f0f6156f31cb45337e7fa9ae6e7",
+      "bytes": 25988
+    },
+    "_assets/cathorizon-studio.js": {
+      "sha256": "13db783545d5bd9c549e163255cc72467d8a90098273db345269c022fb00799c",
+      "bytes": 145804
+    },
+    "_assets/cathorizon-usage.css": {
+      "sha256": "35ef19f6ea071eacf9d143272f8d66fa0b91beb937a2ee2fcc4cce333a29ed75",
+      "bytes": 6499
+    },
+    "_assets/cathorizon-usage.js": {
+      "sha256": "98e28dc7e167c5b1bad55abd8e13cd654c6af1c79480aa379297ebb01aada5a1",
+      "bytes": 36351
+    },
+    "_assets/index-DwT3m3xH.js": {
+      "sha256": "43893f82ceb32ac41c410818ed57c4e7652ed5324db72f3029458377380e6291",
+      "bytes": 1423434
+    },
+    "_assets/logo-_3Tz97HL.js": {
+      "sha256": "7b9ddfbe9d823beeb7b4d00fc7e5e64f72b78b1ada4e037d5a82b14a7d728941",
+      "bytes": 422541
+    },
+    "_assets/menu-B1McHSKr.js": {
+      "sha256": "b037a8d5f9df7cf62d9c99195387e4adc4be00371b7e559bd5e03acc3effdf55",
+      "bytes": 44105
+    },
+    "cathorizon-local-actions.js": {
+      "sha256": "c16fb8ccfca4e9cbfc64133a15966428d98f6f77e408a41c033308c12e7f4a1e",
+      "bytes": 4927
+    },
+    "index.html": {
+      "sha256": "517edf9d82db6821cb28c5e94acc32014819e9f1c086f58b9fc6fede8d931d47",
+      "bytes": 8433
+    }
+  },
+  "profile_analytics": {
+    "path": "/_larpcode/usage/analytics?days=84",
+    "expected_total": 4950,
+    "backend_cache_ttl_seconds": 15,
+    "timeout_seconds": 25,
+    "force_requested": false,
+    "verified": true,
+    "samples": [
+      {
+        "elapsed_seconds": 0.002,
+        "http_status": 200,
+        "total": 0,
+        "todayTokens": 0,
+        "models": []
+      },
+      {
+        "elapsed_seconds": 1.011,
+        "http_status": 200,
+        "total": 0,
+        "todayTokens": 0,
+        "models": []
+      },
+      {
+        "elapsed_seconds": 2.017,
+        "http_status": 200,
+        "total": 4950,
+        "todayTokens": 4950,
+        "models": [
+          {
+            "id": "usage-fixture",
+            "provider": "verifier",
+            "input": 3213,
+            "output": 907,
+            "reasoning": 170,
+            "total": 4950,
+            "messages": 3,
+            "pct": 100,
+            "avgTps": 0,
+            "cacheHitPct": 14.6
+          }
+        ]
+      }
+    ],
+    "delay_measured_from": "first analytics GET after the three completed local fixture turns",
+    "last_api_response": {
+      "ok": true,
+      "days": 84,
+      "totals": {
+        "input": 3213,
+        "output": 907,
+        "reasoning": 170,
+        "cacheRead": 550,
+        "cacheWrite": 110,
+        "total": 4950,
+        "messages": 3,
+        "sessions": 2,
+        "books": 0,
+        "cacheHitPct": 14.6,
+        "avgTps": 0,
+        "avgTtftMs": 27,
+        "todayTokens": 4950,
+        "weekTokens": 4950
+      },
+      "streak": {
+        "current": 1,
+        "best": 1,
+        "activeDays": 1
+      },
+      "heatmap": [
+        {
+          "date": "2026-09-19",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-20",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-21",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-22",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-23",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-24",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-25",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-26",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-27",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-28",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-29",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-09-30",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-01",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-02",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-03",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-04",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-05",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-06",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-07",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-08",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-09",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-10",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-11",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-12",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-13",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-14",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-15",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-16",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-17",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-18",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-19",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-20",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-21",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-22",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-23",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-24",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-25",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-26",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-27",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-28",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-29",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-30",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-10-31",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-01",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-02",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-03",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-04",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-05",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-06",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-07",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-08",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-09",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-10",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-11",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-12",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-13",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-14",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-15",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-16",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-17",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-18",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-19",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-20",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-21",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-22",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-23",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-24",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-25",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-26",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-27",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-28",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-29",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-11-30",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-01",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-02",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-03",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-04",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-05",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-06",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-07",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-08",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-09",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-10",
+          "tokens": 0,
+          "messages": 0,
+          "level": 0
+        },
+        {
+          "date": "2026-12-11",
+          "tokens": 4950,
+          "messages": 3,
+          "level": 4
+        }
+      ],
+      "models": [
+        {
+          "id": "usage-fixture",
+          "provider": "verifier",
+          "input": 3213,
+          "output": 907,
+          "reasoning": 170,
+          "total": 4950,
+          "messages": 3,
+          "pct": 100,
+          "avgTps": 0,
+          "cacheHitPct": 14.6
+        }
+      ]
+    },
+    "elapsed_seconds": 2.017
+  },
+  "cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true,
+    "scope": "private Job assigned before engine creation",
+    "forced_owned_job": true
+  },
+  "fixture_cleanup": {
+    "server_closed": true,
+    "worker_stopped": true,
+    "shutdown_bounded": true
+  },
+  "local_fixture": {
+    "calls": [
+      "USAGE_FIXTURE_FIRST_050",
+      "USAGE_FIXTURE_SECOND_050",
+      "USAGE_FIXTURE_OTHER_050"
+    ],
+    "errors": []
+  },
+  "fixture_final_verification": true,
+  "temporary_profile_removed": true
+}

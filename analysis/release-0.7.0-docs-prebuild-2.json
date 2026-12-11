@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.7.0",
+  "revision": 2,
+  "responsible": "auxiliar-5",
+  "session": "ses_da30ff5acffezKuEZdxYklT5Z0",
+  "recorded_at_utc": "2026-12-11T22:23:32.509623+00:00",
+  "status": "eight_noncompiled_texts_updated_for_integrated_types_original_differences_and_inheritance_fix",
+  "success": true,
+  "scope": "Freeze documental pré-build dos oito textos autorizados após os recibos reais de tipos integrados, originais e correção da herança de procedência. Resultados permanecem provas de fonte/fixtures; não aprova motor, selo real, instalação, inferência ou publicação 0.7.0.",
+  "subjects": [
+    {"path": "AGENTS.md", "bytes": 111051, "sha256": "e201ebecb3d86e9ca124c7463cce2280a3483112b660416ee8f73dbd31065881"},
+    {"path": "README.md", "bytes": 45321, "sha256": "7117156020fc0bac3bfbe7a96c6187d42eeb9582ad8c957e0b836cc18b0a760f"},
+    {"path": "USO.md", "bytes": 46984, "sha256": "2d6a89dc5b83c50c68c7ebfa4baf6414251d5898b31d8f66b385a4bf82dddb9b"},
+    {"path": "ENTREGA.md", "bytes": 67085, "sha256": "8c15210f9c9428c6653b9c1ec391de8673778c1a6439b561d0ae1915525ea9d2"},
+    {"path": "docs/README.md", "bytes": 11181, "sha256": "32894822ef8eef20c1d4c454a541e8e0e0e2e598b4235de2349c2c6aa099ac32"},
+    {"path": "docs/source-map.md", "bytes": 15376, "sha256": "0abbdb27c02b7475ff979d7e637818e17e9fa66265ac6a1702a7cbec3b5b7b0d"},
+    {"path": "analysis/version-0.7.0-validation.md", "bytes": 26991, "sha256": "8d6ee74e905ae701bddb236187bbdf71a67a45f30333715e88ca9c8d90177422"},
+    {"path": "analysis/release-0.7.0-release-notes.md", "bytes": 7069, "sha256": "27fcf03a320786eee81143dba68060168e823eb4b4bbb357722d7db4494e0711"}
+  ],
+  "previous_freeze": {
+    "path": "analysis/release-0.7.0-docs-prebuild.json",
+    "bytes": 17944,
+    "sha256": "f349b3baa0fb08e4233afa3ad219eb0c21fb7e629340b7dbe533deb763887746",
+    "unchanged": true,
+    "relation": "Identifica a revisão anterior dos oito textos. Sua observação de dois tools posteriores ao recibo de 18 casos permanece histórica; o recibo novo de herança agora identifica esses bytes e seus 20 casos. Nenhum relatório anterior foi regenerado."
+  },
+  "new_evidence_inputs": [
+    {"path": "analysis/release-0.7.0-integrated-types.json", "bytes": 1306, "sha256": "3c4596075a1d29a42ea19c48781fa6c5b0e94063885ab8287ae45d83d76fd64f"},
+    {"path": "analysis/release-0.7.0-originals.json", "bytes": 1900, "sha256": "23273e7baeb35e8bf97986fb5af6d00be7866bc95336e681496ef6ca0033c662"},
+    {"path": "analysis/release-0.7.0-provenance-inheritance-fix.json", "bytes": 7365, "sha256": "03018ecebee40e8caad5ea46adf57eed57cef4e654c03834c207443b10276977"}
+  ],
+  "read_only_current_inputs": [
+    {"path": "source/packages/server/src/routes.ts", "bytes": 11533, "sha256": "615632601d432300c5d921f34e562862b304dd6bd5f438994c6ae36c4046dcf6", "identity_scope": "Bytes atuais lidos nesta fase; o typecheck integrado é o resultado registrado pelo main, não reexecutado por este auxiliar."},
+    {"path": "tools/sync_070_provenance.py", "bytes": 28268, "sha256": "021cd735366708619d6d58c5b16d70910cd7dc097544e17dd9279d54dcf458fc", "matches_inheritance_fix_receipt": true},
+    {"path": "tools/test_070_provenance.py", "bytes": 27146, "sha256": "11b654cf1a20d3cb64ff7bd6260b083635e7719c1cd9ad75d6d3ccf6113e6deb", "matches_inheritance_fix_receipt": true},
+    {"path": "source/packages/v5-web/assets/docs/index.html", "bytes": 45309, "sha256": "d75bc4dccaadb2537c6506cbe50131537418cbd0fe40d22ac3315944a5f0fc15", "owner": "main", "unchanged_from_previous_review": true},
+    {"path": "analysis/release-0.6.0-stability-reference-preservation.json", "bytes": 1713, "sha256": "fd8fcf4ff91c4d2897e8b462947ab485338f85b85b6a7423f27a111adb72361c", "unchanged": true}
+  ],
+  "new_facts": {
+    "integrated_types": {
+      "target": "source/packages/server/src/routes.ts",
+      "reached_files": 1207,
+      "diagnostics": 0,
+      "no_emit": true,
+      "global_typecheck": false,
+      "runtime_acceptance": false,
+      "command_from_receipt": "node <TEMP>/check_cathorizon_060_types.cjs server src/routes.ts"
+    },
+    "originals": {
+      "command_from_receipt": "python -B tools/verify_originals.py verify",
+      "checked": 19,
+      "identical": 17,
+      "different": 2,
+      "missing": 0,
+      "added": 0,
+      "exit_code": 1,
+      "global_pass": false,
+      "current_hashes_equal_0_6_stability_differences": true,
+      "differences": [
+        {"path": "GambiarraInfinite/GambiarraInfinite.exe", "current_bytes": 172201371, "current_sha256": "f05ebb78cf536b0e09bbe0823c38cf67ff42fa985beabec46d7bcbd22f9930c5"},
+        {"path": "GambiarraInfinite/gambiarra.cmd", "current_bytes": 1112, "current_sha256": "b3e6172d389a626093212fe194ffe7de2264a47c404a2a9d6c2399798a5cf77c"}
+      ],
+      "comparison_method": "Comparação dos campos de hash dos dois recibos existentes, sem reexecutar verificador ou rehashar os binários externos.",
+      "reference_or_manifest_modified": false
+    },
+    "real_dry_run_and_inheritance_fix": {
+      "real_dry_run_failed_as_reported_by_main": true,
+      "decisive_error": "Independent authorship evidence required: packages/core/test/cathorizon-jb-repository.test.ts",
+      "cause": "O teste já tinha metadados independentes/MIT no inventário 0.6.0 e hash/tamanho iguais aos atuais, mas ficava fora dos inputs compilados e da lista independente browser. O guard exigia nova evidência de autoria para essa herança exata.",
+      "source_fix": "Herança aceita também a linha anterior com todos os metadados exigidos e hash/tamanho exatos. Fonte nova/editada continua exigindo evidência; cópia por caminho/hash ou declaração derivada 5.6.0 é tratada antes e não obtém MIT conflitante.",
+      "new_authorship_claim": false,
+      "tests_passed": 20,
+      "previous_cases_included": 18,
+      "new_regressions": 2,
+      "failures": 0,
+      "errors": 0,
+      "exit_code": 0,
+      "counts_summed_with_18_or_6_previous_runs": false,
+      "real_reproduction_scope": "Leitura do inventário/fonte e execução somente do guard sobre cópia em memória de uma linha. O recibo não executou build_plan, delivery_plan ou apply na árvore real.",
+      "full_real_dry_run_rerun_proven_by_this_receipt": false,
+      "real_source_seal_applied": false,
+      "engine_accepted": false,
+      "failed_dry_run_reclassified_as_pass": false
+    }
+  },
+  "retained_source_results": {
+    "policy": "Recibos e identidades registrados no primeiro freeze continuam com seus escopos; as suítes não foram repetidas nesta fase documental.",
+    "web_models": {"revision": 2, "tests": 26, "assertions": 138, "prior_25_131_not_current_result": true, "type_graph_files": 1101, "diagnostics": 0},
+    "transport": {"new_tests": 19, "assertions": 114, "type_graph_files": 12, "diagnostics": 0, "legacy_tests_passed": 11, "legacy_tests_total": 13, "legacy_failed": 2, "same_failures_reproduced_on_0_6_source_in_same_environment": true, "global_pass": false},
+    "ui": {"bootstrap_followup_checks": 6, "current_frozen_assets": 8, "previous_update_checks": 26, "previous_preservation_checks": 15, "old_identities_and_receipts_preserved_separately": true, "previous_checks_repeated_or_rebound_to_new_bootstrap": false},
+    "clients": {"tests": 43, "assertions": 260, "type_roots": 4, "diagnostics": 0, "public_plan_sync_export_contract_preserved": true},
+    "ui_state_wallpaper": {"tests": 32, "assertions": 145},
+    "qa_wrappers": {"selftests": 44, "installed_runtime_checks_claimed": 0},
+    "pc": {"source_tests": 8, "assertions": 86, "owned_wpf_checks": 10, "type_graph_files": 1094, "diagnostics": 0, "focus_and_maximize_not_exercised_in_wpf": true},
+    "motion": {"facade_checks": 16, "exact_engine_visual_proof_claimed": false},
+    "docs_html": {"neutral_badge": "0.7.0", "articles": 12, "new_guide_subjects": ["Web Models", "Integrações de clientes", "Ações por janela"], "asset_modified_by_aux5": false}
+  },
+  "history_and_preservation": {
+    "baseline_stable_latest": "0.6.0",
+    "baseline_verified_assets": 27,
+    "baseline_tag_commit": "965f798da2c1fe623b1619802c751fd3ba097dc2",
+    "baseline_documentation_branch_commit_confirmed_by_main": "d6f95efe1100a343b2ded50e94559ce311da4595",
+    "reference_plan_preserved": true,
+    "older_docs_and_prebuild_freezes_regenerated": false,
+    "previous_inheritance_review_report_rewritten": false,
+    "original_5_0_1_origin_preserved": true,
+    "derived_5_6_modules_or_maps_relabelled_as_original_ts": false,
+    "historical_docs_p3_noassertion_preserved": true,
+    "license_inventory_edited_by_aux5": false,
+    "team_json_edited_by_aux5": false,
+    "team_ownership_metadata_next_update": "Main mantém a atualização do relatório da equipe; este freeze registra a atuação documental efetiva sem editar o arquivo alheio."
+  },
+  "proportional_read_only_verification": {
+    "checked_at_utc": "2026-12-11T22:23:32.509623+00:00",
+    "utf8_whitespace_conflict_markers": "PASS nos oito textos",
+    "new_markdown_targets": ["analysis/release-0.7.0-docs-prebuild-2.json", "analysis/release-0.7.0-integrated-types.json", "analysis/release-0.7.0-originals.json", "analysis/release-0.7.0-provenance-inheritance-fix.json"],
+    "new_target_existence_check": "PASS: quatro alvos existentes após criar este relatório.",
+    "full_old_linkchecks_or_html_linkcheck_repeated": false,
+    "external_links_fetched": false,
+    "new_product_or_unit_tests": 0,
+    "final_freeze_identity_check": "PASS",
+    "final_checked_at_utc": "2026-12-11T22:24:53.850520+00:00",
+    "identities_checked": 17,
+    "identity_mismatches": [],
+    "all_eight_subjects_match": true,
+    "integrated_types_and_originals_counts_match_receipts": true,
+    "inheritance_twenty_tests_include_previous_eighteen": true,
+    "no_runtime_or_tests_executed": true
+  },
+  "ownership_and_execution": {
+    "changed_files": "Somente os oito subjects não compilados.",
+    "new_file": "analysis/release-0.7.0-docs-prebuild-2.json",
+    "new_product_sources_or_tests_written": false,
+    "compiled_docs_assets_written": false,
+    "personal_home_configs_profiles_or_credentials_read": false,
+    "product_browser_client_models_network_or_github_run": false,
+    "build_installation_or_seal_run": false,
+    "subdelegation": false,
+    "waiting_for_new_runtime_to_complete_this_documentation": false,
+    "eight_texts_released_to_main_after_freeze": true
+  },
+  "remaining_work_owned_by_main": [
+    "Repetir planejamento completo depois da correção de herança e aplicar selo real após o freeze integrado.",
+    "Compilar motor serialmente, capturar inputs e executar QA do artefato exato.",
+    "Registrar instalação/reinstalação, UI integrada, inferência e publicação somente após os respectivos resultados reais, preservando a 0.6.0."
+  ],
+  "authorization": "Integração e publicação já autorizadas; nenhuma nova aprovação solicitada por este freeze.",
+  "self_hash": "Entregue fora do arquivo."
+}

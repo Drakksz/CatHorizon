@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "aux4",
+  "review_date_utc": "2026-12-11",
+  "status": "070_wrappers_fixed_synthetic_contracts_passed_frozen_runtime_pending_main",
+  "scope": "Correção dos dois wrappers 0.7.0 autorizados pelo main, preservando os runners e helpers históricos 0.5/0.6. Nenhuma execução de produto, navegador, modelo, cliente externo ou build foi realizada. A execução instalada continua exclusiva da coordenação.",
+  "changed_files": [
+    "tools/check_070_session_runtime.py",
+    "tools/run_070_installed_ui.py",
+    "analysis/release-0.7.0-qa-harness-review-fix.json"
+  ],
+  "ownership": {
+    "role": "Auxiliar 4 dos mesmos cinco agentes, sem subdelegação.",
+    "main": "check_070_product.py, registro e integração, builds e execução de runtime/host instalado.",
+    "other_agents": "Provedores, interface, integrações e procedência permanecem com os responsáveis existentes; suas provas não foram repetidas.",
+    "frozen_ui_sources_edited": false,
+    "historical_050_060_files_edited": false
+  },
+  "implementation_choice": {
+    "approach": "Coordenação mínima própria em 070, reutilizando funções explícitas dos módulos históricos. Não há substituição global de subprocess.Popen, monkey patch em módulos históricos no runtime, alteração de VERSION de outro módulo ou edição de seus arquivos.",
+    "session_assertions": "Mantém os três prompts sintéticos, SSE, tokens/custos, duas sessões, painel e analytics dos helpers 050; o wrapper 070 passa a possuir lifecycle, manifesto, readiness, guard e encerramento.",
+    "installed_assertions": "Reutiliza qa.exercise e verify_http_assets; a captura de baseline, guard de contexto, checkpoints, erros privados e encerramento do Job ficam no wrapper 070. Não chama o run_attached histórico que tomava baseline somente depois do startup."
+  },
+  "fixes": [
+    {
+      "id": "QA070-HARNESS-01",
+      "subject": "Contenção e encerramento da árvore de sessão",
+      "before": "O wrapper delegava ao runtime 050, que criava o motor com Popen direto e confirmava árvore encerrada pela saída da raiz.",
+      "after": "Usa owned.start_owned_engine: wrapper Python bloqueado é atribuído ao Windows Job antes de liberar a criação do motor. Readiness vincula PID publicado pelo wrapper, PID dentro do Job, imagem e versão. owned.stop_owned_engine encerra e verifica o Job vazio, inclusive quando a raiz já terminou.",
+      "proof": "Mocks verificam atribuição antes de stdin.write, encerramento de descendente com raiz terminada e reprovação de cleanup sem árvore confirmada. Nenhum processo de produto foi criado nos testes."
+    },
+    {
+      "id": "QA070-HARNESS-02",
+      "subject": "Readiness e identidade do manifesto",
+      "before": "Hash do manifesto e JSON eram lidos separadamente; a coordenação herdada não validava um PID de filho contido em Job.",
+      "after": "read_compiled_manifest calcula SHA-256 e parseia os mesmos bytes. O motor permanece com LockedImage durante execução e cleanup. O loop exige HTTP 200, payload válido, estado diferente de starting, PID exato dentro do Job e imagem correta; timeout nunca usa o último DTO como sucesso.",
+      "proof": "Manifesto simulado devolvendo bytes diferentes em uma segunda leitura é lido uma única vez. Hash inválido impede expected_assets. HTTP 500 e estado starting não passam, nem PID/imagem alheios."
+    },
+    {
+      "id": "QA070-HARNESS-03",
+      "subject": "Cleanup limitado da fixture e gravação do recibo",
+      "before": "Thread.start malsucedido podia levar a shutdown de servidor nunca iniciado e impedir a saída. Uma falha ao encerrar o motor podia pular etapas posteriores.",
+      "after": "Não chama shutdown sem thread iniciada. Shutdown e join possuem limites, sockets aceitos têm timeout e são fechados; o servidor usa handlers daemon sem espera indefinida em server_close. Etapas de motor, fixture e handles/logs são tratadas separadamente. Perfil temporário só é removido após cleanup confirmado. As chamadas da fixture são reconferidas depois do encerramento para impedir PASS com uma chamada tardia.",
+      "proof": "Mocks cobrem Thread.start não concluído, shutdown que excede o prazo, erro de encerramento do motor e chamada adicional detectada depois do corpo principal. Nenhum servidor ou thread de fixture foi iniciado pelos selftests dedicados."
+    },
+    {
+      "id": "QA070-HARNESS-04",
+      "subject": "Preservação do perfil desde antes do host e onboarding",
+      "before": "O helper antigo não cobria ui-state, imagem binária, metadados de contas/navegador nem session_part, e o guard era instalado depois do onboarding.",
+      "after": "PreservationProof captura o baseline antes da criação do host. Compara após attachment antes do onboarding, após onboarding, após os exercícios e após cleanup do Job. Qualquer divergência reprova sem restauração automática. Inclui os arquivos novos, configurações próprias anteriores, biblioteca JB e bindings, wallpaper do Studio, contas/configuração e backups JSON Web Models. Session_part é comparado na mesma transação SQLite de leitura das demais tabelas de sessão, incluindo commits ainda no WAL. Permissões e chaves cathorizon:permission-access: também são cobertas.",
+      "privacy": "Arquivos são lidos para digest/tamanho; resultados de runtime registram somente digest agregado e igualdade dos checkpoints. Linhas SQLite são codificadas apenas em memória para hash. Corpos de mensagens, cookies, credenciais e caminhos completos do perfil não entram nesses campos. Erros são registrados por classe e fase, sem copiar mensagens possivelmente sensíveis.",
+      "proof": "Fixtures alteram separadamente arquivos de estado/imagem/contas, session_part sem modificar session_message e regras de acesso. Commit WAL é detectado. Leituras SQLite são fechadas explicitamente e o arquivo sintético pode ser removido no Windows. Alteração no startup reprova e não é convertida em PASS por restauração posterior."
+    },
+    {
+      "id": "QA070-HARNESS-05",
+      "subject": "Guard instalado cedo e sincronização de preferências sem escrita",
+      "before": "POST automático ui-state era bloqueado mesmo quando repetia preferências existentes; permitir o POST sem verificar bytes poderia aprovar normalização ou mutação do arquivo.",
+      "after": "O guard é instalado no contexto assim que o alvo loopback é identificado, antes de esperar o DOM e interagir com onboarding. GETs do produto continuam reais. POST de aparência só é atendido localmente quando cada string já é idêntica ao baseline ou null se refere a chave ausente, e o arquivo continua byte a byte no baseline. Essa requisição não é encaminhada ao backend, preservando inclusive formatação não canônica. A supressão é contada explicitamente. Novos valores, remoção de chave existente, outros tipos, chaves não visuais e JSON duplicado são recusados. O runner de sessão permite sync somente em seu perfil descartável e relata essa diferença de escopo.",
+      "proof": "Mocks verificam que o POST igual chama fulfill e nunca continue_, sem modificar o arquivo. Null em arquivo ausente não cria arquivo. Alterações, coerção, duplicação e mudança externa do baseline são recusadas.",
+      "limit": "A supressão serve apenas à QA instalada de preservação; não é prova de funcionamento do POST ui-state. Essa operação é exercitada pelo main em check_070_product.py e pelos testes fonte congelados."
+    },
+    {
+      "id": "QA070-HARNESS-06",
+      "subject": "Fechamento do Job do host e compatibilidade Windows",
+      "after": "O wrapper verifica raiz encerrada e lista vazia do Job antes de liberar handles. Falha ao fechar um handle não pula os demais. file_snapshot compara ctime dentro da mesma API porque CPython Windows pode devolver creation time em lstat e change time em fstat; identidade/tamanho/mtime continuam cruzados. Isso evita reprovar arquivo já editado antes do início da captura.",
+      "proof": "Mocks cobrem descendente ainda vivo com raiz já encerrada e falha no primeiro CloseHandle. Fixtures reais descartáveis reproduziram a diferença de ctime; os testes finais passam sem relaxar a comparação de bytes."
+    }
+  ],
+  "fingerprint_scope": {
+    "file_size_limit_bytes": 33554432,
+    "aggregate_configuration_read_limit_bytes": 268435456,
+    "maximum_configuration_files": 4096,
+    "maximum_databases": 16,
+    "per_database_timeout_seconds": 15,
+    "maximum_rows_per_selected_table": 1000000,
+    "explicit_new_files": [
+      "data/opencode/ui-state.json",
+      "data/opencode/custom-wallpaper.bin",
+      "data/opencode/custom-wallpaper.meta.json",
+      "data/opencode/cathorizon-provider-proxy.json",
+      "data/opencode/jb/.model-bindings.json",
+      "data/opencode/web-models/accounts.json",
+      "data/opencode/web-models/browser-settings.json"
+    ],
+    "recursive_configuration_roots": ["data/opencode/jb", "config/opencode", "data/opencode/studio", "data/opencode/web-models"],
+    "selected_sqlite_tables": ["session_v2", "session_message", "session_part", "session", "permission"],
+    "selected_kv": "Somente chaves cathorizon:permission-access:; cache KV não relacionado não é incluído.",
+    "excluded_from_content_inventory": "Caches Chromium, IndexedDB, Local Storage e Session Storage do navegador não são percorridos em conteúdo. Configurações próprias e backups JSON Web Models são cobertos; diretórios privados de outros clientes fora do perfil CatHorizon não são lidos.",
+    "links": "Links, junctions e arquivos hard-linked são recusados antes do conteúdo; arquivos WAL/SHM existentes também são conferidos quanto a links."
+  },
+  "tests": {
+    "status": "passed",
+    "distinct_total": 44,
+    "new_dedicated_tests": 26,
+    "historical_helper_tests_reused": 18,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "repeated_attempts_counted_as_new_tests": false,
+    "unrelated_32_ui_source_tests_repeated": false,
+    "syntax": "Os dois arquivos passaram em ast.parse; nenhuma compilação de produto.",
+    "environment": "Subprocessos Python dos selftests usam tools/test_current_integration.py::environment em temporários novos aprovados. Os testes de preservação usam somente arquivos e SQLite sintéticos. Nenhum valor de credencial real é usado.",
+    "session": {
+      "command": "py -3.13 -B tools/check_070_session_runtime.py --self-test",
+      "test_groups": [9, 12],
+      "total": 21,
+      "exit_code": 0,
+      "receipt": "${TEMP}/opencode/cathorizon-070-session-harness-final-q3px1_0n/result.json",
+      "receipt_sha256": "ab9712c8993a04ba1ba88fe209ecbb2a347eff7130f874b1f924c4a0ac7408fd",
+      "log_sha256": "22a0c7510462274cf2ec47d141f704b816a11895c48087bfd424b51d1d6ccc26",
+      "inputs_unchanged": true
+    },
+    "installed": {
+      "command": "py -3.13 -B tools/run_070_installed_ui.py --self-test",
+      "test_groups": [3, 6, 14],
+      "total": 23,
+      "exit_code": 0,
+      "receipt": "${TEMP}/opencode/cathorizon-070-installed-harness-final-rjtc0xsg/result.json",
+      "receipt_sha256": "f19141f51c8ff69e383a9a32379add9af8c8ffcec8eddaf66ac1bea9486adc4e",
+      "log_sha256": "618283241cefe5b23d22f19e089e39ac0d5916005f2f94bfc936881f9ba54f3e",
+      "inputs_unchanged": true
+    },
+    "earlier_failed_attempt": {
+      "receipt": "${TEMP}/opencode/cathorizon-070-installed-harness-selftest-4jfvs4um/result.json",
+      "receipt_sha256": "6e1976b233dc82c93099b593ee3462a48d40df7937c1ffc99c4f932581ab59bd",
+      "observed": "9 falhas de subteste e 1 erro de cleanup nas fixtures descartáveis: ctime de lstat/fstat Windows e conexão SQLite sem close explícito. Corrigidos antes das suítes finais; o recibo falho é preservado e não é contado como PASS."
+    }
+  },
+  "freeze": {
+    "tools/check_070_session_runtime.py": {
+      "bytes": 30008,
+      "sha256": "6486c916fd9fc8e42d3625f3c83316a98e1e75a7ee599ef2141adcda3f2bafd5"
+    },
+    "tools/run_070_installed_ui.py": {
+      "bytes": 36414,
+      "sha256": "a70cb3a49cb2c28d45534a158ec8f511b336a8e24a25d83d5ad56a4999f780ed"
+    }
+  },
+  "preserved": {
+    "historical_files": {
+      "tools/check_050_session_runtime.py": "4a323e2b7a6ef1033b82477648953ae221cedb4e91e61f180c9d6e4cd675297c",
+      "tools/run_050_installed_ui.py": "d5ca5ffd1be636e24cd34688b67ffdf63dbbaf4f76f760fef13b41dabdcf1f9e",
+      "tools/check_050_installed_ui.py": "36a3961e8a34b370e44a0d500d822c90ea0e5cd2237e9c7701d72c58031144a4",
+      "tools/check_060_product.py": "633685ec2408b5af9004acb19bce33e96a99fe509ccafffd61c1998fa381d364",
+      "tools/check_060_session_runtime.py": "bd78c73c6ec27e32214f1a48c934a7d72922b6d7e76c13af91dba8c3260cbc7b",
+      "tools/run_060_installed_ui.py": "c04365e2b60d4e456f1ad5fc78d2157dae028e21c96497efb4e5c9683c02a6b2"
+    },
+    "ui_source_freeze": {
+      "source/packages/core/src/cathorizon-ui-state.ts": "c7220f999c5eafd9b7098919ea9eccf304042cdc177a32e3bc4dd707159dcb30",
+      "source/packages/server/src/handlers/cathorizon-ui-state.ts": "cc20dfc5f4c343f9949894a85fd293cc12900bc82b3097c2f8335a2f07ee4bff",
+      "source/packages/core/test/cathorizon-ui-state.test.ts": "9042acbb8696cced779be7e11318c1aebb4e32b2c7d26bd53cfd2d51a95564cd"
+    },
+    "feature_coverage_report": {
+      "path": "analysis/release-0.7.0-feature-coverage.json",
+      "sha256": "b7874b7c5c4722868df434f903c9bada32edd2427fe7357924ad4af3ceff2edc"
+    },
+    "mismatches": []
+  },
+  "execution": {
+    "product_started": false,
+    "installed_host_started": false,
+    "browser_started": false,
+    "fixture_listener_started": false,
+    "model_called": false,
+    "build_or_Cargo_executed": false,
+    "personal_profile_or_client_configuration_read": false,
+    "network_or_GitHub_requested": false,
+    "subagents_started": 0,
+    "snapshot_or_inventories_modified": false
+  },
+  "pending_for_main": [
+    "Executar sessão compilada com motor/manifesto 0.7.0 exatos e saída temporária nova; os selftests não aprovam runtime.",
+    "Liberar e executar a QA instalada pelo próprio main após validar host/motor/manifesto. A presente alteração não executou a instalação real nem leu seu perfil.",
+    "Usar os recibos de check_070_product.py para a operação real de ui-state e integração de clientes; a supressão de sync igual na QA instalada tem escopo de preservação."
+  ],
+  "limits": [
+    "O host nativo já pode carregar a página antes de CDP permitir attachment. O guard passa a valer quando o alvo é identificado; não é firewall de startup nem barreira para tráfego do backend. Baseline anterior e checkpoints reprovam divergências observadas, mas não detectam necessariamente mudança transitória já revertida entre capturas.",
+    "Comparação de bytes do perfil exclui caches do navegador e KV não relacionado; não equivale a imutabilidade de todo o diretório durante a abertura normal.",
+    "Hash e testes sintéticos comprovam os contratos delimitados dos wrappers, não inferência upstream, funcionamento de navegador, integração visual, instalação, publicação ou paridade universal.",
+    "Os hashes congelados descrevem estes arquivos. Mudanças posteriores pelo main requerem reconferir os contratos afetados; helpers históricos e fontes UI aceitos foram preservados."
+  ]
+}

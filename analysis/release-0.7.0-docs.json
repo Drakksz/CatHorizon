@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.7.0",
+  "recorded_date_utc": "2026-12-11",
+  "responsible": "auxiliar-5",
+  "session": "ses_da30ff5acffezKuEZdxYklT5Z0",
+  "status": "documentation_frozen_after_scoped_read_only_verification",
+  "success": true,
+  "frozen_at_utc": "2026-12-11T21:41:07.907936+00:00",
+  "scope": "Plano de referência concluído primeiro; oito textos da árvore atual e badge/rodapé Docs atualizados para 0.7.0 em desenvolvimento. Conferência documental, sem aceite do motor ou reclassificação de licença.",
+  "subjects": [
+    {"path": "AGENTS.md", "bytes": 106273, "sha256": "8639d19816299da56ac9decdb20828e858aa78591756d72512560e6252a6426a"},
+    {"path": "README.md", "bytes": 43219, "sha256": "81e4c43382a13ae938082a8cc26f8c4475394f38cb3f004d799d771efce63b83"},
+    {"path": "USO.md", "bytes": 43063, "sha256": "41c00f4e61be3b872a3a3ffa3b4a5371cdded9834246e863652787b88c47dd41"},
+    {"path": "ENTREGA.md", "bytes": 63697, "sha256": "ab12247454f477428352296e2bc8aaaf163a4608c2437b14aadbe06ff3a1b04f"},
+    {"path": "docs/README.md", "bytes": 9031, "sha256": "5e185578e2d74dd07e297b51a8d33522ebaa213b9af3b71331b33579f471a25f"},
+    {"path": "docs/source-map.md", "bytes": 11608, "sha256": "699661d483c63af805c06675f4847315831e2b1406f99b710bc3b74a73d6eb99"},
+    {"path": "analysis/version-0.7.0-validation.md", "bytes": 14644, "sha256": "f09c8ad9ef2d732bdac1d787b0bb8745142a370156d6f2dca6c7b5f506cb18bd"},
+    {"path": "analysis/release-0.7.0-release-notes.md", "bytes": 3824, "sha256": "83bf291ed5340e7cf02d47604347e184535992f5e74ba8276191602d6137b245"},
+    {"path": "source/packages/v5-web/assets/docs/index.html", "bytes": 41971, "sha256": "95105a8b6edd904529f716e0bddabe69f365ce7c04df64fba31431e534ca5a49"},
+    {"path": "analysis/release-0.7.0-reference-plan.json", "bytes": 51117, "sha256": "535bb0317c0dba8bdb1395e4b8e873d67ed49f005b99c92809060444eb42cf6d"}
+  ],
+  "changed_files": ["AGENTS.md", "README.md", "USO.md", "ENTREGA.md", "docs/README.md", "docs/source-map.md", "source/packages/v5-web/assets/docs/index.html"],
+  "new_files": ["analysis/release-0.7.0-reference-plan.json", "analysis/version-0.7.0-validation.md", "analysis/release-0.7.0-release-notes.md", "analysis/release-0.7.0-docs.json"],
+  "changes": [
+    "Estado atual identifica 0.7.0 em desenvolvimento e 0.6.0 como stable/latest preservada; seções históricas conservam versões, resultados, falhas e identidades.",
+    "Referência documental cobre 35 famílias, 14 chamadas AST e JS/derivados ligados a manifestos reais; recomenda adaptação pontual ao TS em vez de importar o motor gerado inteiro.",
+    "Web Models, integrações de clientes e estado/wallpaper são documentados por contratos de fonte; existência de módulo ou layer não é aprovação do motor compilado.",
+    "Incluídas provas próprias de host nativo, resolução de dependências e seis testes sintéticos finais de procedência, sem somar a rodada anterior de cinco.",
+    "Comandos de reconstrução atualizados para 0.7.0 e sync_070; payload estável 0.6.0 identificado como origem verificável dos helpers.",
+    "HTML incorporado altera somente badge e rodapé para 0.7.0; guias não antecipam funcionalidades em implementação, nem incluem relatórios QA no fluxo do usuário."
+  ],
+  "incorporated_docs": {
+    "only_changed_asset": "source/packages/v5-web/assets/docs/index.html",
+    "before": {"bytes": 41939, "sha256": "a082938dce2a2c6942ac508b8b09f82cd318b5742bb033c259675c3f648de5e4"},
+    "after": {"bytes": 41971, "sha256": "95105a8b6edd904529f716e0bddabe69f365ce7c04df64fba31431e534ca5a49"},
+    "pre_freeze_hash_notice_sent": true,
+    "unchanged_assets": [
+      {"path": "source/packages/v5-web/assets/docs/docs.css", "bytes": 11727, "sha256": "bbd6c644240ffc233cfb0e3de92fc35553cc61c0f8d442bd304b704888ddb34f"},
+      {"path": "source/packages/v5-web/assets/docs/docs.js", "bytes": 6097, "sha256": "daa501025d11fefcec9fa2ed5b56c6d8a7ebd858b7fe24bd6beba1839db0a022"},
+      {"path": "source/packages/v5-web/assets/docs/cathorizon-icon.png", "bytes": 33117, "sha256": "ea6d2292e45d3564aec036eabe684a63dc91805b1ff9fb6cde2c768a6e4f9d43"},
+      {"path": "source/packages/v5-web/assets/docs/favicon.png", "bytes": 1979, "sha256": "edbeb6f03308cb1f6eaf703ff5a2da4126eb9cb2a812341ed7774221dff1cf91"}
+    ],
+    "baseline_compiled_inputs_edited": false,
+    "meaning": "O HTML atual exige captura no novo build 0.7.0. O motor/release 0.6.0 continuam contendo o HTML anterior identificado pelo manifesto histórico.",
+    "new_screenshots_or_visual_validation": false,
+    "current_inventory_status": "O inventário web ainda identifica os bytes anteriores e licença NOASSERTION. Sua atualização pertence ao main antes do novo freeze; não foi feita por este auxiliar."
+  },
+  "reference_input_verification": {
+    "report": "analysis/release-0.7.0-reference-plan.json",
+    "targeted_refresh_utc": "2026-12-11T21:30:23.919490+00:00",
+    "current_manifest_sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a",
+    "selected_js": 6,
+    "selected_reports": 9,
+    "all_15_current_files_match_selected_manifest_entries": true,
+    "full_manifests_repeated_after_targeted_refresh": false,
+    "earlier_full_count_provenance": "Os recibos selados e a conferência anterior deste auxiliar, concluída às 21:29 UTC, registram 34311/12571 arquivos e 18 arquivos por lado. A rodada dirigida posterior não repetiu a leitura de 1.8 GB de cada conjunto.",
+    "new_extraction_binary_reanalysis_or_js_execution": false
+  },
+  "current_source_contracts_read": [
+    {"path": "source/packages/server/src/handlers/cathorizon-client-integrations.ts", "scope": "GET passivo; plans de configure/restore; sync/export exigem ID/hash/confirm; autenticação e origem local; registro de aliases."},
+    {"path": "source/packages/core/src/cathorizon-client-integrations.ts", "scope": "Quatro IDs; Claude/Codex configuration_only, Cursor/Antigravity limited_manual_export; preimages, backup e restauração; sem execução de cliente."},
+    {"path": "source/packages/server/src/handlers/cathorizon-ui-state.ts", "scope": "GET/POST ui-state, wallpaper GET/POST/DELETE, autenticação/origem, limites de corpo e no-store/nosniff."},
+    {"path": "source/packages/core/src/cathorizon-ui-state.ts", "scope": "Strings/null, caps, caminhos próprios, magic bytes e 20 MiB; sem conversão genérica para StudioState."},
+    {"path": "source/packages/server/src/routes.ts", "scope": "Ambos os layers constam no grafo de fonte. Não foram exercitados por este auxiliar ou em motor novo nesta conferência."}
+  ],
+  "team_and_available_results": {
+    "record": "analysis/release-0.7.0-team.json",
+    "coordinator_session": "ses_da7d97228ffeSTLlfQIJGvBLXZ",
+    "helpers": [
+      {"number": 1, "session": "ses_da31068acfferfJg5SEIzBl9o3", "report": "analysis/release-0.7.0-provider-delta.json", "observed": "Delta estático concluído; implementação Web Models autorizada. Não presumido aceite de seus arquivos em trabalho."},
+      {"number": 2, "session": "ses_da3104d70ffeXxE43fY7EZykax", "report": "analysis/release-0.7.0-ui-delta.json", "observed": "Comparação inicial concluída; novos controles em integração, sem atribuir prova visual final."},
+      {"number": 3, "session": "ses_da3102fc0ffeUWDObwGa9VdugD", "report": "analysis/release-0.7.0-integration-delta.json", "contract": "analysis/release-0.7.0-client-integrations.md", "observed": "Delta e contrato de fonte dos quatro clientes disponíveis; não comprova execução real dos clientes."},
+      {"number": 4, "session": "ses_da31015b4ffeI5peuiVK04yc1g", "report": "analysis/release-0.7.0-feature-coverage.json", "observed": "35 famílias cobertas; arquivos de backend UI já presentes e lidos, ainda sem aceite de motor atribuído."},
+      {"number": 5, "session": "ses_da30ff5acffezKuEZdxYklT5Z0", "observed": "Plano e documentação desta rodada, conferências estáticas e proposta de atribuição delimitada; sem subdelegação."}
+    ],
+    "main_evidence": [
+      {"path": "analysis/release-0.7.0-native-build.json", "sha256": "77bfebfa90577ece9b974c3fc16351f781e41997b3dcacb5939b8e7d5bdc1b54", "result": "Host 2111488 bytes, 82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d; 10 bridge, 8 unitários Rust, 20 integração e self-test 0.7.0+local; sem motor/perfil."},
+      {"path": "analysis/release-0.7.0-provenance-tests.json", "sha256": "85f15102975e75bc9bee30c977944905d55d9247a3a66d1973863b5f7e322d37", "result": "6 testes finais, zero falhas/erros; substituem os 5 iniciais sem somá-los. O plano de referência conserva o recibo inicial de cinco no snapshot anterior."},
+      {"path": "analysis/release-0.7.0-dependency-resolution.json", "sha256": "742598fc1d61c36c86504fa9795e3d67b8bf9ce4f2657c68455b9add698ee7bc", "result": "8 resoluções read-only, Effect 4.1.0/provider 3.0.19 compartilhados, sem instalar ou alterar lock."}
+    ],
+    "main_checks_reexecuted_by_helper_5": false
+  },
+  "docs_p3_followup": {
+    "current_classification": "NOASSERTION",
+    "historical_p3": "analysis/release-0.6.0-stability-package-review.json",
+    "current_inventory": "source/packages/v5-web/provenance.json",
+    "inventory_reclassified_by_helper_5": false,
+    "historical_artifacts_or_reports_reclassified": false,
+    "authorship_evidence": [
+      "Observação ai-memory 01a2623d-8da5-7340-8731-4402ca183471, sessão ses_da30ff5acffezKuEZdxYklT5Z0, 2026-12-10T23:15:30.853747Z: pedido de criar documentação própria HTML/CSS/JS, com propriedade exclusiva de assets/docs e sem edição dos chunks de produto.",
+      "Histórico da mesma sessão registra manutenção do conteúdo, atualização do tema e uso dos ícones oficiais em 2026-12-10; docs.css e docs.js também declaram funcionamento independente/local em seus comentários.",
+      "Os hashes 0.6.0 de docs/index.html, docs/docs.css e docs/docs.js não aparecem no conjunto de hashes dos manifestos selados 5.0.1-recovered.2 ou 5.6.0. Essa ausência sozinha não comprova autoria; foi usada apenas como verificação complementar."
+    ],
+    "proposal_to_main": "Para a revisão nova, avaliar origin=independent_cathorizon_implementation e licenseFile=LICENSE nos três arquivos próprios HTML/CSS/JS, com vínculo à evidência de criação própria. A proposta não está aplicada e não altera o P3 ou os bytes publicados 0.6.0.",
+    "excluded_from_proposal": ["Ícones por presunção", "Demais assets", "Código/recursos recuperados NOASSERTION", "Módulos 5.0.1 históricos", "JS 5.6.0 e mapas derivados"],
+    "fallback": "Sem atribuição específica demonstrável no inventário novo, conservar NOASSERTION."
+  },
+  "preserved_baseline": [
+    {"path": "analysis/release-0.6.0-engine-inputs.json", "sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8"},
+    {"path": "analysis/version-0.6.0-validation.md", "sha256": "8b1d7db857e91a0c2d3470e1b3f333ba7e4aa49e8bc76714c7f1ab9a98700048"},
+    {"path": "analysis/release-0.6.0-release-notes.md", "sha256": "3f22da5696c73ec1e290e8180aa605cc58b57db8b7568a312f3b6b8cda163ee5"},
+    {"path": "analysis/release-0.6.0-stability-docs-published.json", "sha256": "0851f16951db87a4dd883d397259244cf46eff7bbf56ba4b9ab55f501b7df539"},
+    {"path": "dist/release-0.6.0/release.json", "sha256": "5e49ed5ab1a133596d58a401eb1604621e3a9a2e875b070196a1e95a43830904"},
+    {"path": "dist/release-0.6.0/SHA256SUMS", "sha256": "405b522be1d52a5fa4e260ca8f0fdeb44402cbb0da3646037e27aa55722c511c"},
+    {"path": "dist/release-0.6.0/publication-verification.json", "sha256": "2f1d4ac0351c08fe8f0df99a268536b17b8bdc7a1c69ce57912699f43b8fbc63"}
+  ],
+  "read_only_verification": {
+    "status": "passed",
+    "checked_at_utc": "2026-12-11T21:41:07.907936+00:00",
+    "markdown_documents": 8,
+    "markdown_local_links": 39,
+    "broken_markdown_links": 0,
+    "html_articles": 12,
+    "html_unique_ids": 68,
+    "html_declared_targets": 34,
+    "html_local_targets": 32,
+    "html_external_links": 2,
+    "html_external_destination": "https://github.com/Drakksz/CatHorizon/releases/latest",
+    "broken_html_targets_or_duplicate_ids": 0,
+    "text_utf8_whitespace_and_conflict_markers": "PASS",
+    "inline_handlers_or_scripts": 0,
+    "external_resources": 0,
+    "subject_and_unchanged_asset_hashes_checked": 14,
+    "subject_hash_mismatches": [],
+    "preserved_baseline_hashes_checked": 7,
+    "preserved_baseline_mismatches": [],
+    "only_index_html_changed_among_five_0_6_compiled_docs_assets": true,
+    "authorized_markdown_documents_in_0_6_compiled_inputs": 0,
+    "family_ids_match_completed_reference": 35,
+    "new_route_methods_paths_and_offsets_match": 14,
+    "external_links_fetched": false,
+    "browser_or_product_executed": false,
+    "initial_missing_link_resolved": "O primeiro linkcheck encontrou somente este relatório ainda não criado. Após sua criação, todos os 39 links locais Markdown e 32 alvos HTML conferem."
+  },
+  "execution": {
+    "tools_and_commands": ["rg e leituras direcionadas", "ai-memory memory_read_session_observations para histórico desta sessão", "Python 3.13 -B por stdin, json/html.parser/pathlib/hashlib para vínculos, links, tamanho e SHA-256"],
+    "product_tests_browser_models_network_cargo_build_install_or_github": false,
+    "reference_writes_or_new_binary_analysis": false,
+    "versions_tools_inventories_or_other_owners_sources_edited": false,
+    "environment_or_private_profile_modified": false,
+    "subagents_created": 0,
+    "compiled_docs_asset_changed_with_authorization_before_main_freeze": true
+  },
+  "publication": {"current_stable": "0.6.0", "verified_assets_from_existing_receipt": 27, "version_0_7": "Em desenvolvimento; nenhuma instalação, inferência, publicação ou aceite de motor declarado por este relatório.", "integration_and_publication_already_authorized": true, "additional_permission_step": false},
+  "remaining_limits": [
+    "Arquivos de outros auxiliares continuam em integração; este freeze só identifica os bytes documentais listados.",
+    "Mudanças posteriores em fonte/contratos exigem atualizar a documentação antes do freeze final e capturar novamente seus hashes.",
+    "Status/configuração/exportação/fixtures não comprovam execução real de clientes, inferência ou quota upstream.",
+    "A mudança textual do badge não tem nova validação visual ou prova no motor compilado; o main mantém o QA integrado.",
+    "O hash deste relatório é entregue externamente, evitando autorreferência."
+  ]
+}

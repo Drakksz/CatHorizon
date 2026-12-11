@@ -111,6 +111,202 @@ são conteúdo para republicação.
 
 ## Versões, identidade e procedência
 
+Atualização aprovada localmente: **`0.7.0`**, solicitada para incorporar as novidades
+da referência `5.6.0` em `../gambiarra source/updates/20261211-reference`.
+Equipe e propriedade estão em `analysis/release-0.7.0-team.json`. A referência
+selada permanece somente leitura. Suas 664 regiões JavaScript e os derivados
+estruturais não são TS/TSX autorais recuperados. As diferenças são adaptadas aos
+fontes CatHorizon, preservando marca, configurações, sessões, OFF, protocolos,
+autenticação, grupo Infinite e correções da `0.6.0`. Build, runtime, inferência e
+instalação da `0.7.0` têm recibos próprios. A UI instalada passou 11/11 e o main
+aprovou os 18 gates locais em `analysis/release-0.7.0-acceptance.json`.
+Publicação permanece pendente de recibo remoto; a `0.6.0` abaixo é o baseline histórico.
+
+### Estado e propriedade da atualização 0.7.0
+
+As comparações das 35 famílias estão em
+`analysis/release-0.7.0-{provider-delta,ui-delta,integration-delta,feature-coverage,reference-plan}.json`.
+As implementações já têm provas de fonte próprias, discriminadas abaixo; os
+estados iniciais dessas matrizes continuam descrevendo o baseline comparado.
+Auxiliar 1 mantém Web Models e adaptações de transporte atribuídas; auxiliar 2,
+painéis e hidratação antes da montagem; auxiliar 3, `sync_070`/`test_070` e seus
+guards de procedência; auxiliar 4, compatibilidade UI e harnesses QA. As correções
+P2 dos clientes foram transferidas exclusivamente ao auxiliar 5 e estão congeladas
+com contrato público preservado. Main mantém PC, motion, rotas, versões,
+inventários, build serial e publicação. Não subdelegar.
+
+Nesta fase documental, auxiliar 5 edita exclusivamente oito textos não compilados:
+`AGENTS.md`, `README.md`, `USO.md`, `ENTREGA.md`, `docs/README.md`,
+`docs/source-map.md`, `analysis/version-0.7.0-validation.md` e
+`analysis/release-0.7.0-release-notes.md`. Os freezes
+`analysis/release-0.7.0-docs-prebuild.json` e `release-0.7.0-docs-prebuild-2.json`
+permanecem históricos. O freeze `analysis/release-0.7.0-docs-final.json`
+identifica os oito textos e as evidências após o aceite local; não contém hash
+de si próprio ou do Source ZIP final e não registra upload antecipado.
+`assets/docs/index.html` pertence
+ao main; não o editar nem regenerar o recibo documental anterior. Fontes,
+testes, inventários e relatórios já congelados permanecem fora desta edição.
+Conferências desta fase são somente leitura, sem produto, modelos, Cargo ou build.
+
+As integrações usam endpoint concreto do gateway próprio `4199`, modelos
+permitidos, chave exclusiva e backup/restauração explícitos. Não transportar
+quotas/membership falsos, instalação de CA, interceptação TLS ou alterações
+globais de ambiente/registro da referência Unlimited. Status/listagem são
+somente leitura. Cursor e Antigravity exigem declarar limites de configuração
+e exportação manual enquanto o consumo real não estiver provado. Preserve
+exclusões privadas, `WIRE_VERSION=2.3.0`, protocolos e nove IDs Infinite.
+
+Quota observada, estimativa, desconhecido e erro devem permanecer distintos.
+Reset de cooldown só limpa espera local; não anuncia renovação upstream.
+Preferências `ui-state` são strings/null e não devem ser convertidas
+genericamente para StudioState. O backend de compatibilidade mantém arquivos
+próprios e limite wallpaper de 20 MiB; Studio conserva 25 MiB, OFF e opções.
+Main integra a superfície compatível à UI sem ativar efeitos silenciosamente.
+O PNG extraído da marca Gambiarra não substitui o gato CatHorizon.
+
+Provas de fonte atuais, sem somar reexecuções: Web Models revisão 2 passou
+26 testes/138 asserções, substituindo 25/131 e incluindo corpo chunked limitado
+a 8192 bytes; tipos de oito arquivos/grafo 1.101 sem diagnósticos. UI passou
+26 checks novos e 15 regressões em navegador com respostas/bridge de fixture,
+sem motor compilado. Estado/wallpaper passou 32/145; clientes, 43/260 e tipos
+de quatro arquivos sem diagnósticos. Os dois P2 de clientes foram corrigidos
+com journal da preimage de cada transação e limite HTTP durante a leitura.
+QA dos wrappers passou 44 selftests distintos, sem executar o produto instalado.
+Relatórios e limites estão em `analysis/version-0.7.0-validation.md`.
+
+`analysis/release-0.7.0-coordinator-source-checks-final.json` substitui a prova
+PC/motion anterior: PC fonte 8 testes/86 asserções, WPF próprio 10 checks,
+typecheck direcionado de grafo 1.094 sem diagnósticos; canvas 16 checks por
+facades determinísticas. PC acrescenta focus, window_state, scroll e operações
+UIA por PID/janela com permissão canônica, sem input global ou clipboard.
+Focus e maximize não foram exercitados na WPF; scroll comprova despacho,
+não tratamento universal. Truncamento UIA e canvas zero/reduzido foram corrigidos.
+Motion pausa com blur, página oculta, área zero, offscreen e preferência reduzida;
+o quadro estático acompanha esforço sem criar loop. A UI do updater permite
+retry explícito e adiamento por versão, preservando o instalador verificado.
+O auxiliar 2 concluiu o bootstrap antes da primeira montagem: seis cenários
+focados aprovados em `release-0.7.0-ui-delta.json`, sem repetir ou reatribuir
+os 26+15 anteriores às identidades novas. A espera de hidratação tem prazo de
+1400 ms; erro/timeout libera montagem e descarta resposta tardia sem enviar
+defaults. Um GET e uma instância por documento; valores locais/OFF prevalecem.
+
+`analysis/release-0.7.0-provenance-review-fix.json` registra 18 testes sintéticos
+aprovados, incluindo os seis anteriores e 12 novos, sem somar reexecuções.
+Os guards recusam alteração de inputs históricos e cópia `5.6.0` alegada MIT;
+autoria nova exige evidência específica. Auxiliar 3 devolveu os dois tools
+congelados ao main, sem aplicar selo real. O recibo anterior de seis permanece
+em `release-0.7.0-provenance-tests.json` com sua própria identidade.
+O dry-run real do main falhou em
+`Independent authorship evidence required: packages/core/test/cathorizon-jb-repository.test.ts`.
+O teste já era independente/MIT no inventário `0.6.0`, com hash/tamanho iguais,
+mas ficava fora dos inputs compilados e da lista browser. A correção de herança
+não inventa autoria: aceita somente o registro histórico exato e mantém os
+guards de cópia/derivação `5.6.0`. O recibo próprio
+`analysis/release-0.7.0-provenance-inheritance-fix.json` passou 20 testes,
+incluindo os 18 anteriores e duas regressões, e identifica os dois tools atuais.
+O dry-run anterior continua falha. A rodada posterior
+`analysis/release-0.7.0-provenance-web-inheritance-fix.json` passou 22/22,
+incluindo os 20 anteriores e duas regressões, e o dry-run completo real. Herança
+MIT web legada exige linha histórica preservada e bytes iguais ao inventário
+anterior e à captura compilada `0.6.0`; não fabrica autoria. Nenhuma prova
+sintética aprova o motor. Selo e build posteriores têm recibos separados.
+Transporte passou 19 testes/114 asserções e tipos de três arquivos/grafo 12 sem
+diagnósticos, em `release-0.7.0-transport-adaptations.json`. A suíte legada tem
+11 passes e duas falhas reproduzidas no baseline sob o mesmo ambiente offline;
+não foi aprovada integralmente. Mirrors/rescue preservam rota/effort e não
+repetem geração após escolher o vencedor; corrida não desfaz pedidos já iniciados.
+O grafo integrado `server/src/routes.ts` passou em 1.207 arquivos sem
+diagnósticos, `noEmit`, em `analysis/release-0.7.0-integrated-types.json`;
+não é typecheck global ou runtime. `analysis/release-0.7.0-originals.json`
+conferiu 19 originais: 17 iguais, dois diferentes, exit 1. São os mesmos hashes
+externos de `.exe` e `.cmd` já registrados na estabilidade `0.6.0`, sem
+reescrever manifesto, modificar referência ou declarar PASS global.
+Resolução de oito pacotes em
+somente leitura confirmou Effect `4.1.0` e provider `3.0.19` compartilhados,
+sem instalar dependências ou alterar lock, no relatório
+`analysis/release-0.7.0-dependency-resolution.json`. O host próprio
+`dist/native/CatHorizon.exe`, 2.111.488 bytes, SHA-256
+`82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d`,
+passou em 10 bridge, 8 unitários Rust, 20 integração e self-test `0.7.0+local`,
+sem motor ou alteração de perfil, em `analysis/release-0.7.0-native-build.json`.
+Essas provas nativas não substituem as evidências do motor e da instalação.
+
+O main compilou o motor V5 `20261211-193904-153b53`, 309900800 bytes, SHA-256
+`c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537`,
+em `analysis/release-0.7.0-engine-build.json`. O manifesto
+`analysis/release-0.7.0-engine-inputs.json`, SHA-256
+`8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09`,
+vincula 1828 fontes e 2979 assets. O selo `070-stable-candidate-1` tem
+dry-run/apply/check-only aprovados, com `planned_writes: []` no check e 184
+inputs históricos preservados. A fase `delivery-only` posterior reconferiu
+os inputs sem alterar fonte ou asset; não reaplicar selo completo para os docs.
+
+No motor exato, produto passou 103/103, navegador 10/10 com 16 GETs de assets
+vinculados ao manifesto, sessões 15/15 e gateway 56+54. As três capturas
+compiladas foram revistas sem achados P2; o canvas ficou indisponível na rota
+passiva, portanto os 16 checks de motion continuam fonte/facades. Os ensaios
+de contratos usam fixtures locais e perfis sintéticos, sem login Web Models
+ou consumo real dos quatro clientes externos.
+
+Xingchi `xingchi/gpt-6.1-sol` passou 18/18 no motor exato, em 8,488 s: um prompt,
+um HTTP 200 Responses SSE, sem retry/fallback, reasoning e cabeçalhos canônicos
+preservados. JSONC original ficou intacto; perfil/DB temporários foram removidos.
+A prova não usou o app instalado nem atesta o modelo físico atrás do endpoint.
+Recibo: `analysis/release-0.7.0-configured-inference.json`.
+
+Setup `4038600c…`/354965504 bytes e payload `5c211dda…`/353162776 bytes, com 39
+arquivos, são os bytes locais aprovados a reutilizar. A GUI do setup passou
+13/13 sem instalar. Separadamente, `analysis/release-0.7.0-installation.json`
+confirma instalação/reinstalação reais em 100%, 39/39 arquivos cada, com 18
+configurações, dois DB/WAL e um JSONC original preservados por fase, backups
+iguais e HKCU/PATH/atalhos/scripts conferidos. O root do instalador saiu em 0;
+cleanup forçado limitou-se ao Job próprio, sem processos alheios.
+
+`analysis/release-0.7.0-installed-ui-accepted.json` registra
+`passed_read_only_ui`, 11/11 no motor/host exatos, incluindo gato/cachorro
+desenhados em canvases 60×55. Quatro fingerprints do perfil ficaram iguais.
+O browser teve quatro checkpoints iguais após contabilizar quatro adições
+seguras de chaves antes ausentes, seladas antes da primeira interação; valores
+preexistentes, inclusive OFF, ficaram exatos. `migration_suppressed:1` é
+espelhamento inicial suprimido somente pelo QA, sem escrita no backend;
+`noop_preference_sync_suppressed:0`. POST real tem prova separada nos 103
+contratos com perfil temporário. O cleanup exigiu encerramento forçado do Job
+próprio após `WM_CLOSE`: root parado, árvore vazia, `root_wait_result:0`
+(`WAIT_OBJECT_0`) e root exit 1; não foi saída natural.
+
+As três falhas anteriores permanecem intactas em
+`analysis/release-0.7.0-installed-ui.json`,
+`analysis/release-0.7.0-installed-ui-final.json` e
+`analysis/release-0.7.0-installed-ui-verified.json`. O primeiro teve 11 checks
+funcionais, mas falhou em guard/cleanup; os dois seguintes pararam antes dos
+checks. O recibo `analysis/release-0.7.0-installed-ui-theme-guard.json` registra
+30 selftests e 78 caches CSS gerados, sem somar caches como testes. A causa
+reproduzida em fonte pública foi a omissão de `larpcode-ink` na whitelist de
+IDs; o CSS Ink já passava. `color-mix` foi contraexemplo independente. Somente
+o harness foi corrigido, sem alterar/recompilar produto. Capturas instaladas
+permanecem privadas; a revisão de quatro imagens da primeira tentativa não
+comprova OFF global, handoff executado ou aprovação de toda a UI.
+
+O aceite local do main passou 18/18, vinculando versão `0.7.0`, motor, manifesto
+compilado e setup/payload exatos aos recibos de instalação e UI. O relatório
+da equipe registra `scoped_local_acceptance_passed_publication_pending`.
+
+O Source ZIP candidato é anterior aos documentos finais e não é final. Não
+incluir seu hash nos textos que formarão o próprio ZIP. Snapshot, pacote final,
+push/tag/upload e conferência remota pertencem ao main. Após publicação,
+um novo recibo e atualização dos oito textos na branch registrarão o fato,
+sem mover tag nem substituir Source ZIP ou assets publicados.
+
+Use `tools/sync_070_provenance.py` na rodada atual, preservando os sincronizadores
+históricos. Os 1.517 módulos e 22 textos de origem `5.0.1` conservam sua
+causalidade; adaptações motivadas pelos JS `5.6.0` recebem vínculos novos.
+Os 944 módulos/mapas estruturais não são fontes autorais recuperados. Material
+`NOASSERTION`, inclusive o P3 Docs histórico, não muda para MIT por derivação.
+Uma proposta documentada de autoria dos Docs próprios exige evidência específica
+e atualização de inventário pelo main, sem reescrever a release `0.6.0`.
+
+### Baseline publicado 0.6.0
+
 A versão **`0.6.0`** está publicada stable/latest, tag `v0.6.0`, commit
 `965f798da2c1fe623b1619802c751fd3ba097dc2`, com 27 assets conferidos em
 2026-12-11T11:02:59.933383+00:00. Recibo público
@@ -134,8 +330,8 @@ históricas em relatórios, licenças ou inventários para simular uma atualiza�
 Cada nova entrega de atualização exige uma nova versão; nunca reutilize o
 rótulo de uma entrega anterior. Aplique SemVer conforme o alcance: patch para
 correções, minor para funcionalidades compatíveis e major para mudanças
-incompatíveis. O coordenador avalia e registra a escolha. A entrega em curso é
-`0.6.0`, posterior ao baseline publicado `0.5.0`, mantendo a recuperação selada
+incompatíveis. O coordenador avalia e registra a escolha. A entrega concluída
+`0.6.0`, posterior ao baseline publicado `0.5.0`, manteve a recuperação selada
 `5.0.1-recovered.2`. Este auxiliar produz o site próprio `/docs/`, com navegação,
 pesquisa local e guias baseados no source. O restante do escopo e a equipe são
 mantidos pelo main em `analysis/release-0.6.0-team.json`; a área documental não
@@ -175,10 +371,11 @@ independente explícita no inventário: nota P3 conservadora, sem reclassificaç
 Os inputs compilados, a tag, o Source ZIP e os assets publicados estão congelados.
 Os documentos nesses artefatos retratam o freeze pré-publicação, identificado
 por `analysis/release-0.6.0-stability-docs-final.json`, que continua intacto.
-Os oito textos não compilados atuais da árvore de fontes registram o recibo
-remoto e a limpeza posterior. Sua sincronização documental na branch preserva
-o commit da tag, o Source ZIP e os assets testados. Este freeze não declara
-commit ou push posterior dos documentos; o auxiliar não edita `github/`.
+Os oito textos não compilados daquela etapa registraram o recibo remoto e a
+limpeza posterior. O main confirmou a sincronização e o push documental na branch
+no commit `d6f95efe1100a343b2ded50e94559ce311da4595`, também identificado no
+registro da equipe `0.7.0`. Isso preserva commit da tag, Source ZIP e assets
+testados `0.6.0`; não representa publicação `0.7.0`. O auxiliar não edita `github/`.
 As notas públicas da release vieram de `analysis/release-0.6.0-publication-notes.md`.
 
 `analysis/release-0.6.0-stability-publication-recovery.json` preserva a falha
@@ -223,7 +420,7 @@ interrompidos; preserve os registros de setup `1fa7a702…`, payload `a68fe4a6�
 históricos. O push `c9802ec5104f61d366aa802e799d4b96ee208362` é anterior às
 correções `0.4.0`; não o apresente como publicação delas.
 
-Nesta retomada `0.6.0`, o auxiliar 5 é dono exclusivo de `docs/`, novos arquivos
+Na rodada histórica `0.6.0`, o auxiliar 5 foi dono exclusivo de `docs/`, novos arquivos
 em `source/packages/v5-web/assets/docs/`, `AGENTS.md`, `README.md`, `USO.md`,
 `ENTREGA.md`, `analysis/version-0.6.0-validation.md` e notes novas se necessárias.
 Não edita UI existente, backend, native, versões, ferramentas, inventários,
@@ -938,9 +1135,17 @@ fontes e confirmar o manifesto antigo, aplique o selo novo. A partir da raiz:
 ```powershell
 $bun = "$env:LOCALAPPDATA\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe"
 & $bun install --cwd source --frozen-lockfile --ignore-scripts
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.6.0 -BunPath $bun -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.6.0-novo-build
-python -B tools\verify_release.py dist\release-0.6.0-novo-build
+powershell -NoProfile -File tools\build_release.ps1 -Version 0.7.0 -BunPath $bun -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.7.0-novo-build
+python -B tools\verify_release.py dist\release-0.7.0-novo-build
 ```
+
+Sem `-EngineCli`, `build_release.ps1` chama o builder do motor, não apenas o
+host. O comando separado já executado para o motor desta rodada foi
+`powershell -NoProfile -File tools/build_source.ps1 -Target Cli -Version 0.7.0`.
+Para reaproveitar o motor aprovado, informe `-EngineCli`, `-SourceBuildReport`,
+`-SourceBuildInputs` e `-NativeDesktop` compatíveis, em saída livre. Os relatórios
+do builder e o manifesto capturado devem identificar os mesmos bytes. Esta
+rodada documental não executa esses comandos nem exige novo build.
 
 Após a limpeza de `node_modules`, targets Cargo e do package extraído, reinstale
 as dependências do lockfile e use os helpers instalados de `engine/deps` ou
@@ -951,10 +1156,11 @@ exige esses helpers; consulte `README.md` e `USO.md`. A saída deve estar livre:
 recusa diretórios existentes. Use uma saída identificada para um novo build e
 preserve o build final anterior até validar sua substituição.
 
-Para reconstruir somente o instalador a partir de um payload validado:
+Para reconstruir somente o instalador após existir um payload `0.7.0` validado,
+em uma saída livre e com metadados compatíveis:
 
 ```powershell
-powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.6.0\CatHorizon-Payload.zip -OutputPath .\dist\release-0.6.0\CatHorizon-Setup.exe
+powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.7.0-novo-build\CatHorizon-Payload.zip -OutputPath .\dist\release-0.7.0-installer-rebuild\CatHorizon-Setup.exe
 ```
 
 Rode testes proporcionais às mudanças e as verificações exigidas pelo componente,
@@ -1018,18 +1224,33 @@ sem push ou um upload não conferido deve ser relatado como pendente.
 
 ## Armazenamento, evidências e limpeza
 
-Use `tools/clean_build_outputs.py` para selecionar builds e releases antigos por
-seus manifestos e relatórios. Comece sempre pelo plano sem exclusão:
+A solicitação explícita atual exige remover versões antigas e outputs de build
+locais após publicar a `0.7.0` e conferir seus hashes remotos, mantendo a SOURCE
+editável em `CatHorizon/source`, o snapshot publicável, a instalação e seu
+perfil intactos. Essa solicitação supera a preferência anterior de conservar
+um build final e uma distribuição local. Não depende de nova permissão.
+
+O helper histórico abaixo permite consultar a seleção base; ele não representa
+o plano total atual de limpeza:
 
 ```powershell
-python -B tools\clean_build_outputs.py --keep-builds 1 --keep-release release-0.6.0
+python -B tools\clean_build_outputs.py --help
 ```
 
-Confira os candidatos e, quando a limpeza fizer parte do trabalho solicitado,
-aplique o mesmo plano com `--execute`. Preserve o build final, a release atual,
-fontes, originais de referência e trabalho alheio. Use `--keep-release` para
-preservar outras saídas necessárias. Não limpe durante compilações, instalações
-ou validações que dependam desses arquivos.
+O main prepara helper/plano por identidades para cinco escopos: quatro seleções
+de antigos/candidatos, backups, Desktop antigo e targets Rust, mais os outputs
+finais locais de build/distribuição `0.7.0` e três binários Desktop `0.7.0`.
+Os binários finais só entram após equivalência com os hashes publicados e
+distribuição online conferida. Arquive documentos, manifestos e evidências
+antes de remover seus diretórios. A avaliação de `node_modules` também pertence
+ao main; não se presume que tenha sido excluído.
+
+Fontes editáveis, originais de referência, snapshot, instalação/perfil, evidências
+arquivadas e trabalho alheio são protegidos. Não limpe enquanto build,
+instalação, pacote, publicação ou validação ainda dependerem desses outputs.
+Um plano não comprova remoção nem espaço liberado. Os totais reais e seus
+limites terão recibo e atualização dos oito textos pós-publicação próprios;
+o freeze pré-publicação não depende da execução da limpeza.
 
 A ferramenta arquiva documentos pequenos de topo dos diretórios removidos em
 `analysis/build-output-history/`; preserve ou arquive separadamente as demais
@@ -1589,10 +1810,53 @@ Diferencie sempre:
   Motor instalado, build final, distribuição, perfis, fontes e evidências intactos.
   Os oito textos atuais da branch registram esses recibos; tag/ZIP/assets da
   release mantêm o retrato imutável do freeze pré-publicação.
-- **Estado atual:** `0.6.0` publicada stable/latest; atualização documental da
+- **2026-12-11 — desenvolvimento `0.7.0`:** minor para novidades da referência
+  `5.6.0`, comparações estáticas das 35 famílias e plano de procedência concluídos.
+  Web Models revisão 2 26/138, UI 26+15 em fixtures, estado/wallpaper 32/145,
+  clientes corrigidos 43/260 com journal e HTTP limitado; QA wrappers 44 selftests.
+  PC 8/86, WPF 10, tipos grafo 1.094 sem diagnósticos; motion 16 em facades,
+  com três achados revistos corrigidos e tentativas anteriores preservadas.
+  Updater com retry/adiamento; bootstrap antes da montagem 6/6, sem repetir os
+  26+15 anteriores. Herança de procedência corrigida 20/20, incluindo 18 casos
+  anteriores, após dry-run real recusado; nenhum selo real presumido.
+  Transporte 19/114; suíte legada 11 passes/2 falhas, reproduzidas no baseline
+  e mantidas como falhas. Rotas integradas: grafo 1.207 sem diagnósticos;
+  originais 17/19, exit 1, mesmas divergências externas `0.6.0`.
+  Resolução de oito pacotes sem execução.
+  Host `82579a87…`/2.111.488 bytes, 10 bridge,
+  8 unitários Rust, 20 integração e self-test `0.7.0+local`, sem motor/perfil.
+  Sem declaração de motor, instalação, inferência ou publicação nova aprovada.
+  Origens `5.0.1`/`5.6.0`, `NOASSERTION`, marca própria e exclusões preservadas.
+- **2026-12-11 — provas locais `0.7.0`:** guards finais 22/22 e dry-run completo;
+  selo `070-stable-candidate-1`, `check-only []`, 184 inputs históricos preservados.
+  Motor `20261211-193904-153b53`/`c37c655f…`, 309900800 bytes, manifesto
+  `8f4983d5…`, 1828 fontes/2979 assets. Produto 103/103, navegador 10/10 com
+  16 GETs de assets, sessões 15/15 e gateway 56+54; três PNGs sem P2 no recorte.
+  Canvas indisponível na rota passiva, sem reatribuir os 16 checks de fonte.
+  Xingchi 18/18, um prompt/HTTP 200 Responses SSE, 8,488 s, sem fallback/retry,
+  JSONC preservado e perfil/DB temporários removidos. Setup GUI 13/13 separado
+  de instalação/reinstalação reais, 100%/39 arquivos cada, preservação por fase.
+  Primeira UI instalada falhou no agregado apesar de 11 checks funcionais e
+  quatro checkpoints iguais; segunda falhou antes dos checks no guard de
+  inicialização de preferências, com três checkpoints de perfil iguais e
+  cleanup confirmado. A terceira também falhou antes dos checks. Os três
+  recibos permanecem históricos; nenhum foi reclassificado como PASS.
+- **2026-12-11 — aceite local e freeze documental `0.7.0`:** UI instalada
+  aceita 11/11, quatro fingerprints do perfil iguais e quatro checkpoints
+  do browser iguais, com quatro defaults seguros adicionados antes do selo
+  anterior à interação. Um espelhamento inicial suprimido somente pelo QA,
+  sem escrita de backend ou contagem como no-op. Cleanup forçado do Job próprio
+  após `WM_CLOSE`, root parado, árvore vazia, espera 0 e exit 1. Guard de tema:
+  30 selftests/78 caches; ID `larpcode-ink` faltava, CSS Ink já passava;
+  `color-mix` é caso separado. Main aprovou 18 gates locais e concluiu a equipe;
+  oito textos em `analysis/release-0.7.0-docs-final.json`, sem editar compilados.
+- **Estado atual:** `0.7.0` aprovada localmente, publicação pendente; `0.6.0` publicada stable/latest
+  permanece baseline, com 27 assets e manifestos preservados. Estado novo em
+  `analysis/version-0.7.0-validation.md`. A atualização documental anterior da
   branch registra publicação verificada e limpeza concluída nos escopos
   identificados, com freeze em `analysis/release-0.6.0-stability-docs-published.json`.
-  Este registro não declara push dos documentos posteriores nem limpeza de todo o PC.
+  O push documental `0.6.0` foi confirmado pelo main em `d6f95efe…`; a atualização
+  atual não declara publicação `0.7.0` nem limpeza de todo o PC.
   `0.5.0` permanece publicação histórica,
   commit `0072ef9d7798d17e3a2aa468039b3462b1d41f65`, 23 assets conferidos em
   `analysis/build-output-history/dist/release-0.5.0/publication-verification.json`. Os documentos selados

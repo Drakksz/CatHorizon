@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "decision": "Minor compatível solicitada pelo operador para integrar novidades da referência 5.6.0 ao CatHorizon.",
+  "previous_release": "0.6.0",
+  "previous_release_tag_commit": "965f798da2c1fe623b1619802c751fd3ba097dc2",
+  "previous_documentation_commit": "d6f95efe1100a343b2ded50e94559ce311da4595",
+  "previous_compiled_manifest_sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8",
+  "pre_edit_baseline": {"compiled_inputs_checked": 4798, "mismatches": 0},
+  "version_inputs_changed": ["source/VERSION", "native/desktop/Cargo.toml", "native/desktop/Cargo.lock", "native/installer/Cargo.toml", "native/installer/Cargo.lock", "source/packages/cli/script/v5-web-assets.ts", "tools/build_source.ps1", "tools/build_release.ps1"],
+  "dependency_versions_changed_by_version_edit": false,
+  "wire_protocol_version_changed": false,
+  "historical_artifacts_relabelled": false,
+  "recovery_origin": "Os módulos recuperados 5.0.1 permanecem identificados como tal. Diferenças 5.6.0 são adaptações novas com evidências próprias; não há TS/TSX autoral recuperado no pacote novo.",
+  "source_tests": {"command": "python -B tools/test_070_provenance.py", "passed": 5, "failed": 0, "scope": "Migração sintética, preservação histórica, licença, idempotência e recusa de inputs alterados após build"},
+  "limits": ["A decisão de versão e os testes de procedência não comprovam funcionamento, instalação ou publicação da 0.7.0.", "Recibos e artefatos publicados da 0.6.0 permanecem preservados."]
+}

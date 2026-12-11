@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.7.0",
+  "responsible": "auxiliar 3 dos mesmos cinco; sem subdelegação",
+  "recorded_at_utc": "2026-12-11T22:35:07.0092895Z",
+  "status": "legacy_web_mit_inheritance_fixed_22_tests_and_real_dry_run_passed_tools_frozen",
+  "scope": {
+    "authorization": "Transferência exclusiva temporária dos dois tools 070 para corrigir a herança MIT web legada e repetir o dry-run completo em modo somente leitura, com as mesmas 34 inscrições da coordenação.",
+    "files_edited": ["tools/sync_070_provenance.py", "tools/test_070_provenance.py"],
+    "new_report": "analysis/release-0.7.0-provenance-web-inheritance-fix.json",
+    "team_record": "analysis/release-0.7.0-team.json",
+    "other_agents_results": "Não reexecutados nem certificados por esta correção.",
+    "real_inventories_written": false,
+    "seal_applied": false,
+    "product_model_build_installation_or_github_executed": false,
+    "inference_helper_executed": false
+  },
+  "reproduction": {
+    "path": "packages/v5-web/assets/_assets/cathorizon-ascii-scenes.js",
+    "historical_web_inventory": "source/packages/v5-web/provenance.json",
+    "historical_compiled_manifest": "analysis/release-0.6.0-engine-inputs.json",
+    "manual_adaptation_present": false,
+    "license": "MIT",
+    "origin": "cathorizon-0.2.0",
+    "transformation": "Original CatHorizon 0.2.0 web asset (MIT; OpenNexus-inspired designs attributed in notices/OpenNexus-LICENSE)",
+    "licenseFile_present": false,
+    "sha256": "49320829a5e436bf18a19c0996849c9e034747c1339758e2cc568ba2eaf3ada5",
+    "bytes": 143072,
+    "current_matches_historical_web_hash_and_size": true,
+    "current_matches_compiled_hash_and_size": true,
+    "github_snapshot_source_bytes_equal": true,
+    "before": "Independent authorship evidence required: packages/v5-web/assets/_assets/cathorizon-ascii-scenes.js",
+    "after": "PASS: chamada somente leitura aceita o registro inteiro sem alterar licença, origem, transformação ou acrescentar licenseFile/authorshipEvidence.",
+    "method": "Comparação dos bytes reais com inventários e snapshot; execução direta do guard sobre uma cópia em memória do registro, antes e depois da correção."
+  },
+  "change": {
+    "cause": "O guard web exigia a origem independente canônica e licenseFile=LICENSE, embora os assets próprios MIT da 0.2.0 usassem uma atribuição histórica distinta e já estivessem vinculados ao manifesto compilado 0.6.0.",
+    "fix": "O ramo web passa a aceitar também uma linha anterior MIT quando seu SHA-256 e tamanho inteiros, o registro correspondente em web_inputs 0.6.0 e os bytes atuais são idênticos. Licença, origem, transformação e licenseFile da linha planejada devem permanecer iguais aos históricos. A linha é preservada sem fabricar nova evidência ou reclassificar a origem.",
+    "preserved_precedence": "Os guards de cópia 5.6.0 por caminho/identidade e de reason iniciado por '5.6.0 adaptation:' continuam anteriores à herança. Material recuperado/derivado recebe NOASSERTION; inscrição independente conflitante é recusada.",
+    "refusals": "Arquivo legado alterado, novo caminho, linha inventariada sem captura compilada ou re-hash apenas do inventário atual não obtêm esta herança e continuam exigindo evidência.",
+    "canonical_independent_branch": "Preservado o contrato anterior dos registros independentes canônicos; a mudança acrescenta apenas a elegibilidade estrita dos registros MIT legados.",
+    "cli_changed": false,
+    "authorship_evidence_created": false,
+    "real_web_guard_observations": [
+      {"path": "_assets/cathorizon-ascii-scenes.js", "license_after": "MIT", "entire_row_preserved": true},
+      {"path": "_assets/cathorizon-catalog.json", "license_after": "MIT", "entire_row_preserved": true},
+      {"path": "_assets/cathorizon-studio.css", "license_after": "NOASSERTION", "basis": "Bytes alterados e inscrição explícita de derivação nas 34 inscrições existentes."},
+      {"path": "_assets/cathorizon-studio.js", "license_after": "NOASSERTION", "basis": "Bytes alterados e inscrição explícita de derivação nas 34 inscrições existentes."}
+    ]
+  },
+  "validation": {
+    "cwd": "tools",
+    "command_observed": "python -B -c \"import sys,unittest; result=unittest.TextTestRunner(stream=sys.stdout,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName('test_070_provenance')); sys.exit(not result.wasSuccessful())\"",
+    "equivalent_cli_from_product_root": "python -B tools/test_070_provenance.py",
+    "passed": 22,
+    "failed": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "elapsed_seconds": 91.055,
+    "previous_methods_included": 20,
+    "new_methods": 2,
+    "new_cases": [
+      "test_legacy_web_mit_origin_inherits_exact_compiled_bytes_without_canonical_metadata",
+      "test_legacy_web_changed_new_or_unbound_mit_still_needs_evidence_and_copy_guard_wins"
+    ],
+    "coverage": "Herança da origem legada sem licença canônica ou manualAdaptations; preservação integral no guard e no planejamento full; recusa de alteração de mesmo tamanho, re-hash do inventário sem prova compilada, caminho novo e linha sem captura; precedência de cópia/derivação e recusa de inscrição MIT conflitante.",
+    "isolation": "Fixtures descartáveis; somente nelas há alterações de inventário e aplicação do plano de teste. Nenhum inventário real ou referência foi escrito.",
+    "python_syntax": "PASS por ast.parse nos dois tools",
+    "source_hashes_unchanged_during_final_tests": true,
+    "evidence": "<TEMP>/opencode/cathorizon-070-provenance-web-inheritance-final-0807659892d4432eb2efbf28bd0de64f.log",
+    "evidence_sha256": "4f2ac11113b8550be3439ff3cea5f06095fcc8d4d5dc9aa77643f6cba1b1a9e4",
+    "earlier_runs_added_to_total": false,
+    "intermediate_attempt": {
+      "tests_passed": 22,
+      "elapsed_seconds": 85.650,
+      "wrapper_exit_code": 1,
+      "decisive_error": "Source changed during web inheritance tests.",
+      "cause": "O auxiliar acrescentou uma asserção de re-hash no teste durante essa execução; a proteção de hashes invalidou corretamente o freeze da tentativa. O tool sync não foi alterado durante a execução.",
+      "evidence": "<TEMP>/opencode/cathorizon-070-provenance-web-inheritance-7b12f7178dbf4c2f8b2f5c7379cf6027.log",
+      "evidence_sha256": "61aabdc254e0502dfc1de510e5cb44333b5c528086eea48b15d411660a030921",
+      "counted_for_final_freeze": false
+    }
+  },
+  "real_full_dry_run": {
+    "cwd": "CatHorizon",
+    "command": "python -B tools/sync_070_provenance.py --dry-run --build-revision 070-stable-candidate-1 --register-adaptations-from \"${USER_HOME}/AppData/Local/Temp/opencode/cathorizon-070-registrations.json\" --include-evidence analysis/release-0.7.0-reference-plan.json --include-evidence analysis/release-0.7.0-feature-coverage.json --include-evidence analysis/release-0.7.0-provenance-review-fix.json --include-evidence analysis/release-0.7.0-provenance-inheritance-fix.json",
+    "registration_count": 34,
+    "registration_file_sha256": "cbff8fcf708b6029bcbd4d23cb2db0b02420708ba2391691a475a764e41a5cfd",
+    "registration_file_modified": false,
+    "exit_code": 0,
+    "ok": true,
+    "mode": "dry-run",
+    "build_revision": "070-stable-candidate-1",
+    "historical_delivery_inputs_verified": 184,
+    "web_assets": 2979,
+    "required_inputs": 4816,
+    "delivery_inputs": 217,
+    "dependency_alignment": true,
+    "new_reference_seal_sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a",
+    "planned_writes": [
+      "source/packages/v5-recovery/current-integration.json",
+      "source/packages/v5-recovery/integration.json",
+      "source/packages/v5-recovery/provenance.json",
+      "source/packages/v5-recovery/resources.json",
+      "source/packages/v5-web/provenance.json"
+    ],
+    "writes_applied": 0,
+    "source_or_asset_files_modified": false,
+    "compiled_manifest_created": false,
+    "product_validation_passed": false,
+    "other_authorship_false_blocker_observed": false,
+    "evidence": "<TEMP>/opencode/cathorizon-070-web-inheritance-real-dryrun-f226204ddc294e6e9d0ba87929c0c643.log",
+    "evidence_sha256": "23c381bfa5d44e8de0175b7eb29e6d269caea6c91a170bd4c30882f46c0103b2",
+    "stderr_evidence": "<TEMP>/opencode/cathorizon-070-web-inheritance-real-dryrun-f226204ddc294e6e9d0ba87929c0c643.log.stderr",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "limits": "Resultado para as 34 inscrições e quatro evidências listadas sobre a árvore lida nesta execução; o novo recibo ainda não fazia parte da seleção. Não comprova selo aplicado, UI final, build ou idempotência do selo real. A coordenação deve repetir sua seleção final após os freezes restantes."
+  },
+  "files": [
+    {"path": "tools/sync_070_provenance.py", "bytes": 29220, "sha256": "b007b92d293c3aa27dc8dd8ae0d9af6143c28ac6ce1f5eeecb90e6bb0449acbc", "previous_bytes": 28268, "previous_sha256": "021cd735366708619d6d58c5b16d70910cd7dc097544e17dd9279d54dcf458fc"},
+    {"path": "tools/test_070_provenance.py", "bytes": 32959, "sha256": "75f40c4fdd2227d7e7f63e3953386bf3692a36cac5094761cbde46827cf6861d", "previous_bytes": 27146, "previous_sha256": "11b654cf1a20d3cb64ff7bd6260b083635e7719c1cd9ad75d6d3ccf6113e6deb"}
+  ],
+  "preservation": [
+    {"path": "analysis/release-0.7.0-provenance-inheritance-fix.json", "sha256": "03018ecebee40e8caad5ea46adf57eed57cef4e654c03834c207443b10276977", "unchanged": true, "historical_result": "20 PASS e hashes anteriores dos tools, preservados como baseline."},
+    {"path": "analysis/release-0.7.0-provenance-review-fix.json", "sha256": "3ab6cae9ddcbe1fff406ff63beba46efe708d9eca62f64f73d2def5fb3b50c02", "unchanged": true, "historical_result": "18 PASS anteriores."},
+    {"path": "analysis/release-0.7.0-provenance-tests.json", "sha256": "85f15102975e75bc9bee30c977944905d55d9247a3a66d1973863b5f7e322d37", "unchanged": true, "historical_result": "6 PASS anteriores."},
+    {"path": "analysis/release-0.6.0-engine-inputs.json", "sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8", "unchanged": true},
+    {"path": "tools/sync_060_provenance.py", "sha256": "7f65d35f98e40a3d3815436979d42cf0c77bc5421f4b15e90096ffb38f7a7070", "unchanged": true},
+    {"path": "tools/sync_040_provenance.py", "sha256": "37bacfdc447450a9c7db822d9bbec0826b32ea7ebda8bbb00dee2c76c07cc2e7", "unchanged": true},
+    {"path": "tools/sync_030_provenance.py", "sha256": "45591aec7a729544b155206ed9c224c805dabe06e692fa19889268cc7fcc0fca", "unchanged": true},
+    {"path": "tools/test_060_provenance.py", "sha256": "08967e622661805b20b407fd6a699a79ae175b508b72e53688d10d4b19bdc40c", "unchanged": true},
+    {"path": "source/packages/v5-recovery/integration.json", "sha256": "00122f484fbcb3ab9c53e464c9bfc777bfcf32be07e923b3f94198eebc3a5449", "unchanged": true},
+    {"path": "source/packages/v5-web/provenance.json", "sha256": "bea6b4de3f8711d3b7a103a121bbb6128cec6053d59473b6fb789d3994d8dfe5", "unchanged": true},
+    {"path": "../gambiarra source/updates/20261211-reference/delivery-manifest.json", "sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a", "unchanged": true}
+  ],
+  "freeze": {
+    "tool_files": 2,
+    "edits_complete": true,
+    "source_unchanged_during_final_tests": true,
+    "no_more_tool_edits_planned": true,
+    "ownership_returned_to_main": true,
+    "next_step": "Main integra este recibo à seleção final e retoma os gates restantes de UI, selo e build; esta correção não aplica o selo."
+  },
+  "limits": [
+    "22 métodos distintos na rodada final, incluindo os 20 anteriores e duas regressões novas. Rodadas e subcasos não somados como novos testes.",
+    "A elegibilidade adicional depende da concordância exata entre inventário web anterior, web_inputs compilados 0.6.0 e bytes atuais. Não concede MIT por nome, origem textual ou presença no snapshot apenas.",
+    "O dry-run real planejou cinco inventários em memória e terminou sem outro bloqueio nesta seleção. Os hashes dos inventários reais continuaram iguais aos anteriores.",
+    "Sem mudança em fonte funcional, assets, inventários reais, sincronizadores históricos, relatórios anteriores ou referências. O helper Xingchi e seu observador no Temp permanecem intactos e não foram executados.",
+    "Sem subdelegação, leitura de configuração pessoal, inferência, alteração de egress, produto, instalação, Cargo, build, GitHub ou publicação."
+  ],
+  "publication": {"executed_by_aux3": false, "artifact_acceptance": "Pendente dos gates e das provas próprias do main."}
+}

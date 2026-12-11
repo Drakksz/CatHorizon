@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "success": false,
+  "recorded_at_utc": "2026-12-11T22:40:59.211268+00:00",
+  "runs": [
+    {
+      "name": "product",
+      "tool": "tools/check_070_product.py",
+      "exit_code": 1,
+      "report": "analysis/release-0.7.0-compiled-product.json",
+      "report_sha256": "d88d492d5ee24a95fb1027ca43ece6a2dfb781eea1da1327014a380dee0bd641",
+      "status": "failed",
+      "success": null,
+      "checks": 98,
+      "error": "AssertionError: compiled_panels_passed"
+    }
+  ],
+  "engine_sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+  "compiled_inputs_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+  "personal_profile_used": false,
+  "remote_model_called": false,
+  "error": "ValueError: Compiled QA failed in product",
+  "finished_at_utc": "2026-12-11T22:41:09.506212+00:00",
+  "limits": [
+    "Exact 0.7.0 engine with disposable profiles and local HTTP/SSE fixtures; no real model or personal account.",
+    "Individual reports retain failed attempts and process cleanup results. Source tests are recorded separately."
+  ]
+}

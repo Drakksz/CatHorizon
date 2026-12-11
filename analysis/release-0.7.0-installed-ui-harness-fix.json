@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.7.0",
+  "responsible": "Auxiliar 4, sessão ses_da31015b4ffeI5peuiVK04yc1g; mesmos cinco auxiliares, sem subdelegação",
+  "verified_at_utc": "2026-12-11T23:00:59.899706+00:00",
+  "status": "installed_wrapper_fixed_26_synthetic_selftests_passed_runtime_rerun_pending_main",
+  "scope": "Corrigir somente a supressão do primeiro espelhamento de aparência no teste de preservação e a espera do processo raiz depois do encerramento do Job. Nenhum produto, navegador, modelo ou build foi executado nesta correção.",
+  "changed_files": [
+    "tools/run_070_installed_ui.py",
+    "analysis/release-0.7.0-installed-ui-harness-fix.json"
+  ],
+  "tool_freeze": {
+    "path": "tools/run_070_installed_ui.py",
+    "previous_sha256": "a70cb3a49cb2c28d45534a158ec8f511b336a8e24a25d83d5ad56a4999f780ed",
+    "sha256": "abeb4902c7e9f8402b3959be3248098f83cd1beb5cf7db21295d2b76fa1b15ef",
+    "bytes": 54267,
+    "lines": 921,
+    "compiled_engine_input_changed": false
+  },
+  "observed_failure_preserved": {
+    "path": "analysis/release-0.7.0-installed-ui.json",
+    "sha256": "fb9077d864ea269f4477e255db03ff799e715cad506bc4d9f0392b800a44b33a",
+    "aggregate_status": "failed",
+    "ui_checks_passed": 11,
+    "ui_checks_total": 11,
+    "equal_profile_checkpoints": 4,
+    "blocked_first_appearance_posts": 3,
+    "console_errors_from_aborts_reported": 3,
+    "cleanup": {"root_stopped": false, "tree_termination_confirmed": true, "forced_owned_job": true},
+    "reclassified_as_pass": false
+  },
+  "fixes": [
+    {
+      "id": "INSTALLED070-FIRST-MIRROR",
+      "before": "Com ui-state.json ausente e preferências já salvas no navegador, o primeiro POST que tenta espelhá-las era bloqueado como mutação, embora os quatro fingerprints permanecessem iguais.",
+      "after": "No attachment e antes de qualquer interação, lê somente as dez chaves de aparência conhecidas do localStorage do frame principal. O ramo novo exige arquivo API ausente no baseline e no momento do POST, envelope sem duplicações, payload de até 1 MiB e dicionário exatamente igual a todas as entradas não nulas desse snapshot. Cada valor precisa ter formato de aparência reconhecido, sem marcadores de credenciais. Origem, frame principal, performance.timeOrigin e preferências atuais precisam continuar idênticos. POST com query, Content-Type diferente, frame alheio ou parâmetro divergente continua bloqueado.",
+      "receipt": "Conta migration_suppressed separadamente de noop_preference_sync_suppressed. A resposta local não encaminha a escrita nem cria o arquivo API. O comportamento POST real do produto permanece fora desta prova.",
+      "preservation": "Mantém o fingerprint completo anterior à criação do host e os quatro checkpoints existentes sem relaxamento. Acrescenta três checkpoints de igualdade da aparência/frame desde o attachment; somente booleanos são publicados. Divergência observada invalida o baseline mesmo se restaurada depois.",
+      "bounds": {"request_and_browser_snapshot_bytes": 1048576, "browser_value_utf16_code_units": 262144, "known_appearance_keys": 10},
+      "proof": "Mocks exercitam três primeiros espelhamentos iguais, zero encaminhamento e arquivo ausente, sem mudanças no fingerprint. Contraexemplos cobrem valor distinto, parcial, chave desconhecida, remoção, coerção, duplicação, excesso de tamanho, arquivo API existente, frame/documento/origem diferentes, alteração do navegador, valor sensível, MIME e query."
+    },
+    {
+      "id": "INSTALLED070-ROOT-SIGNAL",
+      "before": "Após TerminateJobObject, o Job podia ficar vazio antes de o handle do processo raiz sinalizar; exit_code consultado cedo registrava root_stopped=false.",
+      "after": "Usa um prazo total limitado, mantém os handles abertos e aguarda WaitForSingleObject(owner.process, prazo_restante) antes da consulta final de saída. Aceita somente WAIT_OBJECT_0 e WAIT_TIMEOUT; falha e status inesperados reprovam. Job vazio e raiz encerrada são avaliados separadamente. Registra root_wait_result, root_exit_code e forced_owned_job; saída forçada 1 não é descrita como natural.",
+      "proof": "Mock reproduz Job vazio com handle ainda não sinalizado e saída 1 após a espera; verifica ordem e timeout restante. WAIT_TIMEOUT conserva root_stopped=false; WAIT_FAILED e WAIT_ABANDONED reprovam. Handles continuam sendo fechados mesmo nas falhas. A regressão de raiz já encerrada com descendente vivo permanece."
+    }
+  ],
+  "validation": {
+    "command": "py -3.13 -B tools/run_070_installed_ui.py --self-test",
+    "result": "PASS",
+    "groups": [3, 6, 17],
+    "distinct_tests_this_command": 26,
+    "new_dedicated_tests": 3,
+    "existing_dedicated_tests": 14,
+    "historical_helper_tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "final_observed_group_seconds": [0.050, 0.008, 1.072],
+    "syntax": "ast.parse e compile em memória PASS, sem pyc",
+    "primary_evidence": "Saída desta sessão: Ran 3 tests / OK; Ran 6 tests / OK; Ran 17 tests / OK. O primeiro passe desta correção não é somado como teste novo.",
+    "new_test_names": [
+      "test_initial_mirror_is_suppressed_separately_with_unchanged_browser_and_absent_api_file",
+      "test_initial_mirror_refuses_payload_file_frame_browser_and_sensitive_value_changes",
+      "test_empty_job_waits_for_root_signal_before_exit_query_and_checks_windows_status"
+    ],
+    "production_configuration_read_or_written": false,
+    "synthetic_profile_files_only": true,
+    "product_executed": false,
+    "browser_executed": false,
+    "model_requested": false,
+    "build_or_github_executed": false,
+    "subdelegation": false
+  },
+  "preserved_sha256": {
+    "tools/check_070_session_runtime.py": "6486c916fd9fc8e42d3625f3c83316a98e1e75a7ee599ef2141adcda3f2bafd5",
+    "tools/check_070_gateway_protocols.py": "d5083351d8f23ad79de3cca604f639189d22dff1fbddeeabc187d5ffdf146267",
+    "tools/run_050_installed_ui.py": "d5ca5ffd1be636e24cd34688b67ffdf63dbbaf4f76f760fef13b41dabdcf1f9e",
+    "tools/check_050_installed_ui.py": "36a3961e8a34b370e44a0d500d822c90ea0e5cd2237e9c7701d72c58031144a4",
+    "analysis/release-0.7.0-qa-harness-review-fix.json": "5984038b7e753bd7e493d949715772dd0ce74ad5ececfaa55f3dc24c559bb4d3",
+    "analysis/release-0.7.0-gateway-harness.json": "4c322726dcca7a8d4eb2b46697f867d9e96e9872f7f074ee6e789c8e17a9a0f5",
+    "analysis/release-0.7.0-engine-inputs.json": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09"
+  },
+  "historical_tests": "O relatório anterior de 44 selftests permanece intacto. Esta execução cobre somente o wrapper instalado e seus helpers; não reexecuta a suíte de sessão nem soma rodadas repetidas.",
+  "limits": [
+    "Mocks aprovam os guards do harness; o novo resultado da UI instalada depende de execução serial pelo main em outra saída.",
+    "Supressão de migração no teste não realiza nem comprova a gravação real do backend. GETs continuam reais.",
+    "Snapshot do navegador cobre somente preferências conhecidas a partir do attachment, sem comprovar efeitos anteriores, storage alheio ou mudanças transitórias não observadas.",
+    "Valores com formato não reconhecido, sensíveis ou maiores que o limite continuam bloqueados; não ampliar silenciosamente a supressão para obter PASS.",
+    "Nenhum produto, asset, inventário, manifesto ou ferramenta histórica foi editado. O novo hash pertence somente à ferramenta de entrega não compilada."
+  ],
+  "next": "Main executar novamente tools/run_070_installed_ui.py com as mesmas identidades aprovadas e nova saída privada, preservando o recibo falho anterior.",
+  "publication": "not_performed_by_auxiliary"
+}

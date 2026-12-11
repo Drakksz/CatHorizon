@@ -1624,7 +1624,7 @@ function noteModelUnavailable(model = "", text = "") {
   diag("fallback.unavailable-cooldown", { waitMs: ttl })
 }
 
-function ensureSseFinishReasonStream(response: Response): Response {
+function ensureSseFinishReasonStream(response: Response, preserveErrors = false): Response {
   if (!response.body || !response.ok) return response
   const ct = (response.headers.get("content-type") ?? "").toLowerCase()
   if (!ct.includes("text/event-stream")) return response
@@ -1634,18 +1634,23 @@ function ensureSseFinishReasonStream(response: Response): Response {
   let buffer = ""
   let sawFinishReason = false
   let sawToolCalls = false
+  let sawError = false
   const inspectLine = (line: string) => {
+    if (preserveErrors && /^event:\s*(?:error|response\.failed)\s*$/.test(line)) sawError = true
     if (!line.startsWith("data:")) return
     const data = line.slice(5).trim()
     if (data === "[DONE]" || !data) return
     try {
       const chunk = JSON.parse(data) as {
+        error?: unknown
+        type?: string
         choices?: Array<{
           finish_reason?: string | null
           delta?: { tool_calls?: unknown[] }
           message?: { tool_calls?: unknown[] }
         }>
       }
+      if (chunk.error || chunk.type === "error") sawError = true
       for (const choice of chunk.choices ?? []) {
         if (typeof choice?.finish_reason === "string" && choice.finish_reason.length > 0) {
           sawFinishReason = true
@@ -1672,6 +1677,10 @@ function ensureSseFinishReasonStream(response: Response): Response {
             controller.enqueue(encoder.encode(`${cleaned}\n`))
             buffer = ""
           }
+          if (preserveErrors && sawError) {
+            controller.close()
+            return
+          }
           if (!sawFinishReason) {
             const synthetic = sawToolCalls ? "tool_calls" : "stop"
             controller.enqueue(
@@ -1694,7 +1703,11 @@ function ensureSseFinishReasonStream(response: Response): Response {
         }
         const out = lines.map((l) => `${l.replace(/\r$/, "")}\n`).join("")
         if (out) controller.enqueue(encoder.encode(out))
-      } catch {
+      } catch (error) {
+        if (preserveErrors) {
+          controller.error(error)
+          return
+        }
         if (!sawFinishReason) {
           const synthetic = sawToolCalls ? "tool_calls" : "stop"
           controller.enqueue(
@@ -1717,8 +1730,8 @@ function ensureSseFinishReasonStream(response: Response): Response {
   return new Response(stream, { status: response.status, statusText: response.statusText, headers })
 }
 
-function tagFallback(response: Response, provider: FreeRouteFallback): Response {
-  const safeResponse = ensureSseFinishReasonStream(response)
+function tagFallback(response: Response, provider: FreeRouteFallback, preserveErrors = false): Response {
+  const safeResponse = ensureSseFinishReasonStream(response, preserveErrors)
   const fallback = { provider, at: Date.now() }
   lastFallback = fallback
   for (const listener of fallbackListeners) {
@@ -1880,6 +1893,7 @@ async function sendNative(
   body: Buffer | null,
   timeoutMs = 0,
   signal?: AbortSignal,
+  streamCancellation = false,
 ): Promise<Response> {
   const headers = new Headers()
   for (const [k, v] of headerPairs) headers.set(k, v)
@@ -1888,17 +1902,23 @@ async function sendNative(
   const onAbort = () => controller.abort()
   signal?.addEventListener("abort", onAbort, { once: true })
   const timer = timeoutMs > 0 ? setTimeout(() => controller.abort(), timeoutMs) : undefined
+  let streamOwnsListener = false
   try {
-    return await fetchSelectedEgress(url, {
+    const response = await fetchSelectedEgress(url, {
       method,
       headers,
       body: body && body.length > 0 ? new Uint8Array(body) : undefined,
       signal: controller.signal,
       timeout: false,
     } as RequestInit, nativeFetch)
+    if (streamCancellation && response.body) {
+      streamOwnsListener = true
+      return rescueResponse(response, controller, () => signal?.removeEventListener("abort", onAbort))
+    }
+    return response
   } finally {
     if (timer) clearTimeout(timer)
-    signal?.removeEventListener("abort", onAbort)
+    if (!streamOwnsListener) signal?.removeEventListener("abort", onAbort)
   }
 }
 
@@ -2489,6 +2509,7 @@ type KeylessRescueTarget = {
   readonly model: string
   readonly headers: readonly [string, string][]
   readonly stripExtras: boolean
+  readonly extraBody?: Readonly<Record<string, unknown>>
 }
 
 const KILO_ANON_HEADERS: readonly [string, string][] = [
@@ -2499,49 +2520,56 @@ const KILO_ANON_HEADERS: readonly [string, string][] = [
 ]
 
 // Prefer the same underlying model before choosing a different fallback.
-const OPENCODE_EXACT_MIRRORS: Record<string, KeylessRescueTarget> = {
-  "deepseek-v4.1-flash-free": {
+const OPENCODE_EXACT_MIRRORS: Record<string, readonly KeylessRescueTarget[]> = {
+  "deepseek-v4.1-flash-free": [{
+    name: "beaverai-deepseek",
+    url: "https://net.beaverai.org/v1/chat/completions",
+    model: "blue/DeepSeek-V4.1-Flash",
+    headers: [["content-type", "application/json"]],
+    stripExtras: true,
+    extraBody: { chat_template_kwargs: { enable_thinking: false } },
+  }, {
     name: "ovhcloud-deepseek",
     url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
     model: "DeepSeek-V4.1-Flash-1017",
     headers: [["content-type", "application/json"]],
     stripExtras: true,
-  },
-  "nemotron-3.5-lightning-free": {
+  }],
+  "nemotron-3.5-lightning-free": [{
     name: "kilo-free",
     url: "https://api.kilo.ai/api/gateway/chat/completions",
     model: "nvidia/nemotron-3.5-lightning:free",
     headers: KILO_ANON_HEADERS,
     stripExtras: false,
-  },
-  "nemotron-3.5-super-vl-free": {
+  }],
+  "nemotron-3.5-super-vl-free": [{
     name: "kilo-free-vl",
     url: "https://api.kilo.ai/api/gateway/chat/completions",
     model: "nvidia/nemotron-3.5-super-vl:free",
     headers: KILO_ANON_HEADERS,
     stripExtras: false,
-  },
-  "flint-40b-free": {
+  }],
+  "flint-40b-free": [{
     name: "kilo-flint",
     url: "https://api.kilo.ai/api/gateway/chat/completions",
     model: "recursive/flint-v1.1:free",
     headers: KILO_ANON_HEADERS,
     stripExtras: false,
-  },
-  "tinsel-alpha-free": {
+  }],
+  "tinsel-alpha-free": [{
     name: "kilo-tinsel",
     url: "https://api.kilo.ai/api/gateway/chat/completions",
     model: "stealth/tinsel-alpha",
     headers: KILO_ANON_HEADERS,
     stripExtras: false,
-  },
-  "beam-free": {
+  }],
+  "beam-free": [{
     name: "kilo-beam",
     url: "https://api.kilo.ai/api/gateway/chat/completions",
     model: "reflection/beam-contributor",
     headers: KILO_ANON_HEADERS,
     stripExtras: false,
-  },
+  }],
 }
 
 const FAST_KEYLESS_CF_TARGETS: readonly KeylessRescueTarget[] = [
@@ -2604,7 +2632,148 @@ function cleanSystemForKeylessRescue(content: string): string {
   return [...personaBlocks, cleanedRest.trim()].filter(Boolean).join("\n\n")
 }
 
-async function tryFastKeylessRescue(bin: string | null, rawBody: Buffer | null): Promise<Response | undefined> {
+function rescueToolName(tool: unknown): string | undefined {
+  if (!tool || typeof tool !== "object") return
+  const fn = (tool as { function?: { name?: unknown } }).function
+  return typeof fn?.name === "string" && fn.name ? fn.name : undefined
+}
+
+function selectRescueTools(parsed: Record<string, unknown>): unknown[] | undefined {
+  if (parsed.tools === undefined) return []
+  if (!Array.isArray(parsed.tools)) return
+  const named = parsed.tools.map((tool, index) => ({ tool, index, name: rescueToolName(tool) }))
+  if (named.some((tool) => !tool.name) || new Set(named.map((tool) => tool.name)).size !== named.length) return
+  const needed = new Set<string>()
+  const choice = parsed.tool_choice as { function?: { name?: unknown } } | undefined
+  if (typeof choice?.function?.name === "string") {
+    if (!named.some((tool) => tool.name === choice.function!.name)) return
+    needed.add(choice.function.name)
+  }
+  for (const message of parsed.messages as Array<Record<string, unknown>>) {
+    if (!message || typeof message !== "object") continue
+    const calls = Array.isArray(message.tool_calls) ? message.tool_calls : []
+    for (const call of calls) {
+      const name = rescueToolName(call)
+      if (name) needed.add(name)
+    }
+    const legacy = message.function_call as { name?: unknown } | undefined
+    if (typeof legacy?.name === "string") needed.add(legacy.name)
+    if ((message.role === "tool" || message.role === "function") && typeof message.name === "string") needed.add(message.name)
+  }
+  if (named.filter((tool) => needed.has(tool.name!)).length > 16) return
+  named.sort((left, right) => {
+    const rank = (name: string) => needed.has(name) ? -1 : BEAVER_CORE_TOOLS.includes(name) ? BEAVER_CORE_TOOLS.indexOf(name) : BEAVER_CORE_TOOLS.length
+    return rank(left.name!) - rank(right.name!) || left.index - right.index
+  })
+  // Limit the rescue catalog, keeping referenced definitions and the complete call/result history.
+  return compactToolEntries(named.slice(0, 16).map((entry) => entry.tool), 60, 120)
+}
+
+function rescueCooldown(target: KeylessRescueTarget, response?: Response): void {
+  const raw = response?.headers.get("retry-after")
+  const seconds = raw ? Number(raw) : NaN
+  const until = Number.isFinite(seconds) && seconds >= 0 ? Date.now() + seconds * 1000 : Date.parse(raw ?? "")
+  exactMirrorCooldowns.set(target.name, Math.max(exactMirrorCooldowns.get(target.name) ?? 0, Date.now() + 180_000, Number.isFinite(until) ? until : 0))
+}
+
+function rescueResponse(response: Response, controller: AbortController, finished: () => void): Response {
+  const reader = response.body!.getReader()
+  let ended = false
+  let abort: () => void
+  const cleanup = () => {
+    if (ended) return
+    ended = true
+    controller.signal.removeEventListener("abort", abort)
+    finished()
+  }
+  const stream = new ReadableStream<Uint8Array>({
+    start(output) {
+      abort = () => {
+        if (ended) return
+        const reason = controller.signal.reason ?? new DOMException("The operation was aborted", "AbortError")
+        cleanup()
+        output.error(reason)
+        void reader.cancel(reason).catch(() => undefined)
+      }
+      controller.signal.addEventListener("abort", abort, { once: true })
+      if (controller.signal.aborted) abort()
+    },
+    async pull(output) {
+      if (ended) return
+      try {
+        const { value, done } = await reader.read()
+        if (ended) return
+        if (done) { cleanup(); output.close() }
+        else output.enqueue(value)
+      } catch (error) { cleanup(); output.error(error) }
+    },
+    cancel(reason) {
+      cleanup()
+      const cancelled = reader.cancel(reason)
+      controller.abort(reason)
+      return cancelled
+    },
+  })
+  return new Response(stream, { status: response.status, statusText: response.statusText, headers: response.headers })
+}
+
+async function raceRescueTargets(targets: readonly KeylessRescueTarget[], payload: (target: KeylessRescueTarget) => Buffer,
+  timeout: number, signal?: AbortSignal): Promise<Response | undefined> {
+  if (signal?.aborted) throw signal.reason ?? new DOMException("The operation was aborted", "AbortError")
+  const controllers = targets.map(() => new AbortController())
+  const responses: Array<Response | undefined> = []
+  let winner: number | undefined
+  const abort = () => controllers.forEach((controller) => controller.abort(signal?.reason))
+  const detach = () => signal?.removeEventListener("abort", abort)
+  signal?.addEventListener("abort", abort, { once: true })
+  const requests = targets.map(async (target, index) => {
+    const controller = controllers[index]
+    try {
+      const body = payload(target)
+      diag("fallback.attempt", { bytes: body.length })
+      const response = await sendNative(target.url, "POST", target.headers.map(([key, value]) => [key, value]), body, timeout, controller.signal, true)
+      responses[index] = response
+      diag("fallback.response", { status: response.status })
+      if (controller.signal.aborted || winner !== undefined) {
+        void response.body?.cancel().catch(() => undefined)
+        throw new Error("Fallback request cancelled")
+      }
+      if (!response.ok || !response.body) {
+        rescueCooldown(target, response)
+        void response.body?.cancel().catch(() => undefined)
+        throw new Error("Fallback request failed")
+      }
+      winner = index
+      controllers.forEach((other, otherIndex) => {
+        if (otherIndex === index) return
+        other.abort()
+        void responses[otherIndex]?.body?.cancel().catch(() => undefined)
+      })
+      // Keep cancellation live after headers; an SSE failure never starts a replacement generation.
+      const tagged = tagFallback(rescueResponse(response, controller, detach), "pollinations", true)
+      const headers = new Headers(tagged.headers)
+      headers.set("x-larpcode-fallback-backend", target.name)
+      return new Response(tagged.body, { status: tagged.status, statusText: tagged.statusText, headers })
+    } catch (error) {
+      if (!controller.signal.aborted) rescueCooldown(target)
+      diag("fallback.failed")
+      throw error
+    }
+  })
+  try { return await Promise.any(requests) }
+  catch {
+    detach()
+    if (signal?.aborted) throw signal.reason ?? new DOMException("The operation was aborted", "AbortError")
+    return undefined
+  }
+}
+
+async function tryFastKeylessRescue(rawBody: Buffer | null, signal?: AbortSignal): Promise<Response | undefined> {
+  if (!fallbackEnabled() || !recoveryPolicy().fallback) return
+  const requested = readModel(rawBody)
+  // Only the canonical free opencode catalog can enter this host-specific rescue path.
+  if (!isRecordedEgressModel({ providerID: "opencode", id: requested })) return
+  if (requested.includes("/") && !requested.startsWith("opencode/")) return
   const cleanBody = requestHasImage(rawBody) ? await sanitizeBodyForTextOnlyModel(rawBody) : rawBody
   if (!cleanBody) return undefined
   let baseParsed: Record<string, unknown> | undefined
@@ -2623,18 +2792,10 @@ async function tryFastKeylessRescue(bin: string | null, rawBody: Buffer | null):
     return m
   })
   // Slim tools down to core workspace tools only so huge MCP dumps don't corrupt OVHcloud templates.
+  // Required call definitions also remain; an overflowing required set declines rescue without losing history.
   const rawTools = Array.isArray(baseParsed.tools) ? baseParsed.tools : undefined
-  const coreTools = rawTools
-    ? compactToolEntries(
-        rawTools.filter((t) => {
-          const name = String((t as { function?: { name?: unknown } })?.function?.name ?? "")
-          return BEAVER_CORE_TOOLS.includes(name)
-        }),
-        60,
-        0,
-        true,
-      )
-    : undefined
+  const coreTools = selectRescueTools(baseParsed)
+  if (!coreTools || (!coreTools.length && rawTools?.length)) return
 
   const buildRescuePayload = (target: KeylessRescueTarget): Buffer => {
     const obj: Record<string, unknown> = {
@@ -2646,107 +2807,20 @@ async function tryFastKeylessRescue(bin: string | null, rawBody: Buffer | null):
       obj.tools = coreTools
     } else {
       delete obj.tools
-      delete obj.tool_choice
+      if (obj.tool_choice !== "none") delete obj.tool_choice
     }
-    obj.max_tokens = Math.max(
-      typeof obj.max_tokens === "number"
-        ? obj.max_tokens
-        : typeof obj.max_completion_tokens === "number"
-          ? obj.max_completion_tokens
-          : 16_384,
-      16_384,
-    )
-    delete obj.max_completion_tokens
-    if (target.stripExtras) {
-      delete obj.reasoning_effort
-      delete obj.reasoning
-      delete obj.stream_options
-      delete obj.chat_template_kwargs
-    }
+    if (!["max_tokens", "max_completion_tokens", "max_output_tokens", "maxTokens"].some((key) => key in obj)) obj.max_tokens = 16_384
+    const reasoningChosen = ["reasoning_effort", "reasoning", "thinking", "reasoningEffort", "chat_template_kwargs"].some((key) => key in obj)
+    const defaults = target.extraBody?.chat_template_kwargs as { enable_thinking?: unknown } | undefined
+    if (!reasoningChosen && typeof defaults?.enable_thinking === "boolean")
+      obj.chat_template_kwargs = { enable_thinking: defaults.enable_thinking }
     // Preserve explicit reasoning choices on targets which support them.
     return Buffer.from(JSON.stringify(obj), "utf8")
   }
-  const tagRescue = (response: Response, target: KeylessRescueTarget): Response => {
-    const tagged = tagFallback(response, "pollinations")
-    const headers = new Headers(tagged.headers)
-    headers.set("x-larpcode-fallback-backend", target.name)
-    return new Response(tagged.body, { status: tagged.status, statusText: tagged.statusText, headers })
-  }
-
   const requestedBare = bareModelName(String(baseParsed.model ?? "")).toLowerCase()
-  const exactMirror = OPENCODE_EXACT_MIRRORS[requestedBare]
-  if (exactMirror && Date.now() >= (exactMirrorCooldowns.get(exactMirror.name) ?? 0)) {
-    const payload = buildRescuePayload(exactMirror)
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        if (attempt > 0) {
-          // An optional retry must respect the configured rotation policy and its cooldown.
-          if (!recoveryPolicy().rotate || !LarpcodeSettings.resolved().autoRotate) break
-          // An exact mirror is a different provider; its quota is not proof of an IP failure.
-          break
-        }
-        diag("fallback.exact-mirror", { attempt: attempt + 1, bytes: payload.length })
-        const response = await sendNative(
-          exactMirror.url,
-          "POST",
-          exactMirror.headers.map(([name, value]) => [name, value]),
-          payload,
-          12_000,
-        )
-        diag("fallback.response", { status: response.status })
-        if (response.ok) return tagRescue(response, exactMirror)
-        const status = response.status
-        await response.body?.cancel().catch(() => undefined)
-        if (status !== 429 && status !== 502 && status !== 503) break
-      } catch {
-        break
-      }
-    }
-    exactMirrorCooldowns.set(exactMirror.name, Date.now() + 180_000)
-  }
-
-  const targets = FAST_KEYLESS_CF_TARGETS.filter(
-    (target) => target.name !== exactMirror?.name && Date.now() >= (exactMirrorCooldowns.get(target.name) ?? 0),
-  )
-  const controllers = targets.map(() => new AbortController())
-  const requests = targets.map(async (target, index): Promise<Response> => {
-    const controller = controllers[index]!
-    const payload = buildRescuePayload(target)
-    try {
-      diag("fallback.attempt", { bytes: payload.length })
-      const response = await sendNative(
-        target.url,
-        "POST",
-        target.headers.map(([name, value]) => [name, value]),
-        payload,
-        8_500,
-        controller.signal,
-      )
-      diag("fallback.response", { status: response.status })
-      if (response.ok) {
-        if (controller.signal.aborted) {
-          await response.body?.cancel().catch(() => undefined)
-          throw new Error("Fallback request cancelled")
-        }
-        controllers.forEach((other) => { if (other !== controller) other.abort() })
-        return tagRescue(response, target)
-      }
-      const status = response.status
-      await response.body?.cancel().catch(() => undefined)
-      if (status === 429 || status === 502 || status === 503) {
-        exactMirrorCooldowns.set(target.name, Date.now() + 180_000)
-      }
-      throw new Error("Fallback request failed")
-    } catch (error) {
-      diag("fallback.failed")
-      throw error
-    }
-  })
-  try {
-    return await Promise.any(requests)
-  } catch {
-    return undefined
-  }
+  const exact = OPENCODE_EXACT_MIRRORS[requestedBare]
+  const targets = (exact ?? FAST_KEYLESS_CF_TARGETS).filter((target) => Date.now() >= (exactMirrorCooldowns.get(target.name) ?? 0))
+  return raceRescueTargets(targets, buildRescuePayload, exact ? 12_000 : 8_500, signal)
 }
 
 async function fallbackResponse(
@@ -2754,6 +2828,7 @@ async function fallbackResponse(
   url: string,
   body: Buffer | null,
   profile: Profile,
+  signal?: AbortSignal,
 ): Promise<Response | undefined> {
   if (!fallbackEnabled() || !/\/chat\/completions(?:\?|$)/.test(url)) return
   const provider = (process.env.LARPCODE_FREE_FALLBACK_PROVIDER || "auto").toLowerCase()
@@ -2794,8 +2869,9 @@ async function fallbackResponse(
   // so rate-limited users get ~1-2s replies instead of stalling.
   // Native tools on the current source take priority over the legacy aliased transport.
   if (allowBeaverRescue) {
-    const native = await tryFastKeylessRescue(bin, body)
+    const native = await tryFastKeylessRescue(body, signal)
     if (native) return native
+    if (OPENCODE_EXACT_MIRRORS[bareModelName(readModel(body)).toLowerCase()]) return
     const beaver = await tryBeaverAiFallback(bin, body)
     if (beaver) return beaver
   }
@@ -3025,7 +3101,7 @@ async function fallbackForResponse(
   }
 
   const fallbackInputBody = requestedModel ? swapModel(workingBody, requestedModel) ?? workingBody : workingBody
-  const fallback = await fallbackResponse(bin, url, fallbackInputBody, currentProfile())
+  const fallback = await fallbackResponse(bin, url, fallbackInputBody, currentProfile(), signal)
   if (fallback === undefined) {
     return new Response(lastErrorText, { status: lastErrorStatus, headers: lastErrorHeaders })
   }
@@ -3109,14 +3185,14 @@ async function impersonateFetchViaSubprocess(
         signal,
       )
     } else {
-      const response = await fallbackResponse(bin, url, body, profile)
+      const response = await fallbackResponse(bin, url, body, profile, abortSignal)
       if (response !== undefined) {
         diag("fallback.routed", { url })
         return response
       }
     }
   } else if (allowFallback && chatUrl && vision) {
-    const response = await fallbackResponse(bin, url, body, profile)
+    const response = await fallbackResponse(bin, url, body, profile, abortSignal)
     if (response !== undefined) {
       diag("fallback.vision-routed", { url })
       return response
@@ -3331,7 +3407,7 @@ async function impersonateFetchViaSubprocess(
         // All sibling models in the free pool are currently cooling down. Try
         // the fallback provider (DeepSeek key or full-tool/full-context
         // Pollinations) right away so the user gets an immediate answer.
-        const fallback = await fallbackResponse(bin, url, effectiveBody, profile)
+        const fallback = await fallbackResponse(bin, url, effectiveBody, profile, abortSignal)
         if (fallback !== undefined && fallback.ok) return fallback
 
         // Fallback unavailable or failed and policy allows patient waiting:
@@ -3361,7 +3437,7 @@ async function impersonateFetchViaSubprocess(
         }
       }
       if (allowFallback && fallbackEnabled() && (isFreeLimit || isModelUnavailable || isModality400) && chat) {
-        const response = await fallbackResponse(bin, url, effectiveBody, profile)
+        const response = await fallbackResponse(bin, url, effectiveBody, profile, abortSignal)
         if (response !== undefined) return response
       }
       return new Response(text, { status: errorStatus, headers })
@@ -3529,7 +3605,7 @@ async function impersonateFetchViaSubprocess(
           signal,
         )
       }
-      const fb = await fallbackResponse(bin, url, body, profile)
+      const fb = await fallbackResponse(bin, url, body, profile, abortSignal)
       if (fb !== undefined && fb.ok) {
         diag("fallback.routed", { url })
         return fb
@@ -3672,12 +3748,12 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
         // opencode.ai's gateway content_filter blocks all models on opencode.ai for the same prompt.
         // Jump immediately OFF opencode.ai to fast keyless providers (kilo-free / ovhcloud / vireonix)
         // with full Auto JB preserved and ~1-3s latency instead of looping on opencode.ai.
-        const rescued = await tryFastKeylessRescue(bin, effectiveBody)
+        const rescued = await tryFastKeylessRescue(effectiveBody, reqSignal ?? undefined)
         if (rescued !== undefined) {
           diag("retry.content-filter", { attempt: cfAttempt })
           return rescued
         }
-        const fallback = await fallbackResponse(bin, url, effectiveBody, currentProfile())
+        const fallback = await fallbackResponse(bin, url, effectiveBody, currentProfile(), reqSignal ?? undefined)
         if (fallback !== undefined) {
           diag("retry.content-filter", { attempt: cfAttempt, url })
           return fallback
@@ -3699,7 +3775,7 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
       }
       if (chatUrl && fallbackEnabled()) {
         if (vision) {
-          const fallback = await fallbackResponse(bin, url, bodyBuf, currentProfile())
+          const fallback = await fallbackResponse(bin, url, bodyBuf, currentProfile(), reqSignal ?? undefined)
           if (fallback !== undefined) {
             diag("fallback.vision-routed", { url })
             return fallback
@@ -3716,7 +3792,7 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
               effectiveBody = await prepareBodyForModel(bodyBuf, sibling)
               diag("fallback.model-switched")
             } else {
-              const fallback = await fallbackResponse(bin, url, bodyBuf, currentProfile())
+              const fallback = await fallbackResponse(bin, url, bodyBuf, currentProfile(), reqSignal ?? undefined)
               if (fallback !== undefined) {
                 diag("fallback.routed", { url })
                 return fallback

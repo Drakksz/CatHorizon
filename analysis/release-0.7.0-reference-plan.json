@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.7.0",
+  "status": "documented_reference_delta_not_runtime_acceptance",
+  "owner": {"helper": 5, "session": "ses_da30ff5acffezKuEZdxYklT5Z0", "subdelegation": false},
+  "scope": "Plano documental de procedência e adaptação das 35 famílias da referência 5.6.0 sobre o baseline CatHorizon 0.6.0. Não constitui implementação ou aceite de produto.",
+  "path_contract": {
+    "base": "CatHorizon/",
+    "historical_reference": "../gambiarra source",
+    "current_reference": "../gambiarra source/updates/20261211-reference",
+    "requested_nonexistent_candidate": "../gambiarra source/updates/20261211-reference5.6.0",
+    "resolution": "O diretório existente foi identificado por README, manifestos, vault e relatórios como a referência 5.6.0. Não foi renomeado.",
+    "reference_paths_below": "Relativos a current_reference, salvo indicação explícita.",
+    "cathorizon_paths_below": "Relativos a CatHorizon/."
+  },
+  "authorization_and_ownership": {
+    "integration_already_authorized": true,
+    "additional_approval_step": false,
+    "coordinator_owns": ["versões", "ferramentas sync_070 e testes", "inventários de procedência", "builds seriais", "instalação", "snapshot", "publicação"],
+    "initial_only_output": "analysis/release-0.7.0-reference-plan.json",
+    "subsequent_documentation_assignment": ["AGENTS.md após o parágrafo 0.7.0 do main", "README.md", "USO.md", "ENTREGA.md", "docs/README.md", "docs/source-map.md", "analysis/version-0.7.0-validation.md", "analysis/release-0.7.0-release-notes.md"],
+    "reference_writes": false,
+    "frozen_0_6_reports_or_artifacts_may_be_edited": false,
+    "compiled_docs_changes_require_pre_freeze_hash_notice": true
+  },
+  "identities": {
+    "historical_5_0_1": {
+      "revision": "5.0.1-recovered.2",
+      "vault_build": "a351e5093c21506b",
+      "original_launcher": {"bytes": 187947462, "sha256": "fd5505404a3cd86318c6baecb0c94d008c8bcd24b2f5358e93cfae830bb5c7d7", "identity_scope": "Referência histórica preservada; não descreve o launcher externo substituído pela 5.6.0."},
+      "original_engine": {"path": "extracted-original/vault/opencode-cli.exe", "bytes": 289305600, "sha256": "769867c4d69ac644710922c4905adfae3286a27b3e615cc6aed64056930c0820"},
+      "selected_rebuild": {"run": "20261208-103808-be09f6", "bytes": 306406400, "sha256": "b9e93687c45fd7bf55c3cb220cba4ecd64669e6ea503174de750e7ac698a0c01"},
+      "delivery_manifest": {"path": "../gambiarra source/delivery-manifest-5.0.1-recovered.2.json", "bytes": 6724901, "sha256": "09b2eb68958fbe56c30bbc8c49127bbd6794f9e9bd0be8003d52f15a6a546f1c", "files": 34311, "selected_bytes": 1916831209},
+      "checksums": {"path": "../gambiarra source/SHA256SUMS-5.0.1-recovered.2", "sha256": "3b586140c1c0e309a6646cccee851fabe03b129083253ad7102ad82b83dcab53"},
+      "existing_verification": {"path": "../gambiarra source/analysis/delivery-verification-5.0.1-recovered.2.json", "checked_at_utc": "2026-12-08T11:05:50.830132+00:00", "passed": true, "manifest_records_verified": 34311, "compiled_inputs_verified": 12217, "application_executed": false},
+      "representation": {"vfs_modules": 714, "generated_js": 664, "bytecodes": 647, "original_sourcemaps": 664, "stored_texts": 3877, "application_source_origins": 1517, "text_resource_origins": 22, "web_assets": 2878}
+    },
+    "current_5_6_0": {
+      "version_evidence": ["Metadado Windows 5.6.0 registrado no snapshot", "Vault declara 5.6.0, build 249105546d8cc156", "Relatório Frida registra gambiarra v5.6.0 em --version"],
+      "vault_build": "249105546d8cc156",
+      "original_launcher": {"path": "../../../GambiarraInfinite/GambiarraInfinite.exe", "bytes": 172201371, "sha256": "f05ebb78cf536b0e09bbe0823c38cf67ff42fa985beabec46d7bcbd22f9930c5"},
+      "distribution_copy": {"path": "distribution/GambiarraInfinite", "files": 18, "bytes": 377218914, "snapshot": "analysis/reference-snapshot.json", "recorded_byte_identity": true},
+      "original_engine": {"path": "extracted/vault/opencode-cli.exe", "bytes": 270848512, "sha256": "4148af9e929976586c9cb7fc6ec8d3261d1dc5ea21f479dd99693cb1129bc28c"},
+      "vault_entries": {"count": 6, "recorded_independent_readback_passed": true, "engine_changed": true, "other_five_entries_unchanged": true, "report": "analysis/reference-vault-verification.json"},
+      "selected_rebuild": {"run": "20261211-103741-196e3a", "path": "build/20261211-103741-196e3a/cli/opencode-cli.exe", "bytes": 228222976, "sha256": "229ae386399bf89b1939192e8ea7f6d1c18ff18c2aeca06611c1458196134351", "equals_original_engine": false},
+      "delivery_manifest": {"path": "delivery-manifest.json", "bytes": 2322982, "sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a", "files": 12571, "selected_bytes": 1871271889},
+      "checksums": {"path": "SHA256SUMS", "bytes": 1406024, "sha256": "bffb87dda2bbcda3fd96f60106b0c085ed985256a5782b4f0547f516df8e4d36"},
+      "existing_delivery_verification": {"path": "analysis/delivery-verification.json", "checked_at_utc": "2026-12-11T10:54:50.022541+00:00", "passed": true, "files": 12571, "mismatches": [], "external_originals_checked": true, "historical_seals_checked": 8, "target_executed_by_verifier": false},
+      "representation": {"vfs_modules": 715, "generated_js": 664, "bytecodes": 647, "original_sourcemaps": 0, "original_ts_tsx": 0, "original_product_manifest_or_lockfile_recovered": false, "web_assets": 2878, "non_js_resources": 51, "fonts": {"ttf": 86, "woff2": 24, "woff": 20}},
+      "structural_derivation": {"original_js_covered": 664, "derived_modules": 944, "derived_maps": 944, "batches": 40, "published_files": 2672, "published_bytes": 70922540, "index": "analysis/rea/structural-index.json", "index_sha256": "1ebba4532c6d45cf665075d47efa0547d7985c3d9244c1d918c73b3edc5f8f65", "verification": "analysis/reference-structural-verification.json", "recorded_passed": true, "warning_preserved": "UsingDeclNotEnabled", "original_maps": false, "map_accuracy_independently_verified": false, "runtime_equivalence_verified": false},
+      "source_assembly": {"manifest": "source/current-recovery/assembly.json", "vfs": "source/vfs", "web_assets": "source/web-assets", "recorded_source_files_equal_raw": 3593, "verification": "analysis/reference-source-verification.json", "historical_application_sources_used": false}
+    },
+    "cathorizon_baseline_0_6_0": {
+      "state": "published_stable_latest_baseline",
+      "tag": "v0.6.0",
+      "commit": "965f798da2c1fe623b1619802c751fd3ba097dc2",
+      "assets": 27,
+      "publication_receipt": "analysis/release-0.6.0-publication-verification.json",
+      "engine": {"run": "20261211-072633-2a65ba", "bytes": 309555712, "sha256": "aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b"},
+      "compiled_inputs": {"path": "analysis/release-0.6.0-engine-inputs.json", "sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8", "source_inputs": 1822, "web_inputs": 2976},
+      "source_provenance": ["source/packages/v5-recovery/current-integration.json", "source/packages/v5-recovery/integration.json", "source/packages/v5-web/provenance.json"],
+      "historical_origin_remains": "5.0.1-recovered.2",
+      "proofs_validate_0_7_0": false
+    }
+  },
+  "timeline_and_report_precedence": [
+    {"stage": "5.0.1-recovered.2", "source": "../gambiarra source/ENTREGA-5.0.1-recovered.2.md", "meaning": "Dependências reconciliadas por importador; contrato de tipos provider 3.0.19, identidade do host de plugins e worker Photon tiveram evidências próprias. O app completo não foi validado."},
+    {"stage": "5.6.0_snapshot", "time_utc": "2026-12-11T09:51:56.241119+00:00", "source": "analysis/reference-snapshot.json", "meaning": "18 arquivos da distribuição copiados com identidade registrada; .exe e .cmd mudaram, 16 arquivos Whisper externos mantiveram hashes."},
+    {"stage": "feature_baseline", "time_utc": "2026-12-11T09:58:45.414369+00:00", "source": "analysis/features/feature-matrix.json", "meaning": "Matriz inicial ainda dizia baseline_ready_new_extraction_pending. Esse estado é histórico da preparação e não prevalece sobre a consolidação concluída."},
+    {"stage": "completed_feature_review", "source": "analysis/features/features-5.6.0-completed.json", "meaning": "Consolidação das 35 famílias, 37 IDs de provedores, quatro deltas, assets e 14 chamadas de registro novas. features-5.6.0-validation.json registra oito verificações de consistência existentes."},
+    {"stage": "structural_publication", "time_utc": "2026-12-11T10:34:22.361183+00:00", "source": "analysis/reference-structural-verification.json", "meaning": "40 lotes e 664 inputs vinculados a 944 módulos/mapas derivados. O campo final_delivery_seal_created:false de recovery-summary.json pertence à etapa do auxiliar, anterior ao selo final."},
+    {"stage": "selected_rebuild", "source": "analysis/assembly/final-assembly.json", "meaning": "PE 20261211-103741-196e3a compilado e verificado estaticamente; relatórios anteriores de runtime não são retroativamente atribuídos a ele. Runs 20261211-101840-c3b5e5 e 20261211-103116-9bb20b permanecem tentativas reprovadas."},
+    {"stage": "rebuilt_cli_probe", "time_utc": "2026-12-11T10:48:29.770847+00:00", "source": "analysis/frida/rebuild-20261211T104526Z-7df2cb38/validation.json", "meaning": "Duas execuções --version/--help, exit 0 e saídas públicas salvas iguais às do motor original. Cleanup exigiu recuperação; preservar status passed-after-cleanup-recovery-with-coverage-limits e erros anteriores."},
+    {"stage": "preseal_review", "time_utc": "2026-12-11T10:50:32.490751+00:00", "source": "analysis/review/FINALPRESEAL-20261211-103741-196e3a.json", "sha256": "c7ae0faab1bd92b8542b8bd217e99e9fdc0c78d2ac27349875f9736f587bc603", "meaning": "Revisão independente pronta para selo dentro do escopo estático e CLI, sem achados materiais P1/P2 novos."},
+    {"stage": "reference_sealed", "time_utc": "2026-12-11T10:54:50.022541+00:00", "source": "analysis/delivery-verification.json", "meaning": "Manifesto final aprovado, sem divergências registradas; áreas da referência permanecem somente leitura."},
+    {"stage": "cathorizon_0_6_publication", "time_utc": "2026-12-11T11:02:59.933383+00:00", "source": "CatHorizon:analysis/release-0.6.0-publication-verification.json", "meaning": "Baseline stable/latest publicado com provas próprias. A integração 0.7.0 exige novos inputs, binários e recibos."}
+  ],
+  "verification_boundaries": {
+    "recorded_static_checks": [
+      {"report": "analysis/reference-recovery-verification-reviewed.json", "passed": true, "scope": "715 conteúdos VFS, 664 JS e 647 bytecodes vinculados aos intervalos inventariados; não decompila bytecode."},
+      {"report": "analysis/reference-assets-verification-final.json", "passed": true, "scope": "2878 assets, 51 recursos, zero sourcemaps e 130 fontes; identidade dos bytes descomprimidos."},
+      {"report": "analysis/reference-build-verification.json", "passed": true, "report_identities": 11, "stable_inputs": 3606, "scope": "Identidade do PE selecionado e seus inputs; somente estático."},
+      {"report": "analysis/reference-cli-verification.json", "passed": true, "scope": "Comparação dos stdout/stderr salvos de --version e --help; não nova execução."}
+    ],
+    "cli_is_inference_evidence": false,
+    "cli_proves_ui_auth_or_functional_parity": false,
+    "new_0_7_runtime_tests_executed_by_helper_5": false,
+    "full_native_host_recovered": false,
+    "original_product_executed_by_this_plan": false,
+    "new_extraction_or_binary_reanalysis": false,
+    "integrity_refresh": {
+      "method": "Python 3.13 -B, leitura dos dois manifestos e streaming SHA-256 de cada caminho selecionado; nenhuma importação de código recuperado ou execução dos verificadores originais.",
+      "historical_manifest": {"checked_at_utc": "2026-12-11T21:26:56.114755+00:00", "files_checked": 34311, "bytes_expected": 1916831209, "passed": true, "mismatches": []},
+      "current_manifest": {"checked_at_utc": "2026-12-11T21:29:05.087648+00:00", "files_checked": 12571, "bytes_expected": 1871271889, "passed": true, "mismatches": []},
+      "current_external_and_copy": {"checked_at_utc": "2026-12-11T21:29:08.070526+00:00", "files_per_side": 18, "bytes_per_side": 377218914, "passed": true, "mismatches": []},
+      "metadata_hashes": {
+        "historical_delivery_verification": "d91c475c5ea77d595a98b24e85d181c86c37117ef6c44892a07459577796a986",
+        "current_delivery_verification": "927dca8ca988d02469d258520af909e006fd1a6d96863e3a9ac5b526327c9f2a",
+        "completed_feature_review": "f9415308b5e52e1e891cfd488361b2b1ef49904d6545c97d149ea6f29e224307",
+        "structural_verification": "0d4de210d48fdf7aa5e504685737ab0dce4597bfd9c63079e0293d6c9d7c4c27",
+        "cathorizon_0_6_compiled_inputs": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8",
+        "cathorizon_0_6_publication_receipt": "2f1d4ac0351c08fe8f0df99a268536b17b8bdc7a1c69ce57912699f43b8fbc63",
+        "cathorizon_0_6_published_docs_freeze": "0851f16951db87a4dd883d397259244cf46eff7bbf56ba4b9ab55f501b7df539"
+      },
+      "limits": "Correspondência exata de tamanho/hash dos 46882 registros selecionados e dos 18 arquivos por lado da distribuição atual. Não atesta arquivos extras, execução, equivalência semântica ou correspondência do launcher externo novo ao baseline histórico 5.0.1."
+    },
+    "targeted_current_refresh": {
+      "checked_at_utc": "2026-12-11T21:30:23.919490+00:00",
+      "manifest_sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a",
+      "passed": true,
+      "files_checked": 15,
+      "original_js": ["raw/generated-js/opencode.js", "raw/generated-js/chunk-t8sj69tp.js", "raw/generated-js/chunk-4ax5k2pc.js", "raw/generated-js/chunk-krekx8nt.js", "raw/generated-js/chunk-j3vdxrf2.js", "raw/generated-js/chunk-dt6a7051.js"],
+      "reports": [
+        {"path": "analysis/features/features-5.6.0-completed.json", "sha256": "f9415308b5e52e1e891cfd488361b2b1ef49904d6545c97d149ea6f29e224307"},
+        {"path": "analysis/features/generated-mechanic-traces.json", "sha256": "dc0ba88641e3f57474bee05a6699244ffca938f71481b959cb45ed6c1c26231c"},
+        {"path": "analysis/features/generated-mechanic-followup.json", "sha256": "8d9a7149f81c2b639eeb62fc9a3aa569257133bf82f18064a5afae79d0aaf63d"},
+        {"path": "analysis/features/final-feature-points.json", "sha256": "07bafcef8edff7133904416cda2f2839802d59bd429d8d697843ccf831423f91"},
+        {"path": "analysis/features/provider-factory-bindings.json", "sha256": "ab380dcf8e31e2197dc3dcbb0d5e035e6a015ffb38c32fb0231036af568102e1"},
+        {"path": "analysis/rea/structural-index.json", "sha256": "1ebba4532c6d45cf665075d47efa0547d7985c3d9244c1d918c73b3edc5f8f65"},
+        {"path": "analysis/reference-structural-verification.json", "sha256": "0d4de210d48fdf7aa5e504685737ab0dce4597bfd9c63079e0293d6c9d7c4c27"},
+        {"path": "analysis/reference-cli-verification.json", "sha256": "b9ce515e2d84b8f72fca01ebd3ade0089a4c126c14a2085b03993c70cde93775"},
+        {"path": "analysis/review/FINALPRESEAL-20261211-103741-196e3a.json", "sha256": "c7ae0faab1bd92b8542b8bd217e99e9fdc0c78d2ac27349875f9736f587bc603"}
+      ],
+      "method": "Tamanho e SHA-256 calculados dos arquivos atuais e comparados às respectivas entradas do delivery-manifest.json selado, sem executar ou importar o JS.",
+      "full_tree_rehashed_in_this_targeted_refresh": false,
+      "relation_to_earlier_integrity_refresh": "As contagens completas acima pertencem à conferência anterior deste auxiliar, concluída às 21:29 UTC, além do recibo histórico selado. Não foram reexecutadas na rodada dirigida das 21:30 UTC."
+    },
+    "plan_consistency": {"json_valid": true, "family_ids_match_completed_review": 35, "route_methods_paths_offsets_match": 14, "selected_derivative_origin_and_output_hashes_match_index": 6, "declared_existing_cathorizon_targets_and_selected_raw_js_paths_exist": true}
+  },
+  "static_delta_summary": {
+    "source": "analysis/features/features-5.6.0-completed.json",
+    "family_count": 35,
+    "generated_js": {"old": 664, "new": 664, "exact_byte_matches": 0, "equal_after_removing_only_terminal_debug_id_and_rstrip": 74, "source_name_only_on_each_side": 588, "same_name_but_changed_bytes": 2, "matching_warning": "Ordinal de módulo, nome de chunk ou ausência de TS novo não estabelece identidade funcional nem remoção."},
+    "assets": {"old": 2878, "new": 2878, "byte_identical_by_path": 2796, "names_only_on_each_side": 81, "same_path_changed": "index.html", "fonts_unchanged": 130},
+    "non_js_resources": {"new": 51, "contents_already_in_old": 49, "changed": "arquivo web", "added": "gambiarra-logo-6kjp7kmt.png", "added_logo_bytes": 110555, "adopt_original_brand": false},
+    "provider_registry": {"resolved_ids_old": 37, "resolved_ids_new": 37, "same_positions": true, "indirect_factories_resolved": 5, "evidence": "analysis/features/provider-factory-bindings.json", "availability_proven": false},
+    "route_literal_candidates": {"old_unique": 385, "new_unique": 405, "warning": "Candidatos por texto não são endpoints confirmados em execução; os 14 registros AST abaixo têm evidência mais precisa."}
+  },
+  "derived_source_catalog": [
+    {"id": "entry", "features": ["PACKAGING", "BUILD"], "original": "raw/generated-js/opencode.js", "original_sha256": "702078c65d7df8fca01d530bea7876d80ebe2e2cf65f48805da4c9bdcec5dfe9", "derived": "raw/structural-js/linuxfs-batch-000/modules/opencode.js", "derived_sha256": "7601ca5596941635bd656dd581f375f40e930752ffcf2e91d42d8f8770ed935d", "map": "raw/structural-js/linuxfs-batch-000/modules/opencode.js.map", "original_byte_range": [0, 17488]},
+    {"id": "server", "features": ["GATEWAY", "AGENTS", "UI", "WEB-MODELS", "IMPORT"], "original": "raw/generated-js/chunk-t8sj69tp.js", "original_sha256": "5ee1241880f0ca2c6cb8e839313e57a95e5dc37b5c631edeccfb33d92543721e", "derived": "raw/structural-js/linuxfs-batch-024/modules/chunk-t8sj69tp.js", "derived_sha256": "96449755ac7a47a137aeb271cd10b471d3202c4627828ba6515fdb4e3ee93d78", "map": "raw/structural-js/linuxfs-batch-024/modules/chunk-t8sj69tp.js.map", "original_byte_range": [0, 1395655]},
+    {"id": "web_accounts", "features": ["WEB-MODELS", "IMPORT", "RECOVERY"], "original": "raw/generated-js/chunk-4ax5k2pc.js", "original_sha256": "d6b55b2de74e8b3f69a65375a3c244a7dbabea5eeb2341fc5ecf567e9e2d695e", "derived": "raw/structural-js/linuxfs-batch-023/modules/chunk-4ax5k2pc.js", "derived_sha256": "714c1ad61ceb65ddc02957c80d1a69f0aa7762bedb11e93dda5c47620b99ebad", "map": "raw/structural-js/linuxfs-batch-023/modules/chunk-4ax5k2pc.js.map", "original_byte_range": [0, 759110]},
+    {"id": "core_bridges", "features": ["AUTH-DISCORD", "LOCAL-GATE", "AUTOJB", "SHIELD", "VISION", "STT", "UPDATES", "HOST"], "original": "raw/generated-js/chunk-krekx8nt.js", "original_sha256": "bef6794a1a1edf5bfc3363942c1b64d1452aa4441d3f883d38630bc6553b0189", "derived": "raw/structural-js/linuxfs-batch-002/modules/chunk-krekx8nt.js", "derived_sha256": "d3890785929639e71b39442c3406bac7ded926ba8a89ac29ca4b9c36feb8b68b", "map": "raw/structural-js/linuxfs-batch-002/modules/chunk-krekx8nt.js.map", "original_byte_range": [0, 138325]},
+    {"id": "agents", "features": ["AGENTS", "KEYLESS", "PROMPT-ENHANCER"], "original": "raw/generated-js/chunk-j3vdxrf2.js", "original_sha256": "aaa174dc57c07a56a91c3033283318923e9698d1084ab9bfafc9098753a76a12", "derived": "raw/structural-js/linuxfs-batch-023/modules/chunk-j3vdxrf2.js", "derived_sha256": "874f8c42c049be69f454c463bf702c74c47341c489f122bc946273075dfeb5ae", "map": "raw/structural-js/linuxfs-batch-023/modules/chunk-j3vdxrf2.js.map", "original_byte_range": [0, 476834]},
+    {"id": "plugins_and_network", "features": ["AUTOJB", "PROVIDERS", "NETWORK", "RECOVERY", "UPDATES"], "original": "raw/generated-js/chunk-dt6a7051.js", "original_sha256": "0b9e8b64b516df7034cc3e00fa054794df628fa0bad1c815dbcd69638f76b414", "derived": "raw/structural-js/linuxfs-batch-012/modules/chunk-dt6a7051.js", "derived_sha256": "e3b617dfed62f298e544b891e2da2ea0802fdbf28bf3371c126e915bdc8f24c3", "map": "raw/structural-js/linuxfs-batch-012/modules/chunk-dt6a7051.js.map", "original_byte_range": [0, 417035]}
+  ],
+  "derived_source_contract": "O catálogo seleciona módulos de maior relevância; o inventário completo dos 944 está em structural-index.json. Ranges são bytes UTF-8 semiabertos do JS de entrada. Offsets de rota abaixo são caracteres desse JS, não offsets dos derivados. Mapas foram gerados por REA/Wakaru; o campo producer_status=decompiled não os transforma em TS/TSX autoral ou decompilação do runtime Bun.",
+  "selected_new_ui_evidence": [
+    {"path": "raw/web-assets/_assets/index-B5Qg9KJb.js", "bytes": 1012741, "sha256": "d7c0eac1e804b0ee641759a90ea29a71f8aa1b25fc5de3257e126db4ccb253f7", "use": "Referência de UI e imports; não substitui a UI CatHorizon em bloco."},
+    {"path": "raw/web-assets/_assets/shell-4gE2gUeA.js", "bytes": 324817, "sha256": "aaff18a063425eaac0078aac72c70e8f64143a198b5600047f64eaaeadc91c8d", "use": "Controles Web Models, navegador e integrações; preservar extensões CatHorizon."},
+    {"path": "raw/web-assets/_assets/logo-DWeVtAzo.js", "bytes": 269731, "sha256": "e3ff51f21f2b533391f84bf1b79505421f492bf5e5f3cd997ba4339f6a546bad", "use": "Evidência somente; marca de origem não será adotada."},
+    {"path": "raw/web-assets/_assets/gambiarra-glitch-fx-D8yCfn9W.js", "bytes": 27639, "sha256": "7f1f2c799ea4fb161f6d2b209273bd8d2d7f82742d821bf5c50847347ff7a6fc", "use": "Referência de controles/tema, sem copiar identidade visual de origem."},
+    {"path": "raw/web-assets/_assets/index-CoUWXkq5.css", "bytes": 568796, "sha256": "a4a2d6a22743c72587ad38aa1305327cb9373d67aaf456d9040a631055e93ceb", "use": "Comparação de estilos."},
+    {"path": "raw/web-assets/_assets/shell-D3p6FN8a.css", "bytes": 35261, "sha256": "3c8c3ce4665fd5064b6b05a6eed2c6c29185cb528d170c807a63c6600dd68c12", "use": "Comparação de estilos."},
+    {"path": "raw/web-assets/_assets/settings-DK951Fqq.css", "bytes": 56661, "sha256": "79a4677177c8da745a1340d45ef9d2143d6c784b0e2da2f61bba92c040a88d84", "use": "Comparação de controles de configuração."},
+    {"path": "raw/web-assets/_assets/image-studio-BklUBAnq.js", "bytes": 41751, "sha256": "ffc06baaa007ffc10250dc41f1be5f65268c241c594cb65aa09ead5eccf1c2a3", "use": "Comparação de recursos de imagem; nenhum modelo executado."},
+    {"path": "raw/web-assets/index.html", "bytes": 9448, "sha256": "70de21000249fc9f28b1343e2c2ab6ec34d7365475cd35de43a11160d5b40eed", "use": "Entrypoint web recuperado; não é o HTML Docs próprio."}
+  ],
+  "new_static_registration_call_sites": {
+    "source_module": "server",
+    "evidence": "analysis/features/features-5.6.0-completed.json:new_static_registration_call_sites",
+    "engine_contents_offset": 187511502,
+    "evidence_kind": "Chamadas add(method,path,...) observadas no AST do bundle novo; nenhuma execução de rota nesta tarefa.",
+    "routes": [
+      {"method": "GET", "path": "/_larpcode/ui-state", "character_offset": 1376541, "integration": "Superfície de compatibilidade própria para preferências serializadas; schema diferente de StudioState, sem conversão automática."},
+      {"method": "POST", "path": "/_larpcode/ui-state", "character_offset": 1376800, "integration": "Merge de strings/null sem alterar Studio/OFF; main integra as rotas e qualquer mapeamento explícito."},
+      {"method": "OPTIONS", "path": "/_larpcode/ui-wallpaper", "character_offset": 1377871, "integration": "Reutilizar política preflight local existente."},
+      {"method": "GET", "path": "/_larpcode/ui-wallpaper", "character_offset": 1377919, "integration": "Superfície de compatibilidade própria; integração visual não ativa outro wallpaper silenciosamente."},
+      {"method": "POST", "path": "/_larpcode/ui-wallpaper", "character_offset": 1378336, "integration": "Referência usa cap exato 20971520 bytes, 20 MiB, embora o resumo anuncie 20 MB. Reutilizar validador puro sem reduzir o Studio de 25 MiB."},
+      {"method": "DELETE", "path": "/_larpcode/ui-wallpaper", "character_offset": 1379131, "integration": "Preservar wallpaper, reset e OFF independentes do Studio."},
+      {"method": "GET", "path": "/_larpcode/unlimited", "character_offset": 1379289, "integration": "Estado real de quatro integrações com o gateway, sem alegar assinatura ou quota remota."},
+      {"method": "POST", "path": "/_larpcode/unlimited/toggle", "character_offset": 1379658, "integration": "Endpoint concreto 4199, backup e restauração; não portar CA/TLS intercept, membership ou quota falsos."},
+      {"method": "POST", "path": "/_larpcode/unlimited/model", "character_offset": 1381194, "integration": "Selecionar somente modelos elegíveis do catálogo próprio, sem alterar o default do composer."},
+      {"method": "POST", "path": "/_larpcode/unlimited/sync", "character_offset": 1381672, "integration": "Sincronização explícita de configuração e backups próprios; relatar limites por cliente."},
+      {"method": "POST", "path": "/_larpcode/web-models/browser", "character_offset": 1382894, "integration": "Adicionar escolha de navegador aos contratos Web Models atuais."},
+      {"method": "POST", "path": "/_larpcode/web-models/select-account", "character_offset": 1384964, "integration": "Seleção de slot com preservação da conta anterior."},
+      {"method": "POST", "path": "/_larpcode/web-models/reset-cooldown", "character_offset": 1385322, "integration": "Estado local somente; não anunciar renovação de quota upstream."},
+      {"method": "POST", "path": "/_larpcode/web-models/refresh-quota", "character_offset": 1385565, "integration": "Distinguir leitura remota, cache, desconhecido e falha; não sintetizar plano pago."}
+    ]
+  },
+  "feature_families": {
+    "count": 35,
+    "evidence": "analysis/features/features-5.6.0-completed.json:families, selecionadas por id",
+    "mapping_scope": "Alvos CatHorizon são componentes existentes candidatos à preservação/adaptação, não declarações de implementação 0.7.0. Evidência apenas literal mantém seu limite; ausência de delta demonstrado não prova igualdade semântica.",
+    "families": [
+      {"id": "PACKAGING", "assessment": "observed_packaging_delta", "observed": "715 VFS/664 JS/647 bytecodes/zero sourcemaps; PNG adicional explica o novo módulo.", "source_refs": ["entry"], "target": "source/packages/v5-recovery", "action": "Inventariar origem 5.6.0 das adaptações novas sem substituir a origem 5.0.1 dos 1517 módulos históricos."},
+      {"id": "AUTH-DISCORD", "assessment": "mechanic_traced", "observed": "OAuth start/poll e pollSecret continuam no original; Unlimited inclui respostas locais de plano.", "source_refs": ["core_bridges", "server"], "target": "source/packages/server/src/auth.ts", "action": "Preservar autenticação HTTP e de provedores CatHorizon e a ausência de exigência Discord. Não portar respostas falsas de membership/autorização."},
+      {"id": "LOCAL-GATE", "assessment": "mechanic_traced", "observed": "Lease valida nonce, máquina, roles, TTL, relógio e assinatura Ed25519.", "source_refs": ["core_bridges"], "target": "source/packages/core/src/larpcode-bootstrap.ts", "action": "Não reintroduzir o gate Discord ou inventar leases; registrar diferença deliberada da reconstrução."},
+      {"id": "HTTP-AUTH", "assessment": "static_literals_and_handlers", "observed": "Basic, auth_token e pairing permanecem; Web Models usa senha local nas chamadas UI.", "raw_js": ["raw/generated-js/chunk-t8sj69tp.js"], "target": "source/packages/server/src/auth.ts", "action": "Preservar guards, pairing, autenticação própria do gateway e ausência de segredos em relatórios; enforcement 0.7.0 ainda não testado."},
+      {"id": "DISCORD-RPC", "assessment": "static_literals", "observed": "discord-ipc- e SET_ACTIVITY continuam no original.", "source_refs": ["core_bridges"], "target": "source/packages/server/src/larpcode-discord-rpc.ts", "action": "Conservar a remoção/desativação histórica CatHorizon; não restaurar presença ou botões promocionais."},
+      {"id": "AUTOJB", "assessment": "mechanic_traced", "observed": "Três perfis embutidos mantêm bytes; seleção e inserção de persona/contrato continuam.", "source_refs": ["core_bridges", "plugins_and_network"], "target": "source/packages/core/src/tool/plugin/autojb.ts", "action": "Preservar ferramenta própria, permissões, ativação explícita, conteúdo editado e OFF. Hook recuperado e ferramenta independente têm procedências distintas."},
+      {"id": "JB-STORE", "assessment": "static_literals", "observed": "Instalação/remoção em /jb e controles de biblioteca continuam.", "source_refs": ["core_bridges", "server"], "target": "source/packages/core/src/cathorizon-jb-repository.ts", "action": "Manter catálogo público, TTL e preservação de corpos locais da 0.6.0; sem instalação nesta auditoria."},
+      {"id": "MARKETPLACE", "assessment": "static_handlers", "observed": "Handlers de APIs/modelos/categorias/JBs/chave permanecem.", "raw_js": ["raw/generated-js/chunk-xw0857ss.js"], "target": "source/packages/server/src/handlers/gambiarra-marketplace.ts", "action": "Preservar consulta pública e credenciais opcionais separadas; listagem não prova inferência ou quota."},
+      {"id": "PROVIDERS", "assessment": "registry_traced", "observed": "37 IDs iguais nas mesmas posições, incluindo cinco factories indiretas resolvidas.", "source_refs": ["plugins_and_network", "server"], "target": "source/packages/core/src/provider.ts", "action": "Adaptar somente diferenças demonstradas, mantendo protocolos, headers, WIRE_VERSION=2.3.0, reasoning e autenticação por conexão."},
+      {"id": "KEYLESS", "assessment": "mechanic_traced", "observed": "Pontes keyless persistem; remoção original de tokenharbor/miklium já existia em 5.0.1.", "source_refs": ["agents", "core_bridges"], "target": "source/packages/core/src/plugin/internal.ts", "action": "Não apresentar política distribuída antiga como remoção feita nesta tarefa; preservar o contrato próprio CatHorizon de provedores."},
+      {"id": "INFINITE", "assessment": "static_literals", "observed": "Badge/IDs continuam; rótulo local não demonstra acesso remoto ilimitado.", "source_refs": ["server"], "target": "source/packages/core/src/cathorizon-infinite.ts", "action": "Manter nove IDs e elegibilidade por custo completo; não ampliar o grupo com Unlimited, Ollama ou provedores privados."},
+      {"id": "CUSTOM-PROVIDERS", "assessment": "mechanic_traced", "observed": "custom-key-rotation, pools de chaves e transformação http.request continuam.", "source_refs": ["server"], "target": "source/packages/core/src/gambiarra-custom-providers.ts", "action": "Preservar editor e resolução canônica de credenciais; sem chave real ou prova de rotação nesta tarefa."},
+      {"id": "WEB-MODELS", "assessment": "observed_static_delta", "observed": "activeAccountId/slots, metadata de plano/quota/cooldown, seleção de navegador e quatro novos handlers.", "source_refs": ["web_accounts", "server"], "targets": ["source/packages/core/src/web-models/manager.ts", "source/packages/core/src/web-models/types.ts", "source/packages/server/src/handlers/gambiarra-web-models.ts"], "action": "Adaptar o estado tipado e migrar registros antigos sem perda; distinguir quota desconhecida, expirada e observada. UI e inferência exigem provas futuras próprias."},
+      {"id": "GATEWAY", "assessment": "observed_static_delta", "observed": "Chat Completions/Messages/Responses continuam; Unlimited liga quatro clientes e inclui ponte Cursor protobuf/SSE.", "source_refs": ["server"], "target": "source/packages/server/src/gambiarra-local-gateway.ts", "action": "Usar 127.0.0.1:4199/v1 e chave própria; preservar exclusões privadas e 404 antes de SSE. Não portar spoof de plano/quota ou interceptação TLS."},
+      {"id": "NETWORK", "assessment": "static_literals", "observed": "WARP/Tor/SOCKS/autoRotate persistem; Unlimited contém política proxy/CA para clientes.", "source_refs": ["plugins_and_network"], "target": "source/packages/util/src/larpcode-egress.ts", "action": "Preservar rede configurada e proteções 0.6.0. Integrações novas usam endpoint explícito, sem CA instalada, TLS intercept ou alteração global de ambiente."},
+      {"id": "SHIELD", "assessment": "mechanic_traced", "observed": "Contratos /shield/official-http e /shield/official-download continuam no JS; implementação nativa completa ausente.", "source_refs": ["core_bridges"], "target": "native/desktop", "action": "Preservar bridge Rust própria e verificação de downloads; não alegar recuperação de VMProtect/Shield ou identidade do host."},
+      {"id": "RECOVERY", "assessment": "static_literals", "observed": "Fallback/retries/output/contexto seguem observáveis; comportamento completo não foi executado.", "source_refs": ["web_accounts", "plugins_and_network", "agents"], "target": "source/packages/core/src/session/runner", "action": "Manter retries opt-in, reasoning/effort, histórico e compactação fora do grupo Infinite; não deduzir sucesso por strings."},
+      {"id": "SESSIONS", "assessment": "static_literals_and_mechanics", "observed": "Resume/background, parent/child, compactação e protocolo persistem; Unlimited é separado das sessões nativas.", "raw_js": ["raw/generated-js/chunk-tsmq0s9j.js"], "target": "source/packages/core/src/session", "action": "Preservar armazenamento e continuidade; não abrir banco/perfil pessoal para esta auditoria."},
+      {"id": "AGENTS", "assessment": "observed_static_delta", "observed": "Quatro clientes novos: Claude Code, Codex, Antigravity e Cursor. Herança de modelo e filhos/background já existiam no JS 5.0.1.", "source_refs": ["agents", "server"], "target": "source/packages/core/src/agent.ts", "action": "Adicionar integrações sobre o gateway real; não anunciar herança antiga como novidade nem aprovação de clientes ainda não exercitados."},
+      {"id": "HOOKS", "assessment": "mechanic_traced", "observed": "Hooks de AutoJB e plugins permanecem.", "raw_js": ["raw/generated-js/chunk-fsav8hjp.js"], "target": "source/packages/core/src/plugin/hooks.ts", "action": "Manter hooks e identidade do host de plugins; existência do código não prova cobertura de todos os caminhos."},
+      {"id": "TOOLS", "assessment": "static_literals", "observed": "glob/grep/webfetch/subagent/Code Mode continuam no corpus.", "raw_js": ["raw/generated-js/chunk-fsav8hjp.js"], "target": "source/packages/core/src/tool", "action": "Preservar registro canônico e permissões, incluindo autojb; strings não fecham inventário runtime."},
+      {"id": "EXTENSIONS", "assessment": "static_literals", "observed": "MCP, skills e tombstones permanecem observáveis.", "raw_js": ["raw/generated-js/chunk-4ax5k2pc.js"], "target": "source/packages/core/src/config/plugin", "action": "Conservar extensões e validação de remoção; não importar/executar plugin recuperado nesta tarefa."},
+      {"id": "IMPORT", "assessment": "static_literals", "observed": "Importação permanece; Unlimited acrescenta gravação de configurações/backups de clientes.", "source_refs": ["web_accounts", "server"], "target": "source/packages/util/src/cathorizon-config.ts", "action": "Separar importação JSONC somente leitura de exportação explícita ao cliente; backup/restore contidos e sem sobrescrever alterações posteriores."},
+      {"id": "WORKSPACE", "assessment": "static_literals", "observed": "Workspace/worktree/snapshot/PTY persistem.", "raw_js": ["raw/generated-js/chunk-tsmq0s9j.js"], "target": "source/packages/core/src/persistent-pty", "action": "Manter resolver portátil createRequire e contratos existentes; sem criar worktree ou terminal de produto."},
+      {"id": "SCHEDULE", "assessment": "static_literals", "observed": "Cron/schedule/condition continuam no código.", "raw_js": ["raw/generated-js/chunk-k40v3fvy.js"], "target": "source/packages/core/src/schedule.ts", "action": "Preservar agendamento e artefatos; nenhum job foi criado e nenhum delta funcional adicional foi demonstrado."},
+      {"id": "IMAGES", "assessment": "static_registry_and_literals", "observed": "12 provedores de imagem no rastreador AST; asset image-studio mudou.", "source_refs": ["server"], "target": "source/packages/core/src/gambiarra-image.ts", "action": "Preservar provedores, Photon/worker e UI CatHorizon; nenhuma imagem ou disponibilidade remota foi testada."},
+      {"id": "VISION", "assessment": "static_literals", "observed": "OCR/ponte para modelos de texto permanece.", "source_refs": ["core_bridges"], "target": "source/packages/core/src", "action": "Conservar bridge existente e tratamento mídia/texto da 0.6.0; sem executar OCR ou enviar imagens."},
+      {"id": "STT", "assessment": "mechanic_traced", "observed": "Whisper local e preferência small-q5_1 permanecem; 16 arquivos adjacentes mantêm hashes.", "source_refs": ["core_bridges", "server"], "target": "source/packages/server/src/handlers", "action": "Preservar correções de callback/áudio 0.6.0. Bytes iguais dos helpers não comprovam transcrição ou integração completa."},
+      {"id": "VOICE", "assessment": "static_literals", "observed": "Transcription/realtime/speech remoto permanece distinto do Whisper local.", "raw_js": ["raw/generated-js/chunk-8kgjsmtr.js"], "target": "source/packages/server/src/handlers/voice.ts", "action": "Manter caráter experimental e separar adapters remotos de ditado local testado."},
+      {"id": "PROMPT-ENHANCER", "assessment": "static_objects", "observed": "Modos auto/architect/surgical/ultra permanecem nos objetos distribuídos.", "source_refs": ["agents"], "target": "source/packages/core/src/gambiarra-prompt-enhancer.ts", "action": "Preservar modelos/protocolos/effort configurados; nomes dos modos não comprovam qualidade."},
+      {"id": "UPDATES", "assessment": "mechanic_traced", "observed": "Endpoint oficial, canonicalização, crypto.verify e anti-downgrade persistem.", "source_refs": ["core_bridges", "plugins_and_network"], "target": "source/packages/core/src/cathorizon-updater.ts", "action": "Preservar updater próprio Drakksz/CatHorizon e validação Rust; não transportar endpoint ou identidade do editor original."},
+      {"id": "UI", "assessment": "observed_static_delta", "observed": "Estado/wallpaper, seleção Web Models e Unlimited novos; gate e marca originais continuam no corpus.", "source_refs": ["server", "web_accounts"], "targets": ["source/packages/server/src/handlers/cathorizon-studio.ts", "source/packages/v5-web/assets/docs/index.html"], "action": "Compor controles com Studio próprio e aliases, mantendo gato, pets/OFF, Docs e correções da 0.6.0. Não importar em bloco os 81 nomes novos de assets."},
+      {"id": "HOST", "assessment": "static_bridge_only", "observed": "__GAMBIARRA_RUST__ e bridge persistem; PNG adicional não recupera host nativo.", "source_refs": ["core_bridges"], "target": "native/desktop", "action": "Manter host Rust/Tao/Wry/WebView2 independente. Menção histórica a host Electron no relatório de referência não descreve a arquitetura CatHorizon atual."},
+      {"id": "INSTALLER", "assessment": "unresolved_for_5_6_0", "observed": "Distribuição atual contém launcher/comando/Whisper; instalador correspondente 5.6.0 não estabelecido.", "target": "native/installer", "action": "Preservar instalador próprio e suas garantias de perfil/reinstalação; setup histórico 5.0.0 e instalação 0.6.0 não validam instalação 0.7.0."},
+      {"id": "BUILD", "assessment": "packaging_and_import_index", "observed": "JS recuperado tem grafo estático e build selecionado; manifests/lock/TSX autorais e nativo completo ausentes.", "source_refs": ["entry"], "target": "source/packages/cli/script", "action": "Manter Bun 1.4.4/lock e builder CatHorizon; main gera novo selo, inputs e build serial. Não reaplicar JS em bloco sobre a árvore TS."}
+    ]
+  },
+  "integration_recommendation": {
+    "preferred": "Adaptação pontual aos fontes TypeScript existentes, usando os JS originais como referência de comportamento e os derivados como auxílio de leitura.",
+    "basis": [
+      "Web Models já possui manager.ts, types.ts e handlers próprios, mas os handlers lidos ainda expõem status/login/verify/close-browser/disconnect/test; slots, quota/cooldown e browser exigem extensão explícita.",
+      "Studio já fornece GET/POST /_larpcode/studio/state e wallpaper com limite próprio de 25 MiB. O relatório do auxiliar 4 delimita ui-state como strings/null e wallpaper de 20 MiB em arquivos próprios: a superfície de compatibilidade não deve converter genericamente strings para StudioState nem ativar efeitos. Main integra os aliases/contratos compatíveis com a UI sem destruir preferências.",
+      "Gateway próprio já separa catálogo/chave/default e oferece Chat Completions/Messages/Responses. As quatro integrações devem usar esse contrato real, com configuração explícita, backup e restauração.",
+      "O bundle server derivado tem 2505853 bytes e inclui autenticação/gate/serviços originais. Importá-lo inteiro teria efeitos e dependências além dos deltas solicitados; os mapas derivados não demonstram equivalência."
+    ],
+    "javascript_composition": {
+      "suitable_for": "Módulo isolado de transformação/protocolo cujo contrato e dependências possam ser delimitados e adaptados sem bootstrap do produto original.",
+      "requires": ["Procedência por arquivo e input original", "Hash original/derivado/final separados", "Contrato tipado de fronteira", "Imports/VFS e recursos resolvidos no builder próprio", "Ausência de efeitos globais de bootstrap, CA/TLS intercept e endpoints originais acoplados", "Provas novas do componente e do motor exato"],
+      "current_conclusion": "Alternativa possível para trecho isolado, ainda não demonstrada como mais simples ou equivalente; não há necessidade evidenciada de compor o motor JS completo."
+    },
+    "explicit_exclusions_from_original_unlimited": ["Planos, membership ou quotas locais apresentados como autorização remota", "Instalação de CA e interceptação TLS", "Impersonação de assinatura paga", "Alteração de variáveis de ambiente persistentes ou perfis pessoais nesta auditoria", "Mudança das exclusões privadas do gateway"],
+    "clients": ["Claude Code", "Codex", "Antigravity", "Cursor"],
+    "client_limit": "Arquivo escrito e backup restaurado não comprovam que o cliente consome o endpoint, faz streaming ou suporta todos os protocolos. Registrar separadamente configuração, fixture e execução real de cada cliente."
+  },
+  "provenance_and_license_gaps": {
+    "reference_documents": ["../gambiarra source/LICENSES.md", "LICENSES.md", "analysis/features/scaffold-provenance.json", "analysis/features/old-assembly-adaptations.json"],
+    "recovered_license_default": "NOASSERTION",
+    "derivation_relicenses_material": false,
+    "new_origin_policy": "Conservar os 1517 módulos e 22 recursos 5.0.1 e todas as adaptações anteriores. Acrescentar relações com engine 5.6.0, arquivo JS e trecho/relatório que motivou cada mudança, sem reclassificar o arquivo histórico inteiro como original 5.6.0 ou MIT.",
+    "per_file_record_recommendation": ["caminho e hash anterior CatHorizon", "origem histórica preservada", "versão/hash do motor de referência novo", "hash/caminho JS original", "hash/caminho derivado e mapa quando consultados", "recurso/rota e relatório motivador", "tipo de adaptação ou autoria independente demonstrada", "hash final", "licença e aviso com alcance comprovado", "manifesto compilado e provas da nova revisão"],
+    "specific_mit_notice": {"path": "extracted/vault/deps/impersonate/LICENSE", "sha256": "8084021a5d87f59b8ab4fe9f288c7eccb2d6435521c898ccc34291323b7076f5", "scope": "Componente curl_cffi identificado; não licencia o aplicativo, todos os helpers ou os assets."},
+    "original_distribution": "Entrega local sem publicação. Não copiar launcher, motor original, vault, raw, bytecodes ou payload original para a distribuição CatHorizon por causa deste plano.",
+    "dependencies": "16 arquivos Whisper e cinco entradas auxiliares do vault iguais não estabelecem licença geral nem fonte recuperada; preservar avisos por componente e identificação dos binários usados.",
+    "docs_p3": {"baseline": "analysis/release-0.6.0-stability-package-review.json mantém HTML/CSS/JS Docs NOASSERTION sem origem independente explícita no inventário.", "followup": "A autorização atual permite propor MIT apenas após localizar evidência da autoria anterior dos arquivos próprios. A avaliação documental não altera inventários nem corrige retroativamente a release 0.6.0.", "inventory_edits_by_helper_5": false},
+    "native_and_runtime_gaps": ["Fontes completos do launcher/Shield e do runtime Bun não recuperados", "TS/TSX autorais novos e lockfile original não recuperados", "Licença não estabelecida para código exclusivo/arte/imagens/áudio/bytecode", "Instalador original correspondente 5.6.0 não estabelecido", "Renderização, OAuth remoto, quotas e inferência não validados pelo plano"]
+  },
+  "team_context": {
+    "record": "analysis/release-0.7.0-team.json",
+    "coordinator_session": "ses_da7d97228ffeSTLlfQIJGvBLXZ",
+    "helpers": [
+      {"number": 1, "session": "ses_da31068acfferfJg5SEIzBl9o3", "area": "Provedores e Web Models", "report": "analysis/release-0.7.0-provider-delta.json", "result_known_here": "Delta estático concluído, implementação de Web Models autorizada; nenhuma prova runtime atribuída."},
+      {"number": 2, "session": "ses_da3104d70ffeXxE43fY7EZykax", "area": "UI, temas e controles", "report": "analysis/release-0.7.0-ui-delta.json", "result_known_here": "Comparação estática inicial concluída; implementação autorizada e validação visual ainda pendentes no relatório lido."},
+      {"number": 3, "session": "ses_da3102fc0ffeUWDObwGa9VdugD", "area": "Quatro clientes, host e rede", "report": "analysis/release-0.7.0-integration-delta.json", "result_known_here": "Delta e limites reais dos quatro clientes documentados; implementação/testes focados ainda pendentes no relatório lido."},
+      {"number": 4, "session": "ses_da31015b4ffeI5peuiVK04yc1g", "area": "Cobertura das famílias e revisão", "report": "analysis/release-0.7.0-feature-coverage.json", "result_known_here": "35 famílias cobertas estaticamente; backend ui-state/ui-wallpaper autorizado, ainda pendente no relatório lido."},
+      {"number": 5, "session": "ses_da30ff5acffezKuEZdxYklT5Z0", "area": "Referência, documentação e procedência", "result_known_here": "Este plano documental; sem subdelegação, build ou teste do produto."}
+    ],
+    "coordinator_reported": "Main informou defaults/versões nativos 0.7.0 e sync070/test070 5/5 PASS; relatório release-0.7.0-version-decision.json registra os cinco testes sintéticos. Não reexecutados por este auxiliar.",
+    "native_host_evidence": {"report": "analysis/release-0.7.0-native-build.json", "artifact": "dist/native/CatHorizon.exe", "bytes": 2111488, "sha256": "82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d", "bridge_passed": 10, "rust_unit_passed": 8, "rust_integration_passed": 20, "self_test_version": "0.7.0+local", "engine_started": false, "profile_modified": false, "validates_new_engine_or_installation": false}
+  },
+  "supplemental_team_findings": {
+    "scope": "Detalhamento posterior dos auxiliares CatHorizon, separado da consolidação selada das 35 famílias. Não acrescenta famílias nem valida implementação.",
+    "web_accounts": "Aux1 distingue limite de conversa de quota de conta, reset remoto, seleção de slots e bloqueio de replay após delta parcial. ChatGPT/Gemini podem fornecer estimativas, diferentes das leituras específicas Claude/Grok. Limpar cooldown local não restabelece quota remota.",
+    "unchanged_catalogs": "Aux1 encontrou sete provedores/43 registros keyless e quatro provedores/22 modelos web com projeções iguais. Não são novos modelos 5.6.0 apenas por aparecerem no painel novo.",
+    "transport": "Aux1 rastreou mirrors do mesmo modelo, corrida/cancelamento e rescue com catálogo de até 16 ferramentas/extraBody. São deltas sujeitos à propriedade/decisão do main; preservar rota escolhida, nove IDs elegíveis e effort. Não portar redução para low/max_tokens=1200 ou alternância direct/WARP/Tor que contradiga os guards CatHorizon.",
+    "desktop_helper": "Aux4 identificou no chunk-j3vdxrf2.js código adicional de janelas/UIA/screenshot/scroll/hotkeys/clipboard/overlay. A família primária é TOOLS, relacionada a HOST/AGENTS; registro e invocação completos permanecem desconhecidos. Não transportar controle global por presença de strings.",
+    "ui_and_updater": "Aux2 documenta ajustes de padding/rolagem, pausa de animação quando oculto e opções de adiar/retentar/download na UI de update original. Adoção fora dos painéis atribuídos depende de integração do main e preserva updater assinado próprio; gate Discord continua excluído.",
+    "real_client_limits": "Claude exige delimitar count_tokens; Codex depende do protocolo Responses configurado. Cursor tem nomes de opções sem consumidor universal comprovado; Antigravity exporta um arquivo cujo consumo independente não foi demonstrado. Cursor/Antigravity devem ser descritos como exportação/manual ou suporte limitado enquanto não houver prova real, sem CA/TLS intercept, CDP, registro ou taskkill."
+  },
+  "execution_and_next_validation": {
+    "performed": ["Leitura direcionada de instruções, documentos, JSON de evidências e fontes CatHorizon", "Consultas ai-memory para recuperar o pedido desta sessão", "Python 3.13 com -B para leitura JSON, seleção de metadados e hashes SHA-256", "rg para localização de contratos e caminhos"],
+    "not_performed": ["Produto ou navegador", "Modelos ou serviços", "Testes do produto", "Rede ou GitHub", "Cargo, Bun build ou instalação", "Extração ou nova análise binária", "Edição da referência ou inventários"],
+    "before_claiming_0_7_ready": ["Receber implementações e recibos reais dos quatro auxiliares", "Conferir migração/preservação de slots, conta ativa, quota/cooldown e navegador", "Conferir aliases Studio, wallpaper, limites e OFF", "Conferir as quatro configurações/backup/restore sem TLS intercept ou quota falsa", "Manter testes de autenticação, protocolos, exclusões e 404 pré-SSE", "Main selar inputs, compilar serialmente e vincular provas ao motor exato", "Validar UI e instalação com perfil isolado nos escopos autorizados ao main", "Conferir publicação somente após os novos artefatos e recibos"],
+    "publication_0_7": "Não iniciada por este auxiliar; nenhuma publicação ou instalação é inferida do baseline ou da referência."
+  }
+}

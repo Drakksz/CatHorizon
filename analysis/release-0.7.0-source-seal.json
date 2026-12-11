@@ -1,0 +1,155 @@
+{
+  "version": "0.7.0",
+  "success": true,
+  "runs": [
+    {
+      "mode": "dry-run",
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "version": "0.7.0",
+        "upstreamVersion": "5.0.1",
+        "module_origins": 1517,
+        "text_resource_origins": 22,
+        "dependency_inputs": 2,
+        "web_assets": 2979,
+        "required_inputs": 4827,
+        "delivery_inputs": 228,
+        "dependency_alignment": {
+          "plugin_provider": "3.0.19",
+          "locked_plugin_provider": "3.0.19",
+          "aligned": true,
+          "lock_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+          "lock_modified_by_sync": false,
+          "dependencies_installed_by_sync": false
+        },
+        "independent_browser_sources": 5,
+        "build_revision": "070-stable-candidate-1",
+        "initial_import_counts_preserved": {
+          "deferred_adaptation": 32,
+          "import": 1464,
+          "identical": 45
+        },
+        "final_state_counts": {
+          "cathorizon_adaptation": 78,
+          "matches_sealed_reference": 1463
+        },
+        "runtime_parity_verified": false,
+        "planned_writes": [
+          "source/packages/v5-recovery/current-integration.json",
+          "source/packages/v5-recovery/integration.json",
+          "source/packages/v5-recovery/provenance.json",
+          "source/packages/v5-recovery/resources.json",
+          "source/packages/v5-web/provenance.json"
+        ],
+        "source_or_asset_files_modified": false,
+        "compiled_input_manifest": "analysis/release-0.7.0-engine-inputs.json",
+        "compiled_input_manifest_created": false,
+        "previous_product_version": "0.6.0",
+        "product_validation_passed": false,
+        "historical_delivery_inputs_verified": 184,
+        "new_reference_seal_sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a",
+        "mode": "dry-run",
+        "historical_recovery_origin": "5.0.1-recovered.2; new 5.6.0 adaptations have separate evidence"
+      }
+    },
+    {
+      "mode": "apply",
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "version": "0.7.0",
+        "upstreamVersion": "5.0.1",
+        "module_origins": 1517,
+        "text_resource_origins": 22,
+        "dependency_inputs": 2,
+        "web_assets": 2979,
+        "required_inputs": 4827,
+        "delivery_inputs": 228,
+        "dependency_alignment": {
+          "plugin_provider": "3.0.19",
+          "locked_plugin_provider": "3.0.19",
+          "aligned": true,
+          "lock_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+          "lock_modified_by_sync": false,
+          "dependencies_installed_by_sync": false
+        },
+        "independent_browser_sources": 5,
+        "build_revision": "070-stable-candidate-1",
+        "initial_import_counts_preserved": {
+          "deferred_adaptation": 32,
+          "import": 1464,
+          "identical": 45
+        },
+        "final_state_counts": {
+          "cathorizon_adaptation": 78,
+          "matches_sealed_reference": 1463
+        },
+        "runtime_parity_verified": false,
+        "planned_writes": [
+          "source/packages/v5-recovery/current-integration.json",
+          "source/packages/v5-recovery/integration.json",
+          "source/packages/v5-recovery/provenance.json",
+          "source/packages/v5-recovery/resources.json",
+          "source/packages/v5-web/provenance.json"
+        ],
+        "source_or_asset_files_modified": false,
+        "compiled_input_manifest": "analysis/release-0.7.0-engine-inputs.json",
+        "compiled_input_manifest_created": false,
+        "previous_product_version": "0.6.0",
+        "product_validation_passed": false,
+        "historical_delivery_inputs_verified": 184,
+        "new_reference_seal_sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a",
+        "mode": "apply",
+        "historical_recovery_origin": "5.0.1-recovered.2; new 5.6.0 adaptations have separate evidence",
+        "preimage_backup": "analysis/provenance-0.7.0-preimage-20261211-223833-a89598"
+      }
+    },
+    {
+      "mode": "check-only",
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "version": "0.7.0",
+        "upstreamVersion": "5.0.1",
+        "module_origins": 1517,
+        "text_resource_origins": 22,
+        "dependency_inputs": 2,
+        "web_assets": 2979,
+        "required_inputs": 4827,
+        "delivery_inputs": 228,
+        "dependency_alignment": {
+          "plugin_provider": "3.0.19",
+          "locked_plugin_provider": "3.0.19",
+          "aligned": true,
+          "lock_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+          "lock_modified_by_sync": false,
+          "dependencies_installed_by_sync": false
+        },
+        "independent_browser_sources": 5,
+        "build_revision": "070-stable-candidate-1",
+        "initial_import_counts_preserved": {
+          "deferred_adaptation": 32,
+          "import": 1464,
+          "identical": 45
+        },
+        "final_state_counts": {
+          "cathorizon_adaptation": 78,
+          "matches_sealed_reference": 1463
+        },
+        "runtime_parity_verified": false,
+        "planned_writes": [],
+        "source_or_asset_files_modified": false,
+        "compiled_input_manifest": "analysis/release-0.7.0-engine-inputs.json",
+        "compiled_input_manifest_created": false,
+        "previous_product_version": "0.6.0",
+        "product_validation_passed": false,
+        "historical_delivery_inputs_verified": 184,
+        "new_reference_seal_sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a",
+        "mode": "check-only",
+        "historical_recovery_origin": "5.0.1-recovered.2; new 5.6.0 adaptations have separate evidence"
+      }
+    }
+  ],
+  "recorded_at_utc": "2026-12-11T22:37:59.941073+00:00"
+}

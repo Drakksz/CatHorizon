@@ -10,11 +10,25 @@ const Target = {
   pid: Schema.Int.check(Schema.isGreaterThan(0)),
 }
 const Control = { ...Target, controlID: Target.windowID }
+const UiElement = { ...Target,
+  elementPath: Schema.Array(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0), Schema.isLessThanOrEqualTo(199)))
+    .check(Schema.isMaxLength(12)),
+}
 export const Input = Schema.Union([
   Schema.Struct({ operation: Schema.Literal("status") }),
   Schema.Struct({ operation: Schema.Literal("list_windows"), pid: Schema.optionalKey(Target.pid) }),
   Schema.Struct({ operation: Schema.Literal("inspect"), ...Target }),
   Schema.Struct({ operation: Schema.Literal("screenshot"), ...Target }),
+  Schema.Struct({ operation: Schema.Literal("focus"), ...Target }),
+  Schema.Struct({ operation: Schema.Literal("window_state"), ...Target,
+    state: Schema.Literals(["minimize", "maximize", "restore"]) }),
+  Schema.Struct({ operation: Schema.Literal("scroll"), ...Control,
+    direction: Schema.Literals(["up", "down", "left", "right"]),
+    steps: Schema.Int.check(Schema.isGreaterThan(0), Schema.isLessThanOrEqualTo(20)) }),
+  Schema.Struct({ operation: Schema.Literal("inspect_ui"), ...Target }),
+  Schema.Struct({ operation: Schema.Literal("invoke_ui"), ...UiElement }),
+  Schema.Struct({ operation: Schema.Literal("set_ui_value"), ...UiElement,
+    value: Schema.String.check(Schema.isMaxLength(4096)) }),
   Schema.Struct({ operation: Schema.Literal("click"), ...Target, x: Schema.Int, y: Schema.Int }),
   Schema.Struct({ operation: Schema.Literal("type_text"), ...Control, text: Schema.String.check(Schema.isMaxLength(4096)) }),
   Schema.Struct({ operation: Schema.Literal("press_key"), ...Control,

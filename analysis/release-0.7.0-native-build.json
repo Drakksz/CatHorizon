@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "status": "passed_native_host_build_tests_and_self_test",
+  "command": "powershell -NoProfile -File tools/build_native_desktop.ps1 -Configuration Release",
+  "artifact": "dist/native/CatHorizon.exe",
+  "sha256": "82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d",
+  "bytes": 2111488,
+  "log_sha256": "d585ba3ca64dc73804a7e63516edeb832a967d299b9f47d8bfbdd897a0afb3da",
+  "bridge_tests": {"passed": 10, "failed": 0},
+  "rust_unit_tests": {"passed": 8, "failed": 0},
+  "rust_integration_tests": {"passed": 20, "failed": 0},
+  "self_test": {"ok": true, "host_version": "0.7.0+local", "engine_started": false, "profile_modified": false},
+  "limits": ["Compilação do host com nova identidade própria; os novos recursos TypeScript e web terão build e validação separados.", "Os testes não comprovam nova instalação, interface integrada, WARP real ou inferência de modelo."]
+}

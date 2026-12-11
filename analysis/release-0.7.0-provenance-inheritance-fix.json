@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.7.0",
+  "responsible": "auxiliar 3 dos mesmos cinco; sem subdelegação",
+  "recorded_at_utc": "2026-12-11T22:17:42.5808257Z",
+  "status": "historical_uncaptured_mit_inheritance_fixed_tools_frozen",
+  "scope": {
+    "authorization": "Transferência temporária exclusiva de tools/sync_070_provenance.py e tools/test_070_provenance.py para corrigir o bloqueio histórico de herança; novo recibo separado.",
+    "files_edited": ["tools/sync_070_provenance.py", "tools/test_070_provenance.py"],
+    "new_report": "analysis/release-0.7.0-provenance-inheritance-fix.json",
+    "team_record": "analysis/release-0.7.0-team.json",
+    "other_agents_results": "Não reexecutados nem certificados nesta correção delimitada.",
+    "real_inventory_written": false,
+    "real_full_or_delivery_seal_run": false,
+    "product_model_build_installation_or_github_executed": false
+  },
+  "reproduction": {
+    "source": "packages/core/test/cathorizon-jb-repository.test.ts",
+    "inventory": "source/packages/v5-recovery/integration.json",
+    "inventory_version": "0.6.0",
+    "prior_metadata_independent_mit": true,
+    "prior_hash_and_size_match_current_bytes": true,
+    "in_previous_compiled_inputs": false,
+    "in_previous_browser_independent_list": false,
+    "before": "Independent authorship evidence required: packages/core/test/cathorizon-jb-repository.test.ts",
+    "method": "Leitura real de inventário, fonte e índices selados; chamada direta de protect_560_origins com cópia em memória de uma linha. Não foram chamados build_plan, delivery_plan ou apply na árvore real.",
+    "after": "PASS: mesmo registro aceito integralmente, sem acrescentar authorshipEvidence nem alterar inventário."
+  },
+  "change": {
+    "cause": "A elegibilidade histórica exigia presença no manifesto compilado 0.6.0 ou na lista independente do browser. Testes e documentos MIT já inventariados podiam ficar fora dessas listas.",
+    "fix": "O ramo de herança também aceita a linha anterior que contém todos os metadados independentes exigidos e SHA-256/tamanho exatamente iguais aos bytes atuais. O tamanho deve ser inteiro. A regra anterior dos caminhos compilados/browser permanece.",
+    "preserved_guards": "Cópia por caminho ou hash/tamanho 5.6.0 e reason iniciado por '5.6.0 adaptation:' são tratados antes da herança. Não ganham MIT; inscrição explícita independente conflitante continua recusada. Arquivo novo ou arquivo histórico fora dos inputs capturados com bytes diferentes continua exigindo evidência específica.",
+    "no_new_authorship_claim": true,
+    "web_guard": "Sem alteração: usa todos os web_inputs históricos, não somente fontes compilados ou a lista browser. A correção do ramo manual não amplia a elegibilidade de assets novos.",
+    "cli_change": false
+  },
+  "validation": {
+    "cwd": "tools",
+    "command_observed": "python -B -c \"import sys,unittest; result=unittest.TextTestRunner(stream=sys.stdout,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName('test_070_provenance')); sys.exit(not result.wasSuccessful())\"",
+    "equivalent_cli_from_product_root": "python -B tools/test_070_provenance.py",
+    "passed": 20,
+    "failed": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "elapsed_seconds": 70.394,
+    "previous_methods_included": 18,
+    "new_methods": 2,
+    "new_cases": [
+      "test_historical_independent_test_outside_compiled_inputs_inherits_exact_inventory",
+      "test_edited_uncaptured_historical_test_needs_evidence_and_copy_or_derivative_stays_protected"
+    ],
+    "new_assertions_scope": "Teste MIT histórico fora dos inputs compilados/browser permanece idêntico e não recebe declaração de autoria nova. Mudança de mesmo tamanho exige evidência. Cópia e declaração derivada ainda recusam a inscrição MIT conflitante.",
+    "isolation": "Fixtures descartáveis já usadas pela suíte 070; nenhuma alteração da referência ou dos inventários reais.",
+    "source_hashes_unchanged_during_tests": true,
+    "python_syntax": "PASS por ast.parse nos dois tools",
+    "evidence": "<TEMP>/opencode/cathorizon-070-provenance-inheritance-fc13e92f228c4c2daaf2343f34ba36a5.log",
+    "evidence_sha256": "a4374d5edfd4cfdf058c06a7b9c2888f28b5f32ed773f24983b10ef53f362ee9",
+    "earlier_runs_added_to_total": false
+  },
+  "files": [
+    {
+      "path": "tools/sync_070_provenance.py",
+      "bytes": 28268,
+      "sha256": "021cd735366708619d6d58c5b16d70910cd7dc097544e17dd9279d54dcf458fc",
+      "previous_bytes": 27764,
+      "previous_sha256": "5927b07cb23de8111d707ad1bc17d4488a54d03c65d74c6720c7806c6130dfa8"
+    },
+    {
+      "path": "tools/test_070_provenance.py",
+      "bytes": 27146,
+      "sha256": "11b654cf1a20d3cb64ff7bd6260b083635e7719c1cd9ad75d6d3ccf6113e6deb",
+      "previous_bytes": 23948,
+      "previous_sha256": "4e9957366f32e241faf0982f7a68f1a1bca640429a2426897abde5480907ea53"
+    }
+  ],
+  "preservation": [
+    {"path": "analysis/release-0.7.0-provenance-review-fix.json", "sha256": "3ab6cae9ddcbe1fff406ff63beba46efe708d9eca62f64f73d2def5fb3b50c02", "unchanged": true, "historical_result": "18 PASS e hashes anteriores dos tools, preservados como baseline desta correção."},
+    {"path": "analysis/release-0.7.0-provenance-tests.json", "sha256": "85f15102975e75bc9bee30c977944905d55d9247a3a66d1973863b5f7e322d37", "unchanged": true, "historical_result": "6 PASS anteriores; não reescrito."},
+    {"path": "analysis/release-0.6.0-engine-inputs.json", "sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8", "unchanged": true},
+    {"path": "tools/sync_060_provenance.py", "sha256": "7f65d35f98e40a3d3815436979d42cf0c77bc5421f4b15e90096ffb38f7a7070", "unchanged": true},
+    {"path": "tools/sync_040_provenance.py", "sha256": "37bacfdc447450a9c7db822d9bbec0826b32ea7ebda8bbb00dee2c76c07cc2e7", "unchanged": true},
+    {"path": "tools/sync_030_provenance.py", "sha256": "45591aec7a729544b155206ed9c224c805dabe06e692fa19889268cc7fcc0fca", "unchanged": true}
+  ],
+  "freeze": {
+    "tool_files": 2,
+    "edits_complete": true,
+    "no_more_tool_edits_planned": true,
+    "ownership_returned_to_main": true,
+    "main_next_step": "Repetir o dry-run completo com a mesma seleção de registros/evidências da coordenação; aplicar selo e compilar somente sob seus gates. CLI e formato de authorshipEvidence permanecem os do recibo anterior."
+  },
+  "limits": [
+    "20 métodos distintos nesta rodada: 18 anteriores e duas regressões; as rodadas anteriores não são somadas como novos testes.",
+    "A reprodução real foi somente leitura do guard sobre o teste JB identificado; não comprova que todo o dry-run real da coordenação ou o build já passou.",
+    "O inventário anterior é a base histórica desta elegibilidade; metadados sem identidade exata não liberam um arquivo fora dos caminhos compilados/browser.",
+    "Sem alterações em sincronizadores 0.6.0/0.4.0/0.3.0, fontes funcionais, referências, perfis ou relatórios anteriores.",
+    "O helper de inferência no Temp é trabalho separado de preparação; nenhuma inferência, retry OVH, modelo, alteração de egress, build, instalação ou publicação foi executada nesta correção."
+  ],
+  "publication": {"executed_by_aux3": false, "artifact_acceptance": "Pendente das provas próprias do main."}
+}

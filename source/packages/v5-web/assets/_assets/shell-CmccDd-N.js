@@ -38,6 +38,8 @@ import { t as jn } from "./mcp-dialog-BibN5hjm.js";
 import { DialogServer as Mn } from "./dialog-BfSWgPxa.js";
 import { n as Nn, r as Pn, t as Z } from "./row-bjb2OIaN.js";
 import { t as Q } from "./tabs-DWZmoxcf.js";
+import { createWebModelsPanel, createClientIntegrationsPanel, updatePanelLabel } from "./cathorizon-client-integrations.js";
+import { T as createUpdateSignal, N as watchUpdateChange, P as disposeUpdatePanel } from "./solid-DqNkeKnl.js";
 var Fn = [`Vibecoding`, `Programando`, `Vibecodando`, `Desenvolvendo`, `Codificando`, `Crackeando`, `Planejando`],
   In = [0, 2, 3, 5];
 function Ln(e) {
@@ -12883,6 +12885,14 @@ function zd() {
     }),
     d = hc(l),
     f = Vd(l);
+  const [updateTab, setUpdateTab] = createUpdateSignal();
+  const updatePanel = kind => {
+    const panel = kind === "web-models" ? createWebModelsPanel() : createClientIntegrationsPanel();
+    p(() => panel.setContext({ connection: l()?.http, active: (updateTab() || n.view().tab) === kind, language: e.intl() }));
+    disposeUpdatePanel(() => panel.dispose());
+    return panel.element;
+  };
+  p(watchUpdateChange(() => n.view().tab, () => setUpdateTab(undefined), { defer: true }));
   p(() => {
     let e = n.view();
     e.type === `root` && e.tab;
@@ -12898,11 +12908,12 @@ function zd() {
       label: e.value.title
     })),
     v = h(() => [{
-      items: Nd.map(t => ({
+      items: [...Nd.map(t => ({
         ...t,
         label: e.t(t.label),
         onPrefetch: t.value === `workspaces` ? d : void 0
-      }))
+      })), { value: "web-models", icon: X.providers, label: "Web Models" },
+        { value: "clients", icon: X.providers, label: updatePanelLabel(e.intl()) }]
     }, {
       items: [...Md.map(t => ({
         ...t,
@@ -12923,7 +12934,7 @@ function zd() {
     }]);
   return u(Du, {
     get value() {
-      return n.view().tab;
+      return updateTab() || n.view().tab;
     },
     get groups() {
       return v();
@@ -12933,10 +12944,20 @@ function zd() {
     },
     onBack: () => n.close(),
     onChange: e => {
+      if (e === "web-models" || e === "clients") { setUpdateTab(e); return; }
+      setUpdateTab(undefined);
       e === `workspaces` && a(`worktreeFilterReset`, e => e + 1), n.select(e);
     },
     get children() {
       return [u(Q.Content, {
+        value: "web-models",
+        class: "settings-panel",
+        get children() { return updatePanel("web-models"); }
+      }), u(Q.Content, {
+        value: "clients",
+        class: "settings-panel",
+        get children() { return updatePanel("clients"); }
+      }), u(Q.Content, {
         value: `marketplace`,
         class: `settings-panel`,
         get children() {

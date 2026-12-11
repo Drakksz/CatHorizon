@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.7.0",
+  "owner": "auxiliary-2",
+  "session": "ses_da3104d70ffeXxE43fY7EZykax",
+  "status": "source_refrozen_three_review_findings_closed_9_focused_checks_passed",
+  "scope": "Comparação estática da UI distribuída 5.6.0 com a referência 5.0.1 e o CatHorizon 0.6.0; implementação aditiva de Web Models, preferências visuais, wallpaper herdado e integrações de clientes nos dois shells. Inclui UX de atualização no Studio e a integração final de hidratação autenticada antes dos imports que inicializam preferências, com prazo de 1400 ms e instância única.",
+  "reference": {
+    "root": "../gambiarra source/updates/20261211-reference",
+    "read_only": true,
+    "version": "5.6.0",
+    "engine_sha256": "4148af9e929976586c9cb7fc6ec8d3261d1dc5ea21f479dd99693cb1129bc28c",
+    "primary_entry": "raw/web-assets/_assets/index-B5Qg9KJb.js",
+    "settings": "raw/web-assets/_assets/shell-4gE2gUeA.js",
+    "theme_helper": "raw/web-assets/_assets/gambiarra-glitch-fx-D8yCfn9W.js",
+    "backend_handlers": "raw/generated-js/chunk-t8sj69tp.js",
+    "evidence": [
+      "analysis/features/features-5.6.0-completed.md",
+      "analysis/features/features-5.6.0-completed.json",
+      "analysis/features/generated-asset-comparison.json"
+    ]
+  },
+  "baseline": {
+    "version": "0.6.0",
+    "commit": "965f798da2c1fe623b1619802c751fd3ba097dc2",
+    "documentation_commit": "d6f95efe1100a343b2ded50e94559ce311da4595",
+    "engine_sha256": "aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b",
+    "inputs_sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8",
+    "stability_evidence": "analysis/release-0.6.0-stability-ui.json",
+    "verification_limit": "Identidades históricas dos relatórios e guia canônico; este auxiliar não recompilou ou executou o motor nesta comparação."
+  },
+  "asset_delta": {
+    "old_asset_count": 2878,
+    "new_asset_count": 2878,
+    "byte_identical_content": 2796,
+    "old_only_paths": 81,
+    "new_only_paths": 81,
+    "same_path_changed": ["index.html"],
+    "interpretation": "Os 82 membros afetados incluem cascatas de nomes/imports e renomeação de símbolos minificados. Não representam 82 funcionalidades ou telas novas.",
+    "strategy": "Mesclar por funcionalidade em assets CatHorizon existentes e módulos próprios; não substituir os 82 membros pelo arquivo distribuído."
+  },
+  "ui_paths": {
+    "active": {
+      "entry": "source/packages/v5-web/assets/_assets/index-DwT3m3xH.js",
+      "settings": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+      "theme_helper": "source/packages/v5-web/assets/_assets/gambiarra-glitch-fx-BstKj5Fg.js",
+      "language": "source/packages/v5-web/assets/_assets/language-BrHO2Rsk.js",
+      "search": "source/packages/v5-web/assets/_assets/search-DjiAABzJ.js",
+      "composer": "source/packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+      "proof": "assets/index.html carrega index-DwT3m3xH.js; este importa shell-LvijhyD3.js."
+    },
+    "alternative": {
+      "entry": "source/packages/v5-web/assets/_assets/index-DQ8o4doe.js",
+      "settings": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js",
+      "theme_helper": "source/packages/v5-web/assets/_assets/gambiarra-glitch-fx-C27E4U0G.js",
+      "language": "source/packages/v5-web/assets/_assets/language-B_v-O6-g.js",
+      "search": "source/packages/v5-web/assets/_assets/search-FCuzevSa.js",
+      "proof": "index-DQ8o4doe.js referencia shell-CmccDd-N.js; não é o script principal de index.html. A alternativa não contém o painel Web Models do bundle ativo."
+    },
+    "shared_additive": [
+      "source/packages/v5-web/assets/_assets/cathorizon-studio.js",
+      "source/packages/v5-web/assets/_assets/cathorizon-studio.css",
+      "source/packages/v5-web/assets/_assets/cathorizon-client-integrations.js",
+      "source/packages/v5-web/assets/_assets/cathorizon-client-integrations.css"
+    ]
+  },
+  "features": [
+    {
+      "id": "UI-STATE-SYNC",
+      "novelty": "Novo na referência: cópia seletiva de localStorage para o perfil do motor e hidratação de chaves ausentes.",
+      "reference_evidence": "gambiarra-glitch-fx-D8yCfn9W.js: se(baseUrl,password), I(key), H(), oe(); GET com prazo 1400 ms, debounce 200 ms, pagehide/beforeunload/visibilitychange.",
+      "baseline": "Studio já salva estado tipado via /_larpcode/studio/state e cache cathorizon.studio.state.v1. Isso não sincroniza automaticamente todas as preferências herdadas.",
+      "backend_owner": "auxiliary-4; main integra as rotas",
+      "contracts": [
+        {"method": "GET", "path": "/_larpcode/ui-state", "response": "{ok:true,state:Record<string,string>}"},
+        {"method": "POST", "path": "/_larpcode/ui-state", "request": "{state:Record<string,string|null>}", "response": "{ok:true,count:number}"}
+      ],
+      "reference_limits": {"key_characters": 180, "value_characters": 262144, "aggregate_characters": 2097152},
+      "merge_requirements": [
+        "Restringir o conjunto a preferências de UI conhecidas; excluir tokens, senhas, cookies e dados de sessões.",
+        "Não substituir valores locais existentes, inclusive OFF; uma mudança local durante a hidratação tem precedência.",
+        "Preservar o storage Studio e o serviço tipado existente; evitar monkeypatch global de Storage.prototype.",
+        "Usar a conexão e autenticação do motor selecionado, sem assumir senha vazia ou gravar perfil pessoal durante testes."
+      ],
+      "startup_integration": "assets/index.html carrega somente cathorizon-ui-bootstrap.js como script executável. Modulepreload conserva apenas a busca dos bytes. O bootstrap aguarda startUiPreferencesSync().ready antes do tema preliminar e do import dinâmico da entrada principal/alternativa e dos módulos aditivos. Consumidores que armazenam valores no topo dos módulos recebem o estado recuperado na primeira montagem."
+    },
+    {
+      "id": "UI-WALLPAPER-SYNC",
+      "novelty": "Novo na referência: fallback e upload do wallpaper herdado pelo motor, além do IndexedDB local.",
+      "reference_evidence": "gambiarra-glitch-fx-D8yCfn9W.js: xe/Se/Ce usam /_larpcode/ui-wallpaper; we preserva a imagem do IndexedDB antes do fallback.",
+      "baseline": "CatHorizon já oferece imagem/GIF, validação de bytes, opacidade, blur, dim e fit por /_larpcode/studio/wallpaper; limite 25 MiB.",
+      "backend_owner": "auxiliary-4",
+      "contracts": [
+        {"method": "GET", "path": "/_larpcode/ui-wallpaper", "response": "image/* ou 404; cache-control:no-store"},
+        {"method": "POST", "path": "/_larpcode/ui-wallpaper", "request": "bytes image/*", "response": "{ok:true,size:number}"},
+        {"method": "DELETE", "path": "/_larpcode/ui-wallpaper", "response": "{ok:true}"}
+      ],
+      "reference_limit_bytes": 20971520,
+      "baseline_limit_bytes": 26214400,
+      "merge_requirements": ["Manter Studio 25 MiB e preferências existentes; não reduzir seu limite ao portar aliases.", "Evitar dois uploads ou dois fundos concorrentes; a superfície Studio existente continua sendo a interface de wallpaper."]
+    },
+    {
+      "id": "WEB-MODELS-POOL",
+      "novelty": "Pool por provedor, conta ativa, quota/cooldown e operações por conta; a interface anterior oferece uma conexão por provedor.",
+      "reference_evidence": "shell-4gE2gUeA.js: gb-webmodels-pool, gb-webmodels-slot-row, poolExhausted, readyAccountsCount, nextResetAt; chunk-4ax5k2pc.js: activeAccountId/slots.",
+      "backend_owner": "auxiliary-1",
+      "contracts": [
+        {"method": "GET", "path": "/_larpcode/web-models/status", "response": "{ok,providers:[{id,models,accounts,activeAccountId,totalAccountsCount,readyAccountsCount,poolExhausted,nextResetAt}],...browserPreferences}"},
+        {"method": "POST", "path": "/_larpcode/web-models/select-account", "request": "{provider,accountId}"},
+        {"method": "POST", "path": "/_larpcode/web-models/reset-cooldown", "request": "{provider,accountId?}"},
+        {"method": "POST", "path": "/_larpcode/web-models/refresh-quota", "request": "{provider,accountId?}"},
+        {"method": "POST", "path": "/_larpcode/web-models/login", "request": "{provider,accountId?,addNew?}"},
+        {"method": "POST", "path": "/_larpcode/web-models/verify|close-browser|disconnect|test", "request": "{provider,accountId?}"}
+      ],
+      "merge_requirements": [
+        "Painel modular compartilhado pelos dois shells; detectar o formato legado e manter ações compatíveis.",
+        "Conta ativa, quotas desconhecidas, cooldown e falhas devem permanecer distintos.",
+        "Remover todas exige ação explícita; não publicar identificadores privados ou conteúdo de respostas de contas reais.",
+        "Não descrever limpeza de cooldown local como renovação da quota upstream."
+      ]
+    },
+    {
+      "id": "WEB-MODELS-BROWSER",
+      "novelty": "Seletor explícito de navegador Chromium e diretório dos perfis isolados.",
+      "reference_evidence": "shell-4gE2gUeA.js: availableBrowsers, selectedBrowserPath, browserPath, browserName, storageDir; POST browser com {path}.",
+      "backend_owner": "auxiliary-1",
+      "contracts": [{"method": "POST", "path": "/_larpcode/web-models/browser", "request": "{path:string}", "response": "{ok,...status}; path auto restaura seleção automática"}],
+      "merge_requirements": ["Listar somente navegadores devolvidos pelo backend; não inventar caminhos locais.", "Nenhuma abertura, login, verificação ou teste de conta ocorre automaticamente ao visitar o painel."]
+    },
+    {
+      "id": "CLIENT-INTEGRATIONS",
+      "novelty": "Nova seção de quatro clientes externos usando o gateway local.",
+      "reference_evidence": "shell-4gE2gUeA.js Ec: GET unlimited?refresh=1 e POST unlimited/toggle; antigravity/cursor são marcados Em reforma. O backend ainda registra model/sync.",
+      "reference_routes": ["GET /_larpcode/unlimited", "POST /_larpcode/unlimited/toggle", "POST /_larpcode/unlimited/model", "POST /_larpcode/unlimited/sync"],
+      "clients": ["claude-code", "codex", "antigravity", "cursor"],
+      "baseline": "Gateway CatHorizon já existe em 127.0.0.1:4199/v1, com catálogo e chave próprios, autenticação e exclusões. Não existe o novo gerenciador de clientes nesta comparação inicial.",
+      "backend_owner": "auxiliary-3; main integra as rotas",
+      "adaptation": "Integrações de clientes implementadas com catálogo permitido, chave mascarada, modelo explícito, plano revisado e consentimento para exportar/aplicar/restaurar. Contrato final confrontado com analysis/release-0.7.0-client-integrations.md. Cursor/Antigravity oferecem somente exportação manual.",
+      "exclude_from_port": ["Respostas falsas de plano/membership/quota", "CA/interceptação TLS", "Alterações automáticas de clientes ao listar status", "Promessa de acesso ilimitado", "Ativação silenciosa ou encerramento de clientes externos"],
+      "merge_requirements": ["O status/listagem deve permanecer somente leitura.", "Não alterar Config.model, contas ou exclusões do gateway.", "Mostrar erros e plano antes de qualquer mutação; restauração também exige alvo explícito."]
+    },
+    {
+      "id": "SETTINGS-LAYOUT",
+      "novelty": "Cabeçalho deixa de ser sticky, listas passam de raio 18 para 14 px, ajustes de padding e rolagem.",
+      "reference_evidence": "settings-DK951Fqq.css: header relative/z-index:1 e pseudo-elemento oculto; index-CoUWXkq5.css: header static, row paddings; shell-D3p6FN8a.css: benefício Marketplace max-width 220 em lugar de 175.",
+      "targets": ["source/packages/v5-web/assets/_assets/cathorizon-client-integrations.css"],
+      "integration": "Aplicar as regras necessárias no painel novo e avaliar o layout existente sem reintroduzir cortes de workspace ou substituir o CSS geral."
+    },
+    {
+      "id": "TRANSLATIONS-NAVIGATION",
+      "novelty": "Única nova chave observada nos dicionários inglês/pt-BR alterados: settings.tab.unlimited=Unlimited; busca acrescenta entrada com sparkles.",
+      "reference_evidence": "br-BIl_0ygF.js e language-D7sKfo6Z.js contra br-CjnH2Nes.js/language-BrHO2Rsk.js; search-D5akDy7S.js.",
+      "integration": "Preferir strings pt-BR/en no painel próprio. Não editar dicionários compartilhados nesta propriedade. Nova entrada chama Integrações de clientes.",
+      "preserve": "Formatação compartilhada i18n-Ce8SjTLp.js corrige os nomes reais dos serviços externos antes da interpolação; manter os fixes 0.6.0."
+    },
+    {
+      "id": "MOTION-PAUSE",
+      "novelty": "Animação da barra do composer pausa com blur/visibilitychange e reduz canvas oculto; efeito respeita data-motion=reduce.",
+      "reference_evidence": "logo-DWeVtAzo.js: blur/focus/visibilitychange e cancelAnimationFrame; gambiarra-glitch-fx-D8yCfn9W.js: data-motion.",
+      "integration": "Fora da propriedade atual do composer/helper; main decide adaptação. Studio já pausa efeitos quando oculto ou sem foco; preservar pets próprios."
+    },
+    {
+      "id": "UPDATER-UX",
+      "novelty": "Diálogo original passa a permitir adiar, registra identidade descartada, oferece fallback de download e tenta novamente após falhas temporárias.",
+      "reference_evidence": "index-B5Qg9KJb.js: gambiarra.update.dismissed.v1, Deixar pra depois, Baixar no navegador, retries 2 s e consulta 30 min.",
+      "integration": "Implementado no Studio por autorização posterior: GET status passivo ao abrir Sistema; POST check/download somente por clique; erro HTTP, lógico ou de transporte com Tentar novamente da operação exata. Nenhum timer repete check ou download. Aviso adiado pela versão exata em cathorizon.update.dismissed.v1; os botões de suporte/download permanecem acessíveis. Abrir release aceita somente https://github.com/Drakksz/CatHorizon/releases/tag/vX.Y.Z, sem parâmetros, fragmentos ou origem alternativa. Download manual não é apresentado como verificado. A instalação exige ready, metadados verificados correspondentes e clique que chama launchVerifiedInstaller(version).",
+      "ownership": "Auxiliar 2: cathorizon-studio.js/css. Endpoints, verificação de bytes, bridge Rust e índice permanecem com o main.",
+      "contracts": ["GET /_larpcode/updates/status", "POST /_larpcode/updates/check", "POST /_larpcode/updates/download", "__CATHORIZON_NATIVE__.launchVerifiedInstaller(version)"]
+    },
+    {
+      "id": "DISCORD-GATE-RETRY",
+      "novelty": "A referência distingue verification_unreachable e prerelease_role_required, permitindo tentar novamente.",
+      "reference_evidence": "index-B5Qg9KJb.js contém Conexão temporariamente instável/Tentar novamente no gate Discord.",
+      "integration": "Excluído: CatHorizon já removeu esse gate. Não restaurar autenticação Discord ou promoções."
+    }
+  ],
+  "preservation": [
+    "Marca própria de gato; Sobre Aqui é o Brasil caralho; nenhum botão promocional Discord/GambiarraAPI.",
+    "Docs /docs/, pesquisa e links relativos corrigidos; paletas próprias e estado cathorizon.studio.state.v1.",
+    "Pets 60x55, frajola, dupla e OFF persistido; Perfis JB dentro de Auto JB e Acesso junto ao enhancer.",
+    "Editor customizado, cabeçalhos de discovery, limpeza do pool de chaves ao trocar preset e status real de falha do proxy.",
+    "Marketplace público independente de status opcional, abort de consultas antigas, refresh visível e controles preservados após remover chave.",
+    "Credencial Marketplace distinta de credenciais dos modelos; link oficial de aquisição e Docs.",
+    "Nomes externos pagos corrigidos, protocolos/cabeçalhos, autenticação, permissões, JSONC original e grupo Infinite restrito."
+  ],
+  "implementation_ownership": {
+    "allowed_existing": ["source/packages/v5-web/assets/_assets/shell-LvijhyD3.js", "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js", "source/packages/v5-web/assets/_assets/cathorizon-studio.js", "source/packages/v5-web/assets/_assets/cathorizon-studio.css"],
+    "allowed_new": ["source/packages/v5-web/assets/_assets/cathorizon-client-integrations.js", "source/packages/v5-web/assets/_assets/cathorizon-client-integrations.css", "source/packages/v5-web/assets/_assets/cathorizon-ui-bootstrap.js", "tools/check_070_update_ui.py", "tools/check_070_compiled_panels.py"],
+    "report": "analysis/release-0.7.0-ui-delta.json",
+    "subsequent_transfer": "As duas entradas index e assets/index.html foram cedidos para a hidratação; somente o HTML precisou mudar. A revisão posterior autorizou reabrir sincronizador, bootstrap, Studio e ferramenta de UI para três achados. Docs/index e source-freeze-main1 permanecem com o main.",
+    "not_owned": ["shared language/i18n/health", "core StudioState", "backend handlers", "provenance", "build/install/publication"]
+  },
+  "validation": {
+    "comparison": "Leitura de JSON/JS/CSS como dados, diferenças CSS por regra e tokenização acorn 8.18.0 sem importar código do produto.",
+    "preliminary_tool_failures": ["Saída Python cp1252 recusou caractere infinito; leitura repetida com stdout UTF-8.", "Comparação difflib por caractere de CSS foi encerrada por custo; comparação por regras concluída.", "Tokenização exploratória encontrou BigInt não serializável; nenhuma declaração de equivalência semântica depende dessa tentativa."],
+    "product_executed": false,
+    "models_or_personal_accounts_used": false,
+    "browser_fixtures": {
+      "command": "py -3.13 -B tools/check_070_update_ui.py",
+      "result": "passed_source_fixture",
+      "passed": 26,
+      "failed": 0,
+      "receipt": "cathorizon-070-update-ui-du7p_rby/result.json",
+      "receipt_location": "%LOCALAPPDATA%/Temp/opencode",
+      "receipt_sha256": "2cf2d71f0b1b38d964327fdfa389723f01c46ee4a56f6899ecf8eb9cd996558b",
+      "inputs_unchanged": true,
+      "page_errors": [],
+      "unexpected_console_errors": [],
+      "external_requests": [],
+      "intentional_http_errors": ["503 preference save", "409 stale integration sync", "503 wallpaper delete", "502 updater download"],
+      "legacy_changelog": "Duas requisições ao changelog legado receberam [] de fixture local; nenhuma requisição chegou a opencode.ai.",
+      "covered": ["Pool/conta ativa e identidade mascarada", "Seleção de navegador", "Cooldown local e quota desconhecida", "HTTP 200 ok:false tratado como falha", "Confirmação de remoção", "Adicionar conta e cancelamento de polling", "Mobile 390 px", "Fallback de conta legada", "OFF local, exclusão de credenciais, remoção durante hidratação e retry de gravação", "Resposta de conta atrasada descartada", "Catálogo/chave própria e leitura passiva de integrações", "Plano, exportação sem chave por padrão, consentimento, aplicação/restauração separadas", "Cursor sem aplicação nativa", "Navegação dos dois shells", "Wallpaper herdado GET/POST/DELETE e falha de remoção preservando imagem", "Updater passivo ao abrir, falha de check/download, retry explícito, adiamento exato/reload/nova versão, bridge por clique e link GitHub fixo"],
+      "cleanup": {"server_thread_stopped": true, "browser": "Contextos e processo pertencentes ao sync_playwright encerrados ao sair do contexto."}
+    },
+    "screenshots": [
+      {"name": "web-models-pool.png", "sha256": "b119212445c6364e4395e920b0ee027fcda6fc21a7f38dca568009d3c8dde2a0"},
+      {"name": "web-models-mobile.png", "sha256": "050e740e57c6938555de730d335c688ef311c57df66f29a4f2494ec3864e832b"},
+      {"name": "client-integrations.png", "sha256": "ca500200846a468c12baf0f215f5698d9facc77826ff33725bf0ac20abc5e87d"},
+      {"name": "client-reviewed-plan.png", "sha256": "a11cf69959c2531942d94200fd0439741e98dd79550bfef08601b9a565db0980"},
+      {"name": "manual-client-plan.png", "sha256": "eda3e3d8809dedc2c0348c76f3e3383f3c2c6e32a1290d417cb0fc8d4e708663"},
+      {"name": "primary-shell-pool.png", "sha256": "50797e9c4a01541a31935c57e4f3216297825de837082701c21af1f0b4c55591"},
+      {"name": "alternative-shell-pool.png", "sha256": "a3bd9a1e3fbae4f41676870cd49d390937a54042998d58e6cb2cca08fbbdace2"},
+      {"name": "inherited-wallpaper.png", "sha256": "a2f967c5fcd9c60d7ac149d902e1c5c5533d278efc1b176eae670dd20a5eb981"},
+      {"name": "updater-check-error.png", "sha256": "ad2f7b77d3acea41ef766b0b28145553f21c78917d707bc956fb7e87a82798f3"},
+      {"name": "updater-available-notice.png", "sha256": "9ba2a98a1e411fa93c6b1c038e46fddfe4c50b2ba09278b0f6c067bba40b916c"},
+      {"name": "updater-download-error.png", "sha256": "193e3d2f65e426e4f63721662fa7a145bca82260c221d30addc4a5a1cc74f992"},
+      {"name": "updater-verified-fixture.png", "sha256": "b85e6c71242312ab9e7090d188ac5334d5830d15f9b85f80f6d59a407adb5fe6"}
+    ],
+    "visual_review": "Capturas do pool, mobile, dois shells, plano, wallpaper e updater examinadas. Aviso de atualização centralizado e erro/retry visíveis após rolagem. Não foi observado blocker nas capturas examinadas; os rótulos e credenciais mostrados são sintéticos de fixture.",
+    "screenshots_location": "%LOCALAPPDATA%/Temp/opencode/cathorizon-070-update-ui-du7p_rby; arquivos permanecem locais, fora dos assets da aplicação.",
+    "syntax": {"method": "Acorn 8.18.0 como parser de dados", "javascript_modules": 4, "result": "passed", "python_ast": "passed"},
+    "preservation_regression": {
+      "runner": "tools/check_060_stability_ui.py reutilizado com Fixture de check_070_update_ui.py para prover os endpoints novos, sem alterar o arquivo histórico",
+      "command": "py -3.13 -B -; stdin: import sys; sys.path.insert(0,'tools'); import check_070_update_ui as qa; qa.baseline.Fixture = qa.Fixture; raise SystemExit(qa.baseline.main())",
+      "passed": 15,
+      "failed": 0,
+      "success": true,
+      "receipt": "cathorizon-060-stability-ui-ig0m8l_6/result.json",
+      "receipt_location": "%LOCALAPPDATA%/Temp/opencode",
+      "receipt_sha256": "0db3013c98641a26de9c63b8fa8fc70eb9c3c63d4852a022e69e5a8130dbdaa9",
+      "inputs_unchanged": true,
+      "page_errors": [],
+      "console_errors": [],
+      "external_requests": [],
+      "intentional_http_errors": "Três HTTP 503 induzidos para falha de proxy/status Marketplace.",
+      "covers": ["Workspace 1440/800/390 sem corte de nome", "OFF dos pets sem escrita na abertura", "Cabeçalhos de descoberta de modelos", "Limpeza do pool ao trocar preset", "Docs relativo convertido à mesma origem", "Status real de falha do proxy", "Credencial Marketplace e link oficial", "Remoção da chave preserva controles e credenciais dos modelos", "Último filtro vence refresh concorrente", "Cache identifica cópia sem sobrescrever JB local", "Timer Marketplace visível/cancelado", "Catálogo público independente do status opcional", "Nomes externos pagos antes da interpolação", "Sobre exato, gato e ausência de promoções"]
+    },
+    "baseline_060_static_preservation": {
+      "exact_unchanged_assets": ["i18n-Ce8SjTLp.js", "language-BrHO2Rsk.js", "language-B_v-O6-g.js", "br-CjnH2Nes.js", "br-DHLElVy-.js", "index-DwT3m3xH.js", "index-DQ8o4doe.js"],
+      "comparison": "SHA-256 atual igual aos sete registros de analysis/release-0.6.0-stability-ui.json. Os shells foram comparados ao snapshot github com hash 0.6.0 exato: principal 13 blocos, 6 linhas antigas/50 novas; alternativo 7 blocos, 3 linhas antigas/24 novas. As alterações estão restritas a imports, wiring dos painéis e wallpaper herdado.",
+      "composer_logo": "Não editado por este auxiliar; ownership do main para a pausa de animação."
+    },
+    "preserved_failed_runs": [
+      {"directory": "cathorizon-070-update-ui-euaydo6c", "result": "Falha inicial de cleanup da fixture impediu recibo JSON; capturas parciais preservadas."},
+      {"directory": "cathorizon-070-update-ui-c88b0gv_", "result": "14/18, antes de corrigir colisão de aliases Solid no novo wiring e rótulo acessível do seletor; havia também espera insuficiente de browser e changelog externo bloqueado."},
+      {"directory": "cathorizon-070-update-ui-6zxba3bu", "result": "18/18 controles; agregado false devido ao changelog legado bloqueado."},
+      {"directory": "cathorizon-070-update-ui-z3rliyaw", "result": "18/18 controles; requisição identificada precisamente como https://opencode.ai/changelog.json."},
+      {"directory": "cathorizon-070-update-ui-987yrcmy", "result": "19/20; sincronização inadequada do teste de hidratação/gravação."},
+      {"directory": "cathorizon-070-update-ui-nqjt7djz", "result": "25/26; Event.wait do harness bloqueou processamento das rotas Playwright na prova de hidratação."},
+      {"directory": "cathorizon-070-update-ui-61ykhaen", "result": "24/26; segunda espera bloqueante do teste deixou status atrasado para o cenário seguinte. Harness corrigido para espera de requisição e liberação em finally; UI alternativa agora é carregada pela URL canônica de sua própria entrada."}
+    ],
+    "bootstrap_followup": {
+      "command": "py -3.13 -B tools/check_070_update_ui.py --bootstrap-only",
+      "passed": 6,
+      "failed": 0,
+      "success": true,
+      "receipt": "cathorizon-070-update-ui-7_qe9d77/result.json",
+      "receipt_location": "%LOCALAPPDATA%/Temp/opencode",
+      "receipt_sha256": "a7d500685a7b3fe461e5b7fe8232636326d208f12cc91636e65487ca3b13ed01",
+      "inputs_unchanged": true,
+      "scenarios": ["Origem nova principal: OFF da Matrix/acento e idioma restaurados antes do primeiro conteúdo e primeira pintura; cookie HttpOnly da sessão nativa", "Origem nova alternativa: preferências restauradas antes do cache de Lite Mode/idioma; auth_token da URL atual convertido ao mesmo Basic canônico", "OFF local existente tem precedência sobre o estado remoto", "Remoção local durante a hidratação não é desfeita", "HTTP 500 do perfil do motor permite montagem sem POST de defaults", "Timeout de hidratação libera montagem e descarta a resposta tardia, sem POST de defaults"],
+      "authentication": "Apenas location.origin. Reutiliza a credencial da URL auth_token atual, decodificada como a entrada existente; sem token usa credentials:same-origin com o cookie de sessão. Nunca consulta outro HOME, storage de servidor remoto ou chave de provedor. redirect:error impede encaminhamento da credencial para outro destino.",
+      "single_instance": "Um GET de hidratação por documento em todos os seis cenários. O Studio adota a mesma instância, e repetir bootstrapUi() não importa ou monta novamente.",
+      "timeout": {"hydration_limit_ms": 1400, "mechanism": "Promise.race com deadline, AbortController e guarda de resposta tardia", "observed_timeout_first_root_ms": 2004.3, "limit_scope": "1400 ms limita a espera de hidratação; download/avaliação dos módulos e renderização têm seu próprio tempo."},
+      "page_errors": [],
+      "console_errors": [],
+      "external_requests": [],
+      "intentional_http_errors": ["500 profile unavailable"],
+      "cleanup": {"contexts_closed": 6, "server_thread_stopped": true},
+      "screenshots": [{"name": "bootstrap-stored-off-first-render.png", "sha256": "ef02079c0f31b089e4767079fa2ab65d4799816f1d7c9492b6b459d44c6f1734"}],
+      "visual_review": "Nova captura examinada: Aparência exibe acento Auto JB desligado desde a primeira montagem, idioma recuperado e Lite Mode restaurado. A observação de MutationObserver e PerformanceObserver registra Matrix off e accent preserve no primeiro conteúdo e na primeira pintura, sem reload.",
+      "syntax": "Bootstrap, sincronizador e Studio parseados com Acorn 8.18.0; Python executado com -B.",
+      "scope_limit": "26/26 e 15/15 não foram repetidos, conforme pedido. Seus recibos e identidades permanecem históricos; os seis cenários novos validam somente o bootstrap e os consumidores carregados por ele."
+    },
+    "review_afterfix": {
+      "command": "py -3.13 -B tools/check_070_update_ui.py --review-fixes-only",
+      "passed": 9,
+      "failed": 0,
+      "success": true,
+      "receipt": "cathorizon-070-update-ui-64kxltcl/result.json",
+      "receipt_location": "%LOCALAPPDATA%/Temp/opencode",
+      "receipt_sha256": "e0ce92170734ddb7e32efbe1f5be41ad52e7e540b3fd7a67cfda23bb76c1ed0d",
+      "inputs_unchanged": true,
+      "findings": [
+        {"id": "AUX1-UI-P1-UNICODE", "severity": "P1", "status": "closed_source_and_focused_fixture", "change": "Os três emissores novos usam TextEncoder UTF-8 antes de Base64: painel, wallpaper e ui-state. Erro síncrono do sincronizador é contido no bootstrap e Studio. A navegação autenticada do servidor já emite cookie HttpOnly; antes de avaliar o legado, bootstrap retira auth_token Unicode não representável em Latin-1, permitindo a sessão cookie da mesma origem sem cair no btoa legado de health.", "proof": "Senha sintética com é e emoji: seis requisições dos emissores comparadas ao Base64 UTF-8 calculado em Python. Entrada fonte real monta com essa credencial/cookie. Falha síncrona deliberada no construtor também monta app e Studio por cookie, sem upload de defaults."},
+        {"id": "AUX1-UI-P2-HIDDEN-CONNECTION", "severity": "P2", "status": "closed_source_and_focused_fixture", "change": "Controller copia URL/senha por valor e invalida imediatamente ao mudar identidade, inclusive oculto. Ambos os painéis apagam dados, conta, chave, plano, consentimento, mensagens e DOM; cancelam requests e revisões antigas antes da próxima abertura.", "proof": "Quatro cenários: URL e senha alteradas enquanto Web Models/Clientes estão ocultos, incluindo mutação do mesmo objeto connection. DOM fica vazio imediatamente. Reabertura com GET 500 usa a identidade nova e não conserva ações, contas ou chave anteriores."},
+        {"id": "AUX1-UI-P2-POLL-RACE", "severity": "P2", "status": "closed_source_and_focused_fixture", "change": "Início de ação invalida refreshNumber, cancela GETs em curso e limpa pending; resultado da ação invalida novamente antes de aplicar status. Request rejeita resposta cujo AbortSignal já foi cancelado, além de conferir identidade. Finalização antiga não altera busy da conexão seguinte.", "proof": "Polling silencioso foi retido enquanto Usar conta concluiu. O transporte de teste ignora abort deliberadamente; resposta antiga bem-sucedida e resposta antiga 500 liberadas depois não substituem conta ativa nem mensagem de sucesso."}
+      ],
+      "page_errors": [],
+      "console_errors": [],
+      "external_requests": [],
+      "intentional_http_errors": {"status": 500, "count": 6, "scope": "Duas reaberturas Web Models e quatro GETs Clientes/Gateway com a conexão nova indisponível."},
+      "cleanup": {"contexts_closed": 9, "fixture_threads_stopped": true},
+      "screenshots": [{"name": "review-bootstrap-sync-error-cookie.png", "sha256": "209948d1fbef430395cc339e839df1f67a4b5fa81a9439dd2461a49bf4b08679"}],
+      "visual_review": "Captura nova examinada: app e Studio renderizados após erro síncrono deliberado da hidratação. Apenas contexto e preferências sintéticos de fixture.",
+      "syntax": "Três módulos JavaScript alterados parseados por Acorn 8.18.0; ferramenta executada em Python 3.13 com -B.",
+      "previous_attempts": [
+        {"receipt": "cathorizon-070-update-ui-31n3gobg/result.json", "sha256": "8060441465d9118fb46c0a1d93e9c705c9d33dfe7c03bcc5fdf6c73b476cafed", "result": "8/8 primeiras variantes passaram antes de acrescentar montagem real com Unicode."},
+        {"receipt": "cathorizon-070-update-ui-3e6de2o9/result.json", "result": "8/9; prova nova expôs btoa legado em health-B_M5r_k4.js:464. Bootstrap ajustado para usar cookie de navegação autenticada no legado, sem editar o módulo compartilhado."}
+      ],
+      "historical_scope": "26/26, 15/15 e 6/6 anteriores mantêm recibos e identidades próprios. Não foram repetidos nem promovidos à identidade atual. Os nove cenários novos cobrem somente os três achados e variantes pertinentes. Revisão independente posterior do auxiliar 1 não é declarada por este relatório."
+    },
+    "limits": ["Não há prova de runtime da UI 5.6.0.", "Análise de strings/tokens não prova equivalência universal de bundles.", "Validação da release 0.6.0 não aprova implementação 0.7.0.", "A fixture usa respostas HTTP e bridge nativa simuladas. Não baixa setup real, não verifica bytes de instalador real e não inicia instalador ou cliente externo.", "Se o perfil do motor falha ou excede 1400 ms, a aplicação monta com preferências locais/defaults e não envia defaults por essa hidratação malsucedida.", "Nenhum build, instalação, conta pessoal, modelo, GitHub ou publicação foi executado por este auxiliar."]
+  },
+  "team": {
+    "record": "analysis/release-0.7.0-team.json",
+    "helpers": 5,
+    "subdelegation": false,
+    "results": "Este relatório registra apenas o trabalho do auxiliar 2; resultados dos outros quatro pertencem aos respectivos relatórios e à coordenação."
+  },
+  "publication": "Não executada; pertence ao main.",
+  "previous_ui_freeze": {
+    "state": "Freeze anterior preservado; provas 26/26 e 15/15 vinculadas às identidades abaixo, sem reclassificação após a integração de bootstrap.",
+    "report_sha256_before_bootstrap": "4761aba49c592fedc034d5ba51c62a35a0adf0802b796144dd15e40d9f5a4c49",
+    "changed_assets": [
+    {"path": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js", "sha256": "d11b519e7498eb5448b572b24ff1a134346312b6fb65b89f486d7eca81845eb5", "bytes": 536027},
+    {"path": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js", "sha256": "76daea2a2077067380d193e35ee7e05fa4ff6bd5635f73145c33630382c0bd22", "bytes": 458728},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-studio.js", "sha256": "04479d51a0edf9fc9ea02f9ebf09b68d5b68e549ec12e3bef65b6e971b81d150", "bytes": 145590},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-studio.css", "sha256": "bae25f077c4e6496949fb292f4423c3fa6796f0f6156f31cb45337e7fa9ae6e7", "bytes": 25988},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-client-integrations.js", "sha256": "c51da55a6af43a1a0a7097b38cc806459604ba57326c756dfb91c8a84be99586", "bytes": 39860},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-client-integrations.css", "sha256": "9bc5c919af2e54c2fd1dadd3c7f8230195127135ded0b8aac741d87c4cd71b64", "bytes": 4136}
+  ],
+    "new_test_tool": {"path": "tools/check_070_update_ui.py", "sha256": "d43b511d423769e5a6f10d37c539de27fd2654ac8b07d89e8034923eb9e81d98", "bytes": 45656}
+  },
+  "previous_bootstrap_freeze": {
+    "report_sha256_before_review_fixes": "c3eedc4eb1f2d2e75f939dea82377f8b6f9fd1f96d616c952d55519d282b42a1",
+    "state": "Identidades do freeze de oito assets e seis provas de bootstrap preservadas; não representam validação da revisão posterior.",
+    "changed_assets": [
+    {"path": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js", "sha256": "d11b519e7498eb5448b572b24ff1a134346312b6fb65b89f486d7eca81845eb5", "bytes": 536027},
+    {"path": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js", "sha256": "76daea2a2077067380d193e35ee7e05fa4ff6bd5635f73145c33630382c0bd22", "bytes": 458728},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-studio.js", "sha256": "311c2f60887c2c012bc4799068bb6182536b55528828105dd397ad35614ebd04", "bytes": 145696},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-studio.css", "sha256": "bae25f077c4e6496949fb292f4423c3fa6796f0f6156f31cb45337e7fa9ae6e7", "bytes": 25988},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-client-integrations.js", "sha256": "2cd9d217dafbf56009eeb1eaf6f96fdb5b50e701a6ac42c63b4f6a0f9eb7f87b", "bytes": 41606},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-client-integrations.css", "sha256": "9bc5c919af2e54c2fd1dadd3c7f8230195127135ded0b8aac741d87c4cd71b64", "bytes": 4136},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-ui-bootstrap.js", "sha256": "aa72dcd44927e517947739f44e42b483db8ce3928f3d7653ad5b2d33b7fd4843", "bytes": 2489},
+    {"path": "source/packages/v5-web/assets/index.html", "sha256": "517edf9d82db6821cb28c5e94acc32014819e9f1c086f58b9fc6fede8d931d47", "bytes": 8433}
+  ],
+    "new_test_tool": {"path": "tools/check_070_update_ui.py", "sha256": "236ab2cb8075f82f8d3718c7f8f65d90816df09b05bdd028dc49b8789b32f405", "bytes": 59087}
+  },
+  "changed_assets": [
+    {"path": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js", "sha256": "d11b519e7498eb5448b572b24ff1a134346312b6fb65b89f486d7eca81845eb5", "bytes": 536027},
+    {"path": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js", "sha256": "76daea2a2077067380d193e35ee7e05fa4ff6bd5635f73145c33630382c0bd22", "bytes": 458728},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-studio.js", "sha256": "13db783545d5bd9c549e163255cc72467d8a90098273db345269c022fb00799c", "bytes": 145804},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-studio.css", "sha256": "bae25f077c4e6496949fb292f4423c3fa6796f0f6156f31cb45337e7fa9ae6e7", "bytes": 25988},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-client-integrations.js", "sha256": "44ee69d5f814048180ac7e84a2172e5215fba1947d3060708b4c2bc6589f0d9d", "bytes": 43290},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-client-integrations.css", "sha256": "9bc5c919af2e54c2fd1dadd3c7f8230195127135ded0b8aac741d87c4cd71b64", "bytes": 4136},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-ui-bootstrap.js", "sha256": "7337ab88ef530a4798eb554c692c4e9259363c803a920bc10871f271acca6c44", "bytes": 3217},
+    {"path": "source/packages/v5-web/assets/index.html", "sha256": "517edf9d82db6821cb28c5e94acc32014819e9f1c086f58b9fc6fede8d931d47", "bytes": 8433}
+  ],
+  "new_test_tool": {"path": "tools/check_070_update_ui.py", "sha256": "5b5caadd2b564631bf4c9d50635455a4d23a64bef191ab5e8b2c3a6b389b084a", "bytes": 75980},
+  "compiled_panels_helper": {
+    "path": "tools/check_070_compiled_panels.py",
+    "sha256": "6604e7b0ca39f1619a2c4b71efda9a34f63a0ed87a862b9b35976d5079aa6747",
+    "bytes": 23457,
+    "entry": "exercise(origin,password,output,assets,check)",
+    "returns": ["checks", "screenshots", "asset_gets", "error", "errors", "network", "cleanup", "success"],
+    "validation": "AST Python e importação com socket.socket/subprocess.Popen bloqueados passaram. Nenhuma execução de exercise, servidor, motor, navegador ou build foi feita para este helper nesta rodada.",
+    "runtime_requirements": {"python": "3.13", "playwright_installed": "1.55.0", "browser": "Chromium do Playwright instalado"},
+    "expected_runtime_scope": "Dez checks e três PNGs sobre motor temporário já iniciado pelo main; GET SHA-256/bytes de 16 assets contra assets do manifesto compilado, Web Models/Clientes passivos, Docs e canvas reduced-motion quando disponível. Apenas POST ui-state limitado após confirmar TEMP do perfil; outras mutações e rede externa bloqueadas. Sem substituição HTTP das novas rotas."
+  },
+  "coordinator_wiring": {
+    "panels": "Ambos os shells importam cathorizon-client-integrations.js diretamente. assets/index.html agora usa somente cathorizon-ui-bootstrap.js como entrada executável; os cinco módulos aditivos são importados depois da hidratação/entrada. Modulepreload apenas busca bytes e não avalia os consumidores.",
+    "routes": "Main registra os layers dos auxiliares 1/3/4. UI usa os contratos finais como documentados, inclusive clientId aceito, planHash/confirm e corpo abaixo de 8192 bytes.",
+    "startup_limit": "Resolvido: bootstrap aguarda a instância autenticada de startUiPreferencesSync().ready antes de avaliar consumidores e tema preliminar; deadline 1400 ms libera a aplicação em erro/timeout. O Studio reutiliza a instância e não a encerra durante o próprio reload. Nenhum patch de Storage.prototype. As duas entradas index permanecem byte a byte iguais aos hashes anteriores.",
+    "wallpaper": "O upload/remoção herdado usa os aliases de 20 MiB. A restauração da imagem é acionada ao abrir Aparência com backgroundMode=image e cache ausente. Studio continua usando suas rotas e estado tipados de 25 MiB, sem mudança em core StudioState.",
+    "updater": "O Studio usa exclusivamente o updater próprio Drakksz/CatHorizon; a bridge de instalação e verificação de bytes não foi alterada. Nenhum endpoint de terceiros ou instalador original foi portado."
+  },
+  "freeze": {
+    "owner": "auxiliary-2",
+    "source_edits_complete": true,
+    "asset_count": 8,
+    "test_tool_count": 1,
+    "state": "Três achados fechados em fonte e nove provas direcionadas aprovadas. Oito assets, ferramenta de UI atual e helper compilado preparado; nenhum teste deste auxiliar em execução. Main ainda mantém selo/build/integração. Históricos 26/26 + 15/15 + 6/6 preservados por identidade, sem revalidação implícita.",
+    "review_findings_closed": 3,
+    "unchanged_after_validated_run": true,
+    "report_scope": "Este JSON é evidência da fonte e das fixtures. Não constitui aceite da release instalada."
+  },
+  "pending": ["Compilação, instalação, procedência e publicação 0.7.0 pertencem à coordenação."]
+}

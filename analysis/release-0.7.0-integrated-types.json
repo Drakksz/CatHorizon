@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-11T22:15:06.323518+00:00",
+  "success": true,
+  "command": "node <TEMP>/check_cathorizon_060_types.cjs server src/routes.ts",
+  "target_files": 1,
+  "reached_files": 1207,
+  "diagnostics": [],
+  "no_emit": true,
+  "checker_sha256": "c753dcdb179de5f79edda3fa243c55e21afa31ce45a6e3c5cbed2d19d56f5842",
+  "ui_state_freeze_verified": [
+    {
+      "path": "source/packages/core/src/cathorizon-ui-state.ts",
+      "sha256": "c7220f999c5eafd9b7098919ea9eccf304042cdc177a32e3bc4dd707159dcb30",
+      "bytes": 10286
+    },
+    {
+      "path": "source/packages/server/src/handlers/cathorizon-ui-state.ts",
+      "sha256": "cc20dfc5f4c343f9949894a85fd293cc12900bc82b3097c2f8335a2f07ee4bff",
+      "bytes": 6778
+    },
+    {
+      "path": "source/packages/core/test/cathorizon-ui-state.test.ts",
+      "sha256": "9042acbb8696cced779be7e11318c1aebb4e32b2c7d26bd53cfd2d51a95564cd",
+      "bytes": 18573
+    }
+  ],
+  "limits": [
+    "Completed targeted TypeScript graph check from this session; not a global project typecheck or runtime acceptance.",
+    "Includes the integrated route graph. Each compiled input will be captured and verified by the subsequent builder."
+  ]
+}

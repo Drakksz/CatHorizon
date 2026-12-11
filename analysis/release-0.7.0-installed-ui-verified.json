@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "private": true,
+  "status": "failed",
+  "checks": [],
+  "screenshots": [],
+  "recorded_at_utc": "2026-12-11T23:09:46.691470+00:00",
+  "model_called": false,
+  "settings_written_by_harness": false,
+  "network_rotation_requested": false,
+  "external_requests": [],
+  "blocked_mutations": [],
+  "page_errors": [],
+  "console_errors": [],
+  "http_error_responses": [],
+  "noop_preference_sync_suppressed": 0,
+  "migration_suppressed": 0,
+  "limits": [
+    "Native startup begins before CDP attachment. Full fingerprints before launch and at later checkpoints detect observed drift; no claim of blocking all startup requests.",
+    "Equal stored appearance syncs count as no-ops. With an absent API file, only an exact full mirror of validated current browser appearance may be suppressed as migration_suppressed; no backend write occurs. Product POST behavior is covered separately.",
+    "Before interaction, a bounded 15-second initialization window allows only safe additions to known keys absent at attachment. Every observed string remains exact, including OFF. A single seal before onboarding then freezes all known keys. Document/frame changes always fail; changes before attachment or between observations are not proven absent.",
+    "Screenshots and hash receipts remain private; no message bodies, cookie values or configuration contents are retained in JSON.",
+    "Web Models config/session-backup JSON and access-policy storage are hashed; Chromium cache databases and external clients' personal directories are not traversed.",
+    "Saved network bootstrap and local Whisper warmup may run during an authorized launch; QA requests no rotation or transcription."
+  ],
+  "stage": "attachment_and_onboarding_preservation",
+  "preservation": {
+    "baseline": "before_owned_host_creation",
+    "before_sha256": "5172622b84f8bee1289cf733f1716e9f0806bbc0b7abf8018061850b6fc22e62",
+    "checkpoints": [
+      {
+        "phase": "after_attachment_before_onboarding",
+        "equal": true,
+        "sha256": "5172622b84f8bee1289cf733f1716e9f0806bbc0b7abf8018061850b6fc22e62"
+      },
+      {
+        "phase": "after_owned_job_cleanup",
+        "equal": true,
+        "sha256": "5172622b84f8bee1289cf733f1716e9f0806bbc0b7abf8018061850b6fc22e62"
+      }
+    ],
+    "contents_retained": false
+  },
+  "browser_appearance_preservation": {
+    "baseline": "at_attachment_before_interaction",
+    "captured": true,
+    "api_state_baseline_absent": true,
+    "contents_retained": false,
+    "checkpoints": [
+      {
+        "phase": "at_attachment_before_mount",
+        "equal": true,
+        "frame_unchanged": true,
+        "sealed": false,
+        "changes": [],
+        "origin_unchanged": true,
+        "generation_unchanged": true
+      },
+      {
+        "phase": "after_mount_before_first_interaction",
+        "equal": false,
+        "frame_unchanged": true,
+        "sealed": false,
+        "changes": [
+          {
+            "key": "opencode-color-scheme",
+            "change": "added"
+          },
+          {
+            "key": "opencode-theme-css-dark",
+            "change": "added"
+          },
+          {
+            "key": "opencode-theme-css-light",
+            "change": "added"
+          },
+          {
+            "key": "opencode-theme-id",
+            "change": "added"
+          }
+        ],
+        "origin_unchanged": true,
+        "generation_unchanged": true
+      }
+    ],
+    "changes": [
+      {
+        "key": "opencode-color-scheme",
+        "change": "added",
+        "before_seal": true
+      },
+      {
+        "key": "opencode-theme-css-dark",
+        "change": "added",
+        "before_seal": true
+      },
+      {
+        "key": "opencode-theme-css-light",
+        "change": "added",
+        "before_seal": true
+      },
+      {
+        "key": "opencode-theme-id",
+        "change": "added",
+        "before_seal": true
+      }
+    ],
+    "defaults_added": [],
+    "initialization_limit_seconds": 15,
+    "sealed_before_first_interaction": false
+  },
+  "error_class": "AssertionError",
+  "failed_stage": "attachment_and_onboarding_preservation",
+  "cleanup": {
+    "scope": "owned installed host Job only",
+    "root_stopped": true,
+    "tree_termination_confirmed": true,
+    "forced_owned_job": true,
+    "root_wait_result": 0,
+    "root_exit_code": 1
+  },
+  "profile_preserved_across_owned_launch": true
+}

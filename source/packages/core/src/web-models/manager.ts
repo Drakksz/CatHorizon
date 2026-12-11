@@ -12,6 +12,7 @@ import {
   runClaudeWeb2Api,
   runGeminiWeb2Api,
   runGrokWeb2Api,
+  inspectWebModelQuota,
   waitForProviderHydration,
   WebLimitError,
   WebPlanRequiredError,
@@ -29,6 +30,8 @@ import {
   type WebModelSpec,
   type WebModelsStatusPayload,
 } from "./types.js"
+import { WebModelAccountStore, accountId, availableAccounts, DEFAULT_ACCOUNT_ID } from "./accounts.js"
+import { WebModelBrowserStore } from "./browser.js"
 import {
   buildWebAgentPrompt,
   buildWebContinuationPrompt,
@@ -39,14 +42,13 @@ import {
 } from "./tool-bridge.js"
 
 const WEB_MODELS_ROOT = path.join(Global.Path.data, "web-models")
-const WEB_MODELS_BROWSER_DIR = path.join(WEB_MODELS_ROOT, "browser")
-const WEB_MODELS_PROFILES_DIR = path.join(WEB_MODELS_ROOT, "profiles")
-const WEB_MODELS_ACCOUNTS_FILE = path.join(WEB_MODELS_ROOT, "accounts.json")
 const HEADLESS_IDLE_TTL_MS = 10 * 60_000
-
-type AccountsStore = Record<WebModelProviderId, WebModelAccountRecord>
+const accounts = new WebModelAccountStore(WEB_MODELS_ROOT)
+const browserSettings = new WebModelBrowserStore(WEB_MODELS_ROOT)
 
 interface RunningBrowser {
+  providerId: WebModelProviderId
+  slotId: string
   proc: ReturnType<typeof Bun.spawn>
   port: number
   mode: "login" | "headless"
@@ -57,6 +59,7 @@ interface RunningBrowser {
   cdp?: CdpClient
   idleTimer?: ReturnType<typeof setTimeout>
   pollTimer?: ReturnType<typeof setInterval>
+  closing?: boolean
 }
 
 async function isCdpWindowAlive(port: number): Promise<boolean> {
@@ -72,25 +75,38 @@ async function isCdpWindowAlive(port: number): Promise<boolean> {
   }
 }
 
-const activeLoginBrowsers = new Map<WebModelProviderId, RunningBrowser>()
+const activeLoginBrowsers = new Map<string, RunningBrowser>()
 const warmHeadlessBrowsers = new Map<WebModelProviderId, RunningBrowser>()
 const providerLocks = new Map<WebModelProviderId, Promise<void>>()
 
-function ensureDirs(): void {
-  fs.mkdirSync(WEB_MODELS_ROOT, { recursive: true })
-  fs.mkdirSync(WEB_MODELS_BROWSER_DIR, { recursive: true })
-  fs.mkdirSync(WEB_MODELS_PROFILES_DIR, { recursive: true })
+/** Fronteira de I/O substituível por fixtures; o status não usa CDP nem inicia processos. */
+export const webModelRuntime = {
+  inspectProviderSession,
+  inspectWebModelQuota,
+  prepareWarmTurn,
+  runChatGptWeb2Api,
+  runClaudeWeb2Api,
+  runGeminiWeb2Api,
+  runGrokWeb2Api,
+  waitForProviderHydration,
+  pickOrCreatePageTarget,
+  findFreeLocalPort,
+  connect: (url: string, timeout: number) => CdpClient.connect(url, timeout),
+  spawn: (args: string[]) => Bun.spawn(args, { stdout: "ignore", stderr: "ignore" }),
+  isCdpWindowAlive,
+  pause: (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)),
 }
 
-export function getProviderProfileDir(id: WebModelProviderId): string {
-  ensureDirs()
-  const dir = path.join(WEB_MODELS_PROFILES_DIR, id)
-  fs.mkdirSync(dir, { recursive: true })
-  return dir
+function browserKey(id: WebModelProviderId, slotId: string): string {
+  return `${id}:${accountId(slotId)}`
 }
 
-function sessionBackupFile(id: WebModelProviderId): string {
-  return path.join(getProviderProfileDir(id), "gb-session-backup.json")
+export function getProviderProfileDir(id: WebModelProviderId, slotId = accounts.get(id).id): string {
+  return accounts.profileDirectory(id, slotId)
+}
+
+function sessionBackupFile(id: WebModelProviderId, slotId: string): string {
+  return path.join(getProviderProfileDir(id, slotId), "gb-session-backup.json")
 }
 
 interface SessionBackup {
@@ -109,7 +125,7 @@ interface SessionBackup {
   localStorage: Record<string, string>
 }
 
-async function saveSessionBackup(cdp: CdpClient, id: WebModelProviderId): Promise<string | undefined> {
+async function saveSessionBackup(cdp: CdpClient, id: WebModelProviderId, slotId: string, current: () => boolean = () => true): Promise<string | undefined> {
   try {
     const spec = getWebModelProviderSpec(id)
     const cookies = await cdp.getCookies()
@@ -145,7 +161,8 @@ async function saveSessionBackup(cdp: CdpClient, id: WebModelProviderId): Promis
       cookies,
       localStorage,
     }
-    const file = sessionBackupFile(id)
+    if (!current()) return undefined
+    const file = sessionBackupFile(id, slotId)
     const tmp = `${file}.tmp`
     fs.writeFileSync(tmp, JSON.stringify(backup), "utf8")
     fs.renameSync(tmp, file)
@@ -155,9 +172,9 @@ async function saveSessionBackup(cdp: CdpClient, id: WebModelProviderId): Promis
   }
 }
 
-async function restoreSessionBackupIfNeeded(cdp: CdpClient, id: WebModelProviderId): Promise<boolean> {
+async function restoreSessionBackupIfNeeded(cdp: CdpClient, id: WebModelProviderId, slotId: string): Promise<boolean> {
   try {
-    const file = sessionBackupFile(id)
+    const file = sessionBackupFile(id, slotId)
     if (!fs.existsSync(file)) return false
     const backup = JSON.parse(fs.readFileSync(file, "utf8")) as SessionBackup
     if (!backup || (!backup.cookies?.length && !Object.keys(backup.localStorage || {}).length)) return false
@@ -185,53 +202,15 @@ async function restoreSessionBackupIfNeeded(cdp: CdpClient, id: WebModelProvider
   }
 }
 
-function defaultAccounts(): AccountsStore {
-  return {
-    chatgpt: { connected: false },
-    claude: { connected: false },
-    gemini: { connected: false },
-    grok: { connected: false },
-  }
+function patchAccount(id: WebModelProviderId, slotId: string, patch: Partial<WebModelAccountRecord>): WebModelAccountRecord {
+  return accounts.update(id, slotId, patch)
 }
 
-function readAccounts(): AccountsStore {
-  ensureDirs()
-  const base = defaultAccounts()
-  try {
-    if (!fs.existsSync(WEB_MODELS_ACCOUNTS_FILE)) return base
-    const raw = JSON.parse(fs.readFileSync(WEB_MODELS_ACCOUNTS_FILE, "utf8")) as Partial<AccountsStore>
-    for (const spec of WEB_MODEL_PROVIDERS) {
-      const entry = raw[spec.id]
-      if (entry && typeof entry === "object") {
-        base[spec.id] = {
-          connected: Boolean(entry.connected),
-          accountLabel: typeof entry.accountLabel === "string" ? entry.accountLabel : undefined,
-          connectedAt: typeof entry.connectedAt === "string" ? entry.connectedAt : undefined,
-          lastCheckedAt: typeof entry.lastCheckedAt === "string" ? entry.lastCheckedAt : undefined,
-          lastError: typeof entry.lastError === "string" ? entry.lastError : undefined,
-          cookiesCount: typeof entry.cookiesCount === "number" ? entry.cookiesCount : undefined,
-          userAgent: typeof entry.userAgent === "string" ? entry.userAgent : undefined,
-        }
-      }
-    }
-  } catch {
-    /* fallback to defaults */
-  }
-  return base
-}
-
-function writeAccounts(store: AccountsStore): void {
-  ensureDirs()
-  const tmp = `${WEB_MODELS_ACCOUNTS_FILE}.tmp`
-  fs.writeFileSync(tmp, JSON.stringify(store, null, 2), "utf8")
-  fs.renameSync(tmp, WEB_MODELS_ACCOUNTS_FILE)
-}
-
-function patchAccount(id: WebModelProviderId, patch: Partial<WebModelAccountRecord>): WebModelAccountRecord {
-  const store = readAccounts()
-  store[id] = { ...store[id], ...patch }
-  writeAccounts(store)
-  return store[id]
+function revalidatedQuota(id: WebModelProviderId, slotId: string) {
+  const quota = accounts.get(id, slotId).quota
+  if (quota?.status === "auth_error" || quota?.status === "challenge")
+    return { status: "unknown" as const, checkedAt: new Date().toISOString(), source: "estimated" as const, note: "Autenticação revalidada; quota ainda não consultada." }
+  return quota
 }
 
 export interface DetectedBrowser {
@@ -240,44 +219,12 @@ export interface DetectedBrowser {
 }
 
 export function detectIntegratedBrowser(): DetectedBrowser | undefined {
-  ensureDirs()
-  const pf = process.env.ProgramFiles || "C:\\Program Files"
-  const pf86 = process.env["ProgramFiles(x86)"] || "C:\\Program Files (x86)"
-  const local = process.env.LOCALAPPDATA || ""
-
-  const candidates: DetectedBrowser[] = [
-    { name: "Chromium Integrado (Pasta do App)", path: path.join(WEB_MODELS_BROWSER_DIR, "chrome.exe") },
-    { name: "Chromium Integrado (Pasta do App)", path: path.join(WEB_MODELS_BROWSER_DIR, "msedge.exe") },
-    { name: "Google Chrome", path: path.join(pf, "Google", "Chrome", "Application", "chrome.exe") },
-    { name: "Google Chrome", path: path.join(pf86, "Google", "Chrome", "Application", "chrome.exe") },
-    ...(local
-      ? [{ name: "Google Chrome", path: path.join(local, "Google", "Chrome", "Application", "chrome.exe") }]
-      : []),
-    { name: "Microsoft Edge", path: path.join(pf86, "Microsoft", "Edge", "Application", "msedge.exe") },
-    { name: "Microsoft Edge", path: path.join(pf, "Microsoft", "Edge", "Application", "msedge.exe") },
-    { name: "Brave Browser", path: path.join(pf, "BraveSoftware", "Brave-Browser", "Application", "brave.exe") },
-    ...(local
-      ? [
-          {
-            name: "Brave Browser",
-            path: path.join(local, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
-          },
-        ]
-      : []),
-  ]
-
-  for (const item of candidates) {
-    try {
-      if (item.path && fs.existsSync(item.path)) return item
-    } catch {
-      /* continue */
-    }
-  }
-  return undefined
+  return browserSettings.current()
 }
 
 async function stopRunningBrowser(entry: RunningBrowser | undefined): Promise<void> {
   if (!entry) return
+  entry.closing = true
   if (entry.idleTimer) clearTimeout(entry.idleTimer)
   if (entry.pollTimer) clearInterval(entry.pollTimer)
   // Ask Chrome to close gracefully via CDP so SQLite Cookies + LocalStorage flush 100% to disk!
@@ -290,30 +237,36 @@ async function stopRunningBrowser(entry: RunningBrowser | undefined): Promise<vo
     entry.cdp?.close()
   } catch {}
   // Give Chrome up to 2.5s to flush profile data and exit cleanly before falling back to hard kill
+  let graceTimer: ReturnType<typeof setTimeout> | undefined
   const exitedGracefully = await Promise.race([
     entry.proc.exited.then(() => true).catch(() => true),
-    new Promise<boolean>((r) => setTimeout(() => r(false), 2_500)),
-  ])
+    new Promise<boolean>((r) => { graceTimer = setTimeout(() => r(false), 2_500) }),
+  ]).finally(() => { if (graceTimer) clearTimeout(graceTimer) })
   if (!exitedGracefully) {
+    entry.proc.kill()
+    let timer: ReturnType<typeof setTimeout> | undefined
     try {
-      entry.proc.kill()
-    } catch {}
-    await new Promise((r) => setTimeout(r, 350))
+      await Promise.race([
+        entry.proc.exited,
+        new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error("Não foi possível encerrar o navegador próprio.")), 3000) }),
+      ])
+    } finally { if (timer) clearTimeout(timer) }
   }
 }
 
-async function closeWarmHeadless(id: WebModelProviderId): Promise<void> {
+async function closeWarmHeadless(id: WebModelProviderId, slotId?: string): Promise<void> {
   const existing = warmHeadlessBrowsers.get(id)
-  if (!existing) return
-  warmHeadlessBrowsers.delete(id)
+  if (!existing || (slotId && existing.slotId !== slotId)) return
   await stopRunningBrowser(existing)
+  if (warmHeadlessBrowsers.get(id) === existing) warmHeadlessBrowsers.delete(id)
 }
 
-async function closeLoginBrowserInternal(id: WebModelProviderId): Promise<void> {
-  const existing = activeLoginBrowsers.get(id)
+async function closeLoginBrowserInternal(id: WebModelProviderId, slotId: string): Promise<void> {
+  const key = browserKey(id, slotId)
+  const existing = activeLoginBrowsers.get(key)
   if (!existing) return
-  activeLoginBrowsers.delete(id)
   await stopRunningBrowser(existing)
+  if (activeLoginBrowsers.get(key) === existing) activeLoginBrowsers.delete(key)
 }
 
 async function withProviderLock<T>(id: WebModelProviderId, fn: () => Promise<T>): Promise<T> {
@@ -336,15 +289,30 @@ async function withProviderLock<T>(id: WebModelProviderId, fn: () => Promise<T>)
 }
 
 export function getWebModelsStatus(): WebModelsStatusPayload {
-  const browser = detectIntegratedBrowser()
-  const accounts = readAccounts()
+  const browser = browserSettings.current()
+  const availableBrowsers = browserSettings.list()
+  const store = accounts.read()
   return {
     browserFound: Boolean(browser),
     browserName: browser?.name,
     browserPath: browser?.path,
+    selectedBrowserPath: browserSettings.selected(),
+    availableBrowsers,
     storageDir: WEB_MODELS_ROOT,
     providers: WEB_MODEL_PROVIDERS.map((spec) => {
-      const acc = accounts[spec.id]
+      const pool = store[spec.id]
+      const { connected, ready, nextResetAt } = availableAccounts(pool)
+      const acc = pool.slots.find((slot) => slot.id === pool.activeAccountId) ?? connected[0]
+      const slots = pool.slots.map((slot, index) => ({
+        id: slot.id, index: index + 1, connected: slot.connected,
+        isActive: slot.id === pool.activeAccountId,
+        loginWindowOpen: activeLoginBrowsers.has(browserKey(spec.id, slot.id)),
+        headlessWarm: warmHeadlessBrowsers.get(spec.id)?.slotId === slot.id,
+        accountLabel: slot.accountLabel, connectedAt: slot.connectedAt, lastCheckedAt: slot.lastCheckedAt,
+        lastUsedAt: slot.lastUsedAt, lastError: slot.lastError, planTier: slot.planTier,
+        cooldownUntil: slot.cooldownUntil, quota: slot.quota,
+        profileDir: accounts.profileDirectory(spec.id, slot.id, false),
+      }))
       return {
         id: spec.id,
         name: spec.name,
@@ -353,14 +321,23 @@ export function getWebModelsStatus(): WebModelsStatusPayload {
         repoSource: spec.repoSource,
         description: spec.description,
         accent: spec.accent,
-        connected: acc.connected,
-        loginWindowOpen: activeLoginBrowsers.has(spec.id),
+        connected: connected.length > 0,
+        loginWindowOpen: slots.some((slot) => slot.loginWindowOpen),
         headlessWarm: warmHeadlessBrowsers.has(spec.id),
-        accountLabel: acc.accountLabel,
-        connectedAt: acc.connectedAt,
-        lastCheckedAt: acc.lastCheckedAt,
-        lastError: acc.lastError,
-        profileDir: getProviderProfileDir(spec.id),
+        accountLabel: acc?.accountLabel,
+        connectedAt: acc?.connectedAt,
+        lastCheckedAt: acc?.lastCheckedAt,
+        lastError: acc?.lastError,
+        profileDir: accounts.profileDirectory(spec.id, acc?.id ?? DEFAULT_ACCOUNT_ID, false),
+        activeAccountId: pool.activeAccountId,
+        accounts: slots,
+        slots,
+        readyAccountsCount: ready.length,
+        totalAccountsCount: connected.length,
+        poolExhausted: connected.length > 0 && ready.length === 0,
+        nextResetAt,
+        browser,
+        availableBrowsers,
         models: spec.models,
       }
     }),
@@ -368,21 +345,55 @@ export function getWebModelsStatus(): WebModelsStatusPayload {
 }
 
 export async function getWebModelsStatusFresh(): Promise<WebModelsStatusPayload> {
-  for (const [id, entry] of Array.from(activeLoginBrowsers.entries())) {
-    if (entry.everConnectedCdp || Date.now() - entry.startedAt > 5_000) {
-      const alive = await isCdpWindowAlive(entry.port)
-      if (!alive && activeLoginBrowsers.get(id) === entry) {
-        activeLoginBrowsers.delete(id)
-        await stopRunningBrowser(entry)
-      }
-    }
-  }
+  // A leitura inicial não verifica sessão, quota ou janela por rede/CDP.
   return getWebModelsStatus()
+}
+
+export async function selectWebModelBrowser(value: string, options: { installChromium?: boolean } = {}) {
+  if (options.installChromium) return { ok: false, error: "Instalação automática não disponível; selecione um Chromium existente.", status: getWebModelsStatus() }
+  browserSettings.select(value)
+  for (const provider of WEB_MODEL_PROVIDERS) await withProviderLock(provider.id, async () => {
+    for (const slot of accounts.read()[provider.id].slots) await closeLoginBrowserInternal(provider.id, slot.id)
+    await closeWarmHeadless(provider.id)
+  })
+  return { ok: true, status: getWebModelsStatus() }
+}
+
+export async function closeWebModelBrowsers(): Promise<void> {
+  for (const provider of WEB_MODEL_PROVIDERS) await withProviderLock(provider.id, async () => {
+    for (const browser of [...activeLoginBrowsers.values()]) {
+      if (browser.providerId === provider.id) await closeLoginBrowserInternal(provider.id, browser.slotId)
+    }
+    await closeWarmHeadless(provider.id)
+  })
+}
+
+export async function selectWebModelAccount(id: WebModelProviderId, slotId: string) {
+  return withProviderLock(id, async () => {
+    if (!accounts.read()[id].slots.some((slot) => slot.id === accountId(slotId) && slot.connected))
+      return { ok: false, status: getWebModelsStatus() }
+    accounts.select(id, slotId)
+    const warm = warmHeadlessBrowsers.get(id)
+    if (warm && warm.slotId !== slotId) await closeWarmHeadless(id)
+    return { ok: true, status: getWebModelsStatus() }
+  })
+}
+
+export function resetWebModelCooldown(id: WebModelProviderId, slotId?: string) {
+  if (slotId && !accounts.read()[id].slots.some((slot) => slot.id === accountId(slotId)))
+    return { ok: false, localOnly: true, status: getWebModelsStatus() }
+  accounts.resetCooldown(id, slotId)
+  return { ok: true, localOnly: true, status: getWebModelsStatus() }
 }
 
 export async function startWebModelLogin(
   id: WebModelProviderId,
-): Promise<{ ok: boolean; error?: string; status: WebModelsStatusPayload }> {
+  options: { accountId?: string; addNew?: boolean } = {},
+): Promise<{ ok: boolean; accountId?: string; error?: string; status: WebModelsStatusPayload }> {
+  return withProviderLock(id, () => startLogin(id, options))
+}
+
+async function startLogin(id: WebModelProviderId, options: { accountId?: string; addNew?: boolean }) {
   const browser = detectIntegratedBrowser()
   if (!browser) {
     return {
@@ -393,13 +404,15 @@ export async function startWebModelLogin(
   }
 
   const spec = getWebModelProviderSpec(id)
+  const slotId = accounts.create(id, options)
+  const key = browserKey(id, slotId)
   await closeWarmHeadless(id)
-  await closeLoginBrowserInternal(id)
+  await closeLoginBrowserInternal(id, slotId)
 
-  const profileDir = getProviderProfileDir(id)
-  const port = await findFreeLocalPort()
+  const profileDir = getProviderProfileDir(id, slotId)
+  const port = await webModelRuntime.findFreeLocalPort()
 
-  const proc = Bun.spawn(
+  const proc = webModelRuntime.spawn(
     [
       browser.path,
       `--user-data-dir=${profileDir}`,
@@ -413,23 +426,19 @@ export async function startWebModelLogin(
       "--disable-sync",
       "--disable-background-timer-throttling",
     ],
-    {
-      stdout: "ignore",
-      stderr: "ignore",
-    },
   )
 
-  const running: RunningBrowser = { proc, port, mode: "login", startedAt: Date.now() }
-  activeLoginBrowsers.set(id, running)
-  patchAccount(id, { lastError: undefined })
+  const running: RunningBrowser = { proc, port, mode: "login", providerId: id, slotId, startedAt: Date.now() }
+  activeLoginBrowsers.set(key, running)
+  patchAccount(id, slotId, { lastError: undefined })
 
   const handleLoginWindowClosed = async () => {
-    if (activeLoginBrowsers.get(id) !== running) return
-    activeLoginBrowsers.delete(id)
+    if (activeLoginBrowsers.get(key) !== running || running.closing) return
+    activeLoginBrowsers.delete(key)
     await stopRunningBrowser(running)
     // If the user closed the window right after finishing login, run a quick background verify
-    if (!readAccounts()[id].connected) {
-      void verifyWebModelLogin(id).catch(() => undefined)
+    if (!accounts.get(id, slotId).connected) {
+      void verifyWebModelLogin(id, slotId).catch(() => undefined)
     }
   }
 
@@ -441,11 +450,11 @@ export async function startWebModelLogin(
   // AND detects manual window close even if Chrome keeps helper processes briefly alive.
   let pollBusy = false
   running.pollTimer = setInterval(() => {
-    if (pollBusy || activeLoginBrowsers.get(id) !== running) return
+    if (pollBusy || running.closing || activeLoginBrowsers.get(key) !== running) return
     pollBusy = true
     void (async () => {
       try {
-        const alive = await isCdpWindowAlive(port)
+        const alive = await webModelRuntime.isCdpWindowAlive(port)
         if (!alive) {
           if (running.everConnectedCdp || Date.now() - running.startedAt > 5_000) {
             await handleLoginWindowClosed()
@@ -454,27 +463,30 @@ export async function startWebModelLogin(
         }
         running.everConnectedCdp = true
         if (!running.cdp || !running.cdp.isOpen()) {
-          const target = await pickOrCreatePageTarget(port, spec.loginUrl)
+          const target = await webModelRuntime.pickOrCreatePageTarget(port, spec.loginUrl)
           if (!target.webSocketDebuggerUrl) return
-          running.cdp = await CdpClient.connect(target.webSocketDebuggerUrl, 5_000)
+          running.cdp = await webModelRuntime.connect(target.webSocketDebuggerUrl, 5_000)
           await running.cdp.enableCoreDomains()
         }
-        const check = await inspectProviderSession(running.cdp, id)
-        if (check.authenticated) {
-          const cleanUa = await saveSessionBackup(running.cdp, id)
-          patchAccount(id, {
+        const check = await webModelRuntime.inspectProviderSession(running.cdp, id)
+        if (check.authenticated && !running.closing && activeLoginBrowsers.get(key) === running) {
+          const cleanUa = await saveSessionBackup(running.cdp, id, slotId, () => !running.closing && activeLoginBrowsers.get(key) === running)
+          if (running.closing || activeLoginBrowsers.get(key) !== running) return
+          patchAccount(id, slotId, {
             connected: true,
             accountLabel: check.accountLabel,
-            connectedAt: readAccounts()[id].connectedAt ?? new Date().toISOString(),
+            connectedAt: accounts.get(id, slotId).connectedAt ?? new Date().toISOString(),
             lastCheckedAt: new Date().toISOString(),
             lastError: undefined,
             cookiesCount: check.cookiesCount,
+            planTier: check.planTier,
+            quota: revalidatedQuota(id, slotId),
             ...(cleanUa ? { userAgent: cleanUa } : {}),
           })
           // Give Chrome 2s to flush SQLite cookies/localStorage cleanly, then gracefully Browser.close
-          await new Promise((r) => setTimeout(r, 2000))
-          if (activeLoginBrowsers.get(id) === running) {
-            await closeLoginBrowserInternal(id)
+          await webModelRuntime.pause(2000)
+          if (activeLoginBrowsers.get(key) === running) {
+            await closeLoginBrowserInternal(id, slotId)
           }
         }
       } catch {
@@ -485,43 +497,53 @@ export async function startWebModelLogin(
     })()
   }, 1500)
 
-  return { ok: true, status: getWebModelsStatus() }
+  return { ok: true, accountId: slotId, status: getWebModelsStatus() }
 }
 
 export async function verifyWebModelLogin(
   id: WebModelProviderId,
+  requestedAccountId?: string,
 ): Promise<{ ok: boolean; connected: boolean; accountLabel?: string; error?: string; status: WebModelsStatusPayload }> {
+  return withProviderLock(id, () => verifyLogin(id, requestedAccountId))
+}
+
+async function verifyLogin(id: WebModelProviderId, requestedAccountId?: string) {
+  const slotId = accountId(requestedAccountId ?? accounts.get(id).id)
+  if (!accounts.read()[id].slots.some((slot) => slot.id === slotId)) throw new Error("Conta Web Model não encontrada.")
+  const key = browserKey(id, slotId)
   const spec = getWebModelProviderSpec(id)
-  const loginWin = activeLoginBrowsers.get(id)
+  const loginWin = activeLoginBrowsers.get(key)
 
   if (loginWin) {
-    const alive = await isCdpWindowAlive(loginWin.port)
+    const alive = await webModelRuntime.isCdpWindowAlive(loginWin.port)
     if (!alive) {
       // Browser was manually closed — clean stale handle and fall through to headless profile check
-      activeLoginBrowsers.delete(id)
+      activeLoginBrowsers.delete(key)
       await stopRunningBrowser(loginWin)
     } else {
       try {
         if (!loginWin.cdp || !loginWin.cdp.isOpen()) {
-          const target = await pickOrCreatePageTarget(loginWin.port, spec.loginUrl)
+          const target = await webModelRuntime.pickOrCreatePageTarget(loginWin.port, spec.loginUrl)
           if (!target.webSocketDebuggerUrl) throw new Error("Aba de login indisponível.")
-          loginWin.cdp = await CdpClient.connect(target.webSocketDebuggerUrl, 6_000)
+          loginWin.cdp = await webModelRuntime.connect(target.webSocketDebuggerUrl, 6_000)
           await loginWin.cdp.enableCoreDomains()
         }
-        const check = await inspectProviderSession(loginWin.cdp, id)
+        const check = await webModelRuntime.inspectProviderSession(loginWin.cdp, id)
         if (check.authenticated) {
-          const cleanUa = await saveSessionBackup(loginWin.cdp, id)
-          patchAccount(id, {
+          const cleanUa = await saveSessionBackup(loginWin.cdp, id, slotId)
+          patchAccount(id, slotId, {
             connected: true,
             accountLabel: check.accountLabel,
-            connectedAt: readAccounts()[id].connectedAt ?? new Date().toISOString(),
+            connectedAt: accounts.get(id, slotId).connectedAt ?? new Date().toISOString(),
             lastCheckedAt: new Date().toISOString(),
             lastError: undefined,
             cookiesCount: check.cookiesCount,
+            planTier: check.planTier,
+            quota: revalidatedQuota(id, slotId),
             ...(cleanUa ? { userAgent: cleanUa } : {}),
           })
-          await new Promise((r) => setTimeout(r, 1500))
-          await closeLoginBrowserInternal(id)
+          await webModelRuntime.pause(1500)
+          await closeLoginBrowserInternal(id, slotId)
           return {
             ok: true,
             connected: true,
@@ -529,8 +551,8 @@ export async function verifyWebModelLogin(
             status: getWebModelsStatus(),
           }
         }
-        const errMsg = check.reason || `Login no ${spec.name} ainda não detectado.`
-        patchAccount(id, { lastCheckedAt: new Date().toISOString(), lastError: errMsg })
+        const errMsg = `Login no ${spec.name} ainda não detectado.`
+        patchAccount(id, slotId, { lastCheckedAt: new Date().toISOString(), lastError: errMsg })
         return {
           ok: false,
           connected: false,
@@ -539,26 +561,28 @@ export async function verifyWebModelLogin(
         }
       } catch {
         // Window closed mid-check — clean up and fall through to saved profile check
-        activeLoginBrowsers.delete(id)
+        activeLoginBrowsers.delete(key)
         await stopRunningBrowser(loginWin)
       }
     }
   }
 
   // No login window open — probe saved persistent profile headlessly
-  return await withProviderLock(id, async () => {
+  return await (async () => {
     try {
-      const { cdp, running } = await acquireHeadlessCdp(id, { forceReload: true })
-      const check = await inspectProviderSession(cdp, id)
+      const { cdp, running } = await acquireHeadlessCdp(id, { forceReload: true }, slotId)
+      const check = await webModelRuntime.inspectProviderSession(cdp, id)
       if (check.authenticated) {
         running.lastVerifiedAt = Date.now()
-        patchAccount(id, {
+        patchAccount(id, slotId, {
           connected: true,
           accountLabel: check.accountLabel,
-          connectedAt: readAccounts()[id].connectedAt ?? new Date().toISOString(),
+          connectedAt: accounts.get(id, slotId).connectedAt ?? new Date().toISOString(),
           lastCheckedAt: new Date().toISOString(),
           lastError: undefined,
           cookiesCount: check.cookiesCount,
+          planTier: check.planTier,
+          quota: revalidatedQuota(id, slotId),
         })
         return {
           ok: true,
@@ -569,98 +593,108 @@ export async function verifyWebModelLogin(
       }
       const msg = check.challengeDetected
         ? `Verificação manual necessária no ${spec.name}. Clique em "Abrir navegador" para concluir.`
-        : check.reason || `Nenhuma sessão ativa encontrada para ${spec.name}.`
+        : `Nenhuma sessão ativa encontrada para ${spec.name}.`
       // Never wipe a previously connected account automatically — only explicit Disconnect clears it.
-      patchAccount(id, {
+      patchAccount(id, slotId, {
         lastCheckedAt: new Date().toISOString(),
         lastError: msg,
       })
-      return { ok: false, connected: readAccounts()[id].connected, error: msg, status: getWebModelsStatus() }
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err)
+      return { ok: false, connected: accounts.get(id, slotId).connected, error: msg, status: getWebModelsStatus() }
+    } catch {
+      const msg = "Não foi possível verificar a sessão Web Model."
       return { ok: false, connected: false, error: msg, status: getWebModelsStatus() }
     }
-  })
+  })()
 }
 
 export async function closeWebModelLogin(
   id: WebModelProviderId,
+  requestedAccountId?: string,
 ): Promise<{ ok: boolean; status: WebModelsStatusPayload }> {
-  const loginWin = activeLoginBrowsers.get(id)
+  return withProviderLock(id, () => closeLogin(id, requestedAccountId))
+}
+
+async function closeLogin(id: WebModelProviderId, requestedAccountId?: string) {
+  const slotId = accountId(requestedAccountId ?? accounts.get(id).id)
+  if (!accounts.read()[id].slots.some((slot) => slot.id === slotId)) return { ok: false, status: getWebModelsStatus() }
+  const loginWin = activeLoginBrowsers.get(browserKey(id, slotId))
   if (loginWin) {
     try {
       if (!loginWin.cdp || !loginWin.cdp.isOpen()) {
-        const target = await pickOrCreatePageTarget(loginWin.port).catch(() => undefined)
+        const target = await webModelRuntime.pickOrCreatePageTarget(loginWin.port).catch(() => undefined)
         if (target?.webSocketDebuggerUrl) {
-          loginWin.cdp = await CdpClient.connect(target.webSocketDebuggerUrl, 4_000)
+          loginWin.cdp = await webModelRuntime.connect(target.webSocketDebuggerUrl, 4_000)
           await loginWin.cdp.enableCoreDomains()
         }
       }
       if (loginWin.cdp?.isOpen()) {
-        const check = await inspectProviderSession(loginWin.cdp, id).catch(() => undefined)
+        const check = await webModelRuntime.inspectProviderSession(loginWin.cdp, id).catch(() => undefined)
         if (check?.authenticated) {
-          patchAccount(id, {
+          patchAccount(id, slotId, {
             connected: true,
             accountLabel: check.accountLabel,
-            connectedAt: readAccounts()[id].connectedAt ?? new Date().toISOString(),
+            connectedAt: accounts.get(id, slotId).connectedAt ?? new Date().toISOString(),
             lastCheckedAt: new Date().toISOString(),
             lastError: undefined,
             cookiesCount: check.cookiesCount,
+            planTier: check.planTier,
+            quota: revalidatedQuota(id, slotId),
           })
         }
       }
     } catch {
       /* ignore */
     }
-    await closeLoginBrowserInternal(id)
+    await closeLoginBrowserInternal(id, slotId)
   }
   return { ok: true, status: getWebModelsStatus() }
 }
 
 export async function disconnectWebModel(
   id: WebModelProviderId,
+  requestedAccountId?: string,
 ): Promise<{ ok: boolean; status: WebModelsStatusPayload }> {
-  await closeLoginBrowserInternal(id)
-  await closeWarmHeadless(id)
-  const profileDir = getProviderProfileDir(id)
-  try {
+  return withProviderLock(id, async () => {
+    const slotId = accountId(requestedAccountId ?? accounts.get(id).id)
+    if (!accounts.read()[id].slots.some((slot) => slot.id === slotId)) return { ok: false, status: getWebModelsStatus() }
+    await closeLoginBrowserInternal(id, slotId)
+    await closeWarmHeadless(id, slotId)
+    const profileDir = accounts.profileDirectory(id, slotId, false)
+    // Falha de remoção permanece falha; não anunciar desconexão com cookies ainda presentes.
     fs.rmSync(profileDir, { recursive: true, force: true })
-  } catch {
-    /* ignore locked files */
-  }
-  patchAccount(id, {
-    connected: false,
-    accountLabel: undefined,
-    connectedAt: undefined,
-    lastCheckedAt: new Date().toISOString(),
-    lastError: undefined,
-    cookiesCount: 0,
+    accounts.remove(id, slotId)
+    return { ok: true, status: getWebModelsStatus() }
   })
-  return { ok: true, status: getWebModelsStatus() }
 }
 
 function scheduleHeadlessReap(id: WebModelProviderId, running: RunningBrowser): void {
   if (running.idleTimer) clearTimeout(running.idleTimer)
   running.idleTimer = setTimeout(() => {
-    if (warmHeadlessBrowsers.get(id) === running) {
-      warmHeadlessBrowsers.delete(id)
-      void stopRunningBrowser(running)
-    }
+    void withProviderLock(id, async () => {
+      if (warmHeadlessBrowsers.get(id) === running) await closeWarmHeadless(id)
+    }).catch(() => undefined)
   }, HEADLESS_IDLE_TTL_MS)
 }
 
 async function acquireHeadlessCdp(
   id: WebModelProviderId,
   options: { forceReload?: boolean; keepContext?: boolean } = {},
+  slotId = accounts.get(id).id,
 ): Promise<{ cdp: CdpClient; running: RunningBrowser; wasWarm: boolean }> {
   const spec = getWebModelProviderSpec(id)
-  if (activeLoginBrowsers.has(id)) {
+  if (activeLoginBrowsers.has(browserKey(id, slotId))) {
     throw new Error(
       `A janela de login do ${spec.name} ainda está aberta. Clique em "Verificar conexão" ou feche a janela em Configurações → Web Models.`,
     )
   }
 
   let running = warmHeadlessBrowsers.get(id)
+  if (running?.closing) await closeWarmHeadless(id)
+  running = warmHeadlessBrowsers.get(id)
+  if (running && running.slotId !== slotId) {
+    await closeWarmHeadless(id)
+    running = undefined
+  }
   if (running && running.cdp?.isOpen()) {
     scheduleHeadlessReap(id, running)
     if (options.forceReload) {
@@ -670,7 +704,7 @@ async function acquireHeadlessCdp(
       // Zero full-page reload on warm tabs:
       // keepContext=true stays inside the live chat thread (0ms overhead);
       // keepContext=false starts a fresh chat cleanly.
-      const prepared = await prepareWarmTurn(running.cdp, id, spec.loginUrl, Boolean(options.keepContext))
+      const prepared = await webModelRuntime.prepareWarmTurn(running.cdp, id, spec.loginUrl, Boolean(options.keepContext))
       if (!prepared || !options.keepContext) {
         running.activeSessionKey = undefined
       }
@@ -688,14 +722,14 @@ async function acquireHeadlessCdp(
     throw new Error("Nenhum navegador Chromium (Chrome, Edge ou Brave) encontrado no sistema.")
   }
 
-  const profileDir = getProviderProfileDir(id)
-  const port = await findFreeLocalPort()
+  const profileDir = getProviderProfileDir(id, slotId)
+  const port = await webModelRuntime.findFreeLocalPort()
   const savedUa =
-    readAccounts()[id].userAgent ||
+    accounts.get(id, slotId).userAgent ||
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36"
 
   // Safe ultra-low-RAM / low-CPU Chromium flags (fast even on weak PCs!) + exact non-Headless User-Agent!
-  const proc = Bun.spawn(
+  const proc = webModelRuntime.spawn(
     [
       browser.path,
       "--headless=new",
@@ -725,13 +759,9 @@ async function acquireHeadlessCdp(
       "--disable-background-timer-throttling",
       spec.loginUrl,
     ],
-    {
-      stdout: "ignore",
-      stderr: "ignore",
-    },
   )
 
-  running = { proc, port, mode: "headless", startedAt: Date.now() }
+  running = { proc, port, mode: "headless", providerId: id, slotId, startedAt: Date.now() }
   warmHeadlessBrowsers.set(id, running)
 
   void proc.exited.then(() => {
@@ -745,13 +775,13 @@ async function acquireHeadlessCdp(
   })
 
   try {
-    const target = await pickOrCreatePageTarget(port, spec.loginUrl)
+    const target = await webModelRuntime.pickOrCreatePageTarget(port, spec.loginUrl)
     if (!target.webSocketDebuggerUrl) throw new Error("Navegador headless sem alvo CDP.")
-    const cdp = await CdpClient.connect(target.webSocketDebuggerUrl, 12_000)
+    const cdp = await webModelRuntime.connect(target.webSocketDebuggerUrl, 12_000)
     await cdp.enableCoreDomains()
     await cdp.enableLightweightBlocking()
     await cdp.waitForDocumentReady(18_000)
-    await waitForProviderHydration(cdp, id, 12_000)
+    await webModelRuntime.waitForProviderHydration(cdp, id, 12_000)
     running.cdp = cdp
     scheduleHeadlessReap(id, running)
     return { cdp, running, wasWarm: false }
@@ -763,6 +793,7 @@ async function acquireHeadlessCdp(
 }
 
 export interface WebModelExecutionOptions {
+  accountId?: string
   sessionKey?: string
   continuationPrompt?: string
   rolloverPrompt?: string
@@ -793,124 +824,154 @@ export async function executeWebModelCompletion(
   options?: WebModelExecutionOptions,
 ): Promise<Web2ApiCompletionResult> {
   const providerSpec = getWebModelProviderSpec(spec.provider)
-  const account = readAccounts()[spec.provider]
-
-  if (!account.connected) {
-    throw new WebModelError(
-      400,
-      `O modelo Web "${providerSpec.name}" ainda não está configurado. Vá em Configurações → Web Models, conecte sua conta do ${providerSpec.name} no navegador integrado e tente novamente.`,
-    )
-  }
-
   return await withProviderLock(spec.provider, async () => {
-    const existingWarm = warmHeadlessBrowsers.get(spec.provider)
-    const wantsContinue = Boolean(
-      options?.sessionKey &&
-        options?.continuationPrompt &&
-        existingWarm?.cdp?.isOpen() &&
-        existingWarm.activeSessionKey === options.sessionKey,
-    )
-    const { cdp, running, wasWarm } = await acquireHeadlessCdp(spec.provider, {
-      forceReload: false,
-      keepContext: wantsContinue,
-    })
-
-    // Cache auth check for 5 minutes on warm tabs -> saves 1-2s network roundtrip on every single turn!
-    const needsAuthCheck = !wasWarm || !running.lastVerifiedAt || Date.now() - running.lastVerifiedAt > 300_000
-    if (needsAuthCheck) {
-      let sessionCheck = await inspectProviderSession(cdp, spec.provider)
-      // If SPA wasn't authenticated yet, restore saved local session backup (cookies + localStorage) and reload once
-      if (!sessionCheck.authenticated && !sessionCheck.challengeDetected) {
-        running.activeSessionKey = undefined
-        await restoreSessionBackupIfNeeded(cdp, spec.provider)
-        await cdp.navigate(providerSpec.loginUrl, 350)
-        await waitForProviderHydration(cdp, spec.provider, 10_000)
-        sessionCheck = await inspectProviderSession(cdp, spec.provider)
-      }
-
-      if (sessionCheck.challengeDetected) {
-        patchAccount(spec.provider, {
-          lastCheckedAt: new Date().toISOString(),
-          lastError: "Verificação manual necessária no navegador.",
-        })
-        throw new WebModelError(
-          401,
-          `O ${providerSpec.name} solicitou verificação humana no navegador. Abra Configurações → Web Models e clique em "Abrir navegador" para concluir a verificação.`,
-        )
-      }
-
-      if (!sessionCheck.authenticated) {
-        // NEVER auto-disconnect (`connected: false`) — keep the user's account slot intact so they never lose it!
-        patchAccount(spec.provider, {
-          lastCheckedAt: new Date().toISOString(),
-          lastError: sessionCheck.reason || "Sessão precisa ser revalidada no navegador.",
-        })
-        throw new WebModelError(
-          401,
-          `Não foi possível validar a sessão do ${providerSpec.name} agora (${sessionCheck.reason || "página não autenticada"}). Clique em "Abrir navegador" em Configurações → Web Models se precisar refazer login.`,
-        )
-      }
-
-      running.lastVerifiedAt = Date.now()
-      void saveSessionBackup(cdp, spec.provider).catch(() => undefined)
-      patchAccount(spec.provider, {
-        lastCheckedAt: new Date().toISOString(),
-        accountLabel: sessionCheck.accountLabel || account.accountLabel,
-        lastError: undefined,
-      })
+    const pool = accounts.read()[spec.provider]
+    const { connected, ready, nextResetAt } = availableAccounts(pool)
+    if (!connected.length) throw new WebModelError(400, `O modelo Web "${providerSpec.name}" ainda não está configurado.`)
+    const explicit = options?.accountId ? accountId(options.accountId) : undefined
+    if (explicit && !connected.some((slot) => slot.id === explicit)) throw new WebModelError(400, "Conta Web Model não encontrada ou desconectada.")
+    const candidates = explicit ? ready.filter((slot) => slot.id === explicit) : ready
+    if (!candidates.length) throw new WebModelError(429, `Nenhuma conta Web Model está disponível agora.${nextResetAt ? ` Próxima janela: ${nextResetAt}.` : " Verifique quota, autenticação ou desafio no provedor."}`)
+    let emitted = false
+    const guardedCallbacks: Web2ApiStreamCallbacks = {
+      onTextDelta: (delta) => { if (delta) emitted = true; callbacks?.onTextDelta?.(delta) },
+      onReasoningDelta: (delta) => { if (delta) emitted = true; callbacks?.onReasoningDelta?.(delta) },
     }
+    let lastError: unknown
+    for (const account of candidates) {
+      if (activeLoginBrowsers.has(browserKey(spec.provider, account.id))) {
+        lastError = new WebModelError(409, "Feche a janela de login desta conta antes de usar o modelo.")
+        continue
+      }
+      let result: Web2ApiCompletionResult
+      let running: RunningBrowser
+      try {
+        const existingWarm = warmHeadlessBrowsers.get(spec.provider)
+        const wantsContinue = Boolean(options?.sessionKey && options.continuationPrompt &&
+          existingWarm?.slotId === account.id && existingWarm.cdp?.isOpen() &&
+          existingWarm.activeSessionKey === options.sessionKey)
+        const acquired = await acquireHeadlessCdp(spec.provider, { forceReload: false, keepContext: wantsContinue }, account.id)
+        const { cdp, wasWarm } = acquired
+        running = acquired.running
 
-    const canActuallyContinue = Boolean(
-      wasWarm &&
-        wantsContinue &&
-        options?.sessionKey &&
-        options?.continuationPrompt &&
-        running.activeSessionKey === options.sessionKey,
-    )
-    const activePrompt = canActuallyContinue ? options!.continuationPrompt! : prompt
-    const effort: WebEffortLevel = options?.effort ?? "default"
-    const turnImages: readonly WebImageAttachment[] = options?.images ?? []
+        // Cache auth check for 5 minutes on warm tabs -> saves 1-2s network roundtrip on every single turn!
+        if (!wasWarm || !running.lastVerifiedAt || Date.now() - running.lastVerifiedAt > 300_000) {
+          let sessionCheck = await webModelRuntime.inspectProviderSession(cdp, spec.provider)
+          // If SPA wasn't authenticated yet, restore saved local session backup (cookies + localStorage) and reload once
+          if (!sessionCheck.authenticated && !sessionCheck.challengeDetected) {
+            running.activeSessionKey = undefined
+            await restoreSessionBackupIfNeeded(cdp, spec.provider, account.id)
+            await cdp.navigate(providerSpec.loginUrl, 350)
+            await webModelRuntime.waitForProviderHydration(cdp, spec.provider, 10_000)
+            sessionCheck = await webModelRuntime.inspectProviderSession(cdp, spec.provider)
+          }
+          if (!sessionCheck.authenticated || sessionCheck.challengeDetected) {
+            // NEVER auto-disconnect (`connected: false`) — keep the user's account slot intact so they never lose it!
+            const challenge = sessionCheck.challengeDetected === true
+            patchAccount(spec.provider, account.id, {
+              lastCheckedAt: new Date().toISOString(),
+              lastError: challenge ? "Verificação manual necessária no navegador." : "Sessão precisa ser revalidada no navegador.",
+              quota: { status: challenge ? "challenge" : "auth_error", source: "live_api", checkedAt: new Date().toISOString() },
+            })
+            throw new WebModelError(401, `Revalide a conta do ${providerSpec.name} no navegador em Configurações → Web Models.`)
+          }
+          running.lastVerifiedAt = Date.now()
+          await saveSessionBackup(cdp, spec.provider, account.id)
+          patchAccount(spec.provider, account.id, {
+            lastCheckedAt: new Date().toISOString(), accountLabel: sessionCheck.accountLabel || account.accountLabel,
+            planTier: sessionCheck.planTier || account.planTier, lastError: undefined,
+          })
+        }
 
-    const runOnce = async (textToSend: string, keepCtx: boolean): Promise<Web2ApiCompletionResult> => {
-      if (spec.provider === "claude") return await runClaudeWeb2Api(cdp, textToSend, spec, effort, callbacks, keepCtx, turnImages)
-      if (spec.provider === "gemini") return await runGeminiWeb2Api(cdp, textToSend, spec, effort, callbacks, keepCtx, turnImages)
-      if (spec.provider === "grok") return await runGrokWeb2Api(cdp, textToSend, spec, effort, callbacks, keepCtx, turnImages)
-      return await runChatGptWeb2Api(cdp, textToSend, spec, effort, callbacks, turnImages)
-    }
-
-    try {
-      const res = await runOnce(activePrompt, canActuallyContinue)
+        const canActuallyContinue = Boolean(wasWarm && wantsContinue && running.activeSessionKey === options?.sessionKey)
+        const switched = account.id !== pool.activeAccountId || account.id !== candidates[0]!.id
+        const activePrompt = canActuallyContinue ? options!.continuationPrompt! : switched ? options?.rolloverPrompt || prompt : prompt
+        const effort: WebEffortLevel = options?.effort ?? "default"
+        const turnImages: readonly WebImageAttachment[] = options?.images ?? []
+        const runOnce = async (textToSend: string, keepCtx: boolean): Promise<Web2ApiCompletionResult> => {
+          if (spec.provider === "claude") return webModelRuntime.runClaudeWeb2Api(cdp, textToSend, spec, effort, guardedCallbacks, keepCtx, turnImages)
+          if (spec.provider === "gemini") return webModelRuntime.runGeminiWeb2Api(cdp, textToSend, spec, effort, guardedCallbacks, keepCtx, turnImages)
+          if (spec.provider === "grok") return webModelRuntime.runGrokWeb2Api(cdp, textToSend, spec, effort, guardedCallbacks, keepCtx, turnImages)
+          return webModelRuntime.runChatGptWeb2Api(cdp, textToSend, spec, effort, guardedCallbacks, turnImages)
+        }
+        try {
+          result = await runOnce(activePrompt, canActuallyContinue)
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error)
+          const limit = error instanceof WebLimitError || isWebLimitErrorMessage(message)
+          const accountLimit = error instanceof WebLimitError ? error.isAccountQuotaLimit : /http 429|too many requests|rate limit|free plan limit/i.test(message)
+          if (!limit || accountLimit || emitted) throw error
+          // Automatic new-chat rollover on free-plan / thread-length limit:
+          // open a fresh chat and send the compact important-context handoff once.
+          running.activeSessionKey = undefined
+          const openedFresh = await webModelRuntime.prepareWarmTurn(cdp, spec.provider, providerSpec.loginUrl, false)
+          if (!openedFresh) await webModelRuntime.waitForProviderHydration(cdp, spec.provider, 10_000)
+          else await webModelRuntime.pause(150)
+          result = await runOnce(options?.rolloverPrompt || prompt, false)
+        }
+        if (!result.text.trim()) throw new WebModelError(502, "O Web Model retornou uma resposta vazia.")
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error)
+        let failure: unknown = error
+        if (error instanceof WebLimitError && error.isAccountQuotaLimit) {
+          patchAccount(spec.provider, account.id, {
+            cooldownUntil: error.resetAt, lastError: "Quota da conta atingida; confirme a próxima janela no provedor.",
+            quota: { status: "exhausted", remaining: 0, resetAt: error.resetAt, checkedAt: new Date().toISOString(), source: "passive_429" },
+          })
+          failure = new WebModelError(429, "Quota da conta Web Model atingida.")
+        } else if (error instanceof WebPlanRequiredError || isWebPlanRequiredErrorMessage(message)) {
+          failure = new WebModelError(403, `O plano desta conta não permite usar o modelo ${spec.name}.`)
+        }
+        const warm = warmHeadlessBrowsers.get(spec.provider)
+        if (warm?.slotId === account.id) warm.activeSessionKey = undefined
+        if (emitted) throw failure
+        lastError = failure
+        // Nenhuma retentativa cega: somente quota confirmada ou erro de plano/autenticação
+        // pode selecionar outra conta legítima antes de emitir qualquer delta.
+        if (!(failure instanceof WebModelError) || ![401, 403, 429].includes(failure.status)) throw failure
+        await closeWarmHeadless(spec.provider, account.id)
+        continue
+      }
+      // Falha ao persistir metadados após resposta não pode reenviar uma geração já concluída.
       running.activeSessionKey = options?.sessionKey
-      return res
-    } catch (err) {
-      const errMsg = err instanceof Error ? err.message : String(err)
-      // Plan-locked model -> surface clear Portuguese error immediately without rollover!
-      if (err instanceof WebPlanRequiredError || isWebPlanRequiredErrorMessage(errMsg)) {
-        const planErr =
-          err instanceof WebPlanRequiredError
-            ? err
-            : new WebPlanRequiredError(providerSpec.name, spec.name)
-        throw new WebModelError(403, planErr.message)
-      }
-      const isLimit = err instanceof WebLimitError || isWebLimitErrorMessage(errMsg)
-      if (!isLimit) {
-        if (canActuallyContinue) running.activeSessionKey = undefined
-        throw err
-      }
-      // Automatic new-chat rollover on free-plan / thread-length limit:
-      // open a fresh chat and send the compact important-context handoff once.
-      running.activeSessionKey = undefined
-      const openedFresh = await prepareWarmTurn(cdp, spec.provider, providerSpec.loginUrl, false)
-      if (!openedFresh) {
-        await waitForProviderHydration(cdp, spec.provider, 10_000)
-      } else {
-        await new Promise((r) => setTimeout(r, 150))
-      }
-      const handoffPrompt = options?.rolloverPrompt || prompt
-      const res = await runOnce(handoffPrompt, false)
-      running.activeSessionKey = options?.sessionKey
-      return res
+      accounts.recordUsage(spec.provider, account.id)
+      accounts.select(spec.provider, account.id)
+      return result
     }
+    throw lastError ?? new WebModelError(429, "Nenhuma conta Web Model disponível.")
+  })
+}
+
+export async function refreshWebModelQuota(id: WebModelProviderId, requestedAccountId?: string) {
+  return withProviderLock(id, async () => {
+    const selected = requestedAccountId ? accountId(requestedAccountId) : undefined
+    const slots = accounts.read()[id].slots.filter((slot) => slot.connected && (!selected || slot.id === selected))
+    if (!slots.length) return { ok: false, error: "Nenhuma conta conectada para consultar quota.", status: getWebModelsStatus() }
+    let failed = false
+    for (const slot of slots) {
+      try {
+        const { cdp, running } = await acquireHeadlessCdp(id, {}, slot.id)
+        const check = await webModelRuntime.inspectProviderSession(cdp, id)
+        if (!check.authenticated) {
+          failed = true
+          patchAccount(id, slot.id, { quota: { status: check.challengeDetected ? "challenge" : "auth_error", source: "live_api", checkedAt: new Date().toISOString() } })
+          continue
+        }
+        running.lastVerifiedAt = Date.now()
+        const quota = await webModelRuntime.inspectWebModelQuota(cdp, id)
+        if (!quota || quota.status === "unknown") {
+          failed = true
+          patchAccount(id, slot.id, { lastError: "Quota indisponível; observação anterior preservada." })
+          continue
+        }
+        patchAccount(id, slot.id, { quota, planTier: check.planTier || slot.planTier, lastError: undefined,
+          lastCheckedAt: new Date().toISOString(), cooldownUntil: quota.status === "exhausted" ? quota.resetAt : undefined })
+      } catch {
+        failed = true
+        patchAccount(id, slot.id, { lastError: "Não foi possível consultar a quota desta conta." })
+      }
+    }
+    return { ok: !failed, ...(failed ? { error: "Uma ou mais quotas não puderam ser verificadas." } : {}), status: getWebModelsStatus() }
   })
 }
 
@@ -924,19 +985,19 @@ export class WebModelError extends Error {
 
 export async function testWebModelProvider(
   id: WebModelProviderId,
+  requestedAccountId?: string,
 ): Promise<{ ok: boolean; reply?: string; error?: string; status: WebModelsStatusPayload }> {
   const provider = getWebModelProviderSpec(id)
   const model = provider.models[0]!
   try {
-    const result = await executeWebModelCompletion(model, "Responda apenas com a palavra: OK")
+    const result = await executeWebModelCompletion(model, "Responda apenas com a palavra: OK", undefined, { accountId: requestedAccountId })
     return {
       ok: true,
       reply: result.text.slice(0, 180),
       status: getWebModelsStatus(),
     }
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err)
-    patchAccount(id, { lastError: msg, lastCheckedAt: new Date().toISOString() })
+    const msg = "Falha no teste Web Model; verifique conta e quota no provedor."
     return {
       ok: false,
       error: msg,
@@ -947,6 +1008,36 @@ export async function testWebModelProvider(
 
 let localBridgeServer: ReturnType<typeof Bun.serve> | undefined
 let localBridgeInfo: { baseURL: string; token: string } | undefined
+let bridgeOwners = 0
+let bridgeTransition: Promise<void> = Promise.resolve()
+
+function withBridgeTransition<T>(operation: () => Promise<T> | T): Promise<T> {
+  const result = bridgeTransition.then(operation)
+  bridgeTransition = result.then(() => undefined, () => undefined)
+  return result
+}
+
+/** A última instância do plugin fecha somente o bridge e browsers pertencentes a este gerenciador. */
+export async function acquireWebModelsScope() {
+  return withBridgeTransition(() => {
+    const bridge = ensureWebModelsLocalServer()
+    bridgeOwners++
+    let release: Promise<void> | undefined
+    return {
+      bridge,
+      release(): Promise<void> {
+        return release ??= withBridgeTransition(async () => {
+          bridgeOwners--
+          if (bridgeOwners) return
+          const server = localBridgeServer
+          localBridgeServer = undefined
+          localBridgeInfo = undefined
+          try { await server?.stop(true) } finally { await closeWebModelBrowsers() }
+        })
+      },
+    }
+  })
+}
 
 /**
  * Starts a loopback-only (127.0.0.1, ephemeral port) OpenAI-compatible HTTP bridge
@@ -1031,8 +1122,11 @@ export async function handleWebModelOpenAiFetch(
     }
 
     // Immediate unconfigured guard BEFORE opening SSE stream so error is HTTP 400 JSON on first attempt
-    const account = readAccounts()[found.model.provider]
-    if (!account.connected) {
+    const requestedAccountId = reqHeaders.get("x-gb-account-id")
+    if (requestedAccountId) execOpts.accountId = accountId(requestedAccountId)
+    const available = accounts.read()[found.model.provider]
+    const pool = availableAccounts(available)
+    if (!pool.connected.length) {
       return new Response(
         JSON.stringify({
           error: {
@@ -1043,6 +1137,10 @@ export async function handleWebModelOpenAiFetch(
         { status: 400, headers: { "content-type": "application/json" } },
       )
     }
+    if (execOpts.accountId && !pool.connected.some((slot) => slot.id === execOpts.accountId))
+      throw new WebModelError(400, "Conta Web Model não encontrada ou desconectada.")
+    if (!pool.ready.some((slot) => !execOpts.accountId || slot.id === execOpts.accountId))
+      throw new WebModelError(429, "Nenhuma conta disponível; verifique quota ou autenticação no provedor.")
 
     if (parsed.stream === false) {
       const result = await executeWebModelCompletion(found.model, prompt, undefined, execOpts)
@@ -1218,7 +1316,7 @@ export async function handleWebModelOpenAiFetch(
           })
           .catch((err) => {
             clearInterval(keepalive)
-            const msg = err instanceof Error ? err.message : String(err)
+            const msg = err instanceof WebModelError ? err.message : "Falha de comunicação com o Web Model."
             const formatted =
               err instanceof WebPlanRequiredError || isWebPlanRequiredErrorMessage(msg)
                 ? `\n\n⚠️ ${msg}`
@@ -1240,7 +1338,7 @@ export async function handleWebModelOpenAiFetch(
     })
   } catch (err) {
     const status = err instanceof WebModelError ? err.status : 500
-    const message = err instanceof Error ? err.message : String(err)
+    const message = err instanceof WebModelError ? err.message : "Não foi possível concluir a requisição Web Model."
     return new Response(
       JSON.stringify({
         error: {

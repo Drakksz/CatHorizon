@@ -1,0 +1,38 @@
+.ch-update-panel{display:flex;flex-direction:column;gap:16px;max-width:1000px;margin:0 auto;padding:28px;color:var(--v2-text-text-base,#f1f5f9);font-size:13px;line-height:1.5}
+.ch-update-panel *{box-sizing:border-box}
+.ch-update-panel h2,.ch-update-panel h3,.ch-update-panel p{margin:0}
+.ch-update-panel h3{font-size:15px;font-weight:650}
+.ch-update-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.ch-update-header>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ch-update-muted{color:var(--v2-text-text-muted,#a1a1b5)}
+.ch-update-message:empty{display:none}
+.ch-update-message{padding:10px 12px;border:1px solid #34d39955;border-radius:10px;background:#34d3990c}
+.ch-update-message[data-error=true],.ch-update-error{color:#fda4af;overflow-wrap:anywhere}
+.ch-update-message[data-error=true]{border-color:#fb718566;background:#fb71850c}
+.ch-update-card{display:flex;flex-direction:column;gap:14px;min-width:0;padding:20px;border:1px solid var(--v2-border-border-muted,#30303e);border-radius:14px;background:var(--v2-background-bg-layer-01,#12121a)}
+.ch-update-row,.ch-update-actions,.ch-update-model-list{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ch-update-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ch-update-input{width:100%;min-height:36px;padding:8px 10px;border:1px solid var(--v2-border-border-muted,#404052);border-radius:8px;background:var(--v2-background-bg-base,#0d0d14);color:inherit;font:inherit}
+.ch-update-button{flex-shrink:0;min-height:32px;padding:6px 12px;border:1px solid var(--v2-border-border-muted,#454558);border-radius:8px;background:var(--v2-background-bg-layer-02,#20202c);color:inherit;font:inherit;cursor:pointer}
+.ch-update-button:hover:not(:disabled){border-color:var(--v2-border-border-focus,#a78bfa);background:var(--v2-background-bg-layer-03,#2c2c3d)}
+.ch-update-button:disabled{opacity:.45;cursor:not-allowed}
+.ch-update-button:focus-visible,.ch-update-input:focus-visible{outline:2px solid var(--v2-border-border-focus,#a78bfa);outline-offset:3px}
+.ch-update-primary{border-color:#a78bfa99;background:#a78bfa22}
+.ch-update-accounts{display:flex;flex-direction:column;gap:10px}
+.ch-update-account{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--v2-border-border-muted,#30303e);border-radius:12px;background:#ffffff03}
+.ch-update-account[data-active=true]{border-color:#34d39977;background:#34d39908}
+.ch-update-account-name{font-weight:600;margin-right:4px;overflow-wrap:anywhere}
+.ch-update-badge{display:inline-flex;align-items:center;max-width:100%;padding:3px 8px;border:1px solid #ffffff22;border-radius:999px;background:#ffffff09;color:inherit;font-size:11px;overflow-wrap:anywhere}
+.ch-update-badge[data-tone=ready]{color:#86efac;border-color:#34d39955;background:#34d39912}
+.ch-update-badge[data-tone=low],.ch-update-warning{color:#fcdca4}
+.ch-update-badge[data-tone=exhausted],.ch-update-badge[data-tone=auth_error],.ch-update-badge[data-tone=challenge]{color:#fda4af;border-color:#fb718566;background:#fb718512}
+.ch-update-warning{padding:10px 12px;border:1px solid #fb923c55;border-radius:10px;background:#fb923c0d}
+.ch-update-confirm{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;border:1px solid #fb718566;border-radius:10px;background:#fb71850a}
+.ch-update-confirm p{flex-basis:100%}
+.ch-update-path,.ch-update-reply,.ch-update-plan{display:block;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+.ch-update-reply,.ch-update-plan{padding:12px;border:1px solid var(--v2-border-border-muted,#30303e);border-radius:8px}
+.ch-update-models summary{cursor:pointer;color:var(--v2-text-text-muted,#a1a1b5)}
+.ch-update-model-list{margin-top:8px}
+.ch-update-link{color:var(--v2-text-text-interactive,#c4b5fd);text-decoration:underline}
+.ch-update-consent{display:flex;gap:8px;align-items:flex-start}
+@media(max-width:700px){.ch-update-panel{padding:18px 14px}.ch-update-header{flex-wrap:wrap}.ch-update-card{padding:15px}.ch-update-account{padding:12px}.ch-update-button{white-space:normal}.ch-update-actions{gap:10px}}

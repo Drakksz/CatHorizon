@@ -1,4 +1,121 @@
-# Usar CatHorizon — 0.6.0
+# Usar CatHorizon — 0.7.0 aprovada localmente
+
+A `0.7.0` tem aceite local do main em 18/18 gates, motor compilado e
+instalação/reinstalação reais: 100%, 39/39 arquivos por execução, com 18
+configurações, dois DB/WAL e um JSONC original preservados por fase. A GUI do
+setup passou 13/13 em ensaio separado, sem instalar. A WebView2 instalada
+passou 11/11 em somente leitura, com quatro fingerprints do perfil iguais,
+quatro checkpoints do browser iguais e quatro defaults seguros adicionados
+e selados antes da interação. O QA suprimiu um primeiro espelhamento sem
+escrever no backend; isso não é no-op nem prova de POST, já exercitado nos
+103 contratos com perfil temporário. O cleanup forçou somente o Job próprio
+após `WM_CLOSE`, com root parado/árvore vazia, espera 0 e exit 1; não foi natural.
+As três tentativas falhas anteriores permanecem preservadas. A publicação
+`0.7.0` ainda exige recibo remoto; a `0.6.0` é o baseline publicado histórico.
+Identidades do setup/payload em [ENTREGA.md](ENTREGA.md); evidências em
+[validação 0.7.0](analysis/version-0.7.0-validation.md).
+
+A limpeza de versões e outputs locais solicitada para depois da conferência
+remota fica com o main, incluindo os finais locais já publicados. A SOURCE
+editável `CatHorizon/source`, snapshot, instalação/perfil e evidências
+arquivadas serão preservados. Esta etapa não declara exclusões concluídas.
+
+## Recursos da atualização 0.7.0
+
+Os passos abaixo descrevem os controles `0.7.0`. O motor exato passou em 103
+contratos de produto e dez checks dos painéis em navegador com fixtures locais;
+isso não demonstra login remoto ou execução real dos clientes externos.
+
+Abra **Web Models** nas configurações. Em **Navegador e perfis**, selecione um
+Chromium existente ou a opção automática. **Adicionar conta** abre o login por
+ação explícita; visitar o painel não inicia login ou geração. Escolha a conta
+ativa e confira origem/horário da quota e a espera local. A migração preserva
+o diretório e os metadados da conta legada. Quota desconhecida ou estimada não
+é saldo remoto confirmado. **Limpar espera local** remove somente cooldown;
+quota esgotada, autenticação e plano do serviço continuam valendo. Um teste de
+mensagem pode consumir quota; consultar quota não é gerar texto. O pool não
+repete a geração depois de texto ou reasoning parcial.
+
+Em **Integrações de clientes**, selecione o cliente e um modelo permitido do
+gateway. Revise o plano antes de confirmar aplicação, restauração ou exportação.
+O plano expira em dez minutos e perde validade se as preimages mudarem.
+Claude Code recebe endpoint/modelo/chave próprios em `~/.claude/settings.json`;
+Codex recebe o perfil adicional `cathorizon`, usado manualmente com
+`codex --profile cathorizon`, sem mudar seu default ou reasoning anterior.
+Backups originais permanecem; o journal de cada transação permite revisar a
+recuperação de uma troca de modelo interrompida, recusando edições externas.
+
+Cursor e Antigravity oferecem exportação manual com compatibilidade limitada;
+o arquivo não os configura sozinho. A chave fica como placeholder por padrão;
+incluí-la exige escolha explícita, e o arquivo passa a ser privado. Nenhum
+cliente é iniciado automaticamente, nem são instaladas CA ou interceptação TLS.
+Configuração, backup restaurado ou exportação não comprovam que a aplicação
+externa consumiu o endpoint ou suportou todos os protocolos.
+
+O gateway permanece em `http://127.0.0.1:4199/v1`, com catálogo e chave próprios.
+Para clientes Messages, a base e o caminho seguem o protocolo do cliente;
+`/v1/messages/count_tokens` exige contrato próprio e não está comprovado pela
+presença de `/v1/messages`. As conexões privadas continuam fora do gateway,
+disponíveis normalmente no composer e editor. O modelo do gateway não muda
+o modelo padrão da sessão.
+
+A persistência de preferências e wallpaper da UI nova é integrada preservando
+Studio, pets, OFF e a marca de gato. O Studio mantém seu limite de 25 MiB;
+a superfície de compatibilidade `ui-wallpaper` usa contrato separado de 20 MiB.
+Não há migração genérica de strings de preferências para o schema do Studio.
+As rotas têm prova no compilado; a interface instalada mantém validação separada.
+
+O controle PC oferece ações por PID e janela explícitos: focus,
+minimize/maximize/restore, scroll e inspeção/invocação/edição de controles UIA.
+A permissão canônica precede o helper; IDs e caminhos de controles devem vir
+de inspeção recente. Não há input global, clipboard ou acesso a senhas.
+O Windows pode recusar foco; um despacho bem-sucedido não demonstra que um
+controle customizado tratou o comando. Focus/maximize ainda não foram
+exercitados na fixture WPF; minimizar/restaurar e padrões UIA têm prova própria.
+
+O componente de animação de esforço implementa pausa com blur, página oculta,
+área zero ou canvas fora da tela e movimento reduzido, com quadro estático
+atualizado. Seus 16 checks são de fonte/facades: a rota passiva compilada não
+disponibilizou o canvas e não comprova visualmente esses comportamentos.
+Em **Studio > Sistema**, erros de verificação/download oferecem
+**Tentar novamente** por ação explícita. **Adiar v…** oculta o aviso daquela
+versão sem remover download/suporte; uma nova versão pode avisar novamente.
+**Abrir release** usa `Drakksz/CatHorizon`; o download manual não executa a
+verificação SHA-256 do aplicativo. Executar o instalador verificado continua
+dependendo da bridge e dos metadados conferidos, sem instalação automática.
+
+As provas atuais são UI 26+15 em fixtures, Web Models revisão 2 26/138,
+clientes 43/260, estado/wallpaper 32/145, PC 8/86 e WPF 10, motion 16 por
+facades e QA 44 selftests. O bootstrap antes da primeira montagem passou em
+seis cenários próprios, sem repetir a rodada UI anterior: reaproveita a sessão
+da origem atual, preserva OFF local e libera a abertura se a hidratação falhar
+ou exceder seu prazo de 1400 ms, sem enviar defaults por essa falha.
+
+Mirrors/rescue preservam a rota e o esforço escolhidos; não reiniciam geração
+depois da seleção de uma resposta vencedora. A corrida pode iniciar mais de
+um pedido remoto antes de cancelar os demais; cancelamento não desfaz trabalho
+já iniciado no serviço. Transporte passou 19/114 em mocks; a suíte legada
+mantém duas falhas reproduzidas no baseline offline. O grafo integrado do servidor
+passou em 1.207 arquivos sem diagnósticos. O dry-run real de procedência recusou
+um teste MIT histórico fora do build; a correção de herança exata passou 20 casos,
+incluindo os 18 anteriores. A rodada final dos guards passou 22/22, com herança
+web legada exata e dry-run completo. O main aplicou o selo
+`070-stable-candidate-1`, `check-only []`, e compilou o motor
+`20261211-193904-153b53`/`c37c655f…`, vinculado a 1828 fontes/2979 assets no
+manifesto `8f4983d5…`. Sessões passaram 15/15 e gateway 56+54 com fixtures locais.
+
+A inferência real separada Xingchi `xingchi/gpt-6.1-sol` passou 18/18 no motor
+exato, em perfil temporário: um prompt, um HTTP 200 Responses SSE e 8,488 s,
+sem fallback ou retry. JSONC original ficou intacto; perfil e DB temporários
+foram removidos. A prova não usou o produto instalado e não aprova outros
+provedores, quotas futuras ou o modelo físico atrás do endpoint.
+
+O verificador de originais `0.7.0` conferiu 19 arquivos: 17 iguais e dois
+diferentes, exit 1. Os hashes divergentes do launcher e `.cmd` são os mesmos
+registrados na estabilidade `0.6.0`; a conferência não alterou a referência
+nem tornou a verificação global aprovada.
+
+## Baseline estável 0.6.0
 
 A `0.6.0` está publicada stable/latest, tag `v0.6.0`, commit
 `965f798da2c1fe623b1619802c751fd3ba097dc2`. A conferência de 27 assets em
@@ -21,6 +138,10 @@ foi encerrada pelo próprio Job após `WM_CLOSE`, com dois avisos `TargetClosedE
 após o fechamento, sem alegação de saída natural. Estado e limites em
 `analysis/version-0.6.0-validation.md`. O motor `75d0e177…` citado no baseline
 anterior não é a identidade final; consulte `ENTREGA.md`.
+
+O push documental posterior foi confirmado pelo main no commit
+`d6f95efe1100a343b2ded50e94559ce311da4595`. Ele atualiza a branch preservando
+tag, setup, payload e demais assets `0.6.0`; não é publicação `0.7.0`.
 
 Os documentos da tag, do Source ZIP e dos assets retratam o freeze pré-publicação
 e permanecem imutáveis. Os textos atuais da árvore de fontes registram os

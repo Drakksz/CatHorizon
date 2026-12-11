@@ -1,10 +1,210 @@
-# CatHorizon 0.6.0 — publicação stable/latest conferida
+# CatHorizon 0.7.0 — aprovada localmente, publicação pendente
+
+A minor `0.7.0` incorpora diferenças da referência `5.6.0` sobre o baseline
+publicado `0.6.0`. O [plano de referência](analysis/release-0.7.0-reference-plan.json)
+vincula as identidades das duas recuperações, 35 famílias, 14 registros novos
+de rotas e os JS originais/derivados consultados. Os 15 arquivos selecionados
+na conferência dirigida atual coincidem com o manifesto selado da `5.6.0`.
+Isso comprova identidade dos inputs consultados, não equivalência de runtime.
+
+As comparações iniciais e suas implementações estão discriminadas nos relatórios
+`analysis/release-0.7.0-provider-delta.json`, `release-0.7.0-ui-delta.json`,
+`release-0.7.0-integration-delta.json` e `release-0.7.0-feature-coverage.json`.
+A equipe usa os mesmos cinco auxiliares, sem subdelegação, conforme
+`analysis/release-0.7.0-team.json`. Cada implementação e teste mantém seu próprio
+escopo; os resultados compilados e instalados têm recibos próprios abaixo.
+
+## Artefatos e provas locais 0.7.0
+
+Motor V5 `20261211-193904-153b53`, Bun `1.4.4`, selo
+`070-stable-candidate-1`, `check-only []`. O manifesto compilado vincula 1828
+fontes e 2979 assets; o selo preserva 184 inputs históricos.
+
+| Artefato local | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Motor `cathorizon.exe` | 309900800 | `c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537` |
+| Host `CatHorizon.exe` | 2111488 | `82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d` |
+| `analysis/release-0.7.0-engine-inputs.json` | 891453 | `8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09` |
+| `CatHorizon-Setup.exe` | 354965504 | `4038600c08de8d47698a7c597388dd4e00e13e4eea7fb698229a777c89459b6f` |
+| `CatHorizon-Payload.zip`, 39 arquivos | 353162776 | `5c211ddaeb1981d1bcbc8dd1fb922ce3901ca5d061faed66fbe4c5e4a381a36c` |
+
+No motor exato, `release-0.7.0-compiled-product-final.json` registra 103/103,
+mais dez checks de navegador e 16 GETs de assets conferidos contra o manifesto.
+Sessões passaram 15/15 e gateway 56+54, com perfis descartáveis e fixtures locais.
+Três PNGs de Web Models, integrações e Docs foram revistos sem achados P2 em
+`release-0.7.0-compiled-visual-review.json`. O canvas estava indisponível na
+rota passiva; seus 16 contratos continuam exclusivamente como prova de fonte.
+
+`release-0.7.0-configured-inference.json` registra Xingchi
+`xingchi/gpt-6.1-sol`, 18/18 no motor exato: um prompt, um HTTP 200 Responses
+SSE e 8,488 s, sem fallback, retry ou rotação. O JSONC somente leitura ficou
+intacto; perfil/DB temporários foram removidos. Não foi usado o app instalado;
+a amostra não atesta o modelo físico atrás do proxy ou outros provedores.
+
+O setup acima passou 13/13 em GUI sem instalar, em
+`release-0.7.0-setup-ui.json`. A prova real separada
+`release-0.7.0-installation.json` confirma instalação e reinstalação em 100%,
+39/39 arquivos cada, HKCU/PATH/atalhos e scripts instalados conferidos. Após
+cada fase, 18 configurações, dois arquivos DB/WAL e um JSONC original mantiveram
+os bytes da baseline protegida; os backups também coincidiram. O instalador
+raiz saiu com código 0; o cleanup forçado ficou restrito ao Job próprio, sem
+encerrar processos alheios. SHM volátil não integra a prova de DB/WAL.
+`analysis/release-0.7.0-installed-ui-accepted.json` passou
+`passed_read_only_ui`, 11/11, incluindo gato/cachorro desenhados em canvases
+60×55. Quatro fingerprints do perfil ficaram iguais. O browser teve quatro
+checkpoints iguais, com quatro defaults seguros antes ausentes adicionados e
+selados antes da primeira interação; valores existentes, inclusive OFF,
+mantiveram-se exatos. `migration_suppressed:1` registra espelhamento inicial
+suprimido somente no QA, sem escrita no backend, distinto de no-op
+(`noop_preference_sync_suppressed:0`). POST real está nos 103 contratos em
+perfil temporário. O cleanup forçou o Job próprio após `WM_CLOSE`: root
+parado, árvore vazia, `root_wait_result:0` (`WAIT_OBJECT_0`) e root exit 1;
+não foi saída natural. As capturas instaladas permanecem privadas.
+
+`analysis/release-0.7.0-acceptance.json` registra 18/18 gates locais aprovados
+pelo main, vinculando versão `0.7.0`, setup/payload, motor e manifesto
+compilado exatos à instalação e à UI. O manifesto do pacote instalado tem
+SHA-256 `f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb`,
+distinto do manifesto compilado `8f4983d5…`. A equipe registra
+`scoped_local_acceptance_passed_publication_pending`; isso não confirma upload.
+
+A primeira tentativa em `analysis/release-0.7.0-installed-ui.json` permanece
+falha agregada: 11/11 funcionais e quatro checkpoints de perfil iguais, mas
+três primeiros espelhamentos `ui-state` bloqueados e cleanup com árvore vazia,
+`root_stopped:false`. Os ajustes posteriores alteraram somente o harness,
+sem editar/recompilar motor ou gravar preferências reais.
+`analysis/release-0.7.0-installed-visual-review.json` registra quatro hashes de
+capturas conferidos e nenhum P2 no recorte. Não comprova OFF global ou handoff
+executado e não altera o resultado agregado da primeira UI instalada.
+A segunda `analysis/release-0.7.0-installed-ui-final.json` também falhou:
+zero checks/capturas, guard da baseline do browser recusando inicialização de
+chaves antes ausentes. Três checkpoints do perfil foram iguais, sem escrita
+de preferências na API. Cleanup confirmou root parado/Job vazio, espera 0 e
+root exit 1 por encerramento forçado próprio. A terceira,
+`analysis/release-0.7.0-installed-ui-verified.json`, também conserva falha,
+zero checks e apenas quatro adições de chaves antes nulas, sem mudança de
+frame/origem/geração. O guard final tem recibo próprio
+`analysis/release-0.7.0-installed-ui-theme-guard.json`: 30 selftests e 78 caches
+gerados, sem somar as contagens. A whitelist omitia o ID `larpcode-ink`;
+CSS Ink já passava, e `color-mix` era contraexemplo independente. O resultado
+aceito posterior não reclassifica nenhuma dessas três falhas. Limpeza
+pós-publicação ainda não foi executada por esta fase documental; não há
+declaração de remoção ou espaço liberado.
+
+O usuário solicitou explicitamente remover versões antigas e todos os outputs
+de build locais após a verificação remota, inclusive o build/distribuição final
+`0.7.0` e três binários Desktop `0.7.0` comparados aos hashes publicados. O
+helper/plano do main cobre cinco escopos, superando a preferência de manter
+uma cópia local final. Documentos, manifestos e evidências serão arquivados;
+`CatHorizon/source` editável, snapshot publicável e instalação/perfil ficam
+intactos. Esse trabalho posterior não impede o freeze de publicação atual e
+terá recibo com os totais realmente removidos, sem inferir espaço físico.
+
+Setup e payload aprovados serão reaproveitados com esses mesmos bytes. O
+Source ZIP candidato foi gerado antes desta rodada documental e não é final.
+O novo arquivo de fontes terá identidade nos manifestos externos, sem hash
+cíclico nos documentos que ele contém. Snapshot, entrega final e publicação
+pertencem ao main; não existe confirmação remota `0.7.0` nesta etapa.
+
+## Provas de fonte e histórico da preparação
+
+Provas disponíveis nesta preparação: Web Models revisão 2, 26 testes/138
+asserções e tipos de oito arquivos/grafo 1.101 sem diagnósticos; UI, 26 checks
+novos e 15 regressões com navegador/bridge de fixture, preservados no freeze
+anterior ao bootstrap; seis cenários novos de hidratação antes da montagem
+passaram sem repetir aquelas suítes. Estado/wallpaper,
+32/145; clientes corrigidos, 43/260 e typecheck dos quatro arquivos sem
+diagnósticos; wrappers QA, 44 selftests. Não somar as contagens às rodadas
+anteriores. O recibo Web Models revisão 2 substitui 25/131 e inclui rejeição
+de corpo chunked acima de 8192 bytes antes do dispatch.
+
+`analysis/release-0.7.0-coordinator-source-checks-final.json` registra PC fonte
+8/86, WPF próprio 10 checks e grafo direcionado 1.094 sem diagnósticos, além
+de 16 checks do canvas por facades. As três correções da revisão independente
+tratam truncamento UIA, área zero do canvas e atualização estática em movimento
+reduzido; o relatório anterior permanece intacto. Focus e maximize não foram
+executados pela WPF, e scroll prova despacho limitado ao alvo.
+
+Há prova nativa própria em `analysis/release-0.7.0-native-build.json`: host
+`dist/native/CatHorizon.exe`, 2.111.488 bytes, SHA-256
+`82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d`.
+Passaram 10 checks bridge, 8 testes Rust unitários, 20 de integração e self-test
+`0.7.0+local`, sem iniciar motor ou modificar perfil. A rodada anterior de
+procedência passou 6/6 em `analysis/release-0.7.0-provenance-tests.json`, após
+cinco casos iniciais sem somá-los. A revisão dos guards já passou 18/18,
+incluindo esses seis, em `analysis/release-0.7.0-provenance-review-fix.json`;
+tools devolvidos congelados ao main sem aplicar selo naquela etapa. Transporte passou
+19/114 e tipos de três arquivos/grafo 12 sem diagnósticos, em
+`analysis/release-0.7.0-transport-adaptations.json`. A suíte legada conserva
+11 passes/2 falhas reproduzidas no baseline offline; não foi aprovada integralmente.
+O dry-run real do main recusou a herança de
+`packages/core/test/cathorizon-jb-repository.test.ts`, já independente/MIT no
+inventário `0.6.0`, com hash/tamanho iguais, mas fora do build/lista browser.
+A correção tem recibo separado `analysis/release-0.7.0-provenance-inheritance-fix.json`:
+20 casos aprovados, incluindo os 18 anteriores e duas regressões, sem inventar
+authorshipEvidence. Os guards de cópia/derivação recuperada permanecem.
+A recusa real anterior não foi reclassificada; o recibo não comprova a repetição
+do dry-run completo, aplicação do selo ou build. A rodada posterior
+`analysis/release-0.7.0-provenance-web-inheritance-fix.json` passou 22/22,
+incluindo os 20 anteriores, e o dry-run completo real. O selo e o build reais
+posteriores estão em seus recibos próprios, sem reclassificar as recusas.
+Resolução somente
+leitura de oito pacotes passou, com identidades compartilhadas Effect `4.1.0`
+e provider `3.0.19`, em `analysis/release-0.7.0-dependency-resolution.json`;
+não houve instalação de dependências ou alteração do lock nessa prova.
+Essas provas de fonte/nativas não substituem as provas próprias do motor,
+instalação e inferência identificadas acima.
+
+`analysis/release-0.7.0-integrated-types.json` registra o grafo integrado de
+`server/src/routes.ts`: 1.207 arquivos, zero diagnósticos, `noEmit`, sem
+typecheck global ou execução do servidor. O verificador próprio
+`analysis/release-0.7.0-originals.json` terminou exit 1: 19 conferidos, 17
+iguais e dois diferentes, sem ausentes/adicionados. Os hashes atuais do launcher
+e `.cmd` são os mesmos da estabilidade `0.6.0`; permanecem divergências externas,
+sem modificar referência/manifesto ou declarar PASS global.
+
+O escopo implementado em fonte inclui slots/conta ativa/navegador/quota de Web
+Models, persistência de preferências/wallpaper, integrações de clientes com
+gateway real, backup e journal por transação, PC por PID/janela e UIA, pausa de
+motion e retry/adiamento por versão no updater próprio. A hidratação seletiva
+antes da primeira montagem tem seis cenários próprios aprovados; os 26+15
+anteriores mantêm seus escopos e identidades. Não são transportadas respostas falsas de
+quota/membership, CA ou interceptação TLS da implementação Unlimited original.
+Cursor/Antigravity permanecem limitados à configuração/exportação sem consumo
+real comprovado. As exclusões privadas do gateway, protocolos, nove IDs Infinite,
+marca de gato, sessões e escolhas OFF continuam sendo contratos obrigatórios.
+
+A origem dos 1.517 módulos e 22 textos históricos permanece `5.0.1`.
+As mudanças motivadas pela `5.6.0` precisam de vínculos próprios; os 944 módulos
+e mapas estruturais são derivados, sem TS/TSX autoral novo recuperado.
+Material `NOASSERTION` não é reclassificado. O P3 dos Docs da `0.6.0` permanece
+conservador; uma proposta de autoria independente atual não altera a release
+histórica nem seus inventários.
+
+Estado de validação em [version-0.7.0-validation.md](analysis/version-0.7.0-validation.md)
+e [notas da atualização](analysis/release-0.7.0-release-notes.md).
+O aceite local e o freeze documental final estão concluídos. Main seguirá com
+`delivery-only`, pacote canônico preservando setup/payload, Source ZIP com os
+documentos finais, snapshot, publicação e conferência remota; estas etapas
+não são comprovadas por este freeze.
+A estável/latest continua sendo a `0.6.0`, com os mesmos 27 assets publicados.
+Os freezes `analysis/release-0.7.0-docs-prebuild.json` e
+`analysis/release-0.7.0-docs-prebuild-2.json` são retratos históricos preservados.
+O freeze dos oito textos está em `analysis/release-0.7.0-docs-final.json`,
+com identidades próprias e evidências do aceite local, sem hash de si próprio
+ou do Source ZIP final. O Docs HTML incorporado pertence
+ao main e é identificado separadamente em `coordinator-source-checks-final`;
+seu badge neutro `0.7.0` e os novos guias não declaram publicação concluída.
+
+## Baseline 0.6.0 — publicação stable/latest conferida
 
 A entrega `0.6.0` foi publicada e conferida stable/latest em
 2026-12-11T11:02:59.933383+00:00, tag `v0.6.0`, commit
 `965f798da2c1fe623b1619802c751fd3ba097dc2`, com 27 assets verificados.
 O recibo canônico é `dist/release-0.6.0/publication-verification.json`; sua cópia
 pública idêntica está em `analysis/release-0.6.0-publication-verification.json`.
+O main confirmou o push documental posterior da branch no commit
+`d6f95efe1100a343b2ded50e94559ce311da4595`, preservando tag/artefatos `0.6.0`.
 O motor final é `20261211-072633-2a65ba`, selo
 `060-stable-candidate-4`, com `check-only []`. Produto compilado passou 31/31,
 sessões 15/15 e gateway 56+54; setup UI, 13/13. Instalação e reinstalação reais

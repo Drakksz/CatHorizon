@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "auxiliar 3; execução posterior pela coordenação",
+  "recorded_at_utc": "2026-12-11T22:46:28.966994+00:00",
+  "status": "passed_real_configured_inference",
+  "checks": [
+    {
+      "name": "locked_final_engine_hash_and_size",
+      "passed": true
+    },
+    {
+      "name": "compiled_manifest_hash",
+      "passed": true
+    },
+    {
+      "name": "configured_native_responses_and_original_options_valid",
+      "passed": true
+    },
+    {
+      "name": "exact_owned_engine_pid_image_version",
+      "passed": true
+    },
+    {
+      "name": "configured_model_in_catalog",
+      "passed": true
+    },
+    {
+      "name": "retry_and_http_guard_active_before_prompt",
+      "passed": true
+    },
+    {
+      "name": "owned_session_created",
+      "passed": true
+    },
+    {
+      "name": "exact_session_model",
+      "passed": true
+    },
+    {
+      "name": "single_prompt_admitted",
+      "passed": true
+    },
+    {
+      "name": "turn_within_175_seconds",
+      "passed": true
+    },
+    {
+      "name": "single_successful_final_assistant_exact_model_no_tools",
+      "passed": true
+    },
+    {
+      "name": "one_primary_http_request_no_secondary_or_blocked_requests",
+      "passed": true
+    },
+    {
+      "name": "no_retry_or_fallback_observed",
+      "passed": true
+    },
+    {
+      "name": "configured_endpoint_native_request_and_effort_preserved",
+      "passed": true
+    },
+    {
+      "name": "configured_canonical_headers_and_authentication",
+      "passed": true
+    },
+    {
+      "name": "one_real_http_200_native_sse_response",
+      "passed": true
+    },
+    {
+      "name": "completed_native_wire_text_equals_final_session",
+      "passed": true
+    },
+    {
+      "name": "owned_process_tree_terminated",
+      "passed": true
+    }
+  ],
+  "identity": {
+    "engine_sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+    "engine_bytes": 309900800,
+    "compiled_inputs_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+    "requested_model": "xingchi/gpt-6.1-sol"
+  },
+  "legacy_template": {
+    "root": "cathorizon060-configured-inference-0dog9bq9",
+    "helper_sha256": "50c57ed02c9c84c8ee7a29b7a55a03e3e374ebaf51f21ffea51963e63c0570e1",
+    "observer_sha256": "4a3d2d2ba3a08ea7a18f5a7770c7684e7ceab5485ddc116cec008e2677d14f74",
+    "launcher_sha256": "34b8fdbf253543a850478b94455555d94224ce85d7d77bca781b0d7190714d02",
+    "record": "analysis/release-0.6.0-stability-configured-inference.json"
+  },
+  "prompt_submissions": 1,
+  "turn_timeout_seconds": 175,
+  "response_body_exported": false,
+  "response_body_retained": false,
+  "configuration_copied_to_report": false,
+  "original_profile_modified": false,
+  "installed_product_used": false,
+  "ovh_requested": false,
+  "fallback_requested": false,
+  "rotation_requested": false,
+  "network_settings_changed": false,
+  "build_or_installation_executed": false,
+  "publication_executed": false,
+  "elapsed_seconds": 8.488,
+  "response": {
+    "bytes": 2,
+    "sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+    "nonempty": true,
+    "assistant_count": 1,
+    "final_model_exact": true,
+    "tool_parts": 0,
+    "http_status": 200,
+    "protocol": "OpenAI Responses SSE",
+    "wire_text_matches_session": true
+  },
+  "transport": {
+    "active": true,
+    "primaryRequests": 1,
+    "otherRequests": 0,
+    "blockedRequests": 0,
+    "retryDecisionsBlocked": 0,
+    "responses": [
+      {
+        "status": 200,
+        "modelExact": true,
+        "primary": true,
+        "eventStream": true
+      }
+    ],
+    "streamComplete": true,
+    "endpointMatchesConfigured": true,
+    "requestModelExact": true,
+    "streamingRequested": true,
+    "canonicalAuthenticationPresent": true,
+    "canonicalHeadersPresent": true,
+    "configuredEffortWasExplicit": true,
+    "configuredReasoningPreserved": true,
+    "wireBytes": 29014,
+    "wireSha256": "beed298a5d3bbddec6dc74c31cf92c1f570ad4a522c8c632d2561053ab282855",
+    "textBytes": 2,
+    "textSha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+    "responseCompleted": true,
+    "streamFailures": 0,
+    "sseFrames": 16
+  },
+  "cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true,
+    "scope": "private Job assigned before engine creation",
+    "forced_owned_job": true
+  },
+  "original_configuration": {
+    "opened_read_only": true,
+    "write_delete_sharing_denied_during_run": true,
+    "bytes_preserved": true,
+    "sha256_before": "118aa73b33b2f8ee671bee970d7019ba50b3ba96758d7a8c28385c6c75ae7f93",
+    "sha256_after": "118aa73b33b2f8ee671bee970d7019ba50b3ba96758d7a8c28385c6c75ae7f93",
+    "configuration_copied": false,
+    "credentials_exported": false
+  },
+  "temporary_profile_and_database_removed": true,
+  "evidence": {
+    "root": "<TEMP>/opencode/cathorizon070-configured-run-final",
+    "helper_sha256": "5c40db44a83ee3639845cca22965fe0ebeecef1fd6c4e87ef60778863f70ff3b",
+    "observer_sha256": "9ba30650aed933d65bdba34089132da3ec6ddce543cbc323c8de8928de198455",
+    "metadata_logs_only": true,
+    "raw_engine_logs_discarded": true,
+    "files": {
+      "events.private.jsonl": {
+        "sha256": "6537e059d2411f1a65efddbbffb30a16762cfb415ac218d6bc85742111cbc461",
+        "bytes": 252
+      },
+      "transport.private.json": {
+        "sha256": "999a5d5d942a45f919d158cc0c8580e913db5614714ba8fbfe7513e91d3f8e64",
+        "bytes": 677
+      },
+      "stdout.private.jsonl": {
+        "sha256": "24f1b55d9d8cdba094227dfe77c6023e252151a7708520be4265764115f550b7",
+        "bytes": 116
+      },
+      "stderr.private.jsonl": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  },
+  "limits": [
+    "Amostra única Xingchi configurada; não aprova outros modelos, OVH, quota ou disponibilidade futura.",
+    "Identidade de sessão e contrato HTTP verificados; sem atestado do modelo físico atrás do endpoint/proxy.",
+    "Uma chamada de geração observada nos hooks do produto; infraestrutura interna upstream não auditada.",
+    "Configuração original somente leitura; permissões deny e arquivos/DB ficam no perfil temporário.",
+    "Nada é copiado para analysis automaticamente; publicação e aceitação final pertencem ao main."
+  ]
+}

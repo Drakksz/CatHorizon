@@ -19,7 +19,7 @@
       <img class="cat-mark" src="/docs/cathorizon-icon.png" width="48" height="48" alt="Gato do ícone oficial CatHorizon">
       <span>CatHorizon <span class="brand-docs">/ docs</span></span>
     </a>
-    <span class="version">0.6.0</span>
+    <span class="version">0.7.0</span>
     <div class="top-actions">
       <a href="https://github.com/Drakksz/CatHorizon/releases/latest" rel="noreferrer">Versão estável <span aria-hidden="true">↗</span></a>
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacao" hidden>Guias</button>
@@ -122,6 +122,10 @@
           <p>Infinite exige provedor predefinido e custo elegível; modelos pagos, Ollama e provedores personalizados não recebem o comportamento por serem adicionados ao catálogo. Serviços gratuitos podem exigir conta, impor quotas ou ficar indisponíveis.</p>
           <p class="code-list"><code>opencode</code> <code>pollinations</code> <code>beaverai</code> <code>ovhcloud</code> <code>kilo-free</code> <code>vireonix</code> <code>jarvisclaw</code> <code>apisfreellm</code> <code>miklium</code></p>
           <p>A presença de um ID na política não garante que seu serviço esteja disponível ou tenha um modelo carregado.</p>
+          <h2 id="provedores-web-models">Contas dos Web Models</h2>
+          <p>Abra <strong>Web Models</strong> nas configurações para conectar suas contas de ChatGPT, Claude, Gemini ou Grok. Escolha um navegador Chromium existente em <strong>Navegador e perfis</strong>, use <strong>Adicionar conta</strong> e conclua o login na janela aberta. Cada conta mantém seu perfil separado. Visitar o painel não inicia login ou teste de mensagem.</p>
+          <p>Selecione a conta ativa e confira sua quota, origem da observação e espera local. Quota desconhecida não significa saldo zero nem ilimitado. <strong>Limpar espera local</strong> remove apenas o cooldown do CatHorizon; uma quota esgotada no serviço continua valendo. Consultar quota e testar uma mensagem são ações diferentes; o teste pode consumir sua quota.</p>
+          <p>Quando permitido antes de começar a resposta, o pool pode usar outra conta que você já conectou. Não repete a geração após receber texto ou reasoning parcial. Desconectar uma conta remove somente o perfil selecionado; confira o alvo antes de confirmar.</p>
         </article>
         <article id="marketplace" data-title="Marketplace e APIs grátis" data-keywords="marketplace loja catálogo api grátis free chave jailbreak jb público modelos categorias">
           <p class="eyebrow">DESCUBRA / CATÁLOGOS</p><h1>Marketplace e APIs grátis</h1><p class="lead">Use os catálogos do aplicativo para descobrir integrações. Confira acesso, custo e origem antes de instalar.</p>
@@ -176,6 +180,11 @@ Invoke-RestMethod -Uri "http://127.0.0.1:4199/v1/chat/completions" `
           <p>Modelo explícito desconhecido ou excluído retorna 404 antes de iniciar SSE, inclusive com <code>stream:true</code>. A seleção própria do gateway não altera o modelo padrão do composer. Failover entre modelos permitidos é uma opção separada, desativada por padrão.</p>
           <h2 id="gateway-protocolos">Contratos disponíveis</h2>
           <p>Há <code>GET /v1/models</code> e <code>POST /v1/chat/completions</code>, <code>/v1/messages</code> e <code>/v1/responses</code>. Os pedidos autenticados usam <code>Authorization: Bearer</code>; <code>GET /health</code> é público e não prova inferência. Consulte a <a href="#api">referência da API</a>.</p>
+          <h2 id="gateway-integracoes">Integrações de clientes</h2>
+          <p>Em <strong>Integrações de clientes</strong>, escolha Claude Code, Codex, Cursor ou Antigravity e um modelo do catálogo do gateway. Revise o plano e confirme antes de aplicar, restaurar ou exportar. O plano expira após dez minutos; se a configuração mudar, gere outro plano.</p>
+          <p>Claude Code recebe as opções do endpoint Anthropic em <code>~/.claude/settings.json</code>. Codex recebe um perfil adicional: abra a CLI manualmente com <code>codex --profile cathorizon</code>. O modelo padrão e o reasoning existente do Codex permanecem. O gateway precisa estar ativado para aplicar a configuração; nenhum cliente é iniciado automaticamente.</p>
+          <p><strong>Restaurar backup anterior</strong> mostra um plano antes de recuperar os bytes originais. Edições feitas depois da configuração são preservadas e impedem uma restauração automática. Os backups são mantidos. Cursor e Antigravity oferecem exportação manual com compatibilidade limitada; o arquivo exportado não configura esses aplicativos sozinho.</p>
+          <p>A exportação usa um placeholder de chave por padrão; incluir a credencial exige escolha explícita. Não compartilhe esse arquivo quando contiver a chave. Compatibilidade de Claude Desktop, Agent/Composer do Cursor, configuração nativa Antigravity e <code>/v1/messages/count_tokens</code> não está demonstrada. Quotas, autenticação e planos dos serviços continuam valendo.</p>
         </article>
         <article id="sessoes" data-title="Sessões e agentes" data-keywords="session sessões agentes histórico projeto pasta modelo subagente handoff compactar fork">
           <p class="eyebrow">TRABALHE / CONTEXTO</p><h1>Sessões e agentes</h1><p class="lead">Mantenha o histórico de cada tarefa no projeto e confira qual agente e modelo estão ativos.</p>
@@ -198,6 +207,9 @@ Invoke-RestMethod -Uri "http://127.0.0.1:4199/v1/chat/completions" `
           <p>Use o controle <strong>Acesso</strong> e leia a confirmação antes de alterar a escolha. Mudar o preset é diferente de responder a uma solicitação de ferramenta pendente.</p>
           <h2 id="permissoes-jb">Auto JB não concede permissões</h2>
           <p>Um perfil modifica o contexto enviado ao modelo, não a autorização de execução. Busca/download de JBs remotos e gravação da biblioteca local também passam pelas permissões. Revise a ação, os recursos e o escopo antes de aprovar.</p>
+          <h2 id="permissoes-computador">Ações em janelas do Windows</h2>
+          <p>A ferramenta de computador identifica a janela e seu processo antes de agir. Além de captura, clique e texto, oferece foco explícito, minimizar/maximizar/restaurar, rolagem e controles acessíveis via UI Automation. Cada ação passa pelas permissões da sessão. Caminhos de controles podem mudar: inspecione a janela novamente antes de executar outra ação.</p>
+          <p>Controles de senha, clipboard, atalhos globais e captura de toda a área de trabalho ficam fora desse caminho. Alguns aplicativos não aceitam mensagens ou não expõem controles acessíveis; uma ação enviada não comprova que o aplicativo a processou.</p>
         </article>
         <article id="studio" data-title="Studio, pets e tokens" data-keywords="studio aparência tema wallpaper imagem gif pets gato cachorro duo tokens custo analytics cache ttft uso contexto">
           <p class="eyebrow">PERSONALIZE / ACOMPANHE</p><h1>Studio, pets e tokens</h1><p class="lead">Personalize a janela e acompanhe os números registrados na sua sessão e no perfil.</p>
@@ -239,7 +251,7 @@ Invoke-RestMethod -Uri "http://127.0.0.1:4199/v1/chat/completions" `
         </article>
       </div>
       <nav id="article-pagination" class="pagination" aria-label="Continuar leitura" hidden></nav>
-      <footer class="page-footer"><span>CatHorizon · Documentação própria</span><span>0.6.0 · pt-BR</span></footer>
+      <footer class="page-footer"><span>CatHorizon · Documentação própria</span><span>0.7.0 · pt-BR</span></footer>
     </main>
     <aside class="on-this-page" aria-label="Nesta página"><p>NESTA PÁGINA</p><nav id="page-toc"></nav><span class="reading-note">Guia local, no seu ritmo.</span></aside>
   </div>

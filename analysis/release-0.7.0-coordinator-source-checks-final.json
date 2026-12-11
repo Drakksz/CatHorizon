@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-11T22:07:50.687170+00:00",
+  "status": "completed_scoped_source_and_owned_fixture_checks",
+  "success": true,
+  "previous_report": "analysis/release-0.7.0-coordinator-source-checks.json",
+  "review_fixes": [
+    "UIA reports truncation from depth, sibling and queue limits.",
+    "Canvas zero area stops animation even when intersection remains true.",
+    "Reduced-motion canvas updates its exact ratio through a render effect without an animation loop."
+  ],
+  "motion": {
+    "command": "node tools/test_070_composer_motion.cjs",
+    "passed": 16,
+    "kind": "Actual embedded component under deterministic browser facades; result recorded from this session's completed command.",
+    "syntax_command": "node --check source/packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+    "syntax_exit_code": 0,
+    "files": [
+      {
+        "path": "source/packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+        "bytes": 422541,
+        "sha256": "7b9ddfbe9d823beeb7b4d00fc7e5e64f72b78b1ada4e037d5a82b14a7d728941"
+      },
+      {
+        "path": "tools/test_070_composer_motion.cjs",
+        "bytes": 6119,
+        "sha256": "72c48016c2e80e3c3a735534fcdf7c6f5142786b4ea431e98c103162b51d5015"
+      }
+    ]
+  },
+  "pc": {
+    "unit_tests": {
+      "passed": 8,
+      "failed": 0,
+      "expect_calls": 86,
+      "log_sha256": "d0f774798e52433fc277de8512dab1b7d1e53b08970beb154ad78cf34ea5956f"
+    },
+    "runtime": {
+      "version": "0.7.0",
+      "success": true,
+      "checks": [
+        {
+          "name": "fixture_pid_is_direct_child",
+          "passed": true
+        },
+        {
+          "name": "uia_metadata_excludes_password_values",
+          "passed": true
+        },
+        {
+          "name": "uia_depth_limit_reports_truncation",
+          "passed": true
+        },
+        {
+          "name": "uia_finds_owned_invoke_and_value_controls",
+          "passed": true
+        },
+        {
+          "name": "uia_value_changes_owned_control",
+          "passed": true
+        },
+        {
+          "name": "uia_invoke_reaches_owned_button",
+          "passed": true
+        },
+        {
+          "name": "scroll_messages_bound_to_owned_control",
+          "passed": true
+        },
+        {
+          "name": "window_minimize_observed",
+          "passed": true
+        },
+        {
+          "name": "minimized_target_can_be_restored",
+          "passed": true
+        },
+        {
+          "name": "stale_uia_path_refused",
+          "passed": true
+        }
+      ],
+      "user_apps_targeted": false,
+      "clipboard_accessed": false,
+      "global_input_used": false,
+      "external_network": false,
+      "fixture_stopped": true
+    },
+    "cleanup": {
+      "exited": true,
+      "tree_termination_confirmed": true,
+      "scope": "private Job assigned before engine creation",
+      "forced_owned_job": true
+    },
+    "typecheck": {
+      "command": "node <TEMP>/check_cathorizon_060_types.cjs core src/pc/windows.ts src/tool/plugin/pc.ts",
+      "target_files": 2,
+      "reached_files": 1094,
+      "diagnostics": [],
+      "success": true,
+      "scope": "Targeted TypeScript graph; the subsequent PowerShell-only password check does not alter TypeScript imports."
+    },
+    "files": [
+      {
+        "path": "source/packages/core/src/pc/windows.ts",
+        "bytes": 4503,
+        "sha256": "ef455832f2200c4bb2ea1118a5a8f6072056503ba214e09c6f2197ce0b8cc789"
+      },
+      {
+        "path": "source/packages/core/src/pc/windows-script.ts",
+        "bytes": 17840,
+        "sha256": "a560cde8b8c6af1e5d27b0708016b3fb37b9ba227ffb98011a32376c7bd34ebe"
+      },
+      {
+        "path": "source/packages/core/src/tool/plugin/pc.ts",
+        "bytes": 3531,
+        "sha256": "9b5a268aa1df434abe181e128d10a57c98d6bcd9a365faeb47926da47bdc0f80"
+      },
+      {
+        "path": "source/packages/core/test/pc-update.test.ts",
+        "bytes": 3520,
+        "sha256": "50db0fb2f39b1588e48e4d9b786b0b0853f3c4150b0c62aba772f99226e17387"
+      },
+      {
+        "path": "tools/check_070_pc.ts",
+        "bytes": 8400,
+        "sha256": "64c46c0d92f566dce221a7bf9aca4f49166fc7c936f8cbc7f8bd3e9f9346d1ef"
+      },
+      {
+        "path": "tools/check_070_pc.py",
+        "bytes": 4576,
+        "sha256": "7f0c838a8d472c91d0ec3f951a1f8dfb77ca98d707c639a182c2e95af83ef36e"
+      }
+    ],
+    "earlier_attempts": [
+      {
+        "result": "cathorizon-070-pc-w89gjufd/result.json",
+        "success": false,
+        "reason": "Wrong test harness Effect import; units passed, runtime did not start."
+      },
+      {
+        "result": "cathorizon-070-pc-rpqwff_s/result.json",
+        "success": false,
+        "reason": "WinForms fixture did not expose required UIA patterns."
+      },
+      {
+        "result": "cathorizon-070-pc-3_g38lmt/result.json",
+        "success": false,
+        "reason": "Same WinForms fixture diagnostic; replaced with real WPF controls."
+      }
+    ]
+  },
+  "docs": {
+    "file": {
+      "path": "source/packages/v5-web/assets/docs/index.html",
+      "bytes": 45309,
+      "sha256": "d75bc4dccaadb2537c6506cbe50131537418cbd0fe40d22ac3315944a5f0fc15"
+    },
+    "local_targets_checked": 32,
+    "duplicate_ids": [],
+    "invalid_targets": [],
+    "official_cat_icons_byte_identical": true,
+    "version_badge": "0.7.0",
+    "new_guides": [
+      "Web Models accounts/browser/quota",
+      "Explicit client plans/configuration/restore/export",
+      "Window and accessible-control actions"
+    ]
+  },
+  "limits": [
+    "Checks are scoped source, facade and WPF fixture evidence, not acceptance of the 0.7.0 compiled engine.",
+    "No remote model, personal account, clipboard, desktop-wide input or external application was exercised.",
+    "Explicit foreground focus and maximize were not executed by the WPF fixture; Windows may refuse focus.",
+    "A dispatched scroll proves message delivery only; actual handling depends on the control.",
+    "Previous failing runtime attempts remain failures; repeated unit runs are not summed."
+  ]
+}

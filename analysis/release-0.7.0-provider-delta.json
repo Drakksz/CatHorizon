@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "auxiliar 1 dos mesmos cinco; sem subdelegação",
+  "review_date_utc": "2026-12-11",
+  "status": "static_delta_complete_implementation_authorized_for_web_models",
+  "scope": "Comparação estática dirigida de provedores, IA, Web Models, contas, quotas e transporte entre os JS distribuídos 5.0.1/5.6.0 e o CatHorizon. Este relatório precede as edições autorizadas de Web Models; não declara paridade global ou runtime.",
+  "changed_files_in_this_phase": ["analysis/release-0.7.0-provider-delta.json"],
+  "reference": {
+    "root": "../gambiarra source/updates/20261211-reference",
+    "read_only": true,
+    "version": "5.6.0",
+    "engine_sha256": "4148af9e929976586c9cb7fc6ec8d3261d1dc5ea21f479dd99693cb1129bc28c",
+    "source_maps_original": 0,
+    "evidence_kind": "JS gerado original, relatórios AST existentes e módulos/mapas estruturais derivados; nenhum TS/TSX autoral novo recuperado.",
+    "old_engine_sha256_in_feature_evidence": "769867c4d69ac644710922c4905adfae3286a27b3e615cc6aed64056930c0820"
+  },
+  "evidence_sha256": {
+    "analysis/features/features-5.6.0-completed.json": "f9415308b5e52e1e891cfd488361b2b1ef49904d6545c97d149ea6f29e224307",
+    "analysis/features/provider-factory-bindings.json": "ab380dcf8e31e2197dc3dcbb0d5e035e6a015ffb38c32fb0231036af568102e1",
+    "analysis/features/final-feature-points.json": "07bafcef8edff7133904416cda2f2839802d59bd429d8d697843ccf831423f91",
+    "analysis/rea/vfs-export.json": "d33da69d34efe61c548fef2aa8f457a8ea95d7c352dfc768f7cd395d1bb8db65",
+    "raw/generated-js/chunk-krekx8nt.js": "bef6794a1a1edf5bfc3363942c1b64d1452aa4441d3f883d38630bc6553b0189",
+    "raw/generated-js/chunk-4ax5k2pc.js": "d6b55b2de74e8b3f69a65375a3c244a7dbabea5eeb2341fc5ecf567e9e2d695e",
+    "raw/generated-js/chunk-t8sj69tp.js": "5ee1241880f0ca2c6cb8e839313e57a95e5dc37b5c631edeccfb33d92543721e"
+  },
+  "cathorizon_before_implementation_sha256": {
+    "source/packages/core/src/web-models/manager.ts": "419dde9098bc90b2b7165f9244300bc1baa5fd1414f1055d58ec1784bc932868",
+    "source/packages/core/src/web-models/adapters.ts": "5ea014ff4733df50baf34ee5aacddde06fdd39ae30217a09e8beeab90aead324",
+    "source/packages/core/src/web-models/types.ts": "73abef41fddfc6579ac515a4f116f2b1b36c7c85fee4a733cfc91b2739d507e1",
+    "source/packages/server/src/handlers/gambiarra-web-models.ts": "4a5a582a5b5bf6282e7b913bfb74f0a54ccfa8bee2a61243beb5ed5185c5ea14"
+  },
+  "anchor_convention": "Offsets em caracteres no JS original, não endereços nativos. Linhas de módulos estruturais são derivadas e usam raw/structural-js/linuxfs-batch-023/modules/chunk-4ax5k2pc.js, batch-024/modules/chunk-t8sj69tp.js e batch-002/modules/chunk-krekx8nt.js; os respectivos .js.map apontam para ../inputs/*.js, sem sourcesContent.",
+  "features": [
+    {
+      "id": "WEB070-01",
+      "classification": "real_delta_absent_in_cathorizon",
+      "feature": "Múltiplas contas por provedor, migração e diretórios separados",
+      "reference": {"js": "chunk-4ax5k2pc.js", "anchors": [{"symbol": "rs", "offset": 172480}, {"symbol": "Qt", "offset": 176252}], "derived_lines": [5804, 5975]},
+      "observed": "activeAccountId/slots para chatgpt/claude/gemini/grok; reader migra registro único para slot padrão, preservando o diretório legado; demais contas usam <provider>-slots/<accountId>. Backups e browsers passam a identificar o slot.",
+      "cathorizon": "manager.ts:47 usa um registro por provedor; getProviderProfileDir:85 e os mapas de browsers identificam somente o provedor.",
+      "proposed_paths": ["source/packages/core/src/web-models/types.ts", "source/packages/core/src/web-models/manager.ts", "source/packages/core/src/web-models/accounts.ts"],
+      "tests_needed": ["Migrar registro legado sem mover/perder perfil, cookies ou status", "Reabrir e selecionar contas diferentes sem cruzar backups/CDP", "Recusar IDs/caminhos inválidos sem tocar o perfil original"]
+    },
+    {
+      "id": "WEB070-02",
+      "classification": "real_delta_absent_in_cathorizon",
+      "feature": "Ações HTTP por conta e status do pool",
+      "reference": {"js": "chunk-t8sj69tp.js", "derived_lines": [74332, 74351, 74381, 74410], "new_routes": ["POST /_larpcode/web-models/select-account"]},
+      "observed": "login aceita accountId/addNew; verify/close-browser/disconnect/test aceitam accountId. Status fornece contas, ativa, readyAccountsCount, totalAccountsCount, poolExhausted e nextResetAt.",
+      "cathorizon": "handlers/gambiarra-web-models.ts:32 expõe seis rotas antigas; o parser:18 aceita somente provider.",
+      "proposed_paths": ["source/packages/server/src/handlers/gambiarra-web-models.ts", "source/packages/core/src/web-models/types.ts", "source/packages/core/src/web-models/manager.ts"],
+      "tests_needed": ["Payloads inválidos retornam 400 antes de browser/dispatch", "Seleção desconhecida não cria nem ativa conta", "Disconnect/remove atua somente no slot solicitado"]
+    },
+    {
+      "id": "WEB070-03",
+      "classification": "real_delta_absent_in_cathorizon",
+      "feature": "Lista de navegadores e seleção persistida",
+      "reference": {"js": "chunk-4ax5k2pc.js", "anchors": [{"symbol": "Wf", "offset": 179526}, {"symbol": "Q$e", "offset": 183512}, {"symbol": "ln", "offset": 185941}], "derived_lines": [6171, 6219, 6444], "route": "POST /_larpcode/web-models/browser"},
+      "observed": "availableBrowsers, selectedBrowserPath, candidatos Chromium adicionais e App Paths do Windows; path vazio/auto restaura automático; seleção encerra somente browsers do gerenciador.",
+      "cathorizon": "manager.ts:242 escolhe o primeiro Chrome/Edge/Brave existente; não há preferência nem rota browser.",
+      "proposed_paths": ["source/packages/core/src/web-models/browser.ts", "source/packages/core/src/web-models/manager.ts", "source/packages/server/src/handlers/gambiarra-web-models.ts"],
+      "tests_needed": ["Seleção/auto/caminho ausente e lista sem duplicatas", "Troca preserva perfis e fecha somente CDP/processos próprios"],
+      "evidence_limit": "Os anchors examinados mostram seleção de executável existente. Busca dirigida nos dois JS por installChromium/selectBrowser/downloadChromium não encontrou essas flags; instalação de Chromium exige contrato separado, não é novidade comprovada por esses anchors."
+    },
+    {
+      "id": "WEB070-04",
+      "classification": "real_delta_absent_in_cathorizon",
+      "feature": "Quota e plano por conta com origem da evidência",
+      "reference": {"js": "chunk-4ax5k2pc.js", "anchors": [{"symbol": "Go", "offset": 37547}, {"symbol": "abe", "offset": 194838}], "derived_lines": [1523, 5876, 7126], "route": "POST /_larpcode/web-models/refresh-quota"},
+      "observed": "Grok consulta /rest/rate-limits; Claude consulta organização/usage (5h/7d). ChatGPT usa aviso de página e estimativa; Gemini retorna estimativa. Persistem status, remaining/total, utilizationPct, resetAt, checkedAt, source e note.",
+      "cathorizon": "adapters.ts já verifica plano/autenticação, mas WebModelAccountRecord não persiste plano/quota e não há refresh de quota.",
+      "proposed_paths": ["source/packages/core/src/web-models/types.ts", "source/packages/core/src/web-models/adapters.ts", "source/packages/core/src/web-models/manager.ts"],
+      "tests_needed": ["Fixture de quota real/indisponível/desconhecida; nunca converter erro em saldo disponível", "Normalizar resetAt/Retry-After e utilização", "Mocks de CDP sem abrir browser/conta remota"]
+    },
+    {
+      "id": "WEB070-05",
+      "classification": "real_delta_absent_in_cathorizon",
+      "feature": "Distinguir limite de conversa de quota da conta e reter reset remoto",
+      "reference": {"js": "chunk-4ax5k2pc.js", "derived_lines": [998, 1149, 1808, 2525, 2914, 7566]},
+      "observed": "WebLimitError acrescenta resetAt/isAccountQuotaLimit; callbacks dos adapters carregam accountLimit e reset remoto. Limite de conversa pode abrir chat novo; quota da conta marca cooldown.",
+      "cathorizon": "adapters.ts:18 tem erro somente textual; manager.ts:900 abre novo chat para todo WebLimitError, inclusive HTTP 429.",
+      "proposed_paths": ["source/packages/core/src/web-models/adapters.ts", "source/packages/core/src/web-models/manager.ts"],
+      "tests_needed": ["429 não reenvia ao mesmo slot antes do reset", "Limite de contexto mantém rollover sem alterar effort", "Callback parcial não repete texto ou chamada em outra conta"]
+    },
+    {
+      "id": "WEB070-06",
+      "classification": "real_delta_requires_guarded_adaptation",
+      "feature": "Escalonamento do pool, cooldown local e continuidade",
+      "reference": {"js": "chunk-4ax5k2pc.js", "anchors": [{"symbol": "Gi", "offset": 177373}, {"symbol": "Ec", "offset": 198969}, {"symbol": "rbe", "offset": 194490}], "derived_lines": [6056, 7102, 7339, 7621], "route": "POST /_larpcode/web-models/reset-cooldown"},
+      "observed": "Ordem começa na conta ativa; ignora slots esgotados; troca usa rolloverPrompt e não reutiliza o contexto do browser anterior; todos esgotados retornam 429. O original limpa status para ready manualmente.",
+      "adaptation": "Reset deve limpar apenas a espera local, preservando quota observada como esgotada/desconhecida até revalidação; não alegar reset upstream. Seleção de outra conta deve manter credenciais legítimas, plano permitido e ausência de replay após qualquer delta enviado.",
+      "proposed_paths": ["source/packages/core/src/web-models/accounts.ts", "source/packages/core/src/web-models/manager.ts"],
+      "tests_needed": ["Relógio em memória, todos esgotados e próxima liberação", "Sem troca após texto ou reasoning parcial", "Erro auth/challenge nunca anuncia conta autorizada", "Reset local não altera quota remota"]
+    },
+    {
+      "id": "TRANSPORT070-01",
+      "classification": "real_delta_main_decision_outside_web_models_ownership",
+      "feature": "Múltiplos mirrors do mesmo modelo e corrida de respostas",
+      "reference": {"js": "chunk-krekx8nt.js", "anchors": [{"symbol": "Vs", "offset": 56088}, {"symbol": "Js", "offset": 60075}], "derived_lines": [3324, 3583, 3803]},
+      "observed": "DeepSeek free passa de um mirror OVH para array BeaverAI/OVH; Promise.any cancela candidatos restantes e identifica backend. Lista genérica muda ordem para Kilo/Jarvis/OVH, sem Vireonix nesse array. Novo fluxo insiste no mesmo modelo em determinados caminhos.",
+      "cathorizon": "util/src/larpcode-impersonate-fetch.ts:2502 usa mirror único e:2677 tentativa inicial serial; a corrida de fallbacks genéricos já existe em:2746.",
+      "proposed_paths": ["source/packages/util/src/larpcode-impersonate-fetch.ts", "source/packages/util/test/larpcode-impersonate-fetch.test.ts"],
+      "tests_needed": ["Fallback opt-in e somente nove provedores elegíveis", "Cancelar perdedores, fechar SSE e não ocultar recusas", "Credenciais privadas, rota e effort preservados"],
+      "excluded_behavior": "O original alterna direct/WARP/Tor e força renovação após recusas: não transportar essa sequência como meio de contornar quota ou como regressão dos guards 0.6.0. Exige decisão e propriedade do main."
+    },
+    {
+      "id": "TRANSPORT070-02",
+      "classification": "real_delta_partial_incompatible_behavior",
+      "feature": "Payload de rescue e catálogo de ferramentas",
+      "reference": {"js": "chunk-krekx8nt.js", "anchor": {"symbol": "_t", "offset": 54266}, "derived_lines": [3477, 3555, 3573]},
+      "observed": "Rescue novo prioriza ferramentas principais e limita catálogo a 16, em vez de somente filtrar ferramentas core. Acrescenta extraBody e adapta reasoning de Kilo.",
+      "cathorizon": "util/src/larpcode-impersonate-fetch.ts:2625 filtra BEAVER_CORE_TOOLS; não tem o novo extraBody.",
+      "proposed_paths": ["source/packages/util/src/larpcode-impersonate-fetch.ts"],
+      "tests_needed": ["Ordem/limites das ferramentas sem perder resultados", "Persona/diretiva exatas e reasoning escolhido preservado"],
+      "excluded_behavior": "O original reduz high/xhigh/max de certos modelos Kilo a low/max_tokens=1200. Essa redução contraria o contrato CatHorizon e não deve ser copiada."
+    },
+    {
+      "id": "CLIENT070-01",
+      "classification": "real_delta_auxiliar_3_integration_scope",
+      "feature": "Clientes externos Claude Code, Codex, Cursor e Antigravity",
+      "reference": {"js": "chunk-t8sj69tp.js", "anchors": [1092301, 1093601, 1110565], "derived_lines": [60023, 60112, 61637, 74115], "routes": ["GET /_larpcode/unlimited", "POST /_larpcode/unlimited/toggle", "POST /_larpcode/unlimited/model", "POST /_larpcode/unlimited/sync"]},
+      "observed": "Descoberta de clientes, seleção de modelos, escrita de configuração com backups e launch; gateway já oferece Messages/Responses/Chat. O GET original também sincroniza arquivos, portanto não é somente leitura.",
+      "cathorizon": "Servidor multiprotocolo já existe; cathorizon-claude-status.ts tem detecção/status e uso local, não integração de quatro clientes.",
+      "proposed_paths": ["source/packages/server/src/cathorizon-agent-clients.ts", "source/packages/server/src/handlers/cathorizon-agent-clients.ts"],
+      "tests_needed": ["Modelos do catálogo autorizado e chave própria do gateway", "Backups/restauração preservam config alheia", "Somente processos próprios; GET não muda arquivos"],
+      "coordination": "Cliente/host/proxy pertencem ao auxiliar 3; UI ao auxiliar 2; main mantém routes/layer wiring."
+    },
+    {
+      "id": "CLIENT070-02",
+      "classification": "real_delta_observed_not_authorization_to_copy",
+      "feature": "Proxy de compatibilidade e respostas locais de plano/quota",
+      "reference": {"js": "chunk-t8sj69tp.js", "derived_lines": [63882, 64270, 66507, 67010, 67038]},
+      "observed": "CA/proxy e ponte Cursor protobuf/SSE; respostas locais membershipType=pro/subscriptionStatus=active, utilization=0 e plan_type=Gambiarra Member.",
+      "adaptation": "Qualquer integração deve usar endpoint local explícito e conta/chave legítima. Não inventar assinatura, autorização, quota remota ou identidade de serviço; não importar alterações globais de CA, proxy, registro ou auth por padrão.",
+      "proposed_paths": [],
+      "tests_needed": ["Serviço indisponível ou 401/403/429 permanece falha", "Quota local/estimada identificada, sem resposta remota fabricada"]
+    }
+  ],
+  "already_present_or_no_new_feature_proven": [
+    {"area": "Registro de provedores", "result": "37 IDs nas mesmas posições, confirmado pelo relatório AST; CatHorizon ProviderPlugins tem 37 entradas. Identidade do registro não prova igualdade dos adapters."},
+    {"area": "Catálogo keyless", "result": "Leitura AST independente dos arrays bk/D1: mesmos sete provedores e 43 registros de modelos; projeção de propriedades/literais sem diferenças. Não ampliar badge Infinite nem copiar remoção histórica de miklium."},
+    {"area": "Catálogo Web Models", "result": "Leitura AST independente de ms/Jo: mesmos quatro provedores e 22 modelos com mesma projeção de dados. A novidade é gestão de contas, não 22 modelos novos."},
+    {"area": "Modelos via navegador", "result": "CatHorizon já possui ChatGPT/Claude/Gemini/Grok, plano pago, imagens, effort nativo, warm CDP, parser de ferramentas e continuidade. Manter esses recursos ao integrar slots."},
+    {"area": "Custom providers", "result": "Pool/rotação de chaves e hooks http.request/http.response constam das duas referências e do CatHorizon. Não é feature nova comprovada; preservar fixes de JSONC, credenciais, relay e shutdown 0.6.0."},
+    {"area": "Gateway", "result": "Chat/Messages/Responses já presentes. Preservar autenticação própria, privados e aliases 8787 fora de 4199 e 404 antes de SSE."},
+    {"area": "Core/IA", "result": "Herança explícito/agente/pai, background, compactação, permissões e hooks já constam das duas referências. Não substituir core TS por JS minificado nem declarar equivalência de todos os corpos."},
+    {"area": "Login/licença/Shield", "result": "OAuth/lease/Ed25519/Shield continuam na referência; não foram autenticados ou executados. Gate Discord não deve retornar ao produto CatHorizon."},
+    {"area": "Imagem/voz", "result": "Relatório selado mantém 12 adapters de imagem, voz remota e Whisper. UI/imagem/STT pertencem aos demais escopos; nenhuma novidade de provedor inferida apenas por hashes diferentes."}
+  ],
+  "authorized_next_implementation": {
+    "only_paths": ["source/packages/core/src/web-models/**", "source/packages/core/src/plugin/provider/larpcode-web-models.ts", "source/packages/server/src/handlers/gambiarra-web-models.ts", "novos testes focados de contas Web Models"],
+    "tests": "Fixtures em memória e mocks CDP/adapters; XDG/HOME/DB/temporários isolados. Nenhum browser/modelo/perfil pessoal real.",
+    "other_files_require_main_ownership": true
+  },
+  "verification": {
+    "executed": ["Buscas e leituras dirigidas dos relatórios/JS/TS", "SHA-256 dos documentos e arquivos selecionados", "Node/acorn por stdin para projetar literais dos arrays keyless/Web Models; sem eval/import de código do produto"],
+    "tests_executed": 0,
+    "product_or_model_executed": false,
+    "reference_written": false,
+    "external_network_used": false,
+    "build_cargo_or_publication_executed": false,
+    "historical_tests_recounted": false
+  },
+  "team_context": {"auxiliar_1": "Este delta e implementação Web Models agora autorizada.", "auxiliar_2": "UI coordenada pelo main; não revisada integralmente aqui.", "auxiliar_3": "Clientes externos/host coordenados pelo main; sem implementação por este auxiliar.", "auxiliar_4": "QA/revisão sob coordenação do main; nenhuma aprovação atribuída aqui.", "auxiliar_5": "Documentos/procedência sob coordenação do main; nenhuma aprovação atribuída aqui."},
+  "limits": ["Cobertura dirigida por famílias e anchors; não é diff semântico integral dos 664 JS ou prova de disponibilidade remota.", "Mapas estruturais são derivados; offsets/linhas não são fontes TS originais.", "0.6.0 publicada e suas evidências permanecem históricas e não aprovam automaticamente 0.7.0.", "Implementação, testes e freeze 0.7.0 terão relatório novo com resultados efetivos."],
+  "publication": {"performed": false, "state": "0.7.0 em desenvolvimento sob coordenação do main; 0.6.0 stable/latest preservada."}
+}

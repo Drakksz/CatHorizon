@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-11T22:42:48.244764+00:00",
+  "runs": [
+    {
+      "name": "sessions",
+      "tool": "tools/check_070_session_runtime.py",
+      "exit_code": 0,
+      "report": "analysis/release-0.7.0-compiled-sessions.json",
+      "report_sha256": "f9c5727c05d053835a6880f7eebadbd038f5ee223bde8b6960995c026dfae100",
+      "status": "passed_local_session_runtime",
+      "success": null,
+      "checks": 15,
+      "error": null
+    },
+    {
+      "name": "gateway",
+      "tool": "tools/check_070_gateway_protocols.py",
+      "exit_code": 0,
+      "report": "analysis/release-0.7.0-compiled-gateway.json",
+      "report_sha256": "0523f27c5b540ad2c769011faa522ef62ded0ff546cc5ea4c2518aca05fac28e",
+      "status": null,
+      "success": true,
+      "checks": 56,
+      "error": null
+    }
+  ],
+  "engine_sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+  "compiled_inputs_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+  "personal_profile_used": false,
+  "remote_model_called": false,
+  "finished_at_utc": "2026-12-11T22:43:15.581411+00:00",
+  "limits": [
+    "Exact 0.7.0 engine with disposable profiles and local HTTP/SSE fixtures; no real model or personal account.",
+    "Individual reports retain failed attempts and process cleanup results. Source tests are recorded separately."
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "auxiliar 1 dos mesmos cinco; sem subdelegação",
+  "review_date_utc": "2026-12-11",
+  "status": "frozen_offline_tests_and_focused_typecheck_passed",
+  "freeze": true,
+  "revision": 2,
+  "revision_reason": "Limite de corpo 8192 bytes também em transferência chunked, solicitado pelo main após o freeze inicial.",
+  "prior_freeze": {"report_sha256": "d7975804a99e4a165e8183bfedf554620df551207fdbb1d405ea6af87719b870", "tests": 25, "assertions": 131, "superseded_by_this_revision": true, "counts_not_added": true},
+  "scope": "Contas, migração, navegador selecionável, quota/cooldown e ciclo de vida dos Web Models. Referência 5.6.0 examinada somente como dados; integração em TypeScript no CatHorizon com contratos próprios de autenticação e preservação.",
+  "delta_report": "analysis/release-0.7.0-provider-delta.json",
+  "delta_report_sha256": "6e014ec7e6c5b55776d587b5001a724f4fa6707065273adffa2b5a4691b5d112",
+  "changed_files": [
+    "source/packages/core/src/web-models/accounts.ts",
+    "source/packages/core/src/web-models/browser.ts",
+    "source/packages/core/src/web-models/types.ts",
+    "source/packages/core/src/web-models/adapters.ts",
+    "source/packages/core/src/web-models/manager.ts",
+    "source/packages/core/src/plugin/provider/larpcode-web-models.ts",
+    "source/packages/server/src/handlers/gambiarra-web-models.ts",
+    "source/packages/core/test/cathorizon-webmodels-accounts.test.ts",
+    "analysis/release-0.7.0-provider-delta.json",
+    "analysis/release-0.7.0-webmodels-accounts.json"
+  ],
+  "implementation": [
+    "Leitura legada migra em memória um registro por provedor para o slot default; grava o formato de pool somente em operação explícita, mantendo metadados e o diretório legado.",
+    "Contas adicionais usam perfis e backups separados. Login, verificação, seleção e desconexão identificam o slot; o status não abre browser, lê cookies ou consulta serviços remotos.",
+    "Quota mantém origem live_api/passive_429/estimated e estado unknown. Reset limpa apenas cooldownUntil; não altera observação de quota, autenticação ou plano.",
+    "Pool considera ordem da conta ativa, cooldown e erros de autenticação. Seleção automática de outra conta conectada ocorre somente antes de qualquer delta, preserva effort e usa o handoff completo. accountId explícito impede fallback para outro slot.",
+    "Limite de conversa permite um rollover; HTTP 429 é quota da conta e não autoriza reenvio à mesma conta antes da janela. Retry-After acompanha o erro normalizado.",
+    "Callbacks de texto/reasoning interrompidos não repetem geração nem contabilizam sucesso. Falha de persistência após resultado também não reenvia a geração.",
+    "O plugin compartilha o bridge por scopes. A última liberação encerra o bridge e somente browsers criados pelo gerenciador; nova aquisição aguarda o cleanup anterior.",
+    "Mantidos export GambiarraWebModelsLayer, autenticação de senha/pairing, catálogo dos quatro serviços e 22 modelos. Main mantém registro do layer em routes.ts."
+  ],
+  "contract": {
+    "prefix": "/_larpcode/web-models",
+    "auth": {
+      "policy": "Cada GET/POST usa ServerAuth.Config e authorizedRequest: Basic com senha do servidor, token de sessão/pairing ou cookie válido conforme o contrato existente. OPTIONS conserva o preflight existente.",
+      "anonymous_when_password_required": {"status": 401, "body": {"ok": false, "error": {"code": "authentication_required", "message": "Autenticação CatHorizon necessária."}}},
+      "origin": "Origin informado deve ser o mesmo do servidor; sec-fetch-site=cross-site retorna 403 origin_refused. Ausência de Origin em cliente local autenticado é aceita.",
+      "cache_note": "Respostas contêm metadados locais de conta; não devem ser copiadas de perfil pessoal para relatórios públicos."
+    },
+    "provider_ids": ["chatgpt", "claude", "gemini", "grok"],
+    "account_id": {"pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$", "default": "default", "uniqueness": "Sem colisões entre letras maiúsculas/minúsculas no mesmo pool."},
+    "success_envelope": "HTTP 200 application/json, {ok:true, ...status}; status fica na raiz, sem wrapper data ou status.",
+    "status_fields": {
+      "required": ["browserFound:boolean", "availableBrowsers:Browser[]", "storageDir:string", "providers:ProviderStatus[]"],
+      "optional": ["browserName:string", "browserPath:string", "selectedBrowserPath:string"],
+      "Browser": {"id": "string", "name": "string", "path": "caminho absoluto do executável existente", "engine": "chromium"},
+      "ProviderStatus_required": ["id", "name", "siteName", "loginUrl", "repoSource", "description", "accent", "connected:boolean", "loginWindowOpen:boolean", "headlessWarm:boolean", "profileDir:string", "availableBrowsers:Browser[]", "activeAccountId:string", "accounts:AccountStatus[]", "slots:AccountStatus[]", "readyAccountsCount:number", "totalAccountsCount:number", "poolExhausted:boolean", "models:WebModelSpec[]"],
+      "ProviderStatus_optional": ["browser:Browser", "accountLabel:string", "connectedAt:string", "lastCheckedAt:string", "lastError:string", "nextResetAt:string"],
+      "accounts_and_slots": "São aliases com os mesmos elementos, incluindo slots desconectados existentes. Não existe GET /accounts separado; as contas são retornadas em GET /status.",
+      "AccountStatus_required": ["id:string", "index:number (base 1)", "connected:boolean", "isActive:boolean", "loginWindowOpen:boolean", "headlessWarm:boolean", "profileDir:string"],
+      "AccountStatus_optional": ["accountLabel:string", "connectedAt:string", "lastCheckedAt:string", "lastUsedAt:string", "lastError:string", "planTier:string", "cooldownUntil:string", "quota:Quota"],
+      "private_fields_not_returned": ["cookies", "localStorage", "userAgent", "cookiesCount", "metadados opacos preservados na migração"],
+      "counts": "totalAccountsCount conta slots connected=true; readyAccountsCount considera cooldown/quota/auth/challenge locais. connected é conexão previamente salva, não atestado de autenticação remota atual.",
+      "optional_serialization": "Campos opcionais undefined são omitidos no JSON; browser pode estar ausente por provedor e accounts/slots podem ser arrays vazios."
+    },
+    "endpoints": [
+      {
+        "method": "GET", "path": "/status", "payload": null,
+        "success": "{ok:true, ...status}",
+        "effects": "Somente leitura de accounts.json, browser-settings.json e presença de executáveis em caminhos conhecidos. Não cria perfis, não lança browser/processo, não lê Cookies/backups, não usa CDP ou rede.",
+        "error": {"status": 500, "code": "status_failed"}
+      },
+      {
+        "method": "POST", "path": "/select-account", "payload": {"provider": "chatgpt", "accountId": "qa-second"},
+        "success": "{ok:true, ...status}; activeAccountId é atualizado. Quota esgotada não impede seleção manual, mas continua impedindo geração.",
+        "effects": "Exige slot existente connected=true. Encerra somente browser headless próprio de outro slot do mesmo provedor; não lança browser ou geração.",
+        "errors": [{"status": 400, "code": "invalid_account", "when": "accountId ausente ou inválido"}, {"status": 400, "code": "web_model_action_failed", "when": "Slot ausente ou desconectado"}]
+      },
+      {
+        "method": "POST", "path": "/reset-cooldown", "payload": {"provider": "chatgpt", "accountId": "qa-second"},
+        "accountId_optional": true,
+        "success": "{ok:true, ...status, localOnly:true}",
+        "effects": "Remove somente cooldownUntil do slot informado; sem accountId, de todos os slots desse provedor. Quota e erros observados permanecem. Não lança browser, CDP, rede ou modelo.",
+        "error": {"status": 400, "code": "web_model_action_failed", "when": "accountId informado não existe"}
+      },
+      {
+        "method": "POST", "path": "/refresh-quota", "payload": {"provider": "claude", "accountId": "default"},
+        "accountId_optional": true,
+        "success": "{ok:true, ...status} somente quando todos os slots consultados obtiveram observação utilizável.",
+        "effects": "Somente por escolha explícita: verifica conta e consulta quota em CDP próprio; pode abrir browser headless. Sem accountId, consulta os slots connected=true desse provedor. Não gera texto de modelo.",
+        "disconnected_case": {"status": 400, "code": "web_model_action_failed", "effects": "Nenhum slot connected=true correspondente: retorna antes de CDP, browser ou rede."},
+        "unavailable_or_unknown": "HTTP 400 web_model_action_failed; observação anterior de quota preservada. Consulte GET /status para metadados atuais; erro não inclui estado nem corpo upstream.",
+        "partial_failure": "Slots consultados com sucesso podem atualizar metadados; uma falha faz ok=false no resultado global. Não declarar sucesso completo nessa condição."
+      },
+      {
+        "method": "POST", "path": "/browser", "payload": {"path": "auto", "installChromium": false},
+        "other_payload": {"path": "C:/QA/chromium/chrome.exe"},
+        "success": "{ok:true, ...status}; path vazio ou auto remove preferência; caminho absoluto .exe existente persiste selectedBrowserPath.",
+        "effects": "Fecha somente browsers pertencentes ao gerenciador, mantém contas e diretórios. Não inicia o executável selecionado.",
+        "installChromium_true": {"status": 400, "code": "browser_unavailable", "effects": "Instalação automática indisponível, sem download/instalação/mudança de preferência."},
+        "errors": [{"status": 400, "code": "invalid_path", "when": "path ausente sem installChromium=true ou tipo inválido"}, {"status": 500, "code": "browser_select_failed", "when": "Exceção ao validar caminho, ler/gravar preferência ou encerrar browser próprio"}],
+        "missing_selected_executable": "Status conserva selectedBrowserPath e browserFound=false; não troca silenciosamente a escolha salva por outro navegador."
+      },
+      {
+        "method": "POST", "path": "/login", "payload": {"provider": "chatgpt", "addNew": true},
+        "alternative": {"provider": "chatgpt", "accountId": "default"},
+        "success": "{ok:true, ...status, accountId:string}",
+        "effects": "Abre somente browser próprio para autenticação explícita. addNew e accountId são mutuamente exclusivos. Primeira conta usa default; demais usam acc_<UUID>. Esta ação não integra o QA sem browser real."
+      },
+      {
+        "method": "POST", "paths": ["/verify", "/close-browser", "/disconnect", "/test"],
+        "payload": {"provider": "chatgpt", "accountId": "default"},
+        "accountId_optional": "Sem accountId usa a conta ativa.",
+        "success": "{ok:true, ...status}; verify acrescenta connected; test acrescenta reply limitado a 180 caracteres.",
+        "effects": "verify pode abrir CDP headless; close-browser fecha login próprio e pode verificar sessão já aberta; disconnect remove somente diretório e slot selecionados; test chama um modelo real quando configurado e explicitamente solicitado. Não usar essas ações em contas pessoais para QA."
+      }
+    ],
+    "common_errors": {
+      "request_body_limit": "8192 bytes, incluindo transferência chunked sem Content-Length; stream interrompido ao exceder, antes de JSON.parse/dispatch.",
+      "oversized_body": {"status": 413, "code": "body_too_large"},
+      "envelope": {"ok": false, "error": {"code": "string", "message": "mensagem fixa sanitizada"}},
+      "malformed_object": {"status": 400, "code": "invalid_body"},
+      "provider_missing_or_invalid": {"status": 400, "code": "invalid_provider"},
+      "account_or_addNew_invalid": {"status": 400, "code": "invalid_account"},
+      "action_returned_ok_false": {"status": 400, "code": "web_model_action_failed"},
+      "unexpected_action_exception": {"status": 500, "code": "web_model_operation_failed"},
+      "sensitive_exception_details": "Nunca serializa a exceção de adapter, cookie, corpo de credencial ou resposta upstream no envelope HTTP de falha."
+    }
+  },
+  "storage": {
+    "root": "<XDG_DATA_HOME>/opencode/web-models, calculado por Global.Path.data; nos testes, sempre sob o diretório descartável.",
+    "accounts_file": "accounts.json",
+    "accounts_format": {
+      "chatgpt": {"activeAccountId": "default", "slots": [{"id": "default", "connected": false}]},
+      "claude": {"activeAccountId": "default", "slots": []},
+      "gemini": {"activeAccountId": "default", "slots": []},
+      "grok": {"activeAccountId": "default", "slots": []}
+    },
+    "empty_state": "Arquivo ausente significa quatro pools vazios; ler status não cria accounts.json. Formato inválido ou erro de leitura não é substituído por arquivo vazio.",
+    "legacy_format": {"chatgpt": {"connected": true, "accountLabel": "exemplo sintético", "userAgent": "preservado no disco"}},
+    "legacy_migration": "Registro único vira slots[0] com id=default. Mantém campos anteriores, inclusive metadados opacos no disco. O primeiro write explícito grava activeAccountId/slots; cookies e perfis não são movidos nem copiados.",
+    "default_profile": "profiles/<provider>/",
+    "additional_profile": "profiles/<provider>-slots/<accountId>/",
+    "session_backup": "gb-session-backup.json dentro do perfil do slot: cookies/localStorage/userAgent privados, jamais incluídos nos relatórios.",
+    "browser_preference": {"file": "browser-settings.json", "format": {"selectedBrowserPath": "caminho absoluto opcional"}, "auto_format": {}},
+    "atomic_metadata_writes": "Arquivo temporário com UUID e criação exclusiva, seguido de rename. accounts.json inválido bloqueia update; IDs de slot não permitem separadores/caminhos relativos e colisões de caixa.",
+    "profile_guard": "Recusa links/junctions detectados nos pais internos do perfil. Somente disconnect explícito remove o perfil selecionado."
+  },
+  "quota_semantics": {
+    "shape": {"status": ["unknown", "ready", "low", "exhausted", "auth_error", "challenge"], "source": ["live_api", "passive_429", "estimated"], "optional": ["remaining:number", "total:number", "utilizationPct:number", "resetAt:ISO8601", "windowLabel:string", "checkedAt:ISO8601", "unit:requests|tokens|percent", "note:string"]},
+    "observed_live": "live_api registra metadados obtidos da conta autenticada: Claude organization usage 5h/7d e Grok rate-limits. Não é resposta de inferência nem assinatura universal de plano.",
+    "observed_refusal": "passive_429 representa recusa de quota recebida durante geração, com resetAt/Retry-After quando fornecido. Não fabricar saldo, reset ou rota alternativa.",
+    "estimated": "Após sucesso, decrementa somente contador finito cuja unit=requests e marca source=estimated; tokens e percentuais não são decrementados como pedidos. Aviso de limite na página ChatGPT é estimativa sem janela confirmada.",
+    "unknown": "Sem dado verificável, adapter devolve unknown/estimated ou undefined. Refresh não transforma ausência/falha em ready e preserva observação anterior. Quota ausente significa não consultada.",
+    "eligibility": "connected=true e sem cooldown futuro/auth_error/challenge; exhausted bloqueia até resetAt observado vencer. Janela vencida permite tentativa/revalidação, mas não reescreve quota para ready. exhausted sem resetAt continua bloqueado até refresh útil.",
+    "local_reset": "Remove cooldownUntil e mantém quota, resetAt e bloqueios auth/challenge. Não aumenta saldo nem declara reset upstream.",
+    "auth_revalidation": "Verificação/login explícitos bem-sucedidos podem retirar auth_error/challenge locais e marcar quota unknown/estimated, sem anunciar quota disponível no serviço.",
+    "pool_and_context": "Ordem inicia na conta ativa. Nenhuma conta nova/credencial é criada para recuperar quota; usa somente slots conectados pelo usuário. Não troca conta depois de texto ou reasoning parcial; mantém effort, modelo e handoff.",
+    "bridge_preflight": "Antes de SSE, sem conta conectada retorna HTTP 400; sem slot elegível retorna HTTP 429 JSON. x-gb-account-id opcional fixa o slot e impede troca para outro."
+  },
+  "compiled_qa_without_personal_accounts": {
+    "setup": "Antes de iniciar o motor próprio, fixe HOME/USERPROFILE/APPDATA/LOCALAPPDATA/XDG_CONFIG_HOME/XDG_DATA_HOME/XDG_CACHE_HOME/XDG_STATE_HOME/TEMP/OPENCODE_CONFIG_DIR/OPENCODE_DB em pasta descartável. Desative importação original, autostart WARP/proxy e fallback, conforme o harness do main.",
+    "synthetic_accounts_seed": {
+      "chatgpt": {
+        "activeAccountId": "default",
+        "slots": [
+          {"id": "default", "connected": true, "accountLabel": "QA sintética 1", "quota": {"status": "exhausted", "remaining": 0, "resetAt": "2030-01-01T00:00:00Z", "source": "live_api"}},
+          {"id": "qa-second", "connected": true, "accountLabel": "QA sintética 2", "cooldownUntil": "2030-01-01T00:00:00Z", "quota": {"status": "exhausted", "remaining": 0, "resetAt": "2030-01-01T00:00:00Z", "source": "live_api"}}
+        ]
+      },
+      "claude": {"activeAccountId": "default", "slots": []},
+      "gemini": {"activeAccountId": "default", "slots": []},
+      "grok": {"activeAccountId": "default", "slots": []}
+    },
+    "seed_warning": "Dados acima são fixture offline, não contas reais ou autorização de serviço. Não enviar prompts ou refresh-quota de chatgpt nesse seed sem mocks de CDP.",
+    "steps": [
+      "GET /status autenticado: HTTP 200; quatro provedores; accounts e slots iguais; nenhum login/headlessWarm; quota do seed permanece exhausted.",
+      "POST /select-account {provider:'chatgpt',accountId:'qa-second'}: HTTP 200 e activeAccountId=qa-second, sem browser.",
+      "POST /reset-cooldown {provider:'chatgpt',accountId:'qa-second'}: HTTP 200, localOnly=true, cooldownUntil omitido; quota/resetAt/source preservados.",
+      "POST /refresh-quota {provider:'claude'}: HTTP 400 web_model_action_failed porque pool está vazio; nenhum browser ou rede.",
+      "POST /browser {path:'auto'}: HTTP 200 e selectedBrowserPath omitido; não inicia browser. {installChromium:true} retorna HTTP 400 browser_unavailable, sem instalação.",
+      "Sem autorização, GET e todos os nove POST retornam 401 antes do dispatch. Conta inválida retorna 400; arquivo de contas inválido produz status_failed 500 sanitizado, preservando bytes."
+    ],
+    "test_boundary": "Main implementa e executa check_070_product.py no artefato exato. Esta entrega verifica fonte e fixtures; não declara o motor compilado aprovado."
+  },
+  "validation": {
+    "offline": {
+      "runtime": "Bun 1.4.4 (38afee6c8)",
+      "cwd": "source/packages/core",
+      "command": "bun test --preload <TEMP_FIXTURE>/offline.ts --timeout=15000 test/cathorizon-webmodels-accounts.test.ts",
+      "runner": "${TEMP_ROOT}/cathorizon070-webmodels-offline-run.py",
+      "runner_sha256": "99dc3e8894451bce3628dd1655104c7b2c27e152c6abdc99383c7d8f7764e475",
+      "passed": 26,
+      "failed": 0,
+      "assertions": 138,
+      "duration_ms_reported_by_bun": 1383,
+      "started_at_utc": "2026-12-11T21:57:44.878175+00:00",
+      "finished_at_utc": "2026-12-11T21:57:46.290265+00:00",
+      "exit_code": 0,
+      "evidence": "${TEMP_ROOT}/cathorizon070-webmodels-btniic48/execution.json",
+      "evidence_sha256": "375a8734fc54c6989bf5a04b2e7ddf2b4e4872f2e77e97f94bd79ed559a70eb5",
+      "log_sha256": "b506887b3e0679e81b96d847b9ff11bacb4b07c1ec9a5c4020f2863e3e4baee6",
+      "additional_regression": "Corpo chunked interrompido ao exceder 8192 bytes: 413, cancelamento do stream e nenhum dispatch/browser/modelo.",
+      "isolation": "HOME/XDG/APPDATA/LOCALAPPDATA/DB/temporários próprios; fetch externo e Bun.spawn/Bun.spawnSync recusados pelo preload. Testes substituem browser/CDP/geração por fixtures em memória e usam Request/Response reais no handler.",
+      "scope_tests": ["migração e bytes legados", "arquivo inválido preservado", "IDs/isolamento de slots", "relógio de quota", "reset exclusivamente local", "contador por unidade", "status sem I/O remoto", "login/select/disconnect com mocks", "seleção de browser e perfis", "pool com limite/effort/handoff", "reasoning parcial sem replay", "callback consumidor interrompido", "429 antes de SSE", "refresh indisponível preserva quota", "normalização do adapter", "erros HTTP sanitizados", "plano negado", "401 em todas as ações", "accountId explícito sem fallback", "revalidação de autenticação", "contas desconhecidas sem mutação", "binding do adapter com quota/callback", "contratos HTTP novos", "refcount de scopes", "nova aquisição aguarda cleanup"],
+      "previous_runs": "As rodadas de 17/79 e 22/109 são etapas anteriores da mesma suíte, não testes adicionais. Os 27 passes históricos citados pelo main não foram recontados."
+    },
+    "types": {"status": "passed", "command": "node <TEMP_ROOT>/check-cathorizon070-webmodels-types.cjs <TEMP_ROOT>/cathorizon070-webmodels-types-chunked.json", "checker_sha256": "d0e24bf4cf84cf45fd3dec714836e2089c7365164615e97e30032169cf3224bd", "target_files": 8, "reached_files": 1101, "diagnostics": [], "no_emit": true, "exit_code": 0, "evidence": "${TEMP_ROOT}/cathorizon070-webmodels-types-chunked.json", "evidence_sha256": "b6c0e07dcdc9941f3fee929954de694415cca004f35cbb460bc71703a83fe2f3", "prior_failure": {"evidence": "${TEMP_ROOT}/cathorizon070-webmodels-types-final.json", "diagnostics": ["TS2352 nas duas fixtures Bun.serve do teste novo"], "resolution": "Conversões explícitas via unknown somente nas fixtures; sem alteração do JavaScript executado pela suíte 25/131."}},
+    "earlier_typecheck": "Handler e grafo de 160 arquivos passaram sem diagnósticos; a checagem final inclui também plugin e teste novo, com rootDir do workspace.",
+    "reference_selected_hashes_rechecked": true,
+    "reference_hash_mismatches": [],
+    "product_started": false,
+    "real_browser_or_login_started": false,
+    "remote_model_called": false,
+    "personal_profile_or_jsonc_read": false,
+    "external_network_used": false,
+    "build_install_cargo_publication_executed": false
+  },
+  "files": {
+    "source/packages/core/src/web-models/accounts.ts": {"sha256": "59f4ddccf9379f4f7301efdd1c73e45b5500f61285e425f54d9986c0245f0ada", "bytes": 8238, "modified": true},
+    "source/packages/core/src/web-models/adapters.ts": {"sha256": "11f97c529aca2b09e5fdaa8e0ce027c53b69656d00f4d1f3a9cfa803a8bf639e", "bytes": 102834, "modified": true},
+    "source/packages/core/src/web-models/browser.ts": {"sha256": "e396b7360f520610e6cbdaee4ba338e8a61eafb40b7afee164675dcbc0e882d8", "bytes": 4132, "modified": true},
+    "source/packages/core/src/web-models/cdp.ts": {"sha256": "1f3c7f5e80e05b6943557d01fdb6c841fc1f559f960f568ab726c009bf49cec8", "bytes": 9795, "modified": false},
+    "source/packages/core/src/web-models/manager.ts": {"sha256": "808831fbafb8feb147e4f40d08b543a889ba863fa12dc1b3568b9e2f85f7b766", "bytes": 55475, "modified": true},
+    "source/packages/core/src/web-models/tool-bridge.ts": {"sha256": "471c628810bb067d4faabf8663ae551e4691937c7b626a3165d897e14da9f0a6", "bytes": 42401, "modified": false},
+    "source/packages/core/src/web-models/types.ts": {"sha256": "23881c187bf841805b1e4f8539fbd99be3e73b00cd97c914528ef4b9b6729543", "bytes": 10942, "modified": true},
+    "source/packages/core/src/plugin/provider/larpcode-web-models.ts": {"sha256": "3a503331dfc908b82953e88a440a00a0cb3ebd1f74ddfc0ca354dae141065b62", "bytes": 4142, "modified": true},
+    "source/packages/server/src/handlers/gambiarra-web-models.ts": {"sha256": "d463725e78b306d33f9b86dda97c071902ece9c745f189ce086e35451ad438a3", "bytes": 8387, "modified": true},
+    "source/packages/core/test/cathorizon-webmodels-accounts.test.ts": {"sha256": "66c5bb8f8449bcac5d953d36e91bd60bfd8f88ab203598b57fb0ea7af52a110a", "bytes": 25210, "modified": true}
+  },
+  "team_context": {
+    "auxiliar_1": "Esta implementação e validação; delta, contratos e hashes neste relatório.",
+    "auxiliar_2": "UI Web Models sob coordenação do main; consome providers[].accounts/slots, browser e availableBrowsers. Não auditada por este auxiliar.",
+    "auxiliar_3": "Main informou integrações congeladas com 33 testes/201 asserções. Resultado não reexecutado nem somado a esta suíte.",
+    "auxiliar_4": "Main informou ui-state congelado com 32 testes/145 asserções. Resultado não reexecutado nem somado a esta suíte.",
+    "auxiliar_5": "Documentos e procedência sob coordenação do main; não alterados por este auxiliar."
+  },
+  "freeze_contract": {
+    "source_and_tests_final_hashes_checked": true,
+    "hash_mismatches": [],
+    "frozen_files": 10,
+    "modified_source_or_test_files": 8,
+    "source_edits_complete": true,
+    "team_json_modified": false,
+    "route_wiring_owner": "main; export GambiarraWebModelsLayer mantido e já presente no grafo de rotas examinado",
+    "report_payloads": "Fixtures públicas sintéticas; nenhum arquivo de contas, cookie, credencial ou perfil pessoal foi copiado.",
+    "remaining_acceptance": "Main executar QA dos contratos no novo motor compilado com seus hashes e perfil descartável; nenhuma prova compilada é inferida desta suíte de fontes."
+  },
+  "limits": [
+    "Não foram executados browsers reais, login, contas pessoais, inference remota ou produto nesta entrega; mocks não comprovam compatibilidade dos sites atuais.",
+    "installChromium:true retorna indisponibilidade explícita. A referência examinada comprova seleção de executável existente; não foi recuperado nesses anchors um instalador de Chromium. Não há download implícito.",
+    "Descoberta de browsers usa caminhos conhecidos e seleção manual; consulta App Paths do registro do Windows não é executada por GET status.",
+    "Grok e Claude expõem metadados de quota de escopo próprio; um contador desses endpoints não representa garantia universal por modelo. ChatGPT/Gemini não recebem saldo remoto inventado.",
+    "Migração conserva metadados e diretórios; acesso concorrente de processos independentes ao mesmo accounts.json não foi testado. O motor serializa operações de seu gerenciador por provedor.",
+    "Rescue/transporte fora de web-models, clientes externos, UI e wiring pertencem a outros responsáveis. Os fixes e recibos 0.6.0 permanecem históricos, sem aprovação automática da 0.7.0."
+  ],
+  "publication": {"performed_by_auxiliar": false, "state": "0.7.0 em integração; build, QA do motor final e publicação pertencem ao main. 0.6.0 stable/latest e referências preservadas."}
+}

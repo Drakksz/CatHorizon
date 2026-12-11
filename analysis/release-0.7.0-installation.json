@@ -1,0 +1,107 @@
+{
+  "schema_version": 2,
+  "version": "0.7.0",
+  "private": true,
+  "success": true,
+  "recorded_at_utc": "2026-12-11T22:51:56.941521+00:00",
+  "setup_sha256": "4038600c08de8d47698a7c597388dd4e00e13e4eea7fb698229a777c89459b6f",
+  "installation_runs": [
+    {
+      "phase": "01-install",
+      "success": true,
+      "installation_attempted": true,
+      "application_stopped_before": true,
+      "application_stopped_after": true,
+      "errors": [],
+      "installation": {
+        "success": true,
+        "progress": "100%",
+        "cleanup": {
+          "scope": "private Job Object containing only the created installer and its descendants",
+          "wm_close_sent": false,
+          "forced_owned_job": true,
+          "root_exit_code": 0,
+          "root_stopped": true
+        }
+      },
+      "validation": {
+        "verified_files": 39,
+        "uninstall_registry_verified": true,
+        "user_path_verified": true,
+        "start_menu_shortcuts_verified": true,
+        "graphical_shortcut_without_console": true,
+        "interactive_cli_shortcut_preserved": true,
+        "installed_launcher_sources_match": true
+      },
+      "installation_validated": true,
+      "preservation": {
+        "configuration_bytes_preserved": true,
+        "database_and_wal_bytes_preserved": true,
+        "original_jsonc_preserved": true
+      },
+      "matches_initial_baseline": true,
+      "protected_configuration_files": 18,
+      "protected_database_files": 2,
+      "protected_external_origins": 1
+    },
+    {
+      "phase": "02-reinstall",
+      "success": true,
+      "installation_attempted": true,
+      "application_stopped_before": true,
+      "application_stopped_after": true,
+      "errors": [],
+      "installation": {
+        "success": true,
+        "progress": "100%",
+        "cleanup": {
+          "scope": "private Job Object containing only the created installer and its descendants",
+          "wm_close_sent": false,
+          "forced_owned_job": true,
+          "root_exit_code": 0,
+          "root_stopped": true
+        }
+      },
+      "validation": {
+        "verified_files": 39,
+        "uninstall_registry_verified": true,
+        "user_path_verified": true,
+        "start_menu_shortcuts_verified": true,
+        "graphical_shortcut_without_console": true,
+        "interactive_cli_shortcut_preserved": true,
+        "installed_launcher_sources_match": true
+      },
+      "installation_validated": true,
+      "preservation": {
+        "configuration_bytes_preserved": true,
+        "database_and_wal_bytes_preserved": true,
+        "original_jsonc_preserved": true
+      },
+      "matches_initial_baseline": true,
+      "protected_configuration_files": 18,
+      "protected_database_files": 2,
+      "protected_external_origins": 1
+    }
+  ],
+  "errors": [],
+  "private_profile_contents_exported": false,
+  "model_called": false,
+  "process_guard_terminations": 0,
+  "limits": [
+    "CIM observations establish stopped state at checkpoints, not an OS-wide lock against concurrent app launches.",
+    "DB/WAL/journal bytes are hashed without opening SQLite. Volatile SHM is excluded.",
+    "A result is written after handled failures once the exclusive private output exists; hard process termination or unwritable storage cannot guarantee a report."
+  ],
+  "payload_sha256": "5c211ddaeb1981d1bcbc8dd1fb922ce3901ca5d061faed66fbe4c5e4a381a36c",
+  "manifest_sha256": "f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb",
+  "expected_payload_files": 39,
+  "setup_payload_embedding_verified": true,
+  "finished_at_utc": "2026-12-11T22:52:39.334388+00:00",
+  "process_observation_checkpoints": 8,
+  "configuration_and_logical_sessions_preserved": true,
+  "database_and_wal_bytes_preserved": true,
+  "original_jsonc_preserved": true,
+  "installation_success": true,
+  "payload_files_first": 39,
+  "payload_files_reinstall": 39
+}

@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "auxiliar 1 dos mesmos cinco; sem subdelegação",
+  "review_date_utc": "2026-12-11",
+  "status": "frozen_scoped_tests_passed_with_reproduced_legacy_failures",
+  "freeze": true,
+  "scope": "Adaptação delimitada de TRANSPORT070-01/02: mirrors declarados do mesmo modelo, cancelamento, catálogo de ferramentas de rescue e opções explícitas de geração. Não altera seleção normal de rota, regras de rotação, autenticação, quotas remotas ou registro de provedores.",
+  "changed_files": [
+    "source/packages/util/src/larpcode-impersonate-fetch.ts",
+    "source/packages/util/test/cathorizon-transport-adaptations.test.ts",
+    "analysis/release-0.7.0-transport-adaptations.json"
+  ],
+  "coordination": {
+    "ownership": "Somente util/src/larpcode-impersonate-fetch.ts, testes util focados e este relatório. Helpers de execução e checagem foram criados somente em Temp/opencode.",
+    "separate_web_models_fix": "O main autorizou separadamente o limite chunked de 8192 bytes no handler Web Models. Revisão 2 congelada em analysis/release-0.7.0-webmodels-accounts.json: 26 testes/138 asserções, 1101 arquivos sem diagnósticos. Esses números não integram esta suíte.",
+    "web_models_report_sha256": "6eda01c1dab41c2f15cf26dc9317c02410beef570a8b7737c1258c367492137f",
+    "web_models_frozen_hash_mismatches": [],
+    "team_json_modified": false,
+    "main": "QA compilado, canvas/PC nativo, inventários, integração e publicação permanecem com a coordenação."
+  },
+  "inputs_and_license": {
+    "delta_report": "analysis/release-0.7.0-provider-delta.json",
+    "delta_report_sha256": "6e014ec7e6c5b55776d587b5001a724f4fa6707065273adffa2b5a4691b5d112",
+    "baseline_source_sha256": "d5ecd198c34a3fe8a8153059690eaf9969ad9a3cf8771b5fd106c45ad2852a6c",
+    "baseline_read_only_path": "github/source/packages/util/src/larpcode-impersonate-fetch.ts",
+    "reference_root": "../gambiarra source/updates/20261211-reference",
+    "reference_engine_sha256": "4148af9e929976586c9cb7fc6ec8d3261d1dc5ea21f479dd99693cb1129bc28c",
+    "reference_js": {
+      "path": "raw/generated-js/chunk-krekx8nt.js",
+      "sha256": "bef6794a1a1edf5bfc3363942c1b64d1452aa4441d3f883d38630bc6553b0189",
+      "anchors_character_offsets": {"beaverai-deepseek": 51880, "_t": 54266, "Vs": 56088, "Js": 60075},
+      "derived_readability_path": "raw/structural-js/linuxfs-batch-002/modules/chunk-krekx8nt.js",
+      "derived_anchor_lines": [3324, 3477, 3555, 3573, 3583, 3803]
+    },
+    "reference_written_or_executed": false,
+    "selected_reference_hash_mismatches_after_work": [],
+    "license_preserved": "source/packages/v5-recovery/integration.json mantém packages/util/src/larpcode-impersonate-fetch.ts como current_artifact_embedded_source_representation, upstreamVersion=5.0.1, stored_source_text, license=NOASSERTION. Esta adaptação não reclassifica o arquivo nem o material distribuído 5.6.0 como MIT.",
+    "new_test_origin": "Teste independente com dados sintéticos e APIs de mocks; não executa o JavaScript da referência. Nenhum texto TS/TSX novo foi alegado como recuperado da referência sem sourcemaps.",
+    "provenance_owner": "Main atualizará os hashes de integração/inputs e registrará a adaptação nos manifestos próprios; este auxiliar não edita integração, licenças, selo, lockfiles ou snapshot de publicação."
+  },
+  "changes": [
+    {
+      "id": "TRANSPORT070-01",
+      "path": "source/packages/util/src/larpcode-impersonate-fetch.ts",
+      "line": 2523,
+      "implemented": "OPENCODE_EXACT_MIRRORS passa a arrays. DeepSeek free declara BeaverAI blue/DeepSeek-V4.1-Flash e OVH DeepSeek-V4.1-Flash-1017. As outras cinco entradas conservam seus destinos em arrays de um elemento.",
+      "race": "Uma tentativa por candidato elegível, na rota configurada. O primeiro HTTP 2xx com body vence; AbortController cancela os demais e fecha seus corpos já entregues ou recebidos depois do cancelamento.",
+      "refusals": "Sem vencedor, a resposta de falha original permanece no caminho do chamador. Um modelo com mirrors declarados não cai no catálogo de modelos genéricos após a recusa desses mirrors. Cooldown do destino respeita o maior entre a espera local de 180 segundos e Retry-After válido, inclusive data HTTP.",
+      "not_transported": "Não foram copiados alternância direct/WARP/Tor, rotação forçada, renovação de quota, espera seguida de replay em outra rota ou retentativa de 429 para contornar quota."
+    },
+    {
+      "id": "TRANSPORT070-02",
+      "path": "source/packages/util/src/larpcode-impersonate-fetch.ts",
+      "line": 2641,
+      "implemented": "Rescue mantém no máximo 16 definições. Primeiro preserva funções exigidas por tool_choice e pelo histórico de chamadas/resultados; depois prioriza as ferramentas core na ordem existente e preenche as vagas com o restante do catálogo na ordem original.",
+      "history": "Não remove mensagens assistant/tool/function nem muda IDs de chamadas, argumentos ou resultados neste estágio. Schemas conservam propriedades, required, enums e estrutura; apenas descrições longas de funções/parâmetros são aparadas.",
+      "decline": "Definições inválidas/duplicadas, função forçada ausente ou mais de 16 definições necessárias fazem esse rescue desistir. Não corta pares de chamadas/resultados para caber no limite.",
+      "extraBody": "Somente o default conhecido chat_template_kwargs.enable_thinking do destino é usado, e apenas quando o pedido não contém escolha de reasoning/thinking. Não mescla extraBody arbitrário sobre modelo, mensagens, ferramentas, orçamento ou autenticação.",
+      "chosen_options": "reasoning_effort, reasoning, thinking, reasoningEffort, chat_template_kwargs e limites explícitos de saída permanecem. Não aplica a redução low/1200 do original. O default max_tokens=16384 só é acrescentado se nenhum campo de limite de saída existe.",
+      "compatibility_limit": "Um destino pode recusar opções de geração que não suporta; a adaptação conserva a escolha do chamador e não anuncia compatibilidade universal."
+    },
+    {
+      "id": "TRANSPORT070-CANCEL",
+      "path": "source/packages/util/src/larpcode-impersonate-fetch.ts",
+      "line": 2679,
+      "implemented": "Cancelamento continua ligado ao transporte depois dos cabeçalhos. Fechar o leitor, abortar o chamador, erro do stream ou EOF libera listeners; cancelamento do leitor ocorre antes de abortar o transporte para evitar rejeição espúria em cancel().",
+      "replay": "Depois da escolha do vencedor não há outro candidato para substituir sua geração. Erro após texto/reasoning, falha SSE ou cancelamento propaga falha ao leitor; não recomeça a geração em outro mirror.",
+      "sse": "O modo preserveErrors é usado somente nesse rescue. Exceção do reader propaga erro; evento SSE error ou corpo JSON SSE com error permanece no fio e não recebe finish_reason=stop/[DONE] sintéticos.",
+      "legacy_behavior_boundary": "Outros chamadores de tagFallback continuam com o comportamento padrão anterior. EOF limpo sem evento de erro ainda conserva o completador de finish_reason/[DONE] herdado; esse completador não certifica geração concluída no provedor."
+    }
+  ],
+  "already_present_verified": {
+    "generic_race": "A corrida Promise.any do catálogo genérico já existia. Foi reutilizada por helper comum; seus cinco destinos e ordem OVH DeepSeek, OVH Qwen, Kilo, Vireonix e Jarvis permaneceram. Teste específico confere todos os destinos e cancelamento dos perdedores.",
+    "same_model_declaration": "O mapeamento declara modelos da mesma família; nomes/versões físicos por trás dos serviços não foram atestados por runtime remoto.",
+    "protected_function_comparison": "Leitura AST TypeScript comparou os corpos com o snapshot anterior; funções abaixo continuam byte a byte iguais no texto da função.",
+    "unchanged_functions_sha256": {
+      "fallbackBody": "b127f39ad3a423bd47335fcd0ec9321468ea0955204597791ec80e31a23c06dc",
+      "optimizeWireChatBody": "623a3655918becdf78011d3c3243a6dab4ee9002a00008e06dc4a08df6a558b2",
+      "sanitizeWireResponsesBody": "b66cc09b6495266e74387543f81fcbee6bd9855657b7d3705fd0d27237968ec7",
+      "compactForPollinationsClassic": "94ad7aabd8f77844905945fde183fddfe5e45c1b4a2c91f3d5a297a8539622ac",
+      "fallbackEnabled": "6dbd4df8251e660eb0d2e60a173c9c48a45e0d9771677df301165832c3e3f219",
+      "recoveryPolicy": "c76841cae218fac67f53ed881131ab639bf579d1f5b2964c6d9c07e042b8eccb",
+      "tryRotateEgress": "f7583f289e35fffcf838e7eed761d68ec5a41c1838b9481f025adf2d2e36497d"
+    },
+    "rotation_guards": "larpcode-egress.ts, larpcode-account-renewal.ts, larpcode-retry-forever.ts e larpcode-fallback-slot.ts mantêm SHA-256 igual ao snapshot publicado. Singleflight, cap de 30/h e seleção de Tor/WARP não receberam alterações.",
+    "private_providers": "Mocks conferem URL, body e credencial preservados para Xingchi, FreeGG, AgentRouter, AgentRouter-Gemini, Ollama e custom. Não entram na nova corrida nem ganham identidade Infinite.",
+    "entry_gate": "O rescue de opencode.ai exige fallback ligado, policy.fallback e elegibilidade do modelo opencode registrada pelo catálogo canônico. É um subconjunto dos nove provedores, sem ampliar seu registro."
+  },
+  "validation": {
+    "runtime": "Bun 1.4.4 (38afee6c8)",
+    "cwd": "source/packages/util",
+    "TEMP_ROOT": "%LOCALAPPDATA%/Temp/opencode",
+    "runner": "${TEMP_ROOT}/cathorizon070-transport-run.py",
+    "runner_sha256": "f195cba7b68b77674101a764e67f5e271a978895edb89dc74103e13c940374fc",
+    "isolation": "HOME, USERPROFILE, APPDATA, LOCALAPPDATA, XDG, perfil, DB e temporários descartáveis, sem segredos herdados. Preload bloqueia fetch real, Bun.spawn/Bun.spawnSync e comandos nativos; node:net é mockado. A suíte nova substitui rotas e respostas por mocks, sem sockets, modelo ou mudança de egress.",
+    "preload_sha256": "9511bbfd471e2735936e585f253a465ef1b2ec48705471291ec61ebcff8eddfa",
+    "new_scoped_suite": {
+      "command": "bun test --preload <TEMP_FIXTURE>/offline.ts --timeout=10000 test/cathorizon-transport-adaptations.test.ts",
+      "passed": 19,
+      "failed": 0,
+      "assertions": 114,
+      "exit_code": 0,
+      "duration_ms_reported_by_bun": 137,
+      "started_at_utc": "2026-12-11T22:09:21.071606+00:00",
+      "finished_at_utc": "2026-12-11T22:09:21.228465+00:00",
+      "evidence": "${TEMP_ROOT}/cathorizon070-transport-y55xaq0a/execution.json",
+      "evidence_sha256": "894f2cb5178734105a490818ac1c0f7ca72b300b448676701232dc081d9334fc",
+      "log_sha256": "830ac874f61d82cb2278f49cfbe79187d7931161462025d3f68457399dc80870",
+      "sources_unchanged_during_tests": true,
+      "cases": ["perdedores simultâneos", "fetch perdedor pendente e resposta tardia", "recusas 429 sem replay e cooldown Retry-After", "rota Tor preservada", "opt-out/mode/modelo pago ou desconhecido", "privados sem rescue", "credenciais não herdadas pelo mirror", "reasoning e saída explícitos", "extraBody default sem sobreposição", "catálogo de 16 e histórico intacto", "mais de 16 funções necessárias", "persona/diretiva preservadas", "stream vencedor interrompido", "evento SSE error", "abort do chamador após cabeçalhos", "cancelamento do consumidor", "abort durante cabeçalhos pendentes", "diagnóstico sem conteúdo sensível", "corrida genérica existente"]
+    },
+    "focused_types": {
+      "command": "node <TEMP_ROOT>/check-cathorizon070-transport-types.cjs <TEMP_ROOT>/cathorizon070-transport-types-v2.json",
+      "checker_sha256": "96ce9d99492a11937ac92acb912919cff35726742c761439255ca548f33e7c84",
+      "target_files": 3,
+      "reached_files": 12,
+      "diagnostics": [],
+      "no_emit": true,
+      "exit_code": 0,
+      "evidence": "${TEMP_ROOT}/cathorizon070-transport-types-v2.json",
+      "evidence_sha256": "61e33e671d7e7c1dc791d459a3788e6c1ec01a63ab2d4c0f589fc4aad8dee2a6"
+    },
+    "legacy_suite": {
+      "command": "bun test --preload <TEMP_FIXTURE>/offline.ts --timeout=10000 test/larpcode-impersonate-fetch.test.ts",
+      "passed": 11,
+      "failed": 2,
+      "assertions_reached": 28,
+      "exit_code": 1,
+      "evidence": "${TEMP_ROOT}/cathorizon070-transport-y55xaq0a/execution.json",
+      "log_sha256": "2944d4738ab7bbbc23314829a753176fff9ce83f01374d5726efdae3fead218c",
+      "full_legacy_suite_passed": false,
+      "failure_notes": [
+        {"test": "compacts the Pollinations fallback body", "path": "source/packages/util/test/larpcode-impersonate-fetch.test.ts", "line": 204, "observed": "Expected < 5000; received 12000", "assessment": "Também ocorre com a fonte anterior publicada. fallbackBody e funções de compactação pertinentes não foram alterados nesta adaptação."},
+        {"test": "installs without curl-impersonate and swaps a native 429 for the fallback response", "path": "source/packages/util/test/larpcode-impersonate-fetch.test.ts", "line": 291, "observed": "Selected WARP route is unavailable or unverified", "assessment": "Também ocorre com a fonte anterior no mesmo ambiente offline. O teste legado não simula a prova de WARP exigida pelo guard atual; a suíte nova usa mocks de rota explícitos."}
+      ]
+    },
+    "legacy_baseline_reproduction": {
+      "command": "py -3.13 -B <TEMP_ROOT>/cathorizon070-transport-run.py --published-baseline",
+      "method": "Cópia privada do teste publicado com somente o import apontando à fonte 0.6.0 de SHA-256 confirmado; não modifica github/ ou referência. Mesmo preload, ambiente descartável e blockers da rodada final.",
+      "source_sha256": "d5ecd198c34a3fe8a8153059690eaf9969ad9a3cf8771b5fd106c45ad2852a6c",
+      "passed": 11,
+      "failed": 2,
+      "assertions_reached": 28,
+      "exit_code": 1,
+      "same_two_failures_as_current": true,
+      "evidence": "${TEMP_ROOT}/cathorizon070-transport-9aw3qp_v/execution.json",
+      "evidence_sha256": "7cf1ce813438d61fe8198683e2e5d5e38d83f58dc9db545ee7297308c2cdb463",
+      "log_sha256": "ee9b4b122326bd62a114e87911be9f76f2efee5a05f09ed81d3b3592abb7a733",
+      "limit": "Reprodução de falhas dos contratos de teste neste ambiente, não uma execução do produto publicado. Não reclassifica as duas falhas como PASS."
+    },
+    "prior_attempts": [
+      {"evidence": "${TEMP_ROOT}/cathorizon070-transport-jiufu5es/execution.json", "status": "16 passes e 2 falhas de cancelamento na nova suíte antes da correção reader.cancel antes de controller.abort; preservadas."},
+      {"evidence": "${TEMP_ROOT}/cathorizon070-transport-types-first.json", "status": "Dois TS2339 na inferência de tipo do payload de fixture; resolvidos por Record<string, unknown>. Fontes de runtime sem diagnóstico nessa checagem."},
+      {"evidence": "${TEMP_ROOT}/cathorizon070-transport-nahnau_2/execution.json", "status": "19/114 passaram e as duas falhas legadas ocorreram. A rodada final reforçou o preload com mocks de sockets e vinculou hashes dos inputs; resultados não somados."}
+    ],
+    "counts_policy": "19 testes novos distintos. Não somar execuções repetidas, 11 passes legados, reprodução do baseline ou Web Models para anunciar novos testes deste delta.",
+    "product_or_remote_model_executed": false,
+    "real_browser_executed": false,
+    "personal_profile_or_jsonc_read": false,
+    "external_network_or_egress_change_executed": false,
+    "build_cargo_installation_or_publication_executed": false
+  },
+  "files": {
+    "source/packages/util/src/larpcode-impersonate-fetch.ts": {"sha256": "0aa8da3c97ee205e2430f25a7bdaf0f519065f293c4caed9f3db5aeb3543214c", "bytes": 159946, "modified": true},
+    "source/packages/util/test/cathorizon-transport-adaptations.test.ts": {"sha256": "bd7ef7507f1896f37a79434227040cb5996609fe51189201fd4bd14b7df39eca", "bytes": 17118, "modified": true},
+    "source/packages/util/test/larpcode-impersonate-fetch.test.ts": {"sha256": "b543c703d68d5a560ea05e1bc460668859265093ecdf7c55cb19b162e94f8dc3", "bytes": 12591, "modified": false},
+    "source/packages/util/src/larpcode-egress.ts": {"sha256": "30125d5b0457df8e5ca35bfb40b4f87a52b805f19ba3ffb454d0ac3b322a622f", "bytes": 21046, "modified": false},
+    "source/packages/util/src/larpcode-account-renewal.ts": {"sha256": "f5b905305ac6601c58c2292c7014409d999f5b6291329d681cb61d920d32f8c4", "bytes": 7369, "modified": false},
+    "source/packages/util/src/larpcode-retry-forever.ts": {"sha256": "35b5c3f259f82fd13a05469dde89309a4a0cf0bb0dc887bc15f805853688fd71", "bytes": 12156, "modified": false},
+    "source/packages/util/src/larpcode-fallback-slot.ts": {"sha256": "f10b001f2ba1c5d5a8ceabbe9f96406500b8fa4a1968047a5c44c1198dfdb8cc", "bytes": 4837, "modified": false}
+  },
+  "limits": [
+    "É validação de fontes e fixtures. Não houve resposta real de BeaverAI/OVH, autenticação, quota remota, WARP/Tor real ou validação do executável novo.",
+    "A corrida pode iniciar os dois pedidos antes do cancelamento; cancelar não desfaz cobrança ou processamento já iniciado pelo provedor. Não equivale a garantia de uma única inferência remota.",
+    "A escolha ocorre em HTTP 2xx com body, antes de comprovar texto ou terminal remoto. Falha posterior não troca o vencedor nem fabrica resposta de outro modelo.",
+    "Timeout de 12 segundos nos mirrors e 8,5 segundos no catálogo genérico limita espera dos cabeçalhos. O stream vencedor permanece cancelável; não foi acrescentado um timeout de geração que mude a opção do chamador.",
+    "Erros de reader e eventos SSE de erro permanecem falhas. EOF limpo conserva o preenchimento de finish_reason herdado; esse mecanismo de compatibilidade não atesta término remoto.",
+    "A preservação do histórico descrita refere-se ao estágio rescue; otimizações wire normais e seus limites anteriores continuam próprios e não foram ampliados.",
+    "A suíte legada completa continua com duas falhas reproduzidas no baseline. Somente a suíte nova delimitada e os tipos focados estão aprovados nesta entrega.",
+    "Privados fora de 4199, marca/docs e referências não receberam mudanças nesta adaptação; ausência de edição não constitui nova prova funcional desses fluxos."
+  ],
+  "team_context": {
+    "auxiliar_1": "Este transporte e o freeze Web Models separado; nenhuma subdelegação.",
+    "auxiliar_2": "UI sob coordenação do main; nenhum resultado reexecutado ou presumido nesta suíte.",
+    "auxiliar_3": "Main informou integrações congeladas 33 testes/201 asserções; não somados nem reexecutados aqui.",
+    "auxiliar_4": "Main informou ui-state congelado 32 testes/145 asserções; não somados nem reexecutados aqui.",
+    "auxiliar_5": "Documentação/procedência/revisão sob coordenação do main; resultados próprios não auditados nesta entrega."
+  },
+  "freeze_contract": {
+    "source_edits_complete": true,
+    "modified_source_files": 1,
+    "new_test_files": 1,
+    "protected_dependencies_unchanged_from_snapshot": true,
+    "web_models_revision_2_unchanged": true,
+    "reference_selected_hashes_unchanged": true,
+    "remaining": "Main integrar inputs/procedência e avaliar o motor compilado nos escopos próprios; as duas falhas legadas permanecem registradas, sem alteração do teste ou das funções fora deste delta."
+  },
+  "publication": {"performed_by_this_auxiliar": false, "state": "0.7.0 em integração com o main; release e provas históricas 0.6.0 preservadas."}
+}

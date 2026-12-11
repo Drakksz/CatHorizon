@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.7.0",
+  "responsible": "Auxiliar 4, sessão ses_da31015b4ffeI5peuiVK04yc1g; mesmos cinco auxiliares, sem subdelegação",
+  "verified_at_utc": "2026-12-11T23:07:57.683612+00:00",
+  "status": "defaults_guard_fixed_28_synthetic_selftests_passed_installed_rerun_pending_main",
+  "scope": "Distinguir adições seguras de defaults durante a montagem de alterações de preferências preexistentes. Alteração exclusiva do wrapper instalado e deste recibo novo; sem produto, navegador, modelo, build, GitHub ou configuração pessoal nesta execução.",
+  "changed_files": [
+    "tools/run_070_installed_ui.py",
+    "analysis/release-0.7.0-installed-ui-defaults-guard.json"
+  ],
+  "tool_freeze": {
+    "path": "tools/run_070_installed_ui.py",
+    "previous_sha256": "abeb4902c7e9f8402b3959be3248098f83cd1beb5cf7db21295d2b76fa1b15ef",
+    "sha256": "a849d05dc6b0e41fde162955608b9dbc06dfbd05cb4285d9e63c83dfe3c16cf5",
+    "bytes": 63740,
+    "lines": 1055,
+    "compiled_engine_input_changed": false
+  },
+  "observed_failed_runs_preserved": [
+    {
+      "path": "analysis/release-0.7.0-installed-ui.json",
+      "sha256": "fb9077d864ea269f4477e255db03ff799e715cad506bc4d9f0392b800a44b33a",
+      "status": "failed",
+      "ui_checks_passed": 11,
+      "equal_profile_checkpoints": 4,
+      "blocked_first_appearance_posts": 3,
+      "root_stopped": false,
+      "tree_termination_confirmed": true
+    },
+    {
+      "path": "analysis/release-0.7.0-installed-ui-final.json",
+      "sha256": "a1246aceda265a57db0e82abf7b4f5c23459052cd3b64d25dc0e9d9fb6cf7ebc",
+      "status": "failed",
+      "ui_checks_executed": 0,
+      "equal_profile_checkpoints": 3,
+      "browser_before_onboarding_equal": true,
+      "browser_after_onboarding_equal": false,
+      "cleanup": {"root_stopped": true, "tree_termination_confirmed": true, "root_wait_result": 0, "root_exit_code": 1, "forced_owned_job": true}
+    }
+  ],
+  "diagnosis": {
+    "previous_guard": "Comparava todo o snapshot de attachment imediatamente, antes de aguardar montagem/hidratação. Uma adição legítima de default em chave antes nula era tratada como alteração de preferência preexistente.",
+    "evidence_limit": "O recibo final anterior não registra diff de chaves nem identidade do documento; não estabelece sozinho se a divergência foi adição, alteração ou navegação. O helper histórico dismiss_onboarding não navega e o page.goto do wrapper é posterior ao checkpoint que falhou. Esta correção não tolera mudança de frame, origem ou geração para obter PASS.",
+    "source_anchors": [
+      "tools/run_050_installed_ui.py:45: dismiss_onboarding aguarda o guia e usa o botão real, sem gravação direta de aparência ou navegação.",
+      "source/packages/v5-web/assets/_assets/context-BRs7_cT0.js:1423: Ue preenche os caches de CSS de temas.",
+      "source/packages/v5-web/assets/_assets/context-BRs7_cT0.js:1463: efeitos de inicialização persistem tema, esquema e cache.",
+      "source/packages/v5-web/assets/_assets/cathorizon-ui-bootstrap.js:37: hidratação precede a importação do entry e dos aprimoramentos."
+    ]
+  },
+  "guard_contract": {
+    "initial_snapshot": "Captura somente as dez chaves conhecidas, origem, frame principal e performance.timeOrigin no attachment, antes de qualquer interação. Não relê todo o localStorage nem publica valores.",
+    "initialization": "Até 15 segundos a partir da captura, permite somente transições null para strings com formato de aparência reconhecido. Todo valor não nulo já observado fica ancorado, incluindo OFF e defaults adicionados durante a montagem. Alteração ou remoção observada invalida permanentemente a prova, mesmo após restauração.",
+    "seal": "Aguarda root renderizado e a mesma condição de prontidão usada pelo helper de onboarding, ainda sem clicar. Observa as chaves até 200 ms de estabilidade, dentro do mesmo limite de 15 segundos, e sela uma única vez antes de dismiss_onboarding. Depois do selo, qualquer adição, alteração ou remoção reprova. Não existe segundo baseline.",
+    "document_identity": "Frame principal, frame da requisição, origem e geração continuam exatos. Documento novo ou frame diferente não é aceito como inicialização de defaults.",
+    "migration": "Com arquivo API ausente desde o baseline, o POST pode ser suprimido somente se seu dicionário for exatamente o snapshot atual validado de todas as chaves não nulas. Durante a montagem, esse snapshot admite apenas as adições descritas; depois do selo fica fixo. Payload parcial, chave desconhecida, parâmetro divergente, duplicação, coerção, MIME/query incorretos ou arquivo API existente continuam bloqueados. Nenhum POST é encaminhado ao backend.",
+    "diagnostics": "browser_appearance_preservation publica changes com nomes de chaves fixas e tipo added/modified/deleted, defaults_added e booleanos de origem/frame/geração. Checkpoints identificam o selo antes da primeira interação. Corpos, valores, hashes de valores e conteúdo do perfil não são publicados nesses diagnósticos.",
+    "profile": "O fingerprint completo anterior ao host e seus checkpoints permanecem exatos. Não há migração real, restauração automática, normalização do arquivo API ou relaxamento da prova do perfil.",
+    "cleanup": "A correção anterior de espera do handle não foi alterada. A execução real final já registrou Job vazio, raiz parada, WAIT_OBJECT_0 e saída forçada 1; isso não é saída natural."
+  },
+  "validation": {
+    "command": "py -3.13 -B tools/run_070_installed_ui.py --self-test",
+    "result": "PASS",
+    "groups": [3, 6, 19],
+    "distinct_tests_this_command": 28,
+    "new_dedicated_tests": 2,
+    "existing_dedicated_tests": 17,
+    "historical_helper_tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "observed_group_seconds": [0.052, 0.008, 1.282],
+    "syntax": "ast.parse e compile em memória PASS, sem pyc",
+    "primary_evidence": "Saída desta sessão: Ran 3 tests / OK; Ran 6 tests / OK; Ran 19 tests / OK. Rodadas anteriores não são somadas como testes novos.",
+    "new_test_names": [
+      "test_mount_adds_only_absent_safe_defaults_then_seals_without_replacing_existing_off",
+      "test_mount_and_sealed_defaults_refuse_off_mutation_deletion_unsafe_addition_and_late_changes"
+    ],
+    "cases": [
+      "Defaults em locale/theme antes ausentes são aceitos durante a montagem; OFF preexistente e snapshot original não mudam.",
+      "Mirror exato após o selo continua suprimido sem criar arquivo API; fingerprint sintético permanece idêntico.",
+      "OFF alterado/removido, adição sensível e alteração de default já observado antes do selo reprovam.",
+      "Adição, alteração ou remoção depois do selo reprovam; restauração posterior não limpa a falha.",
+      "Prazo de montagem vencido reprova; selo válido não expira depois da montagem e não pode ser substituído.",
+      "Regressões anteriores de frame/geração, payload, arquivo API, preservação e espera do processo continuam passando."
+    ],
+    "production_configuration_read_or_written": false,
+    "synthetic_profiles_only": true,
+    "product_executed": false,
+    "browser_executed": false,
+    "model_requested": false,
+    "build_or_github_executed": false,
+    "subdelegation": false
+  },
+  "preserved_sha256": {
+    "analysis/release-0.7.0-installed-ui-harness-fix.json": "194bab1f0770acf06bd48c4575000054536efc2d1873e9df7af880b84573e18e",
+    "analysis/release-0.7.0-qa-harness-review-fix.json": "5984038b7e753bd7e493d949715772dd0ce74ad5ececfaa55f3dc24c559bb4d3",
+    "tools/check_070_session_runtime.py": "6486c916fd9fc8e42d3625f3c83316a98e1e75a7ee599ef2141adcda3f2bafd5",
+    "tools/check_070_gateway_protocols.py": "d5083351d8f23ad79de3cca604f639189d22dff1fbddeeabc187d5ffdf146267",
+    "tools/run_050_installed_ui.py": "d5ca5ffd1be636e24cd34688b67ffdf63dbbaf4f76f760fef13b41dabdcf1f9e",
+    "tools/check_050_installed_ui.py": "36a3961e8a34b370e44a0d500d822c90ea0e5cd2237e9c7701d72c58031144a4",
+    "analysis/release-0.7.0-engine-inputs.json": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09"
+  },
+  "historical_tests": "Os relatórios de 26 e 44 selftests e ambos os recibos de UI reprovados permanecem intactos. Esta rodada não executa a UI instalada e não os reclassifica.",
+  "limits": [
+    "A correção foi validada somente por mocks e fixtures de arquivos/SQLite sintéticos; main executará a UI instalada em uma nova saída.",
+    "Estabilidade de 200 ms e prontidão do root não comprovam conclusão universal de toda tarefa assíncrona. Adições após o selo continuam falhas e ficam diagnosticadas.",
+    "Snapshots não detectam alterações transitórias não observadas nem efeitos anteriores ao attachment. Outros storages e chaves fora do conjunto de aparência não são percorridos.",
+    "Valores não reconhecidos continuam recusados. A supressão não realiza nem comprova a migração real do backend; não mascara erro de produto ou mutação do perfil."
+  ],
+  "next": "Main usar o novo SHA do wrapper, as identidades aprovadas do host/motor/manifesto e uma nova saída; conservar o resultado observado, inclusive diferenças de geração ou falhas.",
+  "publication": "not_performed_by_auxiliary"
+}

@@ -4,7 +4,7 @@ import { Model } from "../../model.js"
 import { Provider } from "../../provider.js"
 import type { PluginInternal } from "../internal.js"
 import { ALL_WEB_MODELS } from "../../web-models/types.js"
-import { ensureWebModelsLocalServer } from "../../web-models/manager.js"
+import { acquireWebModelsScope } from "../../web-models/manager.js"
 
 const PROVIDER_ID = "web-models"
 const PROVIDER_NAME = "Web Models"
@@ -12,7 +12,11 @@ const PROVIDER_NAME = "Web Models"
 export const WebModelsProviderPlugin: PluginInternal.InternalPlugin = define({
   id: "larpcode.provider.web-models",
   effect: Effect.fn(function* (ctx) {
-    const bridge = ensureWebModelsLocalServer()
+    const scope = yield* Effect.acquireRelease(
+      Effect.promise(() => acquireWebModelsScope()),
+      (owned) => Effect.promise(() => owned.release()),
+    )
+    const bridge = scope.bridge
 
     yield* ctx.integration.transform((integrations) => {
       integrations.remove(PROVIDER_ID)

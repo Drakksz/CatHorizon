@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "success": true,
+  "command": "node tools/check_current_dependency_resolution.cjs --report <new-private-report>",
+  "scope": "Resolução somente leitura de pacotes e metadados; nenhum módulo de produto ou dependência foi executado.",
+  "resolutions": 8,
+  "effect_version": "4.1.0",
+  "effect_shared_identity": true,
+  "provider_version": "3.0.19",
+  "provider_shared_identity": true,
+  "failures": [],
+  "dependencies_installed": false,
+  "lock_modified": false,
+  "product_started": false,
+  "limits": ["A resolução dos pacotes não comprova tipos, build ou comportamento dos novos módulos."]
+}

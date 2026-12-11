@@ -9580,15 +9580,22 @@ function td(e) {
       d = +(document.documentElement.getAttribute(`data-gb-jb`) === `on`),
       f = () => {
         let e = n.getBoundingClientRect();
-        if (e.width <= 0 || e.height <= 0) return;
+        a = Math.max(0, e.width), o = Math.max(0, e.height);
+        if (a <= 0 || o <= 0) return;
         let t = Math.min(window.devicePixelRatio || 1, 2);
-        a = e.width, o = e.height, n.width = Math.max(1, Math.floor(a * t)), n.height = Math.max(1, Math.floor(o * t)), r.setTransform(t, 0, 0, t, 0, 0);
+        n.width = Math.max(1, Math.floor(a * t)), n.height = Math.max(1, Math.floor(o * t)), r.setTransform(t, 0, 0, t, 0, 0);
       },
-      p = new ResizeObserver(f);
+      p = new ResizeObserver(() => { f(); refreshMotion(); });
     p.observe(n), f();
+    let blurred = !document.hasFocus(), onScreen = true;
+    const reducedMotion = window.matchMedia(`(prefers-reduced-motion: reduce)`);
+    const canAnimate = () => !document.hidden && !blurred && onScreen && a > 0 && o > 0
+      && !reducedMotion.matches && document.documentElement.getAttribute(`data-motion`) !== `reduce`
+      && document.documentElement.getAttribute(`data-gb-lite`) !== `on`;
     let m = 5.5,
-      h = t => {
-        if (i = requestAnimationFrame(h), document.hidden || a <= 0 || o <= 0) {
+      h = (t, still = false) => {
+        i = 0;
+        if ((!still && !canAnimate()) || a <= 0 || o <= 0) {
           c = t;
           return;
         }
@@ -9640,9 +9647,40 @@ function td(e) {
           }
         }
         r.globalAlpha = 1;
+        if (!still && canAnimate()) i = requestAnimationFrame(h);
       };
-    i = requestAnimationFrame(h), s(() => {
-      cancelAnimationFrame(i), p.disconnect();
+    const refreshMotion = () => {
+      if (canAnimate()) {
+        if (!i) { c = 0; i = requestAnimationFrame(h); }
+      } else {
+        if (i) cancelAnimationFrame(i);
+        i = 0, c = 0;
+        if (!document.hidden && onScreen && a > 0 && o > 0) h(performance.now(), true);
+      }
+    };
+    const onBlur = () => { blurred = true; refreshMotion(); };
+    const onFocus = () => { blurred = false; refreshMotion(); };
+    const motionObserver = new MutationObserver(refreshMotion);
+    motionObserver.observe(document.documentElement, { attributes: true, attributeFilter: [`data-motion`, `data-gb-lite`] });
+    const visibilityObserver = new IntersectionObserver(entries => {
+      onScreen = entries.some(entry => entry.target === n && entry.isIntersecting);
+      refreshMotion();
+    });
+    visibilityObserver.observe(n);
+    window.addEventListener(`blur`, onBlur);
+    window.addEventListener(`focus`, onFocus);
+    document.addEventListener(`visibilitychange`, refreshMotion);
+    reducedMotion.addEventListener(`change`, refreshMotion);
+    y(() => {
+      const ratio = e.ratio();
+      if (!canAnimate()) u = ratio;
+      refreshMotion();
+    }), s(() => {
+      cancelAnimationFrame(i), p.disconnect(), motionObserver.disconnect(), visibilityObserver.disconnect();
+      window.removeEventListener(`blur`, onBlur);
+      window.removeEventListener(`focus`, onFocus);
+      document.removeEventListener(`visibilitychange`, refreshMotion);
+      reducedMotion.removeEventListener(`change`, refreshMotion);
     });
   }), (() => {
     var e = Uu(),

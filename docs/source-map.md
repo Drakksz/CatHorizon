@@ -1,10 +1,85 @@
 # Fontes dos guias CatHorizon
 
-Mapa de fontes dos guias e das provas da `0.6.0` publicada stable/latest.
-O motor `20261211-072633-2a65ba` conserva seus resultados compilados/instalados.
+Mapa de fontes da árvore `0.7.0` com provas locais, com baseline `0.6.0`
+publicado stable/latest. Os contratos abaixo estão implementados em fonte e
+suas provas mantêm o escopo exato, separado da validação do motor integrado.
+O motor `0.6.0`/`20261211-072633-2a65ba` conserva seus resultados compilados/instalados.
 O recibo `analysis/release-0.6.0-publication-verification.json` confirma tag
 `v0.6.0`, commit `965f798da2c1fe623b1619802c751fd3ba097dc2` e 27 assets.
 A leitura deste mapa não executa o produto ou faz consultas de rede.
+O main confirmou o push documental `0.6.0` em
+`d6f95efe1100a343b2ded50e94559ce311da4595`, preservando a tag e os 27 assets.
+
+## Contratos da atualização 0.7.0
+
+| Área | Evidência e limite |
+| --- | --- |
+| Referência e procedência | `analysis/release-0.7.0-reference-plan.json`: 35 famílias, 14 chamadas de registro AST, identidades 5.0.1/5.6.0 e hashes atuais de 15 inputs selecionados. 664 JS novos sem sourcemaps originais; 944 módulos/mapas derivados não são TS/TSX autorais. |
+| Contas Web Models | `source/packages/core/src/web-models/{manager,types,adapters,accounts,browser}.ts`, plugin `provider/larpcode-web-models.ts` e handler `gambiarra-web-models.ts`. `analysis/release-0.7.0-webmodels-accounts.json` revisão 2: 26/138, substitui 25/131; tipos de oito arquivos/grafo 1.101 sem diagnósticos. Slots/conta ativa, migração, quota/cooldown, navegador e ausência de replay após delta parcial. Corpo 8192 bytes limitado durante stream; excesso 413 antes do dispatch. Mocks de CDP, sem login/inferência reais. |
+| Painéis Web Models e clientes | `analysis/release-0.7.0-ui-delta.json`: 26 checks novos e 15 regressões com navegador, HTTP e bridge de fixture; capturas locais examinadas. Shells principal/alternativo importam o módulo compartilhado `cathorizon-client-integrations.js`. Nenhuma prova do motor instalado é inferida dessas telas. |
+| Integrações de clientes | `source/packages/core/src/cathorizon-client-integrations.ts`, handler correspondente e contrato `analysis/release-0.7.0-client-integrations.md`. Prefixos `/_cathorizon/client-integrations` e `/_larpcode/unlimited`; planos com `planId`/`planHash`/`confirm:true`. Journal privado por transação preserva preimage imediata e backup original, recusando terceira versão editada; HTTP limitado durante leitura a 8192 bytes. `integration-delta.json`: 43/260, quatro roots de tipos sem diagnósticos. Cursor/Antigravity continuam `limited_manual_export`; sem clientes reais. |
+| Estado UI e wallpaper | `source/packages/core/src/cathorizon-ui-state.ts` e handler correspondente; `CatHorizonUiStateLayer` consta de `routes.ts`. Strings/null, JSON limitado e publicação atômica; wallpaper GET/POST/DELETE, magic bytes e 20 MiB. `feature-coverage.json`, `implemented_ui_compatibility`: 32/145 e tipos focados de três arquivos sem erros próprios. Studio mantém armazenamento tipado, 25 MiB e OFF. |
+| Hidratação antes da montagem | `cathorizon-ui-bootstrap.js`, `assets/index.html` e `startUiPreferencesSync`/`.ready` no módulo compartilhado. `ui-delta.json`, `validation.bootstrap_followup`: seis cenários focados aprovados, sem repetir os 26+15 anteriores. Hidratação antes de avaliar consumidores nas duas entradas; uma instância e GET por documento, credencial/cookie da origem atual e OFF local preservado. Janela 1400 ms; erro/timeout libera montagem e descarta resposta tardia sem POST de defaults. O tempo de download/avaliação/renderização é adicional, sem promessa de abrir em 1400 ms. |
+| Updater retry/adiamento | `cathorizon-studio.js`: `loadUpdates`, `failUpdate`, `deferVersion`, `releaseLink` e `verifiedInstaller`. Retry por clique, adiamento por versão exata, link fixo `Drakksz/CatHorizon`; bridge só por ação explícita. Cobertura na suíte UI 26; nenhum setup real baixado, verificado ou executado por essa fixture. |
+| PC e UIA | `source/packages/core/src/pc/{windows,windows-script}.ts`, `tool/plugin/pc.ts`, `pc-update.test.ts`, `tools/check_070_pc.{py,ts}`. `coordinator-source-checks-final.json`: fonte 8/86, WPF próprio 10, tipos de dois roots/grafo 1.094 sem diagnósticos. Permissão canônica e PID/janela, metadados UIA sem valores/senhas, focus/window_state/scroll; limites de árvore relatam truncamento. Focus/maximize não executados pela WPF; scroll comprova despacho. |
+| Pausa da animação | `logo-_3Tz97HL.js`, `td`, e `tools/test_070_composer_motion.cjs`: 16 checks por facades, sem screenshot do motor. Blur/oculto/offscreen/área zero pausam; movimento reduzido atualiza razão estática sem loop. As três correções da revisão estão no recibo final do main; recibo anterior preservado. |
+| Harnesses QA | `analysis/release-0.7.0-qa-harness-review-fix.json`: 44 selftests, sendo 26 dedicados e 18 helpers reutilizados; não somar tentativas. Wrappers verificam Job/PID/imagem e preservação por checkpoints; POST visual idêntico pode ser atendido pela fixture sem chegar ao backend. Isso não é execução instalada ou prova do POST real. |
+| Gateway preservado | `source/packages/server/src/gambiarra-local-gateway.ts`: chave/catálogo próprios, exclusões privadas, 404 antes de SSE e protocolos separados. `compiled-gateway.json`: 56+54 aprovados no motor `c37c655f…`, com fixtures locais. `count_tokens` não está comprovado pelo endpoint Messages existente. |
+| Host e procedência | `analysis/release-0.7.0-native-build.json`: host `82579a87…`, 10 bridge/8 unitários Rust/20 integração/self-test sem motor/perfil. `release-0.7.0-provenance-inheritance-fix.json`: 20 testes, incluindo os 18 anteriores. Corrige herança de teste independente/MIT histórico fora do build somente com metadados/hash/tamanho exatos, mantendo guards de cópia/derivação. Dry-run real anterior recusado; o recibo não prova repetição completa ou selo real. |
+| Tipos integrados e originais | `analysis/release-0.7.0-integrated-types.json`: `server/src/routes.ts`, grafo 1.207, zero diagnósticos e noEmit; sem typecheck global/runtime. `release-0.7.0-originals.json`: 19 conferidos, 17 iguais/2 diferentes, exit 1; hashes atuais iguais aos dois desvios externos da estabilidade `0.6.0`, sem modificar referência ou manifesto. |
+| Diferenças de transporte | `source/packages/util/src/larpcode-impersonate-fetch.ts` e `analysis/release-0.7.0-transport-adaptations.json`: arrays de mirrors, cancelamento de perdedores/stream e rescue com até 16 definições necessárias/prioritárias, preservando rota/effort. Suíte nova 19/114 e tipos focados de três arquivos/grafo 12 sem diagnósticos; suíte legada 11 passes/2 falhas, iguais no baseline offline e mantidas como falhas. Não houve resposta real de BeaverAI/OVH ou troca real de egress. |
+| Docs incorporado | `coordinator-source-checks-final.json`, `docs.file`: HTML 45309 bytes, SHA-256 `d75bc4dccaadb2537c6506cbe50131537418cbd0fe40d22ac3315944a5f0fc15`. Main escreveu badge neutro `0.7.0` e guias novos; 12 artigos, ícones oficiais e links locais conferidos. Auxiliar 5 não edita os assets nesta fase. |
+
+A conferência documental anterior encontrou os dois tools com hashes posteriores
+ao recibo de 18 casos. O recibo de herança identificou os bytes dos 20 testes;
+a rodada posterior `analysis/release-0.7.0-provenance-web-inheritance-fix.json`
+identifica os tools finais com 22/22 e dry-run completo real. Preserva a linha
+MIT web legada somente quando inventário anterior, captura compilada e bytes
+atuais coincidem; mantém os guards de cópia/derivação. Os recibos anteriores e
+os freezes documentais pré-build não são reescritos.
+
+## Provas do artefato 0.7.0
+
+Todos os relatórios abaixo ficam em `analysis/`; as provas compiladas usam o
+motor `c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537`,
+build `20261211-193904-153b53`, e o manifesto
+`8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09`
+de 1828 fontes e 2979 assets.
+
+| Evidência | Resultado e limite |
+| --- | --- |
+| `release-0.7.0-source-seal.json` e `engine-build.json` | Selo `070-stable-candidate-1`, `check-only []`, 184 inputs históricos preservados; motor de 309900800 bytes. Build não substitui runtime. |
+| `release-0.7.0-compiled-product-final.json` e `compiled-visual-review.json` | Produto 103/103, navegador 10/10 e 16 GETs de assets; três PNGs revistos sem P2. Perfis/contas sintéticos, sem clientes ou login remoto. Canvas indisponível na rota passiva: seus 16 checks continuam prova de fonte. |
+| `release-0.7.0-compiled-sessions.json` e `compiled-gateway.json` | Sessões 15/15 e gateway 56+54, todos no compilado exato com fixtures locais; não é inferência remota. |
+| `release-0.7.0-configured-inference.json` | Xingchi 18/18, um prompt/HTTP 200 Responses SSE, 8,488 s, sem fallback/retry; JSONC preservado e perfil/DB temporários removidos. Amostra do endpoint configurado, fora da instalação pessoal. |
+| `release-0.7.0-setup-ui.json` e `installation.json` | Setup GUI 13/13 sem instalar; instalação e reinstalação reais separadas, 100%/39 arquivos cada. 18 configurações, dois DB/WAL e um JSONC original preservados por fase, HKCU/PATH/atalhos/scripts conferidos. |
+| `release-0.7.0-installed-ui-accepted.json` | 11/11 na WebView2 instalada, quatro fingerprints do perfil iguais e quatro checkpoints do browser iguais; quatro defaults seguros selados antes da interação. Um espelhamento inicial suprimido somente no QA (`migration_suppressed:1`), sem backend write ou contagem como no-op. POST real tem prova nos 103 contratos temporários. Cleanup forçado do Job próprio após `WM_CLOSE`, root parado/árvore vazia, espera 0 e exit 1; não foi saída natural. |
+| `release-0.7.0-installed-ui-theme-guard.json` | 30 selftests e 78 caches gerados, sem somá-los. Causa pública reproduzida: whitelist sem `larpcode-ink`, embora o CSS Ink passasse; `color-mix` é caso independente. Somente o harness foi alterado. |
+| `release-0.7.0-acceptance.json` | 18/18 gates locais do main, com versão e bytes do setup/payload vinculados à instalação, motor e manifesto exatos. Não é recibo remoto. |
+
+Os oito textos têm freeze final em `analysis/release-0.7.0-docs-final.json`
+após o aceite local. Publicação `0.7.0` e Source ZIP com os documentos finais permanecem
+pendentes; o ZIP candidato pré-docs não é final. O main mantém snapshot e
+publicação, preservando os bytes publicados `0.6.0`.
+A primeira `analysis/release-0.7.0-installed-ui.json` permanece falha agregada
+por guard/cleanup: 11/11 funcionais e quatro checkpoints de perfil iguais não
+equivalem a aceite. O ajuste e a repetição dizem respeito somente ao harness.
+A segunda `analysis/release-0.7.0-installed-ui-final.json` conserva falha com
+zero checks/capturas no guard da inicialização de chaves ausentes. Perfil em
+disco: três checkpoints iguais; cleanup: root parado/Job vazio, espera 0 e
+exit 1 por Job forçado. A terceira,
+`analysis/release-0.7.0-installed-ui-verified.json`, também permanece falha,
+com zero checks e quatro adições de chaves antes nulas; frame/origem/geração
+ficaram iguais. Os três relatórios não foram reclassificados pelo aceite
+posterior. Capturas instaladas são privadas e não provam OFF global ou handoff
+executado; valores existentes são conferidos pelo guard e fingerprints.
+
+A limpeza autorizada de cinco escopos pertence ao main após conferir os hashes
+remotos e arquivar documentos/manifestos/evidências, incluindo os outputs finais
+locais publicados. `CatHorizon/source`, snapshot e instalação/perfil são
+protegidos; execução e totais reais serão documentados após a publicação.
+
+## Contratos existentes dos guias
 
 | Guia | Evidência fonte consultada, relativa à raiz |
 | --- | --- |
@@ -24,16 +99,16 @@ A leitura deste mapa não executa o produto ou faz consultas de rede.
 | Passos dos controles novos | `source/packages/v5-web/assets/_assets/shell-LvijhyD3.js`: `Adicionar provedor ou proxy`, `Testar conexão e detectar modelos`, `Usar proxy próprio do CatHorizon`, campos por modelo, `catalogLabel` e `Atualizar catálogo`; documentação própria em `source/packages/v5-web/assets/docs/index.html` |
 | Paleta e identidade | Preset `Padrão CatHorizon` em `source/packages/v5-web/assets/_assets/cathorizon-studio.js:64`; cópias sem conversão de `assets/icon-256.png` e `assets/icon-32.png` em `assets/docs/` |
 
-## Baseline publicado
+## Baselines publicados
 
 `analysis/build-output-history/dist/release-0.5.0/publication-verification.json` registra `success:true`,
 stable/latest, commit `0072ef9d7798d17e3a2aa468039b3462b1d41f65`, 23 assets
 conferidos e comparação byte a byte de `release.json`/`SHA256SUMS`.
 Esse relatório foi arquivado após a limpeza dos binários antigos e é somente
-lido; não é reescrito para a versão `0.6.0`. O snapshot `github/` conserva suas
+lido; não é reescrito para a versão `0.7.0`. O snapshot `github/` conserva suas
 próprias provas `0.5.0`.
 
-## Integração de documentação
+## Integração de documentação e provas históricas 0.6.0
 
 Conforme reporte do main e leitura de
 `source/packages/cli/src/services/web-ui.ts:54`, o handler entrega `/docs` e

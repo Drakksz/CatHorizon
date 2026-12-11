@@ -1,4 +1,4 @@
-# CatHorizon 0.6.0 — publicada stable/latest
+# CatHorizon 0.7.0 — aprovada localmente
 
 <p align="center"><img src="assets/cathorizon-cat.png" width="220" alt="Gato CatHorizon com óculos pixelados" /></p>
 
@@ -6,15 +6,97 @@ Aplicativo de programação com IA para Windows x64, com CLI, Auto JB, Auto WARP
 sessões, agentes, CatHorizon Studio, scanner estático offline, extensões, imagem
 e transcrição local Whisper.
 
-**[Release estável 0.6.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0)**
+**[Baseline publicado 0.6.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0)**
 · **[Baseline 0.4.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.4.0)**
 · **[Todas as releases](https://github.com/Drakksz/CatHorizon/releases)**
+
+## Atualização 0.7.0
+
+A `0.7.0` adapta novidades da referência `5.6.0` aos fontes CatHorizon.
+O trabalho abrange contas e navegador de Web Models, quota/cooldown por conta,
+persistência de preferências de interface e integrações de Claude Code, Codex,
+Antigravity e Cursor com o gateway próprio, além de controles PC por janela,
+pausa de animação e retry/adiamento no updater. Os deltas e limites das 35 famílias
+estão no [plano de referência](analysis/release-0.7.0-reference-plan.json).
+As mudanças têm testes de fonte e provas no motor compilado próprio. A hidratação de
+preferências antes da primeira montagem passou em seis cenários focados;
+valores locais/OFF prevalecem, e erro/timeout libera a abertura sem enviar defaults.
+
+As integrações usam o endpoint próprio `127.0.0.1:4199`, catálogo permitido,
+chave exclusiva e backup/restauração explícitos. A adaptação não inclui quotas
+ou assinaturas falsas, CA ou interceptação TLS. Cursor e Antigravity têm limites
+de configuração/exportação; não há prova de consumo real por esses clientes.
+Continuam válidas as exclusões privadas do gateway e os nove provedores Infinite.
+Reset de cooldown local não renova a quota de um serviço.
+
+O motor `0.7.0`, build `20261211-193904-153b53`, tem 309900800 bytes e SHA-256
+`c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537`.
+O [manifesto compilado](analysis/release-0.7.0-engine-inputs.json), SHA-256
+`8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09`,
+vincula 1828 fontes e 2979 assets. O selo `070-stable-candidate-1` passou em
+`check-only []`, preservando 184 inputs históricos.
+
+No motor exato, produto passou 103/103, painéis em navegador 10/10 com 16 GETs
+de assets vinculados ao manifesto, sessões 15/15 e gateway 56+54. São ensaios
+com perfis descartáveis e fixtures locais. Três capturas de Web Models,
+integrações e Docs foram revistas sem achados P2; o canvas estava indisponível
+na rota passiva, portanto seus 16 checks continuam sendo prova de fonte.
+Separadamente, Xingchi `xingchi/gpt-6.1-sol` passou 18/18: um prompt e um HTTP
+200 Responses SSE em 8,488 s, sem retry ou fallback, com JSONC original intacto
+e perfil/DB temporários removidos. Essa amostra não atesta o modelo físico
+atrás do endpoint nem a disponibilidade de outros provedores.
+
+O pacote local usa setup `4038600c…` e payload `5c211dda…`, com identidades
+completas em [ENTREGA.md](ENTREGA.md). A GUI do setup passou 13/13 sem instalar;
+instalação e reinstalação reais separadas chegaram a 100%, com 39/39 arquivos
+cada e preservação de 18 configurações, dois arquivos DB/WAL e um JSONC original.
+A WebView2 instalada passou 11/11 em ensaio somente leitura, com quatro
+fingerprints do perfil iguais e quatro checkpoints do browser iguais após
+quatro adições seguras de defaults seladas antes da primeira interação.
+Um espelhamento inicial foi suprimido somente pelo QA, sem escrita no backend
+e sem contagem como no-op; POST real tem prova no perfil temporário dos 103
+contratos. O fechamento exigiu terminar o Job próprio após `WM_CLOSE`, com
+root parado/árvore vazia, espera Windows 0 e exit 1; não foi saída natural.
+O main aprovou os 18 gates locais em
+[release-0.7.0-acceptance.json](analysis/release-0.7.0-acceptance.json).
+Três tentativas anteriores de UI permanecem falhas; os ajustes ficaram no
+harness, com 30 selftests e 78 caches gerados, sem alterar motor ou assets.
+O host Rust `0.7.0+local` tem provas próprias: 10 bridge, 8 testes unitários,
+20 de integração e self-test. As provas de fonte, falhas anteriores e limites
+estão em [validação 0.7.0](analysis/version-0.7.0-validation.md); as
+[notas da atualização](analysis/release-0.7.0-release-notes.md) apresentam os recursos.
+Os guards de procedência passaram 22/22, incluindo os 20 anteriores, sem somar
+rodadas. Transporte tem 19/114 novos; duas falhas da suíte legada permanecem
+reproduzidas no baseline offline, sem aprovação global dessa suíte.
+O verificador de originais conferiu 19 arquivos, com 17 iguais e duas
+divergências externas já conhecidas na `0.6.0`, exit 1. O relatório
+`analysis/release-0.7.0-originals.json` conserva a falha, sem alterar referências.
+
+A referência contém 715 VFS, 664 JS e 647 bytecodes, sem sourcemaps originais.
+Os 944 módulos e mapas estruturais são derivados. A origem histórica
+`5.0.1-recovered.2` e as licenças `NOASSERTION` permanecem identificadas;
+adaptações novas não transformam o material recuperado em MIT.
+A publicação `0.7.0` e o Source ZIP com estes documentos ainda estão pendentes.
+O ZIP candidato anterior aos documentos não é o arquivo final; seu hash não
+integra os textos que comporão o próprio ZIP. A última stable/latest comprovada
+continua sendo a `0.6.0`, descrita abaixo, com tag e assets imutáveis.
+
+O usuário solicitou remover versões e outputs de build locais após conferir
+a publicação `0.7.0`, inclusive os finais locais com hashes publicados. Main
+executará a seleção identificada e arquivará documentos/manifestos/evidências,
+preservando `source/` editável, snapshot publicável e instalação/perfil. Não há
+remoção ou espaço liberado comprovado por esta rodada documental.
+
+## Baseline publicado 0.6.0
 
 A `0.6.0` foi publicada e conferida como stable/latest em
 2026-12-11T11:02:59.933383+00:00, tag `v0.6.0`, commit
 `965f798da2c1fe623b1619802c751fd3ba097dc2`, com 27 assets verificados.
 O [recibo público](analysis/release-0.6.0-publication-verification.json) coincide
 byte a byte com o canônico em `dist/release-0.6.0/publication-verification.json`.
+O main confirmou depois o push documental da branch em
+`d6f95efe1100a343b2ded50e94559ce311da4595`; tag e artefatos publicados
+conservam seus bytes. Esse commit não publica a `0.7.0`.
 O motor final `20261211-072633-2a65ba` tem SHA-256
 `aa6882c798b3693fde9da3bfe36fa605ec478296a20d714412a49e9cc724e51b`,
 sob o selo `060-stable-candidate-4`, com `check-only []`. No motor exato,
@@ -539,16 +621,24 @@ checkout limpo, obtenha um payload verificado da release indicada abaixo antes
 de extrair os helpers. A cópia local antiga da `0.1.2` não é requisito disponível
 presumido; recuperar dependências não valida um novo build.
 
-No checkout público, obtenha esse payload da release `v0.1.2` e coloque-o em
-`dist/release-0.1.2`. Use uma pasta de extração livre. A partir da raiz, com
+No checkout público, obtenha o payload da release estável `v0.6.0`, confira
+`release.json` e `SHA256SUMS` e use uma pasta de extração livre. A partir da raiz, com
 Bun 1.4.4, Rust e MSVC disponíveis, conclua primeiro a sincronização de
 procedência descrita abaixo. Os comandos seguintes são uma referência; não
 foram executados pelo auxiliar de documentação nesta rodada:
 
 ```powershell
 bun install --cwd source --frozen-lockfile --ignore-scripts
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.6.0 -BunPath C:\caminho\bun.exe -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.6.0-novo-build
+powershell -NoProfile -File tools\build_release.ps1 -Version 0.7.0 -BunPath C:\caminho\bun.exe -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.7.0-novo-build
 ```
+
+`build_release.ps1`, sem `-EngineCli`, chama `build_source.ps1 -Target Cli` e
+compila o motor antes de empacotar. O motor atual já foi compilado pelo main;
+seu comando registrado foi `powershell -NoProfile -File tools/build_source.ps1
+-Target Cli -Version 0.7.0`. Para reaproveitar bytes aprovados, a coordenação
+informa `-EngineCli`, `-SourceBuildReport`, `-SourceBuildInputs` e
+`-NativeDesktop` correspondentes e confere os hashes. Esta edição documental
+não requer recompilar o motor ou alterar seus assets.
 
 O runtime Bun, as bibliotecas nativas e o modelo Whisper continuam dependências
 compiladas. O build dos hosts e do motor recompila o código distribuído e não
@@ -573,11 +663,23 @@ Não sobrescreva uma saída existente.
 O comando acima é referência para uma reconstrução futura pela coordenação.
 Capturas privadas da instalação não devem ser exportadas.
 
-Para uma nova integração, o coordenador deve encerrar as edições concorrentes
-antes do selo pré-build `tools/sync_060_provenance.py`, com revisão nova explícita
-e `--apply --frozen`. O selo final desta entrega é `060-stable-candidate-4`;
-o motor e seus inputs capturados permanecem congelados. O parágrafo a seguir
-descreve o histórico `0.5.0`. O main mantém a migração
+Para a `0.7.0`, o coordenador usa `tools/sync_070_provenance.py` e
+`tools/test_070_provenance.py`. O modo padrão é `--dry-run`; `--apply --frozen`
+ocorre somente após encerrar as edições concorrentes e identificar a revisão.
+Os guards revistos passaram 22 casos em
+`analysis/release-0.7.0-provenance-web-inheritance-fix.json`, incluindo os 20
+anteriores. Herança MIT legada exige registro e bytes históricos exatos,
+inclusive a captura compilada para os assets web; cópias recuperadas não ganham
+MIT. O dry-run completo e o selo real têm recibos próprios, já concluídos pelo
+main. Após compilar, somente o fluxo `--delivery-only --compiled-inputs` pode
+incorporar documentos, reconferindo os inputs capturados. Preserve
+os 1.517 módulos e 22 textos de origem `5.0.1` e registre
+separadamente os vínculos e adaptações `5.6.0`. Os selos e manifestos anteriores
+não são reescritos.
+
+O selo final do baseline `0.6.0` é `060-stable-candidate-4`; seu motor e inputs
+capturados permanecem congelados. Os parágrafos a seguir descrevem o histórico
+`0.5.0`. O main mantém a migração
 histórica `0.4.0` para `0.5.0`, seus guards
 de versão, preservação de histórico e testes sintéticos. A ferramenta não deve
 reclassificar inputs anteriores como fontes independentes nem atribuir licença
@@ -592,7 +694,7 @@ metadados de entrega pertence à coordenação, usa
 já estável; o relatório da equipe e o manifesto pós-build não entram nesse selo.
 O sincronizador
 registra 1.517 origens de módulos e 22 de textos, conserva a referência `5.0.0`
-como histórico e usa `upstreamVersion=5.0.1` no estado atual. Ele não modifica
+como histórico e usa `upstreamVersion=5.0.1` naquele estado. Ele não modifica
 os fontes recuperados nem o lockfile. O contrato de tipos do plugin e o lock
 devem estar reconciliados em `@ai-sdk/provider@3.0.19` antes do selo. Não execute
 diretamente os sincronizadores históricos `sync_020_provenance.py`,

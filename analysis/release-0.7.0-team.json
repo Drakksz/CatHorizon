@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.7.0",
+  "status": "scoped_local_acceptance_passed_publication_pending",
+  "version_decision": "Minor solicitada pelo operador para integrar as novidades compatíveis da referência 5.6.0 sobre a release CatHorizon 0.6.0.",
+  "previous_release": {
+    "version": "0.6.0",
+    "tag": "v0.6.0",
+    "commit": "965f798da2c1fe623b1619802c751fd3ba097dc2",
+    "documentation_commit": "d6f95efe1100a343b2ded50e94559ce311da4595",
+    "publication_report": "analysis/release-0.6.0-publication-verification.json",
+    "compiled_inputs_sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8"
+  },
+  "reference": {
+    "version": "5.6.0",
+    "directory": "../gambiarra source/updates/20261211-reference",
+    "read_only": true,
+    "generated_javascript_modules": 664,
+    "original_sourcemaps": 0,
+    "scope": "Portar diferenças identificadas para os fontes editáveis CatHorizon; preservar a recuperação 5.0.1 como origem histórica e não apresentar derivados como TS/TSX originais."
+  },
+  "coordinator": {
+    "session": "ses_da7d97228ffeSTLlfQIJGvBLXZ",
+    "ownership": [
+      "version metadata",
+      "tools/sync_070_provenance.py",
+      "tools/test_070_provenance.py",
+      "tools/build*",
+      "tools/verify_release.py",
+      "provenance inventories",
+      "serial build/install/publication",
+      "team and integration records",
+      "tools/check_070_product.py",
+      "pc/window adapter and its tests",
+      "composer motion component",
+      "assets/docs/index.html"
+    ]
+  },
+  "helpers": [
+    {
+      "number": 1,
+      "session": "ses_da31068acfferfJg5SEIzBl9o3",
+      "role": "Provedores, IA e Web Models",
+      "status": "completed_scoped_work_and_reviews_no_subdelegation",
+      "ownership": [
+        "core/src/web-models/**",
+        "core/src/plugin/provider/larpcode-web-models.ts",
+        "server/src/handlers/gambiarra-web-models.ts",
+        "focused account tests",
+        "analysis/release-0.7.0-provider-delta.json",
+        "util/src/larpcode-impersonate-fetch.ts",
+        "focused transport tests",
+        "analysis/release-0.7.0-transport-adaptations.json"
+      ],
+      "expected": "Contas, navegador e quota; diferenças compatíveis de mirrors/ferramentas, preservando rota, effort, autenticação e limites."
+    },
+    {
+      "number": 2,
+      "session": "ses_da3104d70ffeXxE43fY7EZykax",
+      "role": "Interface, temas e controles",
+      "status": "completed_scoped_work_and_reviews_no_subdelegation",
+      "ownership": [
+        "assets/_assets/shell-LvijhyD3.js",
+        "assets/_assets/shell-CmccDd-N.js",
+        "assets/_assets/cathorizon-studio.js",
+        "assets/_assets/cathorizon-studio.css",
+        "new client integration UI assets",
+        "tools/check_070_update_ui.py",
+        "tools/check_070_compiled_panels.py",
+        "analysis/release-0.7.0-ui-delta.json"
+      ],
+      "expected": "Controles das novas funções, hidratação e updater; Unicode e corridas corrigidos, com provas separadas e preservação da marca e preferências."
+    },
+    {
+      "number": 3,
+      "session": "ses_da3102fc0ffeUWDObwGa9VdugD",
+      "role": "Integrações de clientes, host e rede",
+      "status": "completed_scoped_work_and_reviews_no_subdelegation",
+      "ownership": [
+        "analysis/release-0.7.0-provenance-review-fix.json",
+        "analysis/release-0.7.0-provenance-inheritance-fix.json",
+        "analysis/release-0.7.0-provenance-web-inheritance-fix.json"
+      ],
+      "previous_frozen_delivery": "Clientes 33/201; correções posteriores transferidas ao auxiliar 5. Sincronizador e testes 070 devolvidos ao main após 22/22.",
+      "expected": "Guards de histórico e origem adicional; preparo de inferência sem executar modelo ou configuração pessoal."
+    },
+    {
+      "number": 4,
+      "session": "ses_da31015b4ffeI5peuiVK04yc1g",
+      "role": "Cobertura funcional e persistência visual",
+      "status": "completed_scoped_work_and_reviews_no_subdelegation",
+      "ownership": [
+        "core/src/cathorizon-ui-state.ts",
+        "server/src/handlers/cathorizon-ui-state.ts",
+        "new ui state tests",
+        "analysis/release-0.7.0-feature-coverage.json",
+        "tools/check_070_session_runtime.py",
+        "tools/run_070_installed_ui.py",
+        "analysis/release-0.7.0-qa-harness-review-fix.json"
+      ],
+      "expected": "Compatibilidade de ui-state/ui-wallpaper, cobertura das 35 famílias e guards dos harnesses novos sem alterar provas anteriores."
+    },
+    {
+      "number": 5,
+      "session": "ses_da30ff5acffezKuEZdxYklT5Z0",
+      "role": "Referência, documentação e procedência",
+      "status": "completed_scoped_work_and_reviews_no_subdelegation",
+      "ownership": [
+        "AGENTS.md",
+        "README.md",
+        "USO.md",
+        "ENTREGA.md",
+        "docs/",
+        "analysis/version-0.7.0-validation.md",
+        "analysis/release-0.7.0-release-notes.md",
+        "analysis/release-0.7.0-reference-plan.json",
+        "core/src/cathorizon-client-integrations.ts",
+        "server/src/handlers/cathorizon-client-integrations.ts",
+        "new client integration tests",
+        "analysis/release-0.7.0-integration-delta.json",
+        "analysis/release-0.7.0-client-integrations.md"
+      ],
+      "expected": "Clientes corrigidos com journal e HTTP limitado; documentação e revisão independente. assets/docs/index.html pertence ao main nesta fase."
+    }
+  ],
+  "validation": {
+    "baseline_compiled_inputs_checked": 4798,
+    "baseline_mismatches": [],
+    "source_results": {
+      "web_models_tests": 26,
+      "web_models_assertions": 138,
+      "client_tests": 43,
+      "client_assertions": 260,
+      "ui_state_tests": 32,
+      "ui_state_assertions": 145,
+      "transport_tests": 19,
+      "transport_assertions": 114,
+      "transport_legacy_failures_reproduced_in_baseline": 2,
+      "provenance_tests": 22,
+      "server_typecheck_reached_files": 1207,
+      "server_typecheck_diagnostics": 0,
+      "installer_library_tests": 12,
+      "composer_motion_checks": 16,
+      "pc_unit_tests": 8,
+      "pc_owned_wpf_checks": 10
+    },
+    "new_build": {
+      "sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+      "bytes": 309900800
+    },
+    "new_installation": {
+      "install": "100%",
+      "reinstall": "100%",
+      "files_each": 39
+    },
+    "publication": "pending_remote_receipt",
+    "compiled_inputs_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+    "acceptance": {
+      "path": "analysis/release-0.7.0-acceptance.json",
+      "sha256": "7da580f8e20c179fff5945bdaa7fca0045224bbf1d08e7a0142ddaaecc439475",
+      "bytes": 4147
+    },
+    "evidence_limits": [
+      "Local protocol/browser fixtures and one configured Xingchi response have their own scopes.",
+      "No real Web Models account/login, remote quota refresh, Cursor/Antigravity client consumption or universal parity is established.",
+      "Two legacy transport test failures reproduced in the 0.6.0 source and the 17/19 original-file check remain recorded.",
+      "No new antivirus or Whisper transcription proof is claimed. Private installed screenshots remain local."
+    ]
+  },
+  "rules": [
+    "Reutilizar os mesmos cinco auxiliares; sem subdelegação",
+    "Responsável exclusivo de edição por arquivo",
+    "Referência, release 0.6.0, tag e evidências históricas preservadas",
+    "Preservar perfil, JSONC original, OFF, marca e contratos CatHorizon",
+    "Não atribuir à 0.7.0 as provas da 0.6.0",
+    "Serializar builds, instalação e publicação"
+  ]
+}

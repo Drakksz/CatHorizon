@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-11T22:11:08.755849+00:00",
+  "command": "python -B tools/verify_originals.py verify",
+  "exit_code": 1,
+  "reference_files_modified_by_check": false,
+  "verifier_sha256": "83a58a3adf1d9dae0160b17599cf0f1683bf60ac45fc5f8ab8b7eda2009d0a07",
+  "limits": [
+    "Read-only hashes of the verifier's explicit historical scope; not runtime parity or validation of every file on the PC.",
+    "Pre-existing external differences remain differences. Neither reference bytes nor the historical manifest are rewritten."
+  ],
+  "verification": {
+    "status": "divergente",
+    "manifest": "${PROJECT_ROOT}\\analysis\\original-files.json",
+    "checked_files": 19,
+    "total_bytes": 722920582,
+    "missing": [],
+    "added": [],
+    "changed": [
+      {
+        "path": "GambiarraInfinite/GambiarraInfinite.exe",
+        "expected": {
+          "path": "GambiarraInfinite/GambiarraInfinite.exe",
+          "bytes": 155397534,
+          "sha256": "921f0d373b7ddcefd7d4ee5d6da7d339d48e75be36998174368fc0fa90d718d6"
+        },
+        "actual": {
+          "path": "GambiarraInfinite/GambiarraInfinite.exe",
+          "bytes": 172201371,
+          "sha256": "f05ebb78cf536b0e09bbe0823c38cf67ff42fa985beabec46d7bcbd22f9930c5"
+        }
+      },
+      {
+        "path": "GambiarraInfinite/gambiarra.cmd",
+        "expected": {
+          "path": "GambiarraInfinite/gambiarra.cmd",
+          "bytes": 1157,
+          "sha256": "6434233b984027c2b15d143a0be8c822a5c7d8847da0ae29374712dab4334fb3"
+        },
+        "actual": {
+          "path": "GambiarraInfinite/gambiarra.cmd",
+          "bytes": 1112,
+          "sha256": "b3e6172d389a626093212fe194ffe7de2264a47c404a2a9d6c2399798a5cf77c"
+        }
+      }
+    ]
+  }
+}

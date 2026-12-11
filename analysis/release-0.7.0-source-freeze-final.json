@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-11T22:37:27.522505+00:00",
+  "success": true,
+  "status": "completed_source_owner_freezes_verified_before_seal",
+  "subjects": [
+    {
+      "path": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+      "sha256": "d11b519e7498eb5448b572b24ff1a134346312b6fb65b89f486d7eca81845eb5",
+      "bytes": 536027
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js",
+      "sha256": "76daea2a2077067380d193e35ee7e05fa4ff6bd5635f73145c33630382c0bd22",
+      "bytes": 458728
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-studio.js",
+      "sha256": "13db783545d5bd9c549e163255cc72467d8a90098273db345269c022fb00799c",
+      "bytes": 145804
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-studio.css",
+      "sha256": "bae25f077c4e6496949fb292f4423c3fa6796f0f6156f31cb45337e7fa9ae6e7",
+      "bytes": 25988
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-client-integrations.js",
+      "sha256": "44ee69d5f814048180ac7e84a2172e5215fba1947d3060708b4c2bc6589f0d9d",
+      "bytes": 43290
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-client-integrations.css",
+      "sha256": "9bc5c919af2e54c2fd1dadd3c7f8230195127135ded0b8aac741d87c4cd71b64",
+      "bytes": 4136
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-ui-bootstrap.js",
+      "sha256": "7337ab88ef530a4798eb554c692c4e9259363c803a920bc10871f271acca6c44",
+      "bytes": 3217
+    },
+    {
+      "path": "source/packages/v5-web/assets/index.html",
+      "sha256": "517edf9d82db6821cb28c5e94acc32014819e9f1c086f58b9fc6fede8d931d47",
+      "bytes": 8433
+    },
+    {
+      "path": "tools/check_070_update_ui.py",
+      "sha256": "5b5caadd2b564631bf4c9d50635455a4d23a64bef191ab5e8b2c3a6b389b084a",
+      "bytes": 75980
+    },
+    {
+      "path": "tools/check_070_compiled_panels.py",
+      "sha256": "6604e7b0ca39f1619a2c4b71efda9a34f63a0ed87a862b9b35976d5079aa6747",
+      "bytes": 23457
+    },
+    {
+      "path": "source/packages/core/src/cathorizon-client-integrations.ts",
+      "sha256": "cc253a6cd7c7cc019a4b96c1be8cf833259fa746f27c400383bf79ed0a2893fa",
+      "bytes": 29817
+    },
+    {
+      "path": "source/packages/server/src/handlers/cathorizon-client-integrations.ts",
+      "sha256": "7a625e0d047d897605f9407bef0a25907a72c76760e4d589e91bcdb848cc4cb1",
+      "bytes": 8353
+    },
+    {
+      "path": "source/packages/core/test/cathorizon-client-integrations.test.ts",
+      "sha256": "508214030e53d06980a134be875ad728ff0c57137b0a9c703e2182a1ee12a4b1",
+      "bytes": 25035
+    },
+    {
+      "path": "source/packages/server/test/cathorizon-client-integrations.test.ts",
+      "sha256": "de4aa209502b012d0f83758a33292f0551277839040cb677626ac67139544a7b",
+      "bytes": 12378
+    },
+    {
+      "path": "analysis/release-0.7.0-client-integrations.md",
+      "sha256": "db9c5d4fe73bf79e3ba04cca7ad87df52919f6cf1393bccd6069a80124278625",
+      "bytes": 7342
+    },
+    {
+      "path": "source/packages/core/src/web-models/accounts.ts",
+      "sha256": "59f4ddccf9379f4f7301efdd1c73e45b5500f61285e425f54d9986c0245f0ada",
+      "bytes": 8238
+    },
+    {
+      "path": "source/packages/core/src/web-models/adapters.ts",
+      "sha256": "11f97c529aca2b09e5fdaa8e0ce027c53b69656d00f4d1f3a9cfa803a8bf639e",
+      "bytes": 102834
+    },
+    {
+      "path": "source/packages/core/src/web-models/browser.ts",
+      "sha256": "e396b7360f520610e6cbdaee4ba338e8a61eafb40b7afee164675dcbc0e882d8",
+      "bytes": 4132
+    },
+    {
+      "path": "source/packages/core/src/web-models/cdp.ts",
+      "sha256": "1f3c7f5e80e05b6943557d01fdb6c841fc1f559f960f568ab726c009bf49cec8",
+      "bytes": 9795
+    },
+    {
+      "path": "source/packages/core/src/web-models/manager.ts",
+      "sha256": "808831fbafb8feb147e4f40d08b543a889ba863fa12dc1b3568b9e2f85f7b766",
+      "bytes": 55475
+    },
+    {
+      "path": "source/packages/core/src/web-models/tool-bridge.ts",
+      "sha256": "471c628810bb067d4faabf8663ae551e4691937c7b626a3165d897e14da9f0a6",
+      "bytes": 42401
+    },
+    {
+      "path": "source/packages/core/src/web-models/types.ts",
+      "sha256": "23881c187bf841805b1e4f8539fbd99be3e73b00cd97c914528ef4b9b6729543",
+      "bytes": 10942
+    },
+    {
+      "path": "source/packages/core/src/plugin/provider/larpcode-web-models.ts",
+      "sha256": "3a503331dfc908b82953e88a440a00a0cb3ebd1f74ddfc0ca354dae141065b62",
+      "bytes": 4142
+    },
+    {
+      "path": "source/packages/server/src/handlers/gambiarra-web-models.ts",
+      "sha256": "d463725e78b306d33f9b86dda97c071902ece9c745f189ce086e35451ad438a3",
+      "bytes": 8387
+    },
+    {
+      "path": "source/packages/core/test/cathorizon-webmodels-accounts.test.ts",
+      "sha256": "66c5bb8f8449bcac5d953d36e91bd60bfd8f88ab203598b57fb0ea7af52a110a",
+      "bytes": 25210
+    },
+    {
+      "path": "source/packages/util/src/larpcode-impersonate-fetch.ts",
+      "sha256": "0aa8da3c97ee205e2430f25a7bdaf0f519065f293c4caed9f3db5aeb3543214c",
+      "bytes": 159946
+    },
+    {
+      "path": "source/packages/util/test/cathorizon-transport-adaptations.test.ts",
+      "sha256": "bd7ef7507f1896f37a79434227040cb5996609fe51189201fd4bd14b7df39eca",
+      "bytes": 17118
+    },
+    {
+      "path": "source/packages/util/test/larpcode-impersonate-fetch.test.ts",
+      "sha256": "b543c703d68d5a560ea05e1bc460668859265093ecdf7c55cb19b162e94f8dc3",
+      "bytes": 12591
+    },
+    {
+      "path": "source/packages/util/src/larpcode-egress.ts",
+      "sha256": "30125d5b0457df8e5ca35bfb40b4f87a52b805f19ba3ffb454d0ac3b322a622f",
+      "bytes": 21046
+    },
+    {
+      "path": "source/packages/util/src/larpcode-account-renewal.ts",
+      "sha256": "f5b905305ac6601c58c2292c7014409d999f5b6291329d681cb61d920d32f8c4",
+      "bytes": 7369
+    },
+    {
+      "path": "source/packages/util/src/larpcode-retry-forever.ts",
+      "sha256": "35b5c3f259f82fd13a05469dde89309a4a0cf0bb0dc887bc15f805853688fd71",
+      "bytes": 12156
+    },
+    {
+      "path": "source/packages/util/src/larpcode-fallback-slot.ts",
+      "sha256": "f10b001f2ba1c5d5a8ceabbe9f96406500b8fa4a1968047a5c44c1198dfdb8cc",
+      "bytes": 4837
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+      "sha256": "7b9ddfbe9d823beeb7b4d00fc7e5e64f72b78b1ada4e037d5a82b14a7d728941",
+      "bytes": 422541
+    },
+    {
+      "path": "tools/test_070_composer_motion.cjs",
+      "sha256": "72c48016c2e80e3c3a735534fcdf7c6f5142786b4ea431e98c103162b51d5015",
+      "bytes": 6119
+    },
+    {
+      "path": "source/packages/core/src/pc/windows.ts",
+      "sha256": "ef455832f2200c4bb2ea1118a5a8f6072056503ba214e09c6f2197ce0b8cc789",
+      "bytes": 4503
+    },
+    {
+      "path": "source/packages/core/src/pc/windows-script.ts",
+      "sha256": "a560cde8b8c6af1e5d27b0708016b3fb37b9ba227ffb98011a32376c7bd34ebe",
+      "bytes": 17840
+    },
+    {
+      "path": "source/packages/core/src/tool/plugin/pc.ts",
+      "sha256": "9b5a268aa1df434abe181e128d10a57c98d6bcd9a365faeb47926da47bdc0f80",
+      "bytes": 3531
+    },
+    {
+      "path": "source/packages/core/test/pc-update.test.ts",
+      "sha256": "50db0fb2f39b1588e48e4d9b786b0b0853f3c4150b0c62aba772f99226e17387",
+      "bytes": 3520
+    },
+    {
+      "path": "tools/check_070_pc.ts",
+      "sha256": "64c46c0d92f566dce221a7bf9aca4f49166fc7c936f8cbc7f8bd3e9f9346d1ef",
+      "bytes": 8400
+    },
+    {
+      "path": "tools/check_070_pc.py",
+      "sha256": "7f0c838a8d472c91d0ec3f951a1f8dfb77ca98d707c639a182c2e95af83ef36e",
+      "bytes": 4576
+    },
+    {
+      "path": "source/packages/v5-web/assets/docs/index.html",
+      "sha256": "d75bc4dccaadb2537c6506cbe50131537418cbd0fe40d22ac3315944a5f0fc15",
+      "bytes": 45309
+    },
+    {
+      "path": "tools/sync_070_provenance.py",
+      "sha256": "b007b92d293c3aa27dc8dd8ae0d9af6143c28ac6ce1f5eeecb90e6bb0449acbc",
+      "bytes": 29220
+    },
+    {
+      "path": "tools/test_070_provenance.py",
+      "sha256": "75f40c4fdd2227d7e7f63e3953386bf3692a36cac5094761cbde46827cf6861d",
+      "bytes": 32959
+    },
+    {
+      "path": "dist/native/CatHorizon.exe",
+      "sha256": "82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d",
+      "bytes": 2111488
+    },
+    {
+      "path": "source/packages/core/src/cathorizon-ui-state.ts",
+      "sha256": "c7220f999c5eafd9b7098919ea9eccf304042cdc177a32e3bc4dd707159dcb30",
+      "bytes": 10286
+    },
+    {
+      "path": "source/packages/server/src/handlers/cathorizon-ui-state.ts",
+      "sha256": "cc20dfc5f4c343f9949894a85fd293cc12900bc82b3097c2f8335a2f07ee4bff",
+      "bytes": 6778
+    },
+    {
+      "path": "source/packages/core/test/cathorizon-ui-state.test.ts",
+      "sha256": "9042acbb8696cced779be7e11318c1aebb4e32b2c7d26bd53cfd2d51a95564cd",
+      "bytes": 18573
+    },
+    {
+      "path": "tools/check_070_session_runtime.py",
+      "sha256": "6486c916fd9fc8e42d3625f3c83316a98e1e75a7ee599ef2141adcda3f2bafd5",
+      "bytes": 30008
+    },
+    {
+      "path": "tools/run_070_installed_ui.py",
+      "sha256": "a70cb3a49cb2c28d45534a158ec8f511b336a8e24a25d83d5ad56a4999f780ed",
+      "bytes": 36414
+    }
+  ],
+  "reports": [
+    {
+      "path": "analysis/release-0.7.0-ui-delta.json",
+      "sha256": "6dd0ef4428cc413669023998819002fe3fab78730371e2083d8c5e9711100021",
+      "bytes": 41213
+    },
+    {
+      "path": "analysis/release-0.7.0-integration-delta.json",
+      "sha256": "6d98349c7ad002952d3fd37b52255fa09ee63860a4b71316a7c7bc2b35fb7599",
+      "bytes": 38730
+    },
+    {
+      "path": "analysis/release-0.7.0-webmodels-accounts.json",
+      "sha256": "6eda01c1dab41c2f15cf26dc9317c02410beef570a8b7737c1258c367492137f",
+      "bytes": 26699
+    },
+    {
+      "path": "analysis/release-0.7.0-transport-adaptations.json",
+      "sha256": "710171d92a385b0bb7677f5d5da559f7c89218500366d713a938e949c08f0c9f",
+      "bytes": 19482
+    },
+    {
+      "path": "analysis/release-0.7.0-coordinator-source-checks-final.json",
+      "sha256": "80f8e7506bd9be452dabe9ce042bcb9d48c0a0b12e0ac8a7ed3485d13973c254",
+      "bytes": 6274
+    },
+    {
+      "path": "analysis/release-0.7.0-provenance-web-inheritance-fix.json",
+      "sha256": "3f56dc278a00f52e2a2ba193a5bedd2d65f4b69329d26f4a70495e22dac5db58",
+      "bytes": 12671
+    },
+    {
+      "path": "analysis/release-0.7.0-native-build.json",
+      "sha256": "77bfebfa90577ece9b974c3fc16351f781e41997b3dcacb5939b8e7d5bdc1b54",
+      "bytes": 976
+    },
+    {
+      "path": "analysis/release-0.7.0-feature-coverage.json",
+      "sha256": "b7874b7c5c4722868df434f903c9bada32edd2427fe7357924ad4af3ceff2edc",
+      "bytes": 54597
+    },
+    {
+      "path": "analysis/release-0.7.0-qa-harness-review-fix.json",
+      "sha256": "5984038b7e753bd7e493d949715772dd0ce74ad5ececfaa55f3dc24c559bb4d3",
+      "bytes": 15411
+    }
+  ],
+  "changed_previous_compiled_inputs": [
+    "packages/cli/script/v5-web-assets.ts",
+    "packages/core/src/pc/windows-script.ts",
+    "packages/core/src/pc/windows.ts",
+    "packages/core/src/plugin/provider/larpcode-web-models.ts",
+    "packages/core/src/tool/plugin/pc.ts",
+    "packages/core/src/web-models/adapters.ts",
+    "packages/core/src/web-models/manager.ts",
+    "packages/core/src/web-models/types.ts",
+    "packages/server/src/handlers/gambiarra-web-models.ts",
+    "packages/server/src/routes.ts",
+    "packages/util/src/larpcode-impersonate-fetch.ts",
+    "VERSION",
+    "packages/v5-web/assets/_assets/cathorizon-studio.css",
+    "packages/v5-web/assets/_assets/cathorizon-studio.js",
+    "packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+    "packages/v5-web/assets/_assets/shell-CmccDd-N.js",
+    "packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+    "packages/v5-web/assets/docs/index.html",
+    "packages/v5-web/assets/index.html"
+  ],
+  "registrations": [
+    {
+      "path": "VERSION",
+      "reason": "CatHorizon 0.7.0 product version metadata; preserve the independent wire compatibility version"
+    },
+    {
+      "path": "packages/cli/script/v5-web-assets.ts",
+      "reason": "CatHorizon 0.7.0 product version metadata; preserve the independent wire compatibility version"
+    },
+    {
+      "path": "packages/core/src/cathorizon-client-integrations.ts",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/core/src/cathorizon-ui-state.ts",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/core/src/pc/windows-script.ts",
+      "reason": "Independently authored extension of the existing CatHorizon Windows adapter: explicit PID/window, UI Automation and bounded messages; no recovered helper body copied"
+    },
+    {
+      "path": "packages/core/src/pc/windows.ts",
+      "reason": "Independently authored extension of the existing CatHorizon Windows adapter: explicit PID/window, UI Automation and bounded messages; no recovered helper body copied"
+    },
+    {
+      "path": "packages/core/src/plugin/provider/larpcode-web-models.ts",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/core/src/tool/plugin/pc.ts",
+      "reason": "Independently authored extension of the existing CatHorizon Windows adapter: explicit PID/window, UI Automation and bounded messages; no recovered helper body copied"
+    },
+    {
+      "path": "packages/core/src/web-models/accounts.ts",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/core/src/web-models/adapters.ts",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/core/src/web-models/browser.ts",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/core/src/web-models/manager.ts",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/core/src/web-models/types.ts",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/core/test/cathorizon-client-integrations.test.ts",
+      "reason": "Independently authored CatHorizon 0.7.0 synthetic contract tests; no recovered prompt bodies or credentials"
+    },
+    {
+      "path": "packages/core/test/cathorizon-ui-state.test.ts",
+      "reason": "Independently authored CatHorizon 0.7.0 synthetic contract tests; no recovered prompt bodies or credentials"
+    },
+    {
+      "path": "packages/core/test/cathorizon-webmodels-accounts.test.ts",
+      "reason": "Independently authored CatHorizon 0.7.0 synthetic contract tests; no recovered prompt bodies or credentials"
+    },
+    {
+      "path": "packages/core/test/pc-update.test.ts",
+      "reason": "Independently authored CatHorizon 0.7.0 synthetic contract tests; no recovered prompt bodies or credentials"
+    },
+    {
+      "path": "packages/server/src/handlers/cathorizon-client-integrations.ts",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/server/src/handlers/cathorizon-ui-state.ts",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/server/src/handlers/gambiarra-web-models.ts",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/server/src/routes.ts",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/server/test/cathorizon-client-integrations.test.ts",
+      "reason": "Independently authored CatHorizon 0.7.0 synthetic contract tests; no recovered prompt bodies or credentials"
+    },
+    {
+      "path": "packages/util/src/larpcode-impersonate-fetch.ts",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/util/test/cathorizon-transport-adaptations.test.ts",
+      "reason": "Independently authored CatHorizon 0.7.0 synthetic contract tests; no recovered prompt bodies or credentials"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-client-integrations.css",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-client-integrations.js",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-studio.css",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-studio.js",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-ui-bootstrap.js",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/shell-CmccDd-N.js",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/v5-web/assets/docs/index.html",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    },
+    {
+      "path": "packages/v5-web/assets/index.html",
+      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION"
+    }
+  ],
+  "historical_manifest_preserved": true,
+  "limits": [
+    "Source freeze identities and completed source tests; not new engine, installation or remote-service acceptance.",
+    "Test fixtures are independent work; no new MIT claim is inferred merely from a filename. Existing proven PC authorship is retained.",
+    "Originals verifier retains two historical external differences and exit code 1 in its separate report."
+  ]
+}

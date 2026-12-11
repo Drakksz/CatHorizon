@@ -57,6 +57,8 @@ import { CatHorizonExtensionsApiLayer } from "./handlers/cathorizon-extensions-a
 import { CatHorizonStudioLayer } from "./handlers/cathorizon-studio"
 import { CatHorizonSystemLayer } from "./handlers/cathorizon-system"
 import { CathorizonProviderProxyLayer } from "./handlers/cathorizon-provider-proxy"
+import { CatHorizonUiStateLayer } from "./handlers/cathorizon-ui-state"
+import { CatHorizonClientIntegrationsLayer } from "./handlers/cathorizon-client-integrations"
 import { acquireProviderProxy } from "@opencode/core/cathorizon-provider-proxy"
 import { GambiarraGatewayLifecycle } from "./gambiarra-local-gateway"
 import { LarpcodeEvent } from "@opencode/schema/larpcode-event"
@@ -223,6 +225,8 @@ function makeRoutes<AuthError, AuthServices>(
         CatHorizonStudioLayer,
         CatHorizonSystemLayer,
         CathorizonProviderProxyLayer,
+        CatHorizonUiStateLayer,
+        CatHorizonClientIntegrationsLayer,
         Layer.effectDiscard(Effect.acquireRelease(
           Effect.promise(() => acquireProviderProxy()),
           (scope) => Effect.promise(() => scope.release()),

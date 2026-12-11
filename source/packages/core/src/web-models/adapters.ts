@@ -1,5 +1,5 @@
 import type { CdpClient } from "./cdp.js"
-import type { WebEffortLevel, WebImageAttachment, WebModelProviderId, WebModelSpec } from "./types.js"
+import type { WebEffortLevel, WebImageAttachment, WebModelProviderId, WebModelSpec, WebModelQuota } from "./types.js"
 
 export interface SessionInspectResult {
   authenticated: boolean
@@ -16,9 +16,17 @@ export interface Web2ApiCompletionResult {
 }
 
 export class WebLimitError extends Error {
-  constructor(message: string) {
+  readonly resetAt?: string
+  readonly isAccountQuotaLimit: boolean
+  constructor(message: string, options: { resetAt?: string; retryAfter?: string; isAccountQuotaLimit?: boolean } = {}) {
     super(message)
     this.name = "WebLimitError"
+    const seconds = Number(options.retryAfter)
+    const hinted = Number.isFinite(seconds) && seconds > 0 && seconds <= 7 * 86400 ? Date.now() + seconds * 1000 : Date.parse(options.retryAfter ?? "")
+    const declared = Date.parse(options.resetAt ?? "")
+    const reset = Number.isFinite(declared) ? declared : hinted
+    this.resetAt = Number.isFinite(reset) ? new Date(reset).toISOString() : undefined
+    this.isAccountQuotaLimit = options.isAccountQuotaLimit ?? /http 429|too many requests|rate limit|free plan limit/i.test(message)
   }
 }
 
@@ -84,6 +92,64 @@ export function isWebPlanRequiredErrorMessage(msg: string): boolean {
 export interface Web2ApiStreamCallbacks {
   onTextDelta?: (delta: string) => void
   onReasoningDelta?: (delta: string) => void
+}
+
+/** Consulta de metadados da conta já autenticada; nunca produz uma resposta de modelo. */
+export async function inspectWebModelQuota(cdp: CdpClient, provider: WebModelProviderId): Promise<WebModelQuota | undefined> {
+  const data = await cdp.evalValue<{
+    remaining?: number; total?: number; wait?: number; unit?: "requests" | "tokens"
+    utilization?: number; resetAt?: string; windowLabel?: string; limited?: boolean
+  } | null>(`(async () => {
+    const provider = ${JSON.stringify(provider)};
+    const origins = { grok: "https://grok.com", claude: "https://claude.ai", chatgpt: "https://chatgpt.com", gemini: "https://gemini.google.com" };
+    if (location.origin !== origins[provider]) return null;
+    try {
+      if (provider === "grok") {
+        const response = await fetch("/rest/rate-limits", { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ requestKind: "DEFAULT", modelName: "grok-3" }) });
+        if (!response.ok) return null;
+        const value = await response.json();
+        return { remaining: value.remainingQueries ?? value.remainingTokens, total: value.totalQueries ?? value.totalTokens,
+          unit: typeof value.remainingQueries === "number" ? "requests" : "tokens", wait: value.waitTimeSeconds };
+      }
+      if (provider === "claude") {
+        const organizations = await fetch("/api/organizations", { credentials: "include", headers: { "anthropic-client-platform": "web_claude_ai" } });
+        if (!organizations.ok) return null;
+        const list = await organizations.json();
+        const org = Array.isArray(list) ? list.find((item) => item.uuid === window.__gbClaudeOrgId) || list[0] : null;
+        if (!org || typeof org.uuid !== "string") return null;
+        const response = await fetch("/api/organizations/" + encodeURIComponent(org.uuid) + "/usage", { credentials: "include", headers: { "anthropic-client-platform": "web_claude_ai" } });
+        if (!response.ok) return null;
+        const usage = await response.json();
+        const five = usage.five_hour || usage.fiveHour || usage.session;
+        const seven = usage.seven_day || usage.sevenDay;
+        const selected = five?.utilization >= 100 ? five : seven?.utilization >= 100 ? seven : five || seven;
+        return selected ? { utilization: selected.utilization, resetAt: selected.resets_at || selected.resetsAt, windowLabel: selected === seven ? "7d" : "5h" } : null;
+      }
+      if (provider === "chatgpt") {
+        const text = (document.body?.innerText || "").slice(-2500).toLowerCase();
+        return { limited: /you've reached your|hit the free plan limit|atingiu o limite|limite de mensagens/.test(text) };
+      }
+      return {};
+    } catch { return null; }
+  })()`, 8_000)
+  if (!data) return undefined
+  const checkedAt = new Date().toISOString()
+  const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && value >= 0
+  if (provider === "grok" && finite(data.remaining)) {
+    return { status: data.remaining === 0 ? "exhausted" : data.remaining <= 2 ? "low" : "ready",
+      remaining: data.remaining, ...(finite(data.total) ? { total: data.total } : {}),
+      ...(data.remaining === 0 && finite(data.wait) && data.wait > 0 && data.wait <= 7 * 86400 ? { resetAt: new Date(Date.now() + data.wait * 1000).toISOString() } : {}),
+      unit: data.unit === "requests" ? "requests" : "tokens", checkedAt, source: "live_api" }
+  }
+  if (provider === "claude" && finite(data.utilization)) {
+    const reset = Date.parse(data.resetAt ?? "")
+    return { status: data.utilization >= 100 ? "exhausted" : data.utilization >= 85 ? "low" : "ready",
+      utilizationPct: Math.min(100, data.utilization), unit: "percent", checkedAt, source: "live_api",
+      ...(Number.isFinite(reset) ? { resetAt: new Date(reset).toISOString() } : {}), windowLabel: data.windowLabel === "7d" ? "7d" : "5h" }
+  }
+  if (provider === "chatgpt" && data.limited === true)
+    return { status: "exhausted", checkedAt, source: "estimated", note: "Aviso de limite observado na página; janela remota não confirmada." }
+  return { status: "unknown", checkedAt, source: "estimated", note: "Este serviço não forneceu uma quota verificável nesta consulta." }
 }
 
 /**
@@ -225,6 +291,9 @@ async function awaitLivePageStream(
       r?: string
       done?: boolean
       limitReached?: boolean
+      accountLimit?: boolean
+      resetAt?: string
+      retryAfter?: string
       planRequired?: boolean
       error?: string | null
     }) => {
@@ -232,12 +301,18 @@ async function awaitLivePageStream(
       if (typeof ev.r === "string" && ev.r.length > 0) {
         fullReasoning += ev.r
         sentReasoningLen = fullReasoning.length
-        callbacks?.onReasoningDelta?.(ev.r)
+        try { callbacks?.onReasoningDelta?.(ev.r) } catch {
+          finishErr(new Error("O consumidor interrompeu a resposta Web Model."))
+          return
+        }
       }
       if (typeof ev.t === "string" && ev.t.length > 0) {
         fullText += ev.t
         sentTextLen = fullText.length
-        callbacks?.onTextDelta?.(ev.t)
+        try { callbacks?.onTextDelta?.(ev.t) } catch {
+          finishErr(new Error("O consumidor interrompeu a resposta Web Model."))
+          return
+        }
       }
       if (ev.done) {
         if (ev.planRequired || (ev.error && isWebPlanRequiredErrorMessage(ev.error))) {
@@ -245,7 +320,9 @@ async function awaitLivePageStream(
           return
         }
         if (ev.limitReached || (ev.error && isWebLimitErrorMessage(ev.error))) {
-          finishErr(new WebLimitError(ev.error || `WEB_LIMIT_REACHED: Limite do chat atingido no ${providerName}.`))
+          finishErr(new WebLimitError(ev.error || `WEB_LIMIT_REACHED: Limite do chat atingido no ${providerName}.`, {
+            resetAt: ev.resetAt, retryAfter: ev.retryAfter, isAccountQuotaLimit: ev.accountLimit,
+          }))
           return
         }
         if (ev.error && !fullText.trim()) {
@@ -269,6 +346,9 @@ async function awaitLivePageStream(
           r?: string
           done?: boolean
           limitReached?: boolean
+          accountLimit?: boolean
+          resetAt?: string
+          retryAfter?: string
           planRequired?: boolean
           error?: string | null
         }
@@ -293,6 +373,9 @@ async function awaitLivePageStream(
           reasoningDelta?: string
           done?: boolean
           limitReached?: boolean
+          accountLimit?: boolean
+          resetAt?: string
+          retryAfter?: string
           planRequired?: boolean
           error?: string | null
         }>(
@@ -306,6 +389,9 @@ async function awaitLivePageStream(
               reasoningDelta: r.slice(${startReasoningLen}),
               done: !!st.done,
               limitReached: !!st.limitReached,
+              accountLimit: st.accountLimit,
+              resetAt: st.resetAt,
+              retryAfter: st.retryAfter,
               planRequired: !!st.planRequired,
               error: st.error || null,
             };
@@ -335,6 +421,9 @@ async function awaitLivePageStream(
             r: missedReasoning,
             done: snap?.done,
             limitReached: snap?.limitReached,
+            accountLimit: snap?.accountLimit,
+            resetAt: snap?.resetAt,
+            retryAfter: snap?.retryAfter,
             planRequired: snap?.planRequired,
             error: snap?.error,
           })
@@ -777,7 +866,7 @@ export async function runClaudeWeb2Api(
               body: JSON.stringify(createBody),
             });
             if (createRes.status === 429) {
-              finish({ limitReached: true, error: "WEB_LIMIT_REACHED: HTTP 429 no Claude." });
+              finish({ limitReached: true, accountLimit: true, retryAfter: createRes.headers.get("retry-after"), error: "WEB_LIMIT_REACHED: HTTP 429 no Claude." });
               return;
             }
             if (!createRes.ok) {
@@ -866,7 +955,7 @@ export async function runClaudeWeb2Api(
 
           if (compRes.status === 429 || compRes.status === 413) {
             window.__gbClaudeConvId = null;
-            finish({ limitReached: true, error: "WEB_LIMIT_REACHED: HTTP " + compRes.status + " no Claude." });
+            finish({ limitReached: true, accountLimit: compRes.status === 429, retryAfter: compRes.headers.get("retry-after"), error: "WEB_LIMIT_REACHED: HTTP " + compRes.status + " no Claude." });
             return;
           }
           if (!compRes.ok || !compRes.body) {
@@ -1150,7 +1239,7 @@ export async function runGeminiWeb2Api(
             let resp = await doGenerate(modelHeaders);
 
             if (resp.status === 429 || resp.status === 413) {
-              finish({ limitReached: true, error: "WEB_LIMIT_REACHED: HTTP " + resp.status + " no Gemini." });
+              finish({ limitReached: true, accountLimit: resp.status === 429, retryAfter: resp.headers.get("retry-after"), error: "WEB_LIMIT_REACHED: HTTP " + resp.status + " no Gemini." });
               return;
             }
             if (resp.status === 403) {
@@ -1427,7 +1516,7 @@ export async function runGrokWeb2Api(
           if (
             isFreeSpec &&
             cfg.modelMode !== "MODEL_MODE_FAST" &&
-            (directRes.status === 429 || directRes.status === 403 || directRes.status === 400)
+            directRes.status === 400
           ) {
             directRes = await sendGrokRequest("MODEL_MODE_FAST", undefined, cfg.isReasoning);
           }
@@ -1446,9 +1535,9 @@ export async function runGrokWeb2Api(
             }
             window.__gbGrokConvId = null;
             if (existingConvId) {
-              finish({ limitReached: true, error: "WEB_LIMIT_REACHED: HTTP " + directRes.status + " no Grok." });
+              finish({ limitReached: true, accountLimit: directRes.status === 429, retryAfter: directRes.headers.get("retry-after"), error: "WEB_LIMIT_REACHED: HTTP " + directRes.status + " no Grok." });
             } else {
-              finish({ error: "Limite temporário de mensagens da sua conta no Grok atingido (HTTP " + directRes.status + "). Aguarde a renovação da cota ou faça upgrade no Grok." });
+              finish({ limitReached: true, accountLimit: directRes.status === 429, retryAfter: directRes.headers.get("retry-after"), error: "WEB_LIMIT_REACHED: HTTP " + directRes.status + " no Grok." });
             }
             return;
           }
@@ -1816,7 +1905,7 @@ async function runChatGptWeb2ApiInner(
             if (isConvEndpoint) {
               if (r.status === 429 || r.status === 413) {
                 streamDone = true;
-                finish({ limitReached: true, error: "WEB_LIMIT_REACHED: HTTP " + r.status + " no ChatGPT." });
+                finish({ limitReached: true, accountLimit: r.status === 429, retryAfter: r.headers.get("retry-after"), error: "WEB_LIMIT_REACHED: HTTP " + r.status + " no ChatGPT." });
                 return r;
               }
               if (r.status === 403 || r.status === 402 || r.status === 404 || r.status === 400 || r.status === 422) {

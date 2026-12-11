@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "scope": "Testes da biblioteca Rust do instalador, sem executar instalação ou produto.",
+  "command": "cargo test --manifest-path native/installer/Cargo.toml --no-default-features --lib --locked --quiet",
+  "result": {"passed": 12, "failed": 0, "ignored": 0, "exit_code": 0},
+  "earlier_attempt": {
+    "command": "cargo test --manifest-path native/installer/Cargo.toml --lib --quiet",
+    "exit_code": 1,
+    "error": "Payload real ausente",
+    "cause": "O comando inicial habilitou a feature padrão standalone. A execução de biblioteca exige --no-default-features.",
+    "product_or_installer_executed": false
+  },
+  "limits": ["A biblioteca não prova metadados do setup, instalação, reinstalação ou preservação do perfil no executável final.", "A tentativa inicial não foi reclassificada como aprovação; nenhuma rodada foi somada como teste novo."]
+}

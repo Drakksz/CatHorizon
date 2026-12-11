@@ -1,8 +1,101 @@
 # Documentação própria CatHorizon
 
 O site canônico está em `source/packages/v5-web/assets/docs/`. A documentação
-da versão `0.6.0` descreve os contratos observados no source,
-sem atribuir à versão nova resultados históricos da `0.5.0`.
+da árvore atual acompanha a `0.7.0` aprovada localmente; publicação remota exige
+recibo separado. A `0.6.0` é o baseline histórico. Os guias descrevem contratos existentes, sem anunciar
+recursos planejados como já implementados ou herdar provas da versão anterior.
+
+## Atualização 0.7.0
+
+O [mapa de fontes](source-map.md) separa Web Models, integrações de clientes e
+compatibilidade de UI/wallpaper por contrato e responsável. Implementações,
+provas de fonte e falhas anteriores estão nos relatórios `release-0.7.0-*`;
+o estado verificável está em
+[version-0.7.0-validation.md](../analysis/version-0.7.0-validation.md).
+UI passou 26 checks novos e 15 regressões em navegador de fixture. Web Models
+revisão 2 passou 26/138, substituindo 25/131; clientes, 43/260 e tipos dos quatro
+arquivos sem diagnósticos; estado/wallpaper, 32/145. PC tem 8/86 e dez checks WPF,
+com grafo 1.094 sem diagnósticos; canvas, 16 facades; wrappers QA, 44 selftests.
+Essas provas de fonte não são execução de clientes reais. O motor integrado
+tem recibos separados: produto 103/103, painéis em navegador 10/10, 16 GETs
+de assets vinculados ao manifesto, sessões 15/15 e gateway 56+54.
+
+O motor é `20261211-193904-153b53`/`c37c655f…`, 309900800 bytes, com manifesto
+`8f4983d5…` de 1828 fontes e 2979 assets. O selo
+`070-stable-candidate-1` passou em `check-only []`, preservando 184 inputs
+históricos. Três PNGs compilados, incluindo Docs, foram revistos sem achados P2;
+não aprovam todas as telas. O canvas ficou indisponível na rota passiva, sem
+converter os 16 checks de fonte em prova visual compilada.
+
+O main atualizou `source/packages/v5-web/assets/docs/index.html`: badge neutro
+`0.7.0`, guias de contas/navegador/quota, planos de clientes e ações por janela.
+O arquivo possui 45309 bytes, SHA-256
+`d75bc4dccaadb2537c6506cbe50131537418cbd0fe40d22ac3315944a5f0fc15`,
+registrado em `analysis/release-0.7.0-coordinator-source-checks-final.json`.
+A leitura conferiu 12 guias, 71 IDs únicos, links locais e os dois ícones oficiais.
+O auxiliar documental não altera os assets nesta fase. CSS/pesquisa/ícones
+permanecem com seus bytes anteriores. O badge não declara publicação.
+
+O bootstrap antes da montagem passou em seis cenários focados, registrados no
+recibo UI novo; os 26+15 anteriores não foram repetidos ou reatribuídos ao novo
+bootstrap. Ele aguarda a instância de sincronização autenticada na origem atual,
+por até 1400 ms; erro/timeout libera montagem, descarta resposta tardia e não
+envia defaults. OFF local prevalece. O host nativo `0.7.0+local` tem prova
+própria, sem iniciar o motor. O grafo integrado do servidor passou em 1.207
+arquivos sem diagnósticos. Depois da recusa real de teste MIT histórico fora
+do build, a correção de herança de procedência passou 20 testes sintéticos,
+incluindo os 18 anteriores, sem aplicar selo naquela prova. Os guards finais
+passaram 22/22 e o dry-run completo real em
+`release-0.7.0-provenance-web-inheritance-fix.json`; o selo posterior tem recibo
+próprio. Transporte passou 19/114, com duas falhas legadas reproduzidas no
+baseline e preservadas.
+
+A verificação de originais `0.7.0` registra 19 conferidos, 17 iguais e duas
+divergências, exit 1, com os mesmos hashes externos da estabilidade `0.6.0`.
+Os recibos de fonte continuam distintos dos resultados compilados. Entre eles estão
+`release-0.7.0-integrated-types.json`, `release-0.7.0-originals.json` e
+`release-0.7.0-provenance-inheritance-fix.json`, sob `analysis/`.
+
+O setup `4038600c…` passou 13/13 em GUI sem instalar. O recibo separado
+`release-0.7.0-installation.json` confirma instalação/reinstalação reais em
+100%, 39/39 arquivos cada, com 18 configurações, dois DB/WAL e um JSONC original
+preservados após cada fase, além de HKCU/PATH/atalhos/scripts conferidos.
+A UI instalada passou 11/11 em
+`analysis/release-0.7.0-installed-ui-accepted.json`, com quatro fingerprints
+do perfil iguais e quatro checkpoints do browser iguais. Quatro defaults
+seguros antes ausentes foram adicionados e selados antes da interação,
+preservando valores existentes e OFF. Um espelhamento inicial foi suprimido
+somente pelo QA (`migration_suppressed:1`), sem escrita no backend ou contagem
+como no-op; POST real tem prova nos 103 contratos com perfil temporário.
+O fechamento exigiu forçar o Job próprio após `WM_CLOSE`, root parado/árvore
+vazia, espera Windows 0 e exit 1; não foi saída natural. O main aprovou os
+18 gates de `analysis/release-0.7.0-acceptance.json`. Publicação e Source ZIP
+com os documentos finais continuam sob responsabilidade do main.
+Xingchi tem prova real separada de 18/18, um prompt
+e um HTTP 200 Responses SSE em 8,488 s, sem fallback/retry, JSONC intacto e
+perfil/DB temporários removidos; não demonstra outros modelos ou clientes.
+Os oito textos não compilados têm freeze em
+`analysis/release-0.7.0-docs-final.json`; os freezes pré-build permanecem
+históricos. Nenhum asset do site foi editado por esta rodada documental.
+A primeira UI instalada permanece falha agregada em
+`analysis/release-0.7.0-installed-ui.json`, apesar dos 11 checks funcionais e
+quatro checkpoints de perfil iguais. Os ajustes de guard/cleanup pertencem
+somente ao harness; as capturas instaladas permanecem privadas.
+A segunda `analysis/release-0.7.0-installed-ui-final.json` falhou antes dos
+checks por inicialização de chaves ausentes no browser, com três checkpoints
+de perfil iguais e cleanup confirmado. A revisão visual privada refere-se à
+primeira tentativa; a segunda não gerou capturas. A terceira,
+`analysis/release-0.7.0-installed-ui-verified.json`, também falhou antes dos
+checks e permanece intacta. O guard final passou 30 selftests e 78 caches CSS
+gerados: faltava `larpcode-ink` na whitelist, e CSS Ink já passava; o caso
+`color-mix` era independente. A execução aceita posterior tem recibo próprio,
+sem reatribuir as imagens antigas ou provar OFF global/handoff pelas capturas.
+
+A limpeza posterior solicitada inclui outputs locais finais após conferência
+remota, com documentos/manifestos/evidências arquivados. A SOURCE editável,
+snapshot e instalação/perfil serão preservados; este freeze não registra
+exclusões ou espaço liberado. A reconstrução continua documentada a partir
+dos fontes e dependências obtidas de payload publicado e verificado.
 
 ## Arquivos e publicação estática
 
@@ -23,6 +116,8 @@ HTML usa CSP `self` e arquivos são revalidados com `no-cache`. HTML referencia
 CSS/JS por caminhos absolutos `/docs/docs.css` e `/docs/docs.js`, inclusive no
 acesso sem barra final. Não há script inline, `eval` ou manipulador inline.
 
+## Baseline publicado 0.6.0
+
 O motor final `20261211-072633-2a65ba`, selo `060-stable-candidate-4`, incorpora
 os cinco recursos Docs. As provas compiladas passaram 31/31; a WebView2 real
 instalada passou 15/15, incluindo quatro checks Docs e onze regressões do app.
@@ -37,6 +132,8 @@ após cada etapa. A entrega foi publicada stable/latest como `v0.6.0`, commit
 `analysis/release-0.6.0-stability-setup.json`. O aceite local está em
 `analysis/release-0.6.0-stability-acceptance.json`; o fechamento forçado do Job
 e os dois avisos após fechamento estão preservados no recibo instalado.
+O main confirmou o push documental posterior da branch em
+`d6f95efe1100a343b2ded50e94559ce311da4595`, sem substituir os assets/tag.
 
 O inventário do candidato conserva `NOASSERTION` nos registros HTML/CSS/JS dos
 Docs, sem origem independente explícita. O achado P3 de
@@ -54,7 +151,7 @@ usa papel claro. Logo, favicon e demais recursos permanecem locais, com CSP `sel
 
 O HTML é destinado ao usuário: passos práticos, opções e limites úteis, sem
 relatórios de QA, hashes de build ou instruções de coordenação nos guias.
-Manter o badge neutro `0.6.0` e o link `/releases/latest`. O estado
+Manter o badge neutro `0.7.0` e o link `/releases/latest`. O estado
 da publicação permanece separado dos contratos documentados.
 
 Proxy, catálogo público e atualização de JBs foram conferidos nos módulos finais,
@@ -84,7 +181,7 @@ As identidades externas estão em `release.json` e `SHA256SUMS` da release.
 
 Os oito documentos da tag, do Source ZIP e dos assets conservam o freeze
 pré-publicação identificado por `analysis/release-0.6.0-stability-docs-final.json`.
-Os textos atuais da árvore de fontes registram publicação e limpeza posteriores,
+Os textos daquela etapa registraram publicação e limpeza posteriores,
 sem alterar aquele retrato, os assets ou o motor. As notas públicas enviadas à
 release são `analysis/release-0.6.0-publication-notes.md`; não substituem o
 histórico dos relatórios de freeze. A prova estática 63/63 anterior permanece
@@ -98,7 +195,7 @@ candidatos ignorados. O total disjunto é 20.866.090.063 bytes lógicos
 As 20 pastas de backup, 331 arquivos listados fora da seleção e todos os não
 listados foram preservados, assim como fontes, perfis, pessoais/alterados,
 documentos e manifestos. Não é medida de espaço físico liberado ou limpeza
-de todo o PC. Os oito textos atuais da branch e sua verificação local constam
+de todo o PC. Os oito textos pós-publicação daquela etapa e sua verificação constam
 em `analysis/release-0.6.0-stability-docs-published.json`; o freeze anterior e
 os artefatos publicados continuam intactos, sem nova rodada de testes do produto.
 
@@ -118,6 +215,15 @@ Abrir `index.html` diretamente em `file://` não resolve URLs absolutas `/docs/`
 
 Edite os arquivos canônicos diretamente; não mantenha uma segunda cópia HTML.
 Confira os contratos no [mapa de fontes](source-map.md) antes de alterar os guias.
+Nesta rodada, o main é proprietário exclusivo dos assets incorporados; auxiliar 5
+mantém os oito textos não compilados. O freeze desses textos está em
+`analysis/release-0.7.0-docs-prebuild-2.json`; os recibos anteriores
+`analysis/release-0.7.0-docs-prebuild.json` e
+`analysis/release-0.7.0-docs.json` permanecem históricos, sem regeneração.
 Preserve campos, métodos HTTP, números, negações e limites. Credenciais dos
 exemplos são placeholders; não inserir conteúdo do perfil nem capturas privadas.
-Novos resultados da versão pertencem a `analysis/version-0.6.0-validation.md`.
+Novos resultados pertencem a `analysis/version-0.7.0-validation.md`; os recibos
+`0.6.0` permanecem congelados. O P3 histórico continua `NOASSERTION`.
+A avaliação de autoria independente dos três arquivos próprios dos Docs pode
+fundamentar proposta de licença para o inventário novo, sob responsabilidade do
+main; não altera o material recuperado ou a classificação da release publicada.

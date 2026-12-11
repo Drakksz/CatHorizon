@@ -1,0 +1,983 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "status": "passed_compiled_update_contracts",
+  "checks": [
+    {
+      "name": "locked_engine_identity",
+      "passed": true
+    },
+    {
+      "name": "owned_engine_ready_before_contracts",
+      "passed": true
+    },
+    {
+      "name": "owned_pid_version",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset_index.html",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset__assets/index-DwT3m3xH.js",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset__assets/index-DQ8o4doe.js",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset__assets/cathorizon-ui-bootstrap.js",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset__assets/cathorizon-client-integrations.js",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset__assets/cathorizon-client-integrations.css",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset__assets/shell-LvijhyD3.js",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset__assets/shell-CmccDd-N.js",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset__assets/cathorizon-studio.js",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset__assets/logo-_3Tz97HL.js",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset_docs/index.html",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset_docs/docs.js",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset_docs/docs.css",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset_docs/cathorizon-icon.png",
+      "passed": true
+    },
+    {
+      "name": "compiled_asset_docs/favicon.png",
+      "passed": true
+    },
+    {
+      "name": "save_provider_responses",
+      "passed": true
+    },
+    {
+      "name": "relay_fixture_received_responses",
+      "passed": true
+    },
+    {
+      "name": "native_relay_preserved_responses",
+      "passed": true
+    },
+    {
+      "name": "save_provider_chat",
+      "passed": true
+    },
+    {
+      "name": "relay_fixture_received_chat",
+      "passed": true
+    },
+    {
+      "name": "native_relay_preserved_chat",
+      "passed": true
+    },
+    {
+      "name": "save_provider_gemini",
+      "passed": true
+    },
+    {
+      "name": "relay_fixture_received_gemini",
+      "passed": true
+    },
+    {
+      "name": "native_relay_preserved_gemini",
+      "passed": true
+    },
+    {
+      "name": "three_explicit_local_relay_requests",
+      "passed": true
+    },
+    {
+      "name": "relay_off_preserved",
+      "passed": true
+    },
+    {
+      "name": "management_auth_/_larpcode/ui-state",
+      "passed": true
+    },
+    {
+      "name": "management_auth_/_larpcode/web-models/status",
+      "passed": true
+    },
+    {
+      "name": "management_auth_/_larpcode/unlimited",
+      "passed": true
+    },
+    {
+      "name": "ui_state_initial_empty",
+      "passed": true
+    },
+    {
+      "name": "ui_strings_opaque_and_sensitive_keys_excluded",
+      "passed": true
+    },
+    {
+      "name": "ui_null_removes_and_nonstring_does_not_coerce",
+      "passed": true
+    },
+    {
+      "name": "ui_state_durable_bytes",
+      "passed": true
+    },
+    {
+      "name": "ui_cross_origin_mutation_refused",
+      "passed": true
+    },
+    {
+      "name": "wallpaper_initial_missing",
+      "passed": true
+    },
+    {
+      "name": "wallpaper_binary_upload",
+      "passed": true
+    },
+    {
+      "name": "wallpaper_binary_roundtrip",
+      "passed": true
+    },
+    {
+      "name": "wallpaper_bad_magic_preserves_previous",
+      "passed": true
+    },
+    {
+      "name": "wallpaper_explicit_delete",
+      "passed": true
+    },
+    {
+      "name": "studio_off_and_bytes_independent",
+      "passed": true
+    },
+    {
+      "name": "web_four_provider_status_passive",
+      "passed": true
+    },
+    {
+      "name": "web_private_metadata_excluded",
+      "passed": true
+    },
+    {
+      "name": "web_action_auth_browser",
+      "passed": true
+    },
+    {
+      "name": "web_action_auth_login",
+      "passed": true
+    },
+    {
+      "name": "web_action_auth_verify",
+      "passed": true
+    },
+    {
+      "name": "web_action_auth_close-browser",
+      "passed": true
+    },
+    {
+      "name": "web_action_auth_disconnect",
+      "passed": true
+    },
+    {
+      "name": "web_action_auth_test",
+      "passed": true
+    },
+    {
+      "name": "web_action_auth_select-account",
+      "passed": true
+    },
+    {
+      "name": "web_action_auth_reset-cooldown",
+      "passed": true
+    },
+    {
+      "name": "web_action_auth_refresh-quota",
+      "passed": true
+    },
+    {
+      "name": "web_account_selected_without_browser",
+      "passed": true
+    },
+    {
+      "name": "web_cooldown_reset_preserves_remote_exhaustion",
+      "passed": true
+    },
+    {
+      "name": "web_empty_pool_quota_refresh_is_error",
+      "passed": true
+    },
+    {
+      "name": "web_browser_auto_explicit_without_launch",
+      "passed": true
+    },
+    {
+      "name": "web_unsupported_browser_install_refused",
+      "passed": true
+    },
+    {
+      "name": "web_account_traversal_refused",
+      "passed": true
+    },
+    {
+      "name": "web_foreign_origin_refused",
+      "passed": true
+    },
+    {
+      "name": "web_unknown_local_metadata_preserved",
+      "passed": true
+    },
+    {
+      "name": "web_corrupt_accounts_error_preserves_bytes",
+      "passed": true
+    },
+    {
+      "name": "client_status_passive_redacted_four_targets",
+      "passed": true
+    },
+    {
+      "name": "client_gateway_model_catalog_exact",
+      "passed": true
+    },
+    {
+      "name": "client_excluded_model_refused",
+      "passed": true
+    },
+    {
+      "name": "owned_gateway_enabled_for_client_confirmation",
+      "passed": true
+    },
+    {
+      "name": "client_plan_no_mutation_claude-code",
+      "passed": true
+    },
+    {
+      "name": "client_confirmation_required_claude-code",
+      "passed": true
+    },
+    {
+      "name": "client_stale_fingerprint_refused_claude-code",
+      "passed": true
+    },
+    {
+      "name": "client_configured_without_launch_claude-code",
+      "passed": true
+    },
+    {
+      "name": "claude_preserves_comments_and_environment",
+      "passed": true
+    },
+    {
+      "name": "client_original_backup_bound_claude-code",
+      "passed": true
+    },
+    {
+      "name": "client_restore_is_preview_claude-code",
+      "passed": true
+    },
+    {
+      "name": "client_restore_exact_and_backup_kept_claude-code",
+      "passed": true
+    },
+    {
+      "name": "client_plan_no_mutation_codex",
+      "passed": true
+    },
+    {
+      "name": "client_confirmation_required_codex",
+      "passed": true
+    },
+    {
+      "name": "client_stale_fingerprint_refused_codex",
+      "passed": true
+    },
+    {
+      "name": "client_configured_without_launch_codex",
+      "passed": true
+    },
+    {
+      "name": "codex_additive_profile_preserves_default_reasoning",
+      "passed": true
+    },
+    {
+      "name": "client_original_backup_bound_codex",
+      "passed": true
+    },
+    {
+      "name": "client_restore_is_preview_codex",
+      "passed": true
+    },
+    {
+      "name": "client_restore_exact_and_backup_kept_codex",
+      "passed": true
+    },
+    {
+      "name": "manual_client_export_redacted_cursor",
+      "passed": true
+    },
+    {
+      "name": "manual_export_credential_explicit_cursor",
+      "passed": true
+    },
+    {
+      "name": "manual_client_export_redacted_antigravity",
+      "passed": true
+    },
+    {
+      "name": "manual_export_credential_explicit_antigravity",
+      "passed": true
+    },
+    {
+      "name": "client_foreign_origin_refused",
+      "passed": true
+    },
+    {
+      "name": "client_final_status_restored_without_claimed_quota",
+      "passed": true
+    },
+    {
+      "name": "owned_gateway_disabled_after_client_checks",
+      "passed": true
+    },
+    {
+      "name": "compiled_panels_authenticated_temp_engine",
+      "passed": true
+    },
+    {
+      "name": "compiled_panels_asset_sha256",
+      "passed": true
+    },
+    {
+      "name": "compiled_web_models_pool",
+      "passed": true
+    },
+    {
+      "name": "compiled_web_models_exhaustion_and_controls",
+      "passed": true
+    },
+    {
+      "name": "compiled_client_panels_passive",
+      "passed": true
+    },
+    {
+      "name": "compiled_client_gateway_catalog_and_mask",
+      "passed": true
+    },
+    {
+      "name": "compiled_docs_new_guides",
+      "passed": true
+    },
+    {
+      "name": "compiled_motion_reduced_when_available",
+      "passed": true
+    },
+    {
+      "name": "compiled_panels_state_preserved",
+      "passed": true
+    },
+    {
+      "name": "compiled_panels_network_and_cleanup",
+      "passed": true
+    },
+    {
+      "name": "compiled_panels_passed",
+      "passed": true
+    },
+    {
+      "name": "autojb_off_bytes_preserved",
+      "passed": true
+    },
+    {
+      "name": "no_additional_upstream_requests",
+      "passed": true
+    }
+  ],
+  "recorded_at_utc": "2026-12-11T22:46:06.680906+00:00",
+  "engine_sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+  "compiled_inputs_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+  "harnesses": [
+    {
+      "path": "tools/check_070_product.py",
+      "sha256": "8889fbefb3a6fc271076c1c64f2ac1b298b882f9049de6d7e8d47b172e7ab313"
+    },
+    {
+      "path": "tools/check_070_compiled_panels.py",
+      "sha256": "8befdaa5b6ab97d097cbae6aa2493cca02e06b761a21fbad890982b9f068228a"
+    },
+    {
+      "path": "tools/check_070_session_runtime.py",
+      "sha256": "6486c916fd9fc8e42d3625f3c83316a98e1e75a7ee599ef2141adcda3f2bafd5"
+    }
+  ],
+  "personal_profile_used": false,
+  "external_model_called": false,
+  "external_client_configuration_changed": false,
+  "browser": {
+    "schema_version": 1,
+    "version": "0.7.0",
+    "success": true,
+    "recorded_at_utc": "2026-12-11T22:46:11.541750+00:00",
+    "scope": "Passive compiled-engine UI; disposable browser context and caller-owned TEMP engine profile",
+    "checks": [
+      {
+        "name": "compiled_panels_authenticated_temp_engine",
+        "passed": true,
+        "evidence": {
+          "loopback": true,
+          "credentials_scoped_to_origin": true,
+          "engine_tmp_inside_harness": true
+        }
+      },
+      {
+        "name": "compiled_panels_asset_sha256",
+        "passed": true,
+        "evidence": {
+          "verified_gets": 16,
+          "expected_source": "caller-verified compiled manifest"
+        }
+      },
+      {
+        "name": "compiled_web_models_pool",
+        "passed": true,
+        "evidence": {
+          "chatgpt_accounts": 2,
+          "providers": 4,
+          "identity": "synthetic account IDs only"
+        }
+      },
+      {
+        "name": "compiled_web_models_exhaustion_and_controls",
+        "passed": true,
+        "evidence": {
+          "remote_exhaustion_visible": true,
+          "account_labels_hidden": true,
+          "actions_invoked": []
+        }
+      },
+      {
+        "name": "compiled_client_panels_passive",
+        "passed": true,
+        "evidence": {
+          "clients": 4,
+          "restored_before_ui": true,
+          "plan_or_apply_requested": false
+        }
+      },
+      {
+        "name": "compiled_client_gateway_catalog_and_mask",
+        "passed": true,
+        "evidence": {
+          "catalog_models": 1,
+          "gateway_disabled": true,
+          "credential_masked": true,
+          "exact_models_from_compiled_status": true,
+          "selection_checks": [
+            {
+              "client": "claude-code",
+              "remembered_selection": true,
+              "selection_matches_status": true,
+              "plan_disabled_matches_selection": true
+            },
+            {
+              "client": "codex",
+              "remembered_selection": true,
+              "selection_matches_status": true,
+              "plan_disabled_matches_selection": true
+            },
+            {
+              "client": "cursor",
+              "remembered_selection": false,
+              "selection_matches_status": true,
+              "plan_disabled_matches_selection": true
+            },
+            {
+              "client": "antigravity",
+              "remembered_selection": false,
+              "selection_matches_status": true,
+              "plan_disabled_matches_selection": true
+            }
+          ]
+        }
+      },
+      {
+        "name": "compiled_docs_new_guides",
+        "passed": true,
+        "evidence": {
+          "guides": [
+            "provedores-web-models",
+            "gateway-integracoes"
+          ],
+          "scripts_loaded_from_engine": true
+        }
+      },
+      {
+        "name": "compiled_motion_reduced_when_available",
+        "passed": true,
+        "evidence": {
+          "reduced_motion_requested": true,
+          "canvas_tested": false,
+          "scope": "No prompt, account or session POST is allowed",
+          "skip_reason": "Composer canvas unavailable through the passive draft route"
+        }
+      },
+      {
+        "name": "compiled_panels_state_preserved",
+        "passed": true,
+        "evidence": {
+          "web_accounts_unchanged": true,
+          "client_bindings_unchanged": true,
+          "gateway_still_disabled": true
+        }
+      },
+      {
+        "name": "compiled_panels_network_and_cleanup",
+        "passed": true,
+        "evidence": {
+          "external_browser_requests_forwarded": 0,
+          "external_attempts_blocked": 0,
+          "unauthorized_mutations_forwarded": 0,
+          "ui_state_posts_inside_confirmed_temp": 1,
+          "cleanup": {
+            "context_closed": true,
+            "browser_closed": true,
+            "playwright_stopped": true
+          }
+        }
+      }
+    ],
+    "screenshots": [
+      {
+        "name": "compiled-web-models-pool.png",
+        "sha256": "995621c23b58b013579042a548ca2085baf71059d5127d8c690a8dfbe469c562",
+        "bytes": 139785,
+        "synthetic_harness_data": true,
+        "local_paths_masked": true
+      },
+      {
+        "name": "compiled-client-integrations.png",
+        "sha256": "d194b4002c60f639576ce322758f6f70e621ab94961b66ac3afc1b3fe181456d",
+        "bytes": 131008,
+        "synthetic_harness_data": true,
+        "local_paths_masked": true
+      },
+      {
+        "name": "compiled-docs-client-guide.png",
+        "sha256": "ddef045a790a7397f75d59abb42e9756529088d934d3c8794f87d1c9c608176b",
+        "bytes": 146835,
+        "synthetic_harness_data": true,
+        "local_paths_masked": true
+      }
+    ],
+    "asset_gets": [
+      {
+        "path": "index.html",
+        "status": 200,
+        "sha256": "517edf9d82db6821cb28c5e94acc32014819e9f1c086f58b9fc6fede8d931d47",
+        "bytes": 8433,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/index-DwT3m3xH.js",
+        "status": 200,
+        "sha256": "43893f82ceb32ac41c410818ed57c4e7652ed5324db72f3029458377380e6291",
+        "bytes": 1423434,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/index-DQ8o4doe.js",
+        "status": 200,
+        "sha256": "cae844a953649e7c2778dafb79f1cfb47dc02b6c2d7c5f99c931127dee29881d",
+        "bytes": 1407752,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-ui-bootstrap.js",
+        "status": 200,
+        "sha256": "7337ab88ef530a4798eb554c692c4e9259363c803a920bc10871f271acca6c44",
+        "bytes": 3217,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-client-integrations.js",
+        "status": 200,
+        "sha256": "44ee69d5f814048180ac7e84a2172e5215fba1947d3060708b4c2bc6589f0d9d",
+        "bytes": 43290,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-client-integrations.css",
+        "status": 200,
+        "sha256": "9bc5c919af2e54c2fd1dadd3c7f8230195127135ded0b8aac741d87c4cd71b64",
+        "bytes": 4136,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/shell-LvijhyD3.js",
+        "status": 200,
+        "sha256": "d11b519e7498eb5448b572b24ff1a134346312b6fb65b89f486d7eca81845eb5",
+        "bytes": 536027,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/shell-CmccDd-N.js",
+        "status": 200,
+        "sha256": "76daea2a2077067380d193e35ee7e05fa4ff6bd5635f73145c33630382c0bd22",
+        "bytes": 458728,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-studio.js",
+        "status": 200,
+        "sha256": "13db783545d5bd9c549e163255cc72467d8a90098273db345269c022fb00799c",
+        "bytes": 145804,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-studio.css",
+        "status": 200,
+        "sha256": "bae25f077c4e6496949fb292f4423c3fa6796f0f6156f31cb45337e7fa9ae6e7",
+        "bytes": 25988,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/logo-_3Tz97HL.js",
+        "status": 200,
+        "sha256": "7b9ddfbe9d823beeb7b4d00fc7e5e64f72b78b1ada4e037d5a82b14a7d728941",
+        "bytes": 422541,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "docs/index.html",
+        "status": 200,
+        "sha256": "d75bc4dccaadb2537c6506cbe50131537418cbd0fe40d22ac3315944a5f0fc15",
+        "bytes": 45309,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "docs/docs.js",
+        "status": 200,
+        "sha256": "daa501025d11fefcec9fa2ed5b56c6d8a7ebd858b7fe24bd6beba1839db0a022",
+        "bytes": 6097,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "docs/docs.css",
+        "status": 200,
+        "sha256": "bbd6c644240ffc233cfb0e3de92fc35553cc61c0f8d442bd304b704888ddb34f",
+        "bytes": 11727,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "docs/cathorizon-icon.png",
+        "status": 200,
+        "sha256": "ea6d2292e45d3564aec036eabe684a63dc91805b1ff9fb6cde2c768a6e4f9d43",
+        "bytes": 33117,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "docs/favicon.png",
+        "status": 200,
+        "sha256": "edbeb6f03308cb1f6eaf703ff5a2da4126eb9cb2a812341ed7774221dff1cf91",
+        "bytes": 1979,
+        "matches_compiled_manifest": true
+      }
+    ],
+    "error": null,
+    "errors": {
+      "page": [],
+      "console": [],
+      "http": [],
+      "request": []
+    },
+    "network": {
+      "blocked_external": [],
+      "blocked_mutations": [],
+      "blocked_websockets": 0,
+      "allowed_ui_state_posts": 1,
+      "forwarded_other_mutations": 0,
+      "same_origin_basic_requests": 409,
+      "expected_blocked_console": 0,
+      "same_origin_gets": {
+        "/_assets/FileTree-DFGAPl4p.js": 2,
+        "/_assets/IBMPlexMono-Text-BtGO5jh3.woff2": 2,
+        "/_assets/JNCCF6MP-CT4mMYxX.js": 2,
+        "/_assets/LP6E37CW-CwzTDif9.js": 2,
+        "/_assets/OGE3DKII-DsLoLIY-.js": 2,
+        "/_assets/SOM3K36D-C1_aAxJ-.js": 2,
+        "/_assets/UGE6PPGT-LoUT8twA.js": 2,
+        "/_assets/UKTBL2JL-DK19neNV.js": 2,
+        "/_assets/VI7QYH27-YkSt2TIl.js": 2,
+        "/_assets/YFEENJN5-Dn_ZlMzi.js": 2,
+        "/_assets/ZZYKR3VO-C5ejgIrs.js": 2,
+        "/_assets/appendItems-ZKfnZOLG.js": 2,
+        "/_assets/br-BD22z12I.js": 2,
+        "/_assets/br-BLnFNSFV.js": 2,
+        "/_assets/br-BQWa8uwk.js": 2,
+        "/_assets/br-Bc33L4FW.js": 2,
+        "/_assets/br-BcajVH5k.js": 2,
+        "/_assets/br-CYu41_P5.js": 2,
+        "/_assets/br-Cg4MZhzu.js": 2,
+        "/_assets/br-CjnH2Nes.js": 2,
+        "/_assets/br-CnEJXWB3.js": 2,
+        "/_assets/br-DccaFn1W.js": 2,
+        "/_assets/br-XkHP9oDl.js": 2,
+        "/_assets/browser-CtS8YPeC.js": 2,
+        "/_assets/builtin-Cn-9AMsG.js": 2,
+        "/_assets/button-JBQJKnwd.css": 2,
+        "/_assets/button-OngjAQ2b.js": 2,
+        "/_assets/cathorizon-access.css": 2,
+        "/_assets/cathorizon-access.js": 2,
+        "/_assets/cathorizon-client-integrations.css": 1,
+        "/_assets/cathorizon-client-integrations.js": 2,
+        "/_assets/cathorizon-composer-actions.js": 1,
+        "/_assets/cathorizon-jb-library.css": 2,
+        "/_assets/cathorizon-jb-library.js": 2,
+        "/_assets/cathorizon-onboarding.css": 2,
+        "/_assets/cathorizon-onboarding.js": 2,
+        "/_assets/cathorizon-studio.css": 2,
+        "/_assets/cathorizon-studio.js": 2,
+        "/_assets/cathorizon-ui-bootstrap.js": 2,
+        "/_assets/cathorizon-usage.css": 2,
+        "/_assets/cathorizon-usage.js": 2,
+        "/_assets/checkbox-D-KAzRNs.css": 1,
+        "/_assets/checkbox-OY8VtjTU.js": 1,
+        "/_assets/comment-note-2jcFBhoj.js": 1,
+        "/_assets/context-BRs7_cT0.js": 2,
+        "/_assets/core-BXqU3ikT.js": 2,
+        "/_assets/current-BIhNefvl.js": 2,
+        "/_assets/current-Bctsudka.css": 2,
+        "/_assets/current-tool-state-DTLyKfXf.js": 2,
+        "/_assets/desktop-native-BhP_3w8L.js": 2,
+        "/_assets/details-C9_YP5pB.js": 2,
+        "/_assets/dialog-BSoKTrP-.js": 1,
+        "/_assets/dialog-BUYQZsMU.css": 2,
+        "/_assets/dialog-CVhNi0n7.js": 2,
+        "/_assets/dialog-CVoJ3exU.css": 1,
+        "/_assets/dialog-Doyo_TVA.js": 2,
+        "/_assets/dialog-Dvko5aem.js": 1,
+        "/_assets/diff-changes-BvRRnTad.js": 2,
+        "/_assets/diff-changes-kktMd8h_.css": 2,
+        "/_assets/dist-3e61_V1I.js": 2,
+        "/_assets/dist-B9YgRPxJ.js": 2,
+        "/_assets/dist-BCzSB-0r.js": 2,
+        "/_assets/dist-BhESyvBA.js": 2,
+        "/_assets/dist-DugCKMb4.js": 2,
+        "/_assets/dist-QXOOOQd2.js": 2,
+        "/_assets/divider-BR7Q3lBt.js": 1,
+        "/_assets/divider-C-h6JRGT.css": 1,
+        "/_assets/encode-DO9V0ZMq.js": 2,
+        "/_assets/error-details-RPM5-A4i.js": 2,
+        "/_assets/esm-BX2NXyDK.js": 2,
+        "/_assets/eventListener-DveANrYu.js": 2,
+        "/_assets/file-BC3KQO-P.js": 2,
+        "/_assets/fuzzysort-ukaRp9PC.js": 2,
+        "/_assets/gambiarra-glitch-fx-BstKj5Fg.js": 2,
+        "/_assets/gambiarra-logo-DUqw1dSh.png": 2,
+        "/_assets/gui-B_ZczzYZ.js": 2,
+        "/_assets/hastToHtml-Byx83-2F.js": 2,
+        "/_assets/health-B_M5r_k4.js": 2,
+        "/_assets/helper-lIsiF35T.js": 2,
+        "/_assets/host-C9-LjY3o.js": 2,
+        "/_assets/host-apis-CxL00Ts6.js": 2,
+        "/_assets/i18n-Ce8SjTLp.js": 2,
+        "/_assets/icon-BDQzFLnz.css": 2,
+        "/_assets/icon-DBZoqc_u.js": 2,
+        "/_assets/icon-button-k4-w3twm.css": 2,
+        "/_assets/icon-button-tTjrRo1U.js": 2,
+        "/_assets/iconResolver-LI_36__T.js": 2,
+        "/_assets/image-studio-C7X_PFT9.js": 1,
+        "/_assets/image-studio-D8yS4C8Q.css": 1,
+        "/_assets/index-DwT3m3xH.js": 2,
+        "/_assets/index-HTq0aDIH.css": 2,
+        "/_assets/internal-DPEqReiF.js": 2,
+        "/_assets/keybind-BdU4y62Y.js": 2,
+        "/_assets/keybind-CLxpfiUC.css": 2,
+        "/_assets/language-BrHO2Rsk.js": 2,
+        "/_assets/lib-DZiL5pxo.js": 2,
+        "/_assets/line-comment-CtNj53uH.css": 2,
+        "/_assets/line-comment-DBd6-9yG.js": 2,
+        "/_assets/line-comment-annotations-BZHzt0e2.js": 2,
+        "/_assets/line-comment-annotations-v2-CSoWnYe0.js": 2,
+        "/_assets/line-comment-styles-DTQ2NmLf.js": 2,
+        "/_assets/list-CbT2bx-v.js": 2,
+        "/_assets/loader-D-4iAQbB.js": 2,
+        "/_assets/loader-g3VDrgIX.css": 2,
+        "/_assets/location-menu-V3CDcboY.js": 2,
+        "/_assets/location-workspace-DiBBNc0l.js": 2,
+        "/_assets/logo-DCH84Ql_.css": 1,
+        "/_assets/logo-_3Tz97HL.js": 1,
+        "/_assets/loop-BI4bKJ7M.js": 2,
+        "/_assets/machine-BJb30noj.js": 2,
+        "/_assets/markdown-Xw_m6zO6.js": 2,
+        "/_assets/mcp-BBv9uyIO.js": 2,
+        "/_assets/mcp-dialog-C_Ey2gzn.js": 1,
+        "/_assets/mcp-sign-in-3nwQA2ye.js": 2,
+        "/_assets/media-DLlXKv0u.js": 2,
+        "/_assets/menu-B1McHSKr.js": 2,
+        "/_assets/menu-Bis7zRqw.css": 2,
+        "/_assets/menu-scroll-C9Vf7cAY.js": 2,
+        "/_assets/menu-scroll-DvCj7oVt.css": 2,
+        "/_assets/method-BdS442G5.js": 1,
+        "/_assets/models-CNcsiO2r.js": 2,
+        "/_assets/motion-tuning-BWGaRYo_.js": 2,
+        "/_assets/oc-2-DVRU0rgV.js": 2,
+        "/_assets/open-in-app-ARFcHBMr.js": 2,
+        "/_assets/open-in-app-sdwqxKcO.css": 2,
+        "/_assets/palette-j3cmaOqN.js": 1,
+        "/_assets/panel-4wG8ygaP.js": 2,
+        "/_assets/panel-DnXoH1vz.js": 2,
+        "/_assets/panel-EioxnLXt.js": 2,
+        "/_assets/panel-OIl5pavE.js": 2,
+        "/_assets/parseDiffFromFile-DZH6vXBV.js": 2,
+        "/_assets/parts-CR0zQIGH.js": 2,
+        "/_assets/path-m0dFCAHb.js": 2,
+        "/_assets/persistent-pty-DnV75LQ0.js": 2,
+        "/_assets/pierre-tree-BprpOcao.js": 2,
+        "/_assets/preload-helper-Czpn1I53.js": 2,
+        "/_assets/preview-controls-Dh3weHb0.js": 2,
+        "/_assets/preview-controls-ENoSD2dV.css": 2,
+        "/_assets/project-avatar-BY0JVYFk.css": 2,
+        "/_assets/project-avatar-CaT-rJv6.js": 2,
+        "/_assets/promise-CKCZkyvx.js": 2,
+        "/_assets/radio-5xPa_fV5.css": 1,
+        "/_assets/radio-B8yeFXzS.js": 1,
+        "/_assets/redirect-paste-DvQRzgZc.js": 2,
+        "/_assets/reduced-nsQJmDHw.js": 2,
+        "/_assets/resolve-link-MAQ1eE_E.js": 2,
+        "/_assets/rolldown-runtime-hePW80VL.js": 2,
+        "/_assets/route-BjKTRUi0.js": 1,
+        "/_assets/route-BngGIpde.css": 1,
+        "/_assets/row-CCchnG4P.js": 1,
+        "/_assets/search-DjiAABzJ.js": 2,
+        "/_assets/search-list-CMjucGTa.css": 1,
+        "/_assets/search-lrVr4suS.css": 2,
+        "/_assets/section-D5ZV-FVn.js": 2,
+        "/_assets/select-BnNxmmTo.css": 2,
+        "/_assets/select-D_AClyqs.js": 2,
+        "/_assets/session-8b-msFne.js": 2,
+        "/_assets/session-diff-DgRnwotL.js": 2,
+        "/_assets/session-mention-CACczxAs.js": 2,
+        "/_assets/session-message-BRfjdhv1.js": 2,
+        "/_assets/session-review-v2-1PnZuDXf.js": 2,
+        "/_assets/session-review-v2-BjJ64mWN.css": 2,
+        "/_assets/session-review-v2-CAybd4vd.js": 2,
+        "/_assets/settings-CtvlOg5i.css": 2,
+        "/_assets/settings-V7WpzQvB.js": 2,
+        "/_assets/shared-events-BRO736Wd.js": 2,
+        "/_assets/shell-CSTBkFyH.css": 1,
+        "/_assets/shell-LvijhyD3.js": 1,
+        "/_assets/solid-DeAcEVSv.js": 2,
+        "/_assets/solid-DqNkeKnl.js": 2,
+        "/_assets/sticky-accordion-header-DNo3gSPt.js": 2,
+        "/_assets/store-Dd_eI9Ib.js": 2,
+        "/_assets/styles-DsEv4IO7.js": 2,
+        "/_assets/switch-BnJyeCOZ.js": 2,
+        "/_assets/switch-Cjpukgb6.css": 2,
+        "/_assets/tab-D27hTcaY.js": 2,
+        "/_assets/tabs-CyGMveLx.css": 2,
+        "/_assets/tabs-DWZmoxcf.js": 2,
+        "/_assets/text-field-Ca234CKw.js": 2,
+        "/_assets/text-input-CcEpDKKM.css": 2,
+        "/_assets/text-input-D5cDrw0p.js": 2,
+        "/_assets/textarea-CIBMZI2J.js": 2,
+        "/_assets/textarea-DD_8TfUY.css": 2,
+        "/_assets/time-D59Li_bU.js": 1,
+        "/_assets/toast-BWEndE8g.js": 2,
+        "/_assets/toast-H4Zvf7UO.css": 2,
+        "/_assets/tooltip-CLbg2OhN.css": 2,
+        "/_assets/tooltip-wFIVTIbq.js": 2,
+        "/_assets/tree-model-DCFbEdTu.js": 2,
+        "/_assets/truncated-text-C0uc212h.css": 2,
+        "/_assets/truncated-text-DNIfSYrk.js": 2,
+        "/_assets/unwrapDefault-ByDmBtHB.js": 2,
+        "/_assets/uuid-DhWL7h7D.js": 2,
+        "/_assets/virtualizer-50u64xeC.js": 2,
+        "/_assets/web-9Hb5TzXy.js": 2,
+        "/_assets/worker-CqK5tiBT.js": 2,
+        "/_cathorizon/client-integrations": 1,
+        "/_larpcode/gateway": 1,
+        "/_larpcode/studio/state": 2,
+        "/_larpcode/ui-state": 2,
+        "/_larpcode/warp-status": 2,
+        "/_larpcode/web-models/status": 1,
+        "/api/event": 2,
+        "/api/info": 2,
+        "/api/integration": 1,
+        "/api/location": 6,
+        "/api/model": 1,
+        "/api/project": 4,
+        "/api/provider": 1,
+        "/api/session": 1,
+        "/api/session/active": 2,
+        "/api/vcs": 2,
+        "/assets/Inter.ttf": 2,
+        "/cathorizon-local-actions.js": 1,
+        "/docs/": 1,
+        "/docs/cathorizon-icon.png": 3,
+        "/docs/docs.css": 1,
+        "/docs/docs.js": 1,
+        "/new-session": 1,
+        "/settings": 1
+      }
+    },
+    "authentication": {
+      "mode": "explicit_utf8_basic_same_origin",
+      "pairing_cookie_present": false,
+      "pairing_cookie_http_only": false
+    },
+    "cleanup": {
+      "context_closed": true,
+      "browser_closed": true,
+      "playwright_stopped": true
+    },
+    "limits": [
+      "No inference, provider login, client configuration, update check/download or installation is requested.",
+      "Browser egress is blocked; this is not OS isolation of the engine.",
+      "Screenshots and UI observations do not establish universal client or provider compatibility."
+    ],
+    "environment": {
+      "python": "3.13.5",
+      "playwright": "1.55.0",
+      "browser": "bundled Chromium headless"
+    }
+  },
+  "cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true,
+    "scope": "private Job assigned before engine creation",
+    "forced_owned_job": true
+  },
+  "fixture_cleanup": {
+    "server_closed": true,
+    "worker_stopped": true,
+    "shutdown_bounded": true
+  },
+  "limits": [
+    "Disposable profile and local fixtures; no remote model, personal account or external client launch.",
+    "Source unit tests and browser proofs cover further behavior separately; route presence alone is not full functionality."
+  ]
+}

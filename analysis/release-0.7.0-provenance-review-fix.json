@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.7.0",
+  "responsible": "aux3",
+  "session": "ses_da3102fc0ffeUWDObwGa9VdugD",
+  "recorded_at_utc": "2026-12-11T22:06:56.9801820Z",
+  "status": "both_p2_guards_fixed_isolated_tests_passed_tools_frozen",
+  "scope": {
+    "authorization": "Correção exclusiva de sync_070_provenance.py e test_070_provenance.py, com este relatório novo. Sincronizadores anteriores, referências e evidências históricas preservados.",
+    "team": "Auxiliar 3 dos mesmos cinco; nenhuma subdelegação. Resultados de produto, build e publicação dos demais não são certificados por este relatório.",
+    "team_record": "analysis/release-0.7.0-team.json",
+    "files_edited": ["tools/sync_070_provenance.py", "tools/test_070_provenance.py"],
+    "new_report": "analysis/release-0.7.0-provenance-review-fix.json",
+    "real_provenance_applied": false,
+    "product_build_install_or_github_executed": false
+  },
+  "closed_findings": [
+    {
+      "id": "PROVENANCE-070-P2-HISTORY",
+      "severity": "P2",
+      "problem": "Coletores herdados recalculavam hashes de relatórios e ferramentas históricos sem comparar a identidade publicada anterior, inclusive para nomes já selecionados pelo BASE.",
+      "reproduced_before_fix": "O teste alterou tools/sync_060_provenance.py somente na fixture, mantendo sua seleção pelo BASE. O planejador anterior aceitou a alteração; a asserção de recusa falhou.",
+      "fix": "Plan verifica todos os deliveryInputs anteriores com versão histórica explícita antes dos planejadores full/delivery e antes dos coletores. Valida SHA-256 e tamanho dos bytes locais ou públicos permitidos, além do resultado público sanitizado. Coletores preservam integralmente os registros históricos verificados, em vez de emitir novos hashes ou justificativas.",
+      "selection": "Versões semânticas anteriores a 0.7.0 em analysis/ ou tools/ e identificadores compactos de três dígitos nos nomes das ferramentas, por exemplo release-0.6.0, version-0.5.0, sync_060 e test_050. Nomes atuais ou sem versão histórica explícita mantêm a mutabilidade contratada.",
+      "mutable_examples": ["README.md", "AGENTS.md", "source/VERSION", "tools/build_source.ps1", "tools/build_release.ps1", "tools/verify_release.py", "tools/sync_070_provenance.py", "analysis/version-0.7.0-validation.md"],
+      "concurrency": "Leituras históricas entram em observed; assert_unchanged recusa alterações entre planejamento e aplicação. Plan.put também recusa reescrever um caminho histórico protegido.",
+      "status": "closed_in_070_only"
+    },
+    {
+      "id": "PROVENANCE-070-P2-NEW-REFERENCE-ORIGIN",
+      "severity": "P2",
+      "problem": "O guard anterior conhecia a recuperação 5.0.1. Uma cópia nova da referência 5.6.0, renomeada como TS e declarada independente, podia conservar MIT; setdefault não removia uma classificação conflitante.",
+      "reproduced_before_fix": "A fixture copiou os bytes de um JS da sua referência 5.6.0 para outro nome .ts e registrou origin independente/MIT. O planejador anterior não recusou essa declaração; a segunda regressão falhou.",
+      "fix": "O 070 fixa o SHA-256 do delivery-manifest.json 5.6.0 revisado e cruza assembly.json e structural-index.json com esse selo. Forma catálogo de caminhos e pares SHA-256/tamanho de JS armazenado, recursos, assets e derivados. Cópias identificadas ou declarações com reason iniciado por '5.6.0 adaptation:' recebem NOASSERTION e representação explicitamente derivada, sem alegar TS/TSX original. Registro explícito independente/MIT conflitante é recusado.",
+      "new_independent_sources": "Um arquivo novo independente pode conservar MIT quando não coincide com origem/hash recuperado e tem evidência de autoria vinculada aos bytes finais. Registros históricos independentes comprovados pelo inventário/inputs 0.6.0 são preservados; novos arquivos Docs têm a mesma possibilidade de evidência, sem classificação automática por nome.",
+      "web_consistency": "O guard alcança tanto manualAdaptations como o inventário web, inclusive um asset MIT sem nova inscrição de adaptação. MIT web novo exige evidência; cópia não permanece MIT por já aparecer num inventário corrente.",
+      "evidence_portability": "Referências de autoria retêm hash/tamanho público e local do relatório. A evidência acompanha deliveryInputs e continua validável quando o Source ZIP contém a versão sanitizada.",
+      "postbuild": "Delivery-only verifica a procedência antes do coletor herdado. Se seria necessário corrigir origem/licença/representação de fonte já compilada, recusa com rebuild required; não ressincroniza o input compilado.",
+      "status": "closed_in_070_only"
+    }
+  ],
+  "checks": [
+    {
+      "id": "before_fix_two_counterexamples",
+      "cwd": "tools",
+      "command": "python -B -c \"import sys,unittest; names=['test_070_provenance.MigrationContracts.test_changed_selected_historical_tool_is_rejected_before_planning','test_070_provenance.MigrationContracts.test_actual_560_reference_copy_cannot_be_registered_as_independent_mit']; result=unittest.TextTestRunner(stream=sys.stdout,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(names)); sys.exit(not result.wasSuccessful())\"",
+      "test_methods": 2,
+      "failures": 2,
+      "errors": 0,
+      "exit_code": 1,
+      "elapsed_seconds": 96.786,
+      "decisive_error": "AssertionError: ValueError not raised",
+      "evidence": "<TEMP>/opencode/cathorizon-070-provenance-fix-before-4c2da5d6c4d34ee9810cca656abaa479.log",
+      "evidence_sha256": "4c7bc27c06eb5b451fe47def4f6aa68322626c3b86ee0153e7b9f5a8f606cb62",
+      "counted_in_final_total": false
+    },
+    {
+      "id": "final_full_070_fixture_suite",
+      "cwd": "tools",
+      "command_observed": "python -B -c \"import sys,unittest; result=unittest.TextTestRunner(stream=sys.stdout,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName('test_070_provenance')); sys.exit(not result.wasSuccessful())\"",
+      "equivalent_cli_from_product_root": "python -B tools/test_070_provenance.py",
+      "passed": 18,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0,
+      "elapsed_seconds": 89.158,
+      "original_methods_included": 6,
+      "new_methods": 12,
+      "source_hashes_unchanged_during_run": true,
+      "isolation": "Árvores sintéticas descartáveis sob <TEMP>/opencode. A referência de teste contém textos inertes e índices no formato real; somente o pin do selo dessa fixture é substituído no processo de teste. Nenhuma referência real é alterada.",
+      "evidence": "<TEMP>/opencode/cathorizon-070-provenance-review-final-ca68cf5da2004f5c99b9fd056326a2f3.log",
+      "evidence_sha256": "7fd0454920f8037c8b089f8abe4dd2cedeadd9b70f349ab46fdc922d13a0f65d",
+      "real_seal_or_build_run": false
+    },
+    {
+      "id": "real_guard_read_only",
+      "method": "Importação da ferramenta própria; Plan(ROOT) e reference_560_catalog no diretório selado, sem chamar build_plan, delivery_plan ou apply na árvore real.",
+      "historical_delivery_inputs_verified": 184,
+      "reference_indexes_read": 3,
+      "reference_hash_size_identities": 6139,
+      "planned_writes": 0,
+      "product_or_reference_code_executed": false
+    },
+    {
+      "id": "syntax_and_cli",
+      "python_ast_parse": "PASS nos dois arquivos novos da revisão",
+      "help_command": "python -B tools/sync_070_provenance.py --help",
+      "help_exit_code": 0,
+      "new_reference_parameter_confirmed": true,
+      "build_or_apply_called": false
+    }
+  ],
+  "coverage": [
+    "Os seis contratos anteriores: manifesto e preimages, idempotência, NOASSERTION histórico, impedimento de reclassificação, inputs compilados e origem adicional distinta de 5.0.1.",
+    "Ferramenta histórica selecionada pelo BASE, relatório com mudança de mesmo tamanho, tamanho divergente, bytes locais/públicos sanitizados e preservação do registro original.",
+    "Recusa antes dos coletores full/delivery, alteração posterior observada e ausência de falso bloqueio nos nomes atuais/compartilhados.",
+    "Cópia de JS 5.6.0 para .ts, cópia estrutural, declaração derivada conflitante com MIT e asset web copiado sem inscrição de adaptação.",
+    "Novo MIT requer prova para o hash exato; novo Docs próprio permanece MIT com evidência e esta é incluída na entrega.",
+    "Evidência sanitizada mantém o vínculo local/público; MIT web novo não herda autoria apenas por constar no inventário corrente.",
+    "Selo/origem/hash de referência adulterados são recusados; delivery-only não corrige procedência de fonte depois da compilação."
+  ],
+  "earlier_attempts": [
+    {"result": "Primeiro setup com os guards recusou o browser independente histórico porque a fixture não o incluía em source_inputs. A herança passou a considerar também a lista independente histórica já registrada; nenhum guard de recuperação foi removido.", "test_methods_run": 0, "errors": 1, "evidence": "<TEMP>/opencode/cathorizon-070-provenance-review-fix-af503fe27e8e4ec79514fcc82fece188.log", "evidence_sha256": "5e2250731857d7690d990bbb7018fe0c443abd9c0a7ff48da0bd223022c727d8"},
+    {"result": "Rodada intermediária 18/18 PASS, antes dos dois ajustes de evidência pública e MIT web novo. Não somada à rodada final.", "evidence": "<TEMP>/opencode/cathorizon-070-provenance-review-fix-90f12ed364174b82a3b47b176283f042.log", "evidence_sha256": "ed4df15c8abea271fcd0396ad37489644c0e4f60744a269160a1f191aa41d0b2"}
+  ],
+  "cli_contract_for_main": {
+    "cwd": "CatHorizon",
+    "default_historical_reference": "../gambiarra source",
+    "default_new_reference": "<reference>/updates/20261211-reference",
+    "new_reference_option": "--new-reference seleciona a raiz somente leitura; não desabilita o pin SHA-256 do selo 5.6.0.",
+    "full_dry_run": "python -B tools/sync_070_provenance.py --dry-run --build-revision <REVISAO> --register-adaptations-from <REGISTROS_JSON>",
+    "full_apply_after_source_freeze": "python -B tools/sync_070_provenance.py --apply --frozen --build-revision <REVISAO> --register-adaptations-from <REGISTROS_JSON>",
+    "full_check_same_inputs": "python -B tools/sync_070_provenance.py --check-only --build-revision <REVISAO> --register-adaptations-from <REGISTROS_JSON>",
+    "delivery_check_after_new_compilation": "python -B tools/sync_070_provenance.py --delivery-only --compiled-inputs analysis/release-0.7.0-engine-inputs.json --check-only",
+    "delivery_apply_after_new_compilation": "python -B tools/sync_070_provenance.py --delivery-only --compiled-inputs analysis/release-0.7.0-engine-inputs.json --apply --frozen",
+    "optional_evidence": "Acrescentar --include-evidence analysis/release-0.7.0-provenance-review-fix.json e demais relatórios concluídos selecionados pelo main. Preservar a mesma seleção no check-only correspondente.",
+    "exit_codes": "0: planejamento/aplicação concluídos ou check-only sem divergências; 1: recusa/erro ou check-only com writes/dependências divergentes. apply exige --frozen. Delivery-only proíbe inscrições novas de fonte.",
+    "independent_registration": {
+      "path": "packages/core/src/arquivo-proprio.ts",
+      "reason": "Implementação própria escrita contra contrato documentado, sem copiar corpo recuperado",
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "authorshipEvidence": {"path": "analysis/release-0.7.0-autoria.json", "sha256": "<SHA256_DOS_BYTES_DO_RELATORIO_DE_AUTORIA>"}
+    },
+    "authorship_report_format": {
+      "schema_version": 1,
+      "records": [
+        {"path": "packages/core/src/arquivo-proprio.ts", "sha256": "<SHA256_FINAL_DO_FONTE>", "origin": "independent_cathorizon_implementation", "license": "MIT", "licenseFile": "LICENSE", "recoveredCodeCopied": false, "sourceRepresentation": "independently_authored_source", "basis": "Descrever a evidência real de autoria e o contrato implementado; esta declaração não deve ser usada para rotular uma cópia recuperada."}
+      ]
+    },
+    "authorship_notes": "Caminhos de fonte relativos a source/, relatório JSON público na raiz analysis/0.7.0 e um registro exato por fonte. Metadados públicos/locais são registrados pelo planejador. A evidência é necessária para novas declarações MIT; herança histórica comprovada permanece. Não usar o prefixo '5.6.0 adaptation:' para um fonte alegado independente: ele declara derivação, exige NOASSERTION e impede a inscrição conflitante MIT."
+  },
+  "additional_delivery_tools_requested_by_main": [
+    "tools/test_070_composer_motion.cjs",
+    "tools/check_070_pc.py",
+    "tools/check_070_pc.ts"
+  ],
+  "reference_identity": {
+    "root": "../gambiarra source/updates/20261211-reference",
+    "delivery_manifest_sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a",
+    "assembly_sha256": "c0d48d6ebbc69a9fafe28a4d3ccc03a9edb8d4422fe2fb5008ed48bbe27f8843",
+    "structural_index_sha256": "1ebba4532c6d45cf665075d47efa0547d7985c3d9244c1d918c73b3edc5f8f65",
+    "engine_sha256_from_sealed_indexes": "4148af9e929976586c9cb7fc6ec8d3261d1dc5ea21f479dd99693cb1129bc28c",
+    "original_ts_tsx_claimed": false,
+    "reference_code_imported_or_executed": false,
+    "reference_files_modified": false
+  },
+  "preservation": [
+    {"path": "tools/sync_060_provenance.py", "sha256": "7f65d35f98e40a3d3815436979d42cf0c77bc5421f4b15e90096ffb38f7a7070", "unchanged": true},
+    {"path": "tools/sync_040_provenance.py", "sha256": "37bacfdc447450a9c7db822d9bbec0826b32ea7ebda8bbb00dee2c76c07cc2e7", "unchanged": true},
+    {"path": "tools/sync_030_provenance.py", "sha256": "45591aec7a729544b155206ed9c224c805dabe06e692fa19889268cc7fcc0fca", "unchanged": true},
+    {"path": "tools/test_060_provenance.py", "sha256": "08967e622661805b20b407fd6a699a79ae175b508b72e53688d10d4b19bdc40c", "unchanged": true},
+    {"path": "analysis/release-0.7.0-provenance-tests.json", "sha256": "85f15102975e75bc9bee30c977944905d55d9247a3a66d1973863b5f7e322d37", "unchanged": true, "historical_result": "6 PASS do main; o documento anterior não foi reescrito para relatar os novos 18 casos."},
+    {"path": "analysis/release-0.6.0-engine-inputs.json", "sha256": "8a80704dae5152fab6ee4654e4a28b296fc5f0a0df692dd18397fb95237ba9b8", "unchanged": true}
+  ],
+  "files": [
+    {"path": "tools/sync_070_provenance.py", "bytes": 27764, "sha256": "5927b07cb23de8111d707ad1bc17d4488a54d03c65d74c6720c7806c6130dfa8", "previous_sha256": "17a2f69a9ebd3d2b33459b8783b2e6a21816be8ea76e8ff62117d3b93ff70c8e"},
+    {"path": "tools/test_070_provenance.py", "bytes": 23948, "sha256": "4e9957366f32e241faf0982f7a68f1a1bca640429a2426897abde5480907ea53", "previous_sha256": "775dc343515507040324a585783a73d7fe0b9650d963fdb580d8cb9e5951fdc1"}
+  ],
+  "freeze": {
+    "tool_files": 2,
+    "edits_complete": true,
+    "source_unchanged_during_final_tests": true,
+    "no_more_tool_edits_planned": true,
+    "ownership_returned_to_main_after_this_report": true,
+    "full_source_seal_or_delivery_apply_on_real_tree_run_by_aux3": false
+  },
+  "limits": [
+    "18 métodos distintos, incluindo os seis anteriores; tentativas e reexecuções não somadas como novos testes. Os 33 testes de clientes e outros resultados da equipe não fazem parte desta contagem.",
+    "A execução dos testes usa arquivos e manifestos sintéticos descartáveis. Não valida build, execução do aplicativo, instalação, inferência, rede ou publicação 0.7.0.",
+    "A leitura real verificou 184 deliveryInputs históricos e os três índices identificados. As 6139 identidades são pares distintos derivados do manifesto selado; não foram reabertos ou rehashados todos os arquivos da referência nem o executável.",
+    "Detecção automática de cópia cobre identidade integral por hash/tamanho e caminhos conhecidos. Transformações ou fragmentos com bytes diferentes exigem declaração correta e revisão humana de autoria; um registro de evidência não prova sozinho direitos ou equivalência semântica.",
+    "O baseline confiável para histórico é o deliveryInputs anterior e o selo 5.6.0 fixado. Este patch não reescreve relatórios publicados nem tenta corrigir retroativamente uma adulteração de seus próprios índices.",
+    "Fontes funcionais, clientes, handlers, testes de clientes, versões, Cargo/locks, perfis, GUI, original selado e helpers de publicação não foram editados neste escopo. Atualizações paralelas autorizadas do main permanecem fora do congelamento destes dois tools.",
+    "Nenhum subagente, Cargo, build, instalador, produto, modelo, GitHub, push ou limpeza executados. Aplicação real do selo e provas do artefato final continuam com o main."
+  ],
+  "publication": {"executed_by_aux3": false, "artifact_acceptance": "Pendente dos gates do main; este freeze cobre somente os guards e os testes isolados."}
+}

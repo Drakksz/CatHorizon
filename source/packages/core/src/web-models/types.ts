@@ -321,6 +321,7 @@ export function findWebModelSpec(modelId: string): { provider: WebModelProviderS
 }
 
 export interface WebModelAccountRecord {
+  id: string
   connected: boolean
   accountLabel?: string
   connectedAt?: string
@@ -328,6 +329,43 @@ export interface WebModelAccountRecord {
   lastError?: string
   cookiesCount?: number
   userAgent?: string
+  planTier?: string
+  lastUsedAt?: string
+  cooldownUntil?: string
+  quota?: WebModelQuota
+}
+
+export interface WebModelQuota {
+  status: "unknown" | "ready" | "low" | "exhausted" | "auth_error" | "challenge"
+  remaining?: number
+  total?: number
+  utilizationPct?: number
+  resetAt?: string
+  windowLabel?: string
+  checkedAt?: string
+  source: "live_api" | "passive_429" | "estimated"
+  unit?: "requests" | "tokens" | "percent"
+  note?: string
+}
+
+export interface WebModelAccountPool {
+  activeAccountId: string
+  slots: WebModelAccountRecord[]
+}
+
+export interface WebModelAccountStatus extends WebModelAccountRecord {
+  index: number
+  isActive: boolean
+  loginWindowOpen: boolean
+  headlessWarm: boolean
+  profileDir: string
+}
+
+export interface WebModelBrowser {
+  id: string
+  name: string
+  path: string
+  engine: "chromium"
 }
 
 export interface WebModelProviderStatus {
@@ -346,6 +384,15 @@ export interface WebModelProviderStatus {
   lastCheckedAt?: string
   lastError?: string
   profileDir: string
+  browser?: WebModelBrowser
+  availableBrowsers: WebModelBrowser[]
+  activeAccountId: string
+  accounts: WebModelAccountStatus[]
+  slots: WebModelAccountStatus[]
+  readyAccountsCount: number
+  totalAccountsCount: number
+  poolExhausted: boolean
+  nextResetAt?: string
   models: readonly WebModelSpec[]
 }
 
@@ -353,6 +400,8 @@ export interface WebModelsStatusPayload {
   browserFound: boolean
   browserName?: string
   browserPath?: string
+  selectedBrowserPath?: string
+  availableBrowsers: WebModelBrowser[]
   storageDir: string
   providers: WebModelProviderStatus[]
 }

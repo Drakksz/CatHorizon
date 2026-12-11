@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "auxiliar 2; revisão registrada pela coordenação",
+  "scope": "Quatro capturas privadas da WebView2 instalada, somente leitura e sem exportação das imagens ou de conteúdo pessoal.",
+  "primary_report": "analysis/release-0.7.0-installed-ui.json",
+  "screenshot_hashes_verified": 4,
+  "visual_blockers_observed": 0,
+  "observations": [
+    "Gato e cachorro reconhecíveis acima do composer, sem sobrepor controles. O recibo confirma dois canvases 60x55 desenhados.",
+    "Perfis JB integrado ao menu Auto JB; nome longo usa reticências. O fim da lista fica fora do quadro e não demonstra rolagem.",
+    "Acesso legível, confirmação desmarcada e salvamento desativado. O painel de uso mostra o controle de snapshot, sem demonstrar execução de handoff."
+  ],
+  "attempt_status": "A tentativa original permanece failed: onze verificações funcionais passaram, mas o guard de sincronização e a confirmação de encerramento exigem nova execução. Esta revisão não muda esse resultado.",
+  "limits": [
+    "Capturas pessoais permanecem privadas e não são selecionadas para GitHub ou release.",
+    "OFF global, handoff executado e aprovação de toda a interface não são demonstrados por estes quadros.",
+    "Aceite de preservação, identidade do executável e encerramento depende do recibo de runtime correspondente."
+  ]
+}

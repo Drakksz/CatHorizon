@@ -38,6 +38,8 @@ import { t as Un } from "./mcp-dialog-C_Ey2gzn.js";
 import { DialogServer as Wn } from "./dialog-BSoKTrP-.js";
 import { n as Gn, r as Kn, t as Z } from "./row-CCchnG4P.js";
 import { t as Q } from "./tabs-DWZmoxcf.js";
+import { createWebModelsPanel, createClientIntegrationsPanel, updatePanelLabel, requestUiWallpaper } from "./cathorizon-client-integrations.js";
+import { T as createUpdateSignal, N as watchUpdateChange, P as disposeUpdatePanel } from "./solid-DqNkeKnl.js";
 import { F as __ch_n, T as __ch_o, a as __ch_s, c as __ch_c, h as __ch_u, v as __ch_p, x as __ch_m, y as __ch_h } from "./solid-DqNkeKnl.js";
 import { _ as __ch_g, c as __ch_v, f as __ch_y, u as __ch_S } from "./web-9Hb5TzXy.js";
 import { O as __ch_A } from "./current-BIhNefvl.js";
@@ -2554,8 +2556,20 @@ var Lr = g(`<div data-action=settings-auto-accept-permissions>`),
       [d, f] = o(void 0),
       [p, h] = o(!1),
       g;
+    const wallpaperServer = Et();
+    const wallpaperConnection = () => wallpaperServer.list.find(entry => entry.http?.url === window.location.origin)?.http;
+    const wallpaperAbort = new AbortController();
+    let wallpaperRevision = 0;
+    disposeUpdatePanel(() => wallpaperAbort.abort());
     n(() => {
-      D().then(e => l(e));
+      const revision = wallpaperRevision;
+      D().then(async existing => {
+        if (wallpaperAbort.signal.aborted) return;
+        if (existing) { l(existing); return; }
+        if (r().backgroundMode !== "image" || !wallpaperConnection()) return;
+        const image = await requestUiWallpaper(wallpaperConnection(), "GET", undefined, wallpaperAbort.signal);
+        if (image && !wallpaperAbort.signal.aborted && revision === wallpaperRevision && r().backgroundMode === "image") l(await k(image));
+      }).catch(error => { if (error.name !== "AbortError") f(error.message); });
     });
     let _ = e => {
         O({
@@ -2593,8 +2607,10 @@ var Lr = g(`<div data-action=settings-auto-accept-permissions>`),
         let t = e.currentTarget,
           n = t.files?.[0];
         if (t.value = ``, n) {
+          wallpaperRevision++;
           f(void 0), h(!0);
           try {
+            await requestUiWallpaper(wallpaperConnection(), "POST", n, wallpaperAbort.signal);
             let e = await k(n);
             l(e);
           } catch (e) {
@@ -2605,10 +2621,18 @@ var Lr = g(`<div data-action=settings-auto-accept-permissions>`),
         }
       },
       M = async () => {
-        f(void 0), await A(), l(void 0);
+        wallpaperRevision++;
+        f(void 0), h(!0);
+        try { await requestUiWallpaper(wallpaperConnection(), "DELETE", undefined, wallpaperAbort.signal); await A(); l(void 0); }
+        catch (error) { if (error.name !== "AbortError") f(error.message); }
+        finally { h(!1); }
       },
       F = async () => {
-        f(void 0), await A(), l(void 0), P();
+        wallpaperRevision++;
+        f(void 0), h(!0);
+        try { await requestUiWallpaper(wallpaperConnection(), "DELETE", undefined, wallpaperAbort.signal); await A(); l(void 0); P(); }
+        catch (error) { if (error.name !== "AbortError") f(error.message); }
+        finally { h(!1); }
       };
     return [(() => {
       var t = ri(),
@@ -2734,7 +2758,7 @@ var Lr = g(`<div data-action=settings-auto-accept-permissions>`),
             get children() {
               return [u(Z, {
                 title: `Imagem de fundo (Wallpaper)`,
-                description: `PNG, JPG, WebP ou GIF (até 20 MB). Salvo localmente no IndexedDB — funciona até no Lite Mode.`,
+                description: `PNG, JPG, WebP ou GIF (até 20 MiB). Salvo no motor e no cache local; também funciona no Lite Mode. O Studio conserva seu limite próprio de 25 MiB.`,
                 get children() {
                   var e = ai(),
                     t = e.firstChild;
@@ -14265,6 +14289,14 @@ function _p() {
     }),
     d = Vl(l),
     f = yp(l);
+  const [updateTab, setUpdateTab] = createUpdateSignal();
+  const updatePanel = kind => {
+    const panel = kind === "web-models" ? createWebModelsPanel() : createClientIntegrationsPanel();
+    p(() => panel.setContext({ connection: l()?.http, active: (updateTab() || n.view().tab) === kind, language: e.intl() }));
+    disposeUpdatePanel(() => panel.dispose());
+    return panel.element;
+  };
+  p(watchUpdateChange(() => n.view().tab, () => setUpdateTab(undefined), { defer: true }));
   p(() => {
     let e = n.view();
     e.type === `root` && e.tab;
@@ -14293,6 +14325,10 @@ function _p() {
         value: `web-models`,
         icon: X[`web-models`],
         label: e.t(`settings.tab.webModels`)
+      }, {
+        value: `clients`,
+        icon: X.providers,
+        label: updatePanelLabel(e.intl())
       }, ...up.slice(2).map(t => ({
         ...t,
         label: e.t(t.label),
@@ -14321,7 +14357,7 @@ function _p() {
     }]);
   return u(nf, {
     get value() {
-      return n.view().tab;
+      return updateTab() || n.view().tab;
     },
     get groups() {
       return v();
@@ -14331,6 +14367,8 @@ function _p() {
     },
     onBack: () => n.close(),
     onChange: e => {
+      if (e === "clients") { setUpdateTab(e); return; }
+      setUpdateTab(undefined);
       e === `workspaces` && a(`worktreeFilterReset`, e => e + 1), n.select(e);
     },
     get children() {
@@ -14344,7 +14382,13 @@ function _p() {
         value: `web-models`,
         class: `settings-panel`,
         get children() {
-          return u(_c, {});
+          return updatePanel("web-models");
+        }
+      }), u(Q.Content, {
+        value: `clients`,
+        class: `settings-panel`,
+        get children() {
+          return updatePanel("clients");
         }
       }), u(Q.Content, {
         value: `marketplace`,

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "auxiliar 2; revisão e integração pela coordenação",
+  "scope": "Três capturas da interface servida pelo motor compilado exato, com dados sintéticos e caminhos/chave mascarados.",
+  "engine_sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+  "compiled_inputs_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+  "primary_report": "analysis/release-0.7.0-compiled-product-final.json",
+  "primary_report_sha256": "e4b19eff826893cf5f19ada515800a426c0717790b05002d86826300c154ea3e",
+  "checks": {"product": 103, "browser": 10, "asset_gets_bound_to_compiled_manifest": 16, "screenshot_hashes_verified": 3},
+  "findings": [],
+  "observations": [
+    "Web Models mostra 0/2 contas prontas, ambas esgotadas e conta 2 ativa; identidades ocultas, controles legíveis e nenhum corte horizontal observado.",
+    "Integrações mostra gateway desativado, chave/endereço mascarados e modelo lembrado no Claude Code. Os demais clientes ficam fora desse recorte.",
+    "Docs mantém gato, tema e versão 0.7.0, com texto e links legíveis; o último parágrafo continua abaixo do quadro."
+  ],
+  "earlier_failure": {
+    "report": "analysis/release-0.7.0-compiled-product.json",
+    "status": "failed",
+    "cause_in_harness": "O teste exigia seleções vazias após restauração, embora selectedModel permaneça lembrado; a autenticação inicial do Studio dependia do desafio Basic omitido nesse fetch. O helper passou a comparar a seleção ao status e enviar Basic explicitamente somente na mesma origem.",
+    "product_sources_changed_for_retry": false,
+    "failed_result_reclassified": false
+  },
+  "limits": [
+    "Três quadros não aprovam toda a interface, todos os clientes ou todas as resoluções.",
+    "Pets/Auto JB OFF não são comprovados por estas capturas; preservação de bytes e testes próprios têm evidências separadas.",
+    "Canvas não estava disponível na rota passiva; os 16 contratos de movimento anteriores continuam sendo prova de fonte/facades.",
+    "Estas capturas não são da instalação pessoal nem demonstram inferência ou quotas remotas."
+  ]
+}

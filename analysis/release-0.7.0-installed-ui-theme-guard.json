@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.7.0",
+  "responsible": "Auxiliar 4, sessão ses_da31015b4ffeI5peuiVK04yc1g; mesmos cinco auxiliares, sem subdelegação",
+  "verified_at_utc": "2026-12-11T23:18:51.462550+00:00",
+  "status": "theme_guard_fixed_30_selftests_and_78_generated_cache_cases_passed_installed_rerun_pending_main",
+  "scope": "Diagnosticar a rejeição de aparência usando somente fontes e temas públicos; corrigir o wrapper instalado e produzir este recibo novo. Nenhuma leitura do perfil pessoal, execução do produto, navegador, instalação, build, modelo ou GitHub.",
+  "changed_files": [
+    "tools/run_070_installed_ui.py",
+    "analysis/release-0.7.0-installed-ui-theme-guard.json"
+  ],
+  "tool_freeze": {
+    "path": "tools/run_070_installed_ui.py",
+    "previous_sha256": "a849d05dc6b0e41fde162955608b9dbc06dfbd05cb4285d9e63c83dfe3c16cf5",
+    "sha256": "49a38eb04f7588152a7176bfd9f75cc4a9adbeb3b5cefe6343002bd3ec9438b1",
+    "bytes": 77950,
+    "lines": 1289,
+    "compiled_input_changed": false
+  },
+  "diagnosis": {
+    "concrete_source_cause": "THEME_IDS omitia larpcode-ink. A entrada principal monta Vs, que registra o kit Bs(ink) e seleciona obrigatoriamente larpcode-ink com esquema dark. A entrada alternativa faz o equivalente com Vs/Hs. O validador anterior recusava esse ID exato, embora aceitasse seus CSS claro/escuro.",
+    "reproduced_before_edit": "Executadas apenas as funções puras Rs/Bs e Fs/Vs extraídas por AST das duas entradas públicas, junto de oe(w()) e fe(W()) do gerador público. Quatro caches Ink foram aceitos pelo CSS anterior; suas quatro verificações de ID foram recusadas. Os 72 caches dos 36 temas estáticos também já eram aceitos. Portanto não se atribui a falha observada a color-mix sem evidência.",
+    "independent_compound_case": "O regex anterior também recusava hex dentro de color-mix(in oklab, #fff 5%, #000). Este é um contraexemplo separado, validado colocando a expressão no override surface-base do tema público oc-2 e gerando novamente os dois caches completos pelas funções reais.",
+    "observed_failed_receipt": {
+      "path": "analysis/release-0.7.0-installed-ui-verified.json",
+      "sha256": "30f28ece6009a636770be6b0b2b9a1957a8c0a79dcba063b1a9a79fc20b93eea",
+      "status": "failed",
+      "checks": 0,
+      "equal_profile_checkpoints": 2,
+      "frame_origin_generation_unchanged": true,
+      "appearance_changes": "Somente adições de opencode-color-scheme, opencode-theme-css-dark, opencode-theme-css-light e opencode-theme-id.",
+      "limits": "O recibo anterior não reteve valores nem unsupported_keys. A causa foi reproduzida no caminho fonte que seleciona Ink; não se afirma ter relido o valor privado daquela execução."
+    },
+    "source_anchors": [
+      "source/packages/v5-web/assets/_assets/index-DwT3m3xH.js:1067: catálogo do kit contém ink.",
+      "source/packages/v5-web/assets/_assets/index-DwT3m3xH.js:1110: Bs produz o tema larpcode-ink.",
+      "source/packages/v5-web/assets/_assets/index-DwT3m3xH.js:1182: Vs registra e seleciona o kit com esquema dark.",
+      "source/packages/v5-web/assets/_assets/index-DwT3m3xH.js:41634: montagem de Vs no produto.",
+      "source/packages/v5-web/assets/_assets/context-BRs7_cT0.js:1423: Ue grava a concatenação oe(w()) e fe(W()) para cada modo."
+    ]
+  },
+  "changes": {
+    "theme_id": "Inclui somente o ID público comprovado larpcode-ink; IDs arbitrários e larpcode-unknown continuam recusados.",
+    "css": "Substitui o regex genérico por análise limitada de cores: hex de 3/4/6/8 dígitos, referências var, funções de cor conhecidas e color-mix com dois operandos e espaço de cor permitido. Mantém as sombras v2-elevation por gramática específica de quatro dimensões px e referências v2 de cor. Não aceita funções desconhecidas, URL, expression, attr, image-set, aspas, escapes, at-rules ou blocos CSS.",
+    "bounds": {"color_tokens": 128, "color_nesting": 8, "cache_declarations": 4096, "elevation_value_bytes_ascii": 2048, "elevation_layers": 8},
+    "diagnostics": "Acrescenta unsupported_keys no snapshot inicial e nos checkpoints, contendo somente nomes do conjunto fixo APPEARANCE_KEYS. Nunca publica valores ou declarações CSS privadas.",
+    "preservation": "Mantém null para default seguro somente durante a montagem, ancoragem de todos os valores preexistentes incluindo OFF, selo único antes da primeira interação, igualdade exata depois do selo, identidade de frame/origem/geração e fingerprint completo do perfil. Mirror exige payload completo idêntico ao snapshot validado e arquivo API ausente. Nenhuma escrita real é encaminhada."
+  },
+  "reproduction": {
+    "method": "Node executa somente funções puras em vm.runInNewContext, sem DOM ou importação do entry completo. TypeScript já instalado serve somente de parser AST; temas são lidos por intérprete de literais de dados. A extração recusa acesso a document/window/fetch/localStorage/require/import/process no trecho executado. Fontes são reconferidos contra o manifesto compilado.",
+    "public_source_files": 39,
+    "before_after": {
+      "public_themes": {"themes": 36, "caches": 72, "id_accepted_before": 72, "css_accepted_before": 72, "id_accepted_after": 72, "css_accepted_after": 72},
+      "ink_in_both_entries": {"entries": 2, "caches": 4, "id_accepted_before": 0, "css_accepted_before": 4, "id_accepted_after": 4, "css_accepted_after": 4},
+      "controlled_compound_variant": {"caches": 2, "id_accepted_before": 2, "css_accepted_before": 0, "id_accepted_after": 2, "css_accepted_after": 2}
+    },
+    "before_evidence": "A rejeição de Ink e a aceitação de seus CSS foram observadas antes da edição. O comparativo posterior reconstruiu em memória somente o ramo CSS anterior e removeu Ink do conjunto anterior de IDs; aplicou essa política aos caches gerados de maneira independente, sem alterar arquivos.",
+    "public_source_identities": {
+      "context-BRs7_cT0.js": {"sha256": "23fda9ef2bd3722796fbf4890a7ba7e5fb87cdedcb3b73d03db3d11e3c1d52e5", "bytes": 61060},
+      "index-DwT3m3xH.js": {"sha256": "43893f82ceb32ac41c410818ed57c4e7652ed5324db72f3029458377380e6291", "bytes": 1423434},
+      "index-DQ8o4doe.js": {"sha256": "cae844a953649e7c2778dafb79f1cfb47dc02b6c2d7c5f99c931127dee29881d", "bytes": 1407752},
+      "oc-2-DVRU0rgV.js": {"sha256": "dfbc83d5ffcf32e0cf3de91cd1390fa8ed9e9dc3e0757e48354bb0719e86612b", "bytes": 23878}
+    },
+    "ink_generated_cache_identities": {
+      "light": {"sha256": "749b27e7bcd099dcb95a00c870c2f34d2d1c5bba01609d036dbb5cad25776d11", "bytes": 17123},
+      "dark": {"sha256": "f234aa6262f857a386ccbebc423acea8efb818c467fedbaefdbd0c8ecc40d8c6", "bytes": 17131},
+      "equal_between_entries": true
+    },
+    "integration_mock": "Reproduz as quatro adições observadas usando ID e caches reais do kit, preserva OFF, sela e aceita apenas o mirror completo sem criar ui-state.json; fingerprint sintético continua igual."
+  },
+  "validation": {
+    "command": "py -3.13 -B tools/run_070_installed_ui.py --self-test",
+    "result": "PASS",
+    "groups": [3, 6, 21],
+    "distinct_tests_this_command": 30,
+    "new_dedicated_tests": 2,
+    "existing_dedicated_tests": 19,
+    "historical_helper_tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "dedicated_group_observed_seconds": 3.741,
+    "generated_cache_fixture_cases": 78,
+    "fixture_cases_added_to_test_count": false,
+    "syntax": "ast.parse e compile em memória PASS, sem pyc",
+    "new_tests": [
+      "test_real_public_theme_generators_and_both_ink_kits_pass_strict_mount_and_mirror",
+      "test_theme_color_grammar_blocks_active_unknown_and_quoted_css_and_reports_only_fixed_keys"
+    ],
+    "primary_evidence": "Comando final saiu 0; 3+6+21 testes aprovados. O teste do gerador registrou 39 fontes públicos, 78 caches aprovados e montagem/selo/mirror do kit real aprovados. Mocks anteriores de OFF, remoção, mudanças após selo, frame e cleanup continuam aprovados.",
+    "intermediate_failed_attempt": "A primeira versão do parser de cores recusou nove declarações legítimas de sombra v2 em cada cache, causando 79 falhas/subfalhas no teste novo. A regra específica de sombras corrigiu essa incompatibilidade antes do comando final; a tentativa anterior não é contada como PASS nem como testes novos.",
+    "personal_profile_read_or_written": false,
+    "product_executed": false,
+    "browser_executed": false,
+    "model_requested": false,
+    "build_or_installation_executed": false,
+    "github_accessed": false,
+    "subdelegation": false
+  },
+  "preserved_sha256": {
+    "analysis/release-0.7.0-installed-ui.json": "fb9077d864ea269f4477e255db03ff799e715cad506bc4d9f0392b800a44b33a",
+    "analysis/release-0.7.0-installed-ui-final.json": "a1246aceda265a57db0e82abf7b4f5c23459052cd3b64d25dc0e9d9fb6cf7ebc",
+    "analysis/release-0.7.0-installed-ui-verified.json": "30f28ece6009a636770be6b0b2b9a1957a8c0a79dcba063b1a9a79fc20b93eea",
+    "analysis/release-0.7.0-installed-ui-harness-fix.json": "194bab1f0770acf06bd48c4575000054536efc2d1873e9df7af880b84573e18e",
+    "analysis/release-0.7.0-installed-ui-defaults-guard.json": "9c5a1743d262f05f959f622ec1b193787a6d6b619b041d12465b1c1b05f3b64b",
+    "analysis/release-0.7.0-qa-harness-review-fix.json": "5984038b7e753bd7e493d949715772dd0ce74ad5ececfaa55f3dc24c559bb4d3",
+    "tools/check_070_session_runtime.py": "6486c916fd9fc8e42d3625f3c83316a98e1e75a7ee599ef2141adcda3f2bafd5",
+    "tools/check_070_gateway_protocols.py": "d5083351d8f23ad79de3cca604f639189d22dff1fbddeeabc187d5ffdf146267",
+    "tools/run_050_installed_ui.py": "d5ca5ffd1be636e24cd34688b67ffdf63dbbaf4f76f760fef13b41dabdcf1f9e",
+    "tools/check_050_installed_ui.py": "36a3961e8a34b370e44a0d500d822c90ea0e5cd2237e9c7701d72c58031144a4",
+    "analysis/release-0.7.0-engine-inputs.json": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09"
+  },
+  "limits": [
+    "Prova de fonte pública e fixtures sintéticas; a próxima UI instalada ainda depende de execução serial pelo main, em nova saída e sem reclassificar os três recibos falhos.",
+    "Nenhum dado de aparência atual do operador foi lido para ajustar a regra. unsupported_keys permitirá identificar outra restrição sem divulgar valores.",
+    "O parser reconhece o conjunto de cores e sombras exercitado; não é certificação geral de toda sintaxe CSS ou de qualquer tema externo.",
+    "Mantidos os limites anteriores: snapshots não demonstram ausência de mudanças transitórias não observadas nem efeitos anteriores ao attachment."
+  ],
+  "next": "Main pode usar o novo hash do wrapper para uma única execução instalada com as identidades já aprovadas e nova saída privada; preservar o resultado real.",
+  "publication": "not_performed_by_auxiliary"
+}

@@ -509,6 +509,23 @@ html[data-ch-bg-active="1"] .gb-void-ambient {
   min-height: 16px;
 }
 
+.ch-st-update-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid var(--v2-border-border-muted, #404052);
+  border-radius: 14px;
+  background: var(--v2-background-bg-layer-01, #12121a);
+  color: var(--v2-text-text-base, #f1f5f9);
+  font: inherit;
+}
+.ch-st-update-dialog::backdrop { background: #000a; }
+.ch-st-update-dialog h2 { margin: 0 0 12px; font-size: 18px; }
+.ch-st-update-dialog p { margin: 0 0 18px; line-height: 1.5; }
 .ch-st-status-line[data-err="1"] {
   color: #fca5a5;
 }

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "success": true,
+  "command": "python -B tools/test_070_provenance.py",
+  "tests": 6,
+  "failures": 0,
+  "errors": 0,
+  "scope": "Árvores sintéticas isoladas; preservação de manifestos e preimages, idempotência, licença, origens adicionais 5.6.0 e vínculo compilado.",
+  "subjects": {
+    "tools/sync_070_provenance.py": "17a2f69a9ebd3d2b33459b8783b2e6a21816be8ea76e8ff62117d3b93ff70c8e",
+    "tools/test_070_provenance.py": "775dc343515507040324a585783a73d7fe0b9650d963fdb580d8cb9e5951fdc1",
+    "tools/verify_release.py": "7a13eefc676a4e8be679ac7133b2cc5f7066c8a64cfdf3e3872ac51534c6e799"
+  },
+  "prior_run": "Cinco casos passaram antes de acrescentar o registro explícito da origem 5.6.0. A rodada final de seis casos substitui a contagem, sem somá-las.",
+  "product_started": false,
+  "build_started": false,
+  "reference_written": false,
+  "limits": ["As fixtures não aprovam um executável ou instalação novos.", "O selo real só pode ser aplicado após o freeze dos responsáveis."]
+}

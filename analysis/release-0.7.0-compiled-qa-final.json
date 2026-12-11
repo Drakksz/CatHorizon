@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-11T22:46:06.167238+00:00",
+  "runs": [
+    {
+      "name": "product",
+      "tool": "tools/check_070_product.py",
+      "exit_code": 0,
+      "report": "analysis/release-0.7.0-compiled-product-final.json",
+      "report_sha256": "e4b19eff826893cf5f19ada515800a426c0717790b05002d86826300c154ea3e",
+      "status": "passed_compiled_update_contracts",
+      "success": null,
+      "checks": 103,
+      "error": null
+    }
+  ],
+  "engine_sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+  "compiled_inputs_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+  "personal_profile_used": false,
+  "remote_model_called": false,
+  "finished_at_utc": "2026-12-11T22:46:18.647144+00:00",
+  "limits": [
+    "Exact 0.7.0 engine with disposable profiles and local HTTP/SSE fixtures; no real model or personal account.",
+    "Individual reports retain failed attempts and process cleanup results. Source tests are recorded separately."
+  ]
+}
