@@ -22553,7 +22553,7 @@
     }
   ],
   "sourceArchive": {
-    "requiredInputFiles": 4920,
+    "requiredInputFiles": 4924,
     "missingOrExcluded": [],
     "externalRecoveredTreeRequiredForBuild": false,
     "compiledInputManifest": "analysis/release-0.8.1-engine-inputs.json",
@@ -24757,6 +24757,15 @@
       "reason": "Completed 0.8.1 evidence; preserve its scope and failures"
     },
     {
+      "path": "analysis/release-0.8.1-docs-published.json",
+      "sha256": "e195d100b8174ae2df93ce259d4ebdb4f8c4dbea4f19d6670f74d7e49eeddae4",
+      "bytes": 3498,
+      "localSha256": "e195d100b8174ae2df93ce259d4ebdb4f8c4dbea4f19d6670f74d7e49eeddae4",
+      "localBytes": 3498,
+      "publicReportSanitized": false,
+      "reason": "Completed 0.8.1 evidence; preserve its scope and failures"
+    },
+    {
       "path": "analysis/release-0.8.1-engine-build.json",
       "sha256": "06622c71993082a559a9d54f49ab2612debafc89acdcae4103914a7e5f417e06",
       "bytes": 779,
@@ -24802,11 +24811,38 @@
       "reason": "Completed 0.8.1 evidence; preserve its scope and failures"
     },
     {
+      "path": "analysis/release-0.8.1-public-selection.json",
+      "sha256": "f297a42b5561789d3f59605974a1cbef08611c215ebf072f5e6e189631877dff",
+      "bytes": 572,
+      "localSha256": "f297a42b5561789d3f59605974a1cbef08611c215ebf072f5e6e189631877dff",
+      "localBytes": 572,
+      "publicReportSanitized": false,
+      "reason": "Completed 0.8.1 evidence; preserve its scope and failures"
+    },
+    {
+      "path": "analysis/release-0.8.1-publication-recovery.json",
+      "sha256": "81e05dd12e86a8893226e897cb037729d7beeebaf63cdc107c8d7b29cd402b93",
+      "bytes": 998,
+      "localSha256": "81e05dd12e86a8893226e897cb037729d7beeebaf63cdc107c8d7b29cd402b93",
+      "localBytes": 998,
+      "publicReportSanitized": false,
+      "reason": "Completed 0.8.1 evidence; preserve its scope and failures"
+    },
+    {
+      "path": "analysis/release-0.8.1-publication-verification.json",
+      "sha256": "0586439473206bc66e2965ba51621402d1fcd6c0163bf2b46413d420e7579d6a",
+      "bytes": 5033,
+      "localSha256": "0586439473206bc66e2965ba51621402d1fcd6c0163bf2b46413d420e7579d6a",
+      "localBytes": 5033,
+      "publicReportSanitized": false,
+      "reason": "Completed 0.8.1 evidence; preserve its scope and failures"
+    },
+    {
       "path": "analysis/release-0.8.1-release-notes.md",
-      "sha256": "f271233a90cbadc3475dfe77828eb186049adb69368464f3c620bb361bafc19b",
-      "bytes": 753,
-      "localSha256": "f271233a90cbadc3475dfe77828eb186049adb69368464f3c620bb361bafc19b",
-      "localBytes": 753,
+      "sha256": "dc7e7c68cb318aefa3f4d4b1449e4a98b39ff4f732a3c9523994010fc6ac66d2",
+      "bytes": 1087,
+      "localSha256": "dc7e7c68cb318aefa3f4d4b1449e4a98b39ff4f732a3c9523994010fc6ac66d2",
+      "localBytes": 1087,
       "publicReportSanitized": false,
       "reason": "Completed 0.8.1 evidence; preserve its scope and failures"
     },
@@ -24884,10 +24920,10 @@
     },
     {
       "path": "analysis/version-0.8.1-validation.md",
-      "sha256": "09e43daa3bc967257dfd5b9ad67b7064c01035dc3e5e35d37257cb5143c02580",
-      "bytes": 3543,
-      "localSha256": "09e43daa3bc967257dfd5b9ad67b7064c01035dc3e5e35d37257cb5143c02580",
-      "localBytes": 3543,
+      "sha256": "031210b2e8894053e143d30ceeeeb837cdf035a2b60f27acc0032541fc05d4c6",
+      "bytes": 3877,
+      "localSha256": "031210b2e8894053e143d30ceeeeb837cdf035a2b60f27acc0032541fc05d4c6",
+      "localBytes": 3877,
       "publicReportSanitized": false,
       "reason": "Completed 0.8.1 evidence; preserve its scope and failures"
     },

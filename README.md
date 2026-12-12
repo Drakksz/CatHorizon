@@ -1,5 +1,7 @@
 # CatHorizon 0.8.1
 
+A `0.8.1` foi publicada stable/latest, tag `v0.8.1`, commit `8176a4a12ffc2480d81df29c5d83625c2fef37d0`, com 23 assets conferidos no [recibo remoto](analysis/release-0.8.1-publication-verification.json). A instalação local também foi validada. Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
+
 Correção do formulário de provedores em janelas pequenas: a área dos campos
 rola e permite alcançar **Modelos** e **Testar conexão e detectar modelos**,
 com **Cancelar** e **Salvar Provider** acessíveis. Adicionar/editar passaram
@@ -16,7 +18,8 @@ Aplicativo de programação com IA para Windows x64, com CLI, Auto JB, Auto WARP
 sessões, agentes, CatHorizon Studio, scanner estático offline, extensões, imagem
 e transcrição local Whisper.
 
-**[Baixar CatHorizon 0.8.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.8.0)** — stable/latest publicada e conferida.
+**[Baixar CatHorizon 0.8.1](https://github.com/Drakksz/CatHorizon/releases/tag/v0.8.1)** — stable/latest publicada e conferida.
+· **[Baseline publicado 0.8.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.8.0)**
 · **[Baseline publicado 0.7.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.7.0)**
 · **[Baseline publicado 0.6.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0)**
 · **[Baseline 0.4.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.4.0)**

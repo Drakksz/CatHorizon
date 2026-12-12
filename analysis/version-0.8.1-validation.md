@@ -1,5 +1,7 @@
 # CatHorizon 0.8.1 — correção do formulário de provedores
 
+A `0.8.1` foi publicada stable/latest, tag `v0.8.1`, commit `8176a4a12ffc2480d81df29c5d83625c2fef37d0`, com 23 assets conferidos no [recibo remoto](release-0.8.1-publication-verification.json). A instalação local também foi validada. Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
+
 Escopo: acesso à seção **Modelos** e ao botão **Detectar modelos** em janelas
 pequenas. O modal limita sua altura ao viewport; o formulário tem rolagem própria
 e os controles conservam seus valores. Não altera protocolo, credenciais ou

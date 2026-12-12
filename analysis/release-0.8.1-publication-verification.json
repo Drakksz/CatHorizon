@@ -1,0 +1,155 @@
+{
+  "version": "0.8.1",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T18:25:52.443104+00:00",
+  "repository": "https://github.com/Drakksz/CatHorizon",
+  "release_url": "https://github.com/Drakksz/CatHorizon/releases/tag/v0.8.1",
+  "tag": "v0.8.1",
+  "commit": "8176a4a12ffc2480d81df29c5d83625c2fef37d0",
+  "stable": true,
+  "latest": true,
+  "draft": false,
+  "remote_asset_count": 23,
+  "assets": [
+    {
+      "name": "CatHorizon-Setup.exe",
+      "bytes": 355029504,
+      "sha256": "1c5a95a1671ca384c136099517ca0c8c87777fe59490ff74dd340c73774cafe5",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "CatHorizon-Payload.zip",
+      "bytes": 353226295,
+      "sha256": "8890ebd63d54c2a65b5bfa60f3e1e2375323f0b44dd5b25b76671ae759bfff64",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "CatHorizon-Source.zip",
+      "bytes": 86523438,
+      "sha256": "ee9209f91a11c91782de473565c849479658e4baa41784063f8116597ffa23bb",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release.json",
+      "bytes": 1468,
+      "sha256": "21574d4fb706059c1c9675bc63980e5c04ba15eb4aaf2fe3dad1e509c133816c",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 264,
+      "sha256": "e7e91446d0e11729167257be2f0bc4b9a254726078101602402333b5a6a72440",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "README.md",
+      "bytes": 58434,
+      "sha256": "8c947ab92e165e39746343104f9ced64b13df6a7cd1df990677e7669ec477f61",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "USO.md",
+      "bytes": 59002,
+      "sha256": "c3a5d0b8c33163358981e3b771084c3007532fdd33fa2c787dbfefa075880593",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "ENTREGA.md",
+      "bytes": 89455,
+      "sha256": "e4dc853a870ae94d5ce2c722d2d0f23ef195eb5e9bc8aca28c78ae464798828b",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-release-notes.md",
+      "bytes": 753,
+      "sha256": "f271233a90cbadc3475dfe77828eb186049adb69368464f3c620bb361bafc19b",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "version-0.8.1-validation.md",
+      "bytes": 3543,
+      "sha256": "09e43daa3bc967257dfd5b9ad67b7064c01035dc3e5e35d37257cb5143c02580",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-team.json",
+      "bytes": 2555,
+      "sha256": "2f0124cc86f7bc8b05c190fde4ee3fe72db3ed8135192905ff478d23d480c60b",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-engine-inputs.json",
+      "bytes": 892613,
+      "sha256": "ed8a0d7d3ec24491cf9a703b29859ab78aaca16d92b28bf78d1787c4bc181cbb",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-ui-source.json",
+      "bytes": 2055,
+      "sha256": "eb6114c7d8ffe099dc9a397d1b4327dbec2f525fcf1c824f75a2efdf505a8c5a",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-native-build.json",
+      "bytes": 719,
+      "sha256": "9e62f7801724b89edaa42bb263099f3f965f228550bcbb93a980a1bffb74e41a",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-engine-build.json",
+      "bytes": 779,
+      "sha256": "06622c71993082a559a9d54f49ab2612debafc89acdcae4103914a7e5f417e06",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-compiled-ui.json",
+      "bytes": 2470,
+      "sha256": "5231b1fc11ba4340b9570f4b5603bf93ce2f3b40c926ad468227fbfa69a8bdf4",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-provenance.json",
+      "bytes": 10111,
+      "sha256": "e0b1521ab08d134d6258a0260132576a515cc78ad0218ae6328668b64aeea9ba",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-setup-ui.json",
+      "bytes": 1439,
+      "sha256": "017fdc871059b49f26026764e3b20024bcc8520f25fae1a69a032cecc7db806d",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-installation.json",
+      "bytes": 3863,
+      "sha256": "543c7583a00a94970ee08d21f32010cb2f719cff4c47d3b6eb23d933c2100b89",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-installed-ui.json",
+      "bytes": 4085,
+      "sha256": "975a4c4df5ed0052b8912d3cf43d4eb44eb3a173db0dc0bbd3d4fa9930ba796a",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-acceptance.json",
+      "bytes": 2638,
+      "sha256": "ceb07c43bbdadb57760f32bba171c79e54fba46df16c4b15603707a577e80b61",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-docs-final.json",
+      "bytes": 2161,
+      "sha256": "84485e77f157104c7088141141eecdd5520ccbd037dc15487bc864dcce546489",
+      "remote_digest_verified": true
+    },
+    {
+      "name": "release-0.8.1-delivery-final.json",
+      "bytes": 5882,
+      "sha256": "026bc04cb4bfaa5230cec109278cb15e8151597bb49e701644b80de9d2b96be0",
+      "remote_digest_verified": true
+    }
+  ],
+  "downloaded_manifests_byte_equal": true,
+  "desktop_assets_verified": 23
+}

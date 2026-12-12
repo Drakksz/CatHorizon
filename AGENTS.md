@@ -1,5 +1,7 @@
 # CatHorizon — orientações para agentes
 
+A `0.8.1` foi publicada stable/latest, tag `v0.8.1`, commit `8176a4a12ffc2480d81df29c5d83625c2fef37d0`, com 23 assets conferidos no [recibo remoto](analysis/release-0.8.1-publication-verification.json). A instalação local também foi validada. Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
+
 ## Programa
 
 CatHorizon é um aplicativo de programação com IA para Windows x64. Inclui host
@@ -7,7 +9,7 @@ Rust/Tao/Wry/WebView2, motor Bun/TypeScript, CLI, sessões, agentes, Auto JB,
 Auto WARP/Tor, Marketplace, extensões, imagem e transcrição local Whisper.
 Preserve os recursos existentes e as preferências salvas ao evoluir o programa.
 
-## Correção atual: 0.8.1 — formulário de provedores em janelas pequenas
+## Versão atual: 0.8.1 publicada e instalada — formulário de provedores corrigido
 
 A correção `0.8.1` torna o formulário de provedores rolável, com altura limitada
 à janela, preservando cabeçalho, rodapé, campos e credenciais. Resolve a seção
@@ -27,7 +29,7 @@ Tag, ZIP, assets e evidências publicados `0.8.0` permanecem preservados.
 A limpeza geral continua adiada por decisão do usuário. Não encerrar o aplicativo
 em uso sem autorização de reinício; preservar sessões e preferências.
 
-## Baseline 0.8.0 publicada stable/latest
+## Baseline histórico 0.8.0
 
 A minor `0.8.0` atende ao pedido de facilitar a troca de chaves de Xingchi,
 AgentRouter e outros provedores e copiar conversas OpenCode para continuar

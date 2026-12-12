@@ -1,5 +1,7 @@
 # Fontes dos guias CatHorizon
 
+A `0.8.1` foi publicada stable/latest, tag `v0.8.1`, commit `8176a4a12ffc2480d81df29c5d83625c2fef37d0`, com 23 assets conferidos no [recibo remoto](../analysis/release-0.8.1-publication-verification.json). A instalação local também foi validada. Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
+
 O patch `0.8.1` altera `_assets/shell-LvijhyD3.js` e
 `_assets/dialog-BUYQZsMU.css`: marca a área rolável e limita o modal ao viewport.
 Mantém as origens/licenças registradas e o HTML dos guias. A validação visual

@@ -1,5 +1,7 @@
 # Usar CatHorizon — 0.8.1
 
+A `0.8.1` foi publicada stable/latest, tag `v0.8.1`, commit `8176a4a12ffc2480d81df29c5d83625c2fef37d0`, com 23 assets conferidos no [recibo remoto](analysis/release-0.8.1-publication-verification.json). A instalação local também foi validada. Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
+
 No formulário de provedores, role a área dos campos para alcançar **Modelos**.
 Use **Testar conexão e detectar modelos** para consultar o catálogo da conexão.
 **Cancelar** e **Salvar Provider** continuam no rodapé. A correção `0.8.1`

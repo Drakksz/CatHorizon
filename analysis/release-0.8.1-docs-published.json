@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.1",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-12T18:26:53.658057+00:00",
+  "success": true,
+  "status": "eight_branch_documents_after_verified_publication",
+  "subjects": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "0d5b7a46e892376070492bfa48e90a4d024f376e99120850d9158011a63ae9a9",
+      "bytes": 135062
+    },
+    {
+      "path": "README.md",
+      "sha256": "2c6badc540e28f2079403625fa2f477531b63157444168b2436ae60e115d5e3e",
+      "bytes": 58870
+    },
+    {
+      "path": "USO.md",
+      "sha256": "4912c1ba94b22a6cc9e758df3c33b517450a576e4160dee26073127d4ddc11e0",
+      "bytes": 59345
+    },
+    {
+      "path": "ENTREGA.md",
+      "sha256": "2d0a781f5a6059fa83707cd4c7696254286ebcafdced696c08371503104f933d",
+      "bytes": 89798
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "f658e9ac92cb027bf9b14b75dacc41388be95e26ba81cb97121769c168011f1e",
+      "bytes": 24751
+    },
+    {
+      "path": "docs/source-map.md",
+      "sha256": "1ea056373d0ca8d743b8281cc94bb742c1c63f8119ca28aa1caf1efa920e0557",
+      "bytes": 33226
+    },
+    {
+      "path": "analysis/version-0.8.1-validation.md",
+      "sha256": "031210b2e8894053e143d30ceeeeb837cdf035a2b60f27acc0032541fc05d4c6",
+      "bytes": 3877
+    },
+    {
+      "path": "analysis/release-0.8.1-release-notes.md",
+      "sha256": "dc7e7c68cb318aefa3f4d4b1449e4a98b39ff4f732a3c9523994010fc6ac66d2",
+      "bytes": 1087
+    }
+  ],
+  "previous_release_subjects": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 134723,
+      "sha256": "4835f0943be00e9c049c2856283b2e81b1c5926e800441f99f3334e821e6f321"
+    },
+    {
+      "path": "README.md",
+      "bytes": 58434,
+      "sha256": "8c947ab92e165e39746343104f9ced64b13df6a7cd1df990677e7669ec477f61"
+    },
+    {
+      "path": "USO.md",
+      "bytes": 59002,
+      "sha256": "c3a5d0b8c33163358981e3b771084c3007532fdd33fa2c787dbfefa075880593"
+    },
+    {
+      "path": "ENTREGA.md",
+      "bytes": 89455,
+      "sha256": "e4dc853a870ae94d5ce2c722d2d0f23ef195eb5e9bc8aca28c78ae464798828b"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 24405,
+      "sha256": "6ee373c7abc22258d465ee5f3f44f1a23067c2d5c32c069a51aa3828cc534967"
+    },
+    {
+      "path": "docs/source-map.md",
+      "bytes": 32880,
+      "sha256": "86e774d7a50349667206525570222d5cdd51cbc99842bd87f6326779c579b582"
+    },
+    {
+      "path": "analysis/version-0.8.1-validation.md",
+      "bytes": 3543,
+      "sha256": "09e43daa3bc967257dfd5b9ad67b7064c01035dc3e5e35d37257cb5143c02580"
+    },
+    {
+      "path": "analysis/release-0.8.1-release-notes.md",
+      "bytes": 753,
+      "sha256": "f271233a90cbadc3475dfe77828eb186049adb69368464f3c620bb361bafc19b"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "analysis/release-0.8.1-publication-verification.json",
+      "sha256": "0586439473206bc66e2965ba51621402d1fcd6c0163bf2b46413d420e7579d6a",
+      "bytes": 5033
+    },
+    {
+      "path": "analysis/release-0.8.1-docs-final.json",
+      "sha256": "84485e77f157104c7088141141eecdd5520ccbd037dc15487bc864dcce546489",
+      "bytes": 2161
+    },
+    {
+      "path": "analysis/release-0.8.1-publication-recovery.json",
+      "sha256": "81e05dd12e86a8893226e897cb037729d7beeebaf63cdc107c8d7b29cd402b93",
+      "bytes": 998
+    }
+  ],
+  "tag_zip_assets_unchanged": true,
+  "receipt_self_hash_included": false,
+  "push_claimed": false,
+  "general_cleanup_completed": false,
+  "relay_installed_validated": false
+}

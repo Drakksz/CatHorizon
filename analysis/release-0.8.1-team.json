@@ -2,9 +2,9 @@
   "schema_version": 1,
   "version": "0.8.1",
   "responsible": "coordinator",
-  "recorded_at_utc": "2026-12-12T18:12:59.250016+00:00",
+  "recorded_at_utc": "2026-12-12T18:26:53.659227+00:00",
   "success": true,
-  "status": "local_patch_installed_and_validated",
+  "status": "published_stable_latest_installed_and_validated_general_cleanup_deferred",
   "version_decision": "Compatible patch for clipped model controls in the provider dialog.",
   "same_five_helpers_reused": true,
   "helpers": [
@@ -65,8 +65,15 @@
       "path": "analysis/release-0.8.1-acceptance.json",
       "sha256": "ceb07c43bbdadb57760f32bba171c79e54fba46df16c4b15603707a577e80b61",
       "bytes": 2638
-    }
+    },
+    "publication": {
+      "path": "analysis/release-0.8.1-publication-verification.json",
+      "sha256": "0586439473206bc66e2965ba51621402d1fcd6c0163bf2b46413d420e7579d6a",
+      "bytes": 5033
+    },
+    "publication_commit": "8176a4a12ffc2480d81df29c5d83625c2fef37d0",
+    "published_asset_count": 23
   },
   "general_cleanup_executed": false,
-  "remote_publication_claimed": false
+  "remote_publication_claimed": true
 }
