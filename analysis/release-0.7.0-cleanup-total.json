@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-11T23:48:05.720019+00:00",
+  "publication_receipt_sha256": "2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544",
+  "scopes": [
+    {
+      "name": "generated_builds_and_releases",
+      "removed_bytes": 3396406828,
+      "receipt": {
+        "path": "analysis/release-0.7.0-cleanup-builds.json",
+        "sha256": "7b781069c8bcd0cb9a4247c17c417c47ce6960fe3c471d987d5d207fa3b63f3d"
+      }
+    },
+    {
+      "name": "install-backups",
+      "removed_bytes": 1062811358,
+      "receipt": {
+        "path": "analysis/release-0.7.0-cleanup-install-backups.json",
+        "sha256": "d8dac2910f03096d81a8b5280c50bc6441431bbd6ec0055906263639a1ad8151"
+      }
+    },
+    {
+      "name": "old-desktop",
+      "removed_bytes": 792609236,
+      "receipt": {
+        "path": "analysis/release-0.7.0-cleanup-old-desktop.json",
+        "sha256": "79e777bf6fa6497c3bfbd1c5fec9171754b63d4de0ae7150d57aa9cabf41d585"
+      }
+    },
+    {
+      "name": "rust-targets",
+      "removed_bytes": 4032592567,
+      "receipt": {
+        "path": "analysis/release-0.7.0-cleanup-rust-targets.json",
+        "sha256": "88f8c4dee46b90375609e52b16874031677a21fc1655044f1ab5f967e557e5aa"
+      }
+    }
+  ],
+  "installed_before_sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+  "installed_after_sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+  "removed_bytes": 9284419989,
+  "limits": [
+    "Comprimentos lógicos removidos nos quatro escopos disjuntos; não medem espaço físico recuperado nem limpeza de todo o PC.",
+    "Documentos, recibos, fontes, referências, perfis e arquivos modificados ou fora dos planos foram preservados."
+  ]
+}

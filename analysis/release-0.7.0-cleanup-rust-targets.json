@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "execution_requested": true,
+  "executed": true,
+  "plan_sha256": "661a3f80446ad2099aaa9f7235d93366422a371c4a76ec2af870c1d34bfd1aed",
+  "helper_sha256": "fa28cf754fb746d167cf4ebab4fda18f47fdc3d37cfc6659bd24c7425d8fe75a",
+  "started_at_utc": "2026-12-11T23:48:13.260584+00:00",
+  "status": "completed",
+  "removed_files": 6198,
+  "removed_bytes": 4032592567,
+  "removed_directories": 1023,
+  "publication_receipt_sha256": "2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544",
+  "installed_before": {
+    "manifest_sha256": "f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb",
+    "binaries": {
+      "engine/opencode-cli.exe": {
+        "sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+        "size": 309900800
+      },
+      "CatHorizon.exe": {
+        "sha256": "82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d",
+        "size": 2111488
+      }
+    }
+  },
+  "archive": {
+    "path": "analysis/build-output-history/release-0.7.0-rust-targets",
+    "manifest_sha256": "31f9224b33287f96473011690ce809975c0e91d3a8edc41006d7f8ad9c6dd1ae",
+    "manifest_bytes": 2508245,
+    "document_files": 2,
+    "document_bytes": 2230
+  },
+  "installed_after": {
+    "manifest_sha256": "f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb",
+    "binaries": {
+      "engine/opencode-cli.exe": {
+        "sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+        "size": 309900800
+      },
+      "CatHorizon.exe": {
+        "sha256": "82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d",
+        "size": 2111488
+      }
+    }
+  },
+  "journal": "cathorizon070-rust-cleanup-journal-cbb77975535a47b69bcf6379bab457d2.jsonl",
+  "finished_at_utc": "2026-12-11T23:51:34.279325+00:00",
+  "limits": "Bytes lógicos dos arquivos removidos; hardlinks podem compartilhar espaço. Builds não podem reiniciar durante a execução serial."
+}

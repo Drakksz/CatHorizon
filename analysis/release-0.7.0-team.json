@@ -2,7 +2,7 @@
   "schema_version": 1,
   "product": "CatHorizon",
   "version": "0.7.0",
-  "status": "scoped_local_acceptance_passed_publication_pending",
+  "status": "published_stable_latest_and_identified_cleanup_completed",
   "version_decision": "Minor solicitada pelo operador para integrar as novidades compatíveis da referência 5.6.0 sobre a release CatHorizon 0.6.0.",
   "previous_release": {
     "version": "0.6.0",
@@ -154,7 +154,17 @@
       "reinstall": "100%",
       "files_each": 39
     },
-    "publication": "pending_remote_receipt",
+    "publication": {
+      "path": "analysis/release-0.7.0-publication-verification.json",
+      "sha256": "2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544",
+      "bytes": 6779,
+      "tag": "v0.7.0",
+      "commit": "d352f0c4ef403b308da75855d0fd2e1b91a828a3",
+      "stable": true,
+      "latest": true,
+      "remote_assets_verified": 31,
+      "desktop_assets_verified_before_cleanup": 31
+    },
     "compiled_inputs_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
     "acceptance": {
       "path": "analysis/release-0.7.0-acceptance.json",
@@ -166,7 +176,22 @@
       "No real Web Models account/login, remote quota refresh, Cursor/Antigravity client consumption or universal parity is established.",
       "Two legacy transport test failures reproduced in the 0.6.0 source and the 17/19 original-file check remain recorded.",
       "No new antivirus or Whisper transcription proof is claimed. Private installed screenshots remain local."
-    ]
+    ],
+    "cleanup": {
+      "path": "analysis/release-0.7.0-cleanup-final-total.json",
+      "sha256": "7c2b9d28688af6447829511c0ac5cb94653997b0e8436d37443c8bd8f687459f",
+      "bytes": 16838,
+      "scope_count": 9,
+      "removed_files": 118546,
+      "logical_removed_bytes": 18812233766,
+      "physical_space_measured": false,
+      "source_editable_and_installation_preserved": true
+    },
+    "cleanup_preservation": {
+      "path": "analysis/release-0.7.0-cleanup-preservation.json",
+      "sha256": "bd438a6a6bf95d61eef0e63403993703c654080aef58f3899e67da3ea312a9a8",
+      "bytes": 1740
+    }
   },
   "rules": [
     "Reutilizar os mesmos cinco auxiliares; sem subdelegação",
@@ -175,5 +200,43 @@
     "Preservar perfil, JSONC original, OFF, marca e contratos CatHorizon",
     "Não atribuir à 0.7.0 as provas da 0.6.0",
     "Serializar builds, instalação e publicação"
-  ]
+  ],
+  "postpublication_branch_update": {
+    "recorded_at_utc": "2026-12-12T00:09:22.652441+00:00",
+    "prepublication_team_sha256": "7418a5ae2f47c304ce1da38a746dfacf940f489f83e25541e5b7bbe63cfa2f3a",
+    "release_tag_source_zip_and_assets_unchanged": true,
+    "scope": "Branch receipt of completed publication and cleanup. The prepublication team bytes remain in the immutable release commit and Source ZIP.",
+    "helpers_reused": [
+      "ses_da31068acfferfJg5SEIzBl9o3",
+      "ses_da3104d70ffeXxE43fY7EZykax",
+      "ses_da3102fc0ffeUWDObwGa9VdugD",
+      "ses_da31015b4ffeI5peuiVK04yc1g",
+      "ses_da30ff5acffezKuEZdxYklT5Z0"
+    ],
+    "availability": "Two preparations initially stopped with insufficient dedicated balance for this group; the same five sessions were resumed and returned concrete results.",
+    "postpublication_work": [
+      {
+        "helper": 1,
+        "result": "32 source dependency roots planned; five preservation fixtures passed; execution and totals recorded by coordinator."
+      },
+      {
+        "helper": 2,
+        "result": "Two QA setups and two historical stage ZIPs planned separately; four fixtures per executor passed; actual execution recorded by coordinator."
+      },
+      {
+        "helper": 3,
+        "result": "Reviewed initial and final-output cleanup scopes and prepared bounded additional-output cleanup; coordinator retained actual receipts."
+      },
+      {
+        "helper": 4,
+        "result": "Reviewed CRLF checker configuration and source/ZIP/commit bindings; found the narrow profile fingerprint and reviewed its correction."
+      },
+      {
+        "helper": 5,
+        "result": "Eight prepublication documents frozen and postpublication document locations reviewed; the later eight-document freeze has its own receipt."
+      }
+    ],
+    "preservation_guard_correction": "The narrower initial 0.5.0 fingerprint remains historical. The 0.7.0 profile fingerprint matched the earlier accepted UI receipt and the later cleanup checkpoints.",
+    "cleanup_user_request": "Remove noninstalled generated builds/packages after verified publication, preserving editable source, installed application, preferences and evidence."
+  }
 }

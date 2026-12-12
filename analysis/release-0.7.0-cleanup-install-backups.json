@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "executed": true,
+  "started_at_utc": "2026-12-11T23:48:08.280631+00:00",
+  "plan_sha256": "acca19e61c76bf7a1432637a4c207d1ce8a07cccff2896ce9df0927299e91adf",
+  "helper_sha256": "75cc04c61200fb0ced47d7cc78b2adb8df567f8bb7254458961082d3526458ed",
+  "publication_receipt_sha256": "2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544",
+  "installed_engine_sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+  "installed_host_sha256": "82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d",
+  "removed_bytes": 1062811358,
+  "removed_files": 40,
+  "backup_directories_checked": 2,
+  "backup_results": [
+    {
+      "backup": ".cathorizon-backup-18972-1797029537756919300-0",
+      "removed_files": 20,
+      "removed_bytes": 531233135,
+      "preserved": {}
+    },
+    {
+      "backup": ".cathorizon-backup-46672-1797029555878757600-0",
+      "removed_files": 20,
+      "removed_bytes": 531578223,
+      "preserved": {}
+    }
+  ],
+  "status": "completed",
+  "skipped_or_preserved": {
+    "counts": {
+      "listed_outside_binary_selection": 38
+    },
+    "all_directories_preserved": true,
+    "unlisted_files": "All preserved; contents not read or inventoried.",
+    "profiles_configs_documents_manifests_icons_scripts": "All preserved."
+  },
+  "limits": "Logical byte lengths from exact removed files only. No directories removed; no all-PC cleanup claim.",
+  "finished_at_utc": "2026-12-11T23:48:10.722880+00:00",
+  "legacy_helper_sha256": "85ab3c8bd68d4abcf81470381f3590e4305c29a30d8d95179536dd2f9c2d3e4c",
+  "journal": "cathorizon070-backup-cleanup-execution-727f226b7d17420f80724598ad3d8cab.jsonl",
+  "installed_before": {
+    "manifest_sha256": "f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb",
+    "binaries": {
+      "engine/opencode-cli.exe": {
+        "sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+        "size": 309900800
+      },
+      "CatHorizon.exe": {
+        "sha256": "82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d",
+        "size": 2111488
+      }
+    }
+  },
+  "installed_after": {
+    "manifest_sha256": "f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb",
+    "binaries": {
+      "engine/opencode-cli.exe": {
+        "sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+        "size": 309900800
+      },
+      "CatHorizon.exe": {
+        "sha256": "82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d",
+        "size": 2111488
+      }
+    }
+  },
+  "all_directories_preserved": true
+}

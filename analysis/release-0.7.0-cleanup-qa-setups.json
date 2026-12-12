@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "private": true,
+  "scope": "two_named_qa_setup_copies_only",
+  "executed": true,
+  "success": true,
+  "status": "completed",
+  "deletion_attempted": true,
+  "plan_sha256": "7f762bf60f0e707e0ff6a354892dc721fb7d8dbe6f671f8011671d5e00f84d6f",
+  "marked_files": [
+    {
+      "relative_path": "cathorizon-070-setup-rgge7ly0/execution/snapshot/CatHorizon-Setup.exe",
+      "bytes": 354965504,
+      "sha256": "4038600c08de8d47698a7c597388dd4e00e13e4eea7fb698229a777c89459b6f"
+    },
+    {
+      "relative_path": "cathorizon-060-publication-final-1/CatHorizon-Setup.exe",
+      "bytes": 354768384,
+      "sha256": "9a0b8869a4aab73a627d09d59c812544c5c2b3aa9ad13f0575c76086eea4b227"
+    }
+  ],
+  "removed_files": 2,
+  "removed_bytes": 709733888,
+  "all_directories_preserved": true,
+  "all_unlisted_files_preserved": true,
+  "metadata_only_unselected_binaries": 137,
+  "unselected_meaning": "Arquivos fora da seleção do levantamento; não são 137 clones autorizados. Fixtures pequenas, dependências e arquivos com identidade não selecionada permanecem intactos.",
+  "limits": [
+    "Sem rede, produto, processos, build, GitHub ou leitura de configuração/DB/imagens.",
+    "Somente bytes lógicos dos dois setups; sem alegação de espaço físico recuperado.",
+    "Cópias do estágio de publicação e demais escopos de limpeza pertencem a outros responsáveis."
+  ],
+  "started_at_utc": "2026-12-11T23:55:54.424059+00:00",
+  "gates": {
+    "publication_receipt_sha256": "2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544",
+    "analysis_canonical_byte_hash_equal": true,
+    "installed_preserved": {
+      "manifest_sha256": "f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb",
+      "binaries": {
+        "engine/opencode-cli.exe": {
+          "sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+          "size": 309900800
+        },
+        "CatHorizon.exe": {
+          "sha256": "82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d",
+          "size": 2111488
+        }
+      }
+    },
+    "legacy_helper_sha256": "85ab3c8bd68d4abcf81470381f3590e4305c29a30d8d95179536dd2f9c2d3e4c",
+    "publication_helper_sha256": "75cc04c61200fb0ced47d7cc78b2adb8df567f8bb7254458961082d3526458ed"
+  },
+  "installed_unchanged": true,
+  "finished_at_utc": "2026-12-11T23:55:56.361660+00:00"
+}

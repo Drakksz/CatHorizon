@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-12T00:09:02.145725+00:00",
+  "success": true,
+  "checks": {
+    "source_and_delivery_files": true,
+    "installed_files": true,
+    "profile": true,
+    "original_jsonc": true,
+    "extended_profile_matches_accepted_precleanup_receipt": true,
+    "extended_profile_matches_before_remaining_cleanup": true
+  },
+  "source_and_delivery_files": 12516,
+  "installed_files": 40,
+  "profile_configuration_files": 27,
+  "profile_logical_session_databases": 1,
+  "legacy_profile_configuration_files": 20,
+  "baseline_sha256": "73080f987c5d529df6f83b3f81dc29023dbc7015f28237812740eaf3c8936e6b",
+  "extended_baseline_sha256": "1e3e66324d9687161ac1751bc5fab83a08b7ae51d41e3b8331fd1292ff423944",
+  "earlier_accepted_ui_receipt_sha256": "84e8690c1431a9d1ef4845e147e63f05b8b7ff26bff8505cbb31fd601c21022c",
+  "extended_profile_sha256": "5172622b84f8bee1289cf733f1716e9f0806bbc0b7abf8018061850b6fc22e62",
+  "guard_correction": "The initial cleanup baseline used the narrower 0.5.0 fingerprint. The 0.7.0 fingerprint was subsequently matched to the accepted UI receipt that predates all cleanups, then captured again before remaining cleanups.",
+  "limits": [
+    "Conferência de hashes e sessões lógicas antes/depois; não executa o produto.",
+    "Estado visual, wallpaper, contas Web Models, session_part e permissões usam o fingerprint 0.7.0 e seu recibo anterior preservado.",
+    "Os 12.516 arquivos incluem seis dos oito documentos; dois textos em analysis/ ficam fora dessa seleção e têm freeze documental próprio.",
+    "Corpos de configuração, sessões e JSONC ficam privados; documentos posteriores têm freeze próprio."
+  ]
+}

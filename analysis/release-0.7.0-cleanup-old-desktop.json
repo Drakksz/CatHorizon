@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "executed": true,
+  "started_at_utc": "2026-12-11T23:48:11.072357+00:00",
+  "plan_sha256": "94c3b6311462142aafc7002024226739c15b0c87e793fab05b26c1acacc32027",
+  "helper_sha256": "a8ee18f37c01508b175c05649ba21aa598b0088316cdcbf3cf5d4336738c401c",
+  "removed_files": 3,
+  "removed_bytes": 792609236,
+  "directories_removed": 0,
+  "files": [
+    {
+      "path": "CatHorizon-Setup.exe",
+      "sha256": "9a0b8869a4aab73a627d09d59c812544c5c2b3aa9ad13f0575c76086eea4b227",
+      "size": 354768384,
+      "removed": true
+    },
+    {
+      "path": "CatHorizon-Payload.zip",
+      "sha256": "709d945cf5e0b3a257b6dee323e05001bacddb8c878de14509dfcff57fb9c316",
+      "size": 352965626,
+      "removed": true
+    },
+    {
+      "path": "CatHorizon-Source.zip",
+      "sha256": "51ed177a0df1126a7c9cdff8539ea0d0fd25809653272b58cbaf6b528b5b6c96",
+      "size": 84875226,
+      "removed": true
+    }
+  ],
+  "preserved": {},
+  "desktop070_accessed": false,
+  "installed_after": {
+    "manifest_sha256": "f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb",
+    "binaries": {
+      "engine/opencode-cli.exe": {
+        "sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+        "size": 309900800
+      },
+      "CatHorizon.exe": {
+        "sha256": "82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d",
+        "size": 2111488
+      }
+    }
+  },
+  "publication_receipt_sha256": "2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544",
+  "finished_at_utc": "2026-12-11T23:48:12.928171+00:00",
+  "journal": "cathorizon070-old-desktop-cleanup-6dd5bd0b275247f383afd978c137f6f9.jsonl",
+  "status": "completed"
+}

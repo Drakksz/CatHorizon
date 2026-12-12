@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "scope": "exact_69_project_leftovers",
+  "executed": true,
+  "status": "completed",
+  "plan_sha256": "2bed57784d8c5445879fa90e4494e1fc26102245d29029511d47465b29bebf19",
+  "helper_sha256": "21aeb770a231210be79a100fe13a05071fc4fa108e3d5cc93334d62d271778d9",
+  "started_at_utc": "2026-12-12T00:08:07.177789+00:00",
+  "removed_files": 69,
+  "removed_bytes": 2694490641,
+  "directories_removed": 0,
+  "removed": [
+    {
+      "path": "analysis/final-0.2.0-installer-ui/snapshot/CatHorizon-Setup.exe",
+      "sha256": "3b2a72a66e234625f2149d22c34114d311d2622a16091ea95e4ea865de9f994c",
+      "size": 347553280
+    },
+    {
+      "path": "analysis/final-0.2.0-native-smoke/sandbox/stage/app/CatHorizon.exe",
+      "sha256": "cc82cca4d3c81ecdcaf56a5526e2fb577c1c45c59b202bc0860a387efc16d600",
+      "size": 2107904
+    },
+    {
+      "path": "analysis/final-0.2.0-native-smoke/sandbox/stage/app/engine/opencode-cli.exe",
+      "sha256": "85573649b3617ab8cb6a47beb4c3be32238f157632477f5afb00259467a55567",
+      "size": 289260544
+    },
+    {
+      "path": "analysis/release-0.3.0-contracts-candidate-2/verified-runtime/opencode-cli.exe",
+      "sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+      "size": 309039104
+    },
+    {
+      "path": "analysis/release-0.3.0-installer-ui-candidate-1/snapshot/CatHorizon-Setup.exe",
+      "sha256": "1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e",
+      "size": 354449408
+    },
+    {
+      "path": "analysis/release-0.3.0-installer-ui-candidate-2/snapshot/CatHorizon-Setup.exe",
+      "sha256": "1fa7a70288fbcd965a3a4b8f84a0210b211e828c85fe25340447a07f7f070d7e",
+      "size": 354449408
+    },
+    {
+      "path": "analysis/release-0.3.0-native-smoke-candidate-1/sandbox/stage/app/CatHorizon.exe",
+      "sha256": "fa9d6f749bc48b7980f45dbc0771e40bf3aaf1595c128b2c0ccc75bf0b82f910",
+      "size": 2108416
+    },
+    {
+      "path": "analysis/release-0.3.0-native-smoke-candidate-1/sandbox/stage/app/engine/opencode-cli.exe",
+      "sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+      "size": 309039104
+    },
+    {
+      "path": "analysis/release-0.3.0-native-smoke-candidate-2/sandbox/stage/app/CatHorizon.exe",
+      "sha256": "fa9d6f749bc48b7980f45dbc0771e40bf3aaf1595c128b2c0ccc75bf0b82f910",
+      "size": 2108416
+    },
+    {
+      "path": "analysis/release-0.3.0-native-smoke-candidate-2/sandbox/stage/app/engine/opencode-cli.exe",
+      "sha256": "f6c4f4f6c7bd971a8d72602aac9c4ca6883808ba99b42c3c4a80454c9cd9a9b4",
+      "size": 309039104
+    },
+    {
+      "path": "analysis/release-0.4.0-installer-ui-candidate-1/snapshot/CatHorizon-Setup.exe",
+      "sha256": "ef983db4ba428f4edeb37ff15c17ef16f0d637943ccb764cc59495cc20900e42",
+      "size": 352099840
+    },
+    {
+      "path": "analysis/runtime-native-v5-01/sandbox/stage/app/CatHorizon.exe",
+      "sha256": "2c103b53c8dece3e394919763e9746fdcb1089b76d37672ab65f62c2348fb19f",
+      "size": 2053632
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/SDL2.dll",
+      "sha256": "de23db1694a3c7a4a735e7ecd3d214b2023cc2267922c6c35d30c7fc7370d677",
+      "size": 2500096
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/ggml-base.dll",
+      "sha256": "8d39c07aa87336605b9f635a620dca54717a05ee469a0a8360a98548c13f79f0",
+      "size": 730112
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/ggml-cpu-alderlake.dll",
+      "sha256": "ad8f82b0844638d32ae3430164253c2959c6ced3df91dfe537bf4a4659a78192",
+      "size": 1020928
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/ggml-cpu-cannonlake.dll",
+      "sha256": "ee77279108cabd969f343d59e1b276cd4865e253fd9a95ff2964a3ffc8deb1e1",
+      "size": 1064448
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/ggml-cpu-cascadelake.dll",
+      "sha256": "5fc36128c3fd4bdd9695a15a6fb107f0ddae8dfdfff5ebeb2c164cb86fab6c44",
+      "size": 1069056
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/ggml-cpu-haswell.dll",
+      "sha256": "4f73242546d21ac9d969d7f0b65b59425b6735f200a282217e4bcdb1241b7412",
+      "size": 1021952
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/ggml-cpu-icelake.dll",
+      "sha256": "0c81fb0c1eb667d16704db6769746452204765948e0acccf5a4ac0c24d48de87",
+      "size": 1069056
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/ggml-cpu-sandybridge.dll",
+      "sha256": "7359322839c10611644a5f4905ae2bf94727f0d75199f7952c0156bbc07428a4",
+      "size": 1051136
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/ggml-cpu-skylakex.dll",
+      "sha256": "1677c24c9dfc47e78af1a23151c39d7275198bc6195c6d3c6b303ab845527d48",
+      "size": 1064448
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/ggml-cpu-sse42.dll",
+      "sha256": "12750ca1f363f89aac65897eec07e263f529fd4935d0ee12922663c7904b95e2",
+      "size": 854016
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/ggml-cpu-x64.dll",
+      "sha256": "c693e520294a5c4c664676d32a5adbd4dd4afc737abd7f722299833d46807ad1",
+      "size": 859136
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/ggml.dll",
+      "sha256": "854b3c776bf7b5dfe12dc64206a81fece241582d49adff87346b934e1f006361",
+      "size": 62464
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/whisper-cli.exe",
+      "sha256": "5d6dfed3346283b7deda6059540903c9fcffb438bdb9691dbbef8703215e74ab",
+      "size": 500736
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/whisper-server.exe",
+      "sha256": "214418f6705775f8a10fa21f9e4c76f1cd64b3446253cb4d6d9ce0d7c54e9292",
+      "size": 747520
+    },
+    {
+      "path": "analysis/runtime-stt/run-81873d7e0e934afdb8473a90db469e8c/cwd/deps/whisper/whisper.dll",
+      "sha256": "9b97c86cc0980bf630c673916b2ab7a3f8f591bc8ed59361210d21d111b61e79",
+      "size": 1315840
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/SDL2.dll",
+      "sha256": "de23db1694a3c7a4a735e7ecd3d214b2023cc2267922c6c35d30c7fc7370d677",
+      "size": 2500096
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/ggml-base.dll",
+      "sha256": "8d39c07aa87336605b9f635a620dca54717a05ee469a0a8360a98548c13f79f0",
+      "size": 730112
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/ggml-cpu-alderlake.dll",
+      "sha256": "ad8f82b0844638d32ae3430164253c2959c6ced3df91dfe537bf4a4659a78192",
+      "size": 1020928
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/ggml-cpu-cannonlake.dll",
+      "sha256": "ee77279108cabd969f343d59e1b276cd4865e253fd9a95ff2964a3ffc8deb1e1",
+      "size": 1064448
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/ggml-cpu-cascadelake.dll",
+      "sha256": "5fc36128c3fd4bdd9695a15a6fb107f0ddae8dfdfff5ebeb2c164cb86fab6c44",
+      "size": 1069056
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/ggml-cpu-haswell.dll",
+      "sha256": "4f73242546d21ac9d969d7f0b65b59425b6735f200a282217e4bcdb1241b7412",
+      "size": 1021952
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/ggml-cpu-icelake.dll",
+      "sha256": "0c81fb0c1eb667d16704db6769746452204765948e0acccf5a4ac0c24d48de87",
+      "size": 1069056
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/ggml-cpu-sandybridge.dll",
+      "sha256": "7359322839c10611644a5f4905ae2bf94727f0d75199f7952c0156bbc07428a4",
+      "size": 1051136
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/ggml-cpu-skylakex.dll",
+      "sha256": "1677c24c9dfc47e78af1a23151c39d7275198bc6195c6d3c6b303ab845527d48",
+      "size": 1064448
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/ggml-cpu-sse42.dll",
+      "sha256": "12750ca1f363f89aac65897eec07e263f529fd4935d0ee12922663c7904b95e2",
+      "size": 854016
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/ggml-cpu-x64.dll",
+      "sha256": "c693e520294a5c4c664676d32a5adbd4dd4afc737abd7f722299833d46807ad1",
+      "size": 859136
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/ggml.dll",
+      "sha256": "854b3c776bf7b5dfe12dc64206a81fece241582d49adff87346b934e1f006361",
+      "size": 62464
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/whisper-cli.exe",
+      "sha256": "5d6dfed3346283b7deda6059540903c9fcffb438bdb9691dbbef8703215e74ab",
+      "size": 500736
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/whisper-server.exe",
+      "sha256": "214418f6705775f8a10fa21f9e4c76f1cd64b3446253cb4d6d9ce0d7c54e9292",
+      "size": 747520
+    },
+    {
+      "path": "analysis/runtime-whisper/run-bb161e10c90149b9ad29b3fc7fdd2ace/cwd/whisper/whisper.dll",
+      "sha256": "9b97c86cc0980bf630c673916b2ab7a3f8f591bc8ed59361210d21d111b61e79",
+      "size": 1315840
+    },
+    {
+      "path": "dist/native/CatHorizon-0.3.0-before-040.exe",
+      "sha256": "fa9d6f749bc48b7980f45dbc0771e40bf3aaf1595c128b2c0ccc75bf0b82f910",
+      "size": 2108416
+    },
+    {
+      "path": "source/packages/cli/.cache/bun-app-archive.bin",
+      "sha256": "a70d63d774d0ed733d1965d0bad8f6f70bd83c72ad732d6427b8a2fe00896963",
+      "size": 28273088
+    },
+    {
+      "path": "tools/__pycache__/check_020_compliance.cpython-313.pyc",
+      "sha256": "209095edc2ffc358b384ba30918a4691b281fcb8cf3d08b43f34101447bc55b8",
+      "size": 28158
+    },
+    {
+      "path": "tools/__pycache__/check_020_compliance.cpython-314.pyc",
+      "sha256": "047ba70a53aa39c7ff2eaae93dba51644da82ba8e2760f458480e4199d6ed3a3",
+      "size": 31529
+    },
+    {
+      "path": "tools/__pycache__/check_040_menus.cpython-313.pyc",
+      "sha256": "6e307933f835561d6e5c8a1a3357557c6da6bc4c23be5c9dd52fbf84239dd372",
+      "size": 47060
+    },
+    {
+      "path": "tools/__pycache__/check_050_compiled_ui.cpython-313.pyc",
+      "sha256": "b6bcabc0b76326f56bc5ffbf01f9742a046311dfeea76c5720629b34b58435d0",
+      "size": 7248
+    },
+    {
+      "path": "tools/__pycache__/check_050_frontend.cpython-313.pyc",
+      "sha256": "2524f77469f213e20fc499422ac4c30f7d1108112d33e8b94e02bcb176b1365a",
+      "size": 67076
+    },
+    {
+      "path": "tools/__pycache__/check_050_frontend.cpython-314.pyc",
+      "sha256": "d6bcad5cab2f0ea76d2a49ff5d5603444ca06edca6becd4e87bbb6704beb0577",
+      "size": 19457
+    },
+    {
+      "path": "tools/__pycache__/check_050_infinite.cpython-313.pyc",
+      "sha256": "cb3bb49d3f36c421ba1fa9e6c3b8d639e8d29f57a8736b13e7bd0384271dba13",
+      "size": 143782
+    },
+    {
+      "path": "tools/__pycache__/check_050_installed_ui.cpython-313.pyc",
+      "sha256": "c959b5b3dd44a532144e6b6474efc549d4cf77616e9bee597a89f4063988c601",
+      "size": 49039
+    },
+    {
+      "path": "tools/__pycache__/check_050_session_runtime.cpython-313.pyc",
+      "sha256": "0030585ab53253608f6a3b449fc815d9f405eeb73e03446790c2c43db958a8b0",
+      "size": 47922
+    },
+    {
+      "path": "tools/__pycache__/check_access_ui.cpython-313.pyc",
+      "sha256": "bd3ae97e35b7801ceb8177da7c78959325737a343a23229c8fc91e8cca0ca66a",
+      "size": 12550
+    },
+    {
+      "path": "tools/__pycache__/check_access_ui.cpython-314.pyc",
+      "sha256": "9eebf7dfc212171c839ec8c65e6e2e457543b2a470a117063dacaacc0f22bb96",
+      "size": 13150
+    },
+    {
+      "path": "tools/__pycache__/check_installed_app.cpython-314.pyc",
+      "sha256": "ca2713abaed1bf576f45a98ab1bc49bd0383e263b1bdf2b13698ba56793fd07d",
+      "size": 21262
+    },
+    {
+      "path": "tools/__pycache__/check_studio_020.cpython-313.pyc",
+      "sha256": "aa4c135fa938cb500a5e4535c614365e4092b5b61fef84902bcdaafd1e03b80a",
+      "size": 73336
+    },
+    {
+      "path": "tools/__pycache__/check_studio_020.cpython-314.pyc",
+      "sha256": "d750814977dba406d13e41fb0c3f9bb9ca00e73f3172c3b782448f1d50a397a1",
+      "size": 77648
+    },
+    {
+      "path": "tools/__pycache__/install_040_verified.cpython-313.pyc",
+      "sha256": "3eab42e6681e8438ec34e62b0b1ba5e93c697cfb9b5f0f276f3907d431497cb6",
+      "size": 21139
+    },
+    {
+      "path": "tools/__pycache__/make_source_archive.cpython-314.pyc",
+      "sha256": "9db73c545bb39126a10ae281627abc6d40a025eb4272d5659c1a0c4c7dd25ae2",
+      "size": 20087
+    },
+    {
+      "path": "tools/__pycache__/run_050_installed_ui.cpython-313.pyc",
+      "sha256": "c8bdca1229a763f58db8fae54c57d2f177f2f31bc03b1aaeca0bda0e93b9c208",
+      "size": 20451
+    },
+    {
+      "path": "tools/__pycache__/sync_020_provenance.cpython-314.pyc",
+      "sha256": "57af194b2a08d883956d8751e1696483372b9ff1f5ac5228d94ca04da1860d13",
+      "size": 39950
+    },
+    {
+      "path": "tools/__pycache__/sync_050_provenance.cpython-313.pyc",
+      "sha256": "89a99f9e841e10dabbe3a9a1e192af5962df40f2ce2eb43a4fe73c16ce0c7d1b",
+      "size": 20689
+    },
+    {
+      "path": "tools/__pycache__/sync_050_provenance.cpython-314.pyc",
+      "sha256": "6b48ba039d447287cdc4b0fa5136d11c8425db63d8fee538fb80bde7e0c532ed",
+      "size": 19941
+    },
+    {
+      "path": "tools/__pycache__/test_050_provenance.cpython-313.pyc",
+      "sha256": "6b2ce402ab78a238d634862051f1e40dc763bca0e33ff676b6a172861d2d11ab",
+      "size": 21688
+    },
+    {
+      "path": "tools/__pycache__/test_050_provenance.cpython-314.pyc",
+      "sha256": "a9e46eafedac8a82a6684e7568dd6d5da14553f40c9d6dc06883d6b90b112150",
+      "size": 21061
+    },
+    {
+      "path": "tools/__pycache__/test_current_integration_ui.cpython-313.pyc",
+      "sha256": "9be2773bf31616663c1c52b48d7a1ecb6a25d12a07f475c2acaa682f3a934d21",
+      "size": 14009
+    },
+    {
+      "path": "tools/__pycache__/verify_release.cpython-313.pyc",
+      "sha256": "d8c95d5a408f29754d4ba3b15e2b25be2614dc7bc966acb82f033cedb83979f9",
+      "size": 47408
+    },
+    {
+      "path": "tools/__pycache__/verify_release.cpython-314.pyc",
+      "sha256": "b62861a6a0b60cb4b123ab502511df38f349e8e2717b405fd1706783534ebe7b",
+      "size": 53449
+    }
+  ],
+  "preserved": [],
+  "publication_receipt_sha256": "2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544",
+  "installed_preserved": {
+    "manifest_sha256": "f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb",
+    "binaries": {
+      "engine/opencode-cli.exe": {
+        "sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+        "size": 309900800
+      },
+      "CatHorizon.exe": {
+        "sha256": "82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d",
+        "size": 2111488
+      }
+    }
+  },
+  "archive_preserved": {
+    "manifest": {
+      "path": "analysis/build-output-history/release-0.7.0-final-local-outputs/manifest.json",
+      "sha256": "38b27ef29bad54141fe81bf875b74a9788fb829e0ff904c36ea3d18fa142a277",
+      "bytes": 491800
+    },
+    "documents": [
+      {
+        "path": "analysis/build-output-history/release-0.7.0-final-local-outputs/release/release.json",
+        "sha256": "01d546bac1e9d5cc5a580f2a0b774be49497625794c7221b4371b7680235d6c6",
+        "bytes": 3788
+      },
+      {
+        "path": "analysis/build-output-history/release-0.7.0-final-local-outputs/release/package/package-manifest.json",
+        "sha256": "f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb",
+        "bytes": 6635
+      }
+    ]
+  },
+  "installed_after": {
+    "manifest_sha256": "f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb",
+    "binaries": {
+      "engine/opencode-cli.exe": {
+        "sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+        "size": 309900800
+      },
+      "CatHorizon.exe": {
+        "sha256": "82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d",
+        "size": 2111488
+      }
+    }
+  },
+  "finished_at_utc": "2026-12-12T00:08:14.100280+00:00",
+  "journal": "cathorizon070-project-leftovers-journal-6cf27ed835c94277b00f9c7d6db6449f.jsonl",
+  "limits": "Somente folhas fixadas. Pastas, documentos, fontes e perfis preservados; bytes lógicos, não espaço físico."
+}

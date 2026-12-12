@@ -87,16 +87,18 @@ auxiliares cumprem seus escopos sem criar uma segunda equipe.
 - `assets/`: marca própria de gato; `tools/`: builds, empacotamento e validações.
 - `analysis/`: evidências e relatórios; `analysis/build-output-history/`:
   documentos arquivados pela limpeza; `notices/`: origens e licenças.
-- `source/.cathorizon-build/`: builds do motor com identificação e relatório.
-- `dist/release-0.6.0/`: distribuição final publicada stable/latest, com recibo
-  canônico `publication-verification.json`. Setup/payload são os bytes validados;
-  tag, Source ZIP e assets permanecem imutáveis. O diretório
-  `release-0.6.0-stability-candidate-4` e o baseline anterior foram removidos
-  na limpeza base, com documentos arquivados. As releases locais antigas foram
-  removidas, inclusive `release-0.5.0` e `release-0.4.0`. Documentos disponíveis
-  foram arquivados em `analysis/build-output-history/`; provas de `analysis/`
-  e do snapshot `github/` conservam a identidade histórica. `0.6.0` é a
-  stable/latest atual; `0.5.0` mantém seu recibo como baseline histórico.
+- `source/.cathorizon-build/` e `dist/`: saídas geradas, sem builds ou releases
+  locais após a limpeza identificada `0.7.0`. O script `smoke-source.ps1`
+  preservado no primeiro diretório é código, não um executável compilado.
+  A distribuição atual é a release online `v0.7.0`, stable/latest, com 31 assets.
+  Confira `analysis/release-0.7.0-publication-verification.json`. Tag, Source ZIP
+  e assets publicados permanecem imutáveis; a instalação local foi preservada.
+- `analysis/build-output-history/`: documentos e manifestos arquivados antes
+  das exclusões. Os outputs finais têm arquivo em
+  `release-0.7.0-final-local-outputs/`. Caminhos de builds/releases nas seções
+  históricas descrevem a época dos testes; não prometem binários ainda locais.
+  Esse arquivo aninhado é evidência local preservada, sem exportação pública
+  recursiva. Cite os recibos JSON da raiz para comprovar a entrega na branch.
 - `github/`: snapshot publicável gerado pelas ferramentas; a origem das edições
   é a árvore principal. `github-publication/` é uma saída separada existente,
   não deve ser confundida com o snapshot de publicação ativo.
@@ -111,7 +113,7 @@ são conteúdo para republicação.
 
 ## Versões, identidade e procedência
 
-Atualização aprovada localmente: **`0.7.0`**, solicitada para incorporar as novidades
+Versão atual publicada stable/latest: **`0.7.0`**, solicitada para incorporar as novidades
 da referência `5.6.0` em `../gambiarra source/updates/20261211-reference`.
 Equipe e propriedade estão em `analysis/release-0.7.0-team.json`. A referência
 selada permanece somente leitura. Suas 664 regiões JavaScript e os derivados
@@ -120,7 +122,13 @@ fontes CatHorizon, preservando marca, configurações, sessões, OFF, protocolos
 autenticação, grupo Infinite e correções da `0.6.0`. Build, runtime, inferência e
 instalação da `0.7.0` têm recibos próprios. A UI instalada passou 11/11 e o main
 aprovou os 18 gates locais em `analysis/release-0.7.0-acceptance.json`.
-Publicação permanece pendente de recibo remoto; a `0.6.0` abaixo é o baseline histórico.
+Publicação verificada em 2026-12-11T23:47:30.074019+00:00: tag `v0.7.0`,
+commit `d352f0c4ef403b308da75855d0fd2e1b91a828a3`, 31 assets e Desktop 31/31.
+O recibo público tem SHA-256
+`2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544`,
+igual às cópias canônica/Desktop conferidas antes da remoção dos pacotes locais.
+A `0.6.0` abaixo é baseline histórico. A limpeza dos nove escopos foi concluída
+com fontes editáveis, instalação/perfil, snapshot, referências e evidências preservados.
 
 ### Estado e propriedade da atualização 0.7.0
 
@@ -135,14 +143,16 @@ P2 dos clientes foram transferidas exclusivamente ao auxiliar 5 e estão congela
 com contrato público preservado. Main mantém PC, motion, rotas, versões,
 inventários, build serial e publicação. Não subdelegar.
 
-Nesta fase documental, auxiliar 5 edita exclusivamente oito textos não compilados:
+Nesta rodada pós-publicação, auxiliar 5 edita exclusivamente oito textos não compilados:
 `AGENTS.md`, `README.md`, `USO.md`, `ENTREGA.md`, `docs/README.md`,
 `docs/source-map.md`, `analysis/version-0.7.0-validation.md` e
 `analysis/release-0.7.0-release-notes.md`. Os freezes
 `analysis/release-0.7.0-docs-prebuild.json` e `release-0.7.0-docs-prebuild-2.json`
 permanecem históricos. O freeze `analysis/release-0.7.0-docs-final.json`
-identifica os oito textos e as evidências após o aceite local; não contém hash
-de si próprio ou do Source ZIP final e não registra upload antecipado.
+identifica os bytes pré-publicação da tag/ZIP/assets e permanece intacto,
+SHA-256 `9cb2b7d9829783806b32fed791dcf840767f6653c37334d30a8dbba98dcde727`.
+O novo `analysis/release-0.7.0-docs-published.json` identifica os oito textos
+posteriores da branch, publicação e limpeza concluídas, sem hash de si próprio.
 `assets/docs/index.html` pertence
 ao main; não o editar nem regenerar o recibo documental anterior. Fontes,
 testes, inventários e relatórios já congelados permanecem fora desta edição.
@@ -255,7 +265,8 @@ A prova não usou o app instalado nem atesta o modelo físico atrás do endpoint
 Recibo: `analysis/release-0.7.0-configured-inference.json`.
 
 Setup `4038600c…`/354965504 bytes e payload `5c211dda…`/353162776 bytes, com 39
-arquivos, são os bytes locais aprovados a reutilizar. A GUI do setup passou
+arquivos, são as identidades aprovadas e publicadas; as cópias locais foram
+removidas após conferência remota. A GUI do setup passou
 13/13 sem instalar. Separadamente, `analysis/release-0.7.0-installation.json`
 confirma instalação/reinstalação reais em 100%, 39/39 arquivos cada, com 18
 configurações, dois DB/WAL e um JSONC original preservados por fase, backups
@@ -289,13 +300,17 @@ comprova OFF global, handoff executado ou aprovação de toda a UI.
 
 O aceite local do main passou 18/18, vinculando versão `0.7.0`, motor, manifesto
 compilado e setup/payload exatos aos recibos de instalação e UI. O relatório
-da equipe registra `scoped_local_acceptance_passed_publication_pending`.
+da equipe finalizado pelo main registra
+`published_stable_latest_and_identified_cleanup_completed`. Os recibos de
+aceite local e o freeze pré-publicação conservam os estados daquela etapa.
 
-O Source ZIP candidato é anterior aos documentos finais e não é final. Não
-incluir seu hash nos textos que formarão o próprio ZIP. Snapshot, pacote final,
-push/tag/upload e conferência remota pertencem ao main. Após publicação,
-um novo recibo e atualização dos oito textos na branch registrarão o fato,
-sem mover tag nem substituir Source ZIP ou assets publicados.
+O Source ZIP publicado tem 85632756 bytes; o snapshot tinha 13082 arquivos
+conferidos pelo main. Sua identidade final está nos manifestos externos e no
+recibo remoto; o ZIP candidato pré-docs permanece histórico. Os oito textos
+atuais atualizam a branch, sem recompor o ZIP, mover a tag ou substituir assets.
+A primeira falha `ValueError: Expected release unavailable` após criar o
+draft teve zero uploads. O main retomou o mesmo plano, commit e draft
+`478991412`, conforme `analysis/release-0.7.0-publication-recovery.json`.
 
 Use `tools/sync_070_provenance.py` na rodada atual, preservando os sincronizadores
 históricos. Os 1.517 módulos e 22 textos de origem `5.0.1` conservam sua
@@ -1129,8 +1144,9 @@ criados pelo teste e seus descendentes identificados.
 ## Compilação e verificações
 
 Use Bun `1.4.4`, dependências do lockfile e Rust/MSVC x64. Estes comandos são a
-sequência autorizada para a coordenação, não resultados de execução. Após congelar
-fontes e confirmar o manifesto antigo, aplique o selo novo. A partir da raiz:
+referência da base congelada `0.7.0`, não uma instrução para sobrescrever a
+release publicada. Atualizações futuras exigem nova versão conforme SemVer,
+novo selo, build, manifesto e recibos próprios. A partir da raiz:
 
 ```powershell
 $bun = "$env:LOCALAPPDATA\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe"
@@ -1142,10 +1158,19 @@ python -B tools\verify_release.py dist\release-0.7.0-novo-build
 Sem `-EngineCli`, `build_release.ps1` chama o builder do motor, não apenas o
 host. O comando separado já executado para o motor desta rodada foi
 `powershell -NoProfile -File tools/build_source.ps1 -Target Cli -Version 0.7.0`.
-Para reaproveitar o motor aprovado, informe `-EngineCli`, `-SourceBuildReport`,
-`-SourceBuildInputs` e `-NativeDesktop` compatíveis, em saída livre. Os relatórios
-do builder e o manifesto capturado devem identificar os mesmos bytes. Esta
-rodada documental não executa esses comandos nem exige novo build.
+O reaproveitamento de artefatos exige `-EngineCli`, `-SourceBuildReport`,
+`-SourceBuildInputs` e `-NativeDesktop` compatíveis, com hashes verificados e
+saída livre; não presuma a existência dos outputs locais que já foram removidos.
+Esta rodada documental não executa esses comandos nem exige novo build.
+
+`build_source.ps1` exige `source/node_modules`. Reinstale pelo lock e patches
+preservados com Bun `1.4.4`, sem scripts. `build_release.ps1` aceita
+`-EngineDependencies` da instalação ou de payload publicado e verificado.
+Ele cria `analysis/release-$Version-engine-inputs.json` somente quando ausente
+e recusa bytes diferentes se o manifesto já existir. Não sobrescreva o
+manifesto `0.7.0` nem reaplique selo completo sobre seus inputs congelados.
+SOURCE editável permite evolução; não garante build determinístico ou
+reprodução do hash `c37c655f…` apenas a partir dos textos preservados.
 
 Após a limpeza de `node_modules`, targets Cargo e do package extraído, reinstale
 as dependências do lockfile e use os helpers instalados de `engine/deps` ou
@@ -1154,7 +1179,8 @@ payload da release indicada no README; não presuma um ZIP antigo ainda local.
 Use uma pasta de extração livre, sem alterar o ZIP. O comando de release
 exige esses helpers; consulte `README.md` e `USO.md`. A saída deve estar livre: o script
 recusa diretórios existentes. Use uma saída identificada para um novo build e
-preserve o build final anterior até validar sua substituição.
+preserve apenas saídas ainda necessárias a uma validação em andamento. Os
+outputs finais publicados removidos não são requisito para futuras atualizações.
 
 Para reconstruir somente o instalador após existir um payload `0.7.0` validado,
 em uma saída livre e com metadados compatíveis:
@@ -1212,8 +1238,8 @@ Após validação do pacote e snapshot, a publicação está autorizada. Faça c
 `https://github.com/Drakksz/CatHorizon`, preservando alterações alheias. Atualize
 a release correspondente à versão atual com os artefatos finais e os documentos
 pertinentes, conferindo `release.json`, `SHA256SUMS`, setup, payload e ZIP de
-fontes. A publicação `v0.5.0` conserva seu recibo histórico. A `v0.6.0` está
-publicada stable/latest, com 27 assets conferidos. Os artefatos/tag publicados
+fontes. As publicações `v0.5.0` e `v0.6.0` conservam seus recibos históricos.
+A `v0.7.0` está publicada stable/latest, com 31 assets conferidos. Os artefatos/tag publicados
 ficam imutáveis; recibos e documentos posteriores são atualizados na branch. A integração
 e a publicação desta rodada pertencem ao main, não aos auxiliares documentais.
 Conferir integridade completa e relatório remoto da versão nova. A autorização já foi
@@ -1224,11 +1250,11 @@ sem push ou um upload não conferido deve ser relatado como pendente.
 
 ## Armazenamento, evidências e limpeza
 
-A solicitação explícita atual exige remover versões antigas e outputs de build
-locais após publicar a `0.7.0` e conferir seus hashes remotos, mantendo a SOURCE
-editável em `CatHorizon/source`, o snapshot publicável, a instalação e seu
-perfil intactos. Essa solicitação supera a preferência anterior de conservar
-um build final e uma distribuição local. Não depende de nova permissão.
+A limpeza explicitamente solicitada foi concluída pelo main após conferir a
+distribuição online. A preferência anterior de conservar build/distribuição
+local final foi superada. SOURCE editável em `CatHorizon/source`, fontes
+`native/`, `tools/`, `assets/`, `source/bun.lock`, patches, snapshot,
+instalação/perfil, originais e evidências foram preservados.
 
 O helper histórico abaixo permite consultar a seleção base; ele não representa
 o plano total atual de limpeza:
@@ -1237,20 +1263,36 @@ o plano total atual de limpeza:
 python -B tools\clean_build_outputs.py --help
 ```
 
-O main prepara helper/plano por identidades para cinco escopos: quatro seleções
-de antigos/candidatos, backups, Desktop antigo e targets Rust, mais os outputs
-finais locais de build/distribuição `0.7.0` e três binários Desktop `0.7.0`.
-Os binários finais só entram após equivalência com os hashes publicados e
-distribuição online conferida. Arquive documentos, manifestos e evidências
-antes de remover seus diretórios. A avaliação de `node_modules` também pertence
-ao main; não se presume que tenha sido excluído.
+O [recibo final](analysis/release-0.7.0-cleanup-final-total.json), SHA-256
+`7c2b9d28688af6447829511c0ac5cb94653997b0e8436d37443c8bd8f687459f`,
+conclui nove escopos disjuntos, 124 limites de caminhos sem sobreposição:
+118546 arquivos e 18.812.233.766 bytes lógicos (18,812233766 GB; cerca de
+17,520 GiB), além de 5869 junctions. Inclui outputs antigos/candidatos,
+backups selecionados, Desktop antigo, targets Rust, dois setups QA, dois ZIPs
+staged `0.6.0`, dependências de fonte, outputs finais locais `0.7.0` e 69
+sobras identificadas. Não somar novamente o subtotal dos quatro escopos base.
+
+As dependências removidas abrangem 32 roots, 109427 arquivos e 2048747647
+bytes lógicos; junctions foram removidas sem seguir os alvos. O último escopo
+removeu 69/69 folhas: 43 cópias PE, um arquivo Bun e 25 `.pyc`, com pastas e
+documentos preservados. Hardlinks podem compartilhar armazenamento externo;
+esses totais não medem espaço físico liberado nem limpeza de todo o PC.
+
+A [preservação final](analysis/release-0.7.0-cleanup-preservation.json) passou
+seis checks: 12516 inputs de fonte/entrega, 40 arquivos instalados, perfil e
+JSONC original intactos. Os 12516 incluem seis textos; os dois em `analysis/`
+têm freeze documental próprio. O fingerprint estendido `0.7.0`, com 27
+configurações e um DB lógico, permaneceu `5172622b…`, igual ao recibo UI aceito
+`84e8690c…` anterior a todas as limpezas. A baseline inicial mais estreita
+`0.5.0` foi corrigida por essa comparação explícita. Essas contagens não
+substituem as 18 configurações/dois DB da instalação histórica.
 
 Fontes editáveis, originais de referência, snapshot, instalação/perfil, evidências
 arquivadas e trabalho alheio são protegidos. Não limpe enquanto build,
 instalação, pacote, publicação ou validação ainda dependerem desses outputs.
-Um plano não comprova remoção nem espaço liberado. Os totais reais e seus
-limites terão recibo e atualização dos oito textos pós-publicação próprios;
-o freeze pré-publicação não depende da execução da limpeza.
+Os totais acima são execuções concluídas, com documentos/manifestos arquivados
+antes das exclusões. O freeze pré-publicação `9cb2b7…` permanece imutável;
+os oito textos atuais têm identidade nova no recibo documental pós-publicação.
 
 A ferramenta arquiva documentos pequenos de topo dos diretórios removidos em
 `analysis/build-output-history/`; preserve ou arquive separadamente as demais
@@ -1850,13 +1892,17 @@ Diferencie sempre:
   30 selftests/78 caches; ID `larpcode-ink` faltava, CSS Ink já passava;
   `color-mix` é caso separado. Main aprovou 18 gates locais e concluiu a equipe;
   oito textos em `analysis/release-0.7.0-docs-final.json`, sem editar compilados.
-- **Estado atual:** `0.7.0` aprovada localmente, publicação pendente; `0.6.0` publicada stable/latest
-  permanece baseline, com 27 assets e manifestos preservados. Estado novo em
-  `analysis/version-0.7.0-validation.md`. A atualização documental anterior da
-  branch registra publicação verificada e limpeza concluída nos escopos
-  identificados, com freeze em `analysis/release-0.6.0-stability-docs-published.json`.
-  O push documental `0.6.0` foi confirmado pelo main em `d6f95efe…`; a atualização
-  atual não declara publicação `0.7.0` nem limpeza de todo o PC.
+- **Estado atual:** `0.7.0` publicada stable/latest, commit
+  `d352f0c4ef403b308da75855d0fd2e1b91a828a3`, 31 assets e Desktop 31/31
+  conferidos antes de remover os três pacotes locais. Nove escopos de limpeza
+  concluídos: 118546 arquivos, 18.812.233.766 bytes lógicos e 5869 junctions.
+  Seis checks de preservação aprovados; SOURCE editável, instalação/perfil,
+  snapshot, originais e evidências intactos. A primeira falha de publicação
+  permanece histórica, com retomada no mesmo draft/plano/commit. Tag, Source
+  ZIP e assets conservam o freeze `9cb2b7…`. Estes oito textos compõem a
+  atualização documental pós-publicação da branch, identificada pelo recibo
+  próprio; o registro de sincronização/push tem prova separada.
+  `0.6.0` permanece baseline histórico com 27 assets e push documental `d6f95efe…`.
   `0.5.0` permanece publicação histórica,
   commit `0072ef9d7798d17e3a2aa468039b3462b1d41f65`, 23 assets conferidos em
   `analysis/build-output-history/dist/release-0.5.0/publication-verification.json`. Os documentos selados

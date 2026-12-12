@@ -4,6 +4,10 @@ CatHorizon `0.7.0` reúne contas Web Models, integrações com o gateway própri
 melhorias de preferências, controle por janela e atualização, preservando a
 marca de gato, Auto JB, Studio, sessões e opções existentes.
 
+A [release v0.7.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.7.0)
+foi publicada stable/latest com 31 assets conferidos. Use `release.json` e
+`SHA256SUMS` para validar os downloads; os artefatos publicados são imutáveis.
+
 ## Novidades
 
 - Web Models com múltiplas contas por provedor, conta ativa, escolha de
@@ -63,6 +67,18 @@ e antivírus não têm nova aprovação por estes ensaios. Duas falhas legadas d
 transporte e duas divergências externas de originais permanecem registradas.
 As origens `5.0.1`/`5.6.0` e os avisos `NOASSERTION` continuam identificados;
 derivados não são apresentados como TS/TSX autorais recuperados.
+
+Após a publicação, a limpeza identificada removeu 118546 arquivos e
+18.812.233.766 bytes lógicos (18,812233766 GB; 17,520 GiB) em nove escopos,
+além de 5869 junctions. A SOURCE editável, fontes nativos, tools/assets,
+lock/patches, instalação, preferências, sessões, JSONC original e evidências
+foram preservados. As cópias locais de build/distribuição e pacotes Desktop
+selecionados foram removidas; instalador e payload continuam na release online.
+O total não mede espaço físico liberado nem limpeza de todo o PC. Os recibos
+de [limpeza](https://github.com/Drakksz/CatHorizon/blob/main/analysis/release-0.7.0-cleanup-final-total.json)
+e [preservação](https://github.com/Drakksz/CatHorizon/blob/main/analysis/release-0.7.0-cleanup-preservation.json)
+identificam o escopo. Esta atualização documental da branch não altera os
+textos pré-publicação da tag, Source ZIP ou assets.
 
 Identidades e evidências:
 [entrega](https://github.com/Drakksz/CatHorizon/blob/main/ENTREGA.md) e

@@ -1,7 +1,7 @@
 # Fontes dos guias CatHorizon
 
-Mapa de fontes da árvore `0.7.0` com provas locais, com baseline `0.6.0`
-publicado stable/latest. Os contratos abaixo estão implementados em fonte e
+Mapa de fontes da árvore `0.7.0` publicada stable/latest, com 31 assets e
+baseline histórico `0.6.0`. Os contratos abaixo estão implementados em fonte e
 suas provas mantêm o escopo exato, separado da validação do motor integrado.
 O motor `0.6.0`/`20261211-072633-2a65ba` conserva seus resultados compilados/instalados.
 O recibo `analysis/release-0.6.0-publication-verification.json` confirma tag
@@ -56,11 +56,15 @@ de 1828 fontes e 2979 assets.
 | `release-0.7.0-installed-ui-accepted.json` | 11/11 na WebView2 instalada, quatro fingerprints do perfil iguais e quatro checkpoints do browser iguais; quatro defaults seguros selados antes da interação. Um espelhamento inicial suprimido somente no QA (`migration_suppressed:1`), sem backend write ou contagem como no-op. POST real tem prova nos 103 contratos temporários. Cleanup forçado do Job próprio após `WM_CLOSE`, root parado/árvore vazia, espera 0 e exit 1; não foi saída natural. |
 | `release-0.7.0-installed-ui-theme-guard.json` | 30 selftests e 78 caches gerados, sem somá-los. Causa pública reproduzida: whitelist sem `larpcode-ink`, embora o CSS Ink passasse; `color-mix` é caso independente. Somente o harness foi alterado. |
 | `release-0.7.0-acceptance.json` | 18/18 gates locais do main, com versão e bytes do setup/payload vinculados à instalação, motor e manifesto exatos. Não é recibo remoto. |
+| `release-0.7.0-publication-verification.json` e `publication-recovery.json` | Stable/latest `v0.7.0`, commit `d352f0c4ef403b308da75855d0fd2e1b91a828a3`, 31 assets e Desktop 31/31; recibo `2a1e1ff4…`, manifestos baixados iguais. Falha inicial com zero uploads preservada; retomada no mesmo plano, commit e draft `478991412`. |
+| `release-0.7.0-cleanup-final-total.json` e `cleanup-preservation.json` | Nove escopos disjuntos, 118546 arquivos, 18812233766 bytes lógicos e 5869 junctions; seis checks finais de preservação aprovados. 12516 inputs incluem seis textos; dois em `analysis/` têm freeze próprio. Não mede espaço físico nem limpeza de todo o PC. |
 
-Os oito textos têm freeze final em `analysis/release-0.7.0-docs-final.json`
-após o aceite local. Publicação `0.7.0` e Source ZIP com os documentos finais permanecem
-pendentes; o ZIP candidato pré-docs não é final. O main mantém snapshot e
-publicação, preservando os bytes publicados `0.6.0`.
+O freeze pré-publicação dos oito textos é
+`analysis/release-0.7.0-docs-final.json`, `9cb2b7…`, intacto na tag/ZIP/assets.
+O snapshot de publicação tinha 13082 arquivos conferidos; o ZIP candidato
+pré-docs mantém identidade histórica. Os oito textos posteriores da branch
+têm novo recibo `analysis/release-0.7.0-docs-published.json`. Tag, ZIP e assets
+`0.7.0` e as provas históricas `0.6.0` não são reescritos por essa atualização.
 A primeira `analysis/release-0.7.0-installed-ui.json` permanece falha agregada
 por guard/cleanup: 11/11 funcionais e quatro checkpoints de perfil iguais não
 equivalem a aceite. O ajuste e a repetição dizem respeito somente ao harness.
@@ -74,10 +78,22 @@ ficaram iguais. Os três relatórios não foram reclassificados pelo aceite
 posterior. Capturas instaladas são privadas e não provam OFF global ou handoff
 executado; valores existentes são conferidos pelo guard e fingerprints.
 
-A limpeza autorizada de cinco escopos pertence ao main após conferir os hashes
-remotos e arquivar documentos/manifestos/evidências, incluindo os outputs finais
-locais publicados. `CatHorizon/source`, snapshot e instalação/perfil são
-protegidos; execução e totais reais serão documentados após a publicação.
+A limpeza autorizada dos nove escopos foi concluída pelo main após conferir
+os hashes remotos e arquivar documentos/manifestos/evidências, incluindo os
+outputs finais locais e os pacotes Desktop/staged. O último escopo removeu
+69/69 folhas e as dependências tiveram 32 roots/109427 arquivos removidos.
+`CatHorizon/source`, `native/`, `tools/`, `assets/`, `source/bun.lock`, patches,
+snapshot e instalação/perfil foram preservados. O digest estendido `5172622b…`
+coincide com a UI aceita `84e8690c…` anterior às limpezas; 27 configurações,
+um DB lógico e JSONC original foram conferidos. Não confundir esse conjunto
+com as contagens históricas da instalação. Os caminhos locais dos baselines
+abaixo indicam a época dos testes, não binários ainda disponíveis.
+
+Reconstrução: reinstale dependências pelo lock/patches com Bun `1.4.4`, sem
+scripts; `build_source.ps1` exige `node_modules`. Use `-EngineDependencies`
+da instalação ou payload publicado `v0.7.0` e saída livre. Update futuro
+exige nova versão/SemVer, selo/build/recibos e não sobrescreve o manifesto
+`0.7.0`; SOURCE editável não garante reproduzir o hash compilado.
 
 ## Contratos existentes dos guias
 

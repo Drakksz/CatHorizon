@@ -1,0 +1,31 @@
+{
+  "executed": true,
+  "kept_latest_builds": 1,
+  "kept_releases": [
+    "release-0.7.0"
+  ],
+  "directories": [
+    {
+      "path": "source/.cathorizon-build/20261211-072633-2a65ba",
+      "bytes": 695011539,
+      "files": 1323,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.6.0",
+      "bytes": 1349985749,
+      "files": 50,
+      "removed": true
+    },
+    {
+      "path": "dist/release-0.7.0-candidate-1",
+      "bytes": 1351409540,
+      "files": 48,
+      "removed": true
+    }
+  ],
+  "candidate_bytes": 3396406828,
+  "removed_bytes": 3396406828,
+  "source_files_removed": false,
+  "reference_files_removed": false
+}

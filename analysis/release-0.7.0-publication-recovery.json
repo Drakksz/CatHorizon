@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "scope": "Preservação da primeira tentativa de publicação e identidade usada na retomada; não é recibo de sucesso.",
+  "first_attempt": {
+    "success": false,
+    "error": "ValueError: Expected release unavailable",
+    "stage": "after draft creation before first upload",
+    "uploaded_assets_observed": 0
+  },
+  "read_only_recovery_observations": {
+    "tag": "v0.7.0",
+    "commit": "d352f0c4ef403b308da75855d0fd2e1b91a828a3",
+    "release_id": 478991412,
+    "draft": true,
+    "prerelease": false,
+    "assets": 0,
+    "release_by_tag_endpoint": "HTTP 404",
+    "authenticated_release_list_and_cli": "The same draft was observed by its release identity."
+  },
+  "resume": {
+    "plan_sha256": "4da618559f4d025c619110ecbac16dfe4a0ec8277d46ca93f9196a16515b6fee",
+    "same_plan_commit_and_draft": true,
+    "overwrite_authorized_or_performed": false,
+    "outcome_evidence": "analysis/release-0.7.0-publication-verification.json"
+  },
+  "limits": [
+    "As observações não estabelecem a causa da indisponibilidade inicial.",
+    "O sucesso posterior exige recibo remoto próprio e não reclassifica a primeira tentativa."
+  ]
+}

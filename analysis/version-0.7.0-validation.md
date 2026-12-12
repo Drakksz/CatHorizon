@@ -2,11 +2,12 @@
 
 Responsável por este documento: auxiliar 5, sessão
 `ses_da30ff5acffezKuEZdxYklT5Z0`, da mesma equipe de cinco; sem subdelegação.
-Data: 2026-12-11. Estado: aprovação local do main em 18/18 gates, com motor,
-contratos compilados, inferência configurada, instalação/reinstalação e UI
-instalada aceitos nos escopos dos recibos. Freeze dos oito textos concluído;
-publicação e Source ZIP com os documentos finais permanecem etapas do main,
-com confirmação remota ainda pendente.
+Atualizado em 2026-12-12 UTC, após os recibos finais. Estado: `0.7.0`
+publicada stable/latest, com 31 assets e limpeza identificada concluída em
+nove escopos. O aceite local de 18/18 gates, produto compilado, instalação,
+UI e inferência mantêm seus limites próprios. Estes textos compõem a atualização
+documental pós-publicação da branch, com recibo próprio; sincronização/push
+têm prova separada.
 
 ## Escopo e identidade
 
@@ -16,7 +17,7 @@ publicada. A decisão do main está em
 Versões próprias e defaults de build foram atualizados pelo main, sem trocar
 dependências ou `WIRE_VERSION`. Este auxiliar não alterou esses inputs.
 
-A estável/latest comprovada continua sendo `v0.6.0`, commit
+O baseline histórico publicado `v0.6.0` tem commit
 `965f798da2c1fe623b1619802c751fd3ba097dc2`, com 27 assets. O recibo
 [release-0.6.0-publication-verification.json](release-0.6.0-publication-verification.json)
 e seu canônico mantêm SHA-256
@@ -29,6 +30,64 @@ O main confirmou o push documental posterior da branch no commit
 `d6f95efe1100a343b2ded50e94559ce311da4595`, também registrado em
 `release-0.7.0-team.json`. Esse commit preserva tag e assets `0.6.0`; não é
 publicação da atualização `0.7.0`.
+
+## Publicação e limpeza concluídas 0.7.0
+
+A release [v0.7.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.7.0)
+foi conferida stable/latest em 2026-12-11T23:47:30.074019+00:00: commit
+`d352f0c4ef403b308da75855d0fd2e1b91a828a3`, 31 assets. O
+[recibo público](release-0.7.0-publication-verification.json) tem SHA-256
+`2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544`,
+igual às cópias canônica/Desktop conferidas antes da exclusão dos pacotes
+locais. Desktop passou 31/31; os manifestos baixados foram byte a byte iguais.
+O Source ZIP tem 85632756 bytes e o snapshot de publicação tinha 13082 arquivos
+conferidos. O ZIP candidato pré-docs permanece histórico, sem substituir o final.
+
+[release-0.7.0-publication-recovery.json](release-0.7.0-publication-recovery.json)
+preserva a primeira falha `ValueError: Expected release unavailable` após
+criar o draft, com zero uploads. A retomada usou o mesmo plano, commit e
+draft `478991412`, sem sobrescrita. O sucesso posterior não reclassifica a
+falha ou estabelece sua causa. A tag, o Source ZIP e os 31 assets conservam
+o freeze pré-publicação `9cb2b7…`; estes textos posteriores da branch não
+modificam esses artefatos nem incluem hash cíclico de um novo ZIP.
+
+O [recibo final de limpeza](release-0.7.0-cleanup-final-total.json), SHA-256
+`7c2b9d28688af6447829511c0ac5cb94653997b0e8436d37443c8bd8f687459f`,
+registra **118546 arquivos, 18812233766 bytes lógicos (18,812233766 GB;
+17,520 GiB) e 5869 junctions**, em nove escopos concluídos e 124 limites de
+caminhos sem sobreposição. A soma é 9284419989 bytes dos quatro escopos base,
+709733888 dos setups QA, 437840852 dos ZIPs staged `0.6.0`, 2048747647 das
+dependências, 3637000749 dos outputs finais e 2694490641 das 69 sobras.
+Não somar os recibos individuais outra vez ao subtotal base nem incorporar
+os 20.866.090.063 bytes históricos da `0.6.0` ao total desta rodada.
+
+Os outputs finais locais incluem build/distribuição `0.7.0`, três pacotes
+Desktop, três staged e host gerado. As dependências removidas abrangem 32
+roots/109427 arquivos; junctions foram removidas sem seguir seus alvos. As
+69/69 sobras são 43 cópias PE, um arquivo Bun e 25 `.pyc`, com pastas e
+documentos preservados. A instalação continua disponível; os pacotes para
+reinstalar devem ser baixados da release `v0.7.0`. Hardlinks podem compartilhar
+armazenamento externo. O total não mede espaço físico liberado ou limpeza de todo o PC.
+
+A [preservação final](release-0.7.0-cleanup-preservation.json), SHA-256
+`bd438a6a6bf95d61eef0e63403993703c654080aef58f3899e67da3ea312a9a8`,
+passou seis checks: 12516 inputs de fonte/entrega, 40 arquivos instalados,
+perfil e JSONC original. Os 12516 incluem seis documentos; os dois textos
+em `analysis/` ficam fora desse conjunto e têm freeze documental próprio.
+O perfil estendido `0.7.0` contém 27 configurações e um DB lógico; seu digest
+`5172622b84f8bee1289cf733f1716e9f0806bbc0b7abf8018061850b6fc22e62`
+coincide com a UI aceita `84e8690c…` anterior a todas as limpezas e com a
+captura anterior às últimas exclusões. A baseline inicial usava fingerprint
+mais estreito `0.5.0`; a correção foi sustentada por esse cruzamento explícito.
+As contagens não substituem as 18 configurações/dois DB da prova de instalação.
+
+SOURCE editável, `native/`, `tools/`, `assets/`, `source/bun.lock`, patches,
+snapshot, instalação/perfil, referências e evidências foram preservados.
+`source/.cathorizon-build/` conserva somente `smoke-source.ps1`, código
+intencional; não há build/release local disponível em `dist/`. Os arquivos
+aninhados de `analysis/build-output-history/` são evidência local arquivada,
+não exportação pública recursiva. Os links atuais usam os recibos JSON da raiz;
+o exportador e o snapshot não foram alterados por este auxiliar.
 
 ## Referência e origem dos inputs
 
@@ -111,8 +170,11 @@ O manifesto do pacote instalado tem SHA-256
 `f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb`,
 distinto do manifesto de inputs compilados `8f4983d5…`. Os gates de versão e
 identidade do pacote, junto dos pins de setup `4038600c…` e payload `5c211dda…`,
-vinculam as instalações reais à decisão de aceite. A equipe finalizada registra
-`scoped_local_acceptance_passed_publication_pending`; somente o main publica.
+vinculam as instalações reais à decisão de aceite. A equipe finalizada pelo
+main registra `published_stable_latest_and_identified_cleanup_completed`,
+SHA-256 `5cafccbc542d7c7ab746150060e6c7fb99acbe4384c51bb03a412465767603a1`.
+O recibo de aceite local permanece com a decisão original; upload e limpeza
+têm provas separadas, sem reescrever aquele resultado.
 
 ### UI instalada aceita: prova somente leitura
 
@@ -228,10 +290,11 @@ no primeiro fetch do Studio. O helper final compara com o status real e envia
 Basic somente na mesma origem. A repetição passou 103/103 sem alterar fontes
 do produto; o resultado anterior não foi convertido em PASS.
 
-O pacote candidato pré-docs não contém estes textos finais. Setup e payload
-aprovados podem ser reutilizados com bytes iguais, mas o Source ZIP final e
-snapshot ainda dependem da rodada documental do main. Não se inclui hash de
-Source ZIP nos textos que comporão o próprio arquivo.
+O pacote candidato pré-docs conserva o retrato anterior. Setup/payload e
+Source ZIP finais foram publicados com os bytes conferidos nos recibos.
+As cópias locais selecionadas foram removidas depois; a distribuição online
+e seus manifestos externos continuam disponíveis. Estes textos pós-publicação
+não recompõem o ZIP publicado ou mudam seus hashes.
 
 ## Provas de fonte e nativas
 
@@ -376,7 +439,7 @@ do motor, instalação e inferência atribuída ao main.
 | 2 — `ses_da3104d70ffeXxE43fY7EZykax` | [ui-delta](release-0.7.0-ui-delta.json), [compiled-visual-review](release-0.7.0-compiled-visual-review.json), [installed-visual-review](release-0.7.0-installed-visual-review.json) | UI/updater 26+15 anteriores e bootstrap posterior 6/6 preservados. Revisou três PNGs compilados e quatro privados da primeira UI instalada sem P2 no recorte; não comprova OFF global/handoff ou altera a falha original. |
 | 3 — `ses_da3102fc0ffeUWDObwGa9VdugD` | [provenance-web-inheritance-fix](release-0.7.0-provenance-web-inheritance-fix.json), [configured-inference](release-0.7.0-configured-inference.json) | Guards finais 22/22 e dry-run completo real aprovados; 20/18/6 anteriores preservados. Entregou helper de inferência executado depois pelo main: Xingchi 18/18. Não atribuir aplicação do selo ou execução de modelo ao auxiliar. |
 | 4 — `ses_da31015b4ffeI5peuiVK04yc1g` | [feature-coverage](release-0.7.0-feature-coverage.json), [qa-harness-review-fix](release-0.7.0-qa-harness-review-fix.json), [installed-ui-theme-guard](release-0.7.0-installed-ui-theme-guard.json) | 35 famílias, estado/wallpaper 32/145 e QA anterior 44 selftests preservados. Guard instalado final 30 selftests e 78 caches gerados, sem somar rodadas; main executou a UI aceita 11/11. |
-| 5 — `ses_da30ff5acffezKuEZdxYklT5Z0` | [reference-plan](release-0.7.0-reference-plan.json), [integration-delta](release-0.7.0-integration-delta.json) e [freeze documental](release-0.7.0-docs-final.json) | Plano concluído, clientes P2 43/260 e tipos sem diagnósticos, revisão PC/motion entregue e três P2 corrigidos pelo main. Publishers temporários: 31 guards offline aprovados, tools congelados, sem operação real Git/GH. Conclui oito textos e freeze após o aceite local, sem editar inputs compilados. |
+| 5 — `ses_da30ff5acffezKuEZdxYklT5Z0` | [reference-plan](release-0.7.0-reference-plan.json), [integration-delta](release-0.7.0-integration-delta.json), [freeze pré-publicação](release-0.7.0-docs-final.json) e [freeze pós-publicação](release-0.7.0-docs-published.json) | Plano, clientes P2 43/260 e tipos sem diagnósticos concluídos; revisão PC/motion entregue e três P2 corrigidos pelo main. Publishers: 31 guards offline anteriores, sem nova execução. Oito textos pós-publicação e novo freeze, sem mudar inputs compilados; publicação e limpeza executadas pelo main. |
 
 ## Contratos da adaptação
 
@@ -449,17 +512,20 @@ de término herdado e não certifica conclusão upstream.
 
 ## Documentação e licenças
 
-Os oito textos atuais identificam o aceite local `0.7.0`, as três tentativas
-falhas de UI instalada preservadas e a publicação pendente. O primeiro freeze documental
+Os oito textos atuais identificam o aceite local, a publicação stable/latest
+e a limpeza concluída `0.7.0`, preservando as três tentativas falhas de UI.
+O primeiro freeze documental
 `release-0.7.0-docs.json` conserva seus bytes e o retrato daquela etapa; não é
 regenerado para fazer os textos atuais parecerem idênticos ao estado anterior.
 O primeiro freeze pré-build `release-0.7.0-docs-prebuild.json` também permanece
 intacto. `release-0.7.0-docs-prebuild-2.json` é também histórico: tipos
 integrados, originais e herança de procedência com os limites daquela etapa.
-O novo `release-0.7.0-docs-final.json` identifica os oito textos após o aceite
-da UI instalada e as evidências primárias lidas, sem hash de si próprio ou do
-Source ZIP final. A versão da equipe lida está finalizada com aceite local;
-publicação segue pendente de recibo remoto.
+`release-0.7.0-docs-final.json`, SHA-256 `9cb2b7…`, identifica os textos
+pré-publicação da tag/ZIP/assets e fica intacto. O novo
+[release-0.7.0-docs-published.json](release-0.7.0-docs-published.json) captura
+os oito textos posteriores da branch e recibos de publicação/limpeza, sem
+hash de si próprio. O relatório da equipe lido foi finalizado pelo main;
+este auxiliar não o edita nem reatribui seus resultados históricos.
 Esta edição não reaplica o selo, altera assets ou atualiza o relatório da equipe.
 
 O main assumiu o HTML incorporado e acrescentou badge neutro `0.7.0` e guias
@@ -493,8 +559,8 @@ por esta rodada documental ou presunção de licença para ícones e outros asse
 
 Foram usados `rg`, leitura de arquivos, consultas read-only do ai-memory e
 programas Python 3.13 com `-B` por stdin para JSON, vínculos, tamanhos e SHA-256.
-O freeze final captura os oito textos e identidades dos relatórios e inputs
-consultados em somente leitura após o aceite da UI. A conferência documental é limitada aos
+O freeze pós-publicação captura os oito textos e identidades dos recibos e
+inputs consultados em somente leitura. A conferência documental limita-se aos
 hashes/tamanhos, UTF-8/conflitos e destinos novos/alterados nos textos. O
 linkcheck HTML anterior é reutilizado somente porque seu hash permanece o
 mesmo; links externos não são buscados. O recibo histórico
@@ -507,29 +573,27 @@ clientes da etapa P2 permanecem identificadas no relatório específico. Não
 foram lidos HOME/configurações de clientes reais; referências, perfis,
 credenciais, inventários e recibos anteriores permanecem preservados.
 
-## Pendências reais 0.7.0
+## Estado da entrega e atualizações futuras
 
-1. Main incorporar o freeze em `delivery-only`, reconferindo os inputs
-   capturados, e finalizar entrega canônica/Source ZIP documental com os mesmos
-   setup/payload aprovados. O ZIP candidato pré-docs não é final.
-2. Main conferir snapshot, bytes públicos e manifestos externos, publicar e
-   verificar os assets remotos. O aceite de 18 gates é local, sem prova de upload.
-3. Registrar a publicação verificada em novo recibo e atualizar os oito textos
-   na branch, preservando tag, Source ZIP e assets publicados `0.7.0`, além de
-   os artefatos históricos publicados e evidências `0.6.0`.
-4. Main executar a limpeza explicitamente solicitada após conferir publicação
-   e distribuição online, com helper/plano de cinco escopos. A seleção inclui
-   versões antigas, backups/binários selecionados, targets Rust e outputs
-   finais locais `0.7.0`, inclusive três binários Desktop com hashes publicados.
-   Esse pedido supera conservar um build/distribuição local final. Arquivar
-   documentos/manifestos/evidências e preservar `CatHorizon/source` editável,
-   snapshot publicável, instalação/perfil, originais e trabalho alheio.
-   `node_modules` será avaliado pelo main. Registrar totais somente após execução;
-   candidatos não medem remoção efetiva ou espaço físico liberado. Essa limpeza
-   não é pré-requisito do freeze de publicação atual.
+Publicação stable/latest e limpeza dos nove escopos estão concluídas. Os oito
+textos compõem a atualização documental pós-publicação da branch, identificada
+pelo recibo próprio. O registro de sincronização/push tem prova separada;
+tag, Source ZIP e assets preservam o freeze pré-publicação. Não há nova execução
+de produto ou limpeza nesta fase documental.
+
+Para uma atualização funcional futura, escolha nova versão conforme SemVer,
+novo selo, build, manifesto e recibos. O código editável e fontes nativos,
+tools/assets, lock e patches foram mantidos. Reinstale `node_modules` com Bun
+`1.4.4`, `bun install --cwd source --frozen-lockfile --ignore-scripts`.
+O builder exige dependências instaladas; o empacotador aceita dependências
+da instalação ou payload `v0.7.0` verificado, em saída livre. Ele cria
+`analysis/release-$Version-engine-inputs.json` somente se ausente e recusa
+bytes divergentes se existir. Os exemplos `0.7.0` descrevem a base congelada:
+não sobrescreva esse manifesto ou reaplique selo completo sobre o produto
+publicado. Não se promete determinismo ou reproduzir `c37c655f…` só pela SOURCE.
 
 A integração e a publicação já estão autorizadas; não há nova etapa de permissão.
 Este documento referencia o aceite local do main e os recibos próprios de
-build, instalação, UI e inferência; não cria confirmação remota. Saúde/listagem ou
-resposta de fixture não substitui inferência real. Não há alegação de
+build, instalação, UI e inferência, além dos recibos remoto e de limpeza.
+Saúde/listagem ou resposta de fixture não substitui inferência real. Não há alegação de
 equivalência integral, quota ilimitada, eficácia universal ou ausência de malware.

@@ -1,0 +1,85 @@
+{
+  "version": "0.7.0",
+  "success": true,
+  "runs": [
+    {
+      "mode": "apply",
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "version": "0.7.0",
+        "upstreamVersion": "5.0.1",
+        "build_revision": "070-stable-candidate-1",
+        "scope": "delivery-only",
+        "captured_source_inputs_verified": 1828,
+        "captured_web_inputs_verified": 2979,
+        "compiled_manifest_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+        "engine": {
+          "sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+          "bytes": 309900800
+        },
+        "dependency_alignment": {
+          "plugin_provider": "3.0.19",
+          "locked_plugin_provider": "3.0.19",
+          "aligned": true,
+          "lock_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+          "lock_modified_by_sync": false,
+          "dependencies_installed_by_sync": false
+        },
+        "delivery_inputs": 255,
+        "required_inputs": 4854,
+        "planned_writes": [
+          "source/packages/v5-recovery/integration.json"
+        ],
+        "captured_inputs_modified": false,
+        "source_or_asset_files_modified": false,
+        "runtime_parity_verified": false,
+        "compiled_input_manifest": "analysis/release-0.7.0-engine-inputs.json",
+        "historical_delivery_inputs_verified": 184,
+        "new_reference_seal_sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a",
+        "mode": "apply",
+        "previous_product_version": "0.6.0",
+        "historical_recovery_origin": "5.0.1-recovered.2; new 5.6.0 adaptations have separate evidence",
+        "preimage_backup": "analysis/provenance-0.7.0-preimage-20261212-002031-cf7de7"
+      }
+    },
+    {
+      "mode": "check-only",
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "version": "0.7.0",
+        "upstreamVersion": "5.0.1",
+        "build_revision": "070-stable-candidate-1",
+        "scope": "delivery-only",
+        "captured_source_inputs_verified": 1828,
+        "captured_web_inputs_verified": 2979,
+        "compiled_manifest_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+        "engine": {
+          "sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+          "bytes": 309900800
+        },
+        "dependency_alignment": {
+          "plugin_provider": "3.0.19",
+          "locked_plugin_provider": "3.0.19",
+          "aligned": true,
+          "lock_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+          "lock_modified_by_sync": false,
+          "dependencies_installed_by_sync": false
+        },
+        "delivery_inputs": 255,
+        "required_inputs": 4854,
+        "planned_writes": [],
+        "captured_inputs_modified": false,
+        "source_or_asset_files_modified": false,
+        "runtime_parity_verified": false,
+        "compiled_input_manifest": "analysis/release-0.7.0-engine-inputs.json",
+        "historical_delivery_inputs_verified": 184,
+        "new_reference_seal_sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a",
+        "mode": "check-only",
+        "previous_product_version": "0.6.0",
+        "historical_recovery_origin": "5.0.1-recovered.2; new 5.6.0 adaptations have separate evidence"
+      }
+    }
+  ]
+}

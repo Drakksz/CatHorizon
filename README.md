@@ -1,4 +1,4 @@
-# CatHorizon 0.7.0 — aprovada localmente
+# CatHorizon 0.7.0 — publicada stable/latest
 
 <p align="center"><img src="assets/cathorizon-cat.png" width="220" alt="Gato CatHorizon com óculos pixelados" /></p>
 
@@ -6,7 +6,8 @@ Aplicativo de programação com IA para Windows x64, com CLI, Auto JB, Auto WARP
 sessões, agentes, CatHorizon Studio, scanner estático offline, extensões, imagem
 e transcrição local Whisper.
 
-**[Baseline publicado 0.6.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0)**
+**[Baixar CatHorizon 0.7.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.7.0)**
+· **[Baseline publicado 0.6.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0)**
 · **[Baseline 0.4.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.4.0)**
 · **[Todas as releases](https://github.com/Drakksz/CatHorizon/releases)**
 
@@ -76,18 +77,43 @@ A referência contém 715 VFS, 664 JS e 647 bytecodes, sem sourcemaps originais.
 Os 944 módulos e mapas estruturais são derivados. A origem histórica
 `5.0.1-recovered.2` e as licenças `NOASSERTION` permanecem identificadas;
 adaptações novas não transformam o material recuperado em MIT.
-A publicação `0.7.0` e o Source ZIP com estes documentos ainda estão pendentes.
-O ZIP candidato anterior aos documentos não é o arquivo final; seu hash não
-integra os textos que comporão o próprio ZIP. A última stable/latest comprovada
-continua sendo a `0.6.0`, descrita abaixo, com tag e assets imutáveis.
+A `0.7.0` foi publicada e conferida stable/latest em
+2026-12-11T23:47:30.074019+00:00: tag `v0.7.0`, commit
+`d352f0c4ef403b308da75855d0fd2e1b91a828a3`, 31 assets e Desktop 31/31.
+O [recibo público](analysis/release-0.7.0-publication-verification.json), SHA-256
+`2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544`,
+coincidiu com as cópias canônica e Desktop; os manifestos baixados coincidiram
+byte a byte. O snapshot tinha 13082 arquivos conferidos. Tag, Source ZIP e
+assets conservam o freeze pré-publicação `9cb2b7…`; os textos posteriores da
+branch não os substituem. A primeira falha de lookup após criar o draft teve
+zero uploads; o main retomou o mesmo plano, commit e draft `478991412`,
+preservando o [recibo da falha](analysis/release-0.7.0-publication-recovery.json).
 
-O usuário solicitou remover versões e outputs de build locais após conferir
-a publicação `0.7.0`, inclusive os finais locais com hashes publicados. Main
-executará a seleção identificada e arquivará documentos/manifestos/evidências,
-preservando `source/` editável, snapshot publicável e instalação/perfil. Não há
-remoção ou espaço liberado comprovado por esta rodada documental.
+A [limpeza concluída](analysis/release-0.7.0-cleanup-final-total.json) removeu
+118546 arquivos e **18.812.233.766 bytes lógicos (18,812233766 GB; cerca de
+17,520 GiB)** em nove escopos disjuntos, além de 5869 junctions. Inclui os
+outputs finais locais de build/distribuição, três pacotes Desktop `0.7.0`,
+três staged e as 32 raízes de dependências. Os 69 itens do último escopo foram
+removidos de fato. Documentos/manifestos foram arquivados; instaladores e
+payloads continuam na release online. Esses totais não medem espaço físico
+liberado nem limpeza de todo o PC, e não somam o histórico `0.6.0`.
+
+A [preservação final](analysis/release-0.7.0-cleanup-preservation.json) passou
+seis checks: 12516 inputs de fonte/entrega, 40 arquivos instalados, perfil e
+JSONC original intactos. Seis textos documentais fazem parte dos 12516;
+os dois em `analysis/` têm freeze próprio. SOURCE editável, `native/`, `tools/`,
+`assets/`, `source/bun.lock`, patches, snapshot e referências foram preservados.
+Os oito textos pós-publicação são identificados em
+[release-0.7.0-docs-published.json](analysis/release-0.7.0-docs-published.json).
+Os documentos aninhados de `analysis/build-output-history/` são arquivos
+locais preservados; sua existência não implica exportação pública recursiva.
+Os recibos atuais citados acima são JSON da raiz, selecionados para a branch.
 
 ## Baseline publicado 0.6.0
+
+Os caminhos locais e a preservação de builds nas seções históricas descrevem
+a época dessas entregas. A limpeza `0.7.0` removeu as cópias selecionadas;
+recibos, documentos arquivados e assets online mantêm suas identidades.
 
 A `0.6.0` foi publicada e conferida como stable/latest em
 2026-12-11T11:02:59.933383+00:00, tag `v0.6.0`, commit
@@ -621,11 +647,19 @@ checkout limpo, obtenha um payload verificado da release indicada abaixo antes
 de extrair os helpers. A cópia local antiga da `0.1.2` não é requisito disponível
 presumido; recuperar dependências não valida um novo build.
 
-No checkout público, obtenha o payload da release estável `v0.6.0`, confira
+No checkout público, obtenha o payload da release estável `v0.7.0`, confira
 `release.json` e `SHA256SUMS` e use uma pasta de extração livre. A partir da raiz, com
 Bun 1.4.4, Rust e MSVC disponíveis, conclua primeiro a sincronização de
 procedência descrita abaixo. Os comandos seguintes são uma referência; não
 foram executados pelo auxiliar de documentação nesta rodada:
+
+Os exemplos `-Version 0.7.0` descrevem a base congelada. Atualizações futuras
+exigem nova versão conforme SemVer, novo selo/build/manifesto e recibos
+próprios. Não sobrescreva `analysis/release-0.7.0-engine-inputs.json` nem
+reaplique selo completo sobre os inputs publicados. O empacotador cria o
+manifesto da versão somente quando ausente e recusa bytes diferentes se já
+existir. SOURCE editável não garante hash determinístico ou reprodução do
+executável `c37c655f…` por nova compilação.
 
 ```powershell
 bun install --cwd source --frozen-lockfile --ignore-scripts
@@ -639,6 +673,9 @@ seu comando registrado foi `powershell -NoProfile -File tools/build_source.ps1
 informa `-EngineCli`, `-SourceBuildReport`, `-SourceBuildInputs` e
 `-NativeDesktop` correspondentes e confere os hashes. Esta edição documental
 não requer recompilar o motor ou alterar seus assets.
+
+Essas opções de reaproveitamento exigem artefatos identificados disponíveis;
+os outputs locais removidos não são uma origem de motor/host para esse comando.
 
 O runtime Bun, as bibliotecas nativas e o modelo Whisper continuam dependências
 compiladas. O build dos hosts e do motor recompila o código distribuído e não
@@ -655,7 +692,7 @@ identificados; não são instalados ou conectados pelo build.
 o fluxo e preserva resultados anteriores para diagnóstico. Gerar esses
 arquivos não declara paridade funcional com o V5; consulte os relatórios de
 validação e suas limitações.
-A tag `v0.6.0` e os artefatos finais já foram publicados e conferidos. A tag,
+A tag `v0.7.0` e os artefatos finais já foram publicados e conferidos. A tag,
 o Source ZIP e os assets da release permanecem como retrato imutável do freeze
 pré-publicação. Correções documentais posteriores pertencem à branch de fontes;
 as identidades dos artefatos estão em `ENTREGA.md` e nos recibos externos.
@@ -712,14 +749,18 @@ seu escopo e validação. Edições internas da mesma revisão não geram uma ve
 por arquivo.
 
 Para medir builds antigos, execute `python -B tools\clean_build_outputs.py`.
-O plano identifica saídas por manifesto e preserva a release atual e os dois
-builds mais recentes. Acrescente `--execute` para aplicar a limpeza. Use
-`--include-rust-targets` somente quando nenhuma compilação estiver em execução;
-essa opção também remove caches de compilação Cargo.
+Esse helper histórico seleciona saídas por manifesto; seus defaults de
+retenção não descrevem a limpeza concluída `0.7.0`. O main usou planos
+próprios para remover também os outputs finais locais publicados, mantendo
+os documentos arquivados e a instalação. Não amplie a seleção por padrões genéricos.
 
 Para recompilar em outra pasta, instale as dependências com Bun 1.4.4 usando
 `bun install --frozen-lockfile --ignore-scripts` em `source/`. Extraia o payload
-distribuído e forneça sua pasta `engine/deps` a `-EngineDependencies`. Essa
+`v0.7.0` publicado e verificado e forneça sua pasta `engine/deps` a
+`-EngineDependencies`, ou use a dependência da instalação preservada. O
+builder exige `source/node_modules`, removido na limpeza: 32 roots, 109427
+arquivos, 2048747647 bytes lógicos e 5869 junctions, sem remover lock/patches.
+O empacotador exige saída livre e recusa diretório existente. Essa
 pasta já inclui Whisper; o script evita adicioná-lo novamente. Os fontes dos
 hosts e do motor são recompilados; os helpers nativos e o modelo de voz
 continuam sendo dependências de runtime identificadas pelos manifestos.

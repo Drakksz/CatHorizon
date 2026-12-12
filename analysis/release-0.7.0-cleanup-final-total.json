@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T00:09:16.995475+00:00",
+  "publication": {
+    "path": "analysis/release-0.7.0-publication-verification.json",
+    "sha256": "2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544",
+    "bytes": 6779
+  },
+  "initial_four_scopes": {
+    "path": "analysis/release-0.7.0-cleanup-total.json",
+    "sha256": "56e43ecd5acffca9bfde2651f357b5f1b853dd34d3e4875ee3387efe9d9b1f7b",
+    "bytes": 1813
+  },
+  "scope_count": 9,
+  "scopes": [
+    {
+      "receipt": {
+        "path": "analysis/release-0.7.0-cleanup-builds.json",
+        "sha256": "7b781069c8bcd0cb9a4247c17c417c47ce6960fe3c471d987d5d207fa3b63f3d",
+        "bytes": 674
+      },
+      "status": "completed",
+      "removed_files": 1421,
+      "logical_removed_bytes": 3396406828,
+      "removed_directory_count_as_reported": 3,
+      "junctions_removed": 0,
+      "path_boundaries": [
+        "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261211-072633-2a65ba",
+        "${PROJECT_ROOT}\\dist\\release-0.6.0",
+        "${PROJECT_ROOT}\\dist\\release-0.7.0-candidate-1"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "analysis/release-0.7.0-cleanup-install-backups.json",
+        "sha256": "d8dac2910f03096d81a8b5280c50bc6441431bbd6ec0055906263639a1ad8151",
+        "bytes": 2625
+      },
+      "status": "completed",
+      "removed_files": 40,
+      "logical_removed_bytes": 1062811358,
+      "removed_directory_count_as_reported": 0,
+      "junctions_removed": 0,
+      "path_boundaries": [
+        "${USER_HOME}\\AppData\\Local\\Programs\\.cathorizon-backup-18972-1797029537756919300-0",
+        "${USER_HOME}\\AppData\\Local\\Programs\\.cathorizon-backup-46672-1797029555878757600-0"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "analysis/release-0.7.0-cleanup-old-desktop.json",
+        "sha256": "79e777bf6fa6497c3bfbd1c5fec9171754b63d4de0ae7150d57aa9cabf41d585",
+        "bytes": 1706
+      },
+      "status": "completed",
+      "removed_files": 3,
+      "logical_removed_bytes": 792609236,
+      "removed_directory_count_as_reported": 0,
+      "junctions_removed": 0,
+      "path_boundaries": [
+        "${USER_HOME}\\Desktop\\CatHorizon-0.6.0\\CatHorizon-Setup.exe",
+        "${USER_HOME}\\Desktop\\CatHorizon-0.6.0\\CatHorizon-Payload.zip",
+        "${USER_HOME}\\Desktop\\CatHorizon-0.6.0\\CatHorizon-Source.zip"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "analysis/release-0.7.0-cleanup-rust-targets.json",
+        "sha256": "88f8c4dee46b90375609e52b16874031677a21fc1655044f1ab5f967e557e5aa",
+        "bytes": 1988
+      },
+      "status": "completed",
+      "removed_files": 6198,
+      "logical_removed_bytes": 4032592567,
+      "removed_directory_count_as_reported": 1023,
+      "junctions_removed": 0,
+      "path_boundaries": [
+        "${PROJECT_ROOT}\\native\\desktop\\target",
+        "${PROJECT_ROOT}\\native\\installer\\target"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "analysis/release-0.7.0-cleanup-qa-setups.json",
+        "sha256": "9e2d3f529e053af8a9cbb1f37591558c585706e214a739e106356afa8cf99518",
+        "bytes": 2401
+      },
+      "status": "completed",
+      "removed_files": 2,
+      "logical_removed_bytes": 709733888,
+      "removed_directory_count_as_reported": 0,
+      "junctions_removed": 0,
+      "path_boundaries": [
+        "${USER_HOME}/AppData/Local/Temp/opencode/cathorizon-070-setup-rgge7ly0/execution/snapshot/CatHorizon-Setup.exe",
+        "${USER_HOME}/AppData/Local/Temp/opencode/cathorizon-060-publication-final-1/CatHorizon-Setup.exe"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "analysis/release-0.7.0-cleanup-stage060-zips.json",
+        "sha256": "42db86bb0ed0eb7cf593450b06e8f6e65efe6d7c6cb5c5949ecf02a83fbae292",
+        "bytes": 2600
+      },
+      "status": "completed",
+      "removed_files": 2,
+      "logical_removed_bytes": 437840852,
+      "removed_directory_count_as_reported": 0,
+      "junctions_removed": 0,
+      "path_boundaries": [
+        "${USER_HOME}/AppData/Local/Temp/opencode/cathorizon-060-publication-final-1/CatHorizon-Payload.zip",
+        "${USER_HOME}/AppData/Local/Temp/opencode/cathorizon-060-publication-final-1/CatHorizon-Source.zip"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "analysis/release-0.7.0-cleanup-source-dependencies.json",
+        "sha256": "d6d0473a8e237d78ca691a86698529485334a2e8210b4ed779d442022a121a96",
+        "bytes": 1508
+      },
+      "status": "completed",
+      "removed_files": 109427,
+      "logical_removed_bytes": 2048747647,
+      "removed_directory_count_as_reported": 15368,
+      "junctions_removed": 5869,
+      "path_boundaries": [
+        "${PROJECT_ROOT}\\source\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\ai\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\app\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\cli\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\client\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\codemode\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\core\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\desktop\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\function\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\gui-plugins\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\http-recorder\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\httpapi-codegen\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\latex\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\merman\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\nav-menus\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\patchmark\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\plugin\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\plugin-browser\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\plugins\\figma\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\protocol\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\schema\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\script\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\sdk\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\server\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\session-ui\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\simulation\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\stories\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\theme\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\tui\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\ui\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\util\\node_modules",
+        "${PROJECT_ROOT}\\source\\packages\\web\\node_modules"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "analysis/release-0.7.0-cleanup-final-local-outputs.json",
+        "sha256": "de3e7ecdddda829608b2de7bcde83cd0e08db8e36e8eb773e01762a66acb014b",
+        "bytes": 1515
+      },
+      "status": "completed",
+      "removed_files": 1384,
+      "logical_removed_bytes": 3637000749,
+      "removed_directory_count_as_reported": 22,
+      "junctions_removed": 0,
+      "path_boundaries": [
+        "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261211-193904-153b53",
+        "${PROJECT_ROOT}\\dist\\release-0.7.0",
+        "${USER_HOME}\\Desktop\\CatHorizon-0.7.0\\CatHorizon-Setup.exe",
+        "${USER_HOME}\\Desktop\\CatHorizon-0.7.0\\CatHorizon-Payload.zip",
+        "${USER_HOME}\\Desktop\\CatHorizon-0.7.0\\CatHorizon-Source.zip",
+        "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-070-publication-final-1\\CatHorizon-Setup.exe",
+        "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-070-publication-final-1\\CatHorizon-Payload.zip",
+        "${USER_HOME}\\AppData\\Local\\Temp\\opencode\\cathorizon-070-publication-final-1\\CatHorizon-Source.zip",
+        "${PROJECT_ROOT}\\dist\\native\\CatHorizon.exe"
+      ]
+    },
+    {
+      "receipt": {
+        "path": "analysis/release-0.7.0-cleanup-project-leftovers.json",
+        "sha256": "832f78e69c0e9d48742f2f52e4a3d76929b54ddaf436da422c479e283f86ff03",
+        "bytes": 16987
+      },
+      "status": "completed",
+      "removed_files": 69,
+      "logical_removed_bytes": 2694490641,
+      "removed_directory_count_as_reported": 0,
+      "junctions_removed": 0,
+      "path_boundaries": [
+        "${PROJECT_ROOT}\\analysis\\final-0.2.0-installer-ui\\snapshot\\CatHorizon-Setup.exe",
+        "${PROJECT_ROOT}\\analysis\\final-0.2.0-native-smoke\\sandbox\\stage\\app\\CatHorizon.exe",
+        "${PROJECT_ROOT}\\analysis\\final-0.2.0-native-smoke\\sandbox\\stage\\app\\engine\\opencode-cli.exe",
+        "${PROJECT_ROOT}\\analysis\\release-0.3.0-contracts-candidate-2\\verified-runtime\\opencode-cli.exe",
+        "${PROJECT_ROOT}\\analysis\\release-0.3.0-installer-ui-candidate-1\\snapshot\\CatHorizon-Setup.exe",
+        "${PROJECT_ROOT}\\analysis\\release-0.3.0-installer-ui-candidate-2\\snapshot\\CatHorizon-Setup.exe",
+        "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\stage\\app\\CatHorizon.exe",
+        "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-1\\sandbox\\stage\\app\\engine\\opencode-cli.exe",
+        "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-2\\sandbox\\stage\\app\\CatHorizon.exe",
+        "${PROJECT_ROOT}\\analysis\\release-0.3.0-native-smoke-candidate-2\\sandbox\\stage\\app\\engine\\opencode-cli.exe",
+        "${PROJECT_ROOT}\\analysis\\release-0.4.0-installer-ui-candidate-1\\snapshot\\CatHorizon-Setup.exe",
+        "${PROJECT_ROOT}\\analysis\\runtime-native-v5-01\\sandbox\\stage\\app\\CatHorizon.exe",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\SDL2.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-base.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-alderlake.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-cannonlake.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-cascadelake.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-haswell.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-icelake.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-sandybridge.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-skylakex.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-sse42.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml-cpu-x64.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\ggml.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\whisper-cli.exe",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\whisper-server.exe",
+        "${PROJECT_ROOT}\\analysis\\runtime-stt\\run-81873d7e0e934afdb8473a90db469e8c\\cwd\\deps\\whisper\\whisper.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\SDL2.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-base.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-alderlake.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-cannonlake.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-cascadelake.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-haswell.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-icelake.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-sandybridge.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-skylakex.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-sse42.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml-cpu-x64.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\ggml.dll",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\whisper-cli.exe",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\whisper-server.exe",
+        "${PROJECT_ROOT}\\analysis\\runtime-whisper\\run-bb161e10c90149b9ad29b3fc7fdd2ace\\cwd\\whisper\\whisper.dll",
+        "${PROJECT_ROOT}\\dist\\native\\CatHorizon-0.3.0-before-040.exe",
+        "${PROJECT_ROOT}\\source\\packages\\cli\\.cache\\bun-app-archive.bin",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_020_compliance.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_020_compliance.cpython-314.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_040_menus.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_050_compiled_ui.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_050_frontend.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_050_frontend.cpython-314.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_050_infinite.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_050_installed_ui.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_050_session_runtime.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_access_ui.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_access_ui.cpython-314.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_installed_app.cpython-314.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_studio_020.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\check_studio_020.cpython-314.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\install_040_verified.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\make_source_archive.cpython-314.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\run_050_installed_ui.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\sync_020_provenance.cpython-314.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\sync_050_provenance.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\sync_050_provenance.cpython-314.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\test_050_provenance.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\test_050_provenance.cpython-314.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\test_current_integration_ui.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\verify_release.cpython-313.pyc",
+        "${PROJECT_ROOT}\\tools\\__pycache__\\verify_release.cpython-314.pyc"
+      ]
+    }
+  ],
+  "disjoint_path_boundaries_verified": true,
+  "scope_boundaries_sha256": "3b64a52f6a90bc581bcf13f8dd3b255adaeb4291f49dc006cfe9f83e64416fa8",
+  "removed_files": 118546,
+  "removed_bytes": 18812233766,
+  "junctions_removed": 5869,
+  "preservation": {
+    "path": "analysis/release-0.7.0-cleanup-preservation.json",
+    "sha256": "bd438a6a6bf95d61eef0e63403993703c654080aef58f3899e67da3ea312a9a8",
+    "bytes": 1740
+  },
+  "preserved_source_and_delivery_files": 12516,
+  "preserved_installed_files": 40,
+  "physical_bytes_freed": null,
+  "limits": [
+    "Somente bytes lógicos dos escopos disjuntos efetivamente concluídos; não medem espaço físico liberado.",
+    "Hardlinks podem compartilhar armazenamento com caches fora da seleção.",
+    "Fontes editáveis, instalação, preferências, sessões, JSONC original e evidências foram preservados.",
+    "Não representa uma limpeza de todo o PC nem seleciona originais de referência ou trabalho alheio."
+  ]
+}

@@ -1,8 +1,8 @@
 # Documentação própria CatHorizon
 
 O site canônico está em `source/packages/v5-web/assets/docs/`. A documentação
-da árvore atual acompanha a `0.7.0` aprovada localmente; publicação remota exige
-recibo separado. A `0.6.0` é o baseline histórico. Os guias descrevem contratos existentes, sem anunciar
+da árvore atual acompanha a `0.7.0` publicada stable/latest, com 31 assets
+conferidos. A `0.6.0` é o baseline histórico. Os guias descrevem contratos existentes, sem anunciar
 recursos planejados como já implementados ou herdar provas da versão anterior.
 
 ## Atualização 0.7.0
@@ -69,14 +69,19 @@ somente pelo QA (`migration_suppressed:1`), sem escrita no backend ou contagem
 como no-op; POST real tem prova nos 103 contratos com perfil temporário.
 O fechamento exigiu forçar o Job próprio após `WM_CLOSE`, root parado/árvore
 vazia, espera Windows 0 e exit 1; não foi saída natural. O main aprovou os
-18 gates de `analysis/release-0.7.0-acceptance.json`. Publicação e Source ZIP
-com os documentos finais continuam sob responsabilidade do main.
+18 gates de `analysis/release-0.7.0-acceptance.json`. A publicação posterior
+foi conferida pelo main em `analysis/release-0.7.0-publication-verification.json`:
+tag `v0.7.0`, commit `d352f0c4ef403b308da75855d0fd2e1b91a828a3`, 31 assets
+e Desktop 31/31 antes da limpeza dos pacotes. O recibo público `2a1e1ff4…`
+coincidiu com canônico/Desktop; manifestos baixados coincidiram byte a byte.
 Xingchi tem prova real separada de 18/18, um prompt
 e um HTTP 200 Responses SSE em 8,488 s, sem fallback/retry, JSONC intacto e
 perfil/DB temporários removidos; não demonstra outros modelos ou clientes.
-Os oito textos não compilados têm freeze em
-`analysis/release-0.7.0-docs-final.json`; os freezes pré-build permanecem
-históricos. Nenhum asset do site foi editado por esta rodada documental.
+Os oito textos pré-publicação têm freeze imutável em
+`analysis/release-0.7.0-docs-final.json`, `9cb2b7…`, como os textos da tag/ZIP/assets.
+Os textos posteriores da branch têm identidade própria em
+[release-0.7.0-docs-published.json](../analysis/release-0.7.0-docs-published.json).
+Nenhum asset do site foi editado; `NOASSERTION` dos Docs é preservado.
 A primeira UI instalada permanece falha agregada em
 `analysis/release-0.7.0-installed-ui.json`, apesar dos 11 checks funcionais e
 quatro checkpoints de perfil iguais. Os ajustes de guard/cleanup pertencem
@@ -91,11 +96,28 @@ gerados: faltava `larpcode-ink` na whitelist, e CSS Ink já passava; o caso
 `color-mix` era independente. A execução aceita posterior tem recibo próprio,
 sem reatribuir as imagens antigas ou provar OFF global/handoff pelas capturas.
 
-A limpeza posterior solicitada inclui outputs locais finais após conferência
-remota, com documentos/manifestos/evidências arquivados. A SOURCE editável,
-snapshot e instalação/perfil serão preservados; este freeze não registra
-exclusões ou espaço liberado. A reconstrução continua documentada a partir
-dos fontes e dependências obtidas de payload publicado e verificado.
+A limpeza posterior está concluída em nove escopos disjuntos: 118546 arquivos,
+18.812.233.766 bytes lógicos (18,812233766 GB; cerca de 17,520 GiB) e 5869
+junctions. Inclui outputs finais locais e 32 roots de dependências, sem
+remover SOURCE editável, `native/`, `tools/`, `assets/`, lock/patches, snapshot,
+instalação/perfil ou referências. Documentos/manifestos aninhados foram
+arquivados localmente; não há exportação pública recursiva dessas pastas.
+[Recibo final](../analysis/release-0.7.0-cleanup-final-total.json) e
+[preservação](../analysis/release-0.7.0-cleanup-preservation.json): seis checks
+aprovados, 12516 inputs (seis textos), 40 instalados, 27 configurações, um DB
+lógico e JSONC original preservados; os dois textos `analysis/` têm freeze
+próprio. O digest estendido `5172622b…` coincide com a UI aceita antes de
+todas as limpezas. O total não mede espaço físico ou limpeza de todo o PC.
+
+A reconstrução usa dependências do payload publicado `v0.7.0` ou da instalação
+preservada. Reinstale `node_modules` pelo lock/patches com Bun `1.4.4` sem scripts;
+o builder o exige e o empacotador recusa saída existente. Exemplos `0.7.0`
+descrevem a base congelada. Atualizações exigem nova versão/SemVer, selo,
+build, manifesto e recibos; não sobrescreva o manifesto `0.7.0` ou aplique
+selo completo sobre o produto congelado. SOURCE editável não garante hash
+determinístico. Estes textos compõem a atualização documental pós-publicação
+da branch, identificada pelo recibo próprio. Sincronização/push têm prova
+separada; tag, ZIP e assets preservam o freeze pré-publicação.
 
 ## Arquivos e publicação estática
 
@@ -217,13 +239,15 @@ Edite os arquivos canônicos diretamente; não mantenha uma segunda cópia HTML.
 Confira os contratos no [mapa de fontes](source-map.md) antes de alterar os guias.
 Nesta rodada, o main é proprietário exclusivo dos assets incorporados; auxiliar 5
 mantém os oito textos não compilados. O freeze desses textos está em
-`analysis/release-0.7.0-docs-prebuild-2.json`; os recibos anteriores
+`analysis/release-0.7.0-docs-published.json`; o freeze pré-publicação
+`analysis/release-0.7.0-docs-final.json` e os recibos anteriores
+`analysis/release-0.7.0-docs-prebuild-2.json`,
 `analysis/release-0.7.0-docs-prebuild.json` e
 `analysis/release-0.7.0-docs.json` permanecem históricos, sem regeneração.
 Preserve campos, métodos HTTP, números, negações e limites. Credenciais dos
 exemplos são placeholders; não inserir conteúdo do perfil nem capturas privadas.
 Novos resultados pertencem a `analysis/version-0.7.0-validation.md`; os recibos
 `0.6.0` permanecem congelados. O P3 histórico continua `NOASSERTION`.
-A avaliação de autoria independente dos três arquivos próprios dos Docs pode
-fundamentar proposta de licença para o inventário novo, sob responsabilidade do
-main; não altera o material recuperado ou a classificação da release publicada.
+Uma revisão futura de autoria exige evidência específica e inventário de
+uma nova revisão, sob responsabilidade do main. Nesta entrega, os três
+arquivos mantêm `NOASSERTION`; não se altera a classificação dos assets publicados.

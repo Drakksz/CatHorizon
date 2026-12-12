@@ -1,4 +1,4 @@
-# CatHorizon 0.7.0 — aprovada localmente, publicação pendente
+# CatHorizon 0.7.0 — publicação stable/latest e limpeza concluídas
 
 A minor `0.7.0` incorpora diferenças da referência `5.6.0` sobre o baseline
 publicado `0.6.0`. O [plano de referência](analysis/release-0.7.0-reference-plan.json)
@@ -20,7 +20,7 @@ Motor V5 `20261211-193904-153b53`, Bun `1.4.4`, selo
 `070-stable-candidate-1`, `check-only []`. O manifesto compilado vincula 1828
 fontes e 2979 assets; o selo preserva 184 inputs históricos.
 
-| Artefato local | Bytes | SHA-256 |
+| Artefato publicado ou componente validado antes da limpeza | Bytes | SHA-256 |
 | --- | ---: | --- |
 | Motor `cathorizon.exe` | 309900800 | `c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537` |
 | Host `CatHorizon.exe` | 2111488 | `82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d` |
@@ -66,7 +66,8 @@ pelo main, vinculando versão `0.7.0`, setup/payload, motor e manifesto
 compilado exatos à instalação e à UI. O manifesto do pacote instalado tem
 SHA-256 `f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb`,
 distinto do manifesto compilado `8f4983d5…`. A equipe registra
-`scoped_local_acceptance_passed_publication_pending`; isso não confirma upload.
+`published_stable_latest_and_identified_cleanup_completed`. O aceite local
+não confirma upload por si: a prova remota está no recibo de publicação separado.
 
 A primeira tentativa em `analysis/release-0.7.0-installed-ui.json` permanece
 falha agregada: 11/11 funcionais e quatro checkpoints de perfil iguais, mas
@@ -87,24 +88,78 @@ frame/origem/geração. O guard final tem recibo próprio
 `analysis/release-0.7.0-installed-ui-theme-guard.json`: 30 selftests e 78 caches
 gerados, sem somar as contagens. A whitelist omitia o ID `larpcode-ink`;
 CSS Ink já passava, e `color-mix` era contraexemplo independente. O resultado
-aceito posterior não reclassifica nenhuma dessas três falhas. Limpeza
-pós-publicação ainda não foi executada por esta fase documental; não há
-declaração de remoção ou espaço liberado.
+aceito posterior não reclassifica nenhuma dessas três falhas.
 
-O usuário solicitou explicitamente remover versões antigas e todos os outputs
-de build locais após a verificação remota, inclusive o build/distribuição final
-`0.7.0` e três binários Desktop `0.7.0` comparados aos hashes publicados. O
-helper/plano do main cobre cinco escopos, superando a preferência de manter
-uma cópia local final. Documentos, manifestos e evidências serão arquivados;
-`CatHorizon/source` editável, snapshot publicável e instalação/perfil ficam
-intactos. Esse trabalho posterior não impede o freeze de publicação atual e
-terá recibo com os totais realmente removidos, sem inferir espaço físico.
+## Publicação stable/latest 0.7.0
 
-Setup e payload aprovados serão reaproveitados com esses mesmos bytes. O
-Source ZIP candidato foi gerado antes desta rodada documental e não é final.
-O novo arquivo de fontes terá identidade nos manifestos externos, sem hash
-cíclico nos documentos que ele contém. Snapshot, entrega final e publicação
-pertencem ao main; não existe confirmação remota `0.7.0` nesta etapa.
+Conferida em 2026-12-11T23:47:30.074019+00:00: tag `v0.7.0`, commit
+`d352f0c4ef403b308da75855d0fd2e1b91a828a3`, 31 assets. O
+[recibo público](analysis/release-0.7.0-publication-verification.json) tem
+SHA-256 `2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544`,
+igual às cópias canônica e Desktop conferidas antes da limpeza. Desktop
+passou 31/31; `release.json` e `SHA256SUMS` baixados coincidiram byte a byte.
+O Source ZIP publicado tem 85632756 bytes; o snapshot tinha 13082 arquivos
+conferidos. Identidades finais permanecem nos manifestos externos e no recibo.
+
+A primeira falha `ValueError: Expected release unavailable` ocorreu após
+criar o draft, antes do primeiro upload. O main retomou o mesmo plano, commit
+e draft `478991412`; [publication-recovery](analysis/release-0.7.0-publication-recovery.json)
+preserva o resultado falho e os zero uploads. O sucesso posterior não apaga
+a falha ou demonstra sua causa. Tag, ZIP e 31 assets mantêm o freeze
+pré-publicação `9cb2b7…`; estes textos posteriores da branch não os substituem.
+
+## Limpeza concluída e fontes preservadas
+
+O [recibo final](analysis/release-0.7.0-cleanup-final-total.json), SHA-256
+`7c2b9d28688af6447829511c0ac5cb94653997b0e8436d37443c8bd8f687459f`,
+conclui nove escopos disjuntos: 118546 arquivos e **18.812.233.766 bytes
+lógicos (18,812233766 GB; cerca de 17,520 GiB)**, além de 5869 junctions.
+Os 124 limites de caminhos não se sobrepõem. A decomposição efetiva é:
+
+| Seleção concluída | Bytes lógicos removidos |
+| --- | ---: |
+| Quatro escopos base: builds/releases, backups, Desktop antigo e targets Rust | 9284419989 |
+| Dois setups QA | 709733888 |
+| Dois ZIPs staged `0.6.0` | 437840852 |
+| Dependências de fonte, 32 roots/109427 arquivos | 2048747647 |
+| Outputs finais locais, 1384 arquivos | 3637000749 |
+| Sobras identificadas, 69/69 arquivos | 2694490641 |
+
+O subtotal base contém quatro dos nove escopos; não se soma de novo seus
+recibos individuais. Os 69 itens finais são 43 cópias PE, um arquivo Bun e
+25 `.pyc`, com documentos e pastas preservados. Os outputs finais incluem
+build/distribuição `0.7.0`, três pacotes Desktop, três staged e host local
+gerado. `dist/` não conserva release/build e `source/.cathorizon-build/`
+conserva somente `smoke-source.ps1`, código mantido intencionalmente.
+Instalador/payload estão disponíveis na release online `v0.7.0`.
+
+Documentos e manifestos foram arquivados antes das exclusões, inclusive em
+`analysis/build-output-history/release-0.7.0-final-local-outputs/`, evidência
+local preservada. Esse arquivo aninhado não é exportado recursivamente;
+o [recibo público raiz](analysis/release-0.7.0-cleanup-final-local-outputs.json)
+identifica a operação. A
+[preservação final](analysis/release-0.7.0-cleanup-preservation.json) passou
+seis checks: 12516 inputs de fonte/entrega, 40 arquivos instalados, perfil e
+JSONC original. Os 12516 incluem seis dos oito textos; os dois em `analysis/`
+têm freeze documental próprio. O fingerprint estendido `0.7.0` contempla 27
+configurações e um DB lógico: `5172622b…`, igual ao recibo UI aceito `84e8690c…`
+anterior a todas as limpezas e à captura anterior às últimas exclusões. A
+baseline inicial mais estreita `0.5.0` foi corrigida por esse cruzamento.
+
+SOURCE editável `CatHorizon/source`, `native/`, `tools/`, `assets/`,
+`source/bun.lock`, patches, snapshot publicável, instalação/perfil, originais
+e evidências ficaram intactos. As contagens da preservação não substituem
+as 18 configurações/dois DB da prova de instalação. Hardlinks podem continuar
+compartilhados fora da seleção; a soma lógica não mede espaço físico liberado,
+não equivale à limpeza de todo o PC e não soma os 20.866.090.063 bytes históricos
+da `0.6.0`.
+
+Para evoluir o código preservado, reinstale dependências pelo lock/patches
+com Bun `1.4.4`, sem scripts. `build_source.ps1` exige `node_modules` e o
+empacotador usa dependências instaladas ou de payload verificado e saída
+livre. Uma atualização futura exige nova versão/SemVer, selo, build e recibos;
+não sobrescreva o manifesto `0.7.0` nem reaplique selo completo sobre o produto
+congelado. A SOURCE editável não promete reprodução determinística de `c37c655f…`.
 
 ## Provas de fonte e histórico da preparação
 
@@ -183,20 +238,24 @@ histórica nem seus inventários.
 
 Estado de validação em [version-0.7.0-validation.md](analysis/version-0.7.0-validation.md)
 e [notas da atualização](analysis/release-0.7.0-release-notes.md).
-O aceite local e o freeze documental final estão concluídos. Main seguirá com
-`delivery-only`, pacote canônico preservando setup/payload, Source ZIP com os
-documentos finais, snapshot, publicação e conferência remota; estas etapas
-não são comprovadas por este freeze.
-A estável/latest continua sendo a `0.6.0`, com os mesmos 27 assets publicados.
+Aceite local, pacote, snapshot, publicação stable/latest e limpeza `0.7.0`
+estão concluídos em recibos próprios. A `0.6.0` mantém 27 assets históricos.
 Os freezes `analysis/release-0.7.0-docs-prebuild.json` e
 `analysis/release-0.7.0-docs-prebuild-2.json` são retratos históricos preservados.
-O freeze dos oito textos está em `analysis/release-0.7.0-docs-final.json`,
-com identidades próprias e evidências do aceite local, sem hash de si próprio
-ou do Source ZIP final. O Docs HTML incorporado pertence
+O freeze pré-publicação é `analysis/release-0.7.0-docs-final.json`, intacto.
+Os oito textos atuais têm identidades em
+[release-0.7.0-docs-published.json](analysis/release-0.7.0-docs-published.json).
+Estes textos compõem a atualização documental pós-publicação da branch.
+Sincronização e commit/push têm prova separada; tag, Source ZIP e assets
+preservam o freeze pré-publicação. O Docs HTML incorporado pertence
 ao main e é identificado separadamente em `coordinator-source-checks-final`;
 seu badge neutro `0.7.0` e os novos guias não declaram publicação concluída.
 
 ## Baseline 0.6.0 — publicação stable/latest conferida
+
+Os caminhos desta seção identificam a época da entrega `0.6.0`. Os binários
+locais selecionados foram removidos depois na limpeza `0.7.0`; documentos e
+manifestos históricos foram arquivados. Tag, ZIP e assets online não mudaram.
 
 A entrega `0.6.0` foi publicada e conferida stable/latest em
 2026-12-11T11:02:59.933383+00:00, tag `v0.6.0`, commit
@@ -221,8 +280,9 @@ gato/cachorro em dois canvases de 60×55. `0.5.0` permanece baseline histórico 
 | `CatHorizon-Payload.zip` | 352.965.626 | `709d945cf5e0b3a257b6dee323e05001bacddb8c878de14509dfcff57fb9c316` |
 | `CatHorizon-Setup.exe` | 354.768.384 | `9a0b8869a4aab73a627d09d59c812544c5c2b3aa9ad13f0575c76086eea4b227` |
 
-Os artefatos finais estão em `dist/release-0.6.0/`, com setup/payload exatos já
-validados. O Source ZIP publicado contém 12.995 arquivos; o snapshot de 12.994
+Os artefatos finais daquela entrega estavam em `dist/release-0.6.0/`, com
+setup/payload exatos validados; seus binários locais foram removidos depois.
+O Source ZIP publicado contém 12.995 arquivos; o snapshot de 12.994
 arquivos coincide com seu inventário, exceto o relatório de preparação próprio.
 Seu hash fica em `release.json` e `SHA256SUMS` externos, sem autorreferência aqui.
 A cópia Desktop passou 27/27 re-hashes e tem recibo idêntico ao da release.

@@ -1,4 +1,4 @@
-# Usar CatHorizon — 0.7.0 aprovada localmente
+# Usar CatHorizon — 0.7.0 publicada stable/latest
 
 A `0.7.0` tem aceite local do main em 18/18 gates, motor compilado e
 instalação/reinstalação reais: 100%, 39/39 arquivos por execução, com 18
@@ -11,16 +11,43 @@ escrever no backend; isso não é no-op nem prova de POST, já exercitado nos
 103 contratos com perfil temporário. O cleanup forçou somente o Job próprio
 após `WM_CLOSE`, com root parado/árvore vazia, espera 0 e exit 1; não foi natural.
 As três tentativas falhas anteriores permanecem preservadas. A publicação
-`0.7.0` ainda exige recibo remoto; a `0.6.0` é o baseline publicado histórico.
+`v0.7.0` foi conferida stable/latest, commit
+`d352f0c4ef403b308da75855d0fd2e1b91a828a3`, 31 assets e Desktop 31/31.
+Recibo público `2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544`;
+a `0.6.0` é o baseline publicado histórico. Tag, ZIP e assets mantêm os textos
+pré-publicação; a atualização posterior da branch tem identidade própria.
 Identidades do setup/payload em [ENTREGA.md](ENTREGA.md); evidências em
 [validação 0.7.0](analysis/version-0.7.0-validation.md).
 
-A limpeza de versões e outputs locais solicitada para depois da conferência
-remota fica com o main, incluindo os finais locais já publicados. A SOURCE
-editável `CatHorizon/source`, snapshot, instalação/perfil e evidências
-arquivadas serão preservados. Esta etapa não declara exclusões concluídas.
+A limpeza foi concluída em nove escopos: 118546 arquivos, 18.812.233.766 bytes
+lógicos (18,812233766 GB; cerca de 17,520 GiB) e 5869 junctions. Build,
+distribuição e os três pacotes Desktop finais locais foram removidos, assim
+como cópias staged, caches e dependências selecionadas. Baixe instalador/payload
+na release `v0.7.0`; documentos/manifestos foram arquivados. Não é medida de
+espaço físico liberado nem limpeza de todo o PC. A preservação passou seis
+checks, com 12516 inputs (seis textos), 40 arquivos instalados, 27 configurações,
+um DB lógico e origem JSONC intactos. Os dois textos `analysis/` têm freeze próprio.
+SOURCE editável `CatHorizon/source`, `native/`, `tools/`, `assets/`, lock/patches,
+snapshot, instalação/perfil e referências foram preservados. Provas:
+[limpeza](analysis/release-0.7.0-cleanup-final-total.json) e
+[preservação](analysis/release-0.7.0-cleanup-preservation.json).
 
 ## Recursos da atualização 0.7.0
+
+Para evoluir os fontes preservados, use nova versão conforme SemVer, novo
+selo/build/manifesto e recibos próprios. A limpeza das dependências abrangeu
+32 roots, 109427 arquivos e 5869 junctions, mantendo `source/bun.lock`, patches
+e fontes. O builder exige `node_modules`; reinstale com Bun `1.4.4`:
+
+```powershell
+bun install --cwd source --frozen-lockfile --ignore-scripts
+```
+
+O empacotador aceita dependências da instalação ou de payload `v0.7.0`
+verificado e exige saída livre. Exemplos `-Version 0.7.0` descrevem a base
+congelada; não sobrescreva seu manifesto ou reaplique selo completo. O script
+recusa bytes diferentes em `analysis/release-$Version-engine-inputs.json`
+preexistente. SOURCE editável não garante reprodução do hash `c37c655f…`.
 
 Os passos abaixo descrevem os controles `0.7.0`. O motor exato passou em 103
 contratos de produto e dez checks dos painéis em navegador com fixtures locais;
@@ -116,6 +143,10 @@ registrados na estabilidade `0.6.0`; a conferência não alterou a referência
 nem tornou a verificação global aprovada.
 
 ## Baseline estável 0.6.0
+
+As provas abaixo são históricas. Caminhos locais identificam a época da
+execução; os binários selecionados foram removidos na limpeza `0.7.0`, com
+documentos arquivados. A distribuição atual permanece no GitHub.
 
 A `0.6.0` está publicada stable/latest, tag `v0.6.0`, commit
 `965f798da2c1fe623b1619802c751fd3ba097dc2`. A conferência de 27 assets em
@@ -397,10 +428,11 @@ permanece em `analysis/version-0.1.2-validation.md` e
 ## Instalar
 
 Para obter a versão estável publicada, use `CatHorizon-Setup.exe` de
-`https://github.com/Drakksz/CatHorizon/releases/latest`. O setup local `0.6.0`
-foi usado na instalação/reinstalação comprovada e publicado com os mesmos bytes;
-sua identidade está em `ENTREGA.md`. A pasta `dist/release-0.5.0/` foi
-removida na limpeza; não é uma origem local para instalação.
+`https://github.com/Drakksz/CatHorizon/releases/tag/v0.7.0`. O setup publicado
+`4038600c…` e payload `5c211dda…` são os bytes da instalação/reinstalação
+comprovada; confira os hashes completos em `release.json`, `SHA256SUMS` e
+`ENTREGA.md`. Os outputs finais locais e os três pacotes Desktop selecionados
+foram removidos; baixe os arquivos online quando precisar reinstalar.
 O destino padrão é
 `%LOCALAPPDATA%\Programs\CatHorizon`; o botão **Alterar** permite outro destino.
 

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "private": true,
+  "scope": "two_exact_stage060_archives_only",
+  "executed": true,
+  "success": true,
+  "status": "completed",
+  "deletion_attempted": true,
+  "plan_sha256": "81e20bbabed8894ebb841ff20f567a24f7fe8fa92099d97ae626c6af0ba34ec5",
+  "marked_files": [
+    {
+      "relative_path": "cathorizon-060-publication-final-1/CatHorizon-Payload.zip",
+      "bytes": 352965626,
+      "sha256": "709d945cf5e0b3a257b6dee323e05001bacddb8c878de14509dfcff57fb9c316"
+    },
+    {
+      "relative_path": "cathorizon-060-publication-final-1/CatHorizon-Source.zip",
+      "bytes": 84875226,
+      "sha256": "51ed177a0df1126a7c9cdff8539ea0d0fd25809653272b58cbaf6b528b5b6c96"
+    }
+  ],
+  "removed_files": 2,
+  "removed_bytes": 437840852,
+  "all_directories_preserved": true,
+  "all_unlisted_files_preserved": true,
+  "setups_excluded": true,
+  "other_stage070_assets_excluded": true,
+  "limits": [
+    "Dois arquivos exatos do estágio 0.6.0; nenhum outro arquivo ou diretório é removido.",
+    "Recibos, manifests, fontes editáveis, perfis, documentos e journals permanecem.",
+    "Sem rede, leitura dos membros ZIP, produto, build, GitHub ou processos.",
+    "Bytes lógicos; não é medição de espaço físico recuperado."
+  ],
+  "started_at_utc": "2026-12-11T23:56:11.641142+00:00",
+  "gates": {
+    "publication_receipt_sha256": "2a1e1ff45b161fb9fc503767f1c4c6461dd2a62734040a04e4d88bffc6a6d544",
+    "analysis_canonical_byte_hash_equal": true,
+    "installed_preserved": {
+      "manifest_sha256": "f2f9804da9468d0b397b1c3784b6835ed395848eafd4e64c17e595a88957e8eb",
+      "binaries": {
+        "engine/opencode-cli.exe": {
+          "sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+          "size": 309900800
+        },
+        "CatHorizon.exe": {
+          "sha256": "82579a879cb0f8dd5cfc83b7f7ca97231546dc0da2f103f34acb43363b2c898d",
+          "size": 2111488
+        }
+      }
+    },
+    "legacy_helper_sha256": "85ab3c8bd68d4abcf81470381f3590e4305c29a30d8d95179536dd2f9c2d3e4c",
+    "publication_helper_sha256": "75cc04c61200fb0ced47d7cc78b2adb8df567f8bb7254458961082d3526458ed",
+    "durable060_receipt_sha256": "2f1d4ac0351c08fe8f0df99a268536b17b8bdc7a1c69ce57912699f43b8fbc63",
+    "stage060_release_sha256": "5e49ed5ab1a133596d58a401eb1604621e3a9a2e875b070196a1e95a43830904",
+    "old060_canonical_opened": false,
+    "reviewed_setup_helper_sha256": "7a30e8b5f7b1f590cfc2a8a08c080b28d3bd3e10e9e6df4c6bd6f16fbe034e42"
+  },
+  "installed_unchanged": true,
+  "finished_at_utc": "2026-12-11T23:56:12.974036+00:00"
+}
