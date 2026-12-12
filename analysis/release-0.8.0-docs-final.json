@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "auxiliar-5",
+  "recorded_at_utc": "2026-12-12T16:09:16.014926+00:00",
+  "status": "eight_document_final_freeze_local_acceptance_prepublication",
+  "success": true,
+  "scope": "Freeze final exclusivo dos oito textos atuais. Registra aceite local, instalacao e importacao concluidos, limites legados e quatro falhas do relay instalado. Nao declara publicacao remota.",
+  "subjects": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 131285,
+      "sha256": "94e84dddfd212b61993438dceabc46988f3983a28041af33a24dbd49fe150ef7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 55821,
+      "sha256": "58c97ae45f14ee70a9a248dacb7b135257b44d99f124eb4c7d7006bc884a4948"
+    },
+    {
+      "path": "USO.md",
+      "bytes": 56349,
+      "sha256": "ad60b772b9ac43fd5d96376af0da617b836bbbe0cac416414a0450fa5cd7d40b"
+    },
+    {
+      "path": "ENTREGA.md",
+      "bytes": 86489,
+      "sha256": "393bbaaae905cb2477017c78b28c15604038e8d670a1984e904b27bb22dc306a"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 22083,
+      "sha256": "6d5f2c2b5039d800d4ddf1d723074317af15b7f77b0f3a16c7a34152ecb98ee8"
+    },
+    {
+      "path": "docs/source-map.md",
+      "bytes": 30637,
+      "sha256": "3f4fd754163eceb01cb08661b48441d4eb22b61cb4d13e8535202b385ff1e933"
+    },
+    {
+      "path": "analysis/version-0.8.0-validation.md",
+      "bytes": 21084,
+      "sha256": "2caa915a390de30ba4d719440c1ca13bc68360eeeccc08a7f52bc3ee98903e9b"
+    },
+    {
+      "path": "analysis/release-0.8.0-release-notes.md",
+      "bytes": 6687,
+      "sha256": "0e551ec4be77211d4d747591a8d5d021239682717f7637d7192c5557ea96f220"
+    }
+  ],
+  "evidence_roots": [
+    {
+      "path": "analysis/release-0.8.0-baseline.json",
+      "bytes": 115418,
+      "sha256": "a83786b180857e003030f27e0aeac892806c186f2e1ac9519eb9a4b2d8d94445"
+    },
+    {
+      "path": "analysis/release-0.8.0-docs-prebuild.json",
+      "bytes": 19537,
+      "sha256": "bcb99963a3340937348a44b05ae1876e3ffe3f1e63c606409a6a5e5dd74396cf"
+    },
+    {
+      "path": "analysis/release-0.8.0-source-freeze.json",
+      "bytes": 20851,
+      "sha256": "20bc6bff166652a7b244a3c006eecca106f2ef3e0e32605b3b95b86c992d882e"
+    },
+    {
+      "path": "analysis/release-0.8.0-source-seal.json",
+      "bytes": 7301,
+      "sha256": "760fd387d27c8dba2cc228bc430c08ae9e5abb15a79b09b96a9643940bcf5f91"
+    },
+    {
+      "path": "analysis/release-0.8.0-coordinator-authorship.json",
+      "bytes": 1365,
+      "sha256": "5abdc35a779e26a704f4a3171341bbe72d1b1a317d4ab6515a9b3f4b49b35b5e"
+    },
+    {
+      "path": "analysis/release-0.8.0-engine-inputs.json",
+      "bytes": 892613,
+      "sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c"
+    },
+    {
+      "path": "analysis/release-0.8.0-engine-build.json",
+      "bytes": 2452,
+      "sha256": "f896a21bde19e57a6df8da0c900077ef16cbed586ea0d5975753bd50156852c7"
+    },
+    {
+      "path": "analysis/release-0.8.0-native-build.json",
+      "bytes": 718,
+      "sha256": "a19dd4488f34fa787b3f2053717e4e9929331f8e3ea1972f71f37820cbdb62c9"
+    },
+    {
+      "path": "analysis/release-0.8.0-provider-key.json",
+      "bytes": 9245,
+      "sha256": "b8298ad97ed35aa0c6cbed4e309b9d033dbad8e007a9d061b02370b0b3820562"
+    },
+    {
+      "path": "analysis/release-0.8.0-provider-key-legacy-redaction.json",
+      "bytes": 8924,
+      "sha256": "b6c0a2430aa86bec279f158bded59855ab71bef2868e96da56c42a1482fe5cc2"
+    },
+    {
+      "path": "analysis/release-0.8.0-ui-source.json",
+      "bytes": 22004,
+      "sha256": "c3715e7f8146bb82c8be521063bab93961d4930eba2b7d62fc5ed0ddc53a6ffe"
+    },
+    {
+      "path": "analysis/release-0.8.0-session-migration.json",
+      "bytes": 18313,
+      "sha256": "6f1292ab6d7b1d3f16428914f52078167ed22b718736dcaafe55c8f1e59ca1d2"
+    },
+    {
+      "path": "analysis/release-0.8.0-provenance-tests.json",
+      "bytes": 7012,
+      "sha256": "6d5d1f5844d163f0378f252a99451787b4b8ab0dd8c4542c96f1c36e615e6f34"
+    },
+    {
+      "path": "analysis/release-0.8.0-provenance-history-fix.json",
+      "bytes": 9550,
+      "sha256": "b07bdedd1aae07183dec8529f9e5a41161375ff82f5dfebfc5e04e610c63c776"
+    },
+    {
+      "path": "analysis/release-0.8.0-provider-key-test-metadata-review.json",
+      "bytes": 1929,
+      "sha256": "e176be357a94a29b8f8f0da2848c8ca3cea3535d83b4674cf38dd95faa0eac86"
+    },
+    {
+      "path": "analysis/release-0.8.0-provider-key-test-authorship.json",
+      "bytes": 6246,
+      "sha256": "d1d2072fe3c88750595143a633396a3c2e42a0f7dba37b76fbb7e2c481cab0c0"
+    },
+    {
+      "path": "analysis/release-0.8.0-compiled-provider-key.json",
+      "bytes": 4254,
+      "sha256": "49d82d34ac10cb55ac299a553369a2fec4e7516fd3d57a70344bb531a6bd455a"
+    },
+    {
+      "path": "analysis/release-0.8.0-compiled-product-final.json",
+      "bytes": 8982,
+      "sha256": "327d63678a53ee6db0bbf90d341b933e2c667cfc85a54d72eb36794404f1449e"
+    },
+    {
+      "path": "analysis/release-0.8.0-compiled-panels.json",
+      "bytes": 26725,
+      "sha256": "7a169b3b83aea59e456b53f987cb0a1a6434ff3c8191c15c910656200893744f"
+    },
+    {
+      "path": "analysis/release-0.8.0-compiled-gateway.json",
+      "bytes": 6757,
+      "sha256": "fa5678c7cc8b6c5359e750ef33e31032d4aff4a0a965b9553496088c7ec57d42"
+    },
+    {
+      "path": "analysis/release-0.8.0-migration-runtime.json",
+      "bytes": 4390,
+      "sha256": "0ef09b504b7caf53160f77d6e25f426a85c78b479a80941075e21c3c472a2a35"
+    },
+    {
+      "path": "analysis/release-0.8.0-migration-runtime-candidate-1.json",
+      "bytes": 4501,
+      "sha256": "8d36f21306c71eba6ac6d6781f28d7fa696a710c06fa1a60b1c9ef9ce39b8625"
+    },
+    {
+      "path": "analysis/release-0.8.0-migration-runtime-candidate-2.json",
+      "bytes": 7011,
+      "sha256": "a4af1dec6ad435554041fbd6970c542dcbd259a0a43b2e3d99f26175e973ab80"
+    },
+    {
+      "path": "analysis/release-0.8.0-setup-ui.json",
+      "bytes": 1710,
+      "sha256": "654d596d596a79d826e22b0c6f492a101acae987bf088a0cf5ad832436844d70"
+    },
+    {
+      "path": "analysis/release-0.8.0-installation.json",
+      "bytes": 4013,
+      "sha256": "f2cecc8d481b623e9f52cd92a4e153783e5926081e1cea68747162eaabc42139"
+    },
+    {
+      "path": "analysis/release-0.8.0-installed-ui.json",
+      "bytes": 3386,
+      "sha256": "b7377e55638caca16634ca5ed564bb73d76e6300f055ce9c9d685410227be235"
+    },
+    {
+      "path": "analysis/release-0.8.0-installed-visual-review.json",
+      "bytes": 1969,
+      "sha256": "fa8c68f75c91dff409ab0c77f469f9f39be9729d4dddc2c4c2920e807dd22c7e"
+    },
+    {
+      "path": "analysis/release-0.8.0-history-import.json",
+      "bytes": 1805,
+      "sha256": "df8cbc52cb4cdc6a4c4fbd07e90600471de15e04d368eef8ae7da3c4718f9dfc"
+    },
+    {
+      "path": "analysis/release-0.8.0-codex-relay-engine.json",
+      "bytes": 2205,
+      "sha256": "af331c1d0b4cf1ad789e6154e7dca50f85b92a43fc26e6804151b46fe39589ac"
+    },
+    {
+      "path": "analysis/release-0.8.0-codex-relay-installed.json",
+      "bytes": 2511,
+      "sha256": "fa77699a30aec890ddf9fc95150647882d21785adf34f27966a61f4cc0d95ccc"
+    },
+    {
+      "path": "analysis/release-0.8.0-codex-relay-installed-verified.json",
+      "bytes": 2510,
+      "sha256": "f4f7df01e331c30e20f2ec2e52787ef29fc590b2fb72f2e7b23808702ae4f5f1"
+    },
+    {
+      "path": "analysis/release-0.8.0-codex-relay-installed-sse.json",
+      "bytes": 2511,
+      "sha256": "4e46d05cfd33c430a2413361ea5739c851a06c0943b9a7f2e4e61cabb5e0d585"
+    },
+    {
+      "path": "analysis/release-0.8.0-codex-relay-installed-identity.json",
+      "bytes": 2511,
+      "sha256": "ecf65c44654bb55d749d7937b507f7da56a3735ab10cfe662ec080053116e347"
+    },
+    {
+      "path": "analysis/release-0.8.0-acceptance.json",
+      "bytes": 6374,
+      "sha256": "5419513a6ffaa2bfe8dcd0e212d4304906fcb5bd404a2146354838a6735706d0"
+    },
+    {
+      "path": "analysis/release-0.8.0-delivery-local.json",
+      "bytes": 8315,
+      "sha256": "3431ce626abe62dbec23e22d8848d3b680f98d7426fcdb5f30d10c0ad34dc88e"
+    },
+    {
+      "path": "analysis/release-0.8.0-public-selection.json",
+      "bytes": 553,
+      "sha256": "447dd93e474ea85e78ade4dabf728739ef6e8fe8413ac955591afb83bcbc6505"
+    },
+    {
+      "path": "analysis/release-0.8.0-team.json",
+      "bytes": 5206,
+      "sha256": "369e36b7a0a98837dd389a69f27b3e4da23d707d40496df4343a5c3833000e88"
+    }
+  ],
+  "preservation": {
+    "embedded_html": {
+      "path": "source/packages/v5-web/assets/docs/index.html",
+      "bytes": 50269,
+      "sha256": "06321a96edae024c46f2dfcdac239fc24545e53b2fb1ce1a1156c59e19f07714"
+    },
+    "prebuild_receipt": {
+      "path": "analysis/release-0.8.0-docs-prebuild.json",
+      "bytes": 19537,
+      "sha256": "bcb99963a3340937348a44b05ae1876e3ffe3f1e63c606409a6a5e5dd74396cf"
+    },
+    "embedded_html_unchanged": true,
+    "embedded_html_license_retained": "NOASSERTION",
+    "docs_css_js_icons_unchanged": true,
+    "prebuild_receipt_unchanged": true,
+    "prebuild_subjects_are_historical_not_rebound": true,
+    "protected_files_checked": 83,
+    "protected_mismatches": [],
+    "historical_070_reports_and_sections_unchanged": true,
+    "compiled_manifest_unchanged": true,
+    "source_assets_tools_inventories_edited_by_this_freeze": false
+  },
+  "local_evidence_summary": {
+    "acceptance_status": "scoped_local_release_accepted",
+    "acceptance_gates_passed": 18,
+    "compiled_product_passed": 105,
+    "browser_checks_passed": 12,
+    "auxiliary_panel_distinct_checks_passed": 33,
+    "provider_key_checks_passed": 50,
+    "provider_key_local_sse_generations": 9,
+    "gateway_checks": [
+      56,
+      54
+    ],
+    "migration_runtime_checks_passed": 22,
+    "migration_runtime_local_sse_requests": 3,
+    "setup_gui_checks_passed": 13,
+    "installation_and_reinstallation_percent": 100,
+    "verified_payload_files_per_phase": 39,
+    "protected_configuration_files_per_phase": 20,
+    "protected_db_wal_files_per_phase": 2,
+    "protected_original_jsonc_per_phase": 1,
+    "installed_ui_checks_passed": 11,
+    "equal_profile_fingerprints": 4,
+    "installed_visual_images_reviewed_by_main": 4,
+    "real_history_import": {
+      "copied_sessions": 8,
+      "verified_sessions": 8,
+      "copied_messages": 5452,
+      "idempotence_verified": true,
+      "backup_present": true,
+      "originals_configuration_credentials_permissions_existing_sessions_preserved": true,
+      "model_prompt_requested": false,
+      "historical_tools_replayed": false
+    }
+  },
+  "relay": {
+    "compiled_synthetic_sample": {
+      "path": "analysis/release-0.8.0-codex-relay-engine.json",
+      "elapsed_seconds": 16.164,
+      "http_status": 200,
+      "sse_completed": true,
+      "finish_reason": "stop",
+      "done_sentinel": true,
+      "forwarder_scope": "one restricted loopback request",
+      "retry_or_fallback": false,
+      "physical_upstream_model_attested": false
+    },
+    "installed_attempts": [
+      {
+        "path": "analysis/release-0.8.0-codex-relay-installed.json",
+        "elapsed_seconds": 13.884,
+        "product_http_status": 502,
+        "model_returned_text": false,
+        "product_generate_requests": 1,
+        "upstream_requests": null,
+        "internal_retries_excluded": false
+      },
+      {
+        "path": "analysis/release-0.8.0-codex-relay-installed-verified.json",
+        "elapsed_seconds": 18.13,
+        "product_http_status": 502,
+        "model_returned_text": false,
+        "product_generate_requests": 1,
+        "upstream_requests": null,
+        "internal_retries_excluded": false
+      },
+      {
+        "path": "analysis/release-0.8.0-codex-relay-installed-sse.json",
+        "elapsed_seconds": 22.616,
+        "product_http_status": 502,
+        "model_returned_text": false,
+        "product_generate_requests": 1,
+        "upstream_requests": null,
+        "internal_retries_excluded": false
+      },
+      {
+        "path": "analysis/release-0.8.0-codex-relay-installed-identity.json",
+        "elapsed_seconds": 31.553,
+        "product_http_status": 502,
+        "model_returned_text": false,
+        "product_generate_requests": 1,
+        "upstream_requests": null,
+        "internal_retries_excluded": false
+      }
+    ],
+    "installed_success_claimed": false,
+    "temporary_profile_trials": [
+      "Accept: text/event-stream",
+      "Accept-Encoding: identity"
+    ],
+    "trials_succeeded": false,
+    "both_trials_reverted": true,
+    "original_configuration_sha256_reported_by_main": "71d1a3be4c86a618cee4b8400f8300f8c4503d6626e80fe2c10f0b580e9cc4a9",
+    "configuration_read_by_documentation_helper": false,
+    "configuration_options_credentials_jsonc_sessions_preserved": true,
+    "upstream_request_count_and_internal_retries": "unknown"
+  },
+  "delivery_and_selection": {
+    "coordinator_delivery_only_modes": [
+      "dry-run",
+      "apply",
+      "check-only"
+    ],
+    "reported_passed": true,
+    "reported_compiled_inputs_verified": 4813,
+    "reported_immutable_historical_rows_verified": 236,
+    "reported_check_only_writes": [],
+    "reported_public_selected_files": 13161,
+    "reported_public_scan_findings": 0,
+    "scan_scope": "targeted supplied-key and forbidden-path selection check; not universal secret detection",
+    "receipts_precede_latest_document_edits": true,
+    "final_document_bytes_covered_by_previous_selection_scan": false,
+    "pending_final_delivery_metadata": [
+      {
+        "path": "analysis/version-0.8.0-validation.md",
+        "recorded_delivery_bytes": 20335,
+        "recorded_delivery_sha256": "9784f859e1c29d285576ed3dc3364d4743697750ae4221996cd599b51583d963",
+        "frozen_bytes": 21084,
+        "frozen_sha256": "2caa915a390de30ba4d719440c1ca13bc68360eeeccc08a7f52bc3ee98903e9b"
+      },
+      {
+        "path": "analysis/release-0.8.0-release-notes.md",
+        "recorded_delivery_bytes": 5840,
+        "recorded_delivery_sha256": "7dbb697d7de000e29e4bd011ea08c628dfc2d78db3997a5519e3cf1e0c8dfe33",
+        "frozen_bytes": 6687,
+        "frozen_sha256": "0e551ec4be77211d4d747591a8d5d021239682717f7637d7192c5557ea96f220"
+      }
+    ],
+    "coordinator_next_action": "Incorporar este recibo e os hashes documentais finais em delivery-only, conferir a selecao atual e formar Source ZIP/snapshot. Preservar motor, manifesto, HTML e recibos anteriores.",
+    "delivery_sync_or_selection_rerun_by_this_helper": false
+  },
+  "team_snapshot": {
+    "path": "analysis/release-0.8.0-team.json",
+    "status": "scoped_local_acceptance_passed_publication_preparation",
+    "coordinator_status": "active",
+    "helpers": [
+      {
+        "number": 1,
+        "role": "Backend de provedores e credenciais",
+        "recorded_status": "completed_scoped_work_and_review"
+      },
+      {
+        "number": 2,
+        "role": "Interface de chaves e importa\u00e7\u00e3o",
+        "recorded_status": "completed_scoped_work_and_review"
+      },
+      {
+        "number": 3,
+        "role": "Transfer\u00eancia de sess\u00f5es",
+        "recorded_status": "migration_complete_publication_review_complete_cleanup_plan_active"
+      },
+      {
+        "number": 4,
+        "role": "Exporta\u00e7\u00e3o e revis\u00e3o da migra\u00e7\u00e3o",
+        "recorded_status": "review_complete"
+      },
+      {
+        "number": 5,
+        "role": "Proced\u00eancia e documenta\u00e7\u00e3o",
+        "recorded_status": "provenance_complete_current_documentation_active"
+      }
+    ],
+    "documentation_finalized_by_this_receipt": true,
+    "canonical_team_receipt_edited": false,
+    "subdelegation": false
+  },
+  "limits": [
+    "Aceite local delimitado; quatro falhas HTTP 502 instaladas permanecem falhas. A amostra do motor nao as reclassifica.",
+    "Studio passivo sem Authorization retornou 401. WARP com Basic Latin-1 retornou 401 no QA acentuado; wrapper nao repara headers. Nao ha alegacao de console limpo ou aprovacao de fluxos opcionais bloqueados.",
+    "Fonte, fixtures, runtime sintetico, instalacao, importacao real e publicacao tem escopos separados; contagens sobrepostas e reexecucoes nao sao somadas.",
+    "Sem garantia de paridade integral, disponibilidade universal, ausencia de segredos universal ou desempenho de importacao HTTP em 64 MiB.",
+    "T?tulos, IDs de servidor/sessao, corpos, DBs, chaves e capturas pessoais nao sao incluidos neste recibo. Somente contagens e fatos sanitizados autorizados."
+  ],
+  "verification": {
+    "method": "Static document, JSON, hashes and changed-local-link verification; no product test execution",
+    "subjects_checked": 8,
+    "new_local_markdown_link_references_checked": 51,
+    "unique_new_local_targets": [
+      "analysis/release-0.8.0-acceptance.json",
+      "analysis/release-0.8.0-codex-relay-engine.json",
+      "analysis/release-0.8.0-codex-relay-installed-identity.json",
+      "analysis/release-0.8.0-codex-relay-installed-sse.json",
+      "analysis/release-0.8.0-codex-relay-installed-verified.json",
+      "analysis/release-0.8.0-codex-relay-installed.json",
+      "analysis/release-0.8.0-compiled-gateway.json",
+      "analysis/release-0.8.0-compiled-panels.json",
+      "analysis/release-0.8.0-compiled-product-final.json",
+      "analysis/release-0.8.0-compiled-provider-key.json",
+      "analysis/release-0.8.0-delivery-local.json",
+      "analysis/release-0.8.0-engine-build.json",
+      "analysis/release-0.8.0-engine-inputs.json",
+      "analysis/release-0.8.0-history-import.json",
+      "analysis/release-0.8.0-installation.json",
+      "analysis/release-0.8.0-installed-ui.json",
+      "analysis/release-0.8.0-installed-visual-review.json",
+      "analysis/release-0.8.0-migration-runtime-candidate-1.json",
+      "analysis/release-0.8.0-migration-runtime-candidate-2.json",
+      "analysis/release-0.8.0-migration-runtime.json",
+      "analysis/release-0.8.0-provider-key-test-authorship.json",
+      "analysis/release-0.8.0-provider-key-test-metadata-review.json",
+      "analysis/release-0.8.0-public-selection.json",
+      "analysis/release-0.8.0-setup-ui.json",
+      "analysis/release-0.8.0-source-seal.json",
+      "analysis/release-0.8.0-ui-source.json"
+    ],
+    "missing_links": [],
+    "acceptance_evidence_identities_checked": 18,
+    "four_installed_relay_receipts_matched": true,
+    "all_eight_current_sections_contain_corrected_relay_facts": true,
+    "historical_sections_preserved": true,
+    "final_compiled_manifest_identity_checked": true,
+    "compiled_4813_inputs_rehashed_by_this_document_freeze": false,
+    "previous_compiled_input_checks_referenced_without_rerun": true,
+    "new_product_tests": 0,
+    "product_browser_model_network_build_installation_git_github_or_publication_executed": false
+  },
+  "freeze": {
+    "subject_count": 8,
+    "embedded_html_is_protected_evidence_not_an_edited_subject": true,
+    "root_documents_are_not_compiled_engine_inputs": true,
+    "receipt_self_hash_included": false,
+    "final_source_zip_hash_included": false,
+    "private_profile_read": false,
+    "exclusive_creation": true,
+    "future_changes_require_a_separate_receipt": true,
+    "ownership_returned_to_main": true
+  },
+  "publication": {
+    "status": "pending_separate_remote_receipt",
+    "remote_publication_claimed": false,
+    "latest_080_claimed": false,
+    "last_verified_published_release_in_documents": "0.7.0"
+  }
+}

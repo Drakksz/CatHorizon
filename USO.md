@@ -1,4 +1,85 @@
-# Usar CatHorizon — 0.7.0 publicada stable/latest
+# Usar CatHorizon — 0.8.0
+
+As instruções novas abaixo acompanham a entrega local `0.8.0`. Instalação e
+reinstalação reais passaram em 100%, com 39 arquivos por fase e preservação de
+20 configurações, dois DB/WAL e um JSONC original. A UI instalada passou 11/11,
+com quatro fingerprints do perfil iguais e quatro capturas revistas pelo main.
+A importação real concluiu 8/8 conversas e 5452 mensagens, com backup e
+idempotência verificados, preservando originais e estado anterior do destino.
+A publicação `0.8.0` depende de conferência remota; o aceite local passou 18/18
+gates em `analysis/release-0.8.0-acceptance.json`. A última estável publicada
+já comprovada neste guia continua `0.7.0`.
+
+## Alterar somente a chave de um provedor
+
+1. Abra **Configurações > Provedores**. Em **Provedores personalizados e proxies**,
+   clique em **Alterar chave** na conexão desejada, como Xingchi ou AgentRouter.
+2. Marque **Substituir chave** e preencha **Nova chave**. O valor atual não é
+   exibido nem preenchido. Use uma chave literal, sem referência de ambiente/arquivo.
+3. Clique em **Salvar chave** e confira a confirmação. Endpoint, modelos,
+   protocolo, cabeçalhos, reasoning, outras contas e arquivos JSONC são preservados.
+
+O seletor de modelos do composer oferece **Alterar chave** para abrir os provedores.
+No diálogo de conexões, use **Alterar chaves dos provedores**. Consultar o estado
+ou trocar a credencial não envia uma mensagem ao modelo.
+
+Para desfazer a troca pontual, clique em **Restaurar credencial anterior** e
+**Confirmar restauração**. Só a credencial do atalho é removida; as demais
+contas ficam preservadas. Um pool de várias chaves bloqueia a troca pontual
+com conflito 409; use **Configuração avançada** para revisar o conjunto.
+No formulário completo **Editar provedor**, campos de chave vazios preservam
+a chave e o pool por omissão. A restauração da troca pontual tem ação própria;
+não use um campo vazio como confirmação de remoção.
+
+## Importar uma conversa do OpenCode
+
+1. Exporte a sessão de origem como JSON nativo, com `{info,messages}` ou
+   `{data:{info,messages}}`. O painel não aceita backups `.db`/`.sqlite`, eventos
+   brutos ou uma transcrição genérica de outra plataforma.
+2. Abra **Configurações > Exportar / Importar**, ou **Importar sessão** no menu
+   do projeto. Em **Importar conversas do OpenCode**, clique em **Escolher JSON**.
+3. Confira título, projeto de origem, provedor histórico e contagens na prévia.
+   O corpo da conversa fica fora da prévia. Confira **Projeto de destino** com
+   caminho absoluto; abrir o arquivo ainda não importa o histórico.
+4. Clique em **Confirmar importação**. Confira o resultado e os avisos. Use
+   **Abrir conversa** quando a ação estiver disponível ou selecione a cópia
+   nas sessões do projeto. Antes do novo pedido, confira modelo e Acesso.
+
+Arquivo e requisição completa têm teto de 64 MiB; o envelope da requisição
+também ocupa esse limite. A cópia preserva ordem, conteúdo histórico e relações
+de compactação, com novos IDs. Importe pais antes das sessões filhas. Repetir
+a mesma origem/transcrição/destino reconhece a cópia, mesmo após continuá-la.
+Origem modificada ou outro destino gera conflito; não há sincronização contínua.
+
+A importação preserva o arquivo original. Não restaura permissões antigas nem
+executa chamadas históricas de ferramentas. Anexos com bytes são transportados;
+links externos sem bytes ficam indisponíveis com aviso, sem download. Referência
+`media:` sem bytes é recusada; forneça exportação portátil. Confira avisos e
+contagens de anexos antes de considerar a cópia completa. Handoff é outro fluxo,
+com escopo próprio; não substitui a transcrição inteira.
+
+Os testes de chave e migração usam dados sintéticos; a migração compilada
+candidata 2 passou 22/22 com três SSE locais, histórico completo e idempotência.
+A chamada nova `skill(report)` foi negada antes de carregar conteúdo. As
+tentativas anteriores ficam preservadas como falhas. A UI de fonte passou
+28/28; produto final 105/105 e navegador 12/12. O QA de painéis tem 33 checks
+distintos, incluindo 12 de chave e nove de importação. Studio passivo sem
+Authorization e WARP com Basic Latin-1 têm 401 legados documentados, sem reparo
+de headers no QA. O agregado anterior 101/103 permanece histórico.
+
+A cópia pessoal real foi verificada sem solicitar modelo ou replay de
+ferramentas; configurações, credenciais, permissões, JSONC original e sessões
+anteriores ficaram preservados. A primeira validação offline falha foi seguida
+pela execução bem-sucedida e conserva seu resultado próprio. O relay no motor
+tem amostra HTTP 200/SSE separada. Quatro tentativas diretas instaladas
+retornaram HTTP 502 sem texto em 13,884 s, 18,13 s, 22,616 s e 31,553 s.
+Testes temporários no perfil da conexão com `Accept: text/event-stream` e
+`Accept-Encoding: identity` falharam e foram revertidos; configuração original
+restaurada, hash `71d1a3be4c86a618cee4b8400f8300f8c4503d6626e80fe2c10f0b580e9cc4a9`.
+Um POST por tentativa; contagem upstream/retries desconhecida. Provas em
+[validação 0.8.0](analysis/version-0.8.0-validation.md).
+
+## Baseline publicado 0.7.0
 
 A `0.7.0` tem aceite local do main em 18/18 gates, motor compilado e
 instalação/reinstalação reais: 100%, 39/39 arquivos por execução, com 18
@@ -586,11 +667,12 @@ no processo, use `CATHORIZON_OPENCODE_CONFIG` com o caminho absoluto. Um
 `OPENCODE_CONFIG` explícito conserva sua precedência. O resultado da preparação
 do proxy aparece como `local_proxy` em `network-startup.json`.
 
-Em **Configurações > Provedores**, use **Custom Providers (OpenCode Config)**
+Em **Configurações > Provedores**, use **Provedores personalizados e proxies**
 para editar Xingchi, FreeGG ou AgentRouter. Os provedores importados também
 aparecem nessa lista. **Editar** permite trocar a chave, o endereço e os IDs
-dos modelos. A chave permanece mascarada no formulário. Ao adicionar uma
-conexão, os atalhos dos três provedores preenchem o endereço do proxy local;
+dos modelos. Na interface `0.8.0`, o campo de chave inicia vazio e omiti-lo
+preserva a credencial existente; para troca pontual, use **Alterar chave**.
+Ao adicionar uma conexão, os atalhos dos três provedores preenchem o endereço do proxy local;
 as alterações só entram em vigor ao salvar.
 
 Escolha **OpenAI Responses** para Xingchi e FreeGG. No AgentRouter, selecione
@@ -608,9 +690,11 @@ relativas. **Restaurar configuração importada** remove somente as alterações
 locais do provedor. Uma configuração selecionada manualmente por
 `OPENCODE_CONFIG` conserva sua prioridade explícita.
 
-Ao salvar uma chave literal, o editor ativa sua própria credencial no serviço
-canônico, preservando as contas existentes. Limpar a chave ou restaurar a
-configuração remove somente a credencial do editor e recupera a seleção
+Ao salvar uma nova chave literal no editor completo, ele ativa sua credencial no serviço
+canônico, preservando as contas existentes. Um campo vazio no formulário `0.8.0`
+mantém a chave por omissão; a limpeza vazia explícita do contrato legado não
+equivale a deixar esse campo sem edição. Restaurar a configuração remove
+somente a credencial do editor e recupera a seleção
 anterior. Referências `{env:...}` e `{file:...}` continuam na configuração.
 Uma falha na sincronização é exibida como erro, mesmo que a configuração local
 já tenha sido salva; uma nova tentativa pode concluir a operação.

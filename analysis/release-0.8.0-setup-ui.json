@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "status": "passed",
+  "scope": "Interface real do instalador executada contra o setup candidato final; nenhuma instalação foi feita nesta prova.",
+  "input": {
+    "expected_sha256": "f3a0e217ae4806056b35990d13dc1501294bc378b934d4a54f669243d4ac6982"
+  },
+  "setup": {
+    "name": "CatHorizon-Setup.exe",
+    "bytes": 355031552,
+    "sha256": "f3a0e217ae4806056b35990d13dc1501294bc378b934d4a54f669243d4ac6982",
+    "version": "0.8.0",
+    "exact_payload_embedded": true,
+    "payload_bytes": 353228405,
+    "payload_sha256": "293c9ac284505a6b1050651f0abef7bc06eead3311f59736db2334e4213c1094"
+  },
+  "checks": {
+    "passed": 13,
+    "failed": 0,
+    "names": [
+      "document_title_cathorizon",
+      "brand_cathorizon_version",
+      "heading_instalar",
+      "viewport_880x610_without_emulation",
+      "three_original_checkboxes_checked",
+      "destination_uses_disposable_localappdata",
+      "both_logos_loaded",
+      "initial_options_ready",
+      "native_host_contains_real_880x610_webview",
+      "ipc_three_flags_true_and_false_without_native_transport",
+      "dom_restored_after_capture",
+      "no_observed_console_errors",
+      "no_product_installed_in_disposable_destination"
+    ]
+  },
+  "installation_executed": false,
+  "product_modified": false,
+  "errors": [],
+  "limits": [
+    "The UI run used a disposable environment redirection, not a separate Windows account or registry hive.",
+    "No installation, engine startup, WARP/Tor connectivity or runtime parity was tested here.",
+    "The setup and payload identities are independently checked by the release verifier."
+  ]
+}

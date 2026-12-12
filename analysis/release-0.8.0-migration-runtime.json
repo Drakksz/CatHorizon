@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "auxiliar 3",
+  "status": "failed_compiled_migration_runtime_fixture",
+  "scope": "Tentativa de QA sintético da importação e continuação no motor compilado exato. A migração não chegou ao bridge: o mock local recusou o formato da chamada de chat antes de aceitar qualquer requisição SSE.",
+  "engine": {
+    "path": "source/.cathorizon-build/20261212-111422-699f40/cli/cli-windows-x64/bin/opencode.exe",
+    "bytes": 310000128,
+    "sha256": "47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc",
+    "compiled_inputs": "analysis/release-0.8.0-engine-inputs.json",
+    "compiled_inputs_sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c",
+    "compiled_bridge_sources_match_manifest": true
+  },
+  "command": "python -B tools/check_080_migration_runtime.py --execute --engine <exact-engine> --engine-sha256 47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc --compiled-inputs analysis/release-0.8.0-engine-inputs.json --compiled-inputs-sha256 623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c --output <new-Temp-opencode-directory>",
+  "outcome": {
+    "checks_passed": 3,
+    "checks_failed": 1,
+    "passed_checks": [
+      "locked_exact_engine_sha256",
+      "owned_child_pid_image_version",
+      "disposable_profile_starts_without_sessions"
+    ],
+    "failed_operation": "Local fixture turn failed or retried",
+    "failure_cause": "Duas requisições POST do motor usaram /v1/chat/completions e Bearer de fixture corretos, mas incluíram um array com uma definição de ferramenta. fixture_turn exige not payload.tools e recusou ambas antes de registrar uma chamada ou emitir resposta SSE. O teste não alcançou criação/importação de sessão.",
+    "fixture_sse_calls_accepted": 0,
+    "fixture_request_rejections": 2,
+    "remote_model_called": false
+  },
+  "cleanup": {
+    "engine_root_exited": true,
+    "owned_job_tree_termination_confirmed": true,
+    "fixture_server_closed": true,
+    "fixture_worker_stopped": true,
+    "temporary_profile_removed": true,
+    "real_installed_profile_used": false
+  },
+  "attempts": [
+    {
+      "private_receipt": "<TEMP>/opencode/cathorizon-080-migration-runtime-aux3-582f9880aa3c49d6b63f547ab4e13dad/result.json",
+      "sha256": "d057b1541cf0ed482e99d8ce45e2c4ce98b7e8d085b2f44b4d3cbe78bf28b87f"
+    },
+    {
+      "private_receipt": "<TEMP>/opencode/cathorizon-080-migration-runtime-aux3-diagnostic-44b78cbbd8654e18840aa5ef7c4a08fa/result.json",
+      "sha256": "115aaed229e62ceb9059a798664dfab750bec685f8cff23504b799d39804fef3",
+      "diagnostic_receipt": "<TEMP>/opencode/cathorizon-080-migration-runtime-aux3-diagnostic-44b78cbbd8654e18840aa5ef7c4a08fa/diagnostic.private.json",
+      "diagnostic_sha256": "14e7b1e799d4918585bd54b23500895b1481a58dd8782955895109bf79ba6209"
+    }
+  ],
+  "frozen_harness": {
+    "path": "tools/check_080_migration_runtime.py",
+    "sha256": "94d68c760435a0876ddf7fd72613841628473838f3d5bdf60d5563f76882a3ca",
+    "changed": false,
+    "diagnostic_helper": "<TEMP>/opencode/diagnose_cathorizon080_migration_runtime_aux3.py",
+    "diagnostic_helper_sha256": "fbfd91f48ee1bb39ba1fa83a8e6e84eaef19487fbacd19f601c9a9be90370cae",
+    "diagnostic_changes_only": "Observou path, bearer, tools count e a recusa usando wrapper temporário; manteve fixture_turn e a validação congelada intactos."
+  },
+  "preservation": {
+    "operator_history_used": false,
+    "source_profile_or_database_used": false,
+    "installed_product_or_profile_used": false,
+    "provider_network_or_remote_inference_used": false,
+    "build_install_github_or_publication_performed": false,
+    "source_or_qa_files_edited": false
+  },
+  "limits": [
+    "Esta tentativa não aprova importação, continuação, idempotência, permissões ou o produto compilado para migração.",
+    "O harness congela o fixture com ferramentas desativadas no modelo, mas não desativa nem espera que o runner remova suas definições; a incompatibilidade impede alcançar a resposta fixture e o bridge.",
+    "A suíte não exercita limites HTTP de 64 MiB, conflito de origem modificada ou corrida de importação.",
+    "A única falha pública registrada aqui é a classificação sanitizada; requisições, logs e perfil descartável permanecem na evidência privada."
+  ]
+}

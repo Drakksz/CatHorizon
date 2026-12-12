@@ -6,6 +6,7 @@ import { t as O } from "./store-Dd_eI9Ib.js";
 import { t as k } from "./icon-DBZoqc_u.js";
 import { H as A } from "./dist-B9YgRPxJ.js";
 import { n as ne } from "./dialog-CVhNi0n7.js";
+import { C as useProviderSettings } from "./host-apis-CxL00Ts6.js";
 import { E as re, i as j, o as M, u as N, y as P } from "./language-BrHO2Rsk.js";
 import { C as ie, E as F, S as I } from "./health-B_M5r_k4.js";
 import { t as L } from "./button-OngjAQ2b.js";
@@ -2853,6 +2854,8 @@ var ir = q({
   sr = `https://code.claude.com/docs/en/setup`,
   cr = [`opencode`, `opencode-go`, `openai`, `github-copilot`, `anthropic`, `google`];
 function lr(e) {
+  const providerSettings = useProviderSettings();
+  const keysDialog = ne();
   let t = xe(() => e.directory),
     r = j(),
     [i, a] = O({
@@ -2904,6 +2907,13 @@ function lr(e) {
     var e = hn(),
       t = e.firstChild,
       n = t.nextSibling.firstChild;
+    const keys = document.createElement(`button`);
+    keys.type = `button`;
+    keys.className = `shrink-0 self-start rounded-md border border-v2-border-border-muted px-3 py-2 text-[12px]`;
+    keys.dataset.cathorizonProviderKeysShortcut = `connections`;
+    keys.textContent = `Alterar chaves dos provedores`;
+    keys.addEventListener(`click`, () => { keysDialog.close(); providerSettings.open(`providers`); });
+    t.before(keys);
     n.nextSibling, e.$$keydown = E;
     var l = x;
     return typeof l == `function` ? S(l, e) : x = e, _(t, u(V, {

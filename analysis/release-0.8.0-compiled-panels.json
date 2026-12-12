@@ -1,0 +1,746 @@
+{
+  "schema_version": 1,
+  "version": "0.8.0",
+  "responsible": "auxiliary-2",
+  "status": "passed_real_compiled_key_and_import_panels_with_declared_legacy_limits",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T15:37:38.172050+00:00",
+  "runtime_recorded_at_utc": "2026-12-12T15:33:35.314241+00:00",
+  "scope": "QA visual dos painéis reais de chave, editor e importação em perfil sintético descartável e porta loopback própria.",
+  "engine": {
+    "sha256": "47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc",
+    "bytes": 310000128
+  },
+  "compiled_inputs": {
+    "path": "analysis/release-0.8.0-engine-inputs.json",
+    "sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c",
+    "bytes": 892613
+  },
+  "private_evidence": {
+    "directory_basename": "cathorizon-080-compiled-panels-aux2-final-8",
+    "receipt": {
+      "basename": "result.json",
+      "sha256": "65d8c5e21b28b65eb3935507d4b6d8d67bb5614d227a0f181baef6de0b18d3b0",
+      "bytes": 66296
+    },
+    "screenshots_kept_private": true
+  },
+  "runtime_checks": {
+    "unique_passed": 33,
+    "failed": 0,
+    "key_panel": {
+      "passed": 12,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "compiled_key_authenticated_isolated_080_engine",
+          "passed": true
+        },
+        {
+          "name": "compiled_key_asset_identity",
+          "passed": true
+        },
+        {
+          "name": "compiled_key_fixture_id_unused",
+          "passed": true
+        },
+        {
+          "name": "compiled_key_legacy_reply_redacted",
+          "passed": true
+        },
+        {
+          "name": "compiled_key_empty_masked_explicit_choice",
+          "passed": true
+        },
+        {
+          "name": "compiled_key_actual_post_redacted",
+          "passed": true
+        },
+        {
+          "name": "compiled_key_models_protocol_configuration_preserved",
+          "passed": true
+        },
+        {
+          "name": "compiled_key_status_contains_flags_only",
+          "passed": true
+        },
+        {
+          "name": "compiled_key_restore_requires_confirmation",
+          "passed": true
+        },
+        {
+          "name": "compiled_key_actual_restore_redacted",
+          "passed": true
+        },
+        {
+          "name": "compiled_key_no_page_errors_or_extra_key_posts",
+          "passed": true
+        },
+        {
+          "name": "compiled_key_management_auth_is_original_utf8",
+          "passed": true
+        }
+      ]
+    },
+    "import_panel": {
+      "passed": 9,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "import_panel_real_settings_entry_visible",
+          "passed": true
+        },
+        {
+          "name": "import_requires_explicit_confirmation",
+          "passed": true
+        },
+        {
+          "name": "synthetic_metadata_preview_hides_transcript_body",
+          "passed": true
+        },
+        {
+          "name": "real_import_endpoint_accepted_synthetic_transcript",
+          "passed": true
+        },
+        {
+          "name": "fixed_attachment_and_permission_warnings_rendered",
+          "passed": true
+        },
+        {
+          "name": "settings_onopen_uses_canonical_session_route_and_lookup",
+          "passed": true
+        },
+        {
+          "name": "actual_imported_history_read_back_from_engine",
+          "passed": true
+        },
+        {
+          "name": "original_basic_utf8_seen_on_new_management_requests",
+          "passed": true
+        },
+        {
+          "name": "loaded_browser_assets_match_compiled_input_hashes",
+          "passed": true
+        }
+      ]
+    },
+    "runner_gate_rows": 24,
+    "counting": "Os 24 gates do runner já incluem os 12 checks de chave. Somente 24+9=33 são distintos; os 13 contratos da guarda privada são verificação separada sem motor.",
+    "runner_checks": [
+      {
+        "name": "locked_exact_engine_identity",
+        "passed": true
+      },
+      {
+        "name": "exact_engine_api_ready",
+        "passed": true
+      },
+      {
+        "name": "synthetic_profile_under_private_temp",
+        "passed": true
+      },
+      {
+        "name": "compiled_manifest_binds_panel_assets",
+        "passed": true,
+        "evidence": {
+          "required": 7,
+          "missing_count": 0
+        }
+      },
+      {
+        "name": "compiled_key_authenticated_isolated_080_engine",
+        "passed": true,
+        "panel": "provider-key"
+      },
+      {
+        "name": "compiled_key_asset_identity",
+        "passed": true,
+        "panel": "provider-key"
+      },
+      {
+        "name": "compiled_key_fixture_id_unused",
+        "passed": true,
+        "panel": "provider-key"
+      },
+      {
+        "name": "compiled_key_legacy_reply_redacted",
+        "passed": true,
+        "panel": "provider-key"
+      },
+      {
+        "name": "compiled_key_empty_masked_explicit_choice",
+        "passed": true,
+        "panel": "provider-key"
+      },
+      {
+        "name": "compiled_key_actual_post_redacted",
+        "passed": true,
+        "panel": "provider-key"
+      },
+      {
+        "name": "compiled_key_models_protocol_configuration_preserved",
+        "passed": true,
+        "panel": "provider-key"
+      },
+      {
+        "name": "compiled_key_status_contains_flags_only",
+        "passed": true,
+        "panel": "provider-key"
+      },
+      {
+        "name": "compiled_key_restore_requires_confirmation",
+        "passed": true,
+        "panel": "provider-key"
+      },
+      {
+        "name": "compiled_key_actual_restore_redacted",
+        "passed": true,
+        "panel": "provider-key"
+      },
+      {
+        "name": "compiled_key_no_page_errors_or_extra_key_posts",
+        "passed": true,
+        "panel": "provider-key"
+      },
+      {
+        "name": "compiled_key_management_auth_is_original_utf8",
+        "passed": true,
+        "panel": "provider-key"
+      },
+      {
+        "name": "compiled_key_panel_runtime_passed",
+        "passed": true,
+        "evidence": {
+          "checks": 12,
+          "key_posts": 2
+        }
+      },
+      {
+        "name": "synthetic_original_jsonc_unchanged",
+        "passed": true
+      },
+      {
+        "name": "autojb_off_unchanged",
+        "passed": true
+      },
+      {
+        "name": "real_full_editor_credentials_empty_and_masked",
+        "passed": true
+      },
+      {
+        "name": "real_full_editor_post_omits_credentials_and_unknown_headers",
+        "passed": true
+      },
+      {
+        "name": "no_invalid_management_authorization",
+        "passed": true
+      },
+      {
+        "name": "only_expected_ui_state_mutation_was_blocked",
+        "passed": true
+      },
+      {
+        "name": "no_page_errors",
+        "passed": true
+      }
+    ]
+  },
+  "real_operations": {
+    "provider_key_posts": 2,
+    "provider_key_operations": [
+      "replace",
+      "confirmed_restore"
+    ],
+    "full_editor_posts": 1,
+    "full_editor_omitted_fields": [
+      "apiKey",
+      "apiKeys",
+      "headers"
+    ],
+    "primary_password_initially_empty": true,
+    "additional_pool_initially_empty": true,
+    "additional_pool_mask": "-webkit-text-security:disc",
+    "key_status_public_flags_only": true,
+    "key_post_replies_redacted": true,
+    "key_provider_models_and_protocol_unchanged": true,
+    "synthetic_original_jsonc_unchanged": true,
+    "autojb_off_unchanged": true,
+    "migration_posts": 1,
+    "migration": {
+      "status": 200,
+      "messages": 2,
+      "tool_results": 1,
+      "unavailable_attachments": 1,
+      "warning_codes": [
+        "external_attachment_bytes_not_copied",
+        "source_permissions_not_imported"
+      ]
+    },
+    "settings_onopen_visible_and_clicked": true,
+    "canonical_session_lookup_http_status": 200,
+    "canonical_server_session_route_verified": true,
+    "composer_visible": true,
+    "history_read_back_from_actual_engine": true,
+    "model_requests": 0,
+    "historical_tools_executed": 0
+  },
+  "authentication": {
+    "synthetic_password_has_accents": true,
+    "password_character_scope": "Senha sintética com caracteres Latin-1 acentuados; bytes Basic são UTF-8.",
+    "original_management_utf8_headers_verified": 24,
+    "key_panel_original_management_utf8_headers": 11,
+    "management_authorization_rewrites": 0,
+    "product_response_fulfillments": 0,
+    "evaluated_routes_strict": [
+      "/_cathorizon/provider-proxy/provider/key",
+      "/_larpcode/custom-providers",
+      "/_larpcode/custom-providers/remove",
+      "/_larpcode/ui-state",
+      "/_cathorizon/session-migration/import"
+    ],
+    "pairing_query": "Base64 padrão dos bytes UTF-8, escapado como valor de query. Não se altera Authorization da UI.",
+    "general_api_asset_adapter": "O helper congelado injeta Basic apenas fora de /_larpcode/ e /_cathorizon/, para APIs gerais e assets. Essa adaptação não comprova autenticação Unicode de todos os módulos legados."
+  },
+  "asset_evidence": {
+    "direct_key_helper_gets": 6,
+    "browser_gets": 208,
+    "browser_unique_assets": 207,
+    "browser_hash_mismatches": 0,
+    "direct_gets": [
+      {
+        "path": "index.html",
+        "status": 200,
+        "sha256": "517edf9d82db6821cb28c5e94acc32014819e9f1c086f58b9fc6fede8d931d47",
+        "bytes": 8433,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/index-DwT3m3xH.js",
+        "status": 200,
+        "sha256": "b648d48d549a5e52fc4fb2732a666c7f9e96cb208f58154092c96d0902fcb708",
+        "bytes": 1423918,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/shell-LvijhyD3.js",
+        "status": 200,
+        "sha256": "eea3b264bb234a17877216c548cc6d6caa4d5b1f588b3c683dcc6fadd1fada6e",
+        "bytes": 535770,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-provider-key.js",
+        "status": 200,
+        "sha256": "6baeb6742ce1370f7e20b185e29a45d30e20d0f052587cf8663aa5d1a8b5c5e5",
+        "bytes": 10189,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-provider-feedback.js",
+        "status": 200,
+        "sha256": "4cda3a05c480666c17402982f0fc68a1c86f398bc6a085b0d9e3bd2b47366760",
+        "bytes": 1129,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-local-management.js",
+        "status": 200,
+        "sha256": "3eba885195c0190c4702480715584f8c4e8bc9f63108c6929f69a231789d8c76",
+        "bytes": 775,
+        "matches_compiled_manifest": true
+      }
+    ],
+    "essential_browser_gets": [
+      {
+        "path": "index.html",
+        "status": 200,
+        "sha256": "517edf9d82db6821cb28c5e94acc32014819e9f1c086f58b9fc6fede8d931d47",
+        "bytes": 8433,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/index-DwT3m3xH.js",
+        "status": 200,
+        "sha256": "b648d48d549a5e52fc4fb2732a666c7f9e96cb208f58154092c96d0902fcb708",
+        "bytes": 1423918,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/shell-LvijhyD3.js",
+        "status": 200,
+        "sha256": "eea3b264bb234a17877216c548cc6d6caa4d5b1f588b3c683dcc6fadd1fada6e",
+        "bytes": 535770,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-provider-key.js",
+        "status": 200,
+        "sha256": "6baeb6742ce1370f7e20b185e29a45d30e20d0f052587cf8663aa5d1a8b5c5e5",
+        "bytes": 10189,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-local-management.js",
+        "status": 200,
+        "sha256": "3eba885195c0190c4702480715584f8c4e8bc9f63108c6929f69a231789d8c76",
+        "bytes": 775,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-session-import.js",
+        "status": 200,
+        "sha256": "37226961f95bc3e27a784e71b9ea2f65023671033bb9116ef9a3a21d58532cd8",
+        "bytes": 14302,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-provider-feedback.js",
+        "status": 200,
+        "sha256": "4cda3a05c480666c17402982f0fc68a1c86f398bc6a085b0d9e3bd2b47366760",
+        "bytes": 1129,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-studio.js",
+        "status": 200,
+        "sha256": "13db783545d5bd9c549e163255cc72467d8a90098273db345269c022fb00799c",
+        "bytes": 145804,
+        "matches_compiled_manifest": true
+      },
+      {
+        "path": "_assets/cathorizon-ui-bootstrap.js",
+        "status": 200,
+        "sha256": "7337ab88ef530a4798eb554c692c4e9259363c803a920bc10871f271acca6c44",
+        "bytes": 3217,
+        "matches_compiled_manifest": true
+      }
+    ],
+    "complete_browser_identity_list_in_private_receipt": true
+  },
+  "studio_diagnosis": {
+    "previous_main_receipt": {
+      "basename": "cathorizon-080-product-runtime-main1/result.json",
+      "sha256": "fe20b4f25d069359bb69f247a35442e53b0c20fe20605a48210fd8debcf42b78",
+      "bytes": 14126,
+      "total_checks": 103,
+      "passed": 101,
+      "failed": [
+        "compiled_key_management_auth_is_original_utf8",
+        "compiled_panels_passed"
+      ]
+    },
+    "observed": "A única rejeição original do main era GET /_larpcode/studio/state sem Authorization. O wrapper deixa esse pedido seguir sem reparo; o motor retornou 401 real.",
+    "source": {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-studio.js",
+      "fetch_lines": [
+        202,
+        203,
+        211
+      ],
+      "passive_startup_lines": [
+        3091,
+        3092,
+        3100
+      ],
+      "behavior": "apiJson não acrescenta Authorization por padrão; boot chama GET passivo e aceita falha sem impedir renderização."
+    },
+    "not_new_key_or_import_code": true,
+    "key_panel_passive_requests_and_real_responses": {
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/_larpcode/warp-status",
+          "authorization_present": true,
+          "matches_expected_utf8": false
+        },
+        {
+          "method": "GET",
+          "path": "/_larpcode/studio/state",
+          "authorization_present": false,
+          "matches_expected_utf8": false
+        }
+      ],
+      "responses": [
+        {
+          "path": "/_larpcode/warp-status",
+          "status": 401,
+          "authorization_present": true
+        },
+        {
+          "path": "/_larpcode/studio/state",
+          "status": 401,
+          "authorization_present": false
+        }
+      ],
+      "authorization_repaired": false,
+      "scope": "Only exact passive legacy Studio and WARP status GETs are excluded from key-panel authentication assertion. All key, provider-editor, UI-state and migration requests retain strict original-header checks."
+    },
+    "legacy_warp_limit": "Com senha acentuada, GET warp-status emite Basic Latin-1 e recebeu 401 real. O wrapper só exclui esse GET passivo da asserção específica de chave, sem trocar header.",
+    "legacy_composer_limits": {
+      "mismatches_by_path": {
+        "/_larpcode/warp-status": 1,
+        "/_larpcode/studio/state": 1,
+        "/_larpcode/usage/analytics": 1,
+        "/_larpcode/images/chats": 1,
+        "/_larpcode/abliterated": 10,
+        "/_larpcode/prompt-enhancer": 1,
+        "/_larpcode/stt/warmup": 1
+      },
+      "declared": "Ao abrir o composer, módulos antigos emitiram headers ausentes ou diferentes do Basic UTF-8 esperado. Foram registrados e encaminhados sem reparo; mutações opcionais abaixo foram bloqueadas. Nenhum desses fluxos é aprovado por esta prova."
+    }
+  },
+  "browser_diagnostics": {
+    "page_errors": 0,
+    "key_panel_console_records": 3,
+    "import_and_composer_console_records": 21,
+    "key_panel_console_by_path": {
+      "/_larpcode/warp-status": 1,
+      "/_larpcode/studio/state": 1,
+      "/_larpcode/ui-state": 1
+    },
+    "import_and_composer_console_by_path": {
+      "/_larpcode/warp-status": 1,
+      "/_larpcode/studio/state": 1,
+      "/_larpcode/ui-state": 3,
+      "/_larpcode/usage/analytics": 1,
+      "/_larpcode/images/chats": 1,
+      "/_larpcode/abliterated": 10,
+      "/_larpcode/prompt-enhancer": 1,
+      "/_larpcode/stt/warmup": 1,
+      "/api/rpc/opencode.goal/get": 1,
+      "/api/worktree/refresh": 1
+    },
+    "console_clean_claimed": false
+  },
+  "network": {
+    "browser_external_attempts_blocked": 0,
+    "engine_proxy_trap_attempts": 0,
+    "ui_state_posts_blocked": 4,
+    "optional_composer_posts_blocked": [
+      {
+        "method": "POST",
+        "path": "/_larpcode/stt/warmup"
+      },
+      {
+        "method": "POST",
+        "path": "/api/rpc/opencode.goal/get"
+      },
+      {
+        "method": "POST",
+        "path": "/api/worktree/refresh"
+      }
+    ],
+    "unexpected_mutations_blocked": [],
+    "no_upstream_inference_requested": true,
+    "fixture": "Proxy HTTP(S) loopback que responde 403 sem encaminhar tráfego; zero chamadas observadas. Não é firewall de rede do sistema."
+  },
+  "visual_review": {
+    "screenshots_reviewed": 4,
+    "screenshots": [
+      {
+        "name": "compiled-080-provider-key.png",
+        "sha256": "c9dfdfb45bc3461009a9f44cf109d90588ce88d5ca03b923156ee3186a7cc945",
+        "bytes": 139670,
+        "panel": "provider-key"
+      },
+      {
+        "name": "compiled-080-import-preview.png",
+        "sha256": "98c53b43a841b213f226ca0dd2e520fa6e6e200e1f08b21e80c418d56e46daac",
+        "bytes": 131380,
+        "panel": "session-import-preview"
+      },
+      {
+        "name": "compiled-080-import-success.png",
+        "sha256": "8970283e7e1b2868c0e7eaa128503671c916aa973c4cefc6af005574a0ce422e",
+        "bytes": 135256,
+        "panel": "session-import-success-and-settings-open"
+      },
+      {
+        "name": "compiled-080-imported-conversation.png",
+        "sha256": "f9a271bfc5acd59b0e1036d21c4f5ce5d05140dd8bf9ef34c37dec5c209c1e83",
+        "bytes": 106267,
+        "panel": "canonical-imported-conversation"
+      }
+    ],
+    "private_only": true,
+    "blockers_in_reviewed_crops": 0,
+    "observations": [
+      "Diálogo de chave legível, credencial anterior restaurada e campo de senha coberto por máscara restrita.",
+      "Prévia e resultado de importação mostram metadados, avisos compreensíveis e botão Abrir conversa.",
+      "Conversa aberta mostra o histórico sintético; composer mascarado apenas na captura.",
+      "O formato em coluna da prévia requer rolagem para conteúdo longo. Capturas não aprovam todas as telas nem o app instalado."
+    ]
+  },
+  "qa_adapter": {
+    "wrapper": {
+      "basename": "cathorizon_080_panels_wrapper_aux2.py",
+      "sha256": "3744f36f23ebc8d5c673d31122839070a0c2492f7428e67decb47eca05ed1898",
+      "bytes": 4848
+    },
+    "isolated_harness": {
+      "basename": "cathorizon-080-compiled-panels-aux2.py",
+      "sha256": "6d2577a212cf2ecd0a27406592789bf02d92de81fbf6fb53c41cdba89aba5953",
+      "bytes": 44339
+    },
+    "product_rerun_launcher": {
+      "basename": "cathorizon-080-rerun-product-aux2.ps1",
+      "sha256": "205fa5813ae03cac6bcba604591ecc190b261dc6bd45bd60ff56169adb6f186a",
+      "bytes": 1065
+    },
+    "frozen_panel_harness": {
+      "path": "tools/check_080_compiled_panels.py",
+      "sha256": "c4511c9d8f1295d7f1c9e89e1603c1baa1be9937c21589a65f84c85a28bcb106",
+      "bytes": 16119
+    },
+    "changes": [
+      "Guarda só permite GETs passivos exatos de Studio/WARP fora da asserção de autenticação do painel.",
+      "Token da navegação usa Base64 padrão UTF-8 e query escapada.",
+      "Screenshot mascara apenas o campo de senha, evitando cobrir o diálogo por máscara do fundo.",
+      "Asserções funcionais congeladas permanecem completas. Nenhuma resposta de produto é simulada."
+    ],
+    "guard_contract_verification": {
+      "passed": 13,
+      "bad_management_headers_refused": 8,
+      "passive_gets_unchanged": 2,
+      "passive_mutations_refused": 2,
+      "valid_key_post_unchanged": 1,
+      "product_executed": false
+    },
+    "main_product_rerun_executed_by_auxiliary": false,
+    "reproduction": {
+      "private_root_variable": "PRIVATE_QA_ROOT",
+      "product": "powershell -NoProfile -File \"${PRIVATE_QA_ROOT}/cathorizon-080-rerun-product-aux2.ps1\" -Root \"${PROJECT_ROOT}\" -Output \"${PRIVATE_QA_ROOT}/cathorizon-080-product-runtime-main-new\"",
+      "isolated": [
+        "py",
+        "-3.13",
+        "-B",
+        "${PRIVATE_QA_ROOT}/cathorizon-080-compiled-panels-aux2.py",
+        "--root",
+        "${PROJECT_ROOT}",
+        "--engine",
+        "${PROJECT_ROOT}/source/.cathorizon-build/20261212-111422-699f40/cli/cli-windows-x64/bin/opencode.exe",
+        "--engine-sha256",
+        "47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc",
+        "--compiled-inputs",
+        "${PROJECT_ROOT}/analysis/release-0.8.0-engine-inputs.json",
+        "--compiled-inputs-sha256",
+        "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c",
+        "--output",
+        "${PRIVATE_QA_ROOT}/cathorizon-080-compiled-panels-aux2-new"
+      ]
+    }
+  },
+  "preservation": {
+    "frozen_source_subjects_verified": 14,
+    "source_assets_html_and_frozen_tools_edited": false,
+    "source_report": {
+      "path": "analysis/release-0.8.0-ui-source.json",
+      "sha256": "c3715e7f8146bb82c8be521063bab93961d4930eba2b7d62fc5ed0ddc53a6ffe",
+      "bytes": 22004
+    },
+    "ui_freeze_sha256": "40a6c251f6da3a927fa64e288787096e0abf80ce97ff3e81ea7627a2355ff529",
+    "all_previous_attempts_preserved": true,
+    "previous_attempts": [
+      {
+        "attempt": "final",
+        "sha256": "1f2fb647a2df4c6c0a5abc0fafa45fd9e7303e8344b597618609a0fade0c2764",
+        "bytes": 10257,
+        "success": false,
+        "synthetic_profile_now_absent": true,
+        "original_receipt_unchanged": true,
+        "diagnosis": "Tentativa com pareamento Unicode acima de Latin-1 e guarda abrangente: timeout no arranque, zero POSTs de chave. Cleanup inicial teve PermissionError; remoção posterior do perfil foi conferida, recibo original preservado."
+      },
+      {
+        "attempt": "final-2",
+        "sha256": "91cf0b5b925de730297f28ec58adcc4735104239d191a6af8a7b5ff9ad39003d",
+        "bytes": 6927,
+        "success": false,
+        "synthetic_profile_now_absent": true,
+        "original_receipt_unchanged": true,
+        "diagnosis": "Pareamento Unicode acima de Latin-1 continuou sem abrir o painel. Zero POSTs de chave; remoção posterior do perfil conferida sem reescrever a falha."
+      },
+      {
+        "attempt": "final-3",
+        "sha256": "d3d3250869b4bcb77c0ec4bef71cd2ece40f7cff8be78e47c24733ae6f39fc6e",
+        "bytes": 10140,
+        "success": false,
+        "synthetic_profile_now_absent": true,
+        "original_receipt_unchanged": true,
+        "diagnosis": "Onze checks funcionais de chave e update/restore reais; agregado recusou Basic Latin-1 do GET legado warp-status."
+      },
+      {
+        "attempt": "final-4",
+        "sha256": "f820cd3293aadf81c29ca5a2cb1b4203702d011b3a5bce1a53093aef9955ca35",
+        "bytes": 11486,
+        "success": false,
+        "synthetic_profile_now_absent": true,
+        "original_receipt_unchanged": true,
+        "diagnosis": "Chave 12/12; asserção privada incorreta exigiu imutabilidade do arquivo local que recebeu a criação/remoção explícita da fixture. JSONC original continuou protegido."
+      },
+      {
+        "attempt": "final-5",
+        "sha256": "9fd3028bcf16ff7842f591e99f70626e162436f771b156aeced26b0ef42dabe2",
+        "bytes": 12393,
+        "success": false,
+        "synthetic_profile_now_absent": true,
+        "original_receipt_unchanged": true,
+        "diagnosis": "Chave 12/12; asserção privada incorreta tratou textarea de pool como input password. A máscara real usa -webkit-text-security:disc."
+      },
+      {
+        "attempt": "final-6",
+        "sha256": "c2e41f2f2dfa8f03890454a3fdac705e233094407c547159f802e7f27fa849c4",
+        "bytes": 16246,
+        "success": false,
+        "synthetic_profile_now_absent": true,
+        "original_receipt_unchanged": true,
+        "diagnosis": "Importação, avisos, onOpen, rota e histórico passaram; agregado incluiu headers legados do composer, fora das rotas novas, sem reescrita."
+      },
+      {
+        "attempt": "final-7",
+        "sha256": "9daf27c78689cf5ccd3e357e15a43580a8e82ac83d0732a7d4419d3534709205",
+        "bytes": 66541,
+        "success": true,
+        "synthetic_profile_now_absent": true,
+        "original_receipt_unchanged": true,
+        "diagnosis": "Rodada funcional aprovada, mas a máscara de screenshot do helper cobriu parte do diálogo. Preservada; rodada 8 usa máscara restrita ao campo de senha."
+      }
+    ],
+    "personal_profile_opened": false,
+    "installed_application_started": false,
+    "real_history_used": false,
+    "build_package_install_or_github_executed": false,
+    "subdelegation": false
+  },
+  "cleanup": {
+    "engine_stopped": true,
+    "engine_job_empty": true,
+    "profile_removed": true,
+    "browser_closed": true,
+    "egress_fixture_closed": true,
+    "engine_stop": {
+      "exited": true,
+      "tree_termination_confirmed": true,
+      "scope": "private Job assigned before engine creation",
+      "forced_owned_job": true
+    },
+    "stdout_log_scrubbed": true,
+    "stderr_log_scrubbed": true
+  },
+  "team": {
+    "same_existing_five_auxiliaries": true,
+    "this_receipt": "Auxiliar 2: QA de interface compilada.",
+    "other_auxiliary_results": "Mantidos pelo main em recibos próprios; não reexecutados ou reatribuídos neste QA."
+  },
+  "public_files_created": [
+    "analysis/release-0.8.0-compiled-panels.json"
+  ],
+  "publication_state": "Não executada por este auxiliar; instalação, aceite integrado e publicação permanecem sob coordenação do main.",
+  "limits": [
+    "Não há nova inferência remota, continuidade por geração de modelo, instalação ou publicação comprovada por este recibo.",
+    "Somente a entrada principal compilada foi exercitada; a alternativa conserva sua prova separada de fixtures de fonte.",
+    "Senha acentuada Latin-1 aprovada nos novos headers UTF-8; emoji/CJK não têm aprovação end-to-end neste QA. Tentativas iniciais de arranque acima de Latin-1 permanecem falhas.",
+    "As rejeições de autenticação dos módulos legados e os 24 registros de console das duas páginas estão discriminados, sem declarar console limpo.",
+    "Bloqueados quatro POSTs de espelhamento ui-state e três POSTs opcionais do composer. Não se alega funcionamento dos caminhos bloqueados.",
+    "A rede do motor usa ambiente isolado, plugins de modelo desativados e proxy de negação local, sem garantia de sandbox de rede do sistema."
+  ]
+}

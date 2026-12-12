@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "scope": "Onze verificações na WebView2 instalada; capturas pessoais permanecem privadas.",
+  "primary_private_receipt_identity": {
+    "sha256": "58dfcd960236d481035b9c36459ba2e2f014ad5409c3c401f90cd0be5b5a8375",
+    "bytes": 35381
+  },
+  "success": true,
+  "status": "passed_read_only_ui",
+  "recorded_at_utc": "2026-12-12T15:27:08.002895+00:00",
+  "identity": {
+    "host_sha256": "11a6f2ce0b3c666b842907dc3e4fa5ceb5faeb6ded17cc483c80e8ccb0e6181b",
+    "engine_sha256": "47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc",
+    "compiled_inputs_sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c"
+  },
+  "checks": {
+    "passed": 11,
+    "failed": 0,
+    "names": [
+      "native_bridge",
+      "exact_version_and_engine_pid",
+      "empty_draft_only",
+      "inline_counter_bound_before_modal",
+      "inline_refresh_keeps_focus_and_modal_closed",
+      "saved_pets_visible_and_painted",
+      "usage_restores_focus",
+      "autojb_three_cycles_and_embedded_library",
+      "access_requires_confirmation",
+      "autojb_access_and_studio_choices_unchanged",
+      "no_error_boundary"
+    ]
+  },
+  "profile_checkpoints_equal": 4,
+  "profile_fingerprint_sha256": "64215244dc9f0f1a321bb301e2b1ee7cfdec378a9e2f7a3b87d3a408c188e68e",
+  "browser_appearance_capture_performed": false,
+  "verified_asset_count": 187,
+  "model_called": false,
+  "settings_written_by_harness": false,
+  "page_errors": [],
+  "console_errors": [],
+  "blocked_mutations": [],
+  "migration_suppressed": 0,
+  "noop_preference_sync_suppressed": 0,
+  "cleanup": {
+    "scope": "owned installed host Job only",
+    "root_stopped": true,
+    "tree_termination_confirmed": true,
+    "forced_owned_job": true,
+    "root_wait_result": 0,
+    "root_exit_code": 1
+  },
+  "limits": [
+    "Native startup begins before CDP attachment. Full fingerprints before launch and at later checkpoints detect observed drift; no claim of blocking all startup requests.",
+    "Equal stored appearance syncs count as no-ops. With an absent API file, only an exact full mirror of validated current browser appearance may be suppressed as migration_suppressed; no backend write occurs. Product POST behavior is covered separately.",
+    "Before interaction, a bounded 15-second initialization window allows only safe additions to known keys absent at attachment. Every observed string remains exact, including OFF. A single seal before onboarding then freezes all known keys. Document/frame changes always fail; changes before attachment or between observations are not proven absent.",
+    "Screenshots and hash receipts remain private; no message bodies, cookie values or configuration contents are retained in JSON.",
+    "Web Models config/session-backup JSON and access-policy storage are hashed; Chromium cache databases and external clients' personal directories are not traversed.",
+    "Saved network bootstrap and local Whisper warmup may run during an authorized launch; QA requests no rotation or transcription.",
+    "The separate browser-appearance capture flag is false in this runner. Four on-disk profile fingerprints and functional UI assertions passed; no additional browser-storage proof is inferred."
+  ]
+}

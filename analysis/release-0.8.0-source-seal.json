@@ -1,0 +1,170 @@
+{
+  "version": "0.8.0",
+  "success": true,
+  "runs": [
+    {
+      "mode": "dry-run",
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "version": "0.8.0",
+        "upstreamVersion": "5.0.1",
+        "module_origins": 1517,
+        "text_resource_origins": 22,
+        "dependency_inputs": 2,
+        "web_assets": 2983,
+        "required_inputs": 4878,
+        "delivery_inputs": 269,
+        "dependency_alignment": {
+          "plugin_provider": "3.0.19",
+          "locked_plugin_provider": "3.0.19",
+          "aligned": true,
+          "lock_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+          "lock_modified_by_sync": false,
+          "dependencies_installed_by_sync": false
+        },
+        "independent_browser_sources": 5,
+        "build_revision": "080-stable-candidate-1",
+        "initial_import_counts_preserved": {
+          "deferred_adaptation": 32,
+          "import": 1464,
+          "identical": 45
+        },
+        "final_state_counts": {
+          "cathorizon_adaptation": 78,
+          "matches_sealed_reference": 1463
+        },
+        "runtime_parity_verified": false,
+        "planned_writes": [
+          "source/packages/v5-recovery/current-integration.json",
+          "source/packages/v5-recovery/integration.json",
+          "source/packages/v5-recovery/provenance.json",
+          "source/packages/v5-recovery/resources.json",
+          "source/packages/v5-web/provenance.json"
+        ],
+        "source_or_asset_files_modified": false,
+        "compiled_input_manifest": "analysis/release-0.8.0-engine-inputs.json",
+        "compiled_input_manifest_created": false,
+        "previous_product_version": "0.7.0",
+        "product_validation_passed": false,
+        "historical_delivery_inputs_verified": 236,
+        "new_reference_seal_sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a",
+        "previous_compiled_manifest_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+        "previous_source_inputs": 1828,
+        "previous_web_inputs": 2979,
+        "historical_baseline_sha256": "a83786b180857e003030f27e0aeac892806c186f2e1ac9519eb9a4b2d8d94445",
+        "baseline_previous_integration_sha256": "e6dabc1aabe33f9b39486a9e619ff913cc719286f585b08c27892ae12aae26a6",
+        "mode": "dry-run",
+        "historical_recovery_origin": "5.0.1-recovered.2; new 5.6.0 adaptations have separate evidence"
+      }
+    },
+    {
+      "mode": "apply",
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "version": "0.8.0",
+        "upstreamVersion": "5.0.1",
+        "module_origins": 1517,
+        "text_resource_origins": 22,
+        "dependency_inputs": 2,
+        "web_assets": 2983,
+        "required_inputs": 4878,
+        "delivery_inputs": 269,
+        "dependency_alignment": {
+          "plugin_provider": "3.0.19",
+          "locked_plugin_provider": "3.0.19",
+          "aligned": true,
+          "lock_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+          "lock_modified_by_sync": false,
+          "dependencies_installed_by_sync": false
+        },
+        "independent_browser_sources": 5,
+        "build_revision": "080-stable-candidate-1",
+        "initial_import_counts_preserved": {
+          "deferred_adaptation": 32,
+          "import": 1464,
+          "identical": 45
+        },
+        "final_state_counts": {
+          "cathorizon_adaptation": 78,
+          "matches_sealed_reference": 1463
+        },
+        "runtime_parity_verified": false,
+        "planned_writes": [
+          "source/packages/v5-recovery/current-integration.json",
+          "source/packages/v5-recovery/integration.json",
+          "source/packages/v5-recovery/provenance.json",
+          "source/packages/v5-recovery/resources.json",
+          "source/packages/v5-web/provenance.json"
+        ],
+        "source_or_asset_files_modified": false,
+        "compiled_input_manifest": "analysis/release-0.8.0-engine-inputs.json",
+        "compiled_input_manifest_created": false,
+        "previous_product_version": "0.7.0",
+        "product_validation_passed": false,
+        "historical_delivery_inputs_verified": 236,
+        "new_reference_seal_sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a",
+        "previous_compiled_manifest_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+        "previous_source_inputs": 1828,
+        "previous_web_inputs": 2979,
+        "historical_baseline_sha256": "a83786b180857e003030f27e0aeac892806c186f2e1ac9519eb9a4b2d8d94445",
+        "baseline_previous_integration_sha256": "e6dabc1aabe33f9b39486a9e619ff913cc719286f585b08c27892ae12aae26a6",
+        "mode": "apply",
+        "historical_recovery_origin": "5.0.1-recovered.2; new 5.6.0 adaptations have separate evidence",
+        "preimage_backup": "analysis/provenance-0.8.0-preimage-20261212-141319-6abef9"
+      }
+    },
+    {
+      "mode": "check-only",
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "version": "0.8.0",
+        "upstreamVersion": "5.0.1",
+        "module_origins": 1517,
+        "text_resource_origins": 22,
+        "dependency_inputs": 2,
+        "web_assets": 2983,
+        "required_inputs": 4878,
+        "delivery_inputs": 269,
+        "dependency_alignment": {
+          "plugin_provider": "3.0.19",
+          "locked_plugin_provider": "3.0.19",
+          "aligned": true,
+          "lock_sha256": "814242101093e4c2b53ada71829f5c7b0ecc2d76e8e6529ba3d96caf99741bf2",
+          "lock_modified_by_sync": false,
+          "dependencies_installed_by_sync": false
+        },
+        "independent_browser_sources": 5,
+        "build_revision": "080-stable-candidate-1",
+        "initial_import_counts_preserved": {
+          "deferred_adaptation": 32,
+          "import": 1464,
+          "identical": 45
+        },
+        "final_state_counts": {
+          "cathorizon_adaptation": 78,
+          "matches_sealed_reference": 1463
+        },
+        "runtime_parity_verified": false,
+        "planned_writes": [],
+        "source_or_asset_files_modified": false,
+        "compiled_input_manifest": "analysis/release-0.8.0-engine-inputs.json",
+        "compiled_input_manifest_created": false,
+        "previous_product_version": "0.7.0",
+        "product_validation_passed": false,
+        "historical_delivery_inputs_verified": 236,
+        "new_reference_seal_sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a",
+        "previous_compiled_manifest_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+        "previous_source_inputs": 1828,
+        "previous_web_inputs": 2979,
+        "historical_baseline_sha256": "a83786b180857e003030f27e0aeac892806c186f2e1ac9519eb9a4b2d8d94445",
+        "baseline_previous_integration_sha256": "e6dabc1aabe33f9b39486a9e619ff913cc719286f585b08c27892ae12aae26a6",
+        "mode": "check-only",
+        "historical_recovery_origin": "5.0.1-recovered.2; new 5.6.0 adaptations have separate evidence"
+      }
+    }
+  ],
+  "recorded_at_utc": "2026-12-12T14:12:44.148027+00:00"
+}

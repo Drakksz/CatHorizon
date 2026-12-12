@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "auxiliar 1",
+  "status": "passed_scoped_legacy_provider_redaction_source_validation",
+  "scope": "GET/POST do editor legado de provedores: respostas sem chaves, valores de cabeçalhos ou caminho local; omissão preserva credenciais, pool e configuração existente.",
+  "files_changed": [
+    {
+      "path": "source/packages/server/src/handlers/gambiarra-marketplace.ts",
+      "sha256": "f57ce78aa04d25486594725f47eb80ae0a6b99db39c901d4ba480e39a49e1376",
+      "bytes": 59443,
+      "change": "Redação das respostas, preservação interna de campos omitidos, sincronização canônica sem alteração quando a chave é omitida e mensagens de erro fixas."
+    },
+    {
+      "path": "source/packages/server/test/cathorizon-provider-editor.test.ts",
+      "sha256": "93a8f98aa438de0d8a29f98275c5c33a211a55326f7ef3a4452dba6e828fbecb",
+      "bytes": 22128,
+      "change": "Guards XDG/offline e oito testes do contrato legado, incluindo cinco casos adicionais e atualização do caso de limpeza para exigir chave vazia explícita."
+    }
+  ],
+  "contract": {
+    "routes": "GET/POST /_larpcode/custom-providers",
+    "response_omits": ["apiKey", "apiKeys", "headers", "configPath"],
+    "provider_indicators": {
+      "apiKeyPresent": "boolean: chave ou pool configurado",
+      "apiKeysConfigured": "boolean: pool explícito configurado",
+      "headerNames": "array de nomes; nenhum valor"
+    },
+    "model_details": "Conserva todos os campos do resumo de modelos existente: IDs, nomes, protocolo por modelo, contexto, saída, ferramentas e visão. POST relê a configuração efetiva para manter os valores herdados.",
+    "public_base_url": "Somente origem e pathname de uma URL parseável. Credenciais, query e fragmento são omitidos; reenviar o mesmo resumo conserva a URL original internamente.",
+    "post_omitted_api_key": "Preserva chave e pool anteriores. A sincronização recebe undefined e não altera credenciais ou seleção.",
+    "post_explicit_api_key": "Mantém a substituição explícita e a sincronização canônica existentes.",
+    "post_explicit_empty_api_key": "Mantém a limpeza explícita existente; remove somente a credencial pertencente ao editor completo e restaura a seleção anterior.",
+    "post_omitted_headers": "Conserva os valores armazenados sem devolvê-los ao cliente.",
+    "post_omitted_models": "Conserva a lista existente; detalhes omitidos de um modelo conhecido vêm do registro interno.",
+    "malformed_array_fields": "Tipos inválidos em apiKeys/models/headers são recusados antes da gravação.",
+    "post_error_messages": "Mensagens fixas, sem valores do input ou detalhes internos da exceção. Falha de consulta após gravação retorna provider_status_failed e não anuncia sucesso.",
+    "key_override_status": "keyOverridden e canRestore permanecem no GET /_cathorizon/provider-proxy/provider/key?id=<id>; o GET legado não lê o serviço de credenciais para esses indicadores.",
+    "authentication_or_route_aliases_changed": false,
+    "ui_followup_owner": "auxiliar 2: senha inicialmente vazia, omissão de chave/pool sem edição e ação explícita para limpeza."
+  },
+  "validation": {
+    "runtime": "Bun 1.4.4",
+    "runner": "<TEMP>/opencode/cathorizon-080-provider-legacy-aux1/run_legacy_redaction_checks.py",
+    "runner_sha256": "79ff5791e96e63b96543ef7916d15360aeabf21d651fcbd67b505f9d54bbd25e",
+    "command": "py -3.13 -B <private-runner> --legacy-only",
+    "bun_command": "bun test --no-env-file --no-install --timeout=20000 --preload <PROJECT_ROOT>/tools/test_current_integration.preload.ts ../server/test/cathorizon-provider-editor.test.ts",
+    "working_directory": "source/packages/core",
+    "receipt": "<TEMP>/opencode/cathorizon-080-provider-legacy-aux1/checks-aad__5_b/result.json",
+    "receipt_sha256": "6747c22f8ef06f76094d4f2753b3af1ee219759950b083805139d3ab932e7f26",
+    "legacy_suite": {
+      "tests_passed": 8,
+      "failed": 0,
+      "assertions": 275,
+      "offline_guard_ok": true,
+      "log_sha256": "c59c22e554c9dc97dc7896cf685a005cf066f4c2cbffee449d2bbff66a6f7299",
+      "guard_sha256": "c5aaaaeeb4ff33d07740acd9b3b136315ccaa2b3745a67be0ff7b701f5cb59a8",
+      "coverage": [
+        "GET/POST sem valores de chave, pool, cabeçalhos ou caminho local",
+        "Detalhes e protocolo herdado dos modelos conservados após salvar",
+        "Omissão preserva contas existentes e seleção posterior do usuário",
+        "Omissão preserva pool, cabeçalhos e chave internos",
+        "Substituição explícita e limpeza por apiKey vazio",
+        "Opções futuras e arrays em settings, body, capabilities e variants conservados",
+        "Credenciais/query/fragmento da URL não retornam e não são apagados no round-trip",
+        "Erros sanitizados, configuração indisponível preservada e falhas de sincronização propagadas"
+      ]
+    },
+    "key_endpoint_regression": {
+      "suite": "source/packages/server/test/cathorizon-provider-key.test.ts",
+      "tests_passed": 10,
+      "failed": 0,
+      "assertions": 154,
+      "offline_guard_ok": true,
+      "receipt": "<TEMP>/opencode/cathorizon-080-provider-legacy-aux1/checks-n_7kazux/result.json",
+      "receipt_sha256": "f4ee0ce49a35358c0e98e79e34f49886d9f03a22dddaeca7f3c9de5be2805a98",
+      "counts_added_to_original_report": false,
+      "note": "Reexecução de regressão; o recibo original 23/210 permanece histórico e intacto."
+    },
+    "typecheck": {
+      "command": "bun --no-env-file run <TEMP>/opencode/cathorizon-080-provider-legacy-aux1/check_legacy_redaction_types.cjs <new-private-result.json>",
+      "receipt": "<TEMP>/opencode/cathorizon-080-provider-legacy-aux1/types-candidate-4.json",
+      "receipt_sha256": "38a54e8985f4e24c309651924996171dca014f94c9e53b0330ac105f0a6c5982",
+      "helper_sha256": "5b468d7dcddbc8fbe39725dd07939f51765fb571ca162f96b3ae22e9f5791fe6",
+      "target_files": 3,
+      "reached_files": 1121,
+      "diagnostics": 0,
+      "no_emit": true,
+      "success": true,
+      "scope": "Handler e duas suítes de provedores; não constitui typecheck global."
+    },
+    "source_hashes_unchanged_during_final_tests": true,
+    "passed_logs_checked_for_synthetic_secret_values": true,
+    "http_handlers_in_memory": true,
+    "http_listener_started": false,
+    "temporary_xdg_and_offline_preload_required": true,
+    "attempts_preserved": [
+      {"receipt": "checks-0zbi7kwt/result.json", "failure": "Inicialização do teste antes da declaração de it; typecheck também detectou tipos desconhecidos na fixture e no lookup do modelo."},
+      {"receipt": "checks-u9f40rck/result.json", "failure": "Resumo imediato do upsert omitia protocolo herdado; POST passou a reler a configuração efetiva."},
+      {"receipt": "checks-rtkhc2cf/result.json", "failure": "Fixture usava JSON.parse em JSONC e opção fora do schema canônico; casos corrigidos para opções futuras dentro de settings."},
+      {"receipt": "checks-n_7kazux/result.json", "failure": "Import direto de jsonc-parser indisponível no pacote server. Teste passou a remover somente o comentário conhecido da própria fixture, sem mudar dependências."}
+    ]
+  },
+  "preserved_previous_evidence": {
+    "path": "analysis/release-0.8.0-provider-key.json",
+    "sha256": "b8298ad97ed35aa0c6cbed4e309b9d033dbad8e007a9d061b02370b0b3820562",
+    "tests_passed": 23,
+    "assertions": 210,
+    "unchanged": true,
+    "scope": "Prova anterior da chave pontual; não reatribuída aos novos bytes do handler legado."
+  },
+  "preservation": {
+    "canonical_credential_sources_changed": false,
+    "new_key_endpoint_sources_changed": false,
+    "original_imported_jsonc_bytes_preserved_in_fixtures": true,
+    "operator_profile_or_real_credentials_read_or_changed": false,
+    "routes_ui_versions_or_provenance_tools_changed": false,
+    "published_070_evidence_changed": false,
+    "subdelegation": false
+  },
+  "limits": [
+    "Validação de fontes e fixtures em handlers; não comprova produto compilado, UI instalada, instalação ou inferência real.",
+    "UI permanece com auxiliar 2; este recibo não declara aprovação da adaptação visual nem ausência de campos vazios enviados por clientes antigos.",
+    "Clientes devem omitir campos secretos sem edição. Enviar chave vazia continua uma ação explícita de limpeza.",
+    "Parser e normalização canônicos não foram ampliados; arrays/opções testados pertencem a settings/body/capabilities/variants aceitos pelo schema existente.",
+    "Gravação de configuração e sincronização da credencial conservam o contrato existente de falha parcial; uma resposta de erro não significa rollback.",
+    "Este trabalho não executou build, instalação, modelo, rede, migração pessoal, limpeza real ou publicação."
+  ],
+  "publication": "Separate coordinator receipts required."
+}

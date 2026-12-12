@@ -1,8 +1,9 @@
 # Fontes dos guias CatHorizon
 
-Mapa de fontes da árvore `0.7.0` publicada stable/latest, com 31 assets e
-baseline histórico `0.6.0`. Os contratos abaixo estão implementados em fonte e
-suas provas mantêm o escopo exato, separado da validação do motor integrado.
+Mapa de fontes da entrega local `0.8.0`, compilada, instalada e com importação
+real concluída. A última estável publicada conferida é `0.7.0`, 31 assets;
+`0.6.0` é baseline histórico. Contratos em fonte,
+fixtures e provas de um motor compilado têm identidades e alcances separados.
 O motor `0.6.0`/`20261211-072633-2a65ba` conserva seus resultados compilados/instalados.
 O recibo `analysis/release-0.6.0-publication-verification.json` confirma tag
 `v0.6.0`, commit `965f798da2c1fe623b1619802c751fd3ba097dc2` e 27 assets.
@@ -10,7 +11,52 @@ A leitura deste mapa não executa o produto ou faz consultas de rede.
 O main confirmou o push documental `0.6.0` em
 `d6f95efe1100a343b2ded50e94559ce311da4595`, preservando a tag e os 27 assets.
 
-## Contratos da atualização 0.7.0
+## Contratos da atualização 0.8.0
+
+| Área | Fonte, evidência e limite |
+| --- | --- |
+| Chave pontual | `core/src/cathorizon-provider-credentials.ts`, `server/src/handlers/cathorizon-provider-proxy.ts` e `analysis/release-0.8.0-provider-key.json`: GET/POST `/_cathorizon/provider-proxy/provider/key`, consulta sem segredos, substituição `{id,apiKey}` e restauração `{id,restore:true}`. Preserva JSONC/opções/contas; pool retorna 409. 23/210, quatro roots/grafo 1109 sem diagnósticos; sem upstream. |
+| Editor legado | `server/src/handlers/gambiarra-marketplace.ts` e `analysis/release-0.8.0-provider-key-legacy-redaction.json`: GET/POST `/_larpcode/custom-providers` sem chave/pool, valores de headers ou caminho local. Omissão preserva valores internos e seleção; detalhe/protocolo do modelo continuam. Recibo posterior 8/275 e grafo 1121/0, sem reatribuir os 23 anteriores. |
+| Interface | `_assets/cathorizon-provider-key.js`, `cathorizon-session-import.js`, shells/diálogos/entradas e composer. `analysis/release-0.8.0-ui-source.json`: 28/28 de fixture, sintaxe de 12 assets e prévia JSON sintética grande; sem upload da amostra ou prova compilada dessa suíte. Os 24 checks anteriores ficam históricos. Alterar chave abre pelo composer, conexões e provedores; importação pelo projeto ou aba Exportar / Importar. |
+| Migração | `core/src/cathorizon-session-migration.ts`, handler correspondente e `analysis/release-0.8.0-session-migration.json`: POST `/_cathorizon/session-migration/import`, composição do serviço nativo transacional. Ordem/IDs/keepID/pais/reimportação e permissões removidas; anexos ausentes têm limites explícitos. 21/94, quatro roots/grafo 1106/0; sem produto instalado, modelo ou histórico pessoal. |
+| Procedência | `analysis/release-0.8.0-provenance-history-fix.json`: 16 casos, incluindo 14 anteriores e duas regressões. `analysis/release-0.8.0-baseline.json`, pin `a83786b1…`, fixa as linhas históricas do commit publicado `5207e8c…`. Não aplica selo real ou licencia cópia recuperada; o recibo anterior fica intacto. |
+| Host | `analysis/release-0.8.0-native-build.json`: host `11a6f2ce…`, 2111488 bytes e build do main aprovado, sem iniciar motor, validar editor ou importar sessões. |
+| Guias incorporados | `assets/docs/index.html`: badge neutro 0.8.0 e destinos `provedores-chave`, `sessoes-importar`, `api-chave-historico`. Transferido ao auxiliar 5 na fase pré-build; `NOASSERTION` mantido, CSS/JS/ícones intactos. Freeze histórico `analysis/release-0.8.0-docs-prebuild.json` preservado; HTML compilado 50269 bytes/`06321a96…` permanece imutável. `analysis/release-0.8.0-docs-final.json` identifica os oito textos pós-build. |
+| Selo e motor | `analysis/release-0.8.0-source-seal.json`, `engine-build.json` e `engine-inputs.json`: selo `080-stable-candidate-1`, dry-run/apply/check-only com check sem writes, 236 históricos preservados. Motor `47ca1cdb…`, 310000128 bytes; manifesto `623341db…`, 1830 fontes/2983 assets. Não equivale a aceite integral. |
+| Chave e gateway compilados | `analysis/release-0.8.0-compiled-provider-key.json`: 50/50 e nove gerações SSE locais, wrapper carregou o catálogo global; a tentativa anterior 404 permanece falha. `analysis/release-0.8.0-compiled-gateway.json`: 56+54 no mesmo motor, sem inferência remota. |
+| Produto e painéis compilados | `analysis/release-0.8.0-compiled-product-final.json`: 105/105, navegador 12/12 e seis GETs de assets vinculados ao manifesto, sem inferência remota. `analysis/release-0.8.0-compiled-panels.json`: 33 checks distintos, incluindo 12 de chave e nove de importação; 208 GETs/207 assets e quatro capturas. As contagens conservam os próprios escopos, sem somar checks sobrepostos. |
+| Setup e instalação | `analysis/release-0.8.0-setup-ui.json`: 13/13 sem instalar. `analysis/release-0.8.0-installation.json`: instalação/reinstalação 100%, 39 arquivos por fase, com 20 configurações, dois DB/WAL e um JSONC original preservados por fase. Setup `f3a0e217…`, payload `293c9ac2…`; não é publicação. |
+| UI instalada e visual | `analysis/release-0.8.0-installed-ui.json`: 11/11, quatro fingerprints do perfil iguais e 187 assets conferidos, sem modelo; sem prova adicional de armazenamento do browser. Cleanup forçado do Job próprio, root parado/árvore encerrada, espera 0 e exit 1. `installed-visual-review.json`: quatro capturas privadas revistas pelo main sem blocker ou achado maior nos recortes. |
+| Relay no motor | `analysis/release-0.8.0-codex-relay-engine.json`: resposta ao pedido sintético `claude-opus-5-5`, HTTP 200/SSE em 16,164 s, `stop`/`[DONE]`, via forwarder loopback restrito a um pedido, sem retry/fallback. Não atesta o modelo físico ou a UI instalada. |
+| Relay instalado | `analysis/release-0.8.0-codex-relay-installed.json`, `-installed-verified.json`, `-installed-sse.json` e `-installed-identity.json`: quatro HTTP 502 sem texto, em 13,884 s, 18,13 s, 22,616 s e 31,553 s. Um POST do produto por ensaio; contagem upstream/retries desconhecida. `Accept: text/event-stream` e `Accept-Encoding: identity` foram testados somente no perfil da conexão, sem resolver; ambos revertidos, configuração original restaurada ao hash `71d1a3be4c86a618cee4b8400f8300f8c4503d6626e80fe2c10f0b580e9cc4a9`. Configuração/opções/chaves/JSONC/sessões preservados. O HTTP 200 do motor não reclassifica essas falhas. |
+| Autoria do teste | `analysis/release-0.8.0-provider-key-test-metadata-review.json`: linha CURRENT de teste não compilado sem autoria. Nem caminho nem bytes ocorrem na referência `5.6.0`; ausente no inventário/compilado `070`. `analysis/release-0.8.0-provider-key-test-authorship.json`: main aplicou somente quatro campos dessa linha via Plan/preimage, com 4813 inputs e 236 históricos preservados. A recusa `sync_040` não prova colisão recuperada; sem alteração de fonte/motor/manifesto ou guard global. |
+| Migração compilada | `analysis/release-0.8.0-migration-runtime-candidate-2.json`: 22/22, três SSE locais, histórico completo na continuação, IDs/keepID/pais e idempotência. A chamada nova `skill(report)` foi negada antes de carregar conteúdo; histórico não executou. Perfil sintético; limites HTTP de 64 MiB, conflito de origem modificada e corrida não cobertos nessa rodada. Tentativas anteriores preservadas como falhas. |
+| Importação real | `analysis/release-0.8.0-history-import.json`: 8/8 conversas e 5452 mensagens copiadas/verificadas, backup e idempotência aprovados; originais/configurações/credenciais/permissões/sessões anteriores preservados. Não solicitou modelo ou replay histórico. Títulos, IDs, corpos, DBs e credenciais não compõem a prova pública. |
+| Aceite local | `analysis/release-0.8.0-acceptance.json`: 18/18 gates do main, vinculando motor/host, manifesto, setup/payload e provas locais. Status `scoped_local_release_accepted`; mantém os limites legados e as falhas do relay instalado, sem declarar publicação remota. |
+| Sincronização de entrega | `analysis/release-0.8.0-delivery-local.json`: `delivery-only` dry-run/apply/check-only PASS; 1830 fontes, 2983 assets, 236 históricos conferidos; check-only sem writes, inputs compilados intactos, runtime parity false. `analysis/release-0.8.0-public-selection.json`: 13161 arquivos, zero findings no scan direcionado de chave/caminhos privados; não é detector universal de segredos. Ambos antecedem os últimos ajustes documentais: deliveryInputs de validação/notas divergem dos bytes finais, e o scan não os cobre. Main deve sincronizar e conferir novamente antes do Source ZIP. |
+| Equipe | `analysis/release-0.8.0-team.json`: coordenador ativo na publicação/limpeza; auxiliares 1, 2 e 4 concluíram seus escopos, auxiliar 3 concluiu migração/revisão e mantém plano de limpeza, auxiliar 5 mantém esta documentação. Publicação e limpeza continuam com o main. |
+
+Nos caminhos abreviados acima, `core/` e `server/` são pacotes em
+`source/packages/`; `_assets/` é relativo a `source/packages/v5-web/assets/`
+e `assets/docs/` é relativo a `source/packages/v5-web/`.
+O teto de 64 MiB vale para arquivo e requisição
+completa; fixtures do leitor HTTP usam limite reduzido e não medem desempenho
+da importação em 64 MiB. O JSON grande da UI foi apenas pré-visualizado.
+
+Dados privados não são fontes documentais ou inputs públicos. Os guias
+descrevem ações e limites com campos genéricos; não contêm títulos, IDs,
+chaves ou corpos reais. Motor, instalação, produto e importação real têm recibos
+próprios. O agregado anterior 101/103 permanece falha histórica. Studio sem
+Authorization retorna 401; WARP com Basic Latin-1 recebeu 401 no QA de senha
+acentuada e 200 no produto final. O wrapper observa esses GETs legados sem
+reparar headers; não os aprova nem declara console limpo. A tentativa
+`analysis/release-0.8.0-migration-runtime.json` falhou na fixture antes da
+importação; candidata 1 também permanece falha e candidata 2 tem prova própria
+22/22, sem converter os 21/94 Bun em runtime. A falha pessoal inicial de JSON
+foi seguida pela importação real com resultado próprio. Publicação `0.8.0`
+é comprovada somente por conferência remota; este recibo documental é pré-publicação.
+
+## Histórico da atualização 0.7.0
 
 | Área | Evidência e limite |
 | --- | --- |

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-12T12:44:54.578584+00:00",
+  "exit_code": 0,
+  "success": true,
+  "command": "powershell -NoProfile -File tools/build_native_desktop.ps1 -Configuration Release",
+  "log_sha256": "ecb616dc7578eb0f6879e79bc17e3cd4e85e3920b8af1a26adda83af775f5068",
+  "limits": [
+    "Host build includes bridge and Rust checks plus its self-test.",
+    "It does not start the engine, validate the new editor or import private sessions."
+  ],
+  "artifact": {
+    "path": "dist/native/CatHorizon.exe",
+    "sha256": "11a6f2ce0b3c666b842907dc3e4fa5ceb5faeb6ded17cc483c80e8ccb0e6181b",
+    "bytes": 2111488
+  }
+}

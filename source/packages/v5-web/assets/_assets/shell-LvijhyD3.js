@@ -39,6 +39,11 @@ import { DialogServer as Wn } from "./dialog-BSoKTrP-.js";
 import { n as Gn, r as Kn, t as Z } from "./row-CCchnG4P.js";
 import { t as Q } from "./tabs-DWZmoxcf.js";
 import { createWebModelsPanel, createClientIntegrationsPanel, updatePanelLabel, requestUiWallpaper } from "./cathorizon-client-integrations.js";
+import { providerRequestFailure, providerCredentialFields } from "./cathorizon-provider-feedback.js";
+import { OpenCodeImportPanel } from "./cathorizon-session-import.js";
+import { ProviderKeyDialog } from "./cathorizon-provider-key.js";
+import { localManagementHeaders } from "./cathorizon-local-management.js";
+import { useImportedConversationOpener } from "./index-DwT3m3xH.js";
 import { T as createUpdateSignal, N as watchUpdateChange, P as disposeUpdatePanel } from "./solid-DqNkeKnl.js";
 import { F as __ch_n, T as __ch_o, a as __ch_s, c as __ch_c, h as __ch_u, v as __ch_p, x as __ch_m, y as __ch_h } from "./solid-DqNkeKnl.js";
 import { _ as __ch_g, c as __ch_v, f as __ch_y, u as __ch_S } from "./web-9Hb5TzXy.js";
@@ -210,13 +215,7 @@ function __ch_oa() {
     });
   return {
     connection: t,
-    headers: () => {
-      let e = t(),
-        n = {};
-      return e?.http?.password && (n.authorization = `Basic ${__ch_vt({
-        password: e.http.password
-      })}`), n;
-    }
+    headers: () => localManagementHeaders(t())
   };
 }
 var __ch_sa = e => {
@@ -227,8 +226,8 @@ var __ch_sa = e => {
     [l, d] = __ch_o(e.initial?.id ?? ``),
     [f, p] = __ch_o(!!(e.initial?.id || e.editing)),
     [h, g] = __ch_o(e.initial?.baseURL ?? ``),
-    [_, b] = __ch_o(e.initial?.apiKeys?.[0] ?? e.initial?.apiKey ?? ``),
-    [extraKeys, setExtraKeys] = __ch_o((e.initial?.apiKeys ?? []).slice(1).join("\n")),
+    [_, b] = __ch_o(``),
+    [extraKeys, setExtraKeys] = __ch_o(``),
     [useProxy, setUseProxy] = __ch_o(e.initial?.proxy === true),
     [x, C] = __ch_o(e.initial?.package ?? __ch_ia[0].value),
     [w, T] = __ch_o((e.initial?.models ?? []).map(e => e.id).join(`
@@ -289,7 +288,10 @@ var __ch_sa = e => {
               })
             }),
             n = await t.json().catch(() => ({}));
-          if (!t.ok || !n.ok) throw Error(n.error?.message ?? `HTTP ${t.status}`);
+          if (!t.ok || !n.ok) {
+            M(providerRequestFailure(t, n, `probe`));
+            return;
+          }
           const discovered = n.models ?? [];
           let i = discovered.map(model => model.id);
           if (i.length === 0) {
@@ -307,8 +309,8 @@ var __ch_sa = e => {
             o = Array.from(new Set([...a, ...i]));
           T(o.join(`
 `)), P(`Conexão ao destino confirmada: ${i.length} modelo(s) em /models.${n.externalProxyRequired ? ` O proxy externo do destino precisa estar em execução.` : ``}`);
-        } catch (e) {
-          M(e instanceof Error ? e.message : String(e));
+        } catch {
+          M(providerRequestFailure(void 0, void 0, `probe`));
         } finally {
           D(!1);
         }
@@ -358,8 +360,7 @@ var __ch_sa = e => {
               id: a,
               name: i().trim() || a,
               baseURL: o,
-              apiKey: keyPool().join("\n"),
-              apiKeys: keyPool(),
+              ...providerCredentialFields(keyPool()),
               proxy: useProxy(),
               package: x(),
               // Unedited model settings remain owned by the backend's JSONC merge.
@@ -382,15 +383,18 @@ var __ch_sa = e => {
             })
           }),
           l = await c.json().catch(() => ({}));
-        if (!c.ok || !l.ok || !l.provider) throw Error(l.error?.message ?? `HTTP ${c.status}`);
+        if (!c.ok || !l.ok || !l.provider) {
+          M(providerRequestFailure(c, l, `save`));
+          return;
+        }
         __ch_A({
           variant: `success`,
           icon: `circle-check`,
           title: `Provider salvo`,
-          description: `${l.provider.name} salvo no CatHorizon (${l.provider.models.length} modelos).`
+          description: `Conexão salva no perfil CatHorizon.`
         }), e.onSaved?.(l.provider), window.dispatchEvent(new CustomEvent(`cathorizon:provider-proxy-updated`)), t.close();
-      } catch (e) {
-        M(e instanceof Error ? e.message : String(e));
+      } catch {
+        M(providerRequestFailure(void 0, void 0, `save`));
       } finally {
         k(!1);
       }
@@ -414,12 +418,7 @@ var __ch_sa = e => {
       }), __ch_u(__ch_cathorizonProviderFormBody, {
         class: `flex flex-col gap-3 px-4 pb-2`,
         get children() {
-          return [__ch_keyPoolCard({
-            get value() { return extraKeys(); },
-            onChange: setExtraKeys,
-            disabled: () => O(),
-            count: () => keyPool().length
-          }), __ch_u(__ch_c, {
+          return [__ch_u(__ch_c, {
             get when() {
               return e.initial?.imported;
             },
@@ -489,7 +488,7 @@ var __ch_sa = e => {
               i = r.nextSibling,
               a = t.nextSibling.firstChild,
               o = a.nextSibling;
-            return __ch_y(i, `data-cathorizon-provider-field`, `apiKey`), __ch_y(i, `autocomplete`, `new-password`), __ch_y(o, `data-cathorizon-provider-field`, `package`), __ch_v(r, () => n.t(`gb.providers.apiKey`)), i.$$input = e => b(e.currentTarget.value), __ch_y(i, `spellcheck`, !1), __ch_v(a, `Protocolo da API`), o.addEventListener(`change`, e => C(e.currentTarget.value)), __ch_v(o, __ch_u(__ch_s, {
+            return __ch_y(i, `data-cathorizon-provider-field`, `apiKey`), __ch_y(i, `autocomplete`, `new-password`), __ch_y(i, `placeholder`, `Deixe vazio para manter a chave atual`), __ch_y(o, `data-cathorizon-provider-field`, `package`), __ch_v(r, () => n.t(`gb.providers.apiKey`)), i.$$input = e => b(e.currentTarget.value), __ch_y(i, `spellcheck`, !1), __ch_v(a, `Protocolo da API`), o.addEventListener(`change`, e => C(e.currentTarget.value)), __ch_v(o, __ch_u(__ch_s, {
               get each() {
                 return __ch_cathorizonProtocolChoices(x());
               },
@@ -498,7 +497,12 @@ var __ch_sa = e => {
                 return __ch_v(t, () => e.label), __ch_m(() => t.value = e.value), t;
               })()
             })), __ch_m(() => i.value = _()), __ch_m(() => o.value = x()), e;
-           })(), (() => {
+           })(), __ch_keyPoolCard({
+             get value() { return extraKeys(); },
+             onChange: setExtraKeys,
+             disabled: () => O(),
+             count: () => keyPool().length
+           }), (() => {
              const row = __ch_cathorizonProxyTemplate();
              const checkbox = row.querySelector(`input`);
              checkbox.addEventListener(`change`, event => setUseProxy(event.currentTarget.checked));
@@ -672,6 +676,13 @@ var __ch_ca = e => {
         }
       }));
     },
+    openKey = provider => t.show(() => __ch_u(ProviderKeyDialog, {
+      get connection() { return i.connection(); },
+      providerID: provider.id,
+      providerName: provider.name,
+      onSaved: () => { x(); e.onChanged?.(); },
+      onAdvanced: () => C(provider)
+    })),
     w = async t => {
       let n = i.connection();
       if (!(!n?.http?.url || _())) {
@@ -780,6 +791,12 @@ var __ch_ca = e => {
                    get when() { return e.proxy === true; },
                    get children() { return __ch_u(__ch_q, { children: `Proxy CatHorizon` }); }
                  }), null), __ch_v(s, () => e.baseURL), __ch_v(c, __ch_u(__ch_G, {
+                   size: `normal`,
+                   variant: `neutral`,
+                   "data-cathorizon-provider-action": `key`,
+                   onClick: () => openKey(e),
+                   children: `Alterar chave`
+                 }), null), __ch_v(c, __ch_u(__ch_G, {
                   size: `normal`,
                   variant: `ghost-muted`,
                   "data-cathorizon-provider-action": `edit`,
@@ -853,13 +870,7 @@ var __ch_ga = () => {
       let e = t.list.find(e => `http` in e && e.http?.url);
       return e && `http` in e ? e : void 0;
     }),
-    O = () => {
-      let e = D(),
-        t = {};
-      return e?.http?.password && (t.authorization = `Basic ${__ch_vt({
-        password: e.http.password
-      })}`), t;
-    },
+    O = () => localManagementHeaders(D()),
     k = async () => {
       let e = D();
       if (e?.http?.url) try {
@@ -1882,13 +1893,7 @@ function Ir() {
         http: t
       }] : [];
     })),
-    a = e => {
-      if (e.password) return {
-        authorization: `Basic ${Dt({
-          password: e.password
-        })}`
-      };
-    },
+    a = e => localManagementHeaders(e),
     o = async () => {
       let t = i()[0];
       if (!t) {
@@ -2292,13 +2297,7 @@ var Lr = g(`<div data-action=settings-auto-accept-permissions>`),
           };
         }
       }),
-      C = () => {
-        let e = S(),
-          t = {};
-        return e?.http?.password && (t.authorization = `Basic ${Dt({
-          password: e.http.password
-        })}`), t;
-      };
+      C = () => localManagementHeaders(S());
     let T = h(() => qn.map(e => ({
         value: e,
         label: e
@@ -4031,13 +4030,7 @@ function Pa() {
     });
   return {
     connection: t,
-    headers: () => {
-      let e = t(),
-        n = {};
-      return e?.http?.password && (n.authorization = `Basic ${Dt({
-        password: e.http.password
-      })}`), n;
-    }
+    headers: () => localManagementHeaders(t())
   };
 }
 var Fa = e => {
@@ -4048,8 +4041,7 @@ var Fa = e => {
       [l, d] = o(e.initial?.id ?? ``),
       [f, p] = o(!!(e.initial?.id || e.editing)),
       [g, _] = o(e.initial?.baseURL ?? ``),
-      [x, S] = o(e.initial?.apiKeys && e.initial.apiKeys.length > 0 ? e.initial.apiKeys.join(`
-`) : e.initial?.apiKey ?? ``),
+       [x, S] = o(``),
       [w, T] = o(!1),
       E = h(() => ja(x())),
       [D, O] = o(e.initial?.package ?? Ma[0].value),
@@ -4079,7 +4071,7 @@ var Fa = e => {
                 })
               }),
               n = await t.json().catch(() => ({}));
-            if (!t.ok || !n.ok) throw Error(n.error?.message ?? `HTTP ${t.status}`);
+            if (!t.ok || !n.ok) { I(providerRequestFailure(t, n, `probe`)); return; }
             let i = (n.models ?? []).map(e => e.id);
             if (i.length === 0) {
               L(`Endpoint respondeu, mas não retornou modelos em /models.`);
@@ -4089,8 +4081,8 @@ var Fa = e => {
               o = Array.from(new Set([...a, ...i]));
             A(o.join(`
 `)), L(`${i.length} modelo(s) detectado(s) automaticamente.`);
-          } catch (e) {
-            I(e instanceof Error ? e.message : String(e));
+          } catch {
+            I(providerRequestFailure(void 0, void 0, `probe`));
           } finally {
             M(!1);
           }
@@ -4126,9 +4118,7 @@ var Fa = e => {
                 id: a,
                 name: i().trim() || a,
                 baseURL: o,
-                apiKey: E().join(`
-`),
-                apiKeys: E(),
+                ...providerCredentialFields(E()),
                 package: D(),
                 models: s.map(e => ({
                   id: e,
@@ -4138,15 +4128,15 @@ var Fa = e => {
               })
             }),
             l = await c.json().catch(() => ({}));
-          if (!c.ok || !l.ok || !l.provider) throw Error(l.error?.message ?? `HTTP ${c.status}`);
+          if (!c.ok || !l.ok || !l.provider) { I(providerRequestFailure(c, l, `save`)); return; }
           R({
             variant: `success`,
             icon: `circle-check`,
             title: `Custom Provider salvo`,
-            description: `${l.provider.name} adicionado à configuração do OpenCode (${l.provider.models.length} modelos).`
+            description: `Conexão salva no perfil CatHorizon.`
           }), e.onSaved?.(l.provider), t.close();
-        } catch (e) {
-          I(e instanceof Error ? e.message : String(e));
+        } catch {
+          I(providerRequestFailure(void 0, void 0, `save`));
         } finally {
           P(!1);
         }
@@ -4220,7 +4210,7 @@ var Fa = e => {
                 a = i.firstChild,
                 o = r.nextSibling,
                 s = t.nextSibling;
-              return v(i, () => n.t(`gb.providers.apiKey`), a), v(r, u(c, {
+               return y(s, `placeholder`, `Deixe vazio para manter a chave atual`), v(i, () => n.t(`gb.providers.apiKey`), a), v(r, u(c, {
                 get when() {
                   return E().length > 1;
                 },
@@ -5585,13 +5575,7 @@ function Ds() {
       let t = e.list.find(e => `http` in e && e.http?.url);
       return t && `http` in t ? t : void 0;
     }),
-    n = () => {
-      let e = t(),
-        n = {};
-      return e?.http?.password && (n.authorization = `Basic ${Dt({
-        password: e.http.password
-      })}`), n;
-    };
+    n = () => localManagementHeaders(t());
   return {
     connection: t,
     request: async (e, r) => {
@@ -7296,11 +7280,10 @@ var _c = () => {
       let r = D();
       if (!r?.http?.url) throw Error(`Motor local indisponível.`);
       let i = {
-        accept: `application/json`
+        accept: `application/json`,
+        ...localManagementHeaders(r)
       };
-      r.http.password && (i.authorization = `Basic ${Dt({
-        password: r.http.password
-      })}`), n && (i[`content-type`] = `application/json`);
+      n && (i[`content-type`] = `application/json`);
       let a = await fetch(new URL(e, r.http.url), {
           method: t,
           headers: i,
@@ -7761,13 +7744,7 @@ var Ac = g(`<label class="flex flex-col gap-1"><span class="text-[11px] font-med
         let e = i.list.find(e => `http` in e && e.http?.url);
         return e && `http` in e ? e : void 0;
       }),
-      f = () => {
-        let e = d(),
-          t = {};
-        return e?.http?.password && (t.authorization = `Basic ${Dt({
-          password: e.http.password
-        })}`), t;
-      },
+      f = () => localManagementHeaders(d()),
       m = async () => {
         let e = d();
         if (e?.http?.url) try {
@@ -7956,13 +7933,7 @@ var Uc = g(`<span>`),
         let e = t.list.find(e => `http` in e && e.http?.url);
         return e && `http` in e ? e : void 0;
       }),
-      i = () => {
-        let e = r(),
-          t = {};
-        return e?.http?.password && (t.authorization = `Basic ${Dt({
-          password: e.http.password
-        })}`), t;
-      },
+      i = () => localManagementHeaders(r()),
       [a, l] = o([]),
       [d, f] = o(!0),
       [p, g] = o(!1),
@@ -11441,13 +11412,7 @@ var zd = e => {
         let e = f.list.find(e => `http` in e && e.http?.url);
         return e && `http` in e ? e : void 0;
       }),
-      O = () => {
-        let e = D(),
-          t = {};
-        return e?.http?.password && (t.authorization = `Basic ${Dt({
-          password: e.http.password
-        })}`), t;
-      },
+      O = () => localManagementHeaders(D()),
       k = async () => {
         let e = D();
         if (e?.http?.url) try {
@@ -13594,13 +13559,7 @@ var Rf = g(`<span class=project-settings-extension-row-description>`),
         let e = d.list.find(e => `http` in e && e.http?.url);
         return e && `http` in e ? e : void 0;
       }),
-      _ = () => {
-        let e = g(),
-          t = {};
-        return e?.http?.password && (t.authorization = `Basic ${Dt({
-          password: e.http.password
-        })}`), t;
-      },
+      _ = () => localManagementHeaders(g()),
       y = () => {
         let e = {
           directory: i().directory
@@ -14274,6 +14233,7 @@ function gp() {
   })();
 }
 function _p() {
+  const openImported = useImportedConversationOpener();
   let e = W(),
     t = U(),
     n = $e(),
@@ -14406,7 +14366,11 @@ function _p() {
         value: `export`,
         class: `settings-panel`,
         get children() {
-          return u(Qc, {});
+          return [u(OpenCodeImportPanel, {
+            get connection() { return l(); },
+            get directory() { return f(); },
+            onOpen: result => openImported(l(), result)
+          }), u(Qc, {})];
         }
       }), u(Q.Content, {
         value: `general`,
@@ -14727,7 +14691,7 @@ function __ch_keyPoolCard(props) {
   area.spellcheck = false;
   area.setAttribute('aria-label', 'Chaves adicionais para rotação');
   area.style.cssText = 'font:inherit;min-height:60px;padding:8px;background:transparent;border:1px solid var(--v2-border-border-muted);border-radius:6px;-webkit-text-security:disc';
-  area.placeholder = 'Uma chave por linha';
+  area.placeholder = 'Deixe vazio para manter o conjunto atual';
   area.addEventListener('input', () => props.onChange(area.value));
   const reveal = document.createElement('button');
   reveal.type = 'button';
@@ -14742,7 +14706,8 @@ function __ch_keyPoolCard(props) {
     if (area.value !== props.value) area.value = props.value;
     area.disabled = props.disabled();
     reveal.disabled = props.disabled();
-    count.textContent = props.count() + ' chave(s) no pool; a chave principal permanece no campo acima.';
+    count.textContent = props.count() ? props.count() + ' nova(s) chave(s). Salvar substitui o conjunto atual.'
+      : 'Nenhuma chave será alterada. Para substituir o conjunto, informe as novas chaves.';
   });
   box.append(title, area, reveal, count);
   return box;

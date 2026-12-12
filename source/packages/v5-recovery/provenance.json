@@ -1,6 +1,6 @@
 {
   "product": "CatHorizon V5",
-  "productVersion": "0.7.0",
+  "productVersion": "0.8.0",
   "upstreamVersion": "5.0.1",
   "baseCommit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
   "artifact": {
@@ -15492,8 +15492,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "505e9d8f156506f01855852db6e5493fc14a41c76a0a0d32f2da3239af3f2fbe",
       "integratedSha256": "932783ed9cb9f8e98437b1fcca9aa0227a79f18c27a6f3811ec44628677d80c9",
-      "finalSha256": "c226b42d8110707f1be5d882910157086450519355fa79fb7e6e55f0f62e58a2",
-      "bytes": 56496,
+      "finalSha256": "f57ce78aa04d25486594725f47eb80ae0a6b99db39c901d4ba480e39a49e1376",
+      "bytes": 59443,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -16164,8 +16164,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "9e26b9d2a92ec22e4ad60246f7828c0c67a55e507896640fa09c771dc4e0a195",
       "integratedSha256": "9e26b9d2a92ec22e4ad60246f7828c0c67a55e507896640fa09c771dc4e0a195",
-      "finalSha256": "615632601d432300c5d921f34e562862b304dd6bd5f438994c6ae36c4046dcf6",
-      "bytes": 11533,
+      "finalSha256": "1d617531d416a1b9980accbbf35a6bbe02f3a6b50bbbe655a9a63c78f35afec2",
+      "bytes": 11644,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },

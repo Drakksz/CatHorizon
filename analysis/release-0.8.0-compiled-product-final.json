@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "status": "passed_compiled_update_contracts",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T15:41:10.499949+00:00",
+  "engine_sha256": "47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc",
+  "compiled_inputs_sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c",
+  "checks": {
+    "passed": 105,
+    "failed": 0,
+    "names": [
+      "locked_engine_identity",
+      "owned_engine_ready_before_contracts",
+      "owned_pid_version",
+      "compiled_asset_index.html",
+      "compiled_asset__assets/index-DwT3m3xH.js",
+      "compiled_asset__assets/index-DQ8o4doe.js",
+      "compiled_asset__assets/cathorizon-ui-bootstrap.js",
+      "compiled_asset__assets/cathorizon-client-integrations.js",
+      "compiled_asset__assets/cathorizon-client-integrations.css",
+      "compiled_asset__assets/shell-LvijhyD3.js",
+      "compiled_asset__assets/shell-CmccDd-N.js",
+      "compiled_asset__assets/cathorizon-studio.js",
+      "compiled_asset__assets/logo-_3Tz97HL.js",
+      "compiled_asset_docs/index.html",
+      "compiled_asset_docs/docs.js",
+      "compiled_asset_docs/docs.css",
+      "compiled_asset_docs/cathorizon-icon.png",
+      "compiled_asset_docs/favicon.png",
+      "save_provider_responses",
+      "relay_fixture_received_responses",
+      "native_relay_preserved_responses",
+      "save_provider_chat",
+      "relay_fixture_received_chat",
+      "native_relay_preserved_chat",
+      "save_provider_gemini",
+      "relay_fixture_received_gemini",
+      "native_relay_preserved_gemini",
+      "three_explicit_local_relay_requests",
+      "relay_off_preserved",
+      "management_auth_/_larpcode/ui-state",
+      "management_auth_/_larpcode/web-models/status",
+      "management_auth_/_larpcode/unlimited",
+      "ui_state_initial_empty",
+      "ui_strings_opaque_and_sensitive_keys_excluded",
+      "ui_null_removes_and_nonstring_does_not_coerce",
+      "ui_state_durable_bytes",
+      "ui_cross_origin_mutation_refused",
+      "wallpaper_initial_missing",
+      "wallpaper_binary_upload",
+      "wallpaper_binary_roundtrip",
+      "wallpaper_bad_magic_preserves_previous",
+      "wallpaper_explicit_delete",
+      "studio_off_and_bytes_independent",
+      "web_four_provider_status_passive",
+      "web_private_metadata_excluded",
+      "web_action_auth_browser",
+      "web_action_auth_login",
+      "web_action_auth_verify",
+      "web_action_auth_close-browser",
+      "web_action_auth_disconnect",
+      "web_action_auth_test",
+      "web_action_auth_select-account",
+      "web_action_auth_reset-cooldown",
+      "web_action_auth_refresh-quota",
+      "web_account_selected_without_browser",
+      "web_cooldown_reset_preserves_remote_exhaustion",
+      "web_empty_pool_quota_refresh_is_error",
+      "web_browser_auto_explicit_without_launch",
+      "web_unsupported_browser_install_refused",
+      "web_account_traversal_refused",
+      "web_foreign_origin_refused",
+      "web_unknown_local_metadata_preserved",
+      "web_corrupt_accounts_error_preserves_bytes",
+      "client_status_passive_redacted_four_targets",
+      "client_gateway_model_catalog_exact",
+      "client_excluded_model_refused",
+      "owned_gateway_enabled_for_client_confirmation",
+      "client_plan_no_mutation_claude-code",
+      "client_confirmation_required_claude-code",
+      "client_stale_fingerprint_refused_claude-code",
+      "client_configured_without_launch_claude-code",
+      "claude_preserves_comments_and_environment",
+      "client_original_backup_bound_claude-code",
+      "client_restore_is_preview_claude-code",
+      "client_restore_exact_and_backup_kept_claude-code",
+      "client_plan_no_mutation_codex",
+      "client_confirmation_required_codex",
+      "client_stale_fingerprint_refused_codex",
+      "client_configured_without_launch_codex",
+      "codex_additive_profile_preserves_default_reasoning",
+      "client_original_backup_bound_codex",
+      "client_restore_is_preview_codex",
+      "client_restore_exact_and_backup_kept_codex",
+      "manual_client_export_redacted_cursor",
+      "manual_export_credential_explicit_cursor",
+      "manual_client_export_redacted_antigravity",
+      "manual_export_credential_explicit_antigravity",
+      "client_foreign_origin_refused",
+      "client_final_status_restored_without_claimed_quota",
+      "owned_gateway_disabled_after_client_checks",
+      "compiled_key_authenticated_isolated_080_engine",
+      "compiled_key_asset_identity",
+      "compiled_key_fixture_id_unused",
+      "compiled_key_legacy_reply_redacted",
+      "compiled_key_empty_masked_explicit_choice",
+      "compiled_key_actual_post_redacted",
+      "compiled_key_models_protocol_configuration_preserved",
+      "compiled_key_status_contains_flags_only",
+      "compiled_key_restore_requires_confirmation",
+      "compiled_key_actual_restore_redacted",
+      "compiled_key_no_page_errors_or_extra_key_posts",
+      "compiled_key_management_auth_is_original_utf8",
+      "compiled_panels_passed",
+      "autojb_off_bytes_preserved",
+      "no_additional_upstream_requests"
+    ]
+  },
+  "browser_checks": {
+    "passed": 12,
+    "failed": 0
+  },
+  "asset_gets": [
+    {
+      "path": "index.html",
+      "matches_compiled_manifest": true
+    },
+    {
+      "path": "_assets/index-DwT3m3xH.js",
+      "matches_compiled_manifest": true
+    },
+    {
+      "path": "_assets/shell-LvijhyD3.js",
+      "matches_compiled_manifest": true
+    },
+    {
+      "path": "_assets/cathorizon-provider-key.js",
+      "matches_compiled_manifest": true
+    },
+    {
+      "path": "_assets/cathorizon-provider-feedback.js",
+      "matches_compiled_manifest": true
+    },
+    {
+      "path": "_assets/cathorizon-local-management.js",
+      "matches_compiled_manifest": true
+    }
+  ],
+  "personal_profile_used": false,
+  "external_model_called": false,
+  "private_receipt_identity": {
+    "sha256": "6f9186d55d6b9d731d6282c323bdb92f4b96fd1caa6ade65b84e0388982edc83",
+    "bytes": 15585
+  },
+  "private_wrapper": {
+    "sha256": "3744f36f23ebc8d5c673d31122839070a0c2492f7428e67decb47eca05ed1898",
+    "frozen_harness_sha256": "c4511c9d8f1295d7f1c9e89e1603c1baa1be9937c21589a65f84c85a28bcb106",
+    "pairing": "Standard Base64 UTF-8, URL-encoded document query",
+    "management_header_rewrites": 0,
+    "product_response_fulfillments": 0
+  },
+  "passive_legacy_status_requests": {
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/_larpcode/studio/state",
+        "authorization_present": false,
+        "matches_expected_utf8": false
+      }
+    ],
+    "responses": [
+      {
+        "path": "/_larpcode/warp-status",
+        "status": 200,
+        "authorization_present": true
+      },
+      {
+        "path": "/_larpcode/studio/state",
+        "status": 401,
+        "authorization_present": false
+      }
+    ],
+    "authorization_repaired": false,
+    "scope": "Only exact passive legacy Studio and WARP status GETs are excluded from key-panel authentication assertion. All key, provider-editor, UI-state and migration requests retain strict original-header checks."
+  },
+  "console_errors": [
+    {
+      "path": "/_larpcode/studio/state"
+    },
+    {
+      "path": "/_larpcode/ui-state"
+    }
+  ],
+  "page_errors": [],
+  "cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true,
+    "scope": "private Job assigned before engine creation",
+    "forced_owned_job": true
+  },
+  "fixture_cleanup": {
+    "server_closed": true,
+    "worker_stopped": true,
+    "shutdown_bounded": true
+  },
+  "previous_attempt": {
+    "status": "failed",
+    "passed": 101,
+    "attempted": 103,
+    "cause": "Passive legacy Studio GET failed the original all-management authentication assertion."
+  },
+  "visual_review": {
+    "reviewed_images": [
+      {
+        "name": "compiled-080-provider-key.png",
+        "sha256": "0e47d31d6efbda7af1397a3e5db8a796f18a9f61d6555ee060e33deb7bb38b8c",
+        "bytes": 130928
+      }
+    ],
+    "blocker_or_major_findings": []
+  },
+  "limits": [
+    "Disposable profile and local fixtures; no remote model, personal account or external client launch.",
+    "Source unit tests and browser proofs cover further behavior separately; route presence alone is not full functionality.",
+    "Only the exact passive legacy Studio and WARP status GETs are excluded from the new key-panel authentication assertion. No header is repaired.",
+    "The read-only legacy Studio GET returned 401 without Authorization. The new key-panel requests and mutations passed with their original credentials.",
+    "The final screenshot shows synthetic provider management and a clear restored-credential state; it does not certify every screen."
+  ]
+}

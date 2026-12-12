@@ -1,0 +1,474 @@
+{
+  "schema_version": 1,
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T14:08:43.061291+00:00",
+  "status": "source_owner_freezes_verified_before_real_seal",
+  "subjects": [
+    {
+      "path": "source/packages/core/src/cathorizon-provider-credentials.ts",
+      "sha256": "91627ac3c00d368f3dbfaf1028a034b66ef877bfd0bf87c2ddf488f3fc065414",
+      "bytes": 5504
+    },
+    {
+      "path": "source/packages/server/src/handlers/cathorizon-provider-proxy.ts",
+      "sha256": "1d93f95f36a7f3090d241d927db674dac06076eaf35dcd912209596e0bff600c",
+      "bytes": 16141
+    },
+    {
+      "path": "source/packages/server/test/cathorizon-provider-key.test.ts",
+      "sha256": "9b7610284e50e67916ddcf7dd0f75e3aa126a212c04231626411ba2af4f72bf1",
+      "bytes": 15044
+    },
+    {
+      "path": "source/packages/server/src/handlers/gambiarra-marketplace.ts",
+      "sha256": "f57ce78aa04d25486594725f47eb80ae0a6b99db39c901d4ba480e39a49e1376",
+      "bytes": 59443
+    },
+    {
+      "path": "source/packages/server/test/cathorizon-provider-editor.test.ts",
+      "sha256": "93a8f98aa438de0d8a29f98275c5c33a211a55326f7ef3a4452dba6e828fbecb",
+      "bytes": 22128
+    },
+    {
+      "path": "source/packages/core/src/cathorizon-session-migration.ts",
+      "sha256": "322986e87081f49f4a76b3116bb937289ebdd973057b9f8e67b19cf93a7beb14",
+      "bytes": 15137
+    },
+    {
+      "path": "source/packages/server/src/handlers/cathorizon-session-migration.ts",
+      "sha256": "baabf2c9ac34017e45d3c83052e4935464f347f78c3d3dd9b5fe34ddb8c5bfcd",
+      "bytes": 3633
+    },
+    {
+      "path": "source/packages/core/test/cathorizon-session-migration.test.ts",
+      "sha256": "c3d0ca1041dce96052d7f0e91528dc4b4f3dfcb8ba93145d5e59f4dd168adcd2",
+      "bytes": 20813
+    },
+    {
+      "path": "source/packages/server/test/cathorizon-session-migration.test.ts",
+      "sha256": "87b143551b65dec5efa59e941d60f6007e03a8aeefb2622e784c82d63ad14421",
+      "bytes": 5586
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-provider-key.js",
+      "sha256": "6baeb6742ce1370f7e20b185e29a45d30e20d0f052587cf8663aa5d1a8b5c5e5",
+      "bytes": 10189
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-local-management.js",
+      "sha256": "3eba885195c0190c4702480715584f8c4e8bc9f63108c6929f69a231789d8c76",
+      "bytes": 775
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-session-import.js",
+      "sha256": "37226961f95bc3e27a784e71b9ea2f65023671033bb9116ef9a3a21d58532cd8",
+      "bytes": 14302
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-provider-feedback.js",
+      "sha256": "4cda3a05c480666c17402982f0fc68a1c86f398bc6a085b0d9e3bd2b47366760",
+      "bytes": 1129
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+      "sha256": "eea3b264bb234a17877216c548cc6d6caa4d5b1f588b3c683dcc6fadd1fada6e",
+      "bytes": 535770
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js",
+      "sha256": "f98de9449c80fff09b0b0980d8e7e2bcd439574816fb1ca70ccd243486cca0ab",
+      "bytes": 458796
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/dialog-Dvko5aem.js",
+      "sha256": "3cbf988baed1c3c1c66ca7dd3645634aa72a22e6a3765dca457e5e9898fd1fe5",
+      "bytes": 133091
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/dialog-D6Z3-lGJ.js",
+      "sha256": "198e1fa5059d39a6e39b262a641e0599ad804d988cc94fa28548c287cfae7277",
+      "bytes": 133091
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+      "sha256": "53ad75459101b8cdc6440de7ec75df00fc6c7ec5445dc2867a471669d7d6564a",
+      "bytes": 422944
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/logo-C5YwOsu_.js",
+      "sha256": "7ee6c9b790dd1d40bdf7438f9a21a0e134b02aaf7a895886dd5f2de5183ea66a",
+      "bytes": 387001
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/index-DwT3m3xH.js",
+      "sha256": "b648d48d549a5e52fc4fb2732a666c7f9e96cb208f58154092c96d0902fcb708",
+      "bytes": 1423918
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/index-DQ8o4doe.js",
+      "sha256": "c8d4313cfa019d59d2060568bef82d4ee5271bb7008cb25fe4be50f5d0c1cb39",
+      "bytes": 1408236
+    },
+    {
+      "path": "tools/check_080_connection_history_ui.py",
+      "sha256": "1754b1dbfb58104b1f09f50c58eb51120f3ee4d1e37eee5380607b218b82708e",
+      "bytes": 38579
+    },
+    {
+      "path": "tools/check_080_compiled_panels.py",
+      "sha256": "c4511c9d8f1295d7f1c9e89e1603c1baa1be9937c21589a65f84c85a28bcb106",
+      "bytes": 16119
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "737a0120c976417317408246307e3d104d5cfc6f012881b6fea41d85b0c32882",
+      "bytes": 126777
+    },
+    {
+      "path": "README.md",
+      "sha256": "5765a6e1dc35062c55b65cb45f63063ba423af7c9feb9047c04975e4d9a963e7",
+      "bytes": 52422
+    },
+    {
+      "path": "USO.md",
+      "sha256": "b7dd252170d41cdc5c15a1f8edcbdee6ca67ea8a98db1a639aa82fe519da89a9",
+      "bytes": 54680
+    },
+    {
+      "path": "ENTREGA.md",
+      "sha256": "085291c74febf17eae598d8b37f10226a4214d3dd46f0065007de1c64e0df8b3",
+      "bytes": 80129
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "16d44006fddcbbb063a949b833973e60de5f924c664bc4fbe4a27d3049823ba5",
+      "bytes": 18856
+    },
+    {
+      "path": "docs/source-map.md",
+      "sha256": "ccd0a1c5a6854d223f524f305d30eaf113b5aee8d029c0b922d1dcb1c32073ef",
+      "bytes": 24626
+    },
+    {
+      "path": "analysis/version-0.8.0-validation.md",
+      "sha256": "a497a257ad68b3daed5dd430e1fdc76c4f6736468df3e097f06347f1c647a622",
+      "bytes": 9704
+    },
+    {
+      "path": "analysis/release-0.8.0-release-notes.md",
+      "sha256": "7d643a9e8cbef60800d9a191fd59294720e94c9ac1613e6cb641e5716b86fc00",
+      "bytes": 3000
+    },
+    {
+      "path": "source/packages/v5-web/assets/docs/index.html",
+      "sha256": "06321a96edae024c46f2dfcdac239fc24545e53b2fb1ce1a1156c59e19f07714",
+      "bytes": 50269
+    },
+    {
+      "path": "dist/native/CatHorizon.exe",
+      "sha256": "11a6f2ce0b3c666b842907dc3e4fa5ceb5faeb6ded17cc483c80e8ccb0e6181b",
+      "bytes": 2111488
+    },
+    {
+      "path": "source/VERSION",
+      "sha256": "a66780da23103beaf12432b418508966b31a2a3a787f9468a5b6cdaa8667c1ef",
+      "bytes": 6
+    },
+    {
+      "path": "source/packages/cli/script/v5-web-assets.ts",
+      "sha256": "c308f6819fc8bb8eac4340d06a6e5c501d4bcc45350a530144c08dd4d44d5135",
+      "bytes": 2375
+    },
+    {
+      "path": "source/packages/server/src/routes.ts",
+      "sha256": "1d617531d416a1b9980accbbf35a6bbe02f3a6b50bbbe655a9a63c78f35afec2",
+      "bytes": 11644
+    },
+    {
+      "path": "tools/check_080_provider_key.py",
+      "sha256": "61de4cc788f68aa0e8edee26c16de4758a5c1a9c5ec9dffa9980337ca3156fa0",
+      "bytes": 28844
+    },
+    {
+      "path": "tools/check_080_migration_runtime.py",
+      "sha256": "94d68c760435a0876ddf7fd72613841628473838f3d5bdf60d5563f76882a3ca",
+      "bytes": 36935
+    },
+    {
+      "path": "tools/check_080_product.py",
+      "sha256": "def3a96ab824ffc4cd7c5c7c99b5a17fd29def600081b73d22832d0c579dda1d",
+      "bytes": 591
+    },
+    {
+      "path": "tools/check_080_gateway_protocols.py",
+      "sha256": "91f3e926d9aeaba9b229f67ea84e356fb701b1a23dd0f6a16096aaa38c73614a",
+      "bytes": 365
+    },
+    {
+      "path": "tools/check_080_session_runtime.py",
+      "sha256": "3ad7cf327836f664a7f2475346bf6e36428248143ed62101430ca627989b205a",
+      "bytes": 435
+    },
+    {
+      "path": "tools/run_080_installed_ui.py",
+      "sha256": "8696914465027f4fffb19bc8dc1ff53e0410f956171274b3400c0718119bc689",
+      "bytes": 504
+    }
+  ],
+  "reports": [
+    {
+      "path": "analysis/release-0.8.0-provider-key.json",
+      "sha256": "b8298ad97ed35aa0c6cbed4e309b9d033dbad8e007a9d061b02370b0b3820562",
+      "bytes": 9245
+    },
+    {
+      "path": "analysis/release-0.8.0-provider-key-legacy-redaction.json",
+      "sha256": "b6c0a2430aa86bec279f158bded59855ab71bef2868e96da56c42a1482fe5cc2",
+      "bytes": 8924
+    },
+    {
+      "path": "analysis/release-0.8.0-session-migration.json",
+      "sha256": "6f1292ab6d7b1d3f16428914f52078167ed22b718736dcaafe55c8f1e59ca1d2",
+      "bytes": 18313
+    },
+    {
+      "path": "analysis/release-0.8.0-ui-source.json",
+      "sha256": "c3715e7f8146bb82c8be521063bab93961d4930eba2b7d62fc5ed0ddc53a6ffe",
+      "bytes": 22004
+    },
+    {
+      "path": "analysis/release-0.8.0-docs-prebuild.json",
+      "sha256": "bcb99963a3340937348a44b05ae1876e3ffe3f1e63c606409a6a5e5dd74396cf",
+      "bytes": 19537
+    }
+  ],
+  "registrations": [
+    {
+      "path": "VERSION",
+      "reason": "CatHorizon 0.8.0 product version metadata; preserve independent wire compatibility version"
+    },
+    {
+      "path": "packages/cli/script/v5-web-assets.ts",
+      "reason": "CatHorizon 0.8.0 product version metadata; preserve independent wire compatibility version"
+    },
+    {
+      "path": "packages/core/src/cathorizon-provider-credentials.ts",
+      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts"
+    },
+    {
+      "path": "packages/core/src/cathorizon-session-migration.ts",
+      "reason": "Camada nova escrita nesta rodada para validar JSON fornecido, calcular procedência, remapear IDs e preparar uma cópia inerte. Usa SessionTransfer.Service.import por composição; não copia a implementação recuperada do serviço, do banco ou do runtime.",
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "authorshipEvidence": {
+        "path": "analysis/release-0.8.0-session-migration.json",
+        "sha256": "6f1292ab6d7b1d3f16428914f52078167ed22b718736dcaafe55c8f1e59ca1d2",
+        "bytes": 18313,
+        "localSha256": "6f1292ab6d7b1d3f16428914f52078167ed22b718736dcaafe55c8f1e59ca1d2",
+        "localBytes": 18313
+      }
+    },
+    {
+      "path": "packages/core/test/cathorizon-session-migration.test.ts",
+      "reason": "Quatorze casos novos com transcrições, resultados de ferramentas e identificadores exclusivamente sintéticos. Reutilizam as interfaces e fixtures canônicas por import; não contêm corpos de sessões pessoais nem código recuperado copiado.",
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "authorshipEvidence": {
+        "path": "analysis/release-0.8.0-session-migration.json",
+        "sha256": "6f1292ab6d7b1d3f16428914f52078167ed22b718736dcaafe55c8f1e59ca1d2",
+        "bytes": 18313,
+        "localSha256": "6f1292ab6d7b1d3f16428914f52078167ed22b718736dcaafe55c8f1e59ca1d2",
+        "localBytes": 18313
+      }
+    },
+    {
+      "path": "packages/server/src/handlers/cathorizon-provider-proxy.ts",
+      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts",
+      "authorshipEvidence": {
+        "path": "analysis/release-0.8.0-coordinator-authorship.json",
+        "sha256": "5abdc35a779e26a704f4a3171341bbe72d1b1a317d4ab6515a9b3f4b49b35b5e",
+        "bytes": 1365,
+        "localSha256": "5abdc35a779e26a704f4a3171341bbe72d1b1a317d4ab6515a9b3f4b49b35b5e",
+        "localBytes": 1365
+      }
+    },
+    {
+      "path": "packages/server/src/handlers/cathorizon-session-migration.ts",
+      "reason": "Handler novo escrito nesta rodada para o contrato CatHorizon de migração. Compõe autenticação canônica e leitura HTTP limitada, sem copiar implementação recuperada, criar autenticação paralela ou editar routes.ts.",
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "authorshipEvidence": {
+        "path": "analysis/release-0.8.0-session-migration.json",
+        "sha256": "6f1292ab6d7b1d3f16428914f52078167ed22b718736dcaafe55c8f1e59ca1d2",
+        "bytes": 18313,
+        "localSha256": "6f1292ab6d7b1d3f16428914f52078167ed22b718736dcaafe55c8f1e59ca1d2",
+        "localBytes": 18313
+      }
+    },
+    {
+      "path": "packages/server/src/handlers/gambiarra-marketplace.ts",
+      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts"
+    },
+    {
+      "path": "packages/server/src/routes.ts",
+      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts"
+    },
+    {
+      "path": "packages/server/test/cathorizon-provider-editor.test.ts",
+      "reason": "CatHorizon 0.8.0 synthetic contract fixtures; preserve historical test authorship and exclude operator data"
+    },
+    {
+      "path": "packages/server/test/cathorizon-provider-key.test.ts",
+      "reason": "CatHorizon 0.8.0 synthetic contract fixtures; preserve historical test authorship and exclude operator data",
+      "authorshipEvidence": {
+        "path": "analysis/release-0.8.0-coordinator-authorship.json",
+        "sha256": "5abdc35a779e26a704f4a3171341bbe72d1b1a317d4ab6515a9b3f4b49b35b5e",
+        "bytes": 1365,
+        "localSha256": "5abdc35a779e26a704f4a3171341bbe72d1b1a317d4ab6515a9b3f4b49b35b5e",
+        "localBytes": 1365
+      }
+    },
+    {
+      "path": "packages/server/test/cathorizon-session-migration.test.ts",
+      "reason": "Sete casos HTTP novos com credenciais e corpos sintéticos, sem listener, produto instalado ou sessões reais. Exercitam autenticação, origem, limite de leitura e respostas do handler novo.",
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "authorshipEvidence": {
+        "path": "analysis/release-0.8.0-session-migration.json",
+        "sha256": "6f1292ab6d7b1d3f16428914f52078167ed22b718736dcaafe55c8f1e59ca1d2",
+        "bytes": 18313,
+        "localSha256": "6f1292ab6d7b1d3f16428914f52078167ed22b718736dcaafe55c8f1e59ca1d2",
+        "localBytes": 18313
+      }
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-local-management.js",
+      "reason": "Implementação própria CatHorizon 0.8.0 para validar destino local e emitir Basic UTF-8 por conexão com APIs padrão; não copia o emissor Latin-1 recuperado.",
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "authorshipEvidence": {
+        "path": "analysis/release-0.8.0-ui-source.json",
+        "sha256": "c3715e7f8146bb82c8be521063bab93961d4930eba2b7d62fc5ed0ddc53a6ffe",
+        "bytes": 22004,
+        "localSha256": "c3715e7f8146bb82c8be521063bab93961d4930eba2b7d62fc5ed0ddc53a6ffe",
+        "localBytes": 22004
+      }
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-provider-feedback.js",
+      "reason": "Implementação própria CatHorizon 0.8.0 de mensagens fixas após reprodução sintética de reflexão de credenciais e de payload por intenção explícita; vazio omite campos e preserva o backend.",
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "authorshipEvidence": {
+        "path": "analysis/release-0.8.0-ui-source.json",
+        "sha256": "c3715e7f8146bb82c8be521063bab93961d4930eba2b7d62fc5ed0ddc53a6ffe",
+        "bytes": 22004,
+        "localSha256": "c3715e7f8146bb82c8be521063bab93961d4930eba2b7d62fc5ed0ddc53a6ffe",
+        "localBytes": 22004
+      }
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-provider-key.js",
+      "reason": "Implementação própria CatHorizon 0.8.0 do painel de troca e restauração explícitas de chave pelo contrato confirmado provider/key; componentes existentes consumidos por imports, sem cópia de código recuperado.",
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "authorshipEvidence": {
+        "path": "analysis/release-0.8.0-ui-source.json",
+        "sha256": "c3715e7f8146bb82c8be521063bab93961d4930eba2b7d62fc5ed0ddc53a6ffe",
+        "bytes": 22004,
+        "localSha256": "c3715e7f8146bb82c8be521063bab93961d4930eba2b7d62fc5ed0ddc53a6ffe",
+        "localBytes": 22004
+      }
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-session-import.js",
+      "reason": "Implementação própria CatHorizon 0.8.0 de leitura de JSON em memória, prévia, confirmação, avisos fixos e adapter para chamar o navegador canônico por dependência; contrato de migração fornecido pela coordenação, sem copiar implementação recuperada.",
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "authorshipEvidence": {
+        "path": "analysis/release-0.8.0-ui-source.json",
+        "sha256": "c3715e7f8146bb82c8be521063bab93961d4930eba2b7d62fc5ed0ddc53a6ffe",
+        "bytes": 22004,
+        "localSha256": "c3715e7f8146bb82c8be521063bab93961d4930eba2b7d62fc5ed0ddc53a6ffe",
+        "localBytes": 22004
+      }
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/dialog-D6Z3-lGJ.js",
+      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/dialog-Dvko5aem.js",
+      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/index-DQ8o4doe.js",
+      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/index-DwT3m3xH.js",
+      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/logo-C5YwOsu_.js",
+      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/shell-CmccDd-N.js",
+      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts"
+    },
+    {
+      "path": "packages/v5-web/assets/docs/index.html",
+      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts"
+    }
+  ],
+  "changed_previous_public_source_files": [
+    "VERSION",
+    "packages/cli/script/v5-web-assets.ts",
+    "packages/core/src/cathorizon-provider-credentials.ts",
+    "packages/core/src/cathorizon-session-migration.ts",
+    "packages/core/test/cathorizon-session-migration.test.ts",
+    "packages/server/src/handlers/cathorizon-provider-proxy.ts",
+    "packages/server/src/handlers/cathorizon-session-migration.ts",
+    "packages/server/src/handlers/gambiarra-marketplace.ts",
+    "packages/server/src/routes.ts",
+    "packages/server/test/cathorizon-provider-editor.test.ts",
+    "packages/server/test/cathorizon-provider-key.test.ts",
+    "packages/server/test/cathorizon-session-migration.test.ts",
+    "packages/v5-web/assets/_assets/cathorizon-local-management.js",
+    "packages/v5-web/assets/_assets/cathorizon-provider-feedback.js",
+    "packages/v5-web/assets/_assets/cathorizon-provider-key.js",
+    "packages/v5-web/assets/_assets/cathorizon-session-import.js",
+    "packages/v5-web/assets/_assets/dialog-D6Z3-lGJ.js",
+    "packages/v5-web/assets/_assets/dialog-Dvko5aem.js",
+    "packages/v5-web/assets/_assets/index-DQ8o4doe.js",
+    "packages/v5-web/assets/_assets/index-DwT3m3xH.js",
+    "packages/v5-web/assets/_assets/logo-C5YwOsu_.js",
+    "packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+    "packages/v5-web/assets/_assets/shell-CmccDd-N.js",
+    "packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+    "packages/v5-web/assets/docs/index.html"
+  ],
+  "limits": [
+    "Source hashes and existing source/fixture proofs only; no new engine, installation, migration or release acceptance.",
+    "Existing recovered chunks retain licensing and origin; new MIT records have separate exact authorship evidence."
+  ]
+}

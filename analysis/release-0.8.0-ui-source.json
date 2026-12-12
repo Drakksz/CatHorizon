@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "auxiliar 2",
+  "recorded_at_utc": "2026-12-12T13:46:51.489429+00:00",
+  "status": "passed_scoped_ui_source_validation_after_four_review_fixes",
+  "scope": "Interface de troca de credenciais e importação de JSON de sessão, executada em navegador com APIs de fixture isoladas. Este recibo identifica os fontes finais; não valida um motor compilado.",
+  "requested_changes": [
+    "Facilitar a troca de chaves de conexões existentes, incluindo Xingchi e AgentRouter, preservando modelos, protocolos, contas e configuração.",
+    "Importar uma conversa exportada pelo OpenCode, revisar metadados, confirmar a cópia local e abrir a conversa pelo navegador canônico de sessões."
+  ],
+  "team_context": {
+    "coordinator_record": "analysis/release-0.8.0-team.json",
+    "same_five_helpers": true,
+    "subdelegation": false,
+    "helpers": [
+      {"number": 1, "scope": "Backend de credenciais e redação do editor legado", "evidence": ["analysis/release-0.8.0-provider-key.json", "analysis/release-0.8.0-provider-key-legacy-redaction.json"], "limit": "Provas de fonte próprias; não são execução integrada desta UI."},
+      {"number": 2, "scope": "UI, fixtures de navegador e helper de QA compilado", "result": "28/28 verificações de fixture nesta revisão; helper compilado preparado, não executado."},
+      {"number": 3, "scope": "Transferência canônica e revisão independente da UI", "evidence": ["analysis/release-0.8.0-session-migration.json"], "result": "Coordenação comunicou quatro P2 da revisão; correções e regressões estão discriminadas neste recibo. A revisão independente posterior permanece com a coordenação."},
+      {"number": 4, "scope": "Exportação privada e revisão da migração", "limit": "Exportação e provas privadas pertencem a outro responsável; nenhum arquivo real de conversa foi usado nesta validação de UI."},
+      {"number": 5, "scope": "Procedência e documentação", "evidence": ["analysis/release-0.8.0-docs-prebuild.json"], "limit": "Freeze documental separado de oito textos e HTML incorporado; este recibo não declara execução ou revisão funcional desses guias."}
+    ],
+    "coordinator_owns": ["rotas", "versões", "inventários", "selo", "build", "instalação", "migração pessoal", "publicação"]
+  },
+  "diagnosis": {
+    "baseline": "O editor existente preenchia e reenviava a chave e o pool sem escolha de substituição; mensagens de erro podiam refletir valores sensíveis. A lista de conexões não encaminhava provedores sem método de autenticação ao editor.",
+    "minimal_solution": "Manter a lista e o editor existentes, acrescentar Alterar chave e acessos no composer/conexões, deixar campos de credenciais vazios e preservar valores omitidos. Integrar a importação à aba e ao menu existentes.",
+    "additional_review_fixes": [
+      {"finding": "Emissores Basic legados não codificavam senha Unicode como UTF-8.", "change": "Os emissores de gerenciamento nas duas variantes shell usam localManagementHeaders por conexão.", "regression": "Três fábricas exatas, nas duas variantes, produziram seis requests com senha sintética contendo acento e emoji e header original correto; hooks foram substituídos por facades explícitas."},
+      {"finding": "A importação mostrava somente a quantidade de avisos.", "change": "Códigos conhecidos usam mensagens fixas, incluindo Anexos sem bytes não foram copiados. Códigos desconhecidos são somente contados.", "regression": "Dois avisos conhecidos e um desconhecido conferidos nas duas variantes sem refletir a string arbitrária."},
+      {"finding": "A aba Exportar / Importar não fornecia onOpen.", "change": "Configurações e menu de projeto usam o mesmo callback de contexto, lookup e navegador canônico de sessões.", "regression": "Nas duas variantes, Abrir conversa consultou a sessão importada, navegou para sua rota e montou o composer real. A variante principal também confirmou a identidade no contador de uso."},
+      {"finding": "O helper compilado substituía Authorization e poderia ocultar falha da UI.", "change": "Requests de gerenciamento exigem o header original esperado e são encaminhados sem substituição. Somente demais recursos aceitam autenticação adicional do harness.", "regression": "Oito headers ausentes/incorretos recusados, cinco encaminhamentos de gerenciamento sem reescrita e somente um POST de chave permitido na fixture da guarda."}
+    ]
+  },
+  "files_changed": [
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-provider-key.js", "sha256": "6baeb6742ce1370f7e20b185e29a45d30e20d0f052587cf8663aa5d1a8b5c5e5", "bytes": 10189},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-local-management.js", "sha256": "3eba885195c0190c4702480715584f8c4e8bc9f63108c6929f69a231789d8c76", "bytes": 775},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-session-import.js", "sha256": "37226961f95bc3e27a784e71b9ea2f65023671033bb9116ef9a3a21d58532cd8", "bytes": 14302},
+    {"path": "source/packages/v5-web/assets/_assets/cathorizon-provider-feedback.js", "sha256": "4cda3a05c480666c17402982f0fc68a1c86f398bc6a085b0d9e3bd2b47366760", "bytes": 1129},
+    {"path": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js", "sha256": "eea3b264bb234a17877216c548cc6d6caa4d5b1f588b3c683dcc6fadd1fada6e", "bytes": 535770},
+    {"path": "source/packages/v5-web/assets/_assets/shell-CmccDd-N.js", "sha256": "f98de9449c80fff09b0b0980d8e7e2bcd439574816fb1ca70ccd243486cca0ab", "bytes": 458796},
+    {"path": "source/packages/v5-web/assets/_assets/dialog-Dvko5aem.js", "sha256": "3cbf988baed1c3c1c66ca7dd3645634aa72a22e6a3765dca457e5e9898fd1fe5", "bytes": 133091},
+    {"path": "source/packages/v5-web/assets/_assets/dialog-D6Z3-lGJ.js", "sha256": "198e1fa5059d39a6e39b262a641e0599ad804d988cc94fa28548c287cfae7277", "bytes": 133091},
+    {"path": "source/packages/v5-web/assets/_assets/logo-_3Tz97HL.js", "sha256": "53ad75459101b8cdc6440de7ec75df00fc6c7ec5445dc2867a471669d7d6564a", "bytes": 422944},
+    {"path": "source/packages/v5-web/assets/_assets/logo-C5YwOsu_.js", "sha256": "7ee6c9b790dd1d40bdf7438f9a21a0e134b02aaf7a895886dd5f2de5183ea66a", "bytes": 387001},
+    {"path": "source/packages/v5-web/assets/_assets/index-DwT3m3xH.js", "sha256": "b648d48d549a5e52fc4fb2732a666c7f9e96cb208f58154092c96d0902fcb708", "bytes": 1423918},
+    {"path": "source/packages/v5-web/assets/_assets/index-DQ8o4doe.js", "sha256": "c8d4313cfa019d59d2060568bef82d4ee5271bb7008cb25fe4be50f5d0c1cb39", "bytes": 1408236},
+    {"path": "tools/check_080_connection_history_ui.py", "sha256": "1754b1dbfb58104b1f09f50c58eb51120f3ee4d1e37eee5380607b218b82708e", "bytes": 38579},
+    {"path": "tools/check_080_compiled_panels.py", "sha256": "c4511c9d8f1295d7f1c9e89e1603c1baa1be9937c21589a65f84c85a28bcb106", "bytes": 16119}
+  ],
+  "records": [
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-provider-key.js",
+      "sha256": "6baeb6742ce1370f7e20b185e29a45d30e20d0f052587cf8663aa5d1a8b5c5e5",
+      "bytes": 10189,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Arquivo criado integralmente pelo auxiliar 2 nesta rodada para o pedido de troca simples de chave, a partir do contrato GET/POST provider/key confirmado pelo auxiliar 1. O formulário DOM, estados de substituição/restauração, validação, descarte de respostas e mensagens fixas foram escritos nesta sessão. Componentes Solid e de diálogo são consumidos por imports públicos; suas implementações recuperadas não foram copiadas para este arquivo. Não deriva de código da referência 5.6.0."
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-local-management.js",
+      "sha256": "3eba885195c0190c4702480715584f8c4e8bc9f63108c6929f69a231789d8c76",
+      "bytes": 775,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Arquivo novo escrito pelo auxiliar 2 para compartilhar a validação de URL loopback e a construção de Basic com UTF-8 antes de Base64 nas duas operações locais solicitadas. Implementação direta das APIs padrão URL, TextEncoder e btoa, sem copiar a implementação Latin-1 dos módulos recuperados ou código da referência 5.6.0."
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-session-import.js",
+      "sha256": "37226961f95bc3e27a784e71b9ea2f65023671033bb9116ef9a3a21d58532cd8",
+      "bytes": 14302,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Arquivo criado integralmente pelo auxiliar 2 para o contrato de transferência local informado pelo coordenador e pelo auxiliar 3. Leitura em memória, limites, prévia, confirmação, mensagens dos avisos e tratamento de duplicidade foram escritos nesta sessão. A correção posterior introduziu um adapter novo que recebe contexto e navegador por dependência e os chama, sem incorporar a implementação recuperada desses serviços. O arquivo usa componentes existentes somente via import e não copia código das referências 5.0.1/5.6.0."
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-provider-feedback.js",
+      "sha256": "4cda3a05c480666c17402982f0fc68a1c86f398bc6a085b0d9e3bd2b47366760",
+      "bytes": 1129,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Arquivo novo escrito pelo auxiliar 2 após reproduzir com credenciais sintéticas a reflexão de erros do editor existente. As mensagens fixas e a construção de campos de credencial por intenção explícita foram redigidas nesta sessão para preservar a omissão e a referência única. Não contém funções copiadas dos chunks recuperados nem da referência 5.6.0."
+    }
+  ],
+  "recovered_adaptations": {
+    "files": ["shell-LvijhyD3.js", "shell-CmccDd-N.js", "dialog-Dvko5aem.js", "dialog-D6Z3-lGJ.js", "logo-_3Tz97HL.js", "logo-C5YwOsu_.js", "index-DwT3m3xH.js", "index-DQ8o4doe.js"],
+    "license_retained": "NOASSERTION",
+    "reason": "Adaptações pontuais ao pedido CatHorizon 0.8.0: acessos, credenciais omitidas, erros fixos, Basic UTF-8 e integração da importação/navegação. A causalidade histórica 5.0.1/5.6.0 permanece no inventário existente; esta rodada não cria nova comparação ou derivação 5.6.0.",
+    "authorship_claimed_for_recovered_chunks": false,
+    "inventories_modified_by_this_helper": false
+  },
+  "contracts": {
+    "key": {
+      "status": "GET /_cathorizon/provider-proxy/provider/key?id=<id>",
+      "replace": "POST /_cathorizon/provider-proxy/provider/key {id,apiKey}",
+      "restore": "POST /_cathorizon/provider-proxy/provider/key {id,restore:true}",
+      "public_flags": ["id", "apiKeyPresent", "keyOverridden", "canRestore", "keyPoolConfigured"],
+      "multiple_keys": "409 error.code=key_pool_configured. A UI limpa o valor digitado, preserva o conjunto e oferece configuração avançada.",
+      "intent": "Campo de senha vazio e desabilitado até Substituir chave; salvar exige chave literal não vazia. Restauração tem confirmação própria."
+    },
+    "legacy_editor": {
+      "endpoint": "/_larpcode/custom-providers",
+      "backend_read_only_contract_check": "GET/POST usam publicCustomProvider: removem apiKey, apiKeys e valores de headers; conservam os demais campos e modelos, retornam apiKeyPresent, apiKeysConfigured e headerNames.",
+      "flag_distinction": "apiKeysConfigured indica presença de pool no resumo legado. keyPoolConfigured indica pool com mais de uma chave e é lido somente do endpoint provider/key; não depende do resumo legado.",
+      "blank_inputs": "Campos de chave e pool nunca recebem valores existentes. Vazio omite apiKey/apiKeys; valores desconhecidos de headers permanecem omitidos. Nenhuma limpeza implícita foi acrescentada.",
+      "integrated_backend_execution_claimed": false
+    },
+    "migration": {
+      "method": "POST /_cathorizon/session-migration/import",
+      "body": "{source:{format:'opencode-session-transfer',instanceId:<info.source ou opencode-local>},location:{directory:<destino>},transcript:{info,messages}}",
+      "response": "{sessionID,imported,alreadyImported,counts,warnings}",
+      "accepted_json": ["{info,messages}", "{data:{info,messages}}"],
+      "maximum_file_bytes": 67108864,
+      "maximum_request_bytes": 67108864,
+      "read": "file.size antes de arrayBuffer; JSON permanece em memória. Backups de banco não são aceitos.",
+      "preview": "Somente título, projeto, provedor e contagens; nunca corpos, conteúdo de credenciais ou nome do arquivo. Valores são texto, com máscara para padrões reconhecíveis.",
+      "warning_mapping": "Códigos conhecidos recebem mensagens constantes, incluindo anexos externos sem bytes, anexos vazios, permissões, snapshots, mensagens de sistema e ferramentas incompletas. Códigos desconhecidos são somente contados.",
+      "open": "Aba de Configurações e menu de projeto compartilham lookup da sessão, contexto do servidor e openProjectSession."
+    },
+    "authentication": "POST: Content-Type application/json. Quando há senha, Authorization Basic com UTF-8 de opencode:<senha> antes de Base64. Os painéis novos restringem o destino a loopback e recusam redirects. A guarda compilada exige o header original nos requests de gerenciamento."
+  },
+  "validation": {
+    "command": "py -3.13 -B tools/check_080_connection_history_ui.py",
+    "fixture_recorded_at_utc": "2026-12-12T13:45:32.193189+00:00",
+    "private_fixture_receipt": {"sha256": "ed514da426b17f0ab466e3dca05535b7442799521a658c904ab0ab3e72a32382", "bytes": 10785, "retained_outside_repository": true},
+    "passed": 28,
+    "failed": 0,
+    "repeated_runs_added_to_count": false,
+    "inputs_unchanged_during_run": true,
+    "tested_web_assets": 12,
+    "source_and_helper_identities_at_freeze": 14,
+    "javascript_syntax": {"command": "node --check <asset>", "passed_assets": 12},
+    "python_syntax": {"method": "ast.parse", "passed_tools": 2},
+    "compiled_helper_import": "Importação passou com socket.socket e subprocess.Popen bloqueados, sem iniciar processos ou rede.",
+    "large_json": {"synthetic_only": true, "bytes": 52191523, "messages": 2766, "compactions": 7, "preview_passed": true, "uploaded": false, "real_export_opened": false},
+    "regressions": [
+      {"name": "utf8_legacy_management_factories_both_chunk_variants", "passed": true, "requests_with_original_utf8_header": 6, "chunk_variants": 2},
+      {"name": "fixed_warnings_and_settings_open_real_router_both_variants", "passed": true, "chunk_variants": 2, "session_lookup_route_and_real_composer": true},
+      {"name": "import_opener_uses_canonical_server_session_context", "passed": true, "missing_context_fallback": true, "context_and_navigator_facades": true},
+      {"name": "compiled_guard_refuses_bad_original_header_without_repair", "passed": true, "bad_or_missing_headers_refused": 8, "management_forwards_without_rewriting_headers": 5}
+    ],
+    "coverage": ["chave mascarada vazia e escolha de substituição", "cancelamento sem escrita", "troca e restauração com payload mínimo", "pool 409", "salvamento completo com chave/pool/headers omitidos", "erros sem eco de credenciais", "JSON nas duas formas", "confirmação e duplicidade", "limite antes da leitura", "metadados sem corpos", "avisos fixos", "abertura pela Configuração nas duas variantes", "layout móvel em largura"],
+    "browser_observations": {
+      "page_errors": 0,
+      "console_error_records": 4,
+      "console_error_paths": [{"path": "/_larpcode/ui-state", "count": 2}, {"path": "/changelog.json", "count": 1}, {"path": "/_larpcode/rich-presence", "count": 1}],
+      "expected_http_error_records": 8,
+      "unexpected_external_attempts": 0,
+      "expected_external_attempts_blocked": [{"host": "opencode.ai", "path": "/changelog.json", "count": 1}],
+      "external_requests_forwarded": 0,
+      "limit": "28/28 é o resultado das verificações delimitadas; não significa ausência de registros de console. A guarda bloqueou a consulta legada de changelog. A fixture não implementa todos os serviços opcionais."
+    },
+    "visual_review": "Seis capturas sintéticas lidas. Sem blocker concreto nesses recortes; formulário e prévia longos exigem rolagem. O teste móvel confere largura e não a visibilidade simultânea de todos os controles.",
+    "alternate_frontend_limit": "A variante alternativa não contém o contador de uso do composer; nela foram conferidos lookup da sessão, rota e composer real. A ligação do contador à sessão foi verificada na variante principal.",
+    "compiled_runtime_executed": false,
+    "installation_executed": false,
+    "personal_history_import_executed": false
+  },
+  "screenshots": [
+    {"name": "import-preview-desktop.png", "sha256": "de7549d3bcc2fd3d0787ee2b54eda94c24aba059e5347c6045a6b15981797964", "bytes": 124690, "synthetic": true, "private": true},
+    {"name": "import-preview-mobile.png", "sha256": "16327378023dad1e03a7ff5bc068b83c39126e21abcdafdccd2686c4a4b0a1e7", "bytes": 51005, "synthetic": true, "private": true},
+    {"name": "provider-key-success.png", "sha256": "e51572a286e767f1413bd73ebb3754b122b953fbb3d75c3d69b18f541381e7f3", "bytes": 140886, "synthetic": true, "private": true},
+    {"name": "provider-key-pool-conflict.png", "sha256": "f52284d5eecce3f687da59ff660db9fb2d419149bd7bfaf388e350dbcefcf03e", "bytes": 145154, "synthetic": true, "private": true},
+    {"name": "provider-form-desktop.png", "sha256": "bb61d6eee3042cea7b91dc558d42f8e67352432eaa7b811ce3f7f754446d72b6", "bytes": 154303, "synthetic": true, "private": true},
+    {"name": "import-warning-open-main.png", "sha256": "5f74892791718aec3b157da9e8605644154d9d1e40e27cb5d798342eeaa3cced", "bytes": 140241, "synthetic": true, "private": true}
+  ],
+  "preserved_previous_evidence": [
+    {"kind": "previous_private_freeze", "sha256": "acfcf5919159173347c8ce30e99890d16ea6aacffb6a0d1c1b179486fa93bd43", "status": "preserved", "limit": "Identifica a revisão anterior; não identifica os bytes finais após os quatro P2."},
+    {"kind": "previous_fixture_receipt", "sha256": "e253b1259da249588f65ac577f600b69d3cd33f7c596667aad38ad57cd30de5a", "bytes": 8564, "passed": 24, "failed": 0, "status": "historical_not_reclassified"},
+    {"kind": "p2_regression_attempt", "sha256": "d0bbeca7bf46434b99a6962d8a7e3f9aec9a5f74b6fe776e06082c85b5fd92da", "bytes": 10167, "passed": 27, "failed": 1, "status": "preserved_failure", "cause": "Fixture alternativa servida em rota inexistente do aplicativo."},
+    {"kind": "p2_regression_attempt", "sha256": "4251986a3cf851fabea7763786622290cd2a31f656be7e5b8e2feb759fe4415f", "bytes": 10319, "passed": 26, "failed": 2, "status": "preserved_failure", "cause": "Asserção de contador inexistente na variante alternativa e consulta legada de changelog bloqueada. A abertura da rota funcionou; o harness passou a conferir lookup/rota/composer e a registrar o bloqueio exato separadamente."}
+  ],
+  "compiled_helper_for_coordinator": {
+    "path": "tools/check_080_compiled_panels.py",
+    "entrypoint": "exercise(origin, password, output, assets, check)",
+    "executed": false,
+    "requirements": "Motor 0.8.0 já iniciado pelo main, perfil descartável sob Temp/opencode no mesmo harness da saída e mapa de assets do manifesto compilado verificado.",
+    "behavior": "Verifica identidade dos assets e isolamento, cria somente um provedor sintético, altera/restaura sua chave pela UI e confere respostas sem credenciais e configuração preservada. Nenhum backend é substituído por mock.",
+    "authentication_guard": "Gerenciamento exige Authorization original correto e segue sem reescrita; a guarda não corrige headers defeituosos da UI.",
+    "cleanup": "Restaura a credencial e remove somente o provedor sintético próprio; fecha contexto e navegador próprios. O motor permanece sob controle do caller."
+  },
+  "preservation": {
+    "backend_modified_by_this_helper": false,
+    "inventories_versions_snapshots_modified_by_this_helper": false,
+    "historical_070_reports_or_manifests_modified": false,
+    "personal_profile_original_jsonc_or_export_opened": false,
+    "real_credentials_used": false,
+    "engine_build_install_or_model_started": false,
+    "external_network_forwarded": false,
+    "github_used": false,
+    "screenshots_copied_to_repository": false,
+    "authorship_records_limited_to_four_new_assets": true,
+    "new_durable_memory_page_written": false
+  },
+  "remaining_limits": [
+    "Backend real, preservação de contas/JSONC e armazenamento canônico possuem provas separadas dos auxiliares 1/3; fixtures de UI não as substituem.",
+    "As capturas contêm somente dados sintéticos e permanecem privadas; somente nomes, tamanhos e hashes aparecem aqui.",
+    "O JSON grande desta prova é sintético. Nenhum título, ID, banco, corpo ou credencial de conversa pessoal compõe este relatório.",
+    "Atalhos do composer/conexões receberam alterações de fonte e sintaxe; esta rodada não atribui a eles validação integrada do motor.",
+    "A revisão independente posterior, o selo, o motor, a instalação, a migração pessoal e a publicação pertencem à coordenação e exigem recibos próprios."
+  ],
+  "publication": {"executed_by_this_helper": false, "status": "pending_coordinator_integration_and_compiled_validation"}
+}

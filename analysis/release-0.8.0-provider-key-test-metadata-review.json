@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "status": "missing_current_test_authorship_metadata_confirmed",
+  "path": "source/packages/server/test/cathorizon-provider-key.test.ts",
+  "current_sha256": "9b7610284e50e67916ddcf7dd0f75e3aa126a212c04231626411ba2af4f72bf1",
+  "current_bytes": 15044,
+  "compiled_engine_input": false,
+  "evidence": {
+    "sealed_reference_catalog": "5.6.0",
+    "registration_dry_run": "refused",
+    "refusal": "Cannot reclassify recovered, derived or previous product input as independent: packages/server/test/cathorizon-provider-key.test.ts",
+    "path_exists_in_reference_catalog": false,
+    "bytes_exist_in_reference_catalog": false,
+    "path_exists_in_published_0_7_0_compiled_manifest": false,
+    "path_exists_in_published_0_7_0_manual_adaptations": false,
+    "current_manual_row_lacks_authorship_metadata": true,
+    "refusal_guard": "tools/sync_040_provenance.py:191",
+    "exact_authorship_evidence": "analysis/release-0.8.0-coordinator-authorship.json"
+  },
+  "decision": "Review a bounded correction of the new, uncompiled test's current metadata using its exact authorship evidence. The generic refusal protects an existing manual row with missing metadata; it does not establish recovered provenance or a reference-path collision.",
+  "preservation": {
+    "source_changed": false,
+    "engine_changed": false,
+    "compiled_manifest_changed": false,
+    "published_0.7.0_baseline_changed": false
+  },
+  "limits": [
+    "Direct catalog inspection found neither this path nor these bytes in the sealed 5.6.0 reference. The earlier provisional collision diagnosis was incorrect and was corrected before publication.",
+    "The earlier registration proposal and source freeze remain historical evidence of the attempted registration. This review does not itself change metadata, source, engine or compiled inputs."
+  ]
+}

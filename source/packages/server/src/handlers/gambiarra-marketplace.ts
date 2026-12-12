@@ -164,6 +164,18 @@ function jsonError(status: number, code: string, message: string) {
   return HttpServerResponse.jsonUnsafe({ ok: false, error: { code, message } }, { status })
 }
 
+function publicCustomProvider(provider: GambiarraCustomProviders.CustomProviderRecord) {
+  const { apiKey, apiKeys, headers, ...entry } = provider
+  const url = URL.parse(entry.baseURL)
+  return {
+    ...entry,
+    baseURL: url ? url.origin + url.pathname : entry.baseURL,
+    apiKeyPresent: Boolean(apiKey || apiKeys?.length),
+    apiKeysConfigured: Boolean(apiKeys?.length),
+    headerNames: Object.keys(headers ?? {}),
+  }
+}
+
 function parseJsonBody(request: HttpServerRequest.HttpServerRequest) {
   return Effect.gen(function* () {
     const parsed = yield* Effect.result(request.json)
@@ -611,9 +623,10 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
     yield* router.add(
       "GET",
       "/_larpcode/custom-providers",
-      Effect.sync(() => {
-        const data = GambiarraCustomProviders.list()
-        return HttpServerResponse.jsonUnsafe({ ok: true, ...data })
+      Effect.gen(function* () {
+        const result = yield* Effect.result(Effect.try(() => GambiarraCustomProviders.list()))
+        if (result._tag === "Failure") return jsonError(400, "invalid_provider", "A configuração existente foi preservada e precisa de revisão.")
+        return HttpServerResponse.jsonUnsafe({ ok: true, providers: result.success.providers.map(publicCustomProvider) })
       }),
     )
 
@@ -624,24 +637,46 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
         const request = yield* HttpServerRequest.HttpServerRequest
         const input = yield* parseJsonBody(request)
         if (!input) return jsonError(400, "invalid_body", "JSON object required")
-        const modelsRaw = Array.isArray(input.models) ? input.models : []
-        const models: GambiarraCustomProviders.CustomProviderModelInput[] = modelsRaw.flatMap((item) => {
-          if (typeof item === "string") return item.trim() ? [{ id: item.trim() }] : []
-          if (!item || typeof item !== "object" || Array.isArray(item)) return []
-          const m = item as Record<string, unknown>
-          if (typeof m.id !== "string" || !m.id.trim()) return []
-          return [
-            {
-              id: m.id.trim(),
-              package: m.package === null ? null : typeof m.package === "string" ? m.package.trim() : undefined,
-              name: typeof m.name === "string" ? m.name.trim() : undefined,
-              context: typeof m.context === "number" ? m.context : undefined,
-              output: typeof m.output === "number" ? m.output : undefined,
-              tools: typeof m.tools === "boolean" ? m.tools : true,
-              vision: typeof m.vision === "boolean" ? m.vision : false,
-            },
-          ]
-        })
+        const id = typeof input.id === "string" ? input.id.trim().toLowerCase() : ""
+        if (!/^[a-z0-9][a-z0-9._-]{0,63}$/i.test(id) ||
+            input.apiKey !== undefined && typeof input.apiKey !== "string" ||
+            input.apiKeys !== undefined && typeof input.apiKeys !== "string" &&
+              !(Array.isArray(input.apiKeys) && input.apiKeys.every((value) => typeof value === "string")) ||
+            input.models !== undefined && !Array.isArray(input.models) ||
+            input.headers !== undefined && (!input.headers || typeof input.headers !== "object" || Array.isArray(input.headers))) {
+          return jsonError(400, "invalid_provider", "Revise o ID, os modelos, as chaves e os cabeçalhos do provedor.")
+        }
+        const current = yield* Effect.result(Effect.try(() => GambiarraCustomProviders.list()))
+        if (current._tag === "Failure") return jsonError(400, "invalid_provider", "A configuração existente foi preservada e precisa de revisão.")
+        const previous = current.success.providers.find((provider) => provider.id === id)
+        const keys = input.apiKeys === undefined ? undefined
+          : GambiarraCustomProviders.parseApiKeys(input.apiKeys as string | string[])
+        const apiKey = typeof input.apiKey === "string" ? input.apiKey
+          : keys !== undefined ? keys[0] ?? "" : previous?.apiKey ?? ""
+        // Undefined means keep canonical accounts and their current selection.
+        // An explicitly empty key or pool retains the existing clear/reset action.
+        const credentialKey = keys?.length ? keys[0]
+          : input.apiKey !== undefined || keys !== undefined ? apiKey : undefined
+        const modelsRaw = input.models === undefined ? previous?.models ?? [] : input.models as unknown[]
+        const models: GambiarraCustomProviders.CustomProviderModelInput[] = []
+        for (const item of modelsRaw) {
+          const m = typeof item === "string" ? { id: item }
+            : item && typeof item === "object" && !Array.isArray(item) ? item as Record<string, unknown> : undefined
+          if (!m || typeof m.id !== "string" || !m.id.trim()) {
+            return jsonError(400, "invalid_provider", "Revise os IDs dos modelos do provedor.")
+          }
+          const modelID = m.id.trim()
+          const original = previous?.models.find((model) => model.id === modelID)
+          models.push({
+            id: modelID,
+            package: m.package === null ? null : typeof m.package === "string" ? m.package.trim() : original?.package,
+            name: typeof m.name === "string" ? m.name.trim() : original?.name,
+            context: typeof m.context === "number" ? m.context : original?.context,
+            output: typeof m.output === "number" ? m.output : original?.output,
+            tools: typeof m.tools === "boolean" ? m.tools : original?.tools ?? true,
+            vision: typeof m.vision === "boolean" ? m.vision : original?.vision ?? false,
+          })
+        }
         const headers: Record<string, string> = {}
         if (input.headers && typeof input.headers === "object" && !Array.isArray(input.headers)) {
           for (const [k, v] of Object.entries(input.headers as Record<string, unknown>)) {
@@ -653,7 +688,7 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
             name: "opencode.jsonc (custom provider)",
             path: GambiarraCustomProviders.configFilePath(),
             kind: "opencode-config",
-            reason: `Save custom provider ${typeof input.id === "string" ? input.id.trim() : ""}`.trim(),
+            reason: `Save custom provider ${id}`,
           })
         } catch {
           /* backup failure is strictly non-fatal */
@@ -662,17 +697,17 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
           Effect.try({
             try: () =>
               GambiarraCustomProviders.upsert({
-                id: typeof input.id === "string" ? input.id : "",
-                name: typeof input.name === "string" ? input.name : "",
-                baseURL: typeof input.baseURL === "string" ? input.baseURL : "",
-                apiKey: typeof input.apiKey === "string" ? input.apiKey : "",
-                apiKeys: Array.isArray(input.apiKeys)
-                  ? GambiarraCustomProviders.parseApiKeys(input.apiKeys)
-                  : typeof input.apiKeys === "string" ? GambiarraCustomProviders.parseApiKeys(input.apiKeys) : undefined,
+                id,
+                name: typeof input.name === "string" ? input.name : previous?.name ?? "",
+                // An unchanged public URL must not erase its stored private query/userinfo.
+                baseURL: previous && input.baseURL === publicCustomProvider(previous).baseURL ? previous.baseURL
+                  : typeof input.baseURL === "string" ? input.baseURL : previous?.baseURL ?? "",
+                apiKey,
+                apiKeys: keys ?? (input.apiKey === undefined ? previous?.apiKeys : undefined),
                 package:
                   typeof input.package === "string" && input.package.trim()
                     ? input.package.trim()
-                    : "@opencode/ai/providers/openai-compatible",
+                    : previous?.package ?? "@opencode/ai/providers/openai-compatible",
                 headers: Object.keys(headers).length > 0 ? headers : undefined,
                 models,
               }),
@@ -680,13 +715,12 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
           }),
         )
         if (saved._tag === "Failure") {
-          const message = saved.failure instanceof Error ? saved.failure.message : String(saved.failure)
-          return jsonError(400, "invalid_provider", message)
+          return jsonError(400, "invalid_provider", "O provedor não foi salvo. Verifique configuração, URL, protocolo e modelos.")
         }
         const authorization = yield* Effect.result(
           CathorizonProviderCredentials.sync(
             saved.success.provider.id,
-            saved.success.provider.apiKey,
+            credentialKey,
           ),
         )
         if (authorization._tag === "Failure")
@@ -695,7 +729,11 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
             "credential_sync_failed",
             "A configuração local foi salva, mas a credencial não foi atualizada. Salve novamente para tentar concluir.",
           )
-        return HttpServerResponse.jsonUnsafe({ ok: true, ...saved.success })
+        const effective = yield* Effect.result(Effect.try(() =>
+          GambiarraCustomProviders.list().providers.find((provider) => provider.id === saved.success.provider.id)))
+        if (effective._tag === "Failure" || !effective.success) return jsonError(500, "provider_status_failed",
+          "A configuração foi salva, mas não foi possível consultar seu estado. Atualize a lista para conferir.")
+        return HttpServerResponse.jsonUnsafe({ ok: true, provider: publicCustomProvider(effective.success) })
       }),
     )
 

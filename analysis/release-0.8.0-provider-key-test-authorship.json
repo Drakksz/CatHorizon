@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-12T15:32:07.471532+00:00",
+  "status": "applied_one_uncompiled_test_authorship_metadata_correction",
+  "success": true,
+  "scope": "Completar apenas a autoria ausente do teste 0.8.0 não compilado, preservando cada byte fora dessa linha JSON.",
+  "planned_writes": [
+    "source/packages/v5-recovery/integration.json"
+  ],
+  "metadata_additions": [
+    "authorshipEvidence",
+    "license",
+    "licenseFile",
+    "origin"
+  ],
+  "target": {
+    "path": "source/packages/server/test/cathorizon-provider-key.test.ts",
+    "bytes": 15044,
+    "sha256": "9b7610284e50e67916ddcf7dd0f75e3aa126a212c04231626411ba2af4f72bf1"
+  },
+  "before_row": {
+    "path": "packages/server/test/cathorizon-provider-key.test.ts",
+    "reason": "CatHorizon 0.8.0 synthetic contract fixtures; preserve historical test authorship and exclude operator data",
+    "sha256": "9b7610284e50e67916ddcf7dd0f75e3aa126a212c04231626411ba2af4f72bf1",
+    "bytes": 15044
+  },
+  "after_row": {
+    "path": "packages/server/test/cathorizon-provider-key.test.ts",
+    "reason": "CatHorizon 0.8.0 synthetic contract fixtures; preserve historical test authorship and exclude operator data",
+    "sha256": "9b7610284e50e67916ddcf7dd0f75e3aa126a212c04231626411ba2af4f72bf1",
+    "bytes": 15044,
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "authorshipEvidence": {
+      "path": "analysis/release-0.8.0-coordinator-authorship.json",
+      "sha256": "5abdc35a779e26a704f4a3171341bbe72d1b1a317d4ab6515a9b3f4b49b35b5e",
+      "bytes": 1365,
+      "localSha256": "5abdc35a779e26a704f4a3171341bbe72d1b1a317d4ab6515a9b3f4b49b35b5e",
+      "localBytes": 1365
+    }
+  },
+  "inventory_before": {
+    "path": "source/packages/v5-recovery/integration.json",
+    "bytes": 1350888,
+    "sha256": "2e7580da94e96146dc025fe31cdb15bc23474ac4e5561667dec3b1dad4307aed"
+  },
+  "inventory_proposed": {
+    "path": "source/packages/v5-recovery/integration.json",
+    "bytes": 1351337,
+    "sha256": "c296eb95ec7d1a8af0edf55158e1dde9c03195831973d9409c9ccaa5aef06d2d"
+  },
+  "pinned_previous_inventory_preimage": {
+    "path": "analysis/provenance-0.8.0-preimage-20261212-141319-6abef9/source/packages/v5-recovery/integration.json",
+    "bytes": 1335027,
+    "sha256": "e6dabc1aabe33f9b39486a9e619ff913cc719286f585b08c27892ae12aae26a6"
+  },
+  "previous_inventory_baseline_sha256": "a83786b180857e003030f27e0aeac892806c186f2e1ac9519eb9a4b2d8d94445",
+  "previous_documentation_commit": "5207e8c435ad176781b51a719c1fe245b85b3cce",
+  "previous_manual_row_absent": true,
+  "previous_independent_source_absent": true,
+  "previous_compiled_input_absent": true,
+  "current_compiled_input_absent": true,
+  "reference_560_path_match": false,
+  "reference_560_hash_match": false,
+  "reference_560_seal_sha256": "0da8e08ce7d18c44bdcf4a5ee529297af0b0827da40e2fec3d171551e837515a",
+  "recovered_501_or_noassertion_match": false,
+  "compiled_manifest": {
+    "path": "analysis/release-0.8.0-engine-inputs.json",
+    "bytes": 892613,
+    "sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c"
+  },
+  "engine": {
+    "path": "source/.cathorizon-build/20261212-111422-699f40/cli/cli-windows-x64/bin/opencode.exe",
+    "bytes": 310000128,
+    "sha256": "47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc"
+  },
+  "compiled_inputs_verified": 4813,
+  "historical_delivery_rows_preserved": 236,
+  "authorship": {
+    "path": "analysis/release-0.8.0-coordinator-authorship.json",
+    "bytes": 1365,
+    "sha256": "5abdc35a779e26a704f4a3171341bbe72d1b1a317d4ab6515a9b3f4b49b35b5e"
+  },
+  "sync_and_dependencies": [
+    {
+      "path": "tools/sync_020_provenance.py",
+      "bytes": 29157,
+      "sha256": "e566f0a7f6ed60026e48818787c4a28763ba21c20a4c34ae56f9863ee21aa01c"
+    },
+    {
+      "path": "tools/sync_030_provenance.py",
+      "bytes": 44920,
+      "sha256": "45591aec7a729544b155206ed9c224c805dabe06e692fa19889268cc7fcc0fca"
+    },
+    {
+      "path": "tools/sync_040_provenance.py",
+      "bytes": 19083,
+      "sha256": "37bacfdc447450a9c7db822d9bbec0826b32ea7ebda8bbb00dee2c76c07cc2e7"
+    },
+    {
+      "path": "tools/sync_050_provenance.py",
+      "bytes": 14391,
+      "sha256": "9b5f929bbc552b8acf408d336f92efb83ac40cd76b32c6936c8a603729ebd6b5"
+    },
+    {
+      "path": "tools/sync_060_provenance.py",
+      "bytes": 13898,
+      "sha256": "7f65d35f98e40a3d3815436979d42cf0c77bc5421f4b15e90096ffb38f7a7070"
+    },
+    {
+      "path": "tools/sync_070_provenance.py",
+      "bytes": 29220,
+      "sha256": "b007b92d293c3aa27dc8dd8ae0d9af6143c28ac6ce1f5eeecb90e6bb0449acbc"
+    },
+    {
+      "path": "tools/sync_080_provenance.py",
+      "bytes": 19343,
+      "sha256": "89d7f68618bd6abeb4ddbfc586653fe093c83a7d57c682c8894920971f704ce0"
+    },
+    {
+      "path": "tools/make_source_archive.py",
+      "bytes": 20550,
+      "sha256": "e488dc6855a6f6ef3b520f207035de4dc1916e0bcb826df042926fcaa9d6eb4c"
+    },
+    {
+      "path": "tools/verify_release.py",
+      "bytes": 32783,
+      "sha256": "7a13eefc676a4e8be679ac7133b2cc5f7066c8a64cfdf3e3872ac51534c6e799"
+    }
+  ],
+  "byte_scope": "Somente o objeto do teste em manualAdaptations; sem sourceArchive, deliveryInputs ou qualquer outra linha alterados.",
+  "block_reason": "A linha CURRENT já existia sem origin/license; o guard sync040 a recusou. Não houve colisão 5.6.0 comprovada.",
+  "preimage_policy": "Esta preparação salva a preimage somente em TEMP. A aplicação posterior pelo main via sync.apply(plan) preserva também sua preimage canônica.",
+  "compiled_source_asset_test_or_manifest_edits": false,
+  "frozen_tools_edited": false,
+  "repository_writes_applied": true,
+  "global_guard_relaxed": false,
+  "build_or_product_executed": false,
+  "release_acceptance_claimed": false,
+  "engine_rebuild_required_by_this_metadata_change": false,
+  "integration_owner": "main",
+  "application": "Somente pelo main em etapa serial posterior; este helper não oferece --apply.",
+  "preimage_backup": "analysis/provenance-0.8.0-preimage-20261212-153202-851463",
+  "helper_sha256": "a883ef63413d486371d2c5e999282c4ee174d529feb26acb96c1065b9a84ab38"
+}

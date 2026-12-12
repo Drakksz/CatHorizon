@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "auxiliar 3",
+  "status": "failed_compiled_migration_tool_handoff_fixture",
+  "scope": "Retry do QA sint\u00e9tico no motor compilado exato, com adapter SSE ef\u00eamero. A resposta tool_call chama skill report, negada por regra sint\u00e9tica antes de ler ou retornar seu conte\u00fado; nenhuma chamada hist\u00f3rica \u00e9 executada.",
+  "engine": {
+    "path": "source/.cathorizon-build/20261212-111422-699f40/cli/cli-windows-x64/bin/opencode.exe",
+    "bytes": 310000128,
+    "sha256": "47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc",
+    "compiled_inputs": "analysis/release-0.8.0-engine-inputs.json",
+    "compiled_inputs_sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c",
+    "compiled_migration_sources_match_manifest": true
+  },
+  "checks": [
+    {
+      "name": "locked_exact_engine_sha256",
+      "passed": true
+    },
+    {
+      "name": "owned_child_pid_image_version",
+      "passed": true
+    },
+    {
+      "name": "disposable_profile_starts_without_sessions",
+      "passed": true
+    }
+  ],
+  "result": {
+    "passed": 3,
+    "failed": 0,
+    "frozen_harness_checks": 3,
+    "local_sse_requests": 2,
+    "max_sse_requests": 4,
+    "accepted_text_turns": [],
+    "tool_handoffs": 0,
+    "tool_definition_seen": false,
+    "tool_result_status": "not_verified",
+    "registered_skill_exists": true,
+    "skill_content_load_prevented": false,
+    "no_pending_permission_requests_verified": false,
+    "copied_conversational_messages": null,
+    "copied_historical_messages": null,
+    "continuation_message_count": null,
+    "idempotence_after_continuation_passed": false,
+    "permissions_stripped_on_copy": false,
+    "unexecuted_historical_content_passed": false
+  },
+  "cleanup": {
+    "engine_root_exited": true,
+    "owned_job_tree_termination_confirmed": true,
+    "fixture_server_closed": true,
+    "fixture_worker_stopped": true,
+    "temporary_profile_removed": true,
+    "real_installed_profile_used": false
+  },
+  "attempts": [
+    {
+      "path": "analysis/release-0.8.0-migration-runtime.json",
+      "sha256": "0ef09b504b7caf53160f77d6e25f426a85c78b479a80941075e21c3c472a2a35",
+      "status": "failed_compiled_migration_runtime_fixture",
+      "cause": "A fixture-only no-tools assertion rejected the compiled engine's declared skill tool before SSE."
+    }
+  ],
+  "adapter": {
+    "path": "<TEMP>/opencode/run_cathorizon080_migration_handoff.py",
+    "sha256": "651c11079d823886ed73bff27c69eadbf5c821e22c258d6ff27d44b8b0ecdff2",
+    "frozen_harness_path": "tools/check_080_migration_runtime.py",
+    "frozen_harness_sha256": "94d68c760435a0876ddf7fd72613841628473838f3d5bdf60d5563f76882a3ca",
+    "frozen_harness_unchanged": true,
+    "temporary_profile_adjustment": "Two steps; blanket deny preserved for other actions. skill(*) allowed for discovery, skill(report) specifically denied before content load.",
+    "fixture_behavior": "Validates skill function declaration and messages; returns source text, a valid skill(report) tool-call SSE, then a final continuation SSE. Exactly three local SSE requests; no external call."
+  },
+  "limits": [
+    "This result validates only the exact compiled engine and synthetic disposable profile.",
+    "The denied skill leaf is reached to verify Permission.assert; its Skill.files/Skill.prepare path is not reached and no skill content is returned.",
+    "No upstream model, operator transcript, installed profile, install, build or publication was used.",
+    "The frozen harness does not cover 64 MiB HTTP boundaries, modified-source conflicts, or concurrent imports. Focused source fixtures have separate evidence and do not establish those behaviors in this runtime run.",
+    "The private harness report and logs remain under Temp/opencode; this public receipt records only bounded synthetic counts and pass/fail checks."
+  ],
+  "private_evidence": {
+    "path": "<TEMP>/opencode/cathorizon-080-migration-handoff-aux3-0c840ae4c21c43f8a2450226dec2eff4/result.json",
+    "sha256": "a1ef4bb5c88cb302830868a30dd9e65112298ab23c703cb1b83bd449b4262079",
+    "diagnostic_path": "<TEMP>/opencode/cathorizon-080-migration-handoff-aux3-0c840ae4c21c43f8a2450226dec2eff4/handoff-diagnostic.private.json",
+    "diagnostic_sha256": "6265f9136dcedf0ff4e75e68423f962d626cc6058b9fdbf789a2b3fc8a77b7ea"
+  },
+  "publication": {
+    "performed_by_this_work": false,
+    "status": "coordinator_owned"
+  }
+}

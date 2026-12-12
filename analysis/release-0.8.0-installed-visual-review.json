@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "scope": "Revisão visual pelo coordenador das quatro capturas da instalação exata, sem publicação dos pixels pessoais.",
+  "primary_private_receipt_identity": {
+    "sha256": "58dfcd960236d481035b9c36459ba2e2f014ad5409c3c401f90cd0be5b5a8375",
+    "bytes": 35381
+  },
+  "success": true,
+  "recorded_at_utc": "2026-12-12T15:29:25.457254+00:00",
+  "identity": {
+    "host_sha256": "11a6f2ce0b3c666b842907dc3e4fa5ceb5faeb6ded17cc483c80e8ccb0e6181b",
+    "engine_sha256": "47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc",
+    "compiled_inputs_sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c"
+  },
+  "images": [
+    {
+      "name": "composer-tokens-pets.png",
+      "sha256": "f92a49021ee715b963db8012406a574d9a79cbb658525423c6e81aa065eaa1cb",
+      "bytes": 221655
+    },
+    {
+      "name": "usage-analytics.png",
+      "sha256": "f48cb60ba0227024b01bd45915b899128b1c5e43c37b00cbee897698d11dbc98",
+      "bytes": 109047
+    },
+    {
+      "name": "autojb-menu.png",
+      "sha256": "d4dc6b88ce948576e0f05338b0cb9edad1d08e2b1a195e643365e6d51cf7372c",
+      "bytes": 263437
+    },
+    {
+      "name": "access-read-only.png",
+      "sha256": "b4c44ee4cd77f3d5accd775d08c9554dcd4422a88901b290bdd822fc23a43d78",
+      "bytes": 143815
+    }
+  ],
+  "reviewed_images": 4,
+  "blocker_or_major_findings": [],
+  "observed": [
+    "CatHorizon brand and 0.8.0 version visible",
+    "Cat and dog painted above the composer",
+    "Usage dialog readable",
+    "Auto JB menu and confirmation-based access dialog visible"
+  ],
+  "limits": [
+    "Four static checkpoints; this does not review every screen, prove model inference or execute historical tools.",
+    "Existing long local profile names are truncated in the Auto JB menu; the review does not publish those names."
+  ]
+}

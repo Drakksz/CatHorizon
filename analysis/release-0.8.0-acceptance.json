@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "success": true,
+  "status": "scoped_local_release_accepted",
+  "recorded_at_utc": "2026-12-12T15:43:17.865835+00:00",
+  "engine": {
+    "sha256": "47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc",
+    "bytes": 310000128
+  },
+  "host_sha256": "11a6f2ce0b3c666b842907dc3e4fa5ceb5faeb6ded17cc483c80e8ccb0e6181b",
+  "compiled_inputs_sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c",
+  "setup_sha256": "f3a0e217ae4806056b35990d13dc1501294bc378b934d4a54f669243d4ac6982",
+  "payload_sha256": "293c9ac284505a6b1050651f0abef7bc06eead3311f59736db2334e4213c1094",
+  "gates": [
+    {
+      "name": "exact_compiled_manifest",
+      "passed": true
+    },
+    {
+      "name": "exact_CatHorizon.exe",
+      "passed": true
+    },
+    {
+      "name": "exact_opencode-cli.exe",
+      "passed": true
+    },
+    {
+      "name": "native-build",
+      "passed": true
+    },
+    {
+      "name": "engine-build",
+      "passed": true
+    },
+    {
+      "name": "source-seal",
+      "passed": true
+    },
+    {
+      "name": "compiled-provider-key",
+      "passed": true
+    },
+    {
+      "name": "compiled-gateway",
+      "passed": true
+    },
+    {
+      "name": "compiled-product-final",
+      "passed": true
+    },
+    {
+      "name": "compiled-panels",
+      "passed": true
+    },
+    {
+      "name": "installation",
+      "passed": true
+    },
+    {
+      "name": "installed-ui",
+      "passed": true
+    },
+    {
+      "name": "installed-visual-review",
+      "passed": true
+    },
+    {
+      "name": "history-import",
+      "passed": true
+    },
+    {
+      "name": "compiled_migration_22_checks",
+      "passed": true
+    },
+    {
+      "name": "setup_gui_13_checks",
+      "passed": true
+    },
+    {
+      "name": "requested_relay_compiled_synthetic_response",
+      "passed": true
+    },
+    {
+      "name": "bounded_test_authorship_corrected",
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "analysis/release-0.8.0-native-build.json",
+      "sha256": "a19dd4488f34fa787b3f2053717e4e9929331f8e3ea1972f71f37820cbdb62c9",
+      "bytes": 718
+    },
+    {
+      "path": "analysis/release-0.8.0-engine-build.json",
+      "sha256": "f896a21bde19e57a6df8da0c900077ef16cbed586ea0d5975753bd50156852c7",
+      "bytes": 2452
+    },
+    {
+      "path": "analysis/release-0.8.0-source-seal.json",
+      "sha256": "760fd387d27c8dba2cc228bc430c08ae9e5abb15a79b09b96a9643940bcf5f91",
+      "bytes": 7301
+    },
+    {
+      "path": "analysis/release-0.8.0-compiled-provider-key.json",
+      "sha256": "49d82d34ac10cb55ac299a553369a2fec4e7516fd3d57a70344bb531a6bd455a",
+      "bytes": 4254
+    },
+    {
+      "path": "analysis/release-0.8.0-compiled-gateway.json",
+      "sha256": "fa5678c7cc8b6c5359e750ef33e31032d4aff4a0a965b9553496088c7ec57d42",
+      "bytes": 6757
+    },
+    {
+      "path": "analysis/release-0.8.0-compiled-product-final.json",
+      "sha256": "327d63678a53ee6db0bbf90d341b933e2c667cfc85a54d72eb36794404f1449e",
+      "bytes": 8982
+    },
+    {
+      "path": "analysis/release-0.8.0-compiled-panels.json",
+      "sha256": "7a169b3b83aea59e456b53f987cb0a1a6434ff3c8191c15c910656200893744f",
+      "bytes": 26725
+    },
+    {
+      "path": "analysis/release-0.8.0-installation.json",
+      "sha256": "f2cecc8d481b623e9f52cd92a4e153783e5926081e1cea68747162eaabc42139",
+      "bytes": 4013
+    },
+    {
+      "path": "analysis/release-0.8.0-installed-ui.json",
+      "sha256": "b7377e55638caca16634ca5ed564bb73d76e6300f055ce9c9d685410227be235",
+      "bytes": 3386
+    },
+    {
+      "path": "analysis/release-0.8.0-installed-visual-review.json",
+      "sha256": "fa8c68f75c91dff409ab0c77f469f9f39be9729d4dddc2c4c2920e807dd22c7e",
+      "bytes": 1969
+    },
+    {
+      "path": "analysis/release-0.8.0-history-import.json",
+      "sha256": "df8cbc52cb4cdc6a4c4fbd07e90600471de15e04d368eef8ae7da3c4718f9dfc",
+      "bytes": 1805
+    },
+    {
+      "path": "analysis/release-0.8.0-migration-runtime-candidate-2.json",
+      "sha256": "a4af1dec6ad435554041fbd6970c542dcbd259a0a43b2e3d99f26175e973ab80",
+      "bytes": 7011
+    },
+    {
+      "path": "analysis/release-0.8.0-setup-ui.json",
+      "sha256": "654d596d596a79d826e22b0c6f492a101acae987bf088a0cf5ad832436844d70",
+      "bytes": 1710
+    },
+    {
+      "path": "analysis/release-0.8.0-codex-relay-engine.json",
+      "sha256": "af331c1d0b4cf1ad789e6154e7dca50f85b92a43fc26e6804151b46fe39589ac",
+      "bytes": 2205
+    },
+    {
+      "path": "analysis/release-0.8.0-provider-key-test-authorship.json",
+      "sha256": "d1d2072fe3c88750595143a633396a3c2e42a0f7dba37b76fbb7e2c481cab0c0",
+      "bytes": 6246
+    },
+    {
+      "path": "analysis/release-0.8.0-codex-relay-installed.json",
+      "sha256": "fa77699a30aec890ddf9fc95150647882d21785adf34f27966a61f4cc0d95ccc",
+      "bytes": 2511
+    },
+    {
+      "path": "analysis/release-0.8.0-codex-relay-installed-verified.json",
+      "sha256": "f4f7df01e331c30e20f2ec2e52787ef29fc590b2fb72f2e7b23808702ae4f5f1",
+      "bytes": 2510
+    },
+    {
+      "path": "analysis/release-0.8.0-codex-relay-installed-sse.json",
+      "sha256": "4e46d05cfd33c430a2413361ea5739c851a06c0943b9a7f2e4e61cabb5e0d585",
+      "bytes": 2511
+    }
+  ],
+  "history_copies": {
+    "sessions": 8,
+    "messages": 5452,
+    "idempotence_verified": true,
+    "originals_preserved": true
+  },
+  "publication": "pending_separate_remote_receipt",
+  "runtimeParityVerified": false,
+  "known_limits": [
+    "The relay returned a complete synthetic response through the exact compiled engine; installed attempts and their outcomes have separate receipts. No remote availability guarantee is inferred.",
+    "Passive legacy Studio/WARP status authentication limitations remain documented. New key/import panel requests use their original validated authentication.",
+    "Source and runtime fixtures cover different boundaries; 64 MiB HTTP performance and universal attachment/provider compatibility are not established.",
+    "No new antivirus or Whisper validation was performed. Publication requires independent tag, asset-digest and latest-state verification."
+  ]
+}

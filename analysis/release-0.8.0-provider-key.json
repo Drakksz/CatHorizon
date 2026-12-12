@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "auxiliar 1",
+  "status": "passed_scoped_provider_key_source_validation",
+  "scope": "Backend de consulta, troca e restauração pontual da chave de um provedor configurado. Este recibo registra testes já executados e não representa aceite do produto compilado.",
+  "team_context": {
+    "existing_helpers": 5,
+    "subdelegation": false,
+    "covered_owner": "auxiliar 1: backend de provedores e credenciais",
+    "other_owners": "UI com auxiliar 2, migração de conversas com auxiliar 3; coordenação integra os resultados dos cinco auxiliares.",
+    "other_helper_results_certified_by_this_report": false,
+    "backend_ownership_returned_to_coordinator": true
+  },
+  "files_changed": [
+    {
+      "path": "source/packages/core/src/cathorizon-provider-credentials.ts",
+      "bytes": 5504,
+      "sha256": "91627ac3c00d368f3dbfaf1028a034b66ef877bfd0bf87c2ddf488f3fc065414",
+      "change": "Estado sem segredos e credencial própria da troca pontual. Conserva a credencial do editor completo e a seleção anterior."
+    },
+    {
+      "path": "source/packages/server/src/handlers/cathorizon-provider-proxy.ts",
+      "bytes": 16141,
+      "sha256": "1d93f95f36a7f3090d241d927db674dac06076eaf35dcd912209596e0bff600c",
+      "change": "GET/POST autenticados com verificação de origem para consultar, trocar ou restaurar somente a chave."
+    },
+    {
+      "path": "source/packages/server/test/cathorizon-provider-key.test.ts",
+      "bytes": 15044,
+      "sha256": "9b7610284e50e67916ddcf7dd0f75e3aa126a212c04231626411ba2af4f72bf1",
+      "change": "Dez casos com credenciais sintéticas, XDG temporário obrigatório e preload offline."
+    }
+  ],
+  "diagnosis": [
+    {
+      "path": "source/packages/core/src/gambiarra-custom-providers.ts",
+      "line": 135,
+      "finding": "A descoberta dos provedores locais e importados já existia. A importação automática depende do marcador explícito e conserva o JSONC original."
+    },
+    {
+      "path": "source/packages/core/src/model-resolver.ts",
+      "line": 318,
+      "finding": "A credencial canônica selecionada prevalece sobre a chave configurada. A operação nova reutiliza essa resolução sem regravar modelos ou configuração."
+    },
+    {
+      "path": "source/packages/core/src/config.ts",
+      "line": 372,
+      "finding": "A configuração importada automaticamente continua abaixo da configuração local; um arquivo explícito manual mantém sua prioridade existente."
+    },
+    {
+      "path": "source/packages/core/src/plugin/provider/larpcode-key-rotation.ts",
+      "line": 122,
+      "finding": "O hook de pool múltiplo pode substituir a chave canônica antes do envio. O atalho novo recusa esse caso com HTTP 409 e preserva o conjunto."
+    }
+  ],
+  "api_contract": {
+    "endpoint": "/_cathorizon/provider-proxy/provider/key",
+    "get_query": "id=<id-configurado>",
+    "post_fields": [
+      "id e apiKey literal",
+      "id e restore:true"
+    ],
+    "response_fields": [
+      "ok",
+      "restored, somente no POST",
+      "provider.id",
+      "provider.apiKeyPresent",
+      "provider.keyOverridden",
+      "provider.canRestore",
+      "provider.keyPoolConfigured"
+    ],
+    "literal_key_max_utf8_bytes": 8192,
+    "empty_reference_control_character_and_extra_field_inputs_refused": true,
+    "explicit_multiple_key_pool_save_status": 409,
+    "multiple_key_pool_error_code": "key_pool_configured",
+    "safe_existing_provider_list": "GET /_cathorizon/provider-proxy/providers",
+    "layer_already_registered": "source/packages/server/src/routes.ts:227",
+    "shared_routes_file_edited": false,
+    "legacy_key_alias_added": false,
+    "new_route_returns_secret_values": false,
+    "new_route_calls_upstream": false,
+    "new_route_rewrites_jsonc": false
+  },
+  "validation": {
+    "runtime": "Bun 1.4.4",
+    "command": "py -3.13 -B <TEMP>/opencode/cathorizon-080-provider-key-aux1/run_provider_key_checks.py",
+    "runner_sha256": "8731ec69b163f3349c7b8c40e0e63c555754548b767e445aecb1dc6e9ca27765",
+    "test_command_template": "bun test --no-env-file --no-install --timeout=20000 --preload <PROJECT_ROOT>/tools/test_current_integration.preload.ts <test-file>",
+    "test_working_directory": "source/packages/core",
+    "offline_preload": {
+      "path": "tools/test_current_integration.preload.ts",
+      "bytes": 5547,
+      "sha256": "6b8a78a85d2864f59b69d57e0ab23e19172f013e91224e4acac7c74b42893a32"
+    },
+    "suites": [
+      {
+        "path": "source/packages/server/test/cathorizon-provider-key.test.ts",
+        "passed": 10,
+        "failed": 0,
+        "assertions": 154,
+        "offline_guard_ok": true,
+        "output_log_sha256": "e08673c3b9c79dd777f119303bf9731baac9e685c22034c60979e40f9c6b976d",
+        "guard_receipt_sha256": "c5aaaaeeb4ff33d07740acd9b3b136315ccaa2b3745a67be0ff7b701f5cb59a8"
+      },
+      {
+        "path": "source/packages/core/test/cathorizon-provider-credentials.test.ts",
+        "passed": 13,
+        "failed": 0,
+        "assertions": 56,
+        "offline_guard_ok": true,
+        "output_log_sha256": "5d47c95ca97babbc7c72e4f5d6854efc56f8f34a84a7dfec2310f8b11d7ada03",
+        "guard_receipt_sha256": "c5aaaaeeb4ff33d07740acd9b3b136315ccaa2b3745a67be0ff7b701f5cb59a8"
+      }
+    ],
+    "distinct_tests_passed": 23,
+    "assertions": 210,
+    "repeated_runs_added_to_count": false,
+    "in_memory_http_handler_only": true,
+    "http_listener_started": false,
+    "source_hashes_unchanged_during_final_tests": true,
+    "temporary_xdg_required": true,
+    "synthetic_key_values_absent_from_passing_logs": true,
+    "typecheck": {
+      "command": "bun --no-env-file run <TEMP>/opencode/cathorizon-080-provider-key-aux1/check_provider_key_types.cjs <new-private-result.json>",
+      "helper_sha256": "94c830fafac8227a1a3c6f1c487fc9f6f38ec5597a45e5868f4d78682d58879b",
+      "receipt_sha256": "b573a99a9bb0cba2fa4cb02cf660e0dea7dd73df7977ec9a72185966429a2ab6",
+      "target_files": 4,
+      "reached_files": 1109,
+      "diagnostics": 0,
+      "no_emit": true,
+      "success": true,
+      "scope": "Dois fontes alterados e duas suítes de credenciais; grafo alcançado não equivale a typecheck global."
+    }
+  },
+  "private_evidence": {
+    "root": "<TEMP>/opencode/cathorizon-080-provider-key-aux1",
+    "final_test_receipt": "checks-kbfyxkm1/result.json",
+    "final_test_receipt_sha256": "2d567147b70363fd95bcfeb0f066bc9b7cae439f1249469e48b0d5ba00fb8216",
+    "final_private_report": "provider-key-review-final.json",
+    "final_private_report_sha256": "1906aa65565af09d7ddb09093e7b72ac0b71c577154a107fca51ceb52117a82b",
+    "first_http_attempt": {
+      "receipt": "checks-5tvddqgm/result.json",
+      "status": "failed",
+      "reason": "O guard antigo exigia XDG dentro de TMP, mas ambos eram irmãos na raiz isolada. Falhou antes dos casos HTTP. O guard foi corrigido e a tentativa permanece preservada."
+    },
+    "earlier_http_subset": {
+      "receipt": "checks-wg_rs_n9/result.json",
+      "passed": 9,
+      "assertions": 140,
+      "included_in_final_count": false
+    },
+    "first_typecheck": {
+      "receipt": "types-candidate-1.json",
+      "status": "failed",
+      "diagnostics": 5,
+      "reason": "O verificador herdou geração de declarações do tsconfig. A segunda configuração privada usa noEmit e desativa declaration/emitDeclarationOnly; nenhuma fonte foi alterada para remover os diagnósticos."
+    }
+  },
+  "preservation": {
+    "legacy_full_editor_credential_preserved_and_restorable": true,
+    "existing_user_credentials_preserved": true,
+    "original_and_local_jsonc_bytes_preserved_in_fixtures": true,
+    "endpoint_models_protocol_headers_effort_not_rewritten": true,
+    "file_references_not_copied_into_credentials": true,
+    "operator_credential_bodies_read": false,
+    "operator_credentials_changed": false,
+    "product_global_environment_changed": false,
+    "published_070_reports_or_inventories_edited": false
+  },
+  "limits": [
+    "O resultado aprova somente fonte e fixtures delimitadas; não aprova motor recompilado, UI instalada, instalação, inferência ou publicação 0.8.0.",
+    "As dependências foram reinstaladas pela coordenação; este auxiliar não executou instalação, build, modelo, produto ou rede.",
+    "O endpoint legado GET/POST /_larpcode/custom-providers ainda retorna seu registro completo, incluindo chaves e valores de cabeçalhos. A ausência de segredos neste recibo e na rota nova não se aplica ao contrato legado.",
+    "O editor legado usa chaves retornadas para pré-preencher e reenviar a configuração. Remover esses campos exige alteração coordenada da UI e preservação explícita da chave no POST; nenhuma alteração desse contrato foi aplicada nesta revisão.",
+    "O pool múltiplo permanece no fluxo avançado existente; a troca pontual não o modifica nem simula sucesso quando o hook prevalece.",
+    "Este relatório não constitui prova de autoria, registro de licença ou validação de migração de conversas. Esses escopos pertencem aos respectivos responsáveis."
+  ],
+  "publication": {
+    "performed_by_this_work": false,
+    "status": "separate_coordinator_receipts_required"
+  }
+}

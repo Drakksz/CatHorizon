@@ -37,8 +37,24 @@ function publicProvider(provider: GambiarraCustomProviders.CustomProviderRecord)
   const url = URL.parse(entry.baseURL)
   const baseURL = url ? url.origin + url.pathname : entry.baseURL
   return { ...entry, baseURL, externalProxyRequired: CathorizonProviderProxy.requiresExternalProxy(entry.baseURL),
-    apiKeyPresent: Boolean(apiKey || apiKeys?.length), headerNames: Object.keys(headers ?? {}) }
+     apiKeyPresent: Boolean(apiKey || apiKeys?.length), headerNames: Object.keys(headers ?? {}) }
 }
+
+const keyProvider = (id: unknown) => Effect.try(() => {
+  if (typeof id !== "string" || !/^[a-z0-9][a-z0-9._-]{0,63}$/i.test(id)) return
+  return GambiarraCustomProviders.list().providers.find((provider) => provider.id === id)
+})
+
+const keyStatus = (provider: GambiarraCustomProviders.CustomProviderRecord) => Effect.gen(function* () {
+  const credential = yield* CathorizonProviderCredentials.status(provider.id)
+  return {
+    id: provider.id,
+    apiKeyPresent: Boolean(provider.apiKey || provider.apiKeys?.length || credential.keyPresent),
+    keyOverridden: credential.keyOverridden,
+    canRestore: credential.canRestore,
+    keyPoolConfigured: (provider.apiKeys?.length ?? 0) > 1,
+  }
+})
 
 /** Merge into the authenticated main server route graph; the relay port never exposes management APIs. */
 export const CathorizonProviderProxyLayer = HttpRouter.use((router) => Effect.gen(function* () {
@@ -76,6 +92,50 @@ export const CathorizonProviderProxyLayer = HttpRouter.use((router) => Effect.ge
     const result = yield* Effect.result(Effect.try(() => GambiarraCustomProviders.list()))
     if (result._tag === "Failure") return failure(400, "provider_configuration_invalid", "A configuração existente foi preservada e precisa de revisão.")
     return HttpServerResponse.jsonUnsafe({ ok: true, providers: result.success.providers.map(publicProvider) })
+  }))
+
+  yield* router.add("GET", "/_cathorizon/provider-proxy/provider/key", Effect.gen(function* () {
+    const denied = yield* checkAccess
+    if (denied) return denied
+    const request = yield* HttpServerRequest.HttpServerRequest
+    const id = new URL(request.url, "http://127.0.0.1").searchParams.get("id")
+    const provider = yield* Effect.result(keyProvider(id))
+    if (provider._tag === "Failure") return failure(400, "provider_configuration_invalid", "A configuração existente foi preservada e precisa de revisão.")
+    if (!provider.success) return failure(404, "provider_not_found", "Selecione um provedor configurado.")
+    const result = yield* Effect.result(keyStatus(provider.success))
+    if (result._tag === "Failure") return failure(500, "credential_status_failed", "Não foi possível consultar a credencial do provedor.")
+    return HttpServerResponse.jsonUnsafe({ ok: true, provider: result.success })
+  }))
+
+  yield* router.add("POST", "/_cathorizon/provider-proxy/provider/key", Effect.gen(function* () {
+    const denied = yield* checkAccess
+    if (denied) return denied
+    const input = yield* inputObject
+    const restore = input?.restore === true
+    if (!input || Object.keys(input).some((key) => !["id", "apiKey", "restore"].includes(key)) ||
+        (restore ? Object.hasOwn(input, "apiKey") : input.restore !== undefined ||
+          typeof input.apiKey !== "string" || !input.apiKey.trim() || Buffer.byteLength(input.apiKey) > 8192 ||
+          /[\x00-\x1f\x7f]|\{(?:env|file):/i.test(input.apiKey))) {
+      return failure(400, "invalid_key_update", "Informe id e uma chave literal não vazia, ou id e restore: true.")
+    }
+    const provider = yield* Effect.result(keyProvider(input.id))
+    if (provider._tag === "Failure") return failure(400, "provider_configuration_invalid", "A configuração existente foi preservada e precisa de revisão.")
+    if (!provider.success) return failure(404, "provider_not_found", "Selecione um provedor configurado.")
+    // A multi-key hook replaces canonical authentication later in the request.
+    // Keep its explicitly saved pool intact instead of claiming a single-key update took effect.
+    if (!restore && (provider.success.apiKeys?.length ?? 0) > 1) {
+      return failure(409, "key_pool_configured", "Este provedor usa várias chaves. Edite o conjunto de chaves na configuração avançada.")
+    }
+    // The canonical credential has priority in the resolver. Keep every config byte,
+    // reference, protocol and model untouched; restore selects the previous account.
+    const changed = yield* Effect.result(restore
+      ? CathorizonProviderCredentials.restoreKey(provider.success.id)
+      : CathorizonProviderCredentials.setKey(provider.success.id, input.apiKey as string))
+    if (changed._tag === "Failure") return failure(500, restore ? "credential_restore_failed" : "credential_sync_failed",
+      "Não foi possível concluir a alteração da credencial. Tente novamente.")
+    const result = yield* Effect.result(keyStatus(provider.success))
+    if (result._tag === "Failure") return failure(500, "credential_status_failed", "A alteração foi aplicada, mas não foi possível consultar seu estado.")
+    return HttpServerResponse.jsonUnsafe({ ok: true, restored: restore, provider: result.success })
   }))
 
   yield* router.add("GET", "/_cathorizon/provider-proxy", Effect.gen(function* () {

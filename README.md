@@ -1,4 +1,4 @@
-# CatHorizon 0.7.0 — publicada stable/latest
+# CatHorizon 0.8.0
 
 <p align="center"><img src="assets/cathorizon-cat.png" width="220" alt="Gato CatHorizon com óculos pixelados" /></p>
 
@@ -6,12 +6,80 @@ Aplicativo de programação com IA para Windows x64, com CLI, Auto JB, Auto WARP
 sessões, agentes, CatHorizon Studio, scanner estático offline, extensões, imagem
 e transcrição local Whisper.
 
-**[Baixar CatHorizon 0.7.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.7.0)**
+**[Entrega 0.8.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.8.0)** — publicação pendente de conferência remota.
+· **[Baseline publicado 0.7.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.7.0)**
 · **[Baseline publicado 0.6.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0)**
 · **[Baseline 0.4.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.4.0)**
 · **[Todas as releases](https://github.com/Drakksz/CatHorizon/releases)**
 
-## Atualização 0.7.0
+## Atualização 0.8.0
+
+Esta rodada facilita duas tarefas: alterar a chave de um provedor já configurado
+e trazer conversas OpenCode para continuar no CatHorizon. A entrega local
+`0.8.0` tem motor compilado, instalação/reinstalação e importação real concluídas,
+com provas próprias. A publicação `0.8.0` será comprovada somente pela conferência
+remota; `0.7.0` permanece a última estável publicada já verificada neste documento.
+O aceite local do main passou 18/18 gates em
+[release-0.8.0-acceptance.json](analysis/release-0.8.0-acceptance.json); isso
+não declara publicação remota.
+
+Em **Configurações > Provedores**, use **Alterar chave** na conexão desejada,
+marque **Substituir chave** e confirme em **Salvar chave**. O valor anterior
+fica oculto. A operação preserva endpoint, modelos, protocolo, cabeçalhos,
+reasoning, contas e JSONC original. Há atalhos no seletor de modelos do composer
+e no diálogo de conexões. Restaurar a credencial anterior exige confirmação;
+conjuntos de várias chaves continuam na configuração avançada.
+
+Em **Configurações > Exportar / Importar**, use **Importar conversas do OpenCode**.
+Escolha o JSON nativo, confira a prévia e o projeto de destino e confirme a cópia.
+Arquivo e requisição completa têm teto de 64 MiB. O histórico mantém ordem,
+referências de compactação e origem, com IDs remapeados; reimportar a mesma
+transcrição reconhece a cópia existente. Permissões e automações não são
+restauradas, e chamadas antigas de ferramentas não são executadas. Anexos sem
+bytes têm avisos ou exigem exportação portátil; não há download automático.
+
+A fonte registra chave 23/210, redação legada 8/275, UI 28/28 de fixture,
+migração 21/94 e guards de procedência 16 casos, sem somar reexecuções.
+No motor exato, chave passou 50/50 com nove gerações SSE locais, gateway 56+54
+e migração sintética 22/22 com três SSE locais, histórico completo e idempotência.
+A nova chamada `skill(report)` foi negada antes de carregar conteúdo.
+Setup GUI passou 13/13; instalação e reinstalação separadas, 100% e 39 arquivos
+por fase, com 20 configurações, dois DB/WAL e um JSONC original preservados.
+A UI instalada passou 11/11 e quatro fingerprints do perfil iguais; quatro
+capturas foram revistas pelo main sem achado maior nos recortes.
+
+O relay solicitado respondeu no motor compilado em 16,164 s, HTTP 200/SSE,
+`stop`/`[DONE]`, com pedido sintético por forwarder restrito, sem retry/fallback.
+Os quatro ensaios diretos do relay instalado retornaram HTTP 502 sem texto, em
+13,884 s, 18,13 s, 22,616 s e 31,553 s. Testes temporários no perfil da conexão
+com `Accept: text/event-stream` e `Accept-Encoding: identity` não resolveram;
+ambos foram revertidos e a configuração original, hash
+`71d1a3be4c86a618cee4b8400f8300f8c4503d6626e80fe2c10f0b580e9cc4a9`, foi
+restaurada. Um POST de geração por tentativa; contagem upstream/retries
+desconhecida. O HTTP 200/SSE do motor não converte essas falhas em sucesso.
+
+O produto final passou 105/105 e 12 checks de navegador. O QA separado de
+painéis passou 33 verificações distintas, incluindo 12 de chave e nove de
+importação, com 208 GETs/207 assets e quatro capturas. Studio sem Authorization
+e status WARP com Basic Latin-1 receberam 401 reais nos ensaios delimitados;
+esses limites legados são registrados, sem reparar headers ou aprovar tais fluxos.
+A sincronização `delivery-only` passou dry-run/apply/check-only, conferindo
+1830 fontes, 2983 assets e 236 registros históricos sem alterar inputs compilados.
+A seleção pública registrou 13161 arquivos e zero findings na verificação
+direcionada de chave/caminhos privados; não é detector universal de segredos.
+Esses recibos antecedem os últimos ajustes documentais; o main deve atualizar
+os deliveryInputs e conferir a seleção atual antes de montar o Source ZIP.
+A importação real copiou e verificou 8/8 conversas e 5452 mensagens, com backup,
+idempotência e originais/configurações/credenciais/permissões/sessões anteriores
+preservados. Nenhum pedido de modelo ou replay de ferramenta foi solicitado
+pela importação. As tentativas anteriores continuam falhas nos seus recibos.
+O main corrigiu somente autoria de um teste não compilado, com 4813 inputs e
+236 históricos intactos, sem colisão recuperada ou recompilação.
+Passos em [USO.md](USO.md); [validação](analysis/version-0.8.0-validation.md) e
+[notas da rodada](analysis/release-0.8.0-release-notes.md). Dados privados ficam
+somente no fluxo local; relatórios públicos não contêm chaves ou conversas.
+
+## Baseline publicado 0.7.0
 
 A `0.7.0` adapta novidades da referência `5.6.0` aos fontes CatHorizon.
 O trabalho abrange contas e navegador de Web Models, quota/cooldown por conta,
@@ -47,7 +115,7 @@ Separadamente, Xingchi `xingchi/gpt-6.1-sol` passou 18/18: um prompt e um HTTP
 e perfil/DB temporários removidos. Essa amostra não atesta o modelo físico
 atrás do endpoint nem a disponibilidade de outros provedores.
 
-O pacote local usa setup `4038600c…` e payload `5c211dda…`, com identidades
+O pacote publicado `0.7.0` usa setup `4038600c…` e payload `5c211dda…`, com identidades
 completas em [ENTREGA.md](ENTREGA.md). A GUI do setup passou 13/13 sem instalar;
 instalação e reinstalação reais separadas chegaram a 100%, com 39/39 arquivos
 cada e preservação de 18 configurações, dois arquivos DB/WAL e um JSONC original.
@@ -653,26 +721,30 @@ Bun 1.4.4, Rust e MSVC disponíveis, conclua primeiro a sincronização de
 procedência descrita abaixo. Os comandos seguintes são uma referência; não
 foram executados pelo auxiliar de documentação nesta rodada:
 
-Os exemplos `-Version 0.7.0` descrevem a base congelada. Atualizações futuras
-exigem nova versão conforme SemVer, novo selo/build/manifesto e recibos
-próprios. Não sobrescreva `analysis/release-0.7.0-engine-inputs.json` nem
-reaplique selo completo sobre os inputs publicados. O empacotador cria o
+O exemplo `0.8.0` reaproveita os bytes do motor `20261212-111422-699f40` e
+do host já compilados. O selo `080-stable-candidate-1` e o manifesto próprio
+vinculam 1830 fontes e 2983 assets; o resultado não é aceite integral ou remoto.
+Não sobrescreva os manifestos `0.7.0`/`0.8.0` nem reaplique selo completo
+sobre os inputs congelados. O empacotador cria o
 manifesto da versão somente quando ausente e recusa bytes diferentes se já
 existir. SOURCE editável não garante hash determinístico ou reprodução do
 executável `c37c655f…` por nova compilação.
 
 ```powershell
-bun install --cwd source --frozen-lockfile --ignore-scripts
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.7.0 -BunPath C:\caminho\bun.exe -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.7.0-novo-build
+$engineCli = '.\source\.cathorizon-build\20261212-111422-699f40\cli\cli-windows-x64\bin\opencode.exe'
+$sourceReport = '.\source\.cathorizon-build\20261212-111422-699f40\build-result.json'
+powershell -NoProfile -File tools\build_release.ps1 -Version 0.8.0 -EngineCli $engineCli -SourceBuildReport $sourceReport -SourceBuildInputs .\analysis\release-0.8.0-engine-inputs.json -NativeDesktop .\dist\native\CatHorizon.exe -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.8.0-nova-embalagem
 ```
 
 `build_release.ps1`, sem `-EngineCli`, chama `build_source.ps1 -Target Cli` e
-compila o motor antes de empacotar. O motor atual já foi compilado pelo main;
+compila o motor antes de empacotar. O motor histórico `0.7.0` foi compilado pelo main;
 seu comando registrado foi `powershell -NoProfile -File tools/build_source.ps1
 -Target Cli -Version 0.7.0`. Para reaproveitar bytes aprovados, a coordenação
 informa `-EngineCli`, `-SourceBuildReport`, `-SourceBuildInputs` e
 `-NativeDesktop` correspondentes e confere os hashes. Esta edição documental
-não requer recompilar o motor ou alterar seus assets.
+não executa build. As mudanças funcionais e o HTML `0.8.0` já estão ligados ao
+motor `47ca1cdb…` e manifesto `623341db…`; produto final passou 105/105, com os
+limites legados e resultados de provedores discriminados na validação própria.
 
 Essas opções de reaproveitamento exigem artefatos identificados disponíveis;
 os outputs locais removidos não são uma origem de motor/host para esse comando.
@@ -700,10 +772,14 @@ Não sobrescreva uma saída existente.
 O comando acima é referência para uma reconstrução futura pela coordenação.
 Capturas privadas da instalação não devem ser exportadas.
 
-Para a `0.7.0`, o coordenador usa `tools/sync_070_provenance.py` e
-`tools/test_070_provenance.py`. O modo padrão é `--dry-run`; `--apply --frozen`
+Para a `0.8.0`, o main registrou dry-run/apply/check-only aprovados em
+`analysis/release-0.8.0-source-seal.json`, com 236 históricos preservados e
+`planned_writes: []` no check. O coordenador usa `tools/sync_080_provenance.py` e
+`tools/test_080_provenance.py`, com 16 casos de guard no recibo novo. O baseline
+independente preserva o histórico publicado `070`; a prova anterior de 14 casos
+não é reescrita. O modo padrão é `--dry-run`; `--apply --frozen`
 ocorre somente após encerrar as edições concorrentes e identificar a revisão.
-Os guards revistos passaram 22 casos em
+No histórico `0.7.0`, os guards passaram 22 casos em
 `analysis/release-0.7.0-provenance-web-inheritance-fix.json`, incluindo os 20
 anteriores. Herança MIT legada exige registro e bytes históricos exatos,
 inclusive a captura compilada para os assets web; cópias recuperadas não ganham

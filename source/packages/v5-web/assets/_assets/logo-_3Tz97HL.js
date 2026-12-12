@@ -525,6 +525,7 @@ import { i as qe } from "./i18n-Ce8SjTLp.js";
 import { r as Je } from "./toast-BWEndE8g.js";
 import { n as Ye, t as Xe } from "./reduced-nsQJmDHw.js";
 import { G as Ze, H as Qe, K as $e, V as et, W as tt, i as nt } from "./host-apis-CxL00Ts6.js";
+import { C as useProviderSettings } from "./host-apis-CxL00Ts6.js";
 import { C as rt, E as it, S as at, _ as ot, b as st, g as ct, h as lt, i as ut, m as dt, o as ft, p as pt, u as mt, w as ht, y as gt } from "./language-BrHO2Rsk.js";
 import { n as _t, r as vt } from "./encode-DO9V0ZMq.js";
 import { a as yt, i as bt, o as xt, r as St } from "./path-m0dFCAHb.js";
@@ -7225,6 +7226,7 @@ function Yc() {
   })()];
 }
 function Xc(e) {
+  const providerSettings = useProviderSettings();
   let t = Ge(),
     n = ut(),
     r = Uc({
@@ -7642,7 +7644,12 @@ function Xc(e) {
                 return n.t(`dialog.model.search.placeholder`);
               },
               get trailing() {
-                return [m(Kt, {
+                return [m(Y, {
+                  size: `small`, variant: `ghost-muted`,
+                  "data-cathorizon-provider-keys-shortcut": `composer`,
+                  onClick: () => { t.close(); providerSettings.open(`providers`); },
+                  children: `Alterar chave`
+                }), m(Kt, {
                   placement: `top`,
                   gutter: 4,
                   get value() {

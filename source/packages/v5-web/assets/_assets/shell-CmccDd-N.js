@@ -39,6 +39,11 @@ import { DialogServer as Mn } from "./dialog-BfSWgPxa.js";
 import { n as Nn, r as Pn, t as Z } from "./row-bjb2OIaN.js";
 import { t as Q } from "./tabs-DWZmoxcf.js";
 import { createWebModelsPanel, createClientIntegrationsPanel, updatePanelLabel } from "./cathorizon-client-integrations.js";
+import { providerRequestFailure, providerCredentialFields } from "./cathorizon-provider-feedback.js";
+import { OpenCodeImportPanel } from "./cathorizon-session-import.js";
+import { ProviderKeyDialog } from "./cathorizon-provider-key.js";
+import { localManagementHeaders } from "./cathorizon-local-management.js";
+import { useImportedConversationOpener } from "./index-DQ8o4doe.js";
 import { T as createUpdateSignal, N as watchUpdateChange, P as disposeUpdatePanel } from "./solid-DqNkeKnl.js";
 var Fn = [`Vibecoding`, `Programando`, `Vibecodando`, `Desenvolvendo`, `Codificando`, `Crackeando`, `Planejando`],
   In = [0, 2, 3, 5];
@@ -771,13 +776,7 @@ function wr() {
         http: t
       }] : [];
     })),
-    a = e => {
-      if (e.password) return {
-        authorization: `Basic ${vt({
-          password: e.password
-        })}`
-      };
-    },
+    a = e => localManagementHeaders(e),
     o = async () => {
       let t = i()[0];
       if (!t) {
@@ -1181,13 +1180,7 @@ var Tr = g(`<div data-action=settings-auto-accept-permissions>`),
           };
         }
       }),
-      C = () => {
-        let e = S(),
-          t = {};
-        return e?.http?.password && (t.authorization = `Basic ${vt({
-          password: e.http.password
-        })}`), t;
-      };
+      C = () => localManagementHeaders(S());
     n(() => {
       let e = S();
       e?.http?.url && fetch(new URL(`/_larpcode/rich-presence`, e.http.url), {
@@ -2595,13 +2588,7 @@ function oa() {
     });
   return {
     connection: t,
-    headers: () => {
-      let e = t(),
-        n = {};
-      return e?.http?.password && (n.authorization = `Basic ${vt({
-        password: e.http.password
-      })}`), n;
-    }
+    headers: () => localManagementHeaders(t())
   };
 }
 var sa = e => {
@@ -2612,7 +2599,7 @@ var sa = e => {
       [l, d] = o(e.initial?.id ?? ``),
       [f, p] = o(!!(e.initial?.id || e.editing)),
       [h, g] = o(e.initial?.baseURL ?? ``),
-      [_, b] = o(e.initial?.apiKey ?? ``),
+      [_, b] = o(``),
       [x, C] = o(e.initial?.package ?? ia[0].value),
       [w, T] = o((e.initial?.models ?? []).map(e => e.id).join(`
 `)),
@@ -2665,7 +2652,10 @@ var sa = e => {
                 })
               }),
               n = await t.json().catch(() => ({}));
-            if (!t.ok || !n.ok) throw Error(n.error?.message ?? `HTTP ${t.status}`);
+            if (!t.ok || !n.ok) {
+              M(providerRequestFailure(t, n, `probe`));
+              return;
+            }
             const discovered = n.models ?? [];
             let i = discovered.map(model => model.id);
             if (i.length === 0) {
@@ -2680,8 +2670,8 @@ var sa = e => {
               o = Array.from(new Set([...a, ...i]));
             T(o.join(`
 `)), P(`${i.length} modelo(s) detectado(s) automaticamente.`);
-          } catch (e) {
-            M(e instanceof Error ? e.message : String(e));
+          } catch {
+            M(providerRequestFailure(void 0, void 0, `probe`));
           } finally {
             D(!1);
           }
@@ -2727,7 +2717,7 @@ var sa = e => {
                 id: a,
                 name: i().trim() || a,
                 baseURL: o,
-                apiKey: _().trim(),
+                ...providerCredentialFields([_().trim()].filter(Boolean)),
                 package: x(),
                 // Unedited model settings remain owned by the backend's JSONC merge.
                 models: s.map(id => {
@@ -2747,15 +2737,18 @@ var sa = e => {
               })
             }),
             l = await c.json().catch(() => ({}));
-          if (!c.ok || !l.ok || !l.provider) throw Error(l.error?.message ?? `HTTP ${c.status}`);
+          if (!c.ok || !l.ok || !l.provider) {
+            M(providerRequestFailure(c, l, `save`));
+            return;
+          }
           A({
             variant: `success`,
             icon: `circle-check`,
             title: `Provider salvo`,
-            description: `${l.provider.name} salvo no CatHorizon (${l.provider.models.length} modelos).`
+            description: `Conexão salva no perfil CatHorizon.`
           }), e.onSaved?.(l.provider), t.close();
-        } catch (e) {
-          M(e instanceof Error ? e.message : String(e));
+        } catch {
+          M(providerRequestFailure(void 0, void 0, `save`));
         } finally {
           k(!1);
         }
@@ -2844,7 +2837,7 @@ var sa = e => {
                 i = r.nextSibling,
                 a = t.nextSibling.firstChild,
                 o = a.nextSibling;
-              return y(i, `data-cathorizon-provider-field`, `apiKey`), y(i, `autocomplete`, `new-password`), y(o, `data-cathorizon-provider-field`, `package`), v(r, () => n.t(`gb.providers.apiKey`)), i.$$input = e => b(e.currentTarget.value), y(i, `spellcheck`, !1), v(a, `Protocolo da API`), o.addEventListener(`change`, e => C(e.currentTarget.value)), v(o, u(s, {
+              return y(i, `data-cathorizon-provider-field`, `apiKey`), y(i, `autocomplete`, `new-password`), y(i, `placeholder`, `Deixe vazio para manter a chave atual`), y(o, `data-cathorizon-provider-field`, `package`), v(r, () => n.t(`gb.providers.apiKey`)), i.$$input = e => b(e.currentTarget.value), y(i, `spellcheck`, !1), v(a, `Protocolo da API`), o.addEventListener(`change`, e => C(e.currentTarget.value)), v(o, u(s, {
                 get each() { return cathorizonProtocolChoices(x()); },
                 children: e => (() => {
                   var t = Qi();
@@ -3006,6 +2999,13 @@ var sa = e => {
           }
         }));
       },
+      openKey = provider => t.show(() => u(ProviderKeyDialog, {
+        get connection() { return i.connection(); },
+        providerID: provider.id,
+        providerName: provider.name,
+        onSaved: () => { x(); e.onChanged?.(); },
+        onAdvanced: () => C(provider)
+      })),
       w = async t => {
         let n = i.connection();
         if (!(!n?.http?.url || _())) {
@@ -3106,6 +3106,12 @@ var sa = e => {
                     get children() { return u(q, { children: e.overridden ? `Importado com alterações locais` : `Importado` }); }
                   }), null), v(s, () => e.baseURL), v(c, u(G, {
                     size: `normal`,
+                    variant: `neutral`,
+                    "data-cathorizon-provider-action": `key`,
+                    onClick: () => openKey(e),
+                    children: `Alterar chave`
+                  }), null), v(c, u(G, {
+                    size: `normal`,
                     variant: `ghost-muted`,
                     "data-cathorizon-provider-action": `edit`,
                     onClick: () => C(e),
@@ -3174,13 +3180,7 @@ var la = g(`<div class="flex items-center gap-2"><code class="rounded-[6px] bord
         let e = t.list.find(e => `http` in e && e.http?.url);
         return e && `http` in e ? e : void 0;
       }),
-      O = () => {
-        let e = D(),
-          t = {};
-        return e?.http?.password && (t.authorization = `Basic ${vt({
-          password: e.http.password
-        })}`), t;
-      },
+      O = () => localManagementHeaders(D()),
       k = async () => {
         let e = D();
         if (e?.http?.url) try {
@@ -4730,13 +4730,7 @@ function Qo() {
       let t = e.list.find(e => `http` in e && e.http?.url);
       return t && `http` in t ? t : void 0;
     }),
-    n = () => {
-      let e = t(),
-        n = {};
-      return e?.http?.password && (n.authorization = `Basic ${vt({
-        password: e.http.password
-      })}`), n;
-    };
+    n = () => localManagementHeaders(t());
   return {
     connection: t,
     request: async (e, r) => {
@@ -6420,13 +6414,7 @@ var is = g(`<label class="flex flex-col gap-1"><span class="text-[11px] font-med
         let e = i.list.find(e => `http` in e && e.http?.url);
         return e && `http` in e ? e : void 0;
       }),
-      f = () => {
-        let e = d(),
-          t = {};
-        return e?.http?.password && (t.authorization = `Basic ${vt({
-          password: e.http.password
-        })}`), t;
-      },
+      f = () => localManagementHeaders(d()),
       m = async () => {
         let e = d();
         if (e?.http?.url) try {
@@ -6615,13 +6603,7 @@ var _s = g(`<span>`),
         let e = t.list.find(e => `http` in e && e.http?.url);
         return e && `http` in e ? e : void 0;
       }),
-      i = () => {
-        let e = r(),
-          t = {};
-        return e?.http?.password && (t.authorization = `Basic ${vt({
-          password: e.http.password
-        })}`), t;
-      },
+      i = () => localManagementHeaders(r()),
       [a, l] = o([]),
       [d, f] = o(!0),
       [p, g] = o(!1),
@@ -10100,13 +10082,7 @@ var pu = e => {
         let e = f.list.find(e => `http` in e && e.http?.url);
         return e && `http` in e ? e : void 0;
       }),
-      O = () => {
-        let e = D(),
-          t = {};
-        return e?.http?.password && (t.authorization = `Basic ${vt({
-          password: e.http.password
-        })}`), t;
-      },
+      O = () => localManagementHeaders(D()),
       k = async () => {
         let e = D();
         if (e?.http?.url) try {
@@ -12196,13 +12172,7 @@ var cd = g(`<span class=project-settings-extension-row-description>`),
         let e = d.list.find(e => `http` in e && e.http?.url);
         return e && `http` in e ? e : void 0;
       }),
-      _ = () => {
-        let e = g(),
-          t = {};
-        return e?.http?.password && (t.authorization = `Basic ${vt({
-          password: e.http.password
-        })}`), t;
-      },
+      _ = () => localManagementHeaders(g()),
       y = () => {
         let e = {
           directory: i().directory
@@ -12870,6 +12840,7 @@ function Rd() {
   })();
 }
 function zd() {
+  const openImported = useImportedConversationOpener();
   let e = W(),
     t = U(),
     n = We(),
@@ -12973,7 +12944,11 @@ function zd() {
         value: `export`,
         class: `settings-panel`,
         get children() {
-          return u(Es, {});
+          return [u(OpenCodeImportPanel, {
+            get connection() { return l(); },
+            get directory() { return f(); },
+            onOpen: result => openImported(l(), result)
+          }), u(Es, {})];
         }
       }), u(Q.Content, {
         value: `general`,

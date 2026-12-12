@@ -7,6 +7,132 @@ Rust/Tao/Wry/WebView2, motor Bun/TypeScript, CLI, sessões, agentes, Auto JB,
 Auto WARP/Tor, Marketplace, extensões, imagem e transcrição local Whisper.
 Preserve os recursos existentes e as preferências salvas ao evoluir o programa.
 
+## Atualização atual: 0.8.0 — entrega local e preparação pré-publicação
+
+A minor `0.8.0` atende ao pedido de facilitar a troca de chaves de Xingchi,
+AgentRouter e outros provedores e copiar conversas OpenCode para continuar
+no CatHorizon. A ação **Alterar chave**, com **Substituir chave** e **Salvar chave**,
+troca somente a credencial da conexão. Endpoint, modelos, protocolos,
+cabeçalhos, reasoning, outras contas e JSONC original são preservados.
+Restauração exige confirmação própria; pool múltiplo retorna 409 e permanece
+na configuração avançada. O formulário completo vazio omite chave/pool e
+valores de cabeçalhos desconhecidos, sem limpeza implícita.
+
+A importação usa JSON nativo `{info,messages}` ou `{data:{info,messages}}`,
+com teto de 64 MiB tanto para o arquivo quanto para a requisição completa.
+Mantém ordem, remapeia IDs/`keepID`, exige pai antes das filhas e reconhece
+reimportação idêntica sem duplicar a cópia continuada. Origem alterada ou outro
+destino gera conflito. Permissões e automações da origem não são ativadas;
+chamadas antigas são dados sem execução. Anexos sem bytes geram aviso ou
+recusa de referência `media:`; não há download automático. Dados pessoais
+como chaves, IDs, títulos, corpos, DBs e capturas não entram em docs/repo/assets.
+
+Os mesmos cinco auxiliares mantêm os escopos de `analysis/release-0.8.0-team.json`:
+
+1. Auxiliar 1: backend de provedores e credenciais, com testes focados.
+2. Auxiliar 2: interface de chaves/importação e fixtures de navegador.
+3. Auxiliar 3: compatibilidade e transferência de sessões.
+4. Auxiliar 4: exportação privada, seleção e revisão independente da migração.
+5. Auxiliar 5: procedência e documentação após definição dos contratos.
+
+O main mantém versões, rotas compartilhadas, inventários, build/instalação
+seriais, migração pessoal e publicação. O main transferiu ao auxiliar 5 somente
+`source/packages/v5-web/assets/docs/index.html` para badge `0.8.0` e guias de
+chave/importação. CSS/JS/ícones não são editados. O HTML fica congelado antes
+do build para o main inventariar a adaptação com `NOASSERTION`, sem alterar
+origens ou licenças. Não subdelegar. A documentação desta rodada usa os seis
+textos gerais e novos `analysis/version-0.8.0-validation.md` e
+`analysis/release-0.8.0-release-notes.md`; os recibos e textos `0.7.0` em
+`analysis/` permanecem imutáveis, sem reutilizar seus subjects como freeze `080`.
+
+Provas de fonte, sem soma de rodadas: chave pontual 23 testes/210 asserções,
+grafo de tipos 1109 sem diagnósticos; redação do editor legado, 8/275 e grafo
+1121 sem diagnósticos, em recibo separado posterior. UI tem 28/28 checks de
+fixture, incluindo prévia JSON sintética de cerca de 52 MB, sem upload desse
+arquivo. Migração tem 21/94 e quatro roots de tipos/grafo 1106 sem diagnósticos.
+Essas suítes de fonte não são prova de instalação ou importação pessoal.
+Os 24 checks da revisão UI anterior permanecem históricos, sem soma às reexecuções.
+
+`tools/sync_080_provenance.py` e `tools/test_080_provenance.py` estão congelados
+com o main. O recibo `analysis/release-0.8.0-provenance-history-fix.json` passou
+16 testes offline, incluindo os 14 anteriores e duas regressões. O P2 de
+histórico editável foi corrigido com pin do baseline independente do commit
+publicado `5207e8c…`: 255 entradas, das quais 236 históricas são imutáveis.
+Alterar recibo e linha juntos, omitir/adicionar histórico ou mudar metadados
+é recusado. O recibo original de 14 casos fica intacto. Essas provas não
+aplicam selo real. Preservam manifesto `070`, origens `5.0.1`/`5.6.0` e exigem
+evidência dos bytes exatos para MIT novo, mantendo `NOASSERTION` recuperado.
+O host `0.8.0` passou no build do main, identificado em
+`analysis/release-0.8.0-native-build.json`, sem iniciar motor ou importar sessões.
+O main aplicou o selo `080-stable-candidate-1`, com dry-run/apply/check-only
+aprovados, `planned_writes: []` no check e 236 linhas históricas preservadas.
+O motor `20261212-111422-699f40`, 310000128 bytes, tem SHA-256
+`47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc`.
+O manifesto `analysis/release-0.8.0-engine-inputs.json`, SHA-256
+`623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c`,
+vincula 1830 fontes e 2983 assets. Build não equivale a aceite integral.
+
+No motor exato, chave passou 50/50 com nove gerações SSE de fixture e gateway
+56+54. Setup GUI passou 13/13 sem instalar nessa prova. Instalação e reinstalação
+reais separadas concluíram em 100%, 39 arquivos cada, preservando por fase 20
+configurações, dois DB/WAL e um JSONC original. A UI instalada passou 11/11,
+com quatro fingerprints do perfil iguais e sem modelo; quatro capturas foram
+revistas pelo main sem blocker ou achado maior nesses recortes. Não se infere
+prova adicional de armazenamento do browser. Cleanup da UI encerrou o Job
+próprio de forma forçada, root parado/árvore encerrada, espera 0 e exit 1.
+
+`analysis/release-0.8.0-codex-relay-engine.json` registra uma resposta sintética
+do relay solicitado no motor exato: HTTP 200/SSE, 16,164 s, `stop`/`[DONE]`,
+por forwarder loopback restrito a um pedido, sem retry ou fallback. Não prova
+o modelo físico remoto ou o fluxo do relay instalado. Quatro tentativas diretas
+retornaram HTTP 502 sem texto em 13,884 s, 18,13 s, 22,616 s e 31,553 s.
+Testes temporários no perfil da conexão com `Accept: text/event-stream` e
+`Accept-Encoding: identity` falharam e foram revertidos; a configuração original,
+hash `71d1a3be4c86a618cee4b8400f8300f8c4503d6626e80fe2c10f0b580e9cc4a9`, foi
+restaurada. Um POST por tentativa; contagem upstream/retries desconhecida.
+O produto final passou 105/105 e 12 checks de navegador; o agregado anterior
+101/103 permanece falha histórica. O QA separado de painéis passou 33 checks
+distintos, incluindo 12 de chave e nove de importação, com 208 GETs/207 assets
+e quatro capturas. Studio sem Authorization e WARP Basic Latin-1 receberam 401
+reais nos ensaios; o wrapper os observou sem reparar headers. São limites
+legados conhecidos, sem aprovação desses fluxos ou promessa de console limpo.
+O `delivery-only` passou dry-run/apply/check-only, conferindo 1830 fontes,
+2983 assets e 236 registros históricos sem alterar inputs compilados. A seleção
+pública revisou 13161 arquivos e encontrou zero findings no scan direcionado;
+isso não é detector universal de segredos.
+O delivery-only e esse scan precedem os últimos ajustes documentais. Os
+deliveryInputs de validação/notas agora divergem; main deve sincronizar os hashes
+finais e conferir a seleção atual antes de gerar o Source ZIP.
+A migração compilada candidata 2 passou 22/22 com três SSE locais,
+histórico completo/idempotência e negação
+de `skill(report)` antes de carregar conteúdo; as tentativas anteriores continuam
+falhas. O main concluiu a importação real: 8/8 conversas e 5452 mensagens
+copiadas/verificadas, backup presente e idempotência aprovada. Originais,
+configurações, credenciais, permissões e sessões anteriores foram preservados;
+nenhum pedido de modelo ou replay histórico foi solicitado. A tentativa offline
+anterior falha permanece histórica. O aceite local do main passou 18/18 gates
+em `analysis/release-0.8.0-acceptance.json`; publicação exige conferência remota
+própria.
+
+O recibo `analysis/release-0.8.0-provider-key-test-metadata-review.json` confirma
+autoria ausente na linha CURRENT de um teste não compilado. Caminho e bytes não
+constam da referência `5.6.0` nem do inventário/compilado `070`; a recusa do guard
+`sync_040` não demonstra colisão recuperada. O main aplicou a correção de uma
+linha via Plan, em `analysis/release-0.8.0-provider-key-test-authorship.json`,
+preservando 4813 inputs/236 históricos, sem alterar teste, motor, manifesto ou
+relaxar guards globais. O helper temporário do auxiliar só preparou o plano.
+
+O freeze `analysis/release-0.8.0-docs-prebuild.json` permanece histórico intacto:
+oito textos `080` e HTML incorporado, sem hash de si próprio ou do ZIP final.
+Os oito textos atuais recebem provas pós-build; o HTML continua imutável.
+O recibo final `analysis/release-0.8.0-docs-final.json` identifica os oito textos
+desta entrega local pré-publicação e preserva o freeze pré-build histórico.
+
+A estável publicada continua `v0.7.0`, 31 assets, tag no commit
+`d352f0c4ef403b308da75855d0fd2e1b91a828a3` e atualização documental da branch
+`5207e8c435ad176781b51a719c1fe245b85b3cce`. As seções `0.7.0` abaixo conservam
+esse histórico; não aprovam antecipadamente os fluxos `0.8.0`.
+
 ## Equipe obrigatória: coordenador e cinco agentes auxiliares
 
 Toda solicitação de trabalho neste projeto exige **cinco agentes auxiliares**.
@@ -87,10 +213,10 @@ auxiliares cumprem seus escopos sem criar uma segunda equipe.
 - `assets/`: marca própria de gato; `tools/`: builds, empacotamento e validações.
 - `analysis/`: evidências e relatórios; `analysis/build-output-history/`:
   documentos arquivados pela limpeza; `notices/`: origens e licenças.
-- `source/.cathorizon-build/` e `dist/`: saídas geradas, sem builds ou releases
-  locais após a limpeza identificada `0.7.0`. O script `smoke-source.ps1`
-  preservado no primeiro diretório é código, não um executável compilado.
-  A distribuição atual é a release online `v0.7.0`, stable/latest, com 31 assets.
+- `source/.cathorizon-build/` e `dist/`: saídas geradas. A entrega local `0.8.0`
+  usa o motor `20261212-111422-699f40` e `dist/release-0.8.0-candidate-1`.
+  O script `smoke-source.ps1` é código, não um executável compilado.
+  A última distribuição online comprovada é `v0.7.0`, stable/latest, com 31 assets.
   Confira `analysis/release-0.7.0-publication-verification.json`. Tag, Source ZIP
   e assets publicados permanecem imutáveis; a instalação local foi preservada.
 - `analysis/build-output-history/`: documentos e manifestos arquivados antes
@@ -130,7 +256,7 @@ igual às cópias canônica/Desktop conferidas antes da remoção dos pacotes lo
 A `0.6.0` abaixo é baseline histórico. A limpeza dos nove escopos foi concluída
 com fontes editáveis, instalação/perfil, snapshot, referências e evidências preservados.
 
-### Estado e propriedade da atualização 0.7.0
+### Histórico de estado e propriedade da atualização 0.7.0
 
 As comparações das 35 famílias estão em
 `analysis/release-0.7.0-{provider-delta,ui-delta,integration-delta,feature-coverage,reference-plan}.json`.
@@ -143,7 +269,7 @@ P2 dos clientes foram transferidas exclusivamente ao auxiliar 5 e estão congela
 com contrato público preservado. Main mantém PC, motion, rotas, versões,
 inventários, build serial e publicação. Não subdelegar.
 
-Nesta rodada pós-publicação, auxiliar 5 edita exclusivamente oito textos não compilados:
+Na rodada pós-publicação `0.7.0`, auxiliar 5 editou oito textos não compilados:
 `AGENTS.md`, `README.md`, `USO.md`, `ENTREGA.md`, `docs/README.md`,
 `docs/source-map.md`, `analysis/version-0.7.0-validation.md` e
 `analysis/release-0.7.0-release-notes.md`. Os freezes
@@ -312,7 +438,7 @@ A primeira falha `ValueError: Expected release unavailable` após criar o
 draft teve zero uploads. O main retomou o mesmo plano, commit e draft
 `478991412`, conforme `analysis/release-0.7.0-publication-recovery.json`.
 
-Use `tools/sync_070_provenance.py` na rodada atual, preservando os sincronizadores
+Na rodada histórica `0.7.0` foi usado `tools/sync_070_provenance.py`, preservando os sincronizadores
 históricos. Os 1.517 módulos e 22 textos de origem `5.0.1` conservam sua
 causalidade; adaptações motivadas pelos JS `5.6.0` recebem vínculos novos.
 Os 944 módulos/mapas estruturais não são fontes autorais recuperados. Material
@@ -1143,20 +1269,21 @@ criados pelo teste e seus descendentes identificados.
 
 ## Compilação e verificações
 
-Use Bun `1.4.4`, dependências do lockfile e Rust/MSVC x64. Estes comandos são a
-referência da base congelada `0.7.0`, não uma instrução para sobrescrever a
-release publicada. Atualizações futuras exigem nova versão conforme SemVer,
-novo selo, build, manifesto e recibos próprios. A partir da raiz:
+Use Bun `1.4.4`, dependências do lockfile e Rust/MSVC x64. O exemplo abaixo
+reaproveita motor/host `0.8.0` já identificados, sob coordenação do main e em
+saída livre. Não é resultado de execução documental nem pedido de recompilação.
+Preserve os manifestos `0.7.0`/`0.8.0` e seus bytes capturados.
+A partir da raiz:
 
 ```powershell
-$bun = "$env:LOCALAPPDATA\npm-cache\_npx\9ec17c29a94a501f\node_modules\bun\bin\bun.exe"
-& $bun install --cwd source --frozen-lockfile --ignore-scripts
-powershell -NoProfile -File tools\build_release.ps1 -Version 0.7.0 -BunPath $bun -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.7.0-novo-build
-python -B tools\verify_release.py dist\release-0.7.0-novo-build
+$engineCli = '.\source\.cathorizon-build\20261212-111422-699f40\cli\cli-windows-x64\bin\opencode.exe'
+$sourceReport = '.\source\.cathorizon-build\20261212-111422-699f40\build-result.json'
+powershell -NoProfile -File tools\build_release.ps1 -Version 0.8.0 -EngineCli $engineCli -SourceBuildReport $sourceReport -SourceBuildInputs .\analysis\release-0.8.0-engine-inputs.json -NativeDesktop .\dist\native\CatHorizon.exe -EngineDependencies "$env:LOCALAPPDATA\Programs\CatHorizon\engine\deps" -OutputDirectory .\dist\release-0.8.0-nova-embalagem
+python -B tools\verify_release.py dist\release-0.8.0-nova-embalagem
 ```
 
 Sem `-EngineCli`, `build_release.ps1` chama o builder do motor, não apenas o
-host. O comando separado já executado para o motor desta rodada foi
+host. O comando separado executado para o motor histórico `0.7.0` foi
 `powershell -NoProfile -File tools/build_source.ps1 -Target Cli -Version 0.7.0`.
 O reaproveitamento de artefatos exige `-EngineCli`, `-SourceBuildReport`,
 `-SourceBuildInputs` e `-NativeDesktop` compatíveis, com hashes verificados e
@@ -1182,11 +1309,11 @@ recusa diretórios existentes. Use uma saída identificada para um novo build e
 preserve apenas saídas ainda necessárias a uma validação em andamento. Os
 outputs finais publicados removidos não são requisito para futuras atualizações.
 
-Para reconstruir somente o instalador após existir um payload `0.7.0` validado,
+Para reconstruir somente o instalador após existir um payload `0.8.0` validado,
 em uma saída livre e com metadados compatíveis:
 
 ```powershell
-powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.7.0-novo-build\CatHorizon-Payload.zip -OutputPath .\dist\release-0.7.0-installer-rebuild\CatHorizon-Setup.exe
+powershell -NoProfile -File tools\build_installer.ps1 -PayloadPath .\dist\release-0.8.0-nova-embalagem\CatHorizon-Payload.zip -OutputPath .\dist\release-0.8.0-installer-rebuild\CatHorizon-Setup.exe
 ```
 
 Rode testes proporcionais às mudanças e as verificações exigidas pelo componente,
@@ -1892,7 +2019,7 @@ Diferencie sempre:
   30 selftests/78 caches; ID `larpcode-ink` faltava, CSS Ink já passava;
   `color-mix` é caso separado. Main aprovou 18 gates locais e concluiu a equipe;
   oito textos em `analysis/release-0.7.0-docs-final.json`, sem editar compilados.
-- **Estado atual:** `0.7.0` publicada stable/latest, commit
+- **Estado no fechamento `0.7.0`:** publicada stable/latest, commit
   `d352f0c4ef403b308da75855d0fd2e1b91a828a3`, 31 assets e Desktop 31/31
   conferidos antes de remover os três pacotes locais. Nove escopos de limpeza
   concluídos: 118546 arquivos, 18.812.233.766 bytes lógicos e 5869 junctions.

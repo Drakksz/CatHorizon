@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "scope": "Exact current independently authored handler/test records; no reclassification of recovered chunks.",
+  "records": [
+    {
+      "path": "packages/server/src/handlers/cathorizon-provider-proxy.ts",
+      "sha256": "1d93f95f36a7f3090d241d927db674dac06076eaf35dcd912209596e0bff600c",
+      "bytes": 16141,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Current extension of the existing independently authored CatHorizon management handler: key-only status/update/restore composes the canonical Credential service. No recovered implementation copied."
+    },
+    {
+      "path": "packages/server/test/cathorizon-provider-key.test.ts",
+      "sha256": "9b7610284e50e67916ddcf7dd0f75e3aa126a212c04231626411ba2af4f72bf1",
+      "bytes": 15044,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "New synthetic key-only HTTP contracts written for 0.8.0; no operator credentials or recovered transcript bodies."
+    }
+  ]
+}

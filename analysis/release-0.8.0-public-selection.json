@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "success": true,
+  "selected_files": 13161,
+  "findings": [],
+  "selection_digest": "6164af599b7d839325dd57dfe63905ba89579f47d750bc85841cb0e2778cbe29",
+  "scope": "Exact source exporter selection scanned for the supplied relay key and forbidden profile/build paths.",
+  "limits": [
+    "A targeted key and selection scan, not a universal secret detector.",
+    "No personal transcript, profile file or database is selected or published by this check."
+  ]
+}

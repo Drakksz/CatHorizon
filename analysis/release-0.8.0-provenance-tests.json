@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "auxiliar-5",
+  "session": "ses_da30ff5acffezKuEZdxYklT5Z0",
+  "status": "new_080_tools_frozen_14_offline_tests_passed_no_real_seal",
+  "scope": "Especialização aditiva em imports privados do sincronizador 070, com preservação de histórico 070 e anteriores, identidade compilada anterior, herança de autoria e proteção pós-build. Somente dois helpers novos, este recibo e o plano documental novo; oito textos existentes, fontes funcionais, inventários, versões, equipe e ferramentas históricas não foram editados por este auxiliar.",
+  "tools": [
+    {"path": "tools/sync_080_provenance.py", "bytes": 15044, "sha256": "a4810ff6f99f6fba359f19447278671bb50eccff8baca5d3ba4e2aec53fae766"},
+    {"path": "tools/test_080_provenance.py", "bytes": 22553, "sha256": "e601a0c085fc4f9e8795bc832c92b577d5d29389a5c48227fc51af8af04fc85d"}
+  ],
+  "contracts": {
+    "current_version": "0.8.0",
+    "previous_version": "0.7.0",
+    "previous_compiled_manifest": "analysis/release-0.7.0-engine-inputs.json",
+    "previous_compiled_manifest_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09",
+    "current_compiled_manifest_created_by_sync": false,
+    "snapshot": "previousProductRelease registra hash da integração 070 antes das escritas, revisão e manifesto compilado anterior. O previousProductRelease anterior entra na história sem duplicação; a repetição 080 preserva o snapshot.",
+    "historical_delivery": "Registros de entrega versionados anteriores a 080, incluindo root reports e helpers 070, são conferidos antes dos coletores e mantêm hash, tamanho, razão e metadados originais. Aceita bytes públicos sanitizados ou locais já vinculados, sem atualizar um registro histórico alterado.",
+    "recovery": "Mantém origem 5.0.1-recovered.2 e catálogo selado 5.6.0 herdado. Cópia/derivação recuperada tem precedência sobre reivindicação MIT e conserva NOASSERTION e vínculo adicional 5.6.0.",
+    "authorship": "Herança conserva atribuição e prova anterior somente para os bytes exatos inventariados, também conferidos com a captura anterior quando presente. Fonte independente nova/editada exige root JSON 080 ligado aos bytes e origem, sem criar autoria por caminho. MIT web legado exige correspondência com captura compilada. Provas antigas exatas são reutilizadas sem gerar novas identidades 080.",
+    "evidence": "include-evidence admite root release-0.8.0 JSON/MD, excluindo team e o manifesto compilado; a seleção inválida não altera parcialmente a lista. Validação de autoria também recusa esses dois documentos como prova.",
+    "delivery_only": "Reutiliza os guards herdados para conferir cada input compilado, manter a revisão e recusar fonte/asset alterado após build. Só a integração de entrega pode ser atualizada; manifesta anterior/atual não é reescrita pelo selo.",
+    "versions": "Versões próprias source/native/defaults e fallback V5 080 devem estar definidos pelo main. O helper confere esses campos, sem os alterar.",
+    "apply": "Default somente leitura; CLI conserva --apply --frozen. Escritas autorizadas preservam preimages 080 e recusam mudança concorrente. Nesta prova, apply ocorreu somente em fixtures descartáveis."
+  },
+  "validation": {
+    "command_equivalent": "py -3.13 -B tools/test_080_provenance.py -v",
+    "observed_runner": "Python 3.13 por stdin: unittest sobre o módulo novo, AST/compile em memória antes dos testes e conferência dos hashes dos dois helpers ao terminar.",
+    "tests": 14,
+    "passed": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 1.377,
+    "ast_and_compile_in_memory": "PASS",
+    "tool_bytes_stable_during_final_run": true,
+    "evidence_log": "<TEMP>/opencode/cathorizon080-provenance-final-20261212-124624.log",
+    "evidence_log_sha256": "f56f737384f82c18b9750bc7e62826ee34c6d7e56a802322b1b5950dce91a6c5",
+    "earlier_run": "12/12 anteriores passaram antes de duas regressões adicionais e recusa explícita de team/manifest como autoria. Os 12 não são somados aos 14.",
+    "fixture_location": "TemporaryDirectory exclusivo sob Temp/opencode; dados inertes e sem dependências do aplicativo.",
+    "synthetic_full_plan": "O coletor base de 1517 módulos é substituído somente no teste de integração pequeno; os estágios externos reais 070/080, histórico, autoria, catálogo, snapshot, writers e idempotência são exercitados normalmente.",
+    "real_delivery_planner_in_fixture": true,
+    "fixture_apply_only": true,
+    "full_real_dry_run_executed": false,
+    "old_test_suites_reexecuted": false
+  },
+  "real_tree_read_only_check": {
+    "result": "PASS",
+    "operation": "Construção de Plan sobre o inventário atual, somente para identidade anterior e registros históricos; não executa build_plan, delivery_plan ou apply na árvore real.",
+    "historical_delivery_inputs_verified": 236,
+    "previous_compiled_source_entries": 1828,
+    "previous_compiled_web_entries": 2979,
+    "previous_compiled_total_entries": 4807,
+    "compiled_source_bytes_rehashed": false,
+    "integration_version_observed": "0.7.0",
+    "integration_snapshot_sha256_observed": "e6dabc1aabe33f9b39486a9e619ff913cc719286f585b08c27892ae12aae26a6",
+    "writes": 0,
+    "limits": "Contagens referem-se ao manifesto anterior preservado, não a um build 080. A árvore funcional está em edição pelos demais responsáveis; o dry-run completo do main deve usar os contratos e registros finais."
+  },
+  "preserved": [
+    {"path": "tools/sync_070_provenance.py", "bytes": 29220, "sha256": "b007b92d293c3aa27dc8dd8ae0d9af6143c28ac6ce1f5eeecb90e6bb0449acbc"},
+    {"path": "tools/test_070_provenance.py", "bytes": 32959, "sha256": "75f40c4fdd2227d7e7f63e3953386bf3692a36cac5094761cbde46827cf6861d"},
+    {"path": "analysis/release-0.7.0-engine-inputs.json", "bytes": 891453, "sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09"},
+    {"path": "analysis/release-0.7.0-docs-final.json", "bytes": 16712, "sha256": "9cb2b7d9829783806b32fed791dcf840767f6653c37334d30a8dbba98dcde727"},
+    {"path": "analysis/release-0.7.0-docs-published.json", "bytes": 19321, "sha256": "fc8f0f908b2023041c47ea2d97ae2c9f74a7127b7ecf926f0bda29054ea7c74f"}
+  ],
+  "freeze": {
+    "tool_count": 2,
+    "edits_complete": true,
+    "ownership_returned_to_main": true,
+    "source_inventory_or_version_changes_by_aux5": 0,
+    "eight_existing_document_changes_by_aux5": 0,
+    "source_privacy": "Sem leitura de perfil, DB pessoal, credenciais ou conversas privadas; logs e fixtures não contêm esses valores.",
+    "subdelegation": false,
+    "real_seal_build_product_model_installation_network_or_github_executed": false,
+    "next_owner": "Main integra os registros finais de 080 e executa seus gates após os freezes dos demais responsáveis. A prova deste helper não aplica selo nem aprova produto, migração pessoal ou publicação."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "status": "passed_compiled_engine_synthetic_relay_generation",
+  "recorded_at_utc": "2026-12-12T15:07:25.315587Z",
+  "engine": {
+    "path": "source/.cathorizon-build/20261212-111422-699f40/cli/cli-windows-x64/bin/opencode.exe",
+    "sha256": "47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc",
+    "bytes": 310000128,
+    "compiled_inputs": "analysis/release-0.8.0-engine-inputs.json",
+    "compiled_inputs_sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c"
+  },
+  "provider": "codex-relay",
+  "base_url": "https://codex-relay.codes/v1",
+  "model_requested": "claude-opus-5-5",
+  "protocol": "OpenAI Chat Completions",
+  "product_generation_endpoint": "/api/experimental/generate/text",
+  "synthetic_prompt": true,
+  "personal_history_sent": false,
+  "upstream_requests": 1,
+  "redirects_followed": 0,
+  "retries": 0,
+  "request": {
+    "body_sha256": "6d27149cd8054f3898420bbfb35687a7ddfa14574dbfe300f4c65770cbc94915",
+    "model": "claude-opus-5-5",
+    "message_count": 1,
+    "message_roles": ["user"],
+    "stream": true,
+    "stream_options": {"include_usage": true},
+    "max_tokens": null,
+    "max_completion_tokens": null,
+    "canonical_headers_present": {
+      "User-Agent": true,
+      "x-opencode-client": true,
+      "x-opencode-session": true
+    }
+  },
+  "response": {
+    "product_http_status": 200,
+    "upstream_http_status": 200,
+    "content_type": "text/event-stream",
+    "bytes": 1158,
+    "json_frames": 5,
+    "finish_reasons": ["stop"],
+    "done_sentinel": true,
+    "exact_synthetic_marker": true,
+    "elapsed_seconds": 16.164
+  },
+  "cleanup": {
+    "owned_engine_exited": true,
+    "owned_job_tree_terminated": true,
+    "profile_disposable": true
+  },
+  "limits": [
+    "The request used the exact compiled engine and a disposable profile through a one-request loopback relay to the explicitly requested HTTPS endpoint.",
+    "This is one synthetic response; it does not establish availability or the physical model behind the remote relay.",
+    "This is not an installed-app UI or full release acceptance test."
+  ]
+}

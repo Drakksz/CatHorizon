@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "success": false,
+  "installed_version_tested": "0.7.0",
+  "engine_sha256": "c37c655f33f010b69e11da232ffa6db396aa4011ccb26c7f3d84dd2d3ed65537",
+  "provider": "codex-relay",
+  "model": "claude-opus-5-5",
+  "baseURL": "https://codex-relay.codes/v1",
+  "protocol": "OpenAI Chat Completions",
+  "provider_saved": true,
+  "model_requests": 1,
+  "model_returned_text": false,
+  "private_history_sent": false,
+  "original_jsonc_preserved": true,
+  "existing_sessions_preserved": true,
+  "elapsed_seconds": 11.363,
+  "product_http_status": 502,
+  "model_error_class": "provider_request_failed",
+  "error_class": "ValueError",
+  "error": "requested_provider_validation_failed",
+  "cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true,
+    "scope": "private Job assigned before engine creation",
+    "forced_owned_job": true
+  },
+  "unrelated_provider_configuration_preserved": true,
+  "unrelated_credentials_preserved": true,
+  "unrelated_configuration_preserved": true,
+  "recorded_at_utc": "2026-12-12T13:53:24.090295+00:00",
+  "limits": [
+    "One requested provider/model through the installed CatHorizon; this does not establish the physical model behind the relay.",
+    "Only a synthetic short prompt was sent; no conversation migration history was sent to the provider.",
+    "Configuration and credential edits for this new provider were explicitly requested; other settings and original JSONC are checked separately."
+  ]
+}

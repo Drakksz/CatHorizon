@@ -1,4 +1,137 @@
-# CatHorizon 0.7.0 — publicação stable/latest e limpeza concluídas
+# CatHorizon 0.8.0 — entrega local pré-publicação
+
+A atualização atende ao pedido de editar chaves com menos passos e copiar
+conversas OpenCode para continuar no CatHorizon. A entrega local `0.8.0` tem
+motor compilado, produto 105/105, instalação/reinstalação e importação real
+concluídas. A publicação `0.8.0` aguarda conferência remota; não é declarada
+por este documento. O aceite local passou 18/18 gates em
+`analysis/release-0.8.0-acceptance.json`. A última estável publicada já comprovada
+continua `0.7.0`.
+
+Contratos disponíveis em fonte: **Alterar chave**, com substituição e restauração
+confirmadas, sem regravar endpoint/modelos/protocolo/JSONC; importação de JSON
+nativo com prévia, confirmação e teto de 64 MiB para arquivo e requisição completa.
+A cópia remapeia IDs e referências, preserva ordem e reconhece reimportação
+idêntica. Permissões/automação não são ativadas e ferramentas antigas não executam.
+Anexos sem bytes têm avisos ou exigem exportação portátil, sem download implícito.
+
+Provas próprias, sem somar reexecuções:
+
+- Chave pontual: 23 testes/210 asserções, quatro roots/grafo 1109 sem diagnósticos.
+- Editor legado sanitizado: 8/275 e três roots/grafo 1121 sem diagnósticos,
+  em recibo posterior separado. Campos omitidos preservam valores internos.
+- UI: 28/28 checks de fixture e prévia JSON grande sintética, sem upload dessa amostra;
+  a revisão anterior de 24 checks permanece histórica, sem soma das rodadas.
+- Migração: 21/94, quatro roots/grafo 1106 sem diagnósticos; contexto/novo turno
+  exercitados sem modelo, ferramenta ou histórico pessoal.
+- Procedência: 16 casos, incluindo os 14 anteriores e duas regressões do P2
+  corrigido com baseline independente. Não foi aplicado selo real por essa prova.
+
+O host `0.8.0` foi compilado pelo main: 2111488 bytes, SHA-256
+`11a6f2ce0b3c666b842907dc3e4fa5ceb5faeb6ded17cc483c80e8ccb0e6181b`,
+em `analysis/release-0.8.0-native-build.json`. A prova do host não inicia o motor.
+Separadamente, o selo `080-stable-candidate-1` passou em dry-run/apply/check-only,
+com `planned_writes: []` no check e 236 registros históricos preservados.
+
+O motor V5 `20261212-111422-699f40`, Bun `1.4.4`, tem 310000128 bytes, SHA-256
+`47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc`.
+O [manifesto compilado](analysis/release-0.8.0-engine-inputs.json), SHA-256
+`623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c`,
+vincula 1830 fontes e 2983 assets. O [build](analysis/release-0.8.0-engine-build.json)
+e o [selo](analysis/release-0.8.0-source-seal.json) têm recibos separados.
+
+- [Chave compilada](analysis/release-0.8.0-compiled-provider-key.json): 50/50,
+  nove gerações SSE locais sintéticas e nenhuma inferência externa. O wrapper
+  carregou o catálogo global antes de gerar; a tentativa anterior HTTP 404 permanece falha.
+- [Gateway](analysis/release-0.8.0-compiled-gateway.json): 56+54 no motor exato,
+  com fixtures locais e sem inferência remota.
+- [Setup GUI](analysis/release-0.8.0-setup-ui.json): 13/13, sem instalar nessa prova.
+  Setup de 355031552 bytes, SHA-256
+  `f3a0e217ae4806056b35990d13dc1501294bc378b934d4a54f669243d4ac6982`;
+  payload de 353228405 bytes, SHA-256
+  `293c9ac284505a6b1050651f0abef7bc06eead3311f59736db2334e4213c1094`.
+- [Instalação e reinstalação](analysis/release-0.8.0-installation.json): 100%
+  e 39 arquivos por fase, com 20 configurações, dois DB/WAL e um JSONC original
+  preservados por fase, registro/PATH/atalhos/scripts conferidos. Roots saíram
+  em 0; a reinstalação exigiu cleanup forçado somente no Job próprio.
+- [UI instalada](analysis/release-0.8.0-installed-ui.json): 11/11, quatro
+  fingerprints do perfil iguais e 187 assets conferidos, sem modelo ou escrita
+  de configurações pelo harness. A captura adicional de aparência do browser
+  não foi executada. Cleanup forçado do Job próprio: root parado/árvore encerrada,
+  espera 0 e exit 1. A [revisão visual](analysis/release-0.8.0-installed-visual-review.json)
+  examinou quatro capturas privadas, sem blocker ou achado maior nesses recortes.
+- [Relay no motor](analysis/release-0.8.0-codex-relay-engine.json): pedido
+  sintético `claude-opus-5-5` por forwarder loopback restrito a um pedido;
+  HTTP 200/SSE, 16,164 s, `stop`/`[DONE]`, sem retry/fallback. Não atesta o
+  modelo físico remoto nem a UI instalada do relay.
+
+O [produto final](analysis/release-0.8.0-compiled-product-final.json) passou
+105/105, com 12 checks reais de navegador, no motor e manifesto exatos.
+O agregado anterior 101/103 permanece falha histórica.
+[Painéis compilados](analysis/release-0.8.0-compiled-panels.json) passaram
+33 checks distintos, incluindo 12 de chave e nove de importação; 208 GETs/207
+assets sem divergência de hash e quatro capturas privadas revistas.
+Studio sem Authorization e WARP Basic Latin-1 receberam 401 reais; o wrapper
+observa esses GETs passivos legados sem reparar headers. O recibo não declara
+console limpo ou aprovação dos demais caminhos legados/bloqueados. A
+sincronização `delivery-only` passou dry-run/apply/check-only, verificando
+1830 fontes, 2983 assets e 236 históricos; check-only não tinha writes e os
+inputs compilados ficaram intactos. A seleção pública verificou 13161 arquivos,
+zero findings no scan direcionado de chave/caminhos proibidos; não é detector
+universal de segredos. Esses recibos antecedem os últimos ajustes documentais;
+os deliveryInputs de validação/notas agora divergem dos bytes finais. Main deve
+sincronizar os hashes e conferir a seleção atual antes de gerar o Source ZIP. A
+[migração compilada candidata 2](analysis/release-0.8.0-migration-runtime-candidate-2.json)
+passou 22/22 e três SSE locais: histórico completo na continuação, ordem,
+IDs/`keepID`/pais e idempotência; a nova `skill(report)` foi negada antes de
+carregar conteúdo. A [primeira tentativa](analysis/release-0.8.0-migration-runtime.json)
+e a candidata 1 continuam falhas de fixture preservadas.
+Os 21/94 Bun repetidos continuam prova de fonte, sem somar a reexecução.
+A [importação real](analysis/release-0.8.0-history-import.json) concluiu
+8/8 conversas e 5452 mensagens copiadas e verificadas, com backup presente e
+idempotência aprovada. Originais/configurações/credenciais/permissões/sessões
+anteriores ficaram preservados; não foi solicitado modelo ou replay histórico.
+A tentativa inicial offline falha conserva seu resultado. Quatro tentativas de
+relay instalado estão nos recibos [primeiro](analysis/release-0.8.0-codex-relay-installed.json),
+[segundo](analysis/release-0.8.0-codex-relay-installed-verified.json),
+[terceiro](analysis/release-0.8.0-codex-relay-installed-sse.json) e
+[quarto](analysis/release-0.8.0-codex-relay-installed-identity.json): HTTP 502
+sem texto em 13,884 s, 18,13 s, 22,616 s e 31,553 s. Testes temporários no
+perfil da conexão com `Accept: text/event-stream` e `Accept-Encoding: identity`
+falharam e foram revertidos; configuração original restaurada, hash
+`71d1a3be4c86a618cee4b8400f8300f8c4503d6626e80fe2c10f0b580e9cc4a9`. Um POST
+por tentativa; upstream/retries não instrumentados. A amostra HTTP 200 do motor
+não reclassifica essas falhas.
+Publicação é comprovada somente por recibo remoto próprio.
+
+O [review de metadados](analysis/release-0.8.0-provider-key-test-metadata-review.json)
+confirma a linha CURRENT sem autoria de um teste fora do compilado. Não há
+match de caminho/bytes na referência `5.6.0` ou registro no baseline `070`.
+O main aplicou a [correção estreita](analysis/release-0.8.0-provider-key-test-authorship.json)
+via Plan/preimage, só quatro campos dessa linha, preservando 4813 inputs e 236
+históricos. A recusa genérica `sync_040` não prova colisão. O teste, o motor e o
+manifesto não mudaram; os helpers congelados e guards globais foram preservados.
+
+Os seis textos gerais, validação/notas novas e o HTML dos Docs têm suas
+identidades históricas em `analysis/release-0.8.0-docs-prebuild.json`, intacto.
+O HTML permanece congelado no motor, com `NOASSERTION`; CSS/JS/ícones intactos.
+O recibo final `analysis/release-0.8.0-docs-final.json` identifica os oito textos
+pós-build desta entrega local pré-publicação. Nenhum documento inclui hash do
+Source ZIP que o contém.
+
+Os mesmos cinco auxiliares têm escopos em `analysis/release-0.8.0-team.json`.
+Main mantém selo/inventários, build serial, QA integrado, instalação,
+migração pessoal e publicação. Dados privados não integram esta entrega documental.
+Estado e limites em [validação 0.8.0](analysis/version-0.8.0-validation.md) e
+[notas da rodada](analysis/release-0.8.0-release-notes.md).
+
+## Baseline publicado 0.7.0
+
+A estável conferida continua `v0.7.0`, 31 assets, tag no commit
+`d352f0c4ef403b308da75855d0fd2e1b91a828a3` e branch documental `5207e8c…`.
+As seções abaixo descrevem essa entrega e sua limpeza histórica, sem atribuir
+à `0.8.0` seus testes, artefatos ou resultados pessoais. Os recibos e textos
+`0.7.0` em `analysis/`, tag, ZIP e assets são preservados.
 
 A minor `0.7.0` incorpora diferenças da referência `5.6.0` sobre o baseline
 publicado `0.6.0`. O [plano de referência](analysis/release-0.7.0-reference-plan.json)

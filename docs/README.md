@@ -1,11 +1,92 @@
 # Documentação própria CatHorizon
 
 O site canônico está em `source/packages/v5-web/assets/docs/`. A documentação
-da árvore atual acompanha a `0.7.0` publicada stable/latest, com 31 assets
-conferidos. A `0.6.0` é o baseline histórico. Os guias descrevem contratos existentes, sem anunciar
-recursos planejados como já implementados ou herdar provas da versão anterior.
+da árvore atual acompanha a entrega local `0.8.0`, compilada e instalada,
+com importação real concluída. Produto final passou 105/105 e navegador 12/12.
+O aceite local do main passou 18/18 gates em `analysis/release-0.8.0-acceptance.json`.
+A publicação `0.8.0` exige conferência remota própria; a última estável publicada
+já comprovada neste documento é `0.7.0`, com 31 assets. Cada prova conserva seu alcance.
 
-## Atualização 0.7.0
+## Chaves e importação na 0.8.0
+
+O badge neutro `0.8.0` não anuncia publicação. O HTML ganhou os passos de
+**Alterar chave**, **Substituir chave**, **Salvar chave** e restauração confirmada,
+além de **Importar conversas do OpenCode** em **Exportar / Importar**. O menu do
+projeto também abre a importação. A prévia antecede a confirmação e não exibe
+o corpo da transcrição. Há novos destinos internos `provedores-chave`,
+`sessoes-importar` e `api-chave-historico`, sem novos scripts ou recursos externos.
+
+O main transferiu somente `index.html` ao auxiliar 5 na fase pré-build. O HTML foi
+congelado antes de compilar e inventariado pelo main, mantendo
+`NOASSERTION`. CSS/JS/ícones e a marca oficial de gato conservaram seus bytes.
+O recibo `analysis/release-0.8.0-docs-prebuild.json` identifica os oito textos
+e o HTML daquela revisão e permanece intacto. O recibo final
+`analysis/release-0.8.0-docs-final.json` identifica os oito textos pós-build.
+O HTML compilado, o freeze pré-build e textos `070` em `analysis/` ficam imutáveis.
+
+Chave pontual tem prova 23/210 e tipos 1109/0. A redação posterior do editor
+legado tem recibo próprio 8/275 e tipos 1121/0; omitir chave/pool/cabeçalhos
+preserva o valor interno, sem devolvê-lo ao formulário. UI tem 28/28 checks de
+fixture com prévia JSON grande sintética, sem upload dessa amostra. Migração
+tem 21/94 e quatro roots/grafo 1106 sem diagnósticos. Não somar essas rodadas
+ou confundir a prévia com importação real do arquivo grande.
+
+O limite é de 64 MiB para arquivo e requisição completa, incluindo seu envelope.
+Formato nativo, ordem, IDs, `keepID`, pais e reimportação têm contrato próprio.
+Permissões e automações da origem não são ativadas; anexos sem bytes têm
+avisos ou recusa, sem download automático. Os guards `080` têm 16 casos após
+o P2 de histórico editável, com o baseline independente fixado por SHA-256;
+a prova anterior de 14 casos permanece histórica. O selo real
+`080-stable-candidate-1` passou dry-run/apply/check-only, com check sem writes
+e 236 históricos preservados. Motor `47ca1cdb…`, 310000128 bytes, e manifesto
+`623341db…` vinculam 1830 fontes/2983 assets. O HTML conserva 50269 bytes e
+SHA-256 `06321a96edae024c46f2dfcdac239fc24545e53b2fb1ce1a1156c59e19f07714`.
+Depois da compilação, `delivery-only` passou dry-run/apply/check-only, conferindo
+os 4813 inputs e 236 históricos sem alterar inputs compilados. O scan de seleção
+pública cobriu 13161 arquivos, zero findings direcionados; não é detector
+universal de segredos.
+Esses recibos antecedem os últimos ajustes dos oito textos: os deliveryInputs
+de validação/notas e o scan não identificam os bytes finais. O main deve atualizar
+os hashes e conferir a seleção antes de montar o Source ZIP.
+
+As provas compiladas registram chave 50/50 com nove SSE locais e gateway 56+54.
+Setup GUI passou 13/13 sem instalar; instalação/reinstalação reais separadas
+passaram em 100%/39 arquivos por fase, com 20 configurações, dois DB/WAL e um
+JSONC original preservados. UI instalada passou 11/11, quatro fingerprints do
+perfil iguais e quatro capturas revistas pelo main, sem achado maior no recorte.
+O relay respondeu no motor por forwarder restrito, HTTP 200/SSE em 16,164 s,
+`stop`/`[DONE]`, sem retry/fallback. Quatro tentativas diretas instaladas
+retornaram 502 sem texto em 13,884 s, 18,13 s, 22,616 s e 31,553 s.
+`Accept: text/event-stream` e `Accept-Encoding: identity` foram testados
+temporariamente no perfil da conexão, sem corrigir; ambos foram revertidos e a
+configuração original restaurada, hash `71d1a3be4c86a618cee4b8400f8300f8c4503d6626e80fe2c10f0b580e9cc4a9`.
+Um POST por ensaio; contagem upstream/retries desconhecida. Configurações,
+opções, chaves, JSONC e sessões foram preservados.
+O QA de painéis passou 33 checks distintos, incluindo 12 de chave e nove de
+importação, com 208 GETs/207 assets e quatro capturas privadas revistas.
+Studio sem Authorization e WARP com Basic Latin-1 receberam 401 reais nos
+ensaios; o wrapper observou os GETs passivos sem reparar headers. São limites
+legados, sem aprovação desses fluxos ou alegação de console limpo. O agregado
+anterior 101/103 permanece falha histórica. A migração compilada candidata 2
+passou 22/22 com três SSE locais, histórico
+completo e idempotência; `skill(report)` foi negada antes de carregar conteúdo.
+Tentativas anteriores ficam como falhas. O main completou só a autoria de um
+teste não compilado, preservando 4813 inputs e 236 históricos, sem colisão
+recuperada. A importação real concluiu 8/8 conversas e 5452 mensagens,
+com backup/idempotência verificados e originais/configurações/credenciais/
+permissões/sessões anteriores preservados. Não solicitou modelo ou replay
+histórico. A falha offline anterior permanece histórica. Publicação remota e
+sucesso de todos os provedores não são declarados por esses resultados.
+
+[Validação 0.8.0](../analysis/version-0.8.0-validation.md) e
+[mapa de fontes](source-map.md) vinculam contratos e evidências. Nesta rodada,
+somente verificações estáticas dos documentos/links são executadas pelo auxiliar;
+não há execução de produto, navegador, modelo, build ou publicação.
+
+## Histórico publicado 0.7.0
+
+As identidades e provas abaixo pertencem ao HTML e ao motor publicados `0.7.0`.
+O hash do HTML antigo não identifica o arquivo editado para `0.8.0`.
 
 O [mapa de fontes](source-map.md) separa Web Models, integrações de clientes e
 compatibilidade de UI/wallpaper por contrato e responsável. Implementações,
@@ -237,16 +318,17 @@ Abrir `index.html` diretamente em `file://` não resolve URLs absolutas `/docs/`
 
 Edite os arquivos canônicos diretamente; não mantenha uma segunda cópia HTML.
 Confira os contratos no [mapa de fontes](source-map.md) antes de alterar os guias.
-Nesta rodada, o main é proprietário exclusivo dos assets incorporados; auxiliar 5
-mantém os oito textos não compilados. O freeze desses textos está em
-`analysis/release-0.7.0-docs-published.json`; o freeze pré-publicação
+Nesta fase `0.8.0`, o auxiliar 5 mantém os oito textos e somente o HTML
+incorporado transferido pelo main. O freeze pré-build desses nove arquivos
+está em `analysis/release-0.8.0-docs-prebuild.json`. As identidades antigas
+permanecem em `analysis/release-0.7.0-docs-published.json`; o freeze pré-publicação
 `analysis/release-0.7.0-docs-final.json` e os recibos anteriores
 `analysis/release-0.7.0-docs-prebuild-2.json`,
 `analysis/release-0.7.0-docs-prebuild.json` e
 `analysis/release-0.7.0-docs.json` permanecem históricos, sem regeneração.
 Preserve campos, métodos HTTP, números, negações e limites. Credenciais dos
 exemplos são placeholders; não inserir conteúdo do perfil nem capturas privadas.
-Novos resultados pertencem a `analysis/version-0.7.0-validation.md`; os recibos
+Novos resultados pertencem a `analysis/version-0.8.0-validation.md`; os recibos
 `0.6.0` permanecem congelados. O P3 histórico continua `NOASSERTION`.
 Uma revisão futura de autoria exige evidência específica e inventário de
 uma nova revisão, sob responsabilidade do main. Nesta entrega, os três

@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "auxiliar 3",
+  "status": "passed_scoped_session_migration_source_validation",
+  "scope": "Camada de cópia local de transcrições nativas fornecidas em JSON, com serviço transacional canônico, handler autenticado e fixtures sintéticas. Não representa migração pessoal ou aceite do produto compilado.",
+  "team_context": {
+    "existing_helpers": 5,
+    "subdelegation": false,
+    "covered_owner": "auxiliar 3: compatibilidade, handler e fixtures de transferência de sessões",
+    "other_owners": {
+      "auxiliar_1": "Backend de provedores e credenciais; resultado não certificado por este recibo.",
+      "auxiliar_2": "Interface de chaves/importação; resultado não certificado por este recibo.",
+      "auxiliar_4": "Exportação privada, seleção e revisão independente; corpos privados não foram abertos por este auxiliar.",
+      "auxiliar_5": "Procedência e documentação; sincronizador não foi executado por este auxiliar.",
+      "coordinator": "Rotas compartilhadas, versões, inventários, build, instalação, migração pessoal e publicação."
+    },
+    "source_ownership_returned_to_coordinator": true
+  },
+  "files_changed": [
+    "source/packages/core/src/cathorizon-session-migration.ts",
+    "source/packages/server/src/handlers/cathorizon-session-migration.ts",
+    "source/packages/core/test/cathorizon-session-migration.test.ts",
+    "source/packages/server/test/cathorizon-session-migration.test.ts",
+    "analysis/release-0.8.0-session-migration.json"
+  ],
+  "records": [
+    {
+      "path": "packages/core/src/cathorizon-session-migration.ts",
+      "bytes": 15137,
+      "sha256": "322986e87081f49f4a76b3116bb937289ebdd973057b9f8e67b19cf93a7beb14",
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Camada nova escrita nesta rodada para validar JSON fornecido, calcular procedência, remapear IDs e preparar uma cópia inerte. Usa SessionTransfer.Service.import por composição; não copia a implementação recuperada do serviço, do banco ou do runtime."
+    },
+    {
+      "path": "packages/server/src/handlers/cathorizon-session-migration.ts",
+      "bytes": 3633,
+      "sha256": "baabf2c9ac34017e45d3c83052e4935464f347f78c3d3dd9b5fe34ddb8c5bfcd",
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Handler novo escrito nesta rodada para o contrato CatHorizon de migração. Compõe autenticação canônica e leitura HTTP limitada, sem copiar implementação recuperada, criar autenticação paralela ou editar routes.ts."
+    },
+    {
+      "path": "packages/core/test/cathorizon-session-migration.test.ts",
+      "bytes": 20813,
+      "sha256": "c3d0ca1041dce96052d7f0e91528dc4b4f3dfcb8ba93145d5e59f4dd168adcd2",
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Quatorze casos novos com transcrições, resultados de ferramentas e identificadores exclusivamente sintéticos. Reutilizam as interfaces e fixtures canônicas por import; não contêm corpos de sessões pessoais nem código recuperado copiado."
+    },
+    {
+      "path": "packages/server/test/cathorizon-session-migration.test.ts",
+      "bytes": 5586,
+      "sha256": "87b143551b65dec5efa59e941d60f6007e03a8aeefb2622e784c82d63ad14421",
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Sete casos HTTP novos com credenciais e corpos sintéticos, sem listener, produto instalado ou sessões reais. Exercitam autenticação, origem, limite de leitura e respostas do handler novo."
+    }
+  ],
+  "api_contract": {
+    "method": "POST",
+    "endpoint": "/_cathorizon/session-migration/import",
+    "handler_module": "source/packages/server/src/handlers/cathorizon-session-migration.ts",
+    "layer_export": "sessionMigrationLayer",
+    "factory_export": "makeSessionMigrationLayer",
+    "required_services": ["ServerAuth.Config", "Session.Service", "SessionTransfer.Service"],
+    "request": {
+      "source": {"format": "opencode-session-transfer", "instanceId": "identidade estável da instância de origem"},
+      "location": {"directory": "diretório local absoluto escolhido no destino"},
+      "transcript": {"info": "Session.Info nativo", "messages": "SessionMessage.Info[] em ordem de exportação"}
+    },
+    "native_export_envelope": "Usar o conteúdo data de GET /api/experimental/session/:sessionID/export como transcript; não incluir novamente o wrapper data.",
+    "response_fields": ["sessionID", "imported", "alreadyImported", "counts", "warnings"],
+    "count_fields": ["messages", "toolResults", "inlineAttachments", "unavailableAttachments"],
+    "error_status": {
+      "400": ["invalid_input", "invalid_transcript", "attachment_bytes_required"],
+      "401": ["authentication_required"],
+      "403": ["local_management_required", "origin_refused"],
+      "409": ["source_changed", "destination_conflict", "parent_not_imported"],
+      "413": ["limit_exceeded"],
+      "415": ["json_required"],
+      "500": ["migration_failed"],
+      "503": ["server_authentication_required"]
+    },
+    "shared_routes_file_edited": false,
+    "route_registration_observed_during_this_review": true,
+    "registration_evidence": "Main registrou o import em source/packages/server/src/routes.ts:62 e a camada no array HTTP em :231, após CatHorizonClientIntegrationsLayer. Conferência somente leitura; sem typecheck integrado das rotas neste escopo.",
+    "registration_owner": "coordenador",
+    "history_listing_or_export_endpoint_added": false,
+    "request_accepts_source_paths_or_remote_urls": false,
+    "response_returns_history_or_credentials": false
+  },
+  "migration_behavior": {
+    "canonical_import": "SessionTransfer.Service.import; uma criação e seu callback de commit transacional nativo.",
+    "session_identity": "ses_ + SHA-256(JSON.stringify([format, instanceId, sourceSessionID]))",
+    "message_identity": "msg_ + SHA-256(JSON.stringify([format, instanceId, sourceSessionID, sourceMessageID]))",
+    "source_digest": "SHA-256 da transcrição JSON com chaves de objetos ordenadas e ordem dos arrays preservada.",
+    "provenance_metadata": "Session.metadata.cathorizonSessionMigration; schemaVersion, format, instanceId, sourceSessionID, sourceHash, destino, contagens, avisos e metadata histórica encapsulada.",
+    "idempotence": "Hash de origem idêntico reutiliza a cópia, mesmo após novo turno local e renomeação; não compara o histórico já continuado com o export original.",
+    "changed_source": "Conflito source_changed, sem append, sincronização contínua ou sobrescrita da cópia.",
+    "changed_requested_destination": "Conflito destination_conflict para a mesma identidade de origem.",
+    "concurrent_identical_requests": "Uma criação; a solicitação concorrente reconhece a cópia comprometida pelo serviço nativo.",
+    "parent_links": "parentID remapeado exige pai anteriormente copiado da mesma instância para o mesmo destino. Não aponta para um ID original local coincidente.",
+    "compaction_links": "metadata.keepID deve existir na transcrição recebida e é remapeado para a mensagem copiada.",
+    "other_operational_links": "metadata.sessionID, metadata.parentID, metadata.shellID e shellID de mensagens shell são remapeados; entradas e resultados opacos das ferramentas não são reescritos.",
+    "timestamps": "Campos temporais conhecidos aceitam milissegundos e strings RFC 3339; texto e valores temporais opacos em native permanecem históricos.",
+    "legacy_compatibility": "SessionLegacy.messages adapta nomes antigos da arquitetura atual, incluindo providerState/state e providerContext. Não converte tabelas/eventos ou exports V1 de message/part.",
+    "permissions": "Nenhuma regra de permissão recebida é aplicada à cópia.",
+    "session_automation_metadata": "Metadata original encapsulada como procedência, sem restaurar claims, inbox ou automação na raiz da sessão.",
+    "unfinished_work": "Ferramentas running/streaming ficam em erro histórico sem execução; o serviço nativo termina assistant incompleto, mata estado shell running e falha compaction running.",
+    "source_system_updates": "Mensagens system viram synthetic com indicação do tipo original; papéis system em janelas nativas de compactação viram user, preservando texto e evitando autoridade de sistema da origem.",
+    "source_workspace_snapshots": "fork/revert e referências de snapshots do assistant não são ativados; aviso explícito source_workspace_snapshots_not_imported.",
+    "continuation_evidence": "Novo prompt local com resume:false foi promovido pelo inbox canônico; context e toLLMMessages preservaram resumo, trecho mantido e novo turno, sem modelo ou ferramenta."
+  },
+  "attachments": {
+    "user_files": "Bytes base64 fornecidos e validados pelo schema nativo são preservados; source passa a inline, sem reabrir o caminho original.",
+    "tool_files": "Data URI base64 com comprimento válido é transportado; URI externa permanece referência histórica com aviso external_attachment_bytes_not_copied, sem download.",
+    "foreign_media_references": "media: sem bytes fornecidos é recusado com attachment_bytes_required antes de consultas/escritas; impede hidratação acidental por um blob existente no destino.",
+    "empty_bytes": "Conteúdo vazio é contado como indisponível com aviso empty_attachment_bytes, sem alegar cópia de binário.",
+    "storage": "Persistência inline/blob delegada ao serviço nativo e à configuração do destino.",
+    "blob_enabled_destination_tested": false,
+    "external_attachment_bytes_downloaded": false
+  },
+  "limits": {
+    "max_input_bytes": 67108864,
+    "max_input_mib": 64,
+    "max_messages": 100000,
+    "max_assistant_parts": 100000,
+    "max_each_array_length": 200000,
+    "max_json_nodes": 1000000,
+    "max_json_depth": 64,
+    "max_instance_id_characters": 256,
+    "max_destination_characters": 4096,
+    "body_reader": "HttpServerRequest.MaxBodySize=ByteSize.bytes(67108864) durante request.text; valida Content-Length antes, tamanho real durante leitura e bytes UTF-8 depois, antes de JSON.parse/import.",
+    "fixture_stream_limit_bytes": 1024,
+    "fixture_boundary_bytes": 1024,
+    "production_limit_body_allocated_in_tests": false,
+    "scope_note": "As fixtures provam o mecanismo de limite/cancelamento com teto injetado de 1024 bytes e rejeição declarada de 67108865 bytes. Não medem memória, desempenho ou importação real de 64 MiB."
+  },
+  "validation": {
+    "runtime": "Bun 1.4.4 (38afee6c8)",
+    "command": "python -B run_cathorizon080_session_migration_tests.py",
+    "working_directory": "<TEMP>/opencode",
+    "runner_sha256": "3f663c83605966b376d3622e9feab921085d5d27610fb47cced356836c885e6f",
+    "test_command_template": "bun test --no-env-file --no-install --timeout 30000 --preload <PROJECT_ROOT>/tools/test_current_integration.preload.ts ./test/cathorizon-session-migration.test.ts ../server/test/cathorizon-session-migration.test.ts",
+    "test_working_directory": "source/packages/core",
+    "database": ":memory:",
+    "explicit_disposable_home_and_xdg": true,
+    "dotenv_loading_disabled_in_final_run": true,
+    "inherited_environment_allowlist": "Somente variáveis necessárias do Windows e PATH; HOME, USERPROFILE, APPDATA, LOCALAPPDATA, XDG, TMP e TEMP próprios do teste.",
+    "suites": [
+      {"path": "source/packages/core/test/cathorizon-session-migration.test.ts", "passed": 14, "failed": 0},
+      {"path": "source/packages/server/test/cathorizon-session-migration.test.ts", "passed": 7, "failed": 0}
+    ],
+    "distinct_tests_passed": 21,
+    "assertions": 94,
+    "repeated_runs_added_to_count": false,
+    "test_log": "cathorizon080-session-migration-fixtures-e09dfcd8db824587ab3db3dcd0b25894.log",
+    "test_log_sha256": "39fecdeb7c064af344762efb1f4fc2c99ee3b9c77ae9f8e5d2660f1ec27755c4",
+    "source_hashes_unchanged_during_final_tests": true,
+    "offline_guard": {
+      "path": "tools/test_current_integration.preload.ts",
+      "bytes": 5547,
+      "sha256": "6b8a78a85d2864f59b69d57e0ab23e19172f013e91224e4acac7c74b42893a32",
+      "receipt": "cathorizon080-session-migration-guard-b8348833edbd4019bbd66ef012334072.json",
+      "receipt_sha256": "c5aaaaeeb4ff33d07740acd9b3b136315ccaa2b3745a67be0ff7b701f5cb59a8",
+      "blocked_operations": 0,
+      "audited_imports": 0,
+      "success": true,
+      "limits": "Intercepção de APIs JavaScript, não sandbox do sistema operacional. Bun.fetch/Bun.dns não instrumentados; imports:{} não comprova auditoria de imports. A identidade dos quatro arquivos foi conferida separadamente pelo runner Python."
+    },
+    "typecheck": {
+      "command": "node check_cathorizon080_session_migration_types.cjs <new-private-result.json>",
+      "working_directory": "<TEMP>/opencode",
+      "helper_sha256": "d3a3767e70a143a22ef566062ee095e2cde785d0dcb2e8a3197a2167337bd519",
+      "receipt": "cathorizon080-session-migration-types-d492556b3adc4cfda9ee572151f0982f.json",
+      "receipt_sha256": "04311cb1978a6ce015126c2c6a66c8e501fb6c556c63949e40e94668c1d9e9cb",
+      "target_files": 4,
+      "reached_files": 1106,
+      "diagnostics": 0,
+      "no_emit": true,
+      "success": true,
+      "scope": "Dois fontes novos e duas suítes focadas; não equivale a typecheck global ou à integração em routes.ts."
+    },
+    "covered_cases": [
+      "Histórico textual, reasoning, native, modelo e resultado de ferramenta em ordem; objeto de origem intacto.",
+      "Reimportação idêntica após novo turno e renomeação local; origem modificada ou outro destino recusados.",
+      "Pai remapeado, instâncias distintas, duplicatas concorrentes e rollback transacional por colisão de mensagem.",
+      "Permissões ausentes, inbox vazio e somente evento Created durante a migração.",
+      "Ferramenta/shell/compactação incompletos sem execução; âncora keepID e continuação por lowering canônico.",
+      "Anexos inline e referências indisponíveis; bloqueio de media: sem bytes.",
+      "IDs duplicados, localização inválida, keepID ausente, limite de mensagens, campos extras e legado nativo.",
+      "Timestamps RFC 3339, texto opaco preservado e autoridade de sistema de origem removida.",
+      "Handler com Session/SessionTransfer reais em fixture de banco, Basic e cookie canônicos, origem e host.",
+      "Content-Type/JSON inválidos, excesso declarado e streamed, cancelamento e corpo exatamente no teto da fixture.",
+      "Resposta sem histórico, no-store e conflito explícito sem eco de corpo sensível."
+    ]
+  },
+  "prior_attempts": [
+    {
+      "log": "cathorizon080-session-migration-fixtures-d09c041dd4274dbfa7d8e3cdeca166e3.log",
+      "sha256": "cb8613da87e8d7aeb16ff9503b43ce3ccfef3106230965c915166c73c7747b8c",
+      "passed": 10,
+      "failed": 6,
+      "cause_and_fix": "Serviço de autenticação não capturado pelo handler; dependências agora são capturadas na construção da camada. Tentativa preservada, não reclassificada."
+    },
+    {
+      "log": "cathorizon080-session-migration-fixtures-d1df8209b13d419580e87dee694864e1.log",
+      "sha256": "a74a30a5db6d5859294d5c38dfcd7be449120355de670cdf7fde373cc9aaf3fc",
+      "passed": 14,
+      "failed": 2,
+      "cause_and_fix": "Host explícito ausente na fixture Web Request e callback Effect.catch retornando resposta sem Effect. Handler exige Host; fixture o envia; callback envolve resposta em Effect.succeed. Tentativa preservada."
+    },
+    {
+      "receipt": "cathorizon080-session-migration-types-56122e720e2249ac9141724647abfcbe.json",
+      "sha256": "a761827c8bd8eb1974470682da4262d99c59ed6b12120dbddcaa59563f1a79ad",
+      "status": "failed",
+      "cause_and_fix": "response.json() tinha tipo unknown no teste integrado; a resposta agora é validada por Schema.Struct({sessionID:Session.ID}) antes da consulta."
+    }
+  ],
+  "preservation": {
+    "private_source_exports_opened": false,
+    "operator_session_bodies_read": false,
+    "source_profiles_or_databases_written": false,
+    "arbitrary_source_paths_opened": false,
+    "raw_event_or_database_import_added": false,
+    "permissions_restored": false,
+    "prompt_started_by_migration": false,
+    "model_or_tool_started_by_migration": false,
+    "real_product_or_http_listener_started": false,
+    "build_install_network_or_publication_executed": false,
+    "historical_070_reports_edited": false,
+    "other_owner_files_edited": false
+  },
+  "remaining_limits": [
+    "As provas são de fonte e fixtures; não validam motor compilado, produto instalado, interface ou histórico pessoal.",
+    "Não houve inferência real. A continuação comprovada limita-se à admissão/promoção de novo turno e montagem canônica do contexto.",
+    "O modo de armazenamento com blobs habilitados não foi exercitado nesta suíte; os bytes inline foram preservados com a configuração da fixture.",
+    "Anexos externos sem bytes continuam indisponíveis, com aviso; referências media: sem bytes exigem export portátil.",
+    "Origem modificada exige decisão explícita posterior; esta camada não sincroniza nem substitui cópia continuada.",
+    "O registro da rota feito pelo coordenador foi conferido somente em fonte; types/runtime do conjunto integrado exigem provas próprias. Este auxiliar não edita routes.ts, versões, inventários ou snapshot.",
+    "A reclassificação MIT se limita aos quatro arquivos novos identificados neste recibo; não altera origens ou licenças do serviço nativo recuperado."
+  ],
+  "publication": {
+    "performed_by_this_work": false,
+    "status": "separate_coordinator_integration_and_release_receipts_required"
+  }
+}

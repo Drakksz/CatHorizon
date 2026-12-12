@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "scope": "Instalação e reinstalação reais da atualização, com preservação conferida após cada fase.",
+  "primary_private_receipt_identity": {
+    "sha256": "766f359b73ea94fce59aa44b35c698249f6818e429010275f7496d361279f7fb",
+    "bytes": 3986
+  },
+  "success": true,
+  "recorded_at_utc": "2026-12-12T15:26:42.496294+00:00",
+  "setup_sha256": "f3a0e217ae4806056b35990d13dc1501294bc378b934d4a54f669243d4ac6982",
+  "payload_sha256": "293c9ac284505a6b1050651f0abef7bc06eead3311f59736db2334e4213c1094",
+  "manifest_sha256": "c17421d1fe2bce0b4499039eb2350acce0852efcedf5aaaa3f91d3bd5b946965",
+  "engine_sha256": "47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc",
+  "host_sha256": "11a6f2ce0b3c666b842907dc3e4fa5ceb5faeb6ded17cc483c80e8ccb0e6181b",
+  "setup_payload_embedding_verified": true,
+  "installation_runs": [
+    {
+      "phase": "01-install",
+      "success": true,
+      "installation_attempted": true,
+      "application_stopped_before": true,
+      "application_stopped_after": true,
+      "errors": [],
+      "installation": {
+        "success": true,
+        "progress": "100%",
+        "cleanup": {
+          "scope": "private Job Object containing only the created installer and its descendants",
+          "wm_close_sent": false,
+          "forced_owned_job": false,
+          "root_exit_code": 0,
+          "root_stopped": true
+        }
+      },
+      "validation": {
+        "verified_files": 39,
+        "uninstall_registry_verified": true,
+        "user_path_verified": true,
+        "start_menu_shortcuts_verified": true,
+        "graphical_shortcut_without_console": true,
+        "interactive_cli_shortcut_preserved": true,
+        "installed_launcher_sources_match": true
+      },
+      "installation_validated": true,
+      "preservation": {
+        "configuration_bytes_preserved": true,
+        "database_and_wal_bytes_preserved": true,
+        "original_jsonc_preserved": true
+      },
+      "matches_initial_baseline": true,
+      "protected_configuration_files": 20,
+      "protected_database_files": 2,
+      "protected_external_origins": 1
+    },
+    {
+      "phase": "02-reinstall",
+      "success": true,
+      "installation_attempted": true,
+      "application_stopped_before": true,
+      "application_stopped_after": true,
+      "errors": [],
+      "installation": {
+        "success": true,
+        "progress": "100%",
+        "cleanup": {
+          "scope": "private Job Object containing only the created installer and its descendants",
+          "wm_close_sent": false,
+          "forced_owned_job": true,
+          "root_exit_code": 0,
+          "root_stopped": true
+        }
+      },
+      "validation": {
+        "verified_files": 39,
+        "uninstall_registry_verified": true,
+        "user_path_verified": true,
+        "start_menu_shortcuts_verified": true,
+        "graphical_shortcut_without_console": true,
+        "interactive_cli_shortcut_preserved": true,
+        "installed_launcher_sources_match": true
+      },
+      "installation_validated": true,
+      "preservation": {
+        "configuration_bytes_preserved": true,
+        "database_and_wal_bytes_preserved": true,
+        "original_jsonc_preserved": true
+      },
+      "matches_initial_baseline": true,
+      "protected_configuration_files": 20,
+      "protected_database_files": 2,
+      "protected_external_origins": 1
+    }
+  ],
+  "errors": [],
+  "model_called": false,
+  "limits": [
+    "CIM observations establish stopped state at checkpoints, not an OS-wide lock against concurrent app launches.",
+    "DB/WAL/journal bytes are hashed without opening SQLite. Volatile SHM is excluded.",
+    "A result is written after handled failures once the exclusive private output exists; hard process termination or unwritable storage cannot guarantee a report."
+  ]
+}

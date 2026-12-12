@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T14:14:22.497499+00:00",
+  "product_started": false,
+  "exit_code": 0,
+  "cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true,
+    "scope": "private Job assigned before engine creation",
+    "forced_owned_job": true
+  },
+  "build": {
+    "source": "ArthurSimin/GambiarraInfinite",
+    "baseCommit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+    "provenance": "Public MIT base plus recovered V5 source integration; see sourceProvenance for per-file origins.",
+    "reconstruction": "V5 stored-source differences with verified reconstructed web assets; not the original binary.",
+    "buildRevision": "20261212-111422-699f40",
+    "variant": "V5",
+    "sourceProvenance": "${PROJECT_ROOT}\\source\\packages\\v5-recovery\\provenance.json",
+    "webProvenance": "${PROJECT_ROOT}\\source\\packages\\v5-web\\provenance.json",
+    "target": "Cli",
+    "version": "0.8.0",
+    "bun": "1.4.4",
+    "started": "2026-12-12T11:14:22.9423849-03:00",
+    "finished": "2026-12-12T11:15:43.1230157-03:00",
+    "success": true,
+    "exitCode": 0,
+    "failure": null,
+    "log": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261212-111422-699f40\\build.log",
+    "webOutput": "${PROJECT_ROOT}\\source\\packages\\v5-web\\assets",
+    "desktopOutput": null,
+    "artifacts": [
+      {
+        "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261212-111422-699f40\\cli\\cli-windows-x64\\bin\\cathorizon.exe",
+        "sha256": "47CA1CDB0390994DABC1556146C859F688BBE7A79ADBEA65766D7A683D5BF1BC",
+        "bytes": 310000128
+      },
+      {
+        "path": "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261212-111422-699f40\\cli\\cli-windows-x64\\bin\\opencode.exe",
+        "sha256": "47CA1CDB0390994DABC1556146C859F688BBE7A79ADBEA65766D7A683D5BF1BC",
+        "bytes": 310000128
+      }
+    ],
+    "testsRun": false,
+    "productStarted": false,
+    "dependenciesInstalled": false
+  },
+  "compiled_inputs": {
+    "path": "analysis/release-0.8.0-engine-inputs.json",
+    "sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c",
+    "bytes": 892613,
+    "engine": {
+      "sha256": "47ca1cdb0390994dabc1556146c859f688bbe7a79adbea65766d7a683d5bf1bc",
+      "bytes": 310000128
+    },
+    "source_inputs": 1830,
+    "web_inputs": 2983
+  },
+  "finished_at_utc": "2026-12-12T14:15:48.515378+00:00"
+}
