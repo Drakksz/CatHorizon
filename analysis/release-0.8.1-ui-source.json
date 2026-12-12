@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "version": "0.8.1",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-12T17:48:15.284302+00:00",
+  "success": true,
+  "scope": "Provider add/edit dialog scroll and reachable model controls in isolated browser fixtures.",
+  "scenarios": [
+    {
+      "mode": "add",
+      "viewport": {
+        "width": 626,
+        "height": 481
+      },
+      "passed": true
+    },
+    {
+      "mode": "edit",
+      "viewport": {
+        "width": 626,
+        "height": 481
+      },
+      "passed": true
+    },
+    {
+      "mode": "add",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "passed": true
+    },
+    {
+      "mode": "edit",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "passed": true
+    },
+    {
+      "mode": "add",
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "passed": true
+    },
+    {
+      "mode": "edit",
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "passed": true
+    }
+  ],
+  "scenarios_passed": 6,
+  "screenshots_private": 24,
+  "page_errors": [],
+  "asset_inputs": [
+    {
+      "path": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+      "bytes": 535809,
+      "sha256": "6751467a72ebcedce298c3e031d0e461cf030d5f00e85e83fbb7ca6ed9a6257a"
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/dialog-BUYQZsMU.css",
+      "bytes": 3413,
+      "sha256": "6e1afeb43bfe8a46812ac3681339afb6ece890c85348af62483f0fcd39b521dd"
+    }
+  ],
+  "private_receipt": {
+    "bytes": 59376,
+    "sha256": "d773184930e578dcb0894d148225b400ce2dc2f30ad179b40ba773cfffaed29d"
+  },
+  "model_catalog_source": "local_fixture",
+  "profile_accessed": false,
+  "upstream_calls": 0,
+  "visual_review": "Coordinator inspected model controls at 626x481 and footer at 320x480.",
+  "limits": [
+    "Source frontend fixture; does not validate installed host or remote provider availability."
+  ]
+}

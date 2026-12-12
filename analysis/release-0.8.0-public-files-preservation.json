@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "publication_receipt_sha256": "e6840bebeab1410bed2b33763187495378f0cb59a57229266b9173f7ad90fcee",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T17:37:10.067569+00:00",
+  "status": "read_only_public_source_and_installed_file_hashes_verified",
+  "compiled_inputs_verified": 4813,
+  "installed_files_verified_including_manifest": 40,
+  "installed_version": "0.8.0",
+  "public_snapshot_files_verified_before_document_update": 13163,
+  "profile_accessed": false,
+  "database_accessed": false,
+  "private_jsonc_accessed": false,
+  "historical_receipts": [
+    {
+      "path": "analysis/release-0.8.0-history-import.json",
+      "bytes": 1805,
+      "sha256": "df8cbc52cb4cdc6a4c4fbd07e90600471de15e04d368eef8ae7da3c4718f9dfc"
+    },
+    {
+      "path": "analysis/release-0.8.0-codex-relay-installed-close-configuration.json",
+      "bytes": 2887,
+      "sha256": "33e782a08a83ae580acf067c5d025201ef2479f1977088bae165c488c734a768"
+    }
+  ],
+  "history_at_import": {
+    "verified_sessions": 8,
+    "copied_messages": 5452
+  },
+  "limits": [
+    "Only public source, installed distribution files and existing sanitized receipts were read.",
+    "Import/relay preservation facts retain their original dates. The active profile was not revalidated.",
+    "General cleanup remains deferred by the user's choice to continue using the application."
+  ]
+}

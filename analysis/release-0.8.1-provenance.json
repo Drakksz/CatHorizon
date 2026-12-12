@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.1",
+  "responsible": "helper_5",
+  "verified_at_utc": "2026-12-12T17:55:23.022499+00:00",
+  "success": true,
+  "status": "prebuild_seal_applied_and_check_only_clean",
+  "scope": "Procedência pré-build dos dois assets congelados do formulário de provedores e dos metadados de versão autorizados. Não aprova motor, instalação ou publicação 0.8.1.",
+  "build_revision": "081-provider-dialog-candidate-1",
+  "baseline": {
+    "version": "0.8.0",
+    "source": "Git local de github/, sem rede",
+    "tag": "v0.8.0",
+    "commit": "324c1786c8958d7f4034fdd6d03538a8a36df634",
+    "integration_sha256": "f5837719b97d86b56b2824f6c730e97eaf59363be445d473a1a4102a2a79b6fc",
+    "compiled_input_manifest": "analysis/release-0.8.0-engine-inputs.json",
+    "compiled_input_manifest_sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c",
+    "compiled_manifest_used_as_081_validation": false,
+    "sync_080_preserved_sha256": "89d7f68618bd6abeb4ddbfc586653fe093c83a7d57c682c8894920971f704ce0"
+  },
+  "subjects": [
+    {
+      "path": "tools/sync_081_provenance.py",
+      "bytes": 23705,
+      "sha256": "043eba98d279fab84ad16b2f4106a6f9bcd455d55c4127f0785ff794aaad8312"
+    },
+    {
+      "path": "source/packages/v5-recovery/current-integration.json",
+      "bytes": 1759767,
+      "sha256": "fdb56010cf7d91bacf244d6c9815fb3e17f9a9b789a83163d339576dc8e2d60a"
+    },
+    {
+      "path": "source/packages/v5-recovery/integration.json",
+      "bytes": 1366780,
+      "sha256": "de5db92f690d4ae3f90a66aa582bd25ee4522af8e539015b4d30740b24b676df"
+    },
+    {
+      "path": "source/packages/v5-recovery/provenance.json",
+      "bytes": 1192100,
+      "sha256": "60b207935907ae391cc52b10abf2318cad5fe11b1880906557e43adb3f77ed29"
+    },
+    {
+      "path": "source/packages/v5-recovery/resources.json",
+      "bytes": 14486,
+      "sha256": "7af30a7b66afd3bc1f03b708b41b223ad3d7668ad9eb53c9cb18da3f11720f46"
+    },
+    {
+      "path": "source/packages/v5-web/provenance.json",
+      "bytes": 1777275,
+      "sha256": "6bdfac01ba205607b8a86ea77de4187455a46cbd1d772a5230cd8d46ff104440"
+    }
+  ],
+  "ui_assets_inventoried_without_editing": [
+    {
+      "path": "source/packages/v5-web/assets/_assets/dialog-BUYQZsMU.css",
+      "bytes": 3413,
+      "sha256": "6e1afeb43bfe8a46812ac3681339afb6ece890c85348af62483f0fcd39b521dd",
+      "license": "NOASSERTION",
+      "adaptation_origin": "cathorizon_adaptation_of_recovered_source"
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/shell-LvijhyD3.js",
+      "bytes": 535809,
+      "sha256": "6751467a72ebcedce298c3e031d0e461cf030d5f00e85e83fbb7ca6ed9a6257a",
+      "license": "NOASSERTION",
+      "adaptation_origin": "cathorizon_adaptation_of_recovered_source"
+    }
+  ],
+  "preservation": {
+    "recovery_version_only_fields": {
+      "source/packages/v5-recovery/current-integration.json": "version",
+      "source/packages/v5-recovery/provenance.json": "productVersion",
+      "source/packages/v5-recovery/resources.json": "version"
+    },
+    "all_five_inventory_versions": "0.8.1",
+    "currentIntegrationSha256_verified": true,
+    "current_origin_rows_preserved": 1541,
+    "source_module_rows_preserved": 1517,
+    "resource_rows_preserved": 22,
+    "historical_pre080_delivery_rows_unchanged": 236,
+    "published_080_delivery_paths_retained": 298,
+    "published_080_delivery_rows_unchanged": 294,
+    "changed_baseline_delivery_paths": [
+      "analysis/release-0.8.0-release-notes.md",
+      "analysis/version-0.8.0-validation.md",
+      "tools/build_release.ps1",
+      "tools/build_source.ps1"
+    ],
+    "shared_build_tool_changes": "Somente o default próprio 0.8.0 para 0.8.1, conferido contra a tag.",
+    "web_asset_set_preserved": true,
+    "source_modules_and_recovery_origins_preserved": true,
+    "origin_and_license_metadata_preserved": true,
+    "preimage_backup": "analysis/provenance-0.8.1-preimage-ce2fcad6885c4ed9a66c5dfd8d4e67d4",
+    "preimage_files_verified_equal_to_pinned_tag": 5,
+    "published_080_artifacts_modified": false,
+    "historical_080_receipts_modified": false
+  },
+  "postpublication_branch_documents": {
+    "receipt": "analysis/release-0.8.0-docs-published.json",
+    "receipt_sha256": "15694cdaf9bad00bbd42c29f83ce88395a9a9cb8ae10da792425c8dfe3246f42",
+    "scope": "Exatamente duas linhas deliveryInputs usam os bytes pós-publicação da branch comprovados pelo recibo. A tag mantém os bytes pré-publicação; os demais subjects do freeze histórico não precisam coincidir com documentos posteriores 0.8.1.",
+    "documents": [
+      {
+        "path": "analysis/release-0.8.0-release-notes.md",
+        "published_tag_bytes": 6687,
+        "published_tag_sha256": "0e551ec4be77211d4d747591a8d5d021239682717f7637d7192c5557ea96f220",
+        "postpublication_branch_bytes": 8401,
+        "postpublication_branch_sha256": "e7dfac7abbed808a423f92b531937ab0847d39b07605d869a770eb989b6c0224"
+      },
+      {
+        "path": "analysis/version-0.8.0-validation.md",
+        "published_tag_bytes": 21084,
+        "published_tag_sha256": "2caa915a390de30ba4d719440c1ca13bc68360eeeccc08a7f52bc3ee98903e9b",
+        "postpublication_branch_bytes": 22903,
+        "postpublication_branch_sha256": "930cfee330a294f4c933489a249280b65fb5e0cc637f82d5465e864c6d5a0409"
+      }
+    ]
+  },
+  "selected_081_delivery_evidence": [
+    {
+      "path": "analysis/release-0.8.1-ui-source.json",
+      "bytes": 2055,
+      "sha256": "eb6114c7d8ffe099dc9a397d1b4327dbec2f525fcf1c824f75a2efdf505a8c5a"
+    },
+    {
+      "path": "analysis/release-0.8.1-native-build.json",
+      "bytes": 719,
+      "sha256": "9e62f7801724b89edaa42bb263099f3f965f228550bcbb93a980a1bffb74e41a"
+    },
+    {
+      "path": "analysis/version-0.8.1-validation.md",
+      "bytes": 1443,
+      "sha256": "809cb5dc988cfe62d6fe001c9eb88e93031db57fc2fae44a2e6eae9d28e1ad22"
+    },
+    {
+      "path": "analysis/release-0.8.1-release-notes.md",
+      "bytes": 579,
+      "sha256": "16b1d92856fae4c3216ba38069df806016139fd63f6b46fb6801a99e6a6bfcc7"
+    }
+  ],
+  "delivery_inputs": 303,
+  "required_input_files": 4912,
+  "commands": {
+    "dry_run": "py -3.13 -B tools/sync_081_provenance.py --dry-run --include-evidence analysis/release-0.8.1-ui-source.json --include-evidence analysis/release-0.8.1-native-build.json --include-evidence analysis/version-0.8.1-validation.md --include-evidence analysis/release-0.8.1-release-notes.md",
+    "apply": "py -3.13 -B tools/sync_081_provenance.py --apply --frozen --include-evidence analysis/release-0.8.1-ui-source.json --include-evidence analysis/release-0.8.1-native-build.json --include-evidence analysis/version-0.8.1-validation.md --include-evidence analysis/release-0.8.1-release-notes.md",
+    "check_only": "py -3.13 -B tools/sync_081_provenance.py --check-only --include-evidence analysis/release-0.8.1-ui-source.json --include-evidence analysis/release-0.8.1-native-build.json --include-evidence analysis/version-0.8.1-validation.md --include-evidence analysis/release-0.8.1-release-notes.md"
+  },
+  "verification": {
+    "syntax": "passed",
+    "dry_run": "passed",
+    "apply_frozen": "passed",
+    "check_only": "passed",
+    "planned_writes_after_apply": [],
+    "read_only_cross_checks": "Identidades finais/preimages, igualdade das origens recuperadas, 236 linhas históricas, hashes dos assets nos dois inventários e currentIntegrationSha256 conferidos.",
+    "prior_blocked_dry_runs": "Recusaram as versões 0.8.0 dos três inventários de recuperação e a divergência dos dois textos pós-publicação. A autorização explícita ampliou o ownership dos inventários e permitiu exatamente as duas linhas documentais ancoradas no recibo; essas recusas anteriores não são aprovação."
+  },
+  "team": {
+    "canonical_receipt": "analysis/release-0.8.1-team.json",
+    "canonical_recorded_at_utc": "2026-12-12T17:48:15.284302+00:00",
+    "same_five_helpers_reused": true,
+    "helpers": [
+      {
+        "number": 1,
+        "role": "Catálogo e revisão",
+        "canonical_status": "layout_diagnosis_completed_diff_review_active"
+      },
+      {
+        "number": 2,
+        "role": "Formulário e CSS",
+        "canonical_status": "completed_two_assets_frozen_syntax_passed"
+      },
+      {
+        "number": 3,
+        "role": "Entrega e instalação",
+        "canonical_status": "delivery_preparation"
+      },
+      {
+        "number": 4,
+        "role": "QA visual",
+        "canonical_status": "six_source_scenarios_passed_compiled_check_preparation"
+      },
+      {
+        "number": 5,
+        "role": "Procedência",
+        "canonical_status": "seal_preparation",
+        "result_in_this_receipt": "Selo pré-build aplicado e check-only sem escritas."
+      }
+    ],
+    "note": "Os estados canônicos são o retrato do recibo da coordenação nessa data. Este recibo atualiza apenas o resultado próprio do auxiliar 5, sem editar o relatório da equipe ou atribuir novas provas aos demais auxiliares."
+  },
+  "limits": {
+    "build_executed_by_helper": false,
+    "product_executed_by_helper": false,
+    "test_suites_rerun_by_helper": false,
+    "profile_accessed_by_helper": false,
+    "network_used_by_helper": false,
+    "subdelegation": false,
+    "080_tests_counted_as_081": false,
+    "runtimeParityVerified": false,
+    "engine_081_manifest_present_at_verification": false,
+    "compiled_081_acceptance": false,
+    "publication_performed_by_helper": false,
+    "this_receipt_in_delivery_inputs": false
+  },
+  "publication": {
+    "081": "Pendente de build, validação, empacotamento e publicação pelo main. Nenhuma publicação 0.8.1 é afirmada por este selo.",
+    "080": "Baseline publicado preservado."
+  },
+  "next_steps": [
+    "Main pode iniciar a compilação com a revisão 081-provider-dialog-candidate-1 e os cinco inventários selados.",
+    "Após o build, anexar evidências somente por --delivery-only --compiled-inputs analysis/release-0.8.1-engine-inputs.json, conferindo os novos inputs capturados; não usar o manifesto 0.8.0 para aprovar 0.8.1."
+  ]
+}

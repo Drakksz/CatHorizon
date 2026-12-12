@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "version": "0.8.1",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T18:03:41.637876+00:00",
+  "status": "passed",
+  "checks_passed": 13,
+  "checks": {
+    "document_title_cathorizon": true,
+    "brand_cathorizon_version": true,
+    "heading_instalar": true,
+    "viewport_880x610_without_emulation": true,
+    "three_original_checkboxes_checked": true,
+    "destination_uses_disposable_localappdata": true,
+    "both_logos_loaded": true,
+    "initial_options_ready": true,
+    "native_host_contains_real_880x610_webview": true,
+    "ipc_three_flags_true_and_false_without_native_transport": true,
+    "dom_restored_after_capture": true,
+    "no_observed_console_errors": true,
+    "no_product_installed_in_disposable_destination": true
+  },
+  "setup_sha256": "1c5a95a1671ca384c136099517ca0c8c87777fe59490ff74dd340c73774cafe5",
+  "installation_executed": false,
+  "product_modified": false,
+  "cleanup": {
+    "scope": "private Job Object containing only the created installer and its descendants",
+    "wm_close_sent": true,
+    "forced_owned_job": true,
+    "root_exit_code": 1,
+    "root_stopped": true
+  },
+  "private_receipt": {
+    "sha256": "a6984c272b6bfd69588ceb487555814633008249855ea8cf930e4c4a91a5114a",
+    "bytes": 10670
+  },
+  "limits": [
+    "Real WebView2 setup UI. Installation was not requested in this check."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T16:21:15.641842+00:00",
+  "initial_attempt": {
+    "success": false,
+    "error": "ValueError: Expected release unavailable",
+    "observed_after_failure": {
+      "draft": true,
+      "release_id": 479623517,
+      "assets": 0
+    }
+  },
+  "recovery": {
+    "same_plan_sha256": "0aa22df587f66ea7a555e2a667391fbfb6f685e7237d221f3637fcd0197dfa85",
+    "same_commit": "324c1786c8958d7f4034fdd6d03538a8a36df634",
+    "same_tag": "v0.8.0",
+    "same_draft_id": 479623517,
+    "assets_verified": 39,
+    "tag_or_asset_overwritten": false
+  },
+  "limits": [
+    "The first failure is preserved; a later read found the draft and the same plan was resumed.",
+    "No cause of the initial visibility failure is asserted."
+  ]
+}

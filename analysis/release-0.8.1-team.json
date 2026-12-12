@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "version": "0.8.1",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-12T18:12:59.250016+00:00",
+  "success": true,
+  "status": "local_patch_installed_and_validated",
+  "version_decision": "Compatible patch for clipped model controls in the provider dialog.",
+  "same_five_helpers_reused": true,
+  "helpers": [
+    {
+      "number": 1,
+      "role": "Catálogo e revisão",
+      "status": "completed_scoped_work_without_subdelegation",
+      "result": "Layout diagnosis and independent two-asset diff review completed; no credential/protocol regression identified."
+    },
+    {
+      "number": 2,
+      "role": "Formulário e CSS",
+      "status": "completed_scoped_work_without_subdelegation",
+      "result": "Two UI assets corrected and frozen; JavaScript syntax passed."
+    },
+    {
+      "number": 3,
+      "role": "Entrega e instalação",
+      "status": "completed_scoped_work_without_subdelegation",
+      "result": "Package, guarded publication and preserved-installation wrappers prepared and reviewed; coordinator executed installation."
+    },
+    {
+      "number": 4,
+      "role": "QA visual",
+      "status": "completed_scoped_work_without_subdelegation",
+      "result": "Six source and six compiled viewport scenarios passed; first compiled harness KeyError preserved and corrected."
+    },
+    {
+      "number": 5,
+      "role": "Procedência",
+      "status": "completed_scoped_work_without_subdelegation",
+      "result": "0.8.1 seal applied, check-only clean; 1541 origins, 236 historical rows and NOASSERTION preserved."
+    }
+  ],
+  "coordinator_owns": [
+    "versions",
+    "build",
+    "integration",
+    "publication",
+    "installation"
+  ],
+  "limits": [
+    "No general cleanup while the user keeps the app running.",
+    "No claim that the installed relay now works; its recorded attempts returned HTTP 502."
+  ],
+  "validation": {
+    "installation": {
+      "path": "analysis/release-0.8.1-installation.json",
+      "sha256": "543c7583a00a94970ee08d21f32010cb2f719cff4c47d3b6eb23d933c2100b89",
+      "bytes": 3863
+    },
+    "installed_ui": {
+      "path": "analysis/release-0.8.1-installed-ui.json",
+      "sha256": "975a4c4df5ed0052b8912d3cf43d4eb44eb3a173db0dc0bbd3d4fa9930ba796a",
+      "bytes": 4085
+    },
+    "acceptance": {
+      "path": "analysis/release-0.8.1-acceptance.json",
+      "sha256": "ceb07c43bbdadb57760f32bba171c79e54fba46df16c4b15603707a577e80b61",
+      "bytes": 2638
+    }
+  },
+  "general_cleanup_executed": false,
+  "remote_publication_claimed": false
+}

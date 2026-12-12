@@ -1,9 +1,16 @@
 # Fontes dos guias CatHorizon
 
-Mapa de fontes da entrega local `0.8.0`, compilada, instalada e com importação
-real concluída. A última estável publicada conferida é `0.7.0`, 31 assets;
-`0.6.0` é baseline histórico. Contratos em fonte,
-fixtures e provas de um motor compilado têm identidades e alcances separados.
+O patch `0.8.1` altera `_assets/shell-LvijhyD3.js` e
+`_assets/dialog-BUYQZsMU.css`: marca a área rolável e limita o modal ao viewport.
+Mantém as origens/licenças registradas e o HTML dos guias. A validação visual
+usa fixtures locais em três tamanhos de janela, nos modos adicionar e editar.
+Consulte [validação 0.8.1](../analysis/version-0.8.1-validation.md).
+
+## Baseline de fontes 0.8.0
+
+Mapa de fontes da versão `0.8.0` publicada stable/latest, com instalação
+e importação real concluídas. Contratos de fonte, fixtures e provas
+compiladas mantêm identidades e alcances separados; `0.7.0` e `0.6.0` são históricos.
 O motor `0.6.0`/`20261211-072633-2a65ba` conserva seus resultados compilados/instalados.
 O recibo `analysis/release-0.6.0-publication-verification.json` confirma tag
 `v0.6.0`, commit `965f798da2c1fe623b1619802c751fd3ba097dc2` e 27 assets.
@@ -28,13 +35,13 @@ O main confirmou o push documental `0.6.0` em
 | Setup e instalação | `analysis/release-0.8.0-setup-ui.json`: 13/13 sem instalar. `analysis/release-0.8.0-installation.json`: instalação/reinstalação 100%, 39 arquivos por fase, com 20 configurações, dois DB/WAL e um JSONC original preservados por fase. Setup `f3a0e217…`, payload `293c9ac2…`; não é publicação. |
 | UI instalada e visual | `analysis/release-0.8.0-installed-ui.json`: 11/11, quatro fingerprints do perfil iguais e 187 assets conferidos, sem modelo; sem prova adicional de armazenamento do browser. Cleanup forçado do Job próprio, root parado/árvore encerrada, espera 0 e exit 1. `installed-visual-review.json`: quatro capturas privadas revistas pelo main sem blocker ou achado maior nos recortes. |
 | Relay no motor | `analysis/release-0.8.0-codex-relay-engine.json`: resposta ao pedido sintético `claude-opus-5-5`, HTTP 200/SSE em 16,164 s, `stop`/`[DONE]`, via forwarder loopback restrito a um pedido, sem retry/fallback. Não atesta o modelo físico ou a UI instalada. |
-| Relay instalado | `analysis/release-0.8.0-codex-relay-installed.json`, `-installed-verified.json`, `-installed-sse.json` e `-installed-identity.json`: quatro HTTP 502 sem texto, em 13,884 s, 18,13 s, 22,616 s e 31,553 s. Um POST do produto por ensaio; contagem upstream/retries desconhecida. `Accept: text/event-stream` e `Accept-Encoding: identity` foram testados somente no perfil da conexão, sem resolver; ambos revertidos, configuração original restaurada ao hash `71d1a3be4c86a618cee4b8400f8300f8c4503d6626e80fe2c10f0b580e9cc4a9`. Configuração/opções/chaves/JSONC/sessões preservados. O HTTP 200 do motor não reclassifica essas falhas. |
+| Relay instalado | `analysis/release-0.8.0-codex-relay-installed.json`, `-installed-verified.json`, `-installed-sse.json` e `-installed-identity.json`: quatro HTTP 502 no freeze, sem texto, em 13,884 s, 18,13 s, 22,616 s e 31,553 s. Um POST do produto por ensaio; contagem upstream/retries desconhecida. `Accept: text/event-stream` e `Accept-Encoding: identity` foram testados somente no perfil da conexão, sem resolver; ambos revertidos, configuração original restaurada ao hash `71d1a3be4c86a618cee4b8400f8300f8c4503d6626e80fe2c10f0b580e9cc4a9`. Configuração/opções/chaves/JSONC/sessões preservados. O HTTP 200 do motor não reclassifica essas falhas. |
 | Autoria do teste | `analysis/release-0.8.0-provider-key-test-metadata-review.json`: linha CURRENT de teste não compilado sem autoria. Nem caminho nem bytes ocorrem na referência `5.6.0`; ausente no inventário/compilado `070`. `analysis/release-0.8.0-provider-key-test-authorship.json`: main aplicou somente quatro campos dessa linha via Plan/preimage, com 4813 inputs e 236 históricos preservados. A recusa `sync_040` não prova colisão recuperada; sem alteração de fonte/motor/manifesto ou guard global. |
 | Migração compilada | `analysis/release-0.8.0-migration-runtime-candidate-2.json`: 22/22, três SSE locais, histórico completo na continuação, IDs/keepID/pais e idempotência. A chamada nova `skill(report)` foi negada antes de carregar conteúdo; histórico não executou. Perfil sintético; limites HTTP de 64 MiB, conflito de origem modificada e corrida não cobertos nessa rodada. Tentativas anteriores preservadas como falhas. |
 | Importação real | `analysis/release-0.8.0-history-import.json`: 8/8 conversas e 5452 mensagens copiadas/verificadas, backup e idempotência aprovados; originais/configurações/credenciais/permissões/sessões anteriores preservados. Não solicitou modelo ou replay histórico. Títulos, IDs, corpos, DBs e credenciais não compõem a prova pública. |
 | Aceite local | `analysis/release-0.8.0-acceptance.json`: 18/18 gates do main, vinculando motor/host, manifesto, setup/payload e provas locais. Status `scoped_local_release_accepted`; mantém os limites legados e as falhas do relay instalado, sem declarar publicação remota. |
-| Sincronização de entrega | `analysis/release-0.8.0-delivery-local.json`: `delivery-only` dry-run/apply/check-only PASS; 1830 fontes, 2983 assets, 236 históricos conferidos; check-only sem writes, inputs compilados intactos, runtime parity false. `analysis/release-0.8.0-public-selection.json`: 13161 arquivos, zero findings no scan direcionado de chave/caminhos privados; não é detector universal de segredos. Ambos antecedem os últimos ajustes documentais: deliveryInputs de validação/notas divergem dos bytes finais, e o scan não os cobre. Main deve sincronizar e conferir novamente antes do Source ZIP. |
-| Equipe | `analysis/release-0.8.0-team.json`: coordenador ativo na publicação/limpeza; auxiliares 1, 2 e 4 concluíram seus escopos, auxiliar 3 concluiu migração/revisão e mantém plano de limpeza, auxiliar 5 mantém esta documentação. Publicação e limpeza continuam com o main. |
+| Sincronização de entrega | `delivery-local` conserva a conferência anterior; `analysis/release-0.8.0-delivery-final.json` incorporou o freeze final antes da publicação. Dry-run/apply/check-only PASS, 1830 fontes/2983 assets/236 históricos, sem alterar inputs compilados. `public-selection.json` identifica o scan direcionado de 13161 arquivos, zero findings; não é detector universal. |
+| Equipe | Os mesmos cinco auxiliares conservam os resultados e escopos registrados pelo main em `analysis/release-0.8.0-team.json`. O recibo canônico da equipe pertence ao coordenador. |
 
 Nos caminhos abreviados acima, `core/` e `server/` são pacotes em
 `source/packages/`; `_assets/` é relativo a `source/packages/v5-web/assets/`
@@ -53,8 +60,33 @@ reparar headers; não os aprova nem declara console limpo. A tentativa
 `analysis/release-0.8.0-migration-runtime.json` falhou na fixture antes da
 importação; candidata 1 também permanece falha e candidata 2 tem prova própria
 22/22, sem converter os 21/94 Bun em runtime. A falha pessoal inicial de JSON
-foi seguida pela importação real com resultado próprio. Publicação `0.8.0`
-é comprovada somente por conferência remota; este recibo documental é pré-publicação.
+foi seguida pela importação real com resultado próprio.
+A `0.8.0` foi publicada stable/latest em 2026-12-12, tag `v0.8.0`,
+commit `324c1786c8958d7f4034fdd6d03538a8a36df634`, com 39 assets e Desktop
+39/39 conferidos no [recibo de publicação](../analysis/release-0.8.0-publication-verification.json).
+Tag, Source ZIP e assets conservam o freeze pré-publicação `752fb03f…`.
+Estes oito textos atualizam a branch com identidade própria no [recibo documental pós-publicação](../analysis/release-0.8.0-docs-published.json).
+
+O freeze publicado conserva as quatro falhas de então. Uma amostra instalada
+posterior retornou HTTP 502 em 16,798 s, sem texto, com um POST
+do produto; contagem upstream/retries desconhecida. Foram testados juntos
+`Accept: text/event-stream`, `Accept-Encoding: identity` e `Connection: close`,
+sem resolver. O helper confirmou a reversão exata ao SHA-256 original
+`71d1a3be…`, com configuração, credenciais, permissões, JSONC, sessões e as
+oito cópias/5452 mensagens preservadas. As amostras instaladas citadas falharam.
+Provas: [amostra posterior](../analysis/release-0.8.0-codex-relay-installed-close.json) e [restauração da configuração](../analysis/release-0.8.0-codex-relay-installed-close-configuration.json).
+
+A limpeza extra concluída removeu 51 arquivos e 3.059.031.002 bytes lógicos
+de cópias identificadas; seus recibos registram preservação na data daquela execução.
+A limpeza geral de builds, pacotes, targets Cargo e dependências Bun permanece
+adiada por decisão do usuário, que optou por continuar usando o aplicativo.
+A conferência `verify-only` recusou `active_consumer_preserved`, `executed:false`;
+nenhuma exclusão geral foi executada. O plano guardado retrata um inventário anterior.
+A conferência documental posterior verificou 4813 inputs e 40 arquivos instalados
+por hash/tamanho, sem acessar perfil, DB ou JSONC privado. As provas de importação
+e relay conservam suas datas; não atestam o estado atual do perfil em uso.
+SOURCE permanece editável. Os totais não medem espaço físico liberado.
+Provas: [release-0.8.0-cleanup-extra-binaries.json](../analysis/release-0.8.0-cleanup-extra-binaries.json), [release-0.8.0-cleanup-deferred.json](../analysis/release-0.8.0-cleanup-deferred.json), [release-0.8.0-public-files-preservation.json](../analysis/release-0.8.0-public-files-preservation.json).
 
 ## Histórico da atualização 0.7.0
 

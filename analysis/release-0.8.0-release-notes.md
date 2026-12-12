@@ -1,10 +1,12 @@
-# CatHorizon 0.8.0 — notas da entrega local
+# CatHorizon 0.8.0 — notas da versão publicada
 
 CatHorizon `0.8.0` facilita alterar a chave de uma conexão e trazer conversas
 OpenCode para continuar no aplicativo. Motor, instalação/reinstalação e
 importação real têm recibos próprios; produto final passou 105/105, navegador
-12/12 e aceite local do main 18/18 gates. A publicação `0.8.0` aguarda conferência
-remota; `0.7.0` continua a última estável publicada já comprovada por este documento.
+12/12 e aceite local do main 18/18 gates.
+A `0.8.0` foi publicada stable/latest em 2026-12-12, tag `v0.8.0`,
+commit `324c1786c8958d7f4034fdd6d03538a8a36df634`, com 39 assets e Desktop
+39/39 conferidos no [recibo de publicação](release-0.8.0-publication-verification.json).
 
 ## Alterar chave com menos passos
 
@@ -56,7 +58,7 @@ privadas sem blocker ou achado maior nesses recortes, sem aprovar todas as telas
 O relay solicitado respondeu no motor a um pedido sintético `claude-opus-5-5`:
 HTTP 200/SSE, 16,164 s, `stop`/`[DONE]`, por forwarder restrito a um pedido,
 sem retry/fallback. A prova não atesta o modelo físico remoto ou seu fluxo na
-UI instalada. Quatro tentativas diretas instaladas receberam HTTP 502 sem texto,
+UI instalada. No freeze, quatro tentativas diretas instaladas receberam HTTP 502 sem texto,
 em 13,884 s, 18,13 s, 22,616 s e 31,553 s. Um POST do produto por tentativa;
 contagem upstream/retries desconhecida. `Accept: text/event-stream` e
 `Accept-Encoding: identity` foram testados somente no perfil da conexão, sem
@@ -76,31 +78,48 @@ A importação real concluiu 8/8 conversas e 5452 mensagens, com backup e
 idempotência verificados. Originais/configurações/credenciais/permissões/sessões
 anteriores ficaram preservados, sem solicitar modelo ou replay histórico.
 A falha offline inicial permanece histórica; a execução posterior tem recibo
-próprio. Não há publicação `0.8.0` comprovada aqui.
+próprio. A publicação `0.8.0` tem conferência remota independente.
 
 O aceite local do main passou 18/18 gates. A sincronização `delivery-only`
 passou dry-run/apply/check-only, conferindo 1830 fontes, 2983 assets e 236
 históricos sem alterar inputs compilados. A seleção pública cobriu 13161 arquivos
 e teve zero findings no scan direcionado de chave/caminhos privados; não é um
-detector universal de segredos. Esses recibos antecedem os últimos ajustes
-documentais: os deliveryInputs de validação/notas diferem dos bytes atuais, e o
-scan não cobre esta revisão. Main deve sincronizar esses inputs e conferir a
-seleção atual antes de compor o Source ZIP. O coordenador mantém publicação e
-limpeza; auxiliares 1, 2 e 4 concluíram, auxiliar 3 concluiu migração/revisão e
-mantém plano de limpeza, e auxiliar 5 fecha esta documentação. Publicação remota
-continua pendente de recibo próprio.
+detector universal de segredos. O `delivery-final` posterior incorporou os
+textos congelados antes da publicação, com check-only sem writes. Os mesmos
+cinco auxiliares mantêm os resultados registrados pelo coordenador.
 
 O main completou somente metadados de autoria de um teste não compilado, com
 evidência exata e 4813 inputs/236 históricos preservados. Não havia colisão com
 a referência `5.6.0`; a recusa anterior vinha da linha corrente sem autoria.
 O freeze documental pré-build permanece histórico e o HTML compilado imutável.
-`analysis/release-0.8.0-docs-final.json` identifica os oito textos pós-build
-desta entrega local pré-publicação.
+Tag, Source ZIP e assets conservam o freeze pré-publicação `752fb03f…`.
+Estes oito textos atualizam a branch com identidade própria no [recibo documental pós-publicação](release-0.8.0-docs-published.json).
 
 A origem OpenCode e o JSONC original são preservados; dados privados não entram
 em docs, repositório ou assets. Marca de gato, Auto JB, Studio, sessões e escolhas
 OFF continuam protegidos. Gateway e Infinite mantêm suas restrições existentes.
 Não há promessa de quota ilimitada ou compatibilidade com qualquer exportação.
+
+O freeze publicado conserva as quatro falhas de então. Uma amostra instalada
+posterior retornou HTTP 502 em 16,798 s, sem texto, com um POST
+do produto; contagem upstream/retries desconhecida. Foram testados juntos
+`Accept: text/event-stream`, `Accept-Encoding: identity` e `Connection: close`,
+sem resolver. O helper confirmou a reversão exata ao SHA-256 original
+`71d1a3be…`, com configuração, credenciais, permissões, JSONC, sessões e as
+oito cópias/5452 mensagens preservadas. As amostras instaladas citadas falharam.
+Provas: [amostra posterior](release-0.8.0-codex-relay-installed-close.json) e [restauração da configuração](release-0.8.0-codex-relay-installed-close-configuration.json).
+
+A limpeza extra concluída removeu 51 arquivos e 3.059.031.002 bytes lógicos
+de cópias identificadas; seus recibos registram preservação na data daquela execução.
+A limpeza geral de builds, pacotes, targets Cargo e dependências Bun permanece
+adiada por decisão do usuário, que optou por continuar usando o aplicativo.
+A conferência `verify-only` recusou `active_consumer_preserved`, `executed:false`;
+nenhuma exclusão geral foi executada. O plano guardado retrata um inventário anterior.
+A conferência documental posterior verificou 4813 inputs e 40 arquivos instalados
+por hash/tamanho, sem acessar perfil, DB ou JSONC privado. As provas de importação
+e relay conservam suas datas; não atestam o estado atual do perfil em uso.
+SOURCE permanece editável. Os totais não medem espaço físico liberado.
+Provas: [release-0.8.0-cleanup-extra-binaries.json](release-0.8.0-cleanup-extra-binaries.json), [release-0.8.0-cleanup-deferred.json](release-0.8.0-cleanup-deferred.json), [release-0.8.0-public-files-preservation.json](release-0.8.0-public-files-preservation.json).
 
 Passos em [USO.md](../USO.md) e escopos de prova em
 [validação 0.8.0](version-0.8.0-validation.md). Os relatórios e artefatos publicados

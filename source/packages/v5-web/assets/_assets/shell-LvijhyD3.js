@@ -131,6 +131,7 @@ function __ch_cathorizonModelIDs(text) {
 function __ch_cathorizonProviderFormBody(props) {
   const body = __ch_u(__ch_St, props);
   __ch_y(body, `data-cathorizon-provider-form`, `true`);
+  __ch_y(body, `data-scrollable`, ``);
   return body;
 }
 const __ch_proxyControlsTemplate = __ch_g(`<section data-cathorizon-proxy-controls class="mt-4 flex flex-col gap-3 rounded-[8px] border border-v2-border-border-muted p-3"><h4 class="text-[13px] font-semibold text-v2-text-text-base">Proxy de provedores CatHorizon</h4><p role=status aria-live=polite class="text-[12px] text-v2-text-text-muted"></p><p class="text-[11px] text-v2-text-text-muted">Adicione um provedor e marque “Usar proxy próprio do CatHorizon”. No formulário, teste a conexão e detecte os modelos antes de salvar.</p><div class="flex flex-wrap items-center gap-3"><label class="flex items-center gap-2 text-[12px]"><input type=checkbox data-cathorizon-proxy=enabled>Ativar proxy</label><label class="flex items-center gap-2 text-[12px]">Porta<input type=number min=1024 max=65535 step=1 value=4198 data-cathorizon-proxy=port class="h-8 w-24 rounded-[6px] border border-v2-border-border-muted bg-v2-background-bg-base px-2"></label></div><div class="flex flex-wrap gap-2"></div><p role=alert class="text-[12px] text-v2-state-fg-danger"></p></section>`);

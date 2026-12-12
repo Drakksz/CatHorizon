@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "publication_receipt_sha256": "e6840bebeab1410bed2b33763187495378f0cb59a57229266b9173f7ad90fcee",
+  "success": false,
+  "executed": false,
+  "recorded_at_utc": "2026-12-12T17:36:53.434473+00:00",
+  "status": "general_cleanup_deferred_by_user_while_application_in_use",
+  "user_decision": "continue_using_installed_application",
+  "scope": "Engine build, candidate/canonical packages, generated host, Cargo targets and Bun workspace dependencies.",
+  "verification_mode": "verify-only",
+  "verification_result": {
+    "status": "refused",
+    "executed": false,
+    "error_class": "ValueError",
+    "reason": "active_consumer_preserved"
+  },
+  "verification_output": {
+    "bytes": 110,
+    "sha256": "ff22553ab6860c90e2b3195ae57a084551ba20f68ee6335c89c783b0e5ced671"
+  },
+  "saved_plan": {
+    "bytes": 53453542,
+    "sha256": "64a4aaedf9af04489b7168b6a4fe9fa4dbdde46f342a86a03c69116fd2ae9bb0"
+  },
+  "inventory_at_plan_creation": {
+    "directories": 16160,
+    "files": 115153,
+    "links": 5869,
+    "logical_bytes": 8742905593
+  },
+  "removed_files": 0,
+  "removed_bytes": 0,
+  "general_cleanup_completed": false,
+  "limits": [
+    "Inventory counts describe an earlier plan, not removals or the current live profile.",
+    "No general cleanup executor ran. No installed process was closed.",
+    "Any later cleanup needs a new quiet-profile plan; this receipt does not certify quiescence."
+  ]
+}

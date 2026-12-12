@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "publication_receipt_sha256": "e6840bebeab1410bed2b33763187495378f0cb59a57229266b9173f7ad90fcee",
+  "success": true,
+  "executed": true,
+  "recorded_at_utc": "2026-12-12T16:31:26.635316+00:00",
+  "status": "completed_identified_extra_binaries_only",
+  "scope": "44 runtime binaries in two identified installation backups, one setup QA snapshot and six staged/Desktop artifact copies.",
+  "removed_files": 51,
+  "removed_bytes": 3059031002,
+  "removed_junctions": 0,
+  "removed_symlinks": 0,
+  "all_directories_preserved": true,
+  "installed_files_preserved_at_execution": 40,
+  "profile_raw_bytes_preserved_at_execution": true,
+  "original_jsonc_preserved_at_execution": true,
+  "nonselected_files_preserved_at_execution": true,
+  "primary_private_receipt": {
+    "bytes": 11600,
+    "sha256": "52488fbcfd8014f9cc1de634ebc2984fdec112cc1f0b106895edb9a3f5e9b54a"
+  },
+  "private_plan_sha256": "97f577279939d2773143bd0011644373a04bf24c4e1b5b15afe6eeb3e245fb1d",
+  "event_count_and_byte_sum_verified": true,
+  "limits": [
+    "The preservation facts belong to the recorded extra cleanup, before the app was reopened.",
+    "Logical file lengths only; physical space and general generated-output cleanup are not measured."
+  ]
+}

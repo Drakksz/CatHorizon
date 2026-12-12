@@ -1,13 +1,14 @@
-# CatHorizon 0.8.0 — validação da entrega local pré-publicação
+# CatHorizon 0.8.0 — validação publicada e documentação posterior
 
-Data: 2026-12-12. Responsável documental: auxiliar 5, sessão
-`ses_da30ff5acffezKuEZdxYklT5Z0`, dos mesmos cinco; sem subdelegação.
-A entrega local `0.8.0` tem motor compilado, produto 105/105, instalação e
+Data: 2026-12-12. Responsável documental: auxiliar 5; integração e validação final: coordenador.
+A versão `0.8.0` tem motor compilado, produto 105/105, instalação e
 reinstalação reais, UI instalada e importação pessoal concluída. O aceite local
 do main passou 18/18 gates. O relay tem resposta sintética no motor e quatro
-tentativas diretas instaladas HTTP 502, sem texto. Esta revisão mantém esses
-resultados separados e não declara sucesso de todos os provedores ou publicação
-remota `0.8.0` concluída.
+tentativas diretas instaladas HTTP 502 no freeze, sem texto. Esta revisão mantém esses
+resultados separados e não declara sucesso de todos os provedores.
+A `0.8.0` foi publicada stable/latest em 2026-12-12, tag `v0.8.0`,
+commit `324c1786c8958d7f4034fdd6d03538a8a36df634`, com 39 assets e Desktop
+39/39 conferidos no [recibo de publicação](release-0.8.0-publication-verification.json).
 
 ## Escopo e baseline
 
@@ -17,7 +18,7 @@ pelo main em [release-0.8.0-team.json](release-0.8.0-team.json).
 Protocolos, reasoning, outras contas, escolhas OFF, sessões existentes,
 JSONC original, marca e fontes editáveis continuam protegidos.
 
-A última estável comprovada é `v0.7.0`, 31 assets, tag no commit
+O baseline histórico `v0.7.0` mantém 31 assets e tag no commit
 `d352f0c4ef403b308da75855d0fd2e1b91a828a3`, com atualização documental da
 branch `5207e8c435ad176781b51a719c1fe245b85b3cce`. Seu manifesto compilado
 permanece `8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09`.
@@ -51,10 +52,9 @@ Os recibos e validação/notas `070` não são editados nem atribuídos ao produ
 | [Importação real](release-0.8.0-history-import.json) | 8/8 conversas e 5452 mensagens copiadas/verificadas, oito cópias novas, nenhuma cópia parcial desconhecida ou commit sem verificação; backup e idempotência aprovados. Originais/configurações/credenciais/permissões/sessões anteriores preservados. Sem pedido de modelo ou replay histórico; títulos, IDs, corpos, DBs e credenciais ficam privados. |
 | [Autoria do teste aplicada](release-0.8.0-provider-key-test-authorship.json) | Main completou quatro campos de uma única linha `manualAdaptations` para teste não compilado, com autoria exata `5abdc35a…`, preimage canônica e 4813 inputs/236 históricos preservados. Sem alteração do teste, motor, manifesto ou guard global; não exige recompilar. |
 
-O delivery-only e o scan de seleção antecedem os últimos ajustes desta revisão.
-Os hashes atuais de `version-0.8.0-validation.md` e `release-0.8.0-release-notes.md`
-divergem dos deliveryInputs no apply; o scan não cobre os bytes finais.
-Main deve sincronizar os hashes e conferir a seleção antes de montar o Source ZIP.
+O `delivery-local` registra a conferência anterior. O `delivery-final` posterior
+incorporou os textos congelados antes da publicação, com 4813 inputs/236
+históricos intactos e check-only sem writes. Ambos permanecem históricos.
 
 Os recibos anteriores mantêm os resultados e hashes da época. No perfil da conexão, o main
 testou temporariamente `Accept: text/event-stream` e depois
@@ -197,6 +197,27 @@ entregou os helpers de procedência, os oito textos e o HTML. Main mantém
 inventários, versões, build, QA integrado, instalação, migração pessoal e publicação.
 O registro canônico da equipe continua sob propriedade do main.
 
+O freeze publicado conserva as quatro falhas de então. Uma amostra instalada
+posterior retornou HTTP 502 em 16,798 s, sem texto, com um POST
+do produto; contagem upstream/retries desconhecida. Foram testados juntos
+`Accept: text/event-stream`, `Accept-Encoding: identity` e `Connection: close`,
+sem resolver. O helper confirmou a reversão exata ao SHA-256 original
+`71d1a3be…`, com configuração, credenciais, permissões, JSONC, sessões e as
+oito cópias/5452 mensagens preservadas. As amostras instaladas citadas falharam.
+Provas: [amostra posterior](release-0.8.0-codex-relay-installed-close.json) e [restauração da configuração](release-0.8.0-codex-relay-installed-close-configuration.json).
+
+A limpeza extra concluída removeu 51 arquivos e 3.059.031.002 bytes lógicos
+de cópias identificadas; seus recibos registram preservação na data daquela execução.
+A limpeza geral de builds, pacotes, targets Cargo e dependências Bun permanece
+adiada por decisão do usuário, que optou por continuar usando o aplicativo.
+A conferência `verify-only` recusou `active_consumer_preserved`, `executed:false`;
+nenhuma exclusão geral foi executada. O plano guardado retrata um inventário anterior.
+A conferência documental posterior verificou 4813 inputs e 40 arquivos instalados
+por hash/tamanho, sem acessar perfil, DB ou JSONC privado. As provas de importação
+e relay conservam suas datas; não atestam o estado atual do perfil em uso.
+SOURCE permanece editável. Os totais não medem espaço físico liberado.
+Provas: [release-0.8.0-cleanup-extra-binaries.json](release-0.8.0-cleanup-extra-binaries.json), [release-0.8.0-cleanup-deferred.json](release-0.8.0-cleanup-deferred.json), [release-0.8.0-public-files-preservation.json](release-0.8.0-public-files-preservation.json).
+
 ## Identidades pós-build, freeze documental e limites
 
 Motor V5 `20261212-111422-699f40`, Bun `1.4.4`, 310000128 bytes, SHA-256
@@ -213,11 +234,10 @@ sem hash de si próprio ou de Source ZIP final. O HTML recebeu badge neutro
 O HTML permanece 50269 bytes, SHA-256
 `06321a96edae024c46f2dfcdac239fc24545e53b2fb1ce1a1156c59e19f07714`,
 com `NOASSERTION`; CSS/JS/ícones não foram editados. O recibo pré-build, seus
-subjects históricos e todos os relatórios `070` ficam intactos. Os oito textos
-atuais registram resultados posteriores, identificados no recibo final próprio.
-O recibo final `release-0.8.0-docs-final.json` identifica os oito textos desta
-entrega local pré-publicação. Alterar o HTML compilado exigiria nova identidade/
-build correspondente; esta edição não altera o asset.
+subjects históricos e todos os relatórios `070` ficam intactos.
+Tag, Source ZIP e assets conservam o freeze pré-publicação `752fb03f…`.
+Estes oito textos atualizam a branch com identidade própria no [recibo documental pós-publicação](release-0.8.0-docs-published.json).
+Esta revisão não altera o HTML ou os artefatos publicados.
 
 Esta fase usa leitura, hashes, JSON e verificações estáticas de links/estrutura.
 Não repete testes de produto, source ou linkchecks históricos. Não executa
@@ -225,7 +245,7 @@ produto, navegador, modelo, build, instalação, rede, GitHub ou migração pess
 Chaves, títulos, IDs, corpos, DBs e capturas pessoais não são lidos nem publicados.
 
 Fonte selada, motor/manifesto, produto final, painéis, instalação e importação
-real têm recibos próprios. A publicação exige conferência remota separada.
+real têm recibos próprios. A publicação está comprovada no recibo remoto.
 Uma resposta sintética do relay no motor não converte HTTP 502 instalado em
 sucesso. Health, catálogo, prévia ou fixture não substituem importação pessoal
 ou publicação. O aceite local mantém os limites legados e as falhas dos

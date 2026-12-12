@@ -7,7 +7,27 @@ Rust/Tao/Wry/WebView2, motor Bun/TypeScript, CLI, sessões, agentes, Auto JB,
 Auto WARP/Tor, Marketplace, extensões, imagem e transcrição local Whisper.
 Preserve os recursos existentes e as preferências salvas ao evoluir o programa.
 
-## Atualização atual: 0.8.0 — entrega local e preparação pré-publicação
+## Correção atual: 0.8.1 — formulário de provedores em janelas pequenas
+
+A correção `0.8.1` torna o formulário de provedores rolável, com altura limitada
+à janela, preservando cabeçalho, rodapé, campos e credenciais. Resolve a seção
+**Modelos** e o botão **Detectar modelos** cortados em uma janela de 626×481.
+Os mesmos cinco auxiliares mantêm implementação, catálogo, entrega, QA e
+procedência; a coordenação integra o patch. Resultados desta correção ficam em
+`analysis/version-0.8.1-validation.md`; não herdam aprovação da versão anterior.
+Fonte e motor exato passaram nos seis cenários de adicionar/editar em três
+tamanhos de janela; o wizard passou 13/13 sem instalar. Motor `37d45cb4…`,
+manifesto `ed8a0d7d…`, 1830 fontes/2983 assets. As provas de instalação e
+publicação permanecem separadas das verificações em perfis descartáveis.
+Instalação e reinstalação `0.8.1` concluíram em 100%, 39 arquivos cada, com
+20 configurações, dois DB/WAL e uma origem JSONC preservados por fase.
+A UI instalada passou 11/11, com quatro fingerprints iguais do perfil;
+o aceite local está em `analysis/release-0.8.1-acceptance.json`.
+Tag, ZIP, assets e evidências publicados `0.8.0` permanecem preservados.
+A limpeza geral continua adiada por decisão do usuário. Não encerrar o aplicativo
+em uso sem autorização de reinício; preservar sessões e preferências.
+
+## Baseline 0.8.0 publicada stable/latest
 
 A minor `0.8.0` atende ao pedido de facilitar a troca de chaves de Xingchi,
 AgentRouter e outros provedores e copiar conversas OpenCode para continuar
@@ -84,7 +104,7 @@ próprio de forma forçada, root parado/árvore encerrada, espera 0 e exit 1.
 `analysis/release-0.8.0-codex-relay-engine.json` registra uma resposta sintética
 do relay solicitado no motor exato: HTTP 200/SSE, 16,164 s, `stop`/`[DONE]`,
 por forwarder loopback restrito a um pedido, sem retry ou fallback. Não prova
-o modelo físico remoto ou o fluxo do relay instalado. Quatro tentativas diretas
+o modelo físico remoto ou o fluxo do relay instalado. No freeze, quatro tentativas diretas
 retornaram HTTP 502 sem texto em 13,884 s, 18,13 s, 22,616 s e 31,553 s.
 Testes temporários no perfil da conexão com `Accept: text/event-stream` e
 `Accept-Encoding: identity` falharam e foram revertidos; a configuração original,
@@ -100,9 +120,8 @@ O `delivery-only` passou dry-run/apply/check-only, conferindo 1830 fontes,
 2983 assets e 236 registros históricos sem alterar inputs compilados. A seleção
 pública revisou 13161 arquivos e encontrou zero findings no scan direcionado;
 isso não é detector universal de segredos.
-O delivery-only e esse scan precedem os últimos ajustes documentais. Os
-deliveryInputs de validação/notas agora divergem; main deve sincronizar os hashes
-finais e conferir a seleção atual antes de gerar o Source ZIP.
+O `delivery-final` posterior incorporou o freeze dos oito textos antes da
+publicação, com 4813 inputs/236 históricos e check-only sem writes.
 A migração compilada candidata 2 passou 22/22 com três SSE locais,
 histórico completo/idempotência e negação
 de `skill(report)` antes de carregar conteúdo; as tentativas anteriores continuam
@@ -111,8 +130,8 @@ copiadas/verificadas, backup presente e idempotência aprovada. Originais,
 configurações, credenciais, permissões e sessões anteriores foram preservados;
 nenhum pedido de modelo ou replay histórico foi solicitado. A tentativa offline
 anterior falha permanece histórica. O aceite local do main passou 18/18 gates
-em `analysis/release-0.8.0-acceptance.json`; publicação exige conferência remota
-própria.
+em `analysis/release-0.8.0-acceptance.json`. A publicação tem recibo remoto
+próprio em `analysis/release-0.8.0-publication-verification.json`.
 
 O recibo `analysis/release-0.8.0-provider-key-test-metadata-review.json` confirma
 autoria ausente na linha CURRENT de um teste não compilado. Caminho e bytes não
@@ -124,14 +143,37 @@ relaxar guards globais. O helper temporário do auxiliar só preparou o plano.
 
 O freeze `analysis/release-0.8.0-docs-prebuild.json` permanece histórico intacto:
 oito textos `080` e HTML incorporado, sem hash de si próprio ou do ZIP final.
-Os oito textos atuais recebem provas pós-build; o HTML continua imutável.
-O recibo final `analysis/release-0.8.0-docs-final.json` identifica os oito textos
-desta entrega local pré-publicação e preserva o freeze pré-build histórico.
+O freeze `analysis/release-0.8.0-docs-final.json`, SHA-256
+`752fb03f80327b0d0318b721afdbe9e24a0e40c190515eb320413630dea7d9c5`,
+permanece intacto na tag/ZIP/assets. O HTML continua imutável.
+A `0.8.0` foi publicada stable/latest em 2026-12-12, tag `v0.8.0`,
+commit `324c1786c8958d7f4034fdd6d03538a8a36df634`, com 39 assets e Desktop
+39/39 conferidos no [recibo de publicação](analysis/release-0.8.0-publication-verification.json).
+Tag, Source ZIP e assets conservam o freeze pré-publicação `752fb03f…`.
+Estes oito textos atualizam a branch com identidade própria no [recibo documental pós-publicação](analysis/release-0.8.0-docs-published.json).
+A `0.7.0` permanece baseline histórico publicado; seus recibos e resultados
+conservam o escopo original. O main mantém o recibo canônico da mesma equipe.
 
-A estável publicada continua `v0.7.0`, 31 assets, tag no commit
-`d352f0c4ef403b308da75855d0fd2e1b91a828a3` e atualização documental da branch
-`5207e8c435ad176781b51a719c1fe245b85b3cce`. As seções `0.7.0` abaixo conservam
-esse histórico; não aprovam antecipadamente os fluxos `0.8.0`.
+O freeze publicado conserva as quatro falhas de então. Uma amostra instalada
+posterior retornou HTTP 502 em 16,798 s, sem texto, com um POST
+do produto; contagem upstream/retries desconhecida. Foram testados juntos
+`Accept: text/event-stream`, `Accept-Encoding: identity` e `Connection: close`,
+sem resolver. O helper confirmou a reversão exata ao SHA-256 original
+`71d1a3be…`, com configuração, credenciais, permissões, JSONC, sessões e as
+oito cópias/5452 mensagens preservadas. As amostras instaladas citadas falharam.
+Provas: [amostra posterior](analysis/release-0.8.0-codex-relay-installed-close.json) e [restauração da configuração](analysis/release-0.8.0-codex-relay-installed-close-configuration.json).
+
+A limpeza extra concluída removeu 51 arquivos e 3.059.031.002 bytes lógicos
+de cópias identificadas; seus recibos registram preservação na data daquela execução.
+A limpeza geral de builds, pacotes, targets Cargo e dependências Bun permanece
+adiada por decisão do usuário, que optou por continuar usando o aplicativo.
+A conferência `verify-only` recusou `active_consumer_preserved`, `executed:false`;
+nenhuma exclusão geral foi executada. O plano guardado retrata um inventário anterior.
+A conferência documental posterior verificou 4813 inputs e 40 arquivos instalados
+por hash/tamanho, sem acessar perfil, DB ou JSONC privado. As provas de importação
+e relay conservam suas datas; não atestam o estado atual do perfil em uso.
+SOURCE permanece editável. Os totais não medem espaço físico liberado.
+Provas: [release-0.8.0-cleanup-extra-binaries.json](analysis/release-0.8.0-cleanup-extra-binaries.json), [release-0.8.0-cleanup-deferred.json](analysis/release-0.8.0-cleanup-deferred.json), [release-0.8.0-public-files-preservation.json](analysis/release-0.8.0-public-files-preservation.json).
 
 ## Equipe obrigatória: coordenador e cinco agentes auxiliares
 
@@ -213,12 +255,11 @@ auxiliares cumprem seus escopos sem criar uma segunda equipe.
 - `assets/`: marca própria de gato; `tools/`: builds, empacotamento e validações.
 - `analysis/`: evidências e relatórios; `analysis/build-output-history/`:
   documentos arquivados pela limpeza; `notices/`: origens e licenças.
-- `source/.cathorizon-build/` e `dist/`: saídas geradas. A entrega local `0.8.0`
-  usa o motor `20261212-111422-699f40` e `dist/release-0.8.0-candidate-1`.
-  O script `smoke-source.ps1` é código, não um executável compilado.
-  A última distribuição online comprovada é `v0.7.0`, stable/latest, com 31 assets.
-  Confira `analysis/release-0.7.0-publication-verification.json`. Tag, Source ZIP
-  e assets publicados permanecem imutáveis; a instalação local foi preservada.
+- `source/.cathorizon-build/` e `dist/`: saídas geradas identificadas nos
+  recibos de build/entrega e limpeza. Caminhos de outputs descrevem a época
+  das provas; não garantem binários ainda locais. `smoke-source.ps1` é código.
+  A distribuição online comprovada é `v0.8.0`, stable/latest, com 39 assets.
+  Tag, Source ZIP e assets permanecem imutáveis.
 - `analysis/build-output-history/`: documentos e manifestos arquivados antes
   das exclusões. Os outputs finais têm arquivo em
   `release-0.7.0-final-local-outputs/`. Caminhos de builds/releases nas seções
@@ -239,7 +280,7 @@ são conteúdo para republicação.
 
 ## Versões, identidade e procedência
 
-Versão atual publicada stable/latest: **`0.7.0`**, solicitada para incorporar as novidades
+Baseline publicado histórico **`0.7.0`**, solicitado para incorporar as novidades
 da referência `5.6.0` em `../gambiarra source/updates/20261211-reference`.
 Equipe e propriedade estão em `analysis/release-0.7.0-team.json`. A referência
 selada permanece somente leitura. Suas 664 regiões JavaScript e os derivados
@@ -1269,10 +1310,11 @@ criados pelo teste e seus descendentes identificados.
 
 ## Compilação e verificações
 
-Use Bun `1.4.4`, dependências do lockfile e Rust/MSVC x64. O exemplo abaixo
-reaproveita motor/host `0.8.0` já identificados, sob coordenação do main e em
-saída livre. Não é resultado de execução documental nem pedido de recompilação.
-Preserve os manifestos `0.7.0`/`0.8.0` e seus bytes capturados.
+Use Bun `1.4.4`, dependências do lockfile e Rust/MSVC x64. O exemplo
+histórico abaixo reaproveitou motor/host `0.8.0` identificados antes da
+publicação; depende dos outputs locais daquela época. Após a limpeza,
+obtenha dependências de payload publicado e use nova versão/manifesto
+para um novo build. Os manifestos `0.7.0`/`0.8.0` permanecem intactos.
 A partir da raiz:
 
 ```powershell
@@ -1287,11 +1329,12 @@ host. O comando separado executado para o motor histórico `0.7.0` foi
 `powershell -NoProfile -File tools/build_source.ps1 -Target Cli -Version 0.7.0`.
 O reaproveitamento de artefatos exige `-EngineCli`, `-SourceBuildReport`,
 `-SourceBuildInputs` e `-NativeDesktop` compatíveis, com hashes verificados e
-saída livre; não presuma a existência dos outputs locais que já foram removidos.
+saída livre; outputs históricos removidos não podem ser usados como origem.
+A limpeza geral dos outputs `0.8.0` permanece adiada.
 Esta rodada documental não executa esses comandos nem exige novo build.
 
-`build_source.ps1` exige `source/node_modules`. Reinstale pelo lock e patches
-preservados com Bun `1.4.4`, sem scripts. `build_release.ps1` aceita
+`build_source.ps1` exige `source/node_modules`. Se ausente, reinstale pelo lock
+e patches preservados com Bun `1.4.4`, sem scripts. `build_release.ps1` aceita
 `-EngineDependencies` da instalação ou de payload publicado e verificado.
 Ele cria `analysis/release-$Version-engine-inputs.json` somente quando ausente
 e recusa bytes diferentes se o manifesto já existir. Não sobrescreva o
@@ -1366,9 +1409,9 @@ Após validação do pacote e snapshot, a publicação está autorizada. Faça c
 a release correspondente à versão atual com os artefatos finais e os documentos
 pertinentes, conferindo `release.json`, `SHA256SUMS`, setup, payload e ZIP de
 fontes. As publicações `v0.5.0` e `v0.6.0` conservam seus recibos históricos.
-A `v0.7.0` está publicada stable/latest, com 31 assets conferidos. Os artefatos/tag publicados
-ficam imutáveis; recibos e documentos posteriores são atualizados na branch. A integração
-e a publicação desta rodada pertencem ao main, não aos auxiliares documentais.
+A versão publicada anterior `v0.7.0` foi stable/latest, com 31 assets conferidos. Os artefatos/tag publicados
+ficam imutáveis; recibos e documentos posteriores atualizam a branch. A integração e a publicação
+de cada rodada pertencem ao main.
 Conferir integridade completa e relatório remoto da versão nova. A autorização já foi
 concedida; não criar nova etapa de permissão. Se as provas falharem, corrigir e
 validar antes da entrega estável. Confirme o estado exibido e confira os hashes dos

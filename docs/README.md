@@ -1,15 +1,23 @@
 # Documentação própria CatHorizon
 
+Na correção `0.8.1`, o formulário de provedores permite rolar até **Modelos**
+e **Testar conexão e detectar modelos** em janelas pequenas. O HTML dos guias
+incorporados conserva o conteúdo `0.8.0`; apenas o formulário recebe a correção.
+Resultados próprios em [validação 0.8.1](../analysis/version-0.8.1-validation.md).
+
+## Baseline documental 0.8.0
+
 O site canônico está em `source/packages/v5-web/assets/docs/`. A documentação
-da árvore atual acompanha a entrega local `0.8.0`, compilada e instalada,
+da árvore atual acompanha a versão publicada `0.8.0`, compilada e instalada,
 com importação real concluída. Produto final passou 105/105 e navegador 12/12.
 O aceite local do main passou 18/18 gates em `analysis/release-0.8.0-acceptance.json`.
-A publicação `0.8.0` exige conferência remota própria; a última estável publicada
-já comprovada neste documento é `0.7.0`, com 31 assets. Cada prova conserva seu alcance.
+A `0.8.0` foi publicada stable/latest em 2026-12-12, tag `v0.8.0`,
+commit `324c1786c8958d7f4034fdd6d03538a8a36df634`, com 39 assets e Desktop
+39/39 conferidos no [recibo de publicação](../analysis/release-0.8.0-publication-verification.json).
 
 ## Chaves e importação na 0.8.0
 
-O badge neutro `0.8.0` não anuncia publicação. O HTML ganhou os passos de
+O badge neutro `0.8.0` identifica a versão; publicação é comprovada pelo recibo remoto. O HTML ganhou os passos de
 **Alterar chave**, **Substituir chave**, **Salvar chave** e restauração confirmada,
 além de **Importar conversas do OpenCode** em **Exportar / Importar**. O menu do
 projeto também abre a importação. A prévia antecede a confirmação e não exibe
@@ -19,10 +27,10 @@ o corpo da transcrição. Há novos destinos internos `provedores-chave`,
 O main transferiu somente `index.html` ao auxiliar 5 na fase pré-build. O HTML foi
 congelado antes de compilar e inventariado pelo main, mantendo
 `NOASSERTION`. CSS/JS/ícones e a marca oficial de gato conservaram seus bytes.
-O recibo `analysis/release-0.8.0-docs-prebuild.json` identifica os oito textos
-e o HTML daquela revisão e permanece intacto. O recibo final
-`analysis/release-0.8.0-docs-final.json` identifica os oito textos pós-build.
-O HTML compilado, o freeze pré-build e textos `070` em `analysis/` ficam imutáveis.
+Os recibos `docs-prebuild` e `docs-final` permanecem históricos intactos.
+Tag, Source ZIP e assets conservam o freeze pré-publicação `752fb03f…`.
+Estes oito textos atualizam a branch com identidade própria no [recibo documental pós-publicação](../analysis/release-0.8.0-docs-published.json).
+O HTML compilado e os textos `070` em `analysis/` permanecem imutáveis.
 
 Chave pontual tem prova 23/210 e tipos 1109/0. A redação posterior do editor
 legado tem recibo próprio 8/275 e tipos 1121/0; omitir chave/pool/cabeçalhos
@@ -45,9 +53,8 @@ Depois da compilação, `delivery-only` passou dry-run/apply/check-only, conferi
 os 4813 inputs e 236 históricos sem alterar inputs compilados. O scan de seleção
 pública cobriu 13161 arquivos, zero findings direcionados; não é detector
 universal de segredos.
-Esses recibos antecedem os últimos ajustes dos oito textos: os deliveryInputs
-de validação/notas e o scan não identificam os bytes finais. O main deve atualizar
-os hashes e conferir a seleção antes de montar o Source ZIP.
+O `delivery-final` posterior incorporou o freeze dos oito textos antes da
+publicação, com 4813 inputs/236 históricos e check-only sem writes.
 
 As provas compiladas registram chave 50/50 com nove SSE locais e gateway 56+54.
 Setup GUI passou 13/13 sem instalar; instalação/reinstalação reais separadas
@@ -55,7 +62,7 @@ passaram em 100%/39 arquivos por fase, com 20 configurações, dois DB/WAL e um
 JSONC original preservados. UI instalada passou 11/11, quatro fingerprints do
 perfil iguais e quatro capturas revistas pelo main, sem achado maior no recorte.
 O relay respondeu no motor por forwarder restrito, HTTP 200/SSE em 16,164 s,
-`stop`/`[DONE]`, sem retry/fallback. Quatro tentativas diretas instaladas
+`stop`/`[DONE]`, sem retry/fallback. No freeze, quatro tentativas diretas instaladas
 retornaram 502 sem texto em 13,884 s, 18,13 s, 22,616 s e 31,553 s.
 `Accept: text/event-stream` e `Accept-Encoding: identity` foram testados
 temporariamente no perfil da conexão, sem corrigir; ambos foram revertidos e a
@@ -75,13 +82,34 @@ teste não compilado, preservando 4813 inputs e 236 históricos, sem colisão
 recuperada. A importação real concluiu 8/8 conversas e 5452 mensagens,
 com backup/idempotência verificados e originais/configurações/credenciais/
 permissões/sessões anteriores preservados. Não solicitou modelo ou replay
-histórico. A falha offline anterior permanece histórica. Publicação remota e
-sucesso de todos os provedores não são declarados por esses resultados.
+histórico. A falha offline anterior permanece histórica. Publicação remota
+tem recibo próprio; o sucesso de todos os provedores não é declarado.
 
 [Validação 0.8.0](../analysis/version-0.8.0-validation.md) e
 [mapa de fontes](source-map.md) vinculam contratos e evidências. Nesta rodada,
 somente verificações estáticas dos documentos/links são executadas pelo auxiliar;
 não há execução de produto, navegador, modelo, build ou publicação.
+
+O freeze publicado conserva as quatro falhas de então. Uma amostra instalada
+posterior retornou HTTP 502 em 16,798 s, sem texto, com um POST
+do produto; contagem upstream/retries desconhecida. Foram testados juntos
+`Accept: text/event-stream`, `Accept-Encoding: identity` e `Connection: close`,
+sem resolver. O helper confirmou a reversão exata ao SHA-256 original
+`71d1a3be…`, com configuração, credenciais, permissões, JSONC, sessões e as
+oito cópias/5452 mensagens preservadas. As amostras instaladas citadas falharam.
+Provas: [amostra posterior](../analysis/release-0.8.0-codex-relay-installed-close.json) e [restauração da configuração](../analysis/release-0.8.0-codex-relay-installed-close-configuration.json).
+
+A limpeza extra concluída removeu 51 arquivos e 3.059.031.002 bytes lógicos
+de cópias identificadas; seus recibos registram preservação na data daquela execução.
+A limpeza geral de builds, pacotes, targets Cargo e dependências Bun permanece
+adiada por decisão do usuário, que optou por continuar usando o aplicativo.
+A conferência `verify-only` recusou `active_consumer_preserved`, `executed:false`;
+nenhuma exclusão geral foi executada. O plano guardado retrata um inventário anterior.
+A conferência documental posterior verificou 4813 inputs e 40 arquivos instalados
+por hash/tamanho, sem acessar perfil, DB ou JSONC privado. As provas de importação
+e relay conservam suas datas; não atestam o estado atual do perfil em uso.
+SOURCE permanece editável. Os totais não medem espaço físico liberado.
+Provas: [release-0.8.0-cleanup-extra-binaries.json](../analysis/release-0.8.0-cleanup-extra-binaries.json), [release-0.8.0-cleanup-deferred.json](../analysis/release-0.8.0-cleanup-deferred.json), [release-0.8.0-public-files-preservation.json](../analysis/release-0.8.0-public-files-preservation.json).
 
 ## Histórico publicado 0.7.0
 

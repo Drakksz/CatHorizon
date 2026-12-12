@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "version": "0.8.1",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T18:04:46.918342+00:00",
+  "evidence": [
+    "analysis/release-0.8.1-compiled-ui.json",
+    "analysis/release-0.8.1-engine-build.json",
+    "analysis/release-0.8.1-native-build.json",
+    "analysis/release-0.8.1-provenance.json",
+    "analysis/release-0.8.1-release-notes.md",
+    "analysis/release-0.8.1-setup-ui.json",
+    "analysis/release-0.8.1-ui-source.json",
+    "analysis/version-0.8.1-validation.md"
+  ],
+  "compiled_manifest_sha256": "ed8a0d7d3ec24491cf9a703b29859ab78aaca16d92b28bf78d1787c4bc181cbb",
+  "runs": [
+    {
+      "mode": "dry-run",
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "version": "0.8.1",
+        "scope": "delivery-only",
+        "build_revision": "081-provider-dialog-candidate-1",
+        "tag_baseline_commit": "324c1786c8958d7f4034fdd6d03538a8a36df634",
+        "tag_baseline_sha256": "f5837719b97d86b56b2824f6c730e97eaf59363be445d473a1a4102a2a79b6fc",
+        "previous_compiled_manifest_sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c",
+        "previous_manifest_used_as_081_validation": false,
+        "historical_delta_paths": [
+          "packages/cli/script/v5-web-assets.ts",
+          "packages/v5-recovery/current-integration.json",
+          "packages/v5-web/provenance.json",
+          "VERSION",
+          "packages/v5-web/assets/_assets/dialog-BUYQZsMU.css",
+          "packages/v5-web/assets/_assets/shell-LvijhyD3.js"
+        ],
+        "allowed_ui_paths": [
+          "packages/v5-web/assets/_assets/dialog-BUYQZsMU.css",
+          "packages/v5-web/assets/_assets/shell-LvijhyD3.js"
+        ],
+        "license_retained": "NOASSERTION",
+        "preserved_pre080_history_rows": 236,
+        "preserved_published_delivery_rows": 298,
+        "planned_writes": [
+          "source/packages/v5-recovery/integration.json"
+        ],
+        "postpublication_document_rows": [
+          "analysis/release-0.8.0-release-notes.md",
+          "analysis/version-0.8.0-validation.md"
+        ],
+        "postpublication_receipt_sha256": "15694cdaf9bad00bbd42c29f83ce88395a9a9cb8ae10da792425c8dfe3246f42",
+        "product_build_or_runtime_accepted": false,
+        "mode": "dry-run"
+      }
+    },
+    {
+      "mode": "apply",
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "version": "0.8.1",
+        "scope": "delivery-only",
+        "build_revision": "081-provider-dialog-candidate-1",
+        "tag_baseline_commit": "324c1786c8958d7f4034fdd6d03538a8a36df634",
+        "tag_baseline_sha256": "f5837719b97d86b56b2824f6c730e97eaf59363be445d473a1a4102a2a79b6fc",
+        "previous_compiled_manifest_sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c",
+        "previous_manifest_used_as_081_validation": false,
+        "historical_delta_paths": [
+          "packages/cli/script/v5-web-assets.ts",
+          "packages/v5-recovery/current-integration.json",
+          "packages/v5-web/provenance.json",
+          "VERSION",
+          "packages/v5-web/assets/_assets/dialog-BUYQZsMU.css",
+          "packages/v5-web/assets/_assets/shell-LvijhyD3.js"
+        ],
+        "allowed_ui_paths": [
+          "packages/v5-web/assets/_assets/dialog-BUYQZsMU.css",
+          "packages/v5-web/assets/_assets/shell-LvijhyD3.js"
+        ],
+        "license_retained": "NOASSERTION",
+        "preserved_pre080_history_rows": 236,
+        "preserved_published_delivery_rows": 298,
+        "planned_writes": [
+          "source/packages/v5-recovery/integration.json"
+        ],
+        "postpublication_document_rows": [
+          "analysis/release-0.8.0-release-notes.md",
+          "analysis/version-0.8.0-validation.md"
+        ],
+        "postpublication_receipt_sha256": "15694cdaf9bad00bbd42c29f83ce88395a9a9cb8ae10da792425c8dfe3246f42",
+        "product_build_or_runtime_accepted": false,
+        "mode": "apply",
+        "preimage_backup": "analysis/provenance-0.8.1-preimage-ca9e53b7da7e4706bbb472a45c629c43"
+      }
+    },
+    {
+      "mode": "check-only",
+      "exit_code": 0,
+      "result": {
+        "ok": true,
+        "version": "0.8.1",
+        "scope": "delivery-only",
+        "build_revision": "081-provider-dialog-candidate-1",
+        "tag_baseline_commit": "324c1786c8958d7f4034fdd6d03538a8a36df634",
+        "tag_baseline_sha256": "f5837719b97d86b56b2824f6c730e97eaf59363be445d473a1a4102a2a79b6fc",
+        "previous_compiled_manifest_sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c",
+        "previous_manifest_used_as_081_validation": false,
+        "historical_delta_paths": [
+          "packages/cli/script/v5-web-assets.ts",
+          "packages/v5-recovery/current-integration.json",
+          "packages/v5-web/provenance.json",
+          "VERSION",
+          "packages/v5-web/assets/_assets/dialog-BUYQZsMU.css",
+          "packages/v5-web/assets/_assets/shell-LvijhyD3.js"
+        ],
+        "allowed_ui_paths": [
+          "packages/v5-web/assets/_assets/dialog-BUYQZsMU.css",
+          "packages/v5-web/assets/_assets/shell-LvijhyD3.js"
+        ],
+        "license_retained": "NOASSERTION",
+        "preserved_pre080_history_rows": 236,
+        "preserved_published_delivery_rows": 298,
+        "planned_writes": [],
+        "postpublication_document_rows": [
+          "analysis/release-0.8.0-release-notes.md",
+          "analysis/version-0.8.0-validation.md"
+        ],
+        "postpublication_receipt_sha256": "15694cdaf9bad00bbd42c29f83ce88395a9a9cb8ae10da792425c8dfe3246f42",
+        "product_build_or_runtime_accepted": false,
+        "mode": "check-only"
+      }
+    }
+  ]
+}

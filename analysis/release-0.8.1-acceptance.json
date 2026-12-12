@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.1",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T18:12:59.249052+00:00",
+  "status": "scoped_local_provider_dialog_patch_accepted",
+  "engine_sha256": "37d45cb4618b7fe71b9ffac3dbce9b1a710733715ed01b7b268e7c4b54760822",
+  "host_sha256": "18311220af2c23205463804eeac5e9fce3ecdef4faaf8b2eeecf8f72e63939e4",
+  "compiled_inputs_sha256": "ed8a0d7d3ec24491cf9a703b29859ab78aaca16d92b28bf78d1787c4bc181cbb",
+  "setup_sha256": "1c5a95a1671ca384c136099517ca0c8c87777fe59490ff74dd340c73774cafe5",
+  "payload_sha256": "8890ebd63d54c2a65b5bfa60f3e1e2375323f0b44dd5b25b76671ae759bfff64",
+  "evidence": [
+    {
+      "path": "analysis/release-0.8.1-provenance.json",
+      "sha256": "e0b1521ab08d134d6258a0260132576a515cc78ad0218ae6328668b64aeea9ba",
+      "bytes": 10111
+    },
+    {
+      "path": "analysis/release-0.8.1-ui-source.json",
+      "sha256": "eb6114c7d8ffe099dc9a397d1b4327dbec2f525fcf1c824f75a2efdf505a8c5a",
+      "bytes": 2055
+    },
+    {
+      "path": "analysis/release-0.8.1-native-build.json",
+      "sha256": "9e62f7801724b89edaa42bb263099f3f965f228550bcbb93a980a1bffb74e41a",
+      "bytes": 719
+    },
+    {
+      "path": "analysis/release-0.8.1-engine-build.json",
+      "sha256": "06622c71993082a559a9d54f49ab2612debafc89acdcae4103914a7e5f417e06",
+      "bytes": 779
+    },
+    {
+      "path": "analysis/release-0.8.1-compiled-ui.json",
+      "sha256": "5231b1fc11ba4340b9570f4b5603bf93ce2f3b40c926ad468227fbfa69a8bdf4",
+      "bytes": 2470
+    },
+    {
+      "path": "analysis/release-0.8.1-setup-ui.json",
+      "sha256": "017fdc871059b49f26026764e3b20024bcc8520f25fae1a69a032cecc7db806d",
+      "bytes": 1439
+    },
+    {
+      "path": "analysis/release-0.8.1-installation.json",
+      "sha256": "543c7583a00a94970ee08d21f32010cb2f719cff4c47d3b6eb23d933c2100b89",
+      "bytes": 3863
+    },
+    {
+      "path": "analysis/release-0.8.1-installed-ui.json",
+      "sha256": "975a4c4df5ed0052b8912d3cf43d4eb44eb3a173db0dc0bbd3d4fa9930ba796a",
+      "bytes": 4085
+    }
+  ],
+  "source_dialog_scenarios": 6,
+  "compiled_dialog_scenarios": 6,
+  "setup_checks": 13,
+  "installed_ui_checks": 11,
+  "installation_phases": 2,
+  "remote_publication_claimed": false,
+  "general_cleanup_executed": false,
+  "limits": [
+    "Acceptance covers the provider-dialog layout patch and the recorded installation/UI checks.",
+    "Fixture model discovery does not prove remote model availability. Installed relay HTTP 502 remains unresolved.",
+    "The earlier 0.8.0 product suite was not rerun or counted as new 0.8.1 validation."
+  ]
+}

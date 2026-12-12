@@ -1,4 +1,14 @@
-# CatHorizon 0.8.0
+# CatHorizon 0.8.1
+
+Correção do formulário de provedores em janelas pequenas: a área dos campos
+rola e permite alcançar **Modelos** e **Testar conexão e detectar modelos**,
+com **Cancelar** e **Salvar Provider** acessíveis. Adicionar/editar passaram
+nos seis cenários de navegador em 626×481, 320×480 e 1280×800, com fixtures locais.
+O mesmo ensaio passou no motor compilado. A `0.8.1` foi instalada e reinstalada
+em 100%, com 39 arquivos por fase e configurações/conversas preservadas;
+a UI instalada passou 11/11. Build, pacote e publicação têm provas próprias; acompanhe
+[validação](analysis/version-0.8.1-validation.md). A release `0.8.0` abaixo
+permanece preservada como baseline.
 
 <p align="center"><img src="assets/cathorizon-cat.png" width="220" alt="Gato CatHorizon com óculos pixelados" /></p>
 
@@ -6,7 +16,7 @@ Aplicativo de programação com IA para Windows x64, com CLI, Auto JB, Auto WARP
 sessões, agentes, CatHorizon Studio, scanner estático offline, extensões, imagem
 e transcrição local Whisper.
 
-**[Entrega 0.8.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.8.0)** — publicação pendente de conferência remota.
+**[Baixar CatHorizon 0.8.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.8.0)** — stable/latest publicada e conferida.
 · **[Baseline publicado 0.7.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.7.0)**
 · **[Baseline publicado 0.6.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0)**
 · **[Baseline 0.4.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.4.0)**
@@ -14,14 +24,12 @@ e transcrição local Whisper.
 
 ## Atualização 0.8.0
 
-Esta rodada facilita duas tarefas: alterar a chave de um provedor já configurado
-e trazer conversas OpenCode para continuar no CatHorizon. A entrega local
-`0.8.0` tem motor compilado, instalação/reinstalação e importação real concluídas,
-com provas próprias. A publicação `0.8.0` será comprovada somente pela conferência
-remota; `0.7.0` permanece a última estável publicada já verificada neste documento.
-O aceite local do main passou 18/18 gates em
-[release-0.8.0-acceptance.json](analysis/release-0.8.0-acceptance.json); isso
-não declara publicação remota.
+Esta versão facilita alterar a chave de um provedor já configurado e trazer
+conversas OpenCode para continuar no CatHorizon. Instalação/reinstalação e
+importação real têm provas próprias; o aceite local passou 18/18 gates.
+A `0.8.0` foi publicada stable/latest em 2026-12-12, tag `v0.8.0`,
+commit `324c1786c8958d7f4034fdd6d03538a8a36df634`, com 39 assets e Desktop
+39/39 conferidos no [recibo de publicação](analysis/release-0.8.0-publication-verification.json).
 
 Em **Configurações > Provedores**, use **Alterar chave** na conexão desejada,
 marque **Substituir chave** e confirme em **Salvar chave**. O valor anterior
@@ -50,7 +58,7 @@ capturas foram revistas pelo main sem achado maior nos recortes.
 
 O relay solicitado respondeu no motor compilado em 16,164 s, HTTP 200/SSE,
 `stop`/`[DONE]`, com pedido sintético por forwarder restrito, sem retry/fallback.
-Os quatro ensaios diretos do relay instalado retornaram HTTP 502 sem texto, em
+Até o freeze, quatro ensaios diretos do relay instalado retornaram HTTP 502 sem texto, em
 13,884 s, 18,13 s, 22,616 s e 31,553 s. Testes temporários no perfil da conexão
 com `Accept: text/event-stream` e `Accept-Encoding: identity` não resolveram;
 ambos foram revertidos e a configuração original, hash
@@ -67,8 +75,9 @@ A sincronização `delivery-only` passou dry-run/apply/check-only, conferindo
 1830 fontes, 2983 assets e 236 registros históricos sem alterar inputs compilados.
 A seleção pública registrou 13161 arquivos e zero findings na verificação
 direcionada de chave/caminhos privados; não é detector universal de segredos.
-Esses recibos antecedem os últimos ajustes documentais; o main deve atualizar
-os deliveryInputs e conferir a seleção atual antes de montar o Source ZIP.
+O `delivery-final` posterior incorporou os oito textos congelados antes da
+publicação. Esta revisão da branch conserva o retrato pré-publicação dos
+artefatos e registra a publicação pelos recibos próprios.
 A importação real copiou e verificou 8/8 conversas e 5452 mensagens, com backup,
 idempotência e originais/configurações/credenciais/permissões/sessões anteriores
 preservados. Nenhum pedido de modelo ou replay de ferramenta foi solicitado
@@ -78,6 +87,27 @@ O main corrigiu somente autoria de um teste não compilado, com 4813 inputs e
 Passos em [USO.md](USO.md); [validação](analysis/version-0.8.0-validation.md) e
 [notas da rodada](analysis/release-0.8.0-release-notes.md). Dados privados ficam
 somente no fluxo local; relatórios públicos não contêm chaves ou conversas.
+
+O freeze publicado conserva as quatro falhas de então. Uma amostra instalada
+posterior retornou HTTP 502 em 16,798 s, sem texto, com um POST
+do produto; contagem upstream/retries desconhecida. Foram testados juntos
+`Accept: text/event-stream`, `Accept-Encoding: identity` e `Connection: close`,
+sem resolver. O helper confirmou a reversão exata ao SHA-256 original
+`71d1a3be…`, com configuração, credenciais, permissões, JSONC, sessões e as
+oito cópias/5452 mensagens preservadas. As amostras instaladas citadas falharam.
+Provas: [amostra posterior](analysis/release-0.8.0-codex-relay-installed-close.json) e [restauração da configuração](analysis/release-0.8.0-codex-relay-installed-close-configuration.json).
+
+A limpeza extra concluída removeu 51 arquivos e 3.059.031.002 bytes lógicos
+de cópias identificadas; seus recibos registram preservação na data daquela execução.
+A limpeza geral de builds, pacotes, targets Cargo e dependências Bun permanece
+adiada por decisão do usuário, que optou por continuar usando o aplicativo.
+A conferência `verify-only` recusou `active_consumer_preserved`, `executed:false`;
+nenhuma exclusão geral foi executada. O plano guardado retrata um inventário anterior.
+A conferência documental posterior verificou 4813 inputs e 40 arquivos instalados
+por hash/tamanho, sem acessar perfil, DB ou JSONC privado. As provas de importação
+e relay conservam suas datas; não atestam o estado atual do perfil em uso.
+SOURCE permanece editável. Os totais não medem espaço físico liberado.
+Provas: [release-0.8.0-cleanup-extra-binaries.json](analysis/release-0.8.0-cleanup-extra-binaries.json), [release-0.8.0-cleanup-deferred.json](analysis/release-0.8.0-cleanup-deferred.json), [release-0.8.0-public-files-preservation.json](analysis/release-0.8.0-public-files-preservation.json).
 
 ## Baseline publicado 0.7.0
 
@@ -715,15 +745,16 @@ checkout limpo, obtenha um payload verificado da release indicada abaixo antes
 de extrair os helpers. A cópia local antiga da `0.1.2` não é requisito disponível
 presumido; recuperar dependências não valida um novo build.
 
-No checkout público, obtenha o payload da release estável `v0.7.0`, confira
+No checkout público, obtenha o payload da release estável `v0.8.0`, confira
 `release.json` e `SHA256SUMS` e use uma pasta de extração livre. A partir da raiz, com
 Bun 1.4.4, Rust e MSVC disponíveis, conclua primeiro a sincronização de
 procedência descrita abaixo. Os comandos seguintes são uma referência; não
 foram executados pelo auxiliar de documentação nesta rodada:
 
-O exemplo `0.8.0` reaproveita os bytes do motor `20261212-111422-699f40` e
-do host já compilados. O selo `080-stable-candidate-1` e o manifesto próprio
-vinculam 1830 fontes e 2983 assets; o resultado não é aceite integral ou remoto.
+O exemplo histórico de empacotamento `0.8.0` depende dos outputs locais do
+motor `20261212-111422-699f40` e do host da época; não pressupõe que
+permaneçam locais após a limpeza. O selo e o manifesto preservados
+identificam 1830 fontes/2983 assets. Novos builds usam versão e recibos próprios.
 Não sobrescreva os manifestos `0.7.0`/`0.8.0` nem reaplique selo completo
 sobre os inputs congelados. O empacotador cria o
 manifesto da versão somente quando ausente e recusa bytes diferentes se já
@@ -747,7 +778,8 @@ motor `47ca1cdb…` e manifesto `623341db…`; produto final passou 105/105, com
 limites legados e resultados de provedores discriminados na validação própria.
 
 Essas opções de reaproveitamento exigem artefatos identificados disponíveis;
-os outputs locais removidos não são uma origem de motor/host para esse comando.
+outputs históricos removidos não são uma origem de motor/host para esse comando.
+A limpeza geral dos outputs `0.8.0` permanece adiada.
 
 O runtime Bun, as bibliotecas nativas e o modelo Whisper continuam dependências
 compiladas. O build dos hosts e do motor recompila o código distribuído e não

@@ -1,12 +1,24 @@
-# CatHorizon 0.8.0 — entrega local pré-publicação
+# CatHorizon 0.8.1 — correção do formulário de provedores
 
-A atualização atende ao pedido de editar chaves com menos passos e copiar
-conversas OpenCode para continuar no CatHorizon. A entrega local `0.8.0` tem
-motor compilado, produto 105/105, instalação/reinstalação e importação real
-concluídas. A publicação `0.8.0` aguarda conferência remota; não é declarada
-por este documento. O aceite local passou 18/18 gates em
-`analysis/release-0.8.0-acceptance.json`. A última estável publicada já comprovada
-continua `0.7.0`.
+A correção libera rolagem no formulário e acesso à seção **Modelos** em janelas
+pequenas. QA fonte: seis cenários de adicionar/editar aprovados, com capturas e
+catálogo de fixture local; sem alteração do perfil instalado ou chamada upstream.
+Os artefatos e a publicação `0.8.1` recebem identidades próprias em
+[validação](analysis/version-0.8.1-validation.md).
+O motor corrigido passou nos mesmos seis cenários com seus assets exatos;
+o setup passou 13/13 sem instalar. Os 39 arquivos do payload e sua incorporação
+exata ao setup foram conferidos. Instalação e reinstalação concluíram em 100%,
+39 arquivos cada, com configurações e bancos de conversas preservados.
+A UI instalada passou 11/11; publicação remota tem recibo independente.
+
+## Baseline 0.8.0 — publicação e documentação da branch
+
+A atualização facilita editar chaves e copiar conversas OpenCode para
+continuar no CatHorizon. Motor, produto 105/105, instalação/reinstalação e
+importação real têm recibos próprios; aceite local 18/18 gates.
+A `0.8.0` foi publicada stable/latest em 2026-12-12, tag `v0.8.0`,
+commit `324c1786c8958d7f4034fdd6d03538a8a36df634`, com 39 assets e Desktop
+39/39 conferidos no [recibo de publicação](analysis/release-0.8.0-publication-verification.json).
 
 Contratos disponíveis em fonte: **Alterar chave**, com substituição e restauração
 confirmadas, sem regravar endpoint/modelos/protocolo/JSONC; importação de JSON
@@ -78,9 +90,9 @@ sincronização `delivery-only` passou dry-run/apply/check-only, verificando
 1830 fontes, 2983 assets e 236 históricos; check-only não tinha writes e os
 inputs compilados ficaram intactos. A seleção pública verificou 13161 arquivos,
 zero findings no scan direcionado de chave/caminhos proibidos; não é detector
-universal de segredos. Esses recibos antecedem os últimos ajustes documentais;
-os deliveryInputs de validação/notas agora divergem dos bytes finais. Main deve
-sincronizar os hashes e conferir a seleção atual antes de gerar o Source ZIP. A
+universal de segredos. O `delivery-final` posterior incorporou o freeze
+documental antes da publicação, com check-only sem writes, 4813 inputs e
+236 históricos intactos. Esta revisão posterior atualiza somente a branch. A
 [migração compilada candidata 2](analysis/release-0.8.0-migration-runtime-candidate-2.json)
 passou 22/22 e três SSE locais: histórico completo na continuação, ordem,
 IDs/`keepID`/pais e idempotência; a nova `skill(report)` foi negada antes de
@@ -91,7 +103,7 @@ A [importação real](analysis/release-0.8.0-history-import.json) concluiu
 8/8 conversas e 5452 mensagens copiadas e verificadas, com backup presente e
 idempotência aprovada. Originais/configurações/credenciais/permissões/sessões
 anteriores ficaram preservados; não foi solicitado modelo ou replay histórico.
-A tentativa inicial offline falha conserva seu resultado. Quatro tentativas de
+A tentativa inicial offline falha conserva seu resultado. No freeze, quatro tentativas de
 relay instalado estão nos recibos [primeiro](analysis/release-0.8.0-codex-relay-installed.json),
 [segundo](analysis/release-0.8.0-codex-relay-installed-verified.json),
 [terceiro](analysis/release-0.8.0-codex-relay-installed-sse.json) e
@@ -102,7 +114,8 @@ falharam e foram revertidos; configuração original restaurada, hash
 `71d1a3be4c86a618cee4b8400f8300f8c4503d6626e80fe2c10f0b580e9cc4a9`. Um POST
 por tentativa; upstream/retries não instrumentados. A amostra HTTP 200 do motor
 não reclassifica essas falhas.
-Publicação é comprovada somente por recibo remoto próprio.
+A publicação foi comprovada pelo recibo remoto; as quatro falhas do relay
+instalado mantêm seus resultados e limites.
 
 O [review de metadados](analysis/release-0.8.0-provider-key-test-metadata-review.json)
 confirma a linha CURRENT sem autoria de um teste fora do compilado. Não há
@@ -115,15 +128,38 @@ manifesto não mudaram; os helpers congelados e guards globais foram preservados
 Os seis textos gerais, validação/notas novas e o HTML dos Docs têm suas
 identidades históricas em `analysis/release-0.8.0-docs-prebuild.json`, intacto.
 O HTML permanece congelado no motor, com `NOASSERTION`; CSS/JS/ícones intactos.
-O recibo final `analysis/release-0.8.0-docs-final.json` identifica os oito textos
-pós-build desta entrega local pré-publicação. Nenhum documento inclui hash do
-Source ZIP que o contém.
+Tag, Source ZIP e assets conservam o freeze pré-publicação `752fb03f…`.
+Estes oito textos atualizam a branch com identidade própria no [recibo documental pós-publicação](analysis/release-0.8.0-docs-published.json).
+A recuperação da primeira tentativa preserva `ValueError: Expected release unavailable`,
+zero uploads e retomada no mesmo plano/commit/draft `479623517`, sem
+sobrescrever tag ou assets; não atribui causa à falha inicial.
 
 Os mesmos cinco auxiliares têm escopos em `analysis/release-0.8.0-team.json`.
 Main mantém selo/inventários, build serial, QA integrado, instalação,
 migração pessoal e publicação. Dados privados não integram esta entrega documental.
 Estado e limites em [validação 0.8.0](analysis/version-0.8.0-validation.md) e
 [notas da rodada](analysis/release-0.8.0-release-notes.md).
+
+O freeze publicado conserva as quatro falhas de então. Uma amostra instalada
+posterior retornou HTTP 502 em 16,798 s, sem texto, com um POST
+do produto; contagem upstream/retries desconhecida. Foram testados juntos
+`Accept: text/event-stream`, `Accept-Encoding: identity` e `Connection: close`,
+sem resolver. O helper confirmou a reversão exata ao SHA-256 original
+`71d1a3be…`, com configuração, credenciais, permissões, JSONC, sessões e as
+oito cópias/5452 mensagens preservadas. As amostras instaladas citadas falharam.
+Provas: [amostra posterior](analysis/release-0.8.0-codex-relay-installed-close.json) e [restauração da configuração](analysis/release-0.8.0-codex-relay-installed-close-configuration.json).
+
+A limpeza extra concluída removeu 51 arquivos e 3.059.031.002 bytes lógicos
+de cópias identificadas; seus recibos registram preservação na data daquela execução.
+A limpeza geral de builds, pacotes, targets Cargo e dependências Bun permanece
+adiada por decisão do usuário, que optou por continuar usando o aplicativo.
+A conferência `verify-only` recusou `active_consumer_preserved`, `executed:false`;
+nenhuma exclusão geral foi executada. O plano guardado retrata um inventário anterior.
+A conferência documental posterior verificou 4813 inputs e 40 arquivos instalados
+por hash/tamanho, sem acessar perfil, DB ou JSONC privado. As provas de importação
+e relay conservam suas datas; não atestam o estado atual do perfil em uso.
+SOURCE permanece editável. Os totais não medem espaço físico liberado.
+Provas: [release-0.8.0-cleanup-extra-binaries.json](analysis/release-0.8.0-cleanup-extra-binaries.json), [release-0.8.0-cleanup-deferred.json](analysis/release-0.8.0-cleanup-deferred.json), [release-0.8.0-public-files-preservation.json](analysis/release-0.8.0-public-files-preservation.json).
 
 ## Baseline publicado 0.7.0
 

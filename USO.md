@@ -1,14 +1,24 @@
-# Usar CatHorizon — 0.8.0
+# Usar CatHorizon — 0.8.1
 
-As instruções novas abaixo acompanham a entrega local `0.8.0`. Instalação e
+No formulário de provedores, role a área dos campos para alcançar **Modelos**.
+Use **Testar conexão e detectar modelos** para consultar o catálogo da conexão.
+**Cancelar** e **Salvar Provider** continuam no rodapé. A correção `0.8.1`
+limita a altura do modal à janela. A `0.8.1` já foi instalada e reinstalada,
+preservando configurações e bancos de conversas. As provas detalhadas abaixo
+pertencem ao baseline `0.8.0`; a correção tem [validação própria](analysis/version-0.8.1-validation.md).
+
+As instruções abaixo acompanham a versão publicada `0.8.0`. Instalação e
 reinstalação reais passaram em 100%, com 39 arquivos por fase e preservação de
 20 configurações, dois DB/WAL e um JSONC original. A UI instalada passou 11/11,
 com quatro fingerprints do perfil iguais e quatro capturas revistas pelo main.
 A importação real concluiu 8/8 conversas e 5452 mensagens, com backup e
 idempotência verificados, preservando originais e estado anterior do destino.
-A publicação `0.8.0` depende de conferência remota; o aceite local passou 18/18
-gates em `analysis/release-0.8.0-acceptance.json`. A última estável publicada
-já comprovada neste guia continua `0.7.0`.
+A `0.8.0` foi publicada stable/latest em 2026-12-12, tag `v0.8.0`,
+commit `324c1786c8958d7f4034fdd6d03538a8a36df634`, com 39 assets e Desktop
+39/39 conferidos no [recibo de publicação](analysis/release-0.8.0-publication-verification.json).
+O aceite local passou 18/18 gates.
+Tag, Source ZIP e assets conservam o freeze pré-publicação `752fb03f…`.
+Estes oito textos atualizam a branch com identidade própria no [recibo documental pós-publicação](analysis/release-0.8.0-docs-published.json).
 
 ## Alterar somente a chave de um provedor
 
@@ -71,13 +81,34 @@ A cópia pessoal real foi verificada sem solicitar modelo ou replay de
 ferramentas; configurações, credenciais, permissões, JSONC original e sessões
 anteriores ficaram preservados. A primeira validação offline falha foi seguida
 pela execução bem-sucedida e conserva seu resultado próprio. O relay no motor
-tem amostra HTTP 200/SSE separada. Quatro tentativas diretas instaladas
+tem amostra HTTP 200/SSE separada. No freeze, quatro tentativas diretas instaladas
 retornaram HTTP 502 sem texto em 13,884 s, 18,13 s, 22,616 s e 31,553 s.
 Testes temporários no perfil da conexão com `Accept: text/event-stream` e
 `Accept-Encoding: identity` falharam e foram revertidos; configuração original
 restaurada, hash `71d1a3be4c86a618cee4b8400f8300f8c4503d6626e80fe2c10f0b580e9cc4a9`.
 Um POST por tentativa; contagem upstream/retries desconhecida. Provas em
 [validação 0.8.0](analysis/version-0.8.0-validation.md).
+
+O freeze publicado conserva as quatro falhas de então. Uma amostra instalada
+posterior retornou HTTP 502 em 16,798 s, sem texto, com um POST
+do produto; contagem upstream/retries desconhecida. Foram testados juntos
+`Accept: text/event-stream`, `Accept-Encoding: identity` e `Connection: close`,
+sem resolver. O helper confirmou a reversão exata ao SHA-256 original
+`71d1a3be…`, com configuração, credenciais, permissões, JSONC, sessões e as
+oito cópias/5452 mensagens preservadas. As amostras instaladas citadas falharam.
+Provas: [amostra posterior](analysis/release-0.8.0-codex-relay-installed-close.json) e [restauração da configuração](analysis/release-0.8.0-codex-relay-installed-close-configuration.json).
+
+A limpeza extra concluída removeu 51 arquivos e 3.059.031.002 bytes lógicos
+de cópias identificadas; seus recibos registram preservação na data daquela execução.
+A limpeza geral de builds, pacotes, targets Cargo e dependências Bun permanece
+adiada por decisão do usuário, que optou por continuar usando o aplicativo.
+A conferência `verify-only` recusou `active_consumer_preserved`, `executed:false`;
+nenhuma exclusão geral foi executada. O plano guardado retrata um inventário anterior.
+A conferência documental posterior verificou 4813 inputs e 40 arquivos instalados
+por hash/tamanho, sem acessar perfil, DB ou JSONC privado. As provas de importação
+e relay conservam suas datas; não atestam o estado atual do perfil em uso.
+SOURCE permanece editável. Os totais não medem espaço físico liberado.
+Provas: [release-0.8.0-cleanup-extra-binaries.json](analysis/release-0.8.0-cleanup-extra-binaries.json), [release-0.8.0-cleanup-deferred.json](analysis/release-0.8.0-cleanup-deferred.json), [release-0.8.0-public-files-preservation.json](analysis/release-0.8.0-public-files-preservation.json).
 
 ## Baseline publicado 0.7.0
 

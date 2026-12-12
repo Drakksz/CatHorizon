@@ -1,6 +1,6 @@
 {
   "product": "CatHorizon V5",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "upstreamVersion": "5.0.1",
   "representation": "Reconstructed deployment assets with readable generated JavaScript; original frontend TSX and sourcemaps unavailable",
   "artifact": {
@@ -7093,8 +7093,8 @@
       "path": "_assets/dialog-BUYQZsMU.css",
       "sourcePath": "raw/web-assets/_assets/dialog-BUYQZsMU.css",
       "sourceSha256": "ec727c14f9814f5fd9ae40cac8034e844e7e74805fd856884f7d74163f5546b8",
-      "sha256": "ec727c14f9814f5fd9ae40cac8034e844e7e74805fd856884f7d74163f5546b8",
-      "bytes": 2652,
+      "sha256": "6e1afeb43bfe8a46812ac3681339afb6ece890c85348af62483f0fcd39b521dd",
+      "bytes": 3413,
       "transformation": "Recovered generated web asset; CatHorizon branding, Studio, version and CSP adaptations where final hash differs; original TSX unavailable",
       "displayReplacements": 0,
       "license": "NOASSERTION",
@@ -26960,8 +26960,8 @@
       "license": "NOASSERTION",
       "upstreamVersion": "5.0.1",
       "transformation": "Recovered generated web asset; CatHorizon branding, Studio, version and CSP adaptations where final hash differs; original TSX unavailable",
-      "sha256": "eea3b264bb234a17877216c548cc6d6caa4d5b1f588b3c683dcc6fadd1fada6e",
-      "bytes": 535770,
+      "sha256": "6751467a72ebcedce298c3e031d0e461cf030d5f00e85e83fbb7ca6ed9a6257a",
+      "bytes": 535809,
       "origin": "cathorizon_adaptation_of_recovered_source",
       "additionalReferenceVersion": "5.6.0",
       "sourceRepresentation": "adapted_generated_web_asset_not_original_tsx"

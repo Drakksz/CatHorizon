@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "version": "0.8.1",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T18:03:41.637876+00:00",
+  "scope": "Same six provider add/edit viewport scenarios using assets served by the exact compiled engine.",
+  "engine_sha256": "37d45cb4618b7fe71b9ffac3dbce9b1a710733715ed01b7b268e7c4b54760822",
+  "compiled_inputs_sha256": "ed8a0d7d3ec24491cf9a703b29859ab78aaca16d92b28bf78d1787c4bc181cbb",
+  "scenarios_passed": 6,
+  "scenarios": [
+    {
+      "mode": "add",
+      "viewport": {
+        "width": 626,
+        "height": 481
+      },
+      "passed": true
+    },
+    {
+      "mode": "edit",
+      "viewport": {
+        "width": 626,
+        "height": 481
+      },
+      "passed": true
+    },
+    {
+      "mode": "add",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "passed": true
+    },
+    {
+      "mode": "edit",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "passed": true
+    },
+    {
+      "mode": "add",
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "passed": true
+    },
+    {
+      "mode": "edit",
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "passed": true
+    }
+  ],
+  "screenshots_private": 24,
+  "page_errors": [],
+  "served_assets": {
+    "_assets/dialog-BUYQZsMU.css": {
+      "sha256": "6e1afeb43bfe8a46812ac3681339afb6ece890c85348af62483f0fcd39b521dd",
+      "bytes": 3413
+    },
+    "_assets/shell-LvijhyD3.js": {
+      "sha256": "6751467a72ebcedce298c3e031d0e461cf030d5f00e85e83fbb7ca6ed9a6257a",
+      "bytes": 535809
+    }
+  },
+  "owned_engine_cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true
+  },
+  "upstream_calls": 0,
+  "personal_profile_accessed": false,
+  "private_receipt": {
+    "sha256": "9fabc18c65af93ea136c311cf95d761b2135afdb29989dc3a3f1bc6e07f2f6c0",
+    "bytes": 62638
+  },
+  "previous_attempt": {
+    "success": false,
+    "scenarios": 0,
+    "error_class": "KeyError",
+    "private_receipt_sha256": "5c598c5f08979b7989de993f1123013f3f9e387807d56498b4a0379ea8130fd5",
+    "product_modified": false
+  },
+  "limits": [
+    "Model detection APIs use local fixtures; this check does not prove remote provider availability.",
+    "An isolated compiled engine was used; the user's installed instance was not opened or modified."
+  ]
+}

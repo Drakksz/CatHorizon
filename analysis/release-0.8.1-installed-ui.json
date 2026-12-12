@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.1",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T18:08:21.266455+00:00",
+  "status": "passed_read_only_ui",
+  "checks": [
+    {
+      "check": "native_bridge",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "check": "exact_version_and_engine_pid",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "check": "empty_draft_only",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "check": "inline_counter_bound_before_modal",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "check": "inline_refresh_keeps_focus_and_modal_closed",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "check": "saved_pets_visible_and_painted",
+      "passed": true,
+      "evidence": [
+        {
+          "kind": "cat",
+          "width": 60,
+          "height": 55,
+          "painted": true
+        },
+        {
+          "kind": "dog",
+          "width": 60,
+          "height": 55,
+          "painted": true
+        }
+      ]
+    },
+    {
+      "check": "usage_restores_focus",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "check": "autojb_three_cycles_and_embedded_library",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "check": "access_requires_confirmation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "check": "autojb_access_and_studio_choices_unchanged",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "check": "no_error_boundary",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "identity": {
+    "host_sha256": "18311220af2c23205463804eeac5e9fce3ecdef4faaf8b2eeecf8f72e63939e4",
+    "engine_sha256": "37d45cb4618b7fe71b9ffac3dbce9b1a710733715ed01b7b268e7c4b54760822",
+    "compiled_inputs_sha256": "ed8a0d7d3ec24491cf9a703b29859ab78aaca16d92b28bf78d1787c4bc181cbb"
+  },
+  "preservation": {
+    "baseline": "before_owned_host_creation",
+    "before_sha256": "b0d8feaa6f85bbe83af2becdc46ac2e504b5759d56ec382441e4683a7b494f85",
+    "checkpoints": [
+      {
+        "phase": "after_attachment_before_onboarding",
+        "equal": true,
+        "sha256": "b0d8feaa6f85bbe83af2becdc46ac2e504b5759d56ec382441e4683a7b494f85"
+      },
+      {
+        "phase": "after_onboarding",
+        "equal": true,
+        "sha256": "b0d8feaa6f85bbe83af2becdc46ac2e504b5759d56ec382441e4683a7b494f85"
+      },
+      {
+        "phase": "after_read_only_exercises",
+        "equal": true,
+        "sha256": "b0d8feaa6f85bbe83af2becdc46ac2e504b5759d56ec382441e4683a7b494f85"
+      },
+      {
+        "phase": "after_owned_job_cleanup",
+        "equal": true,
+        "sha256": "b0d8feaa6f85bbe83af2becdc46ac2e504b5759d56ec382441e4683a7b494f85"
+      }
+    ],
+    "contents_retained": false
+  },
+  "profile_preserved_across_owned_launch": true,
+  "cleanup": {
+    "scope": "owned installed host Job only",
+    "root_stopped": true,
+    "tree_termination_confirmed": true,
+    "forced_owned_job": true,
+    "root_wait_result": 0,
+    "root_exit_code": 1
+  },
+  "browser_appearance_preservation": {
+    "baseline": "at_attachment_before_interaction",
+    "captured": false,
+    "api_state_baseline_absent": false,
+    "contents_retained": false,
+    "checkpoints": [],
+    "changes": [],
+    "defaults_added": [],
+    "initialization_limit_seconds": 15,
+    "sealed_before_first_interaction": false,
+    "unsupported_keys": []
+  },
+  "screenshots_reviewed_privately": 4,
+  "visual_review": "No blocker or major finding in the four reviewed captures.",
+  "model_called": false,
+  "page_errors": [],
+  "console_errors": [],
+  "primary_private_receipt_identity": {
+    "sha256": "c370f77556c3a5f65c504a20d217bbcfe6b69703e232cce032476b3fd9a0d7f2",
+    "bytes": 35381
+  },
+  "limits": [
+    "Read-only exercises in the exact installed host/engine; no model inference.",
+    "No separate browser-storage preservation proof was captured in this run.",
+    "The test's own Job required forced cleanup, root exit 1; this was not a natural application exit."
+  ]
+}

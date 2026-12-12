@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.0",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-12T17:41:44.358773+00:00",
+  "success": true,
+  "status": "eight_branch_documents_after_publication_with_general_cleanup_deferred",
+  "subjects": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 133326,
+      "sha256": "7265e38cc6a054f40fe47e7a8f26801aba7c0dd9594f4015114a848c45c27642"
+    },
+    {
+      "path": "README.md",
+      "bytes": 57748,
+      "sha256": "6f2c3f7561d279eda3e8f98fd5c73f8c4ea09a0544afea90719126eefd685797"
+    },
+    {
+      "path": "USO.md",
+      "bytes": 58490,
+      "sha256": "75e5998f13869b49957022b00d361d2aea24e98ea106bbb064702223489114ec"
+    },
+    {
+      "path": "ENTREGA.md",
+      "bytes": 88627,
+      "sha256": "4968a35b88c4e02366ffd9aa60947500278f78f921acf5450b937b170dcfa318"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 24042,
+      "sha256": "87619a5ab84b5a5da5b641aafdf2153acc19a81186d11d32c7a5010ef089fa7d"
+    },
+    {
+      "path": "docs/source-map.md",
+      "bytes": 32481,
+      "sha256": "8d6bbd104844dcab37d07ddb2297d02a6ede876d29d3a54ce97e26da3795fea5"
+    },
+    {
+      "path": "analysis/version-0.8.0-validation.md",
+      "bytes": 22903,
+      "sha256": "930cfee330a294f4c933489a249280b65fb5e0cc637f82d5465e864c6d5a0409"
+    },
+    {
+      "path": "analysis/release-0.8.0-release-notes.md",
+      "bytes": 8401,
+      "sha256": "e7dfac7abbed808a423f92b531937ab0847d39b07605d869a770eb989b6c0224"
+    }
+  ],
+  "previous_published_subjects": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 131285,
+      "sha256": "94e84dddfd212b61993438dceabc46988f3983a28041af33a24dbd49fe150ef7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 55821,
+      "sha256": "58c97ae45f14ee70a9a248dacb7b135257b44d99f124eb4c7d7006bc884a4948"
+    },
+    {
+      "path": "USO.md",
+      "bytes": 56349,
+      "sha256": "ad60b772b9ac43fd5d96376af0da617b836bbbe0cac416414a0450fa5cd7d40b"
+    },
+    {
+      "path": "ENTREGA.md",
+      "bytes": 86489,
+      "sha256": "393bbaaae905cb2477017c78b28c15604038e8d670a1984e904b27bb22dc306a"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 22083,
+      "sha256": "6d5f2c2b5039d800d4ddf1d723074317af15b7f77b0f3a16c7a34152ecb98ee8"
+    },
+    {
+      "path": "docs/source-map.md",
+      "bytes": 30637,
+      "sha256": "3f4fd754163eceb01cb08661b48441d4eb22b61cb4d13e8535202b385ff1e933"
+    },
+    {
+      "path": "analysis/version-0.8.0-validation.md",
+      "bytes": 21084,
+      "sha256": "2caa915a390de30ba4d719440c1ca13bc68360eeeccc08a7f52bc3ee98903e9b"
+    },
+    {
+      "path": "analysis/release-0.8.0-release-notes.md",
+      "bytes": 6687,
+      "sha256": "0e551ec4be77211d4d747591a8d5d021239682717f7637d7192c5557ea96f220"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "analysis/release-0.8.0-docs-final.json",
+      "bytes": 19325,
+      "sha256": "752fb03f80327b0d0318b721afdbe9e24a0e40c190515eb320413630dea7d9c5"
+    },
+    {
+      "path": "analysis/release-0.8.0-publication-verification.json",
+      "bytes": 8465,
+      "sha256": "e6840bebeab1410bed2b33763187495378f0cb59a57229266b9173f7ad90fcee"
+    },
+    {
+      "path": "analysis/release-0.8.0-publication-recovery.json",
+      "bytes": 878,
+      "sha256": "627f7c91e1c4210a296bdf622301fce31e4d09c1f7afd9f9e646b66f25a154d3"
+    },
+    {
+      "path": "analysis/release-0.8.0-delivery-final.json",
+      "bytes": 8413,
+      "sha256": "8c2874eb9469588ccaffd34585b0d70317f4f52c4ee812baf47dce19d75b83b6"
+    },
+    {
+      "path": "analysis/release-0.8.0-codex-relay-installed-close.json",
+      "bytes": 2511,
+      "sha256": "4504a2c2f94322e77f653a42927ff0bc53e0b7d9b5d5e72383b0e44e58c5b0cd"
+    },
+    {
+      "path": "analysis/release-0.8.0-codex-relay-installed-close-configuration.json",
+      "bytes": 2887,
+      "sha256": "33e782a08a83ae580acf067c5d025201ef2479f1977088bae165c488c734a768"
+    },
+    {
+      "path": "analysis/release-0.8.0-docs-prebuild.json",
+      "bytes": 19537,
+      "sha256": "bcb99963a3340937348a44b05ae1876e3ffe3f1e63c606409a6a5e5dd74396cf"
+    },
+    {
+      "path": "source/packages/v5-web/assets/docs/index.html",
+      "bytes": 50269,
+      "sha256": "06321a96edae024c46f2dfcdac239fc24545e53b2fb1ce1a1156c59e19f07714"
+    },
+    {
+      "path": "analysis/release-0.8.0-engine-inputs.json",
+      "bytes": 892613,
+      "sha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c"
+    },
+    {
+      "path": "analysis/release-0.8.0-cleanup-extra-binaries.json",
+      "bytes": 1305,
+      "sha256": "60b772190e366e3a589a8bfc1660c023961f36dffcdd98ad2b3603270965a3e1"
+    },
+    {
+      "path": "analysis/release-0.8.0-cleanup-deferred.json",
+      "bytes": 1482,
+      "sha256": "b4894410bcf824ac17b4b145b6a3ab9dbfbb5af2a10274b7f25584cee7a6fabd"
+    },
+    {
+      "path": "analysis/release-0.8.0-public-files-preservation.json",
+      "bytes": 1430,
+      "sha256": "dd162e076bc821e0e6fabc67f1445fc17c5aa5d552d45ec5e96b8090dd5fe28b"
+    },
+    {
+      "path": "analysis/release-0.8.0-history-import.json",
+      "bytes": 1805,
+      "sha256": "df8cbc52cb4cdc6a4c4fbd07e90600471de15e04d368eef8ae7da3c4718f9dfc"
+    },
+    {
+      "path": "analysis/release-0.8.0-codex-relay-installed-close-configuration.json",
+      "bytes": 2887,
+      "sha256": "33e782a08a83ae580acf067c5d025201ef2479f1977088bae165c488c734a768"
+    }
+  ],
+  "publication": {
+    "tag": "v0.8.0",
+    "commit": "324c1786c8958d7f4034fdd6d03538a8a36df634",
+    "assets_verified": 39
+  },
+  "cleanup": {
+    "completed": false,
+    "general_cleanup_executed": false,
+    "extra_cleanup_completed": true,
+    "extra_removed_files": 51,
+    "extra_removed_logical_bytes": 3059031002,
+    "general_cleanup_status": "deferred_by_user_while_application_in_use",
+    "receipts": [
+      {
+        "path": "analysis/release-0.8.0-cleanup-extra-binaries.json",
+        "bytes": 1305,
+        "sha256": "60b772190e366e3a589a8bfc1660c023961f36dffcdd98ad2b3603270965a3e1"
+      },
+      {
+        "path": "analysis/release-0.8.0-cleanup-deferred.json",
+        "bytes": 1482,
+        "sha256": "b4894410bcf824ac17b4b145b6a3ab9dbfbb5af2a10274b7f25584cee7a6fabd"
+      },
+      {
+        "path": "analysis/release-0.8.0-public-files-preservation.json",
+        "bytes": 1430,
+        "sha256": "dd162e076bc821e0e6fabc67f1445fc17c5aa5d552d45ec5e96b8090dd5fe28b"
+      }
+    ]
+  },
+  "preserved": {
+    "tag_zip_assets_unchanged": true,
+    "docs_final_sha256": "752fb03f80327b0d0318b721afdbe9e24a0e40c190515eb320413630dea7d9c5",
+    "html_sha256": "06321a96edae024c46f2dfcdac239fc24545e53b2fb1ce1a1156c59e19f07714"
+  },
+  "scope": "Eight post-publication branch documents. General cleanup is deferred; prior import/relay preservation retains its original dates.",
+  "private_profile_revalidated": false,
+  "relay_installed_validated": false,
+  "receipt_self_hash_included": false,
+  "source_zip_hash_included": false,
+  "push_claimed_by_this_receipt": false
+}

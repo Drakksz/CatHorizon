@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "version": "0.8.1",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T18:03:41.637876+00:00",
+  "build_revision": "20261212-145748-8ef192",
+  "engine": {
+    "bytes": 310000640,
+    "sha256": "37d45cb4618b7fe71b9ffac3dbce9b1a710733715ed01b7b268e7c4b54760822"
+  },
+  "compiled_manifest": {
+    "path": "analysis/release-0.8.1-engine-inputs.json",
+    "sha256": "ed8a0d7d3ec24491cf9a703b29859ab78aaca16d92b28bf78d1787c4bc181cbb"
+  },
+  "source_inputs": 1830,
+  "web_inputs": 2983,
+  "private_build_report_sha256": "3377c1889445e5e44b95ebb926b2b941c0d51127a7d5a9205dc012b053049d44",
+  "limits": [
+    "Independent source build. Runtime behavior is recorded by the separate compiled UI check."
+  ]
+}

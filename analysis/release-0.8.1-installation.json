@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.8.1",
+  "responsible": "coordinator",
+  "success": true,
+  "recorded_at_utc": "2026-12-12T18:07:55.510061+00:00",
+  "scope": "Real installation and reinstallation, with the current profile compared after each phase.",
+  "setup_sha256": "1c5a95a1671ca384c136099517ca0c8c87777fe59490ff74dd340c73774cafe5",
+  "payload_sha256": "8890ebd63d54c2a65b5bfa60f3e1e2375323f0b44dd5b25b76671ae759bfff64",
+  "host_sha256": "18311220af2c23205463804eeac5e9fce3ecdef4faaf8b2eeecf8f72e63939e4",
+  "engine_sha256": "37d45cb4618b7fe71b9ffac3dbce9b1a710733715ed01b7b268e7c4b54760822",
+  "manifest_sha256": "403dd033a68475d5aaf6bbfe07096f549b4e6f3ffb31ab55bc9a5d29136a82cf",
+  "setup_payload_embedding_verified": true,
+  "installation_runs": [
+    {
+      "phase": "01-install",
+      "success": true,
+      "installation_attempted": true,
+      "application_stopped_before": true,
+      "application_stopped_after": true,
+      "errors": [],
+      "installation": {
+        "success": true,
+        "progress": "100%",
+        "cleanup": {
+          "scope": "private Job Object containing only the created installer and its descendants",
+          "wm_close_sent": false,
+          "forced_owned_job": false,
+          "root_exit_code": 0,
+          "root_stopped": true
+        }
+      },
+      "validation": {
+        "verified_files": 39,
+        "uninstall_registry_verified": true,
+        "user_path_verified": true,
+        "start_menu_shortcuts_verified": true,
+        "graphical_shortcut_without_console": true,
+        "interactive_cli_shortcut_preserved": true,
+        "installed_launcher_sources_match": true
+      },
+      "installation_validated": true,
+      "preservation": {
+        "configuration_bytes_preserved": true,
+        "database_and_wal_bytes_preserved": true,
+        "original_jsonc_preserved": true
+      },
+      "matches_initial_baseline": true,
+      "protected_configuration_files": 20,
+      "protected_database_files": 2,
+      "protected_external_origins": 1
+    },
+    {
+      "phase": "02-reinstall",
+      "success": true,
+      "installation_attempted": true,
+      "application_stopped_before": true,
+      "application_stopped_after": true,
+      "errors": [],
+      "installation": {
+        "success": true,
+        "progress": "100%",
+        "cleanup": {
+          "scope": "private Job Object containing only the created installer and its descendants",
+          "wm_close_sent": false,
+          "forced_owned_job": false,
+          "root_exit_code": 0,
+          "root_stopped": true
+        }
+      },
+      "validation": {
+        "verified_files": 39,
+        "uninstall_registry_verified": true,
+        "user_path_verified": true,
+        "start_menu_shortcuts_verified": true,
+        "graphical_shortcut_without_console": true,
+        "interactive_cli_shortcut_preserved": true,
+        "installed_launcher_sources_match": true
+      },
+      "installation_validated": true,
+      "preservation": {
+        "configuration_bytes_preserved": true,
+        "database_and_wal_bytes_preserved": true,
+        "original_jsonc_preserved": true
+      },
+      "matches_initial_baseline": true,
+      "protected_configuration_files": 20,
+      "protected_database_files": 2,
+      "protected_external_origins": 1
+    }
+  ],
+  "session_bodies_parsed": false,
+  "chat_count_checked": false,
+  "original_jsonc_preserved": true,
+  "configuration_and_database_bytes_preserved": true,
+  "primary_private_receipt_identity": {
+    "sha256": "b1f4c52af45b42fdb009cdb77dc8b3807b226175d49ccfe7de1d083741e559f7",
+    "bytes": 4649
+  },
+  "limits": [
+    "Configurations and opaque DB/WAL/journal bytes were compared; session bodies were not parsed or counted.",
+    "The baseline is the current profile before this update. Earlier import counts retain their own date."
+  ]
+}

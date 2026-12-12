@@ -2,7 +2,7 @@
   "schema_version": 1,
   "product": "CatHorizon",
   "version": "0.8.0",
-  "status": "scoped_local_acceptance_passed_publication_preparation",
+  "status": "published_stable_latest_installed_history_copied_extra_cleanup_completed_general_cleanup_deferred_by_user",
   "version_decision": "Minor compatível para facilitar a troca de chaves de provedores e a cópia local de conversas OpenCode com histórico continuável.",
   "requested_scope": [
     "Editar chaves de provedores usados, incluindo Xingchi e AgentRouter, com acesso fácil e preservação das demais opções.",
@@ -18,17 +18,165 @@
     "compiled_inputs_sha256": "8f4983d5f685c9b73cff4b4b4fef5ff371ac02819bc508b45ed48f82b046dc09"
   },
   "coordinator": {
-    "ownership": ["version metadata", "shared routes", "integration inventories", "serial build and installation", "actual private history migration", "publication and cleanup"],
-    "status": "active"
+    "ownership": [
+      "version metadata",
+      "shared routes",
+      "integration inventories",
+      "serial build and installation",
+      "actual private history migration",
+      "publication and cleanup"
+    ],
+    "status": "publication_and_extra_cleanup_recorded_general_cleanup_deferred"
   },
   "helpers": [
-    {"number": 1, "session": "ses_da31068acfferfJg5SEIzBl9o3", "role": "Backend de provedores e credenciais", "status": "completed_scoped_work_and_review", "ownership": ["provider editor backend", "focused credential tests", "private import guard", "installed relay validation"], "results": ["23 tests / 210 assertions", "legacy redaction 8 tests / 275 assertions", "private import guard reviewed and strengthened", "installed relay validation failed HTTP 502; preservation and owned cleanup passed"]},
-    {"number": 2, "session": "ses_da3104d70ffeXxE43fY7EZykax", "role": "Interface de chaves e importação", "status": "completed_scoped_work_and_review", "ownership": ["provider UI assets", "history import UI", "focused browser fixtures"], "results": ["28 scoped source/browser fixture checks", "14 exact source and QA identities frozen", "33 distinct compiled panel checks; main integrated rerun 105/105", "passive legacy Studio and WARP status authentication limits documented"]},
-    {"number": 3, "session": "ses_da3102fc0ffeUWDObwGa9VdugD", "role": "Transferência de sessões", "status": "migration_complete_publication_review_complete_cleanup_plan_active", "ownership": ["session transfer compatibility", "session import handler", "focused migration fixtures", "cleanup plan only"], "results": ["21 tests / 94 assertions", "22 compiled checks with three local SSE requests", "publication wrappers reviewed; canonical public receipt copy added by main"]},
-    {"number": 4, "session": "ses_da31015b4ffeI5peuiVK04yc1g", "role": "Exportação e revisão da migração", "status": "review_complete", "ownership": ["private source export plan", "metadata selection", "independent QA"], "results": ["eight root conversations selected by metadata", "P2 permission preservation gap found and confirmed closed", "relay protocol and exact-source review"]},
-    {"number": 5, "session": "ses_da30ff5acffezKuEZdxYklT5Z0", "role": "Procedência e documentação", "status": "provenance_complete_current_documentation_active", "ownership": ["tools/sync_080_provenance.py", "tools/test_080_provenance.py", "release documentation after contract freeze"], "results": ["16 provenance regression cases", "one uncompiled test metadata plan; main applied only its four missing authorship fields", "4813 compiled inputs and 236 historical rows verified"]}
+    {
+      "number": 1,
+      "session": "ses_da31068acfferfJg5SEIzBl9o3",
+      "role": "Backend de provedores e credenciais",
+      "status": "completed_scoped_work_and_read_only_reviews_no_subdelegation",
+      "ownership": [
+        "provider editor backend",
+        "focused credential tests",
+        "private import guard",
+        "installed relay validation"
+      ],
+      "results": [
+        "23 tests / 210 assertions",
+        "legacy redaction 8 tests / 275 assertions",
+        "private import guard reviewed and strengthened",
+        "installed relay validation failed HTTP 502; preservation and owned cleanup passed",
+        "Final read-only receipt review confirms the installed relay remains HTTP 502 with no text; prior configuration restoration retains its original date."
+      ]
+    },
+    {
+      "number": 2,
+      "session": "ses_da3104d70ffeXxE43fY7EZykax",
+      "role": "Interface de chaves e importação",
+      "status": "completed_scoped_work_and_read_only_reviews_no_subdelegation",
+      "ownership": [
+        "provider UI assets",
+        "history import UI",
+        "focused browser fixtures"
+      ],
+      "results": [
+        "28 scoped source/browser fixture checks",
+        "14 exact source and QA identities frozen",
+        "33 distinct compiled panel checks; main integrated rerun 105/105",
+        "passive legacy Studio and WARP status authentication limits documented",
+        "Reviewed current documentation claims; identified extra/general cleanup distinctions and residual output wording for the coordinator to correct."
+      ]
+    },
+    {
+      "number": 3,
+      "session": "ses_da3102fc0ffeUWDObwGa9VdugD",
+      "role": "Transferência de sessões",
+      "status": "completed_scoped_work_and_read_only_reviews_no_subdelegation",
+      "ownership": [
+        "session transfer compatibility",
+        "session import handler",
+        "focused migration fixtures",
+        "cleanup plan only"
+      ],
+      "results": [
+        "21 tests / 94 assertions",
+        "22 compiled checks with three local SSE requests",
+        "publication wrappers reviewed; canonical public receipt copy added by main",
+        "Reviewed the cleanup guards and confirmed prior findings closed. General execution was deferred after active-consumer refusal and the user's choice."
+      ]
+    },
+    {
+      "number": 4,
+      "session": "ses_da31015b4ffeI5peuiVK04yc1g",
+      "role": "Exportação e revisão da migração",
+      "status": "completed_scoped_work_and_read_only_reviews_no_subdelegation",
+      "ownership": [
+        "private source export plan",
+        "metadata selection",
+        "independent QA"
+      ],
+      "results": [
+        "eight root conversations selected by metadata",
+        "P2 permission preservation gap found and confirmed closed",
+        "relay protocol and exact-source review",
+        "Reviewed receipt pins and preservation limits. Final documentation checks public inputs and installed files, without a new profile or database validation."
+      ]
+    },
+    {
+      "number": 5,
+      "session": "ses_da30ff5acffezKuEZdxYklT5Z0",
+      "role": "Procedência e documentação",
+      "status": "completed_scoped_work_and_read_only_reviews_no_subdelegation",
+      "ownership": [
+        "tools/sync_080_provenance.py",
+        "tools/test_080_provenance.py",
+        "release documentation after contract freeze"
+      ],
+      "results": [
+        "16 provenance regression cases",
+        "one uncompiled test metadata plan; main applied only its four missing authorship fields",
+        "4813 compiled inputs and 236 historical rows verified",
+        "Reviewed deferred-cleanup documentation contract and delivery-only/snapshot/push preconditions; no released asset or tag changes."
+      ]
+    }
   ],
-  "preservation": ["original JSONC remains read-only", "existing accounts and protocol settings", "installed sessions and preferences", "source conversations remain intact", "private history and credentials excluded from public export", "published releases and historical reports remain unchanged"],
-  "validation": {"build": "passed_exact_engine_and_host", "installation": "passed_install_and_reinstall_100_percent_39_files_each", "installed_ui": "passed_11_checks_four_profile_checkpoints", "provider_key": "passed_50_checks_nine_local_generations", "gateway": "passed_56_plus_54_local_contracts", "compiled_product": "passed_105_checks_including_12_browser_checks", "compiled_panels": "passed_33_distinct_checks", "migration_runtime": "passed_22_checks_three_local_sse_requests", "history_import": "passed_eight_verified_copies_5452_messages_with_backup_and_idempotence", "configured_relay": "one_compiled_response_passed_four_installed_attempts_failed_502", "acceptance": "analysis/release-0.8.0-acceptance.json", "publication": "pending_separate_remote_receipt", "cleanup": "pending_verified_publication"},
-  "limits": ["Each result has its own receipt; local acceptance does not establish remote publication or success of every configured provider.", "Historical tool calls are data; migration does not execute them or restore their permissions.", "Four installed relay attempts failed HTTP 502. Temporary Accept and Accept-Encoding header trials were reverted and the original provider configuration restored."]
+  "preservation": [
+    "original JSONC remains read-only",
+    "existing accounts and protocol settings",
+    "installed sessions and preferences",
+    "source conversations remain intact",
+    "private history and credentials excluded from public export",
+    "published releases and historical reports remain unchanged"
+  ],
+  "validation": {
+    "build": "passed_exact_engine_and_host",
+    "installation": "passed_install_and_reinstall_100_percent_39_files_each",
+    "installed_ui": "passed_11_checks_four_profile_checkpoints",
+    "provider_key": "passed_50_checks_nine_local_generations",
+    "gateway": "passed_56_plus_54_local_contracts",
+    "compiled_product": "passed_105_checks_including_12_browser_checks",
+    "compiled_panels": "passed_33_distinct_checks",
+    "migration_runtime": "passed_22_checks_three_local_sse_requests",
+    "history_import": "passed_eight_verified_copies_5452_messages_with_backup_and_idempotence",
+    "configured_relay": "installed_relay_not_validated_http_502_no_text",
+    "acceptance": "analysis/release-0.8.0-acceptance.json",
+    "publication": {
+      "path": "analysis/release-0.8.0-publication-verification.json",
+      "bytes": 8465,
+      "sha256": "e6840bebeab1410bed2b33763187495378f0cb59a57229266b9173f7ad90fcee"
+    },
+    "cleanup": {
+      "extra": {
+        "path": "analysis/release-0.8.0-cleanup-extra-binaries.json",
+        "bytes": 1305,
+        "sha256": "60b772190e366e3a589a8bfc1660c023961f36dffcdd98ad2b3603270965a3e1"
+      },
+      "general": {
+        "path": "analysis/release-0.8.0-cleanup-deferred.json",
+        "bytes": 1482,
+        "sha256": "b4894410bcf824ac17b4b145b6a3ab9dbfbb5af2a10274b7f25584cee7a6fabd"
+      },
+      "general_completed": false
+    },
+    "publication_commit": "324c1786c8958d7f4034fdd6d03538a8a36df634",
+    "published_asset_count": 39,
+    "public_files_preservation": {
+      "path": "analysis/release-0.8.0-public-files-preservation.json",
+      "bytes": 1430,
+      "sha256": "dd162e076bc821e0e6fabc67f1445fc17c5aa5d552d45ec5e96b8090dd5fe28b"
+    },
+    "final_cleanup_helper_checks": {
+      "planner_synthetic_tests": 5,
+      "executor_synthetic_tests": 10,
+      "transaction_failure_path_tests": 5,
+      "product_tests_rerun": false
+    }
+  },
+  "limits": [
+    "Each result has its own receipt; local acceptance does not establish remote publication or success of every configured provider.",
+    "Historical tool calls are data; migration does not execute them or restore their permissions.",
+    "Four installed relay failures in the release freeze and a later installed sample remain HTTP 502; restoration/preservation facts retain their original dates.",
+    "General cleanup was not executed: verify-only refused active_consumer_preserved and the user chose to continue using the app. Only 51 extra files / 3059031002 logical bytes were removed earlier.",
+    "The active profile, databases and private JSONC were not accessed by this post-publication documentation step."
+  ],
+  "recorded_at_utc": "2026-12-12T17:41:55.569635+00:00"
 }

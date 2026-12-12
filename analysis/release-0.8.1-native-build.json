@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "version": "0.8.1",
+  "responsible": "coordinator",
+  "recorded_at_utc": "2026-12-12T17:48:15.284302+00:00",
+  "success": true,
+  "command": "powershell -NoProfile -File tools/build_native_desktop.ps1 -Configuration Release -SkipTests",
+  "host": {
+    "path": "dist/native/CatHorizon.exe",
+    "bytes": 2111488,
+    "sha256": "18311220af2c23205463804eeac5e9fce3ecdef4faaf8b2eeecf8f72e63939e4"
+  },
+  "self_test": {
+    "ok": true,
+    "host_version": "0.8.1+local",
+    "engine_started": false,
+    "profile_modified": false
+  },
+  "unit_suites_rerun": false,
+  "limits": [
+    "Version metadata build and self-test. Existing native unit suites were not rerun."
+  ]
+}

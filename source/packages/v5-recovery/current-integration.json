@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "product": "CatHorizon",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "reference_version": "5.0.1",
   "reference_revision": "5.0.1-recovered.2",
   "reference_assembly_sha256": "f308b5ed41bef1452443e5441d82e9fe91a63f4d79ad248deea4dc42a8eba20d",
