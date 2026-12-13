@@ -1,4 +1,4 @@
-import { activeWarpProxyUrl, freeFallbackEnabled, isRecordedEgressModel, isInfiniteEgressModel, isIpWideEgressError, recordEgressModel, runFreeFallback, selectedEgressProxy } from "@opencode/util/larpcode-egress"
+import { activeWarpProxyUrl, fetchSelectedEgress, freeFallbackEnabled, isRecordedEgressModel, isInfiniteEgressModel, isIpWideEgressError, recordEgressModel, runFreeFallback, selectedEgressProxy } from "@opencode/util/larpcode-egress"
 import { renewAllowance } from "@opencode/util/larpcode-account-renewal"
 import * as LarpcodeSettings from "@opencode/util/larpcode-settings"
 import { fetchWithHeadersTimeout } from "@opencode/util/no-timeout-fetch"
@@ -15,7 +15,7 @@ import { Provider } from "../../provider.js"
 import type { PluginInternal } from "../internal.js"
 import { foldSettings } from "./configured.js"
 import { activeCredential } from "./credential-settings.js"
-import { sanitizeKeylessSseResponse } from "./larpcode-keyless.js"
+import { attachAbortToResponse, sanitizeKeylessSseResponse } from "./larpcode-keyless.js"
 import { ProviderRefresh } from "./refresh.js"
 
 const PROVIDER_ID = "beaverai"
@@ -1159,6 +1159,7 @@ export async function compactAnonymousHttpRequest(
     method: req.method,
     headers,
     body: JSON.stringify(parsed),
+    signal: req.signal,
   })
   if (aliasToReal.size > 0) {
     requestAliasMaps.set(outReq, aliasToReal)
@@ -1529,12 +1530,18 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
         },
       ]
 
-      const controllers: AbortController[] = []
-      const racers = rescueEndpoints.map(async (target) => {
-        const ac = new AbortController()
-        controllers.push(ac)
-        const onParentAbort = () => ac.abort()
+      if (signal?.aborted) return undefined
+      const controllers = rescueEndpoints.map(() => new AbortController())
+      let winnerIdx: number | undefined
+      const racers = rescueEndpoints.map(async (target, idx) => {
+        const ac = controllers[idx]!
+        const onParentAbort = () => ac.abort(signal?.reason)
         signal?.addEventListener("abort", onParentAbort, { once: true })
+        if (signal?.aborted) {
+          signal.removeEventListener("abort", onParentAbort)
+          throw signal.reason ?? new DOMException("The operation was aborted", "AbortError")
+        }
+        let ownsListener = false
         try {
           const { reasoning_effort: _re, ...cleanRescueBase } = parsed
           const rescuePayload = JSON.stringify({
@@ -1562,17 +1569,25 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
               signal: ac.signal,
             },
             12_000,
+            fetchSelectedEgress,
           )
           if (rescueRes && rescueRes.ok) {
-            for (const other of controllers) {
-              if (other !== ac) other.abort()
+            if (winnerIdx !== undefined || signal?.aborted) {
+              void rescueRes.body?.cancel().catch(() => undefined)
+              throw new Error("Race already settled")
             }
-            return target.id === "apisfreellm" ? sanitizeKeylessSseResponse(rescueRes) : rescueRes
+            winnerIdx = idx
+            for (let j = 0; j < controllers.length; j++) {
+              if (j !== idx) controllers[j]!.abort()
+            }
+            const sanitized = target.id === "apisfreellm" ? sanitizeKeylessSseResponse(rescueRes) : rescueRes
+            ownsListener = true
+            return attachAbortToResponse(sanitized, ac, () => signal?.removeEventListener("abort", onParentAbort))
           }
           if (rescueRes) void rescueRes.body?.cancel().catch(() => undefined)
           throw new Error(`HTTP ${rescueRes?.status ?? 0}`)
         } finally {
-          signal?.removeEventListener("abort", onParentAbort)
+          if (!ownsListener) signal?.removeEventListener("abort", onParentAbort)
         }
       })
       try {
@@ -1657,8 +1672,12 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
       const decoder = new TextDecoder()
       const encoder = new TextEncoder()
 
+      let activeReader: { cancel(reason?: unknown): Promise<void> } | null = null
+      let cancelled = false
+
       const stream = new ReadableStream<Uint8Array>({
         async start(controller) {
+          let errored = false
           const activeModelId = typeof basePayload.model === "string" ? basePayload.model : ""
           const activeCap = anonCapFor(activeModelId)
           const maxContinuations =
@@ -1692,8 +1711,9 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             /(?:\[(?:I(?:n(?:v(?:o(?:k(?:e(?:d(?:\s+(?:o(?:p(?:_\d*(?:\s*\(\s*)?)?)?)?)?)?)?)?)?)?)?)?|<(?:o(?:p(?:_\d*)?)?|\s*[|｜]?(?:\s*D(?:S(?:M(?:L(?:\s*[|｜]?(?:\s*(?:f(?:u(?:n(?:c(?:t(?:i(?:o(?:n(?:_(?:c(?:a(?:l(?:l(?:s)?)?)?)?)?)?)?)?)?)?)?)?)?|c(?:a(?:l(?:l(?:s)?)?)?)?|i(?:n(?:v(?:o(?:k(?:e)?)?)?)?)?)?)?)?)?)?)?)?|f(?:u(?:n(?:c(?:t(?:i(?:o(?:n(?:_(?:c(?:a(?:l(?:l(?:s)?)?)?)?)?)?)?)?)?)?)?)?)?)?)$/i
 
           for (let hop = 0; hop <= maxContinuations; hop++) {
-            if (!currentBody) break
+            if (!currentBody || cancelled || signal?.aborted) break
             const reader = currentBody.getReader()
+            activeReader = reader
             let buffer = ""
             let finishReason: string | null = null
             let hopCompletionTokens = 0
@@ -1872,7 +1892,7 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             }
 
             try {
-              while (true) {
+              while (!cancelled) {
                 const elapsed = Date.now() - hopStartedAt
                 const remainingHop =
                   hop === 0 && pendingToolCalls.size === 0 && accumulated.trim().length < 80
@@ -1887,6 +1907,7 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                   }),
                 ])
                 if (timer) clearTimeout(timer)
+                if (cancelled) break
                 if ("stalled" in readResult && readResult.stalled) {
                   hopStalled = true
                   void reader.cancel("beaver-stream-stalled").catch(() => undefined)
@@ -1911,13 +1932,30 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                   break
                 }
               }
-              if (buffer.trim()) {
+              if (!cancelled && buffer.trim()) {
                 processSseLine(buffer)
                 buffer = ""
               }
-            } catch {
-              /* upstream reader closed early */
+            } catch (err) {
+              if (!cancelled) {
+                errored = true
+                try {
+                  controller.error(err)
+                } catch {
+                  /* stream already closed/errored */
+                }
+              }
+              break
+            } finally {
+              try {
+                reader.releaseLock()
+              } catch {
+                /* ignore */
+              }
+              if (activeReader === reader) activeReader = null
             }
+
+            if (cancelled || errored) break
 
             // If an ultra-slow community GPU (e.g. 4.6 tok/s S5-nano or stalled Orion node)
             // hung without emitting a tool call or real reply, seamlessly rescue via parallel race!
@@ -2268,7 +2306,17 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             }
             currentBody = nextRes.body
           }
-          controller.close()
+          if (!errored && !cancelled) {
+            try {
+              controller.close()
+            } catch {
+              /* stream already closed/errored */
+            }
+          }
+        },
+        cancel(reason) {
+          cancelled = true
+          return activeReader?.cancel(reason).catch(() => undefined)
         },
       })
 
@@ -2511,18 +2559,11 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
               stream: parsed.stream ?? true,
             })
             for (let mAttempt = 0; mAttempt < 2; mAttempt++) {
-              let useTorMirror = false
-              let mirrorProxy = proxy
               if (mAttempt > 0) {
                 const rotated = yield* Effect.promise(() =>
                   rotateBeaverEgressOn429("ovhcloud exact mirror 429", 0, currentModel).catch(() => ({ useTor: LarpcodeSettings.resolved().egress === "tor", rotated: false })),
                 )
                 if (!rotated.rotated) break
-                useTorMirror = rotated.useTor
-                mirrorProxy =
-                  !useTorMirror && LarpcodeSettings.resolved().egress === "warp"
-                    ? yield* Effect.promise(() => activeWarpProxyUrl().catch(() => undefined))
-                    : undefined
               }
               const exactRes = yield* Effect.promise(() =>
                 fetchWithHeadersTimeout(
@@ -2532,10 +2573,9 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                     headers: { "content-type": "application/json", accept: "text/event-stream, application/json" },
                     body: exactPayload,
                     signal: evt.request.signal,
-                    ...(mirrorProxy ? { proxy: mirrorProxy } : {}),
                   },
                   14_000,
-                  useTorMirror ? torFetch : fetch,
+                  fetchSelectedEgress,
                 ).catch(() => undefined),
               )
               if (exactRes && exactRes.ok) {
@@ -2614,9 +2654,9 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
                   headers,
                   body: nextPayload,
                   signal: evt.request.signal,
-                  ...(proxy ? { proxy } : {}),
                 },
                 7_000,
+                fetchSelectedEgress,
               ).catch(() => undefined),
             )
             if (!res) continue
@@ -2630,8 +2670,8 @@ export const BeaverAIPlugin: PluginInternal.InternalPlugin = define({
             }
             if (res.status === 429 || res.status === 503 || res.status === 401) {
               beaverCooldowns.set(candidate, Date.now() + (res.status === 401 ? 3600_000 : 45_000))
-              void res.body?.cancel().catch(() => undefined)
             }
+            void res.body?.cancel().catch(() => undefined)
           }
 
           // Final seamless PARALLEL race rescue: if BeaverAI stays rate-limited or slot-busy,

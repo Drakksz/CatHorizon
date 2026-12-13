@@ -1,5 +1,10 @@
 # CatHorizon — orientações para agentes
 
+## Versão atual: 0.8.2 — correção do tamanho do chat e estabilidade geral
+
+A `0.8.2` corrige a largura do chat/composer (`960px` confortável / `1040px` dock, `680px` focado, `1200px` amplo, split `AS=520`/`MS=640`, seletor de modelo limitado em `<= 767px`, `wheel` horizontal na barra preservando `Effort`, limite de altura do composer em janelas baixas e cabeçalho sticky opaco), além de correções P1/P2 em backend/provedores (`core`/`server`/`util`), host Rust (`native/desktop`), instalador/rede (`native/installer`), empacotamento (`tools/`), CLI (`packages/cli`) e adapter CDP externo (`packages/plugin-browser`), com zero remoção de recursos.
+Validação em [version-0.8.2-validation.md](analysis/version-0.8.2-validation.md): selo pré-build `082-stable-candidate-2` idempotente (`4930` inputs, `296` históricos, `7` MIT com `analysis/release-0.8.2-independent-authorship.json`), host `0.8.2+local` (`afdcabc4…`, 10 bridge + 31 Rust + `--self-test`), motor `20261213-111511-38daf0` (`8589305d…`, manifesto `e5c9cc69…`, `1830` fontes/`2983` assets), QA compilado **15/15** chat UI + **6/6** modal provedores + **11/11** contratos CLI/HTTP e wizard WebView2 **13/13** sem instalar (`Setup` `ab90269b…`, `Payload` `a97b788f…`). A instalação local atual permanece na `0.8.1` até atualização explícita; publicação remota será confirmada em `analysis/release-0.8.2-publication-verification.json`.
+
 A `0.8.1` foi publicada stable/latest, tag `v0.8.1`, commit `8176a4a12ffc2480d81df29c5d83625c2fef37d0`, com 23 assets conferidos no [recibo remoto](analysis/release-0.8.1-publication-verification.json). A instalação local também foi validada. Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
 
 ## Programa
@@ -9,7 +14,7 @@ Rust/Tao/Wry/WebView2, motor Bun/TypeScript, CLI, sessões, agentes, Auto JB,
 Auto WARP/Tor, Marketplace, extensões, imagem e transcrição local Whisper.
 Preserve os recursos existentes e as preferências salvas ao evoluir o programa.
 
-## Versão atual: 0.8.1 publicada e instalada — formulário de provedores corrigido
+## Versão publicada e instalada: 0.8.1 — formulário de provedores corrigido
 
 A correção `0.8.1` torna o formulário de provedores rolável, com altura limitada
 à janela, preservando cabeçalho, rodapé, campos e credenciais. Resolve a seção
@@ -260,7 +265,7 @@ auxiliares cumprem seus escopos sem criar uma segunda equipe.
 - `source/.cathorizon-build/` e `dist/`: saídas geradas identificadas nos
   recibos de build/entrega e limpeza. Caminhos de outputs descrevem a época
   das provas; não garantem binários ainda locais. `smoke-source.ps1` é código.
-  A distribuição online comprovada é `v0.8.0`, stable/latest, com 39 assets.
+  A distribuição online comprovada mais recente é `v0.8.1`, com 23 assets.
   Tag, Source ZIP e assets permanecem imutáveis.
 - `analysis/build-output-history/`: documentos e manifestos arquivados antes
   das exclusões. Os outputs finais têm arquivo em
@@ -1934,6 +1939,10 @@ Diferencie sempre:
 
 ### 8. Changelog deste `AGENTS.md`
 
+- **0.8.2:** largura do chat, controles do editor e teste de regressão em janela pequena.
+- **0.8.1:** formulário rolável de provedores e acesso a Modelos.
+- **0.8.0:** troca de chave e importação de conversas.
+
 - **0.1.0 — 2026-12-06:** criado o guia do projeto, marca CatHorizon, processo
   de cinco auxiliares, preservação de versões e escopo de build/publicação.
 - **0.1.1 — 2026-12-06:** documentados editor de provedores, Marketplace,
@@ -2083,3 +2092,6 @@ Diferencie sempre:
   assets conferidos no commit `650bb59d73d71e3ec97f5940689270ef3ac594d8`;
   latest era `v0.2.0` na conferência anterior à publicação `0.5.0`. Preserve registros e provas anteriores,
   inclusive as falhas históricas da `0.3.0`, cuja release não foi criada.
+- **2026-12-12 (`0.8.0`):** publicada stable/latest, tag `v0.8.0`, commit `324c1786c8958d7f4034fdd6d03538a8a36df634`, 39 assets conferidos; adicionou troca rápida de chaves e importação de conversas OpenCode, instalação/reinstalação 100% e aceite local 18/18 gates.
+- **2026-12-12 (`0.8.1`):** publicada stable/latest, tag `v0.8.1`, commit `8176a4a12ffc2480d81df29c5d83625c2fef37d0`, 23 assets conferidos (`analysis/release-0.8.1-publication-verification.json`); tornou o formulário de provedores rolável em janelas pequenas, instalado e validado 11/11.
+- **2026-12-13 (`0.8.2`):** correção definitiva do tamanho do chat/composer + auditoria e correções P1/P2 em UI, backend/provedores, host Rust, instalador/rede, CLI, `plugin-browser` e procedência (`tools/sync_082_provenance.py`, `tools/test_082_provenance.py`, `tools/verify_release.py`, `tools/prepare_github.py`); motor `8589305d…`, host `afdcabc4…`, QA compilado 15/15 + 6/6 + 11/11 e wizard 13/13 sem instalar (`analysis/version-0.8.2-validation.md`).

@@ -2,6 +2,7 @@ export * as Config from "./config"
 
 import { Global } from "@opencode/util/global"
 import { Flock } from "@opencode/util/flock"
+import { randomUUID } from "node:crypto"
 import { Context, Effect, FileSystem, Layer, Option, Schema } from "effect"
 import { produce, type Draft } from "immer"
 import { applyEdits, modify, parse, type ParseError } from "jsonc-parser"
@@ -40,10 +41,17 @@ export const layer = Layer.effect(
     })
 
     const write = Effect.fnUntraced(function* (text: string) {
-      const temp = file + ".tmp"
-      yield* fs.makeDirectory(path.dirname(file), { recursive: true })
-      yield* fs.writeFileString(temp, text, { mode: 0o600 })
-      yield* fs.rename(temp, file)
+      const temp = `${file}.${process.pid}.${randomUUID()}.tmp`
+      yield* Effect.gen(function* () {
+        yield* fs.makeDirectory(path.dirname(file), { recursive: true })
+        yield* fs.writeFileString(temp, text, { mode: 0o600 })
+        for (let attempt = 0; ; attempt++) {
+          const renamed = yield* Effect.result(fs.rename(temp, file))
+          if (renamed._tag === "Success") break
+          if (attempt >= 3 || process.platform !== "win32") return yield* Effect.fail(renamed.failure)
+          yield* Effect.sleep(`${25 * (attempt + 1)} millis`)
+        }
+      }).pipe(Effect.ensuring(fs.remove(temp).pipe(Effect.ignore)))
     })
 
     const migrate = ConfigMigration.run({ file, config: global.config, state: global.state }).pipe(
@@ -54,7 +62,10 @@ export const layer = Layer.effect(
         Effect.uninterruptibleMask((restore) =>
           Effect.gen(function* () {
             const lock = yield* restore(
-              Effect.promise((signal) => Flock.acquire(file, { dir: path.join(global.state, "locks"), signal })),
+              Effect.tryPromise({
+                try: (signal) => Flock.acquire(file, { dir: path.join(global.state, "locks"), signal }),
+                catch: (cause) => (cause instanceof Error ? cause : new Error(String(cause))),
+              }),
             )
             yield* Effect.addFinalizer(() => Effect.promise(() => lock.release()))
             return yield* restore(effect)
@@ -77,6 +88,10 @@ export const layer = Layer.effect(
             yield* Effect.logWarning("failed to persist migrated cli config", { cause: migration.cause })
           return yield* load(migration?.info)
         }),
+      ).pipe(
+        Effect.catch((cause) =>
+          Effect.logWarning("failed to acquire cli config lock", { cause }).pipe(Effect.andThen(load())),
+        ),
       ),
     )
 
@@ -89,9 +104,9 @@ export const layer = Layer.effect(
           const next = produce(current, update)
           const edits = changes(current, next)
           if (!edits.length) return current
-          const text = yield* fs
-            .readFileString(file)
-            .pipe(Effect.orElseSucceed(() => JSON.stringify({ $schema: SchemaURL }, null, 2)))
+          const fallback = JSON.stringify({ $schema: SchemaURL }, null, 2)
+          const existing = yield* fs.readFileString(file).pipe(Effect.orElseSucceed(() => fallback))
+          const text = parseRecord(existing) !== undefined ? existing : fallback
           const updated = edits.reduce(
             (text, edit) =>
               applyEdits(
@@ -127,14 +142,18 @@ function merge(...values: readonly (Info | undefined)[]) {
   )
 }
 
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"])
+
 function mergeRecords(base: object, overlay: object) {
-  return Object.entries(overlay).reduce<Record<string, unknown>>(
-    (result, [key, value]) => {
-      result[key] = isRecord(result[key]) && isRecord(value) ? mergeRecords(result[key], value) : value
-      return result
-    },
-    { ...base },
-  )
+  const seed: Record<string, unknown> = {}
+  for (const [key, value] of Object.entries(base)) {
+    if (!FORBIDDEN_KEYS.has(key)) seed[key] = value
+  }
+  return Object.entries(overlay).reduce<Record<string, unknown>>((result, [key, value]) => {
+    if (FORBIDDEN_KEYS.has(key)) return result
+    result[key] = isRecord(result[key]) && isRecord(value) ? mergeRecords(result[key], value) : value
+    return result
+  }, seed)
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

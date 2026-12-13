@@ -52,6 +52,9 @@ pub fn reject_links(path: &Path) -> Result<()> {
     let mut current = PathBuf::new();
     for component in path.components() {
         current.push(component);
+        if matches!(component, std::path::Component::Prefix(_)) {
+            continue;
+        }
         match std::fs::symlink_metadata(&current) {
             Ok(metadata) => {
                 let mut linked = metadata.file_type().is_symlink();
@@ -83,7 +86,7 @@ pub fn local_existing_path(value: &str) -> Result<PathBuf> {
         "Network/device paths are not supported"
     );
     anyhow::ensure!(
-        !value.get(2..).is_some_and(|tail| tail.contains(':')),
+        !value.chars().skip(2).any(|c| c == ':'),
         "Alternate data streams are not supported"
     );
     anyhow::ensure!(

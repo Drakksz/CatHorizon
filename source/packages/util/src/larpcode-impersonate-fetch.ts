@@ -440,15 +440,29 @@ $result = Await ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult]
 $result.Text
 `
 
+const OCR_CACHE_MAX = 200
 const ocrCache = new Map<string, string>()
 let ocrScriptPath: Promise<string> | undefined
+
+function setOcrCache(hash: string, text: string) {
+  if (ocrCache.has(hash)) ocrCache.delete(hash)
+  ocrCache.set(hash, text)
+  while (ocrCache.size > OCR_CACHE_MAX) {
+    const oldest = ocrCache.keys().next().value
+    if (oldest === undefined) break
+    ocrCache.delete(oldest)
+  }
+}
 
 function ensureOcrScript() {
   ocrScriptPath ??= (async () => {
     const file = pathJoin(tmpdir(), "larpcode-win-ocr.ps1")
     await writeFile(file, OCR_SCRIPT, "utf8")
     return file
-  })()
+  })().catch((err) => {
+    ocrScriptPath = undefined
+    throw err
+  })
   return ocrScriptPath
 }
 
@@ -473,11 +487,11 @@ async function ocrImage(data: Buffer) {
     const script = await ensureOcrScript()
     await writeFile(image, data)
     const text = (await runOcr(script, image)).trim()
-    ocrCache.set(hash, text)
+    setOcrCache(hash, text)
     return text || undefined
   } catch (error) {
     diag("fallback.ocr-failed")
-    ocrCache.set(hash, "")
+    setOcrCache(hash, "")
     return undefined
   } finally {
     await unlink(image).catch(() => undefined)
@@ -3280,6 +3294,7 @@ async function impersonateFetchViaSubprocess(
   abortSignal?.throwIfAborted()
   return new Promise<Response>((resolve, reject) => {
     const child = spawn(bin, args, { stdio: ["pipe", "pipe", "pipe"], windowsHide: true })
+    child.stdin.on("error", () => {})
     const stderrChunks: Buffer[] = []
     child.stderr.on("data", (chunk) => stderrChunks.push(chunk as Buffer))
     child.on("error", (e) => {
@@ -3675,10 +3690,12 @@ async function impersonateFetchViaSubprocess(
       onAbort()
       return
     }
-    if (effectiveBody && effectiveBody.length > 0) {
-      child.stdin.write(effectiveBody)
+    if (!settled && !child.killed && !child.stdin.destroyed) {
+      if (effectiveBody && effectiveBody.length > 0) {
+        child.stdin.write(effectiveBody)
+      }
+      child.stdin.end()
     }
-    child.stdin.end()
   })
 }
 
@@ -3714,7 +3731,8 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
       const url = typeof input === "string" ? input : input instanceof URL ? input.href : (input as Request).url
       const host = new URL(url).hostname.toLowerCase()
       if (!isOpencodeHost(host)) {
-        return fetchSelectedEgress(input, init, nativeFetch)
+        intercepted = true
+        return await fetchSelectedEgress(input, init, nativeFetch)
       }
       intercepted = true
       const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase()
@@ -3789,10 +3807,10 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
               ? pickUncooledSibling(reqModel, new Set<string>(), hasImage)
               : undefined
             if (sibling) {
-              effectiveBody = await prepareBodyForModel(bodyBuf, sibling)
+              effectiveBody = await prepareBodyForModel(effectiveBody, sibling)
               diag("fallback.model-switched")
             } else {
-              const fallback = await fallbackResponse(bin, url, bodyBuf, currentProfile(), reqSignal ?? undefined)
+              const fallback = await fallbackResponse(bin, url, effectiveBody, currentProfile(), reqSignal ?? undefined)
               if (fallback !== undefined) {
                 diag("fallback.routed", { url })
                 return fallback
@@ -3804,7 +3822,7 @@ export function installImpersonateFetchOverride(): { installed: boolean; reason?
           }
         }
       }
-      const response = await sendNative(url, method, headerPairs, effectiveBody, 0, reqSignal)
+      const response = await sendNative(url, method, headerPairs, effectiveBody, 0, reqSignal, true)
       if (
         bin &&
         (response.status === 403 || response.headers.get("cf-mitigated") === "challenge")

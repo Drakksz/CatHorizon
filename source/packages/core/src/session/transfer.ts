@@ -199,50 +199,61 @@ const layer = Layer.effect(
         const session = yield* sessions.get(input.sessionID)
         if (input.messages.length === 0) return { appended: 0 }
         const importedAt = yield* Clock.currentTimeMillis
-
-        const last = yield* db
-          .select({ seq: sql<number | null>`max(${SessionMessageTable.seq})` })
-          .from(SessionMessageTable)
-          .where(eq(SessionMessageTable.session_id, input.sessionID))
-          .get()
-          .pipe(Effect.orDie)
-        const start = (last?.seq ?? 0) + 1
-        const messages = input.messages.map((message, index) => {
+        const encodedMessages = input.messages.map((message) => {
           const encoded = encodeMessage(settle(message, importedAt))
           const { id: _, type, ...data } = encoded
           return {
             id: message.id,
             session_id: input.sessionID,
             type,
-            seq: start + index,
             time_created: DateTime.toEpochMillis(message.time.created),
             data,
           }
         })
         // Only inline media this batch carries becomes blobs, and only its blobs get refs, matching import.
-        const split = messages.map((message) => SessionBlob.split(message.data))
+        const split = encodedMessages.map((message) => SessionBlob.split(message.data))
         const media = split.some((row) => row.moved) && (yield* SessionBlob.enabledFor(instances, session))
-        if (media) yield* Effect.forEach(split, (row) => SessionBlob.save(db, row.blobs), { discard: true })
-        const stored = media ? messages.map((message, i) => ({ ...message, data: split[i]!.data })) : messages
-        for (const batch of DatabaseBatch.insertBatches(SessionMessageTable, stored))
-          yield* db.insert(SessionMessageTable).values(batch).run().pipe(Effect.orDie)
-        if (media)
-          yield* Effect.forEach(
-            stored,
-            (message, i) =>
-              SessionBlob.recordHashes(
-                db,
-                { sessionID: input.sessionID, messageID: message.id, seq: message.seq },
-                new Set(split[i]!.blobs.map((blob) => blob.hash)),
-              ),
-            { discard: true },
-          )
-        yield* Bus.reserveSequence(db, input.sessionID, start + input.messages.length - 1)
+        const updatedAt = yield* Clock.currentTimeMillis
         yield* db
-          .update(SessionTable)
-          .set({ time_updated: yield* Clock.currentTimeMillis })
-          .where(eq(SessionTable.id, input.sessionID))
-          .run()
+          .transaction(
+            () =>
+              Effect.gen(function* () {
+                const last = yield* db
+                  .select({ seq: sql<number | null>`max(${SessionMessageTable.seq})` })
+                  .from(SessionMessageTable)
+                  .where(eq(SessionMessageTable.session_id, input.sessionID))
+                  .get()
+                  .pipe(Effect.orDie)
+                const start = (last?.seq ?? 0) + 1
+                const messages = encodedMessages.map((message, index) => ({
+                  ...message,
+                  seq: start + index,
+                }))
+                if (media) yield* Effect.forEach(split, (row) => SessionBlob.save(db, row.blobs), { discard: true })
+                const stored = media ? messages.map((message, i) => ({ ...message, data: split[i]!.data })) : messages
+                for (const batch of DatabaseBatch.insertBatches(SessionMessageTable, stored))
+                  yield* db.insert(SessionMessageTable).values(batch).run().pipe(Effect.orDie)
+                if (media)
+                  yield* Effect.forEach(
+                    stored,
+                    (message, i) =>
+                      SessionBlob.recordHashes(
+                        db,
+                        { sessionID: input.sessionID, messageID: message.id, seq: message.seq },
+                        new Set(split[i]!.blobs.map((blob) => blob.hash)),
+                      ),
+                    { discard: true },
+                  )
+                yield* Bus.reserveSequence(db, input.sessionID, start + input.messages.length - 1)
+                yield* db
+                  .update(SessionTable)
+                  .set({ time_updated: updatedAt })
+                  .where(eq(SessionTable.id, input.sessionID))
+                  .run()
+                  .pipe(Effect.orDie)
+              }),
+            { behavior: "immediate" },
+          )
           .pipe(Effect.orDie)
         return { appended: input.messages.length }
       }),

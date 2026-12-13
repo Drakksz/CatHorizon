@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "version": "0.8.2",
+  "engine_build_revision": "20261213-111511-38daf0",
+  "engine_sha256": "8589305dca0ab3d59faef34b08cda43edc9c2a1b8a0a333a3261517f18035e23",
+  "engine_bytes": 310095360,
+  "compiled_inputs_path": "analysis/release-0.8.2-engine-inputs.json",
+  "compiled_inputs_sha256": "e5c9cc69b50db4afe69b4a0293579142dd7eadc33bfc0cab20dd8a6e6d72c5f6",
+  "source_inputs_count": 1830,
+  "web_inputs_count": 2983,
+  "compiled_chat_size_qa": {
+    "asset_backend": "compiled-engine",
+    "assertions_passed": 15,
+    "assertions_total": 15,
+    "active_matrix_count": 21,
+    "side_panel_count": 5,
+    "wheel_scroll_count": 2,
+    "composer_lines_count": 6,
+    "resize_steps": 3,
+    "new_session_matrix_count": 15,
+    "screenshots": 42,
+    "page_errors": 0,
+    "console_errors": 0,
+    "blocked_external_requests": 0,
+    "blocked_websockets": 0,
+    "unhandled_requests": 0,
+    "success": true
+  },
+  "compiled_provider_modal_regression": {
+    "scenarios": 6,
+    "passed": 6,
+    "screenshots": 24,
+    "pinned_assets": {
+      "_assets/shell-LvijhyD3.js": "6751467a72ebcedce298c3e031d0e461cf030d5f00e85e83fbb7ca6ed9a6257a",
+      "_assets/dialog-BUYQZsMU.css": "441c33f9b6409449a41c3d7f49da7b44f23cff7d6f08102ce2544b569676742c"
+    },
+    "isolated_engine_started": true,
+    "personal_profile_db_accessed": false,
+    "upstream_requests_forwarded": 0,
+    "success": true
+  },
+  "source_ui_checks": {
+    "check_082_chat_ui": { "exit_code": 0, "split_pane_px": 614, "wide_form_px": 1016, "visible_controls": "7/7", "narrow_model_px": 210 },
+    "check_cathorizon_chat_size_aux4_after": { "exit_code": 0, "assertions_passed": 15, "assertions_total": 15, "screenshots": 42, "page_errors": 0, "console_errors": 0 },
+    "check_080_connection_history_ui": { "exit_code": 0, "passed": 28, "failed": 0 },
+    "provider_modal_source_regression": { "exit_code": 0, "passed": 6, "total": 6, "screenshots": 24 }
+  },
+  "limits": [
+    "All UI checks ran in isolated disposable profiles with synthetic loopback APIs; no personal profile, installed app, or remote LLM inference was invoked."
+  ],
+  "success": true
+}

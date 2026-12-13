@@ -1,6 +1,6 @@
 {
   "product": "CatHorizon V5",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "upstreamVersion": "5.0.1",
   "representation": "Reconstructed deployment assets with readable generated JavaScript; original frontend TSX and sourcemaps unavailable",
   "artifact": {
@@ -5146,10 +5146,17 @@
     {
       "path": "_assets/cathorizon-onboarding.js",
       "license": "MIT",
-      "sha256": "a1d77dfec03bae0fc4108d63c14b1a48f8759ca5299962f321b9437bf6ccdae6",
-      "bytes": 10958,
+      "sha256": "d815fa6115292f70e1115eb0d838130808ebe88ffc8d17899cfbe1aece2a14f4",
+      "bytes": 11032,
       "origin": "independent_cathorizon_implementation",
-      "licenseFile": "LICENSE"
+      "licenseFile": "LICENSE",
+      "authorshipEvidence": {
+        "path": "analysis/release-0.8.2-independent-authorship.json",
+        "sha256": "a7d9fe62eb378eabcef0abadea05fd223338821f49ea62dd3166c7f16176c55f",
+        "bytes": 4324,
+        "localSha256": "a7d9fe62eb378eabcef0abadea05fd223338821f49ea62dd3166c7f16176c55f",
+        "localBytes": 4324
+      }
     },
     {
       "path": "_assets/cathorizon-provider-feedback.js",
@@ -5200,8 +5207,8 @@
       "path": "_assets/cathorizon-studio.css",
       "origin": "cathorizon_adaptation_of_recovered_source",
       "license": "NOASSERTION",
-      "sha256": "bae25f077c4e6496949fb292f4423c3fa6796f0f6156f31cb45337e7fa9ae6e7",
-      "bytes": 25988,
+      "sha256": "e28abcb3068f6294b943ef39f8e34dd61ee79ce6a8d3239dd5948512505d182a",
+      "bytes": 28587,
       "transformation": "Original CatHorizon 0.2.0 web asset (MIT; OpenNexus-inspired designs attributed in notices/OpenNexus-LICENSE)",
       "additionalReferenceVersion": "5.6.0",
       "sourceRepresentation": "adapted_generated_web_asset_not_original_tsx"
@@ -5210,8 +5217,8 @@
       "path": "_assets/cathorizon-studio.js",
       "origin": "cathorizon_adaptation_of_recovered_source",
       "license": "NOASSERTION",
-      "sha256": "13db783545d5bd9c549e163255cc72467d8a90098273db345269c022fb00799c",
-      "bytes": 145804,
+      "sha256": "4363df25db550d40d9af982b4d7a9dd84fd1470aad7b905d14c8d6fa9db707ca",
+      "bytes": 145994,
       "transformation": "Original CatHorizon 0.2.0 web asset (MIT; OpenNexus-inspired designs attributed in notices/OpenNexus-LICENSE)",
       "additionalReferenceVersion": "5.6.0",
       "sourceRepresentation": "adapted_generated_web_asset_not_original_tsx"
@@ -6469,8 +6476,8 @@
       "license": "NOASSERTION",
       "upstreamVersion": "5.0.1",
       "transformation": "Recovered generated web asset; CatHorizon branding, Studio, version and CSP adaptations where final hash differs; original TSX unavailable",
-      "sha256": "adef9034b3dfe191186a9d8333d1a57559e0424d3d26411839729a4d8554c4c1",
-      "bytes": 361670
+      "sha256": "171a35f1e506727f9d6483eb7fa2aad110de703ba9fa32e4b2664053aae0cd10",
+      "bytes": 361721
     },
     {
       "path": "_assets/current-Bctsudka.css",
@@ -7093,8 +7100,8 @@
       "path": "_assets/dialog-BUYQZsMU.css",
       "sourcePath": "raw/web-assets/_assets/dialog-BUYQZsMU.css",
       "sourceSha256": "ec727c14f9814f5fd9ae40cac8034e844e7e74805fd856884f7d74163f5546b8",
-      "sha256": "6e1afeb43bfe8a46812ac3681339afb6ece890c85348af62483f0fcd39b521dd",
-      "bytes": 3413,
+      "sha256": "441c33f9b6409449a41c3d7f49da7b44f23cff7d6f08102ce2544b569676742c",
+      "bytes": 4078,
       "transformation": "Recovered generated web asset; CatHorizon branding, Studio, version and CSP adaptations where final hash differs; original TSX unavailable",
       "displayReplacements": 0,
       "license": "NOASSERTION",
@@ -19980,8 +19987,8 @@
       "license": "NOASSERTION",
       "upstreamVersion": "5.0.1",
       "transformation": "Recovered generated web asset; CatHorizon branding, Studio, version and CSP adaptations where final hash differs; original TSX unavailable",
-      "sha256": "53ad75459101b8cdc6440de7ec75df00fc6c7ec5445dc2867a471669d7d6564a",
-      "bytes": 422944,
+      "sha256": "12d13e0d52339cb54fe243415f0e273b099620ebf378c211be6a155d15fd3763",
+      "bytes": 423245,
       "origin": "cathorizon_adaptation_of_recovered_source",
       "additionalReferenceVersion": "5.6.0",
       "sourceRepresentation": "adapted_generated_web_asset_not_original_tsx"
@@ -25868,8 +25875,8 @@
       "license": "NOASSERTION",
       "upstreamVersion": "5.0.1",
       "transformation": "Recovered generated web asset; CatHorizon branding, Studio, version and CSP adaptations where final hash differs; original TSX unavailable",
-      "sha256": "48683e00bbf62261b1300440ded6e96d6ee2d184c18568b7ab2bd5bdcbf58752",
-      "bytes": 172574
+      "sha256": "eb3cb9c854d2bcbe9d08ebd1f91810c6a6bccdb341e63d627598b50375ac08bb",
+      "bytes": 172602
     },
     {
       "path": "_assets/route-BngGIpde.css",
@@ -25889,8 +25896,8 @@
       "license": "NOASSERTION",
       "upstreamVersion": "5.0.1",
       "transformation": "Recovered generated web asset; CatHorizon branding, Studio, version and CSP adaptations where final hash differs; original TSX unavailable",
-      "sha256": "6f42ed3a4941dc1e33422159d36250cf8fc1a8047e0fa02499959fe4e53f6801",
-      "bytes": 1090922
+      "sha256": "0b41345461e4f61bc7fbadf854f3c0ea7ea6018ba30c7940dd8dace99a153c89",
+      "bytes": 1091229
     },
     {
       "path": "_assets/route-DEVX_6oO.js",
@@ -32555,8 +32562,8 @@
     {
       "path": "docs/docs.js",
       "license": "NOASSERTION",
-      "sha256": "daa501025d11fefcec9fa2ed5b56c6d8a7ebd858b7fe24bd6beba1839db0a022",
-      "bytes": 6097
+      "sha256": "82285c2c80e1b0215303fde01d769c92526aeac73694dd46910f8b7239eb7163",
+      "bytes": 6676
     },
     {
       "path": "docs/favicon.png",
@@ -32567,7 +32574,7 @@
     {
       "path": "docs/index.html",
       "license": "NOASSERTION",
-      "sha256": "06321a96edae024c46f2dfcdac239fc24545e53b2fb1ce1a1156c59e19f07714",
+      "sha256": "50784b7d3eb4ddd1541ac24a400a93eb052d5b617329af3f42f25df7e5916029",
       "bytes": 50269,
       "origin": "cathorizon_adaptation_of_recovered_source",
       "additionalReferenceVersion": "5.6.0",

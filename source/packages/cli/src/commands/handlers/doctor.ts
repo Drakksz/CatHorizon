@@ -3,14 +3,15 @@ import { inspect } from "@opencode/util/larpcode-dependencies"
 import { runDiagnostics, type DiagnosticsReport } from "@opencode/server/handlers/cathorizon-system"
 import { OpenCode } from "@opencode/client"
 import { Service } from "@opencode/client/effect/service"
-import { Effect } from "effect"
+import { Effect, Option } from "effect"
 import { EOL, homedir } from "node:os"
 import { accessSync, constants, existsSync, readdirSync, statSync } from "node:fs"
 import path from "node:path"
-import { Commands } from "../commands"
+import { Commands, Server as ServerFlag, Standalone as StandaloneFlag } from "../commands"
 import { Runtime } from "../../framework/runtime"
 import { databasePath } from "../../database-path"
 import { ServerConnection } from "../../services/server-connection"
+import { ServiceConfig } from "../../services/service-config"
 import { errorMessage } from "../../util/error"
 import { OPENCODE_VERSION } from "../../version"
 import { request } from "./stats"
@@ -31,7 +32,17 @@ const handler = Effect.fn("cli.doctor")(function* (input: Runtime.Input<typeof C
 
   const server = yield* Effect.result(
     Effect.gen(function* () {
-      const connection = yield* ServerConnection.resolve()
+      const serverFlag = yield* Effect.serviceOption(ServerFlag).pipe(Effect.map(Option.flatten))
+      const standaloneFlag = yield* Effect.serviceOption(StandaloneFlag)
+      const explicitTarget = Option.isSome(serverFlag) || Option.getOrElse(standaloneFlag, () => false)
+      const connection = explicitTarget
+        ? yield* ServerConnection.resolve()
+        : yield* Effect.gen(function* () {
+            const options = yield* ServiceConfig.options()
+            const endpoint = yield* Service.discover({ ...options, version: undefined })
+            if (!endpoint) return yield* Effect.fail(new Error("No running CatHorizon server found."))
+            return { endpoint, standalone: false }
+          })
       const client = OpenCode.make({
         baseUrl: connection.endpoint.url,
         headers: Service.headers(connection.endpoint),
@@ -62,17 +73,21 @@ const handler = Effect.fn("cli.doctor")(function* (input: Runtime.Input<typeof C
     })
   }
 
-  const writable = writableDirectory(global.data)
+  const dataExists = existsSync(global.data)
+  const writable = dataExists && writableDirectory(global.data)
   checks.push({
     name: "Data directory",
-    status: !existsSync(global.data) ? "warn" : writable ? "ok" : "fail",
-    detail: existsSync(global.data)
+    status: !dataExists ? "warn" : writable ? "ok" : "fail",
+    detail: dataExists
       ? writable
         ? global.data
         : `${global.data} (not writable)`
       : `${global.data} (missing; created on first run)`,
-    hint: writable ? undefined : "Check folder permissions or point XDG_DATA_HOME at a writable directory.",
-    critical: true,
+    hint:
+      !dataExists || writable
+        ? undefined
+        : "Check folder permissions or point XDG_DATA_HOME at a writable directory.",
+    critical: dataExists && !writable,
   })
 
   const database = databasePath(global.data)
@@ -232,7 +247,11 @@ function findOpenCodeDatabases(exclude: string) {
   const found: string[] = []
   const databaseName = /^opencode(?:-[a-zA-Z0-9._-]+)?\.db$/i
   const addFile = (file: string) => {
-    if (!existsSync(file) || !statSync(file).isFile()) return
+    try {
+      if (!existsSync(file) || !statSync(file).isFile()) return
+    } catch {
+      return
+    }
     const resolved = path.resolve(file)
     if (roots.some((root) => isInside(resolved, root))) return
     if (!found.includes(resolved)) found.push(resolved)
@@ -267,7 +286,12 @@ function findOpenCodeDatabases(exclude: string) {
 }
 
 function isInside(file: string, root: string) {
-  const relative = path.relative(path.resolve(root), file)
+  const base = path.resolve(root)
+  const target = path.resolve(file)
+  const relative =
+    process.platform === "win32"
+      ? path.relative(base.toLowerCase(), target.toLowerCase())
+      : path.relative(base, target)
   return relative !== "" && !relative.startsWith("..") && !path.isAbsolute(relative)
 }
 

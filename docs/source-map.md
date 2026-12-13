@@ -1,5 +1,7 @@
 # Fontes dos guias CatHorizon
 
+Na `0.8.2`, as adaptações de layout/chat abrangem `_assets/cathorizon-studio.{css,js}`, `_assets/route-DBga2CR2.js`, `_assets/logo-_3Tz97HL.js`, `_assets/current-BIhNefvl.js`, `_assets/route-BjKTRUi0.js`, `_assets/dialog-BUYQZsMU.css` (`NOASSERTION`) e `_assets/cathorizon-onboarding.js` (`MIT` com recibo `analysis/release-0.8.2-independent-authorship.json`), além de `docs/index.html` (`0.8.2`) e `docs/docs.js`. Validação em `tools/check_082_chat_ui.py` e [validação 0.8.2](../analysis/version-0.8.2-validation.md).
+
 A `0.8.1` foi publicada stable/latest, tag `v0.8.1`, commit `8176a4a12ffc2480d81df29c5d83625c2fef37d0`, com 23 assets conferidos no [recibo remoto](../analysis/release-0.8.1-publication-verification.json). A instalação local também foi validada. Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
 
 O patch `0.8.1` altera `_assets/shell-LvijhyD3.js` e

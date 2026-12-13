@@ -192,6 +192,8 @@ class PackageReleaseContractTests(unittest.TestCase):
                 self.assertIn(f'set "XDG_{role}_HOME=%XDG_ROOT%\\{role.lower()}"', launcher)
             self.assertIn('set "OPENCODE_CONFIG_DIR=%XDG_CONFIG_HOME%\\opencode"', launcher)
             self.assertIn("LARPCODE_CURL_IMPERSONATE=", launcher)
+            self.assertIn('if "%~1"=="-v" goto engine', launcher)
+            self.assertIn('start-warp.ps1" >nul', launcher)
             self.assertIn('"%~dp0..\\CatHorizon-CLI.cmd" %*', alias)
             self.assertEqual(archive.read("notices/DEPENDENCIES.txt"), notice)
             self.assertEqual(archive.read("engine/deps/tor/LICENSE"), tor_notice)
@@ -199,6 +201,10 @@ class PackageReleaseContractTests(unittest.TestCase):
             records = {record["path"]: record for record in manifest["files"]}
             for name in ("bin/cathorizon.cmd", "notices/DEPENDENCIES.txt", "notices/CatHorizon-LICENSE", "engine/deps/tor/LICENSE"):
                 self.assertEqual(records[name]["sha256"], sha256(archive.read(name)))
+
+    def test_versao_padrao_le_source_version(self) -> None:
+        expected = (SUBJECT.ROOT / "source" / "VERSION").read_text(encoding="utf-8").strip()
+        self.assertEqual(SUBJECT.parser().get_default("version"), expected)
 
     def test_stage_corresponde_ao_zip(self) -> None:
         stage = self.root / "new-stage"

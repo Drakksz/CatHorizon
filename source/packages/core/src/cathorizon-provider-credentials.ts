@@ -62,9 +62,13 @@ const syncSelection = Effect.fnUntraced(
     const rows = yield* credentials.list(integrationID)
     const editor = rows.findLast((row) => owned(row, owner))
     const selected = rows.at(-1)
-    const previousCredentialID = selected && !owned(selected, owner)
-      ? selected.id
-      : editor?.value.type === "key" ? editor.value.metadata?.previousCredentialID ?? null : null
+    const existingPrev = editor?.value.type === "key" ? editor.value.metadata?.previousCredentialID ?? null : null
+    const candidatePrev = selected && !owned(selected, owner) ? selected : undefined
+    const candidatePointsBack =
+      candidatePrev?.value.type === "key" &&
+      editor !== undefined &&
+      candidatePrev.value.metadata?.previousCredentialID === editor.id
+    const previousCredentialID = candidatePrev && !candidatePointsBack ? candidatePrev.id : existingPrev
     const secret = Credential.Key.make({
       type: "key",
       key: value,

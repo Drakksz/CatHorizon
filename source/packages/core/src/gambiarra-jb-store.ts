@@ -336,15 +336,24 @@ export function modelBindings(): ModelBinding[] {
   const file = path.join(dir(), ".model-bindings.json")
   assertRegularPath(file)
   if (!fs.existsSync(file)) return []
-  if (fs.statSync(file).size > 256_000) throw new Error("JB model selections exceed the local limit")
-  const data = JSON.parse(fs.readFileSync(file, "utf8"))
-  if (!data || data.schemaVersion !== 1 || !Array.isArray(data.bindings) || data.bindings.length > 512)
-    throw new Error("Invalid JB model selections")
-  return data.bindings.map((row: ModelBinding) => {
-    bindingKey(row)
-    assertSlug(row.slug)
-    return { providerID: row.providerID, modelID: row.modelID, slug: row.slug }
-  })
+  try {
+    if (fs.statSync(file).size > 256_000) return []
+    const data = JSON.parse(fs.readFileSync(file, "utf8"))
+    if (!data || data.schemaVersion !== 1 || !Array.isArray(data.bindings) || data.bindings.length > 512) return []
+    const valid: ModelBinding[] = []
+    for (const row of data.bindings as ModelBinding[]) {
+      try {
+        bindingKey(row)
+        assertSlug(row.slug)
+        valid.push({ providerID: row.providerID, modelID: row.modelID, slug: row.slug })
+      } catch {
+        /* ignore malformed individual binding */
+      }
+    }
+    return valid
+  } catch {
+    return []
+  }
 }
 
 /** Exact selections are local preferences; changing one never enables Auto JB. */
@@ -521,10 +530,14 @@ function scoreModelMatch(entry: InstalledJb, model?: JbModelRef): number {
  */
 export function matchForModel(model?: JbModelRef): InstalledJb | undefined {
   if (model?.providerID && (model.modelID || model.id)) {
-    const key = bindingKey(model)
-    const binding = modelBindings().find((row) => bindingKey(row) === key)
-    const selected = binding ? get(binding.slug) : undefined
-    if (selected) return selected
+    try {
+      const key = bindingKey(model)
+      const binding = modelBindings().find((row) => bindingKey(row) === key)
+      const selected = binding ? get(binding.slug) : undefined
+      if (selected) return selected
+    } catch {
+      /* ignore corrupted or unreadable model bindings so turns never crash */
+    }
   }
   const entries = listFull()
   if (entries.length === 0) return undefined

@@ -308,6 +308,7 @@ export async function fetchGitHubStrict(
     timeoutMs?: number
     accept?: string
     userAgentVersion?: string
+    signal?: AbortSignal
   } = {},
 ): Promise<Response> {
   const fetcher = options.fetchImpl ?? fetch
@@ -332,13 +333,14 @@ export async function fetchGitHubStrict(
 
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), timeoutMs)
+    const signal = options.signal ? AbortSignal.any([options.signal, controller.signal]) : controller.signal
     let response: Response
     try {
       response = await fetcher(currentUrl, {
         method: "GET",
         headers,
         redirect: "manual",
-        signal: controller.signal,
+        signal,
       })
     } finally {
       clearTimeout(timer)
@@ -609,6 +611,7 @@ export async function checkForUpdate(options: UpdaterOptions = {}): Promise<Upda
       checkedAt,
       available,
     }
+    busy = false
     return getUpdateStatus(options)
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
@@ -624,6 +627,7 @@ export async function checkForUpdate(options: UpdaterOptions = {}): Promise<Upda
       available: false,
       error: message,
     }
+    busy = false
     return {
       ...getUpdateStatus(options),
       ok: false,
@@ -676,11 +680,15 @@ export async function downloadUpdate(options: UpdaterOptions = {}): Promise<Upda
     fs.mkdirSync(versionDir, { recursive: true })
     assertNoSymlinks(versionDir, updatesRoot)
 
+    const downloadTimeoutMs = options.downloadTimeoutMs ?? 5 * 60_000
+    const idleTimeoutMs = Math.max(50, Math.min(downloadTimeoutMs, 60_000))
+    const downloadAbort = new AbortController()
     const response = await fetchGitHubStrict(target.setupUrl, {
       fetchImpl: options.fetchImpl,
-      timeoutMs: options.downloadTimeoutMs ?? 5 * 60_000,
+      timeoutMs: downloadTimeoutMs,
       accept: "application/octet-stream",
       userAgentVersion: currentVersion,
+      signal: downloadAbort.signal,
     })
     if (!response.ok) {
       throw new Error(`${SETUP_ASSET_NAME} download returned HTTP ${response.status}`)
@@ -690,6 +698,7 @@ export async function downloadUpdate(options: UpdaterOptions = {}): Promise<Upda
       throw new Error(`Download Content-Length (${headerLen}) does not match release.json size (${target.setupSize})`)
     }
 
+    assertNoSymlinks(partPath, updatesRoot)
     const hash = createHash("sha256")
     let received = 0
     const fd = fs.openSync(partPath, "w")
@@ -698,7 +707,20 @@ export async function downloadUpdate(options: UpdaterOptions = {}): Promise<Upda
         const reader = response.body.getReader()
         try {
           while (true) {
-            const { done, value } = await reader.read()
+            let chunkTimer: ReturnType<typeof setTimeout> | undefined
+            const readResult = await Promise.race([
+              reader.read(),
+              new Promise<never>((_, reject) => {
+                chunkTimer = setTimeout(() => {
+                  downloadAbort.abort()
+                  void reader.cancel().catch(() => undefined)
+                  reject(new Error(`Download stalled for ${idleTimeoutMs}ms`))
+                }, idleTimeoutMs)
+              }),
+            ]).finally(() => {
+              if (chunkTimer !== undefined) clearTimeout(chunkTimer)
+            })
+            const { done, value } = readResult
             if (done) break
             if (!value || value.byteLength === 0) continue
             received += value.byteLength
@@ -713,7 +735,19 @@ export async function downloadUpdate(options: UpdaterOptions = {}): Promise<Upda
           reader.releaseLock()
         }
       } else {
-        const bytes = new Uint8Array(await response.arrayBuffer())
+        let bodyTimer: ReturnType<typeof setTimeout> | undefined
+        const buffer = await Promise.race([
+          response.arrayBuffer(),
+          new Promise<never>((_, reject) => {
+            bodyTimer = setTimeout(() => {
+              downloadAbort.abort()
+              reject(new Error(`Download timed out after ${downloadTimeoutMs}ms`))
+            }, downloadTimeoutMs)
+          }),
+        ]).finally(() => {
+          if (bodyTimer !== undefined) clearTimeout(bodyTimer)
+        })
+        const bytes = new Uint8Array(buffer)
         received = bytes.byteLength
         if (received > target.setupSize) {
           throw new Error("Download exceeded release.json expected size")
@@ -748,9 +782,12 @@ export async function downloadUpdate(options: UpdaterOptions = {}): Promise<Upda
       repo,
       verifiedAt: new Date().toISOString(),
     }
+    assertNoSymlinks(verifiedTmp, updatesRoot)
+    assertNoSymlinks(verifiedPath, updatesRoot)
     fs.writeFileSync(verifiedTmp, JSON.stringify(verifiedMeta, null, 2) + "\n", "utf8")
     fs.renameSync(verifiedTmp, verifiedPath)
 
+    busy = false
     return {
       ...getUpdateStatus(options),
       ok: true,
@@ -761,6 +798,7 @@ export async function downloadUpdate(options: UpdaterOptions = {}): Promise<Upda
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
+    busy = false
     return {
       ...getUpdateStatus(options),
       ok: false,

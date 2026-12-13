@@ -7,6 +7,7 @@ use std::{
     fs::{self, File},
     io::{Read, Write},
     path::{Path, PathBuf},
+    sync::atomic::{AtomicBool, Ordering},
 };
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -119,21 +120,33 @@ impl Manifest {
     }
 
     pub fn verify(&self, root: &Path) -> Result<()> {
+        self.verify_cancellable(root, &AtomicBool::new(false))
+    }
+
+    pub fn verify_cancellable(&self, root: &Path, cancel: &AtomicBool) -> Result<()> {
+        ensure!(!cancel.load(Ordering::Acquire), "Inicialização cancelada.");
         self.validate()?;
         reject_links(root)?;
         for item in &self.files {
-            verify_file(&root.join(relative_path(&item.path)?), item)?;
+            ensure!(!cancel.load(Ordering::Acquire), "Inicialização cancelada.");
+            verify_file_cancellable(&root.join(relative_path(&item.path)?), item, cancel)?;
         }
         Ok(())
     }
 }
 
 pub fn digest(path: &Path) -> Result<(u64, String)> {
+    digest_cancellable(path, &AtomicBool::new(false))
+}
+
+pub fn digest_cancellable(path: &Path, cancel: &AtomicBool) -> Result<(u64, String)> {
+    ensure!(!cancel.load(Ordering::Acquire), "Inicialização cancelada.");
     let mut file = File::open(path)?;
     let mut hash = Sha256::new();
     let mut count = 0u64;
     let mut buffer = [0u8; 65536];
     loop {
+        ensure!(!cancel.load(Ordering::Acquire), "Inicialização cancelada.");
         let read = file.read(&mut buffer)?;
         if read == 0 {
             break;
@@ -145,6 +158,11 @@ pub fn digest(path: &Path) -> Result<(u64, String)> {
 }
 
 fn verify_file(path: &Path, entry: &ManifestFile) -> Result<()> {
+    verify_file_cancellable(path, entry, &AtomicBool::new(false))
+}
+
+fn verify_file_cancellable(path: &Path, entry: &ManifestFile, cancel: &AtomicBool) -> Result<()> {
+    ensure!(!cancel.load(Ordering::Acquire), "Inicialização cancelada.");
     reject_links(path)?;
     let metadata =
         fs::metadata(path).with_context(|| format!("Engine file missing: {}", entry.path))?;
@@ -153,7 +171,7 @@ fn verify_file(path: &Path, entry: &ManifestFile) -> Result<()> {
         "Engine size mismatch: {}",
         entry.path
     );
-    let (size, hash) = digest(path)?;
+    let (size, hash) = digest_cancellable(path, cancel)?;
     ensure!(
         size == entry.size && hash.eq_ignore_ascii_case(&entry.sha256),
         "Engine SHA-256 mismatch: {}",
@@ -235,10 +253,16 @@ pub fn extract(package_engine: &Path, destination: &Path) -> Result<Extraction> 
 }
 
 pub fn locate(local: &Path, adjacent: &Path) -> Result<PathBuf> {
+    locate_cancellable(local, adjacent, &AtomicBool::new(false))
+}
+
+pub fn locate_cancellable(local: &Path, adjacent: &Path, cancel: &AtomicBool) -> Result<PathBuf> {
+    ensure!(!cancel.load(Ordering::Acquire), "Inicialização cancelada.");
     for directory in [local, adjacent] {
+        ensure!(!cancel.load(Ordering::Acquire), "Inicialização cancelada.");
         if directory.exists() {
             let manifest = Manifest::read(directory)?;
-            manifest.verify(directory)?;
+            manifest.verify_cancellable(directory, cancel)?;
             return Ok(directory.join("opencode-cli.exe"));
         }
     }

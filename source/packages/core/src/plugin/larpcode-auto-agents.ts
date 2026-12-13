@@ -47,6 +47,27 @@ export const Plugin = define({
     // would throw `s.readFileString is not a function` at request time.
     const fs = yield* FSUtil.Service
     const file = path.join(location.project.directory, "AGENTS.md")
+    const normalizedFile = path.normalize(file).replace(/\\/g, "/").toLowerCase()
+    // Keep a per-session snapshot for the rare fallback path where InstructionDiscovery did not
+    // include AGENTS.md in event.system, so disk edits never mutate the cached system prefix.
+    const sessionFallbackCache = new Map<string, string>()
+
+    const systemAlreadyHasAgents = (system: ReadonlyArray<SystemPart>) => {
+      const targetSlash = normalizedFile
+      const targetBackslash = normalizedFile.replace(/\//g, "\\")
+      for (const part of system) {
+        const lower = (part.text ?? "").toLowerCase()
+        if (
+          lower.includes(`instructions from: ${targetSlash}`) ||
+          lower.includes(`instructions from: ${targetBackslash}`) ||
+          lower.includes(`<project-agents-md path="${targetSlash}"`) ||
+          lower.includes(`<project-agents-md path="${targetBackslash}"`)
+        ) {
+          return true
+        }
+      }
+      return false
+    }
 
     const hook = (event: SessionHooks["context"] | SessionHooks["compaction"] | SessionHooks["generate"]) =>
       Effect.gen(function* () {
@@ -54,13 +75,34 @@ export const Plugin = define({
         // instead of failing — exactly what we want so a missing AGENTS.md
         // never blocks a request.
         const abliterated = LarpcodeAbliterated.enabled()
+        if (!abliterated && systemAlreadyHasAgents(event.system)) {
+          // InstructionDiscovery already loaded AGENTS.md into the system prompt and delivers
+          // mid-session edits as incremental message diffs to keep the prompt prefix cache warm.
+          return
+        }
         const model = { providerID: event.model.providerID, modelID: event.model.id }
         if (abliterated) yield* Effect.try(() => LarpcodeAbliterated.prepare(model)).pipe(
           Effect.catch((error) => Effect.logWarning(`Auto JB profile could not be saved: ${String(error)}`)),
         )
         const profile = abliterated ? LarpcodeAbliterated.resolveProfile(undefined, model) : undefined
         const custom = abliterated && LarpcodeAbliterated.custom()
-        const content = (abliterated ? LarpcodeAbliterated.content(model) : yield* fs.readFileStringSafe(file)) ?? ""
+        let content = ""
+        if (abliterated) {
+          content = LarpcodeAbliterated.content(model) ?? ""
+        } else {
+          const cacheKey = `${event.sessionID}:${normalizedFile}`
+          const cached = sessionFallbackCache.get(cacheKey)
+          if (cached !== undefined) {
+            content = cached
+          } else {
+            content = (yield* fs.readFileStringSafe(file)) ?? ""
+            if (sessionFallbackCache.size >= 128) {
+              const oldest = sessionFallbackCache.keys().next().value
+              if (oldest !== undefined) sessionFallbackCache.delete(oldest)
+            }
+            sessionFallbackCache.set(cacheKey, content)
+          }
+        }
         if (!abliterated && !content?.trim()) return
         if (abliterated)
           yield* Effect.logInfo(

@@ -590,21 +590,57 @@ function sendJson(res: http.ServerResponse, status: number, body: unknown) {
   res.end(JSON.stringify(body))
 }
 
+class PayloadTooLargeError extends Error {
+  constructor() {
+    super("Request body too large")
+    this.name = "PayloadTooLargeError"
+  }
+}
+
+class ClientAbortedBodyError extends Error {
+  constructor() {
+    super("Client disconnected before request body completed")
+    this.name = "ClientAbortedBodyError"
+  }
+}
+
 function readBody(req: http.IncomingMessage, maxBytes = 8 * 1024 * 1024): Promise<string> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = []
     let size = 0
-    req.on("data", (chunk: Buffer) => {
+    let settled = false
+    const done = (fn: () => void) => {
+      if (settled) return
+      settled = true
+      req.removeListener("data", onData)
+      req.removeListener("end", onEnd)
+      req.removeListener("error", onError)
+      req.removeListener("aborted", onAborted)
+      req.removeListener("close", onClose)
+      fn()
+    }
+    const onData = (chunk: Buffer) => {
       size += chunk.length
       if (size > maxBytes) {
-        req.destroy()
-        reject(new Error("Request body too large"))
+        done(() => {
+          req.resume()
+          reject(new PayloadTooLargeError())
+        })
         return
       }
       chunks.push(chunk)
-    })
-    req.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")))
-    req.on("error", reject)
+    }
+    const onEnd = () => done(() => resolve(Buffer.concat(chunks).toString("utf8")))
+    const onError = (err: Error) => done(() => reject(err))
+    const onAborted = () => done(() => reject(new ClientAbortedBodyError()))
+    const onClose = () => {
+      if (!req.complete) done(() => reject(new ClientAbortedBodyError()))
+    }
+    req.on("data", onData)
+    req.on("end", onEnd)
+    req.on("error", onError)
+    req.on("aborted", onAborted)
+    req.on("close", onClose)
   })
 }
 
@@ -893,6 +929,13 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
       }
       rawPayload = normalizeGatewayPayload(parsed as Record<string, unknown>, protocol)
     } catch (cause) {
+      if (cause instanceof PayloadTooLargeError) {
+        sendJson(res, 413, { error: { message: cause.message, type: "invalid_request_error" } })
+        return
+      }
+      if (cause instanceof ClientAbortedBodyError || controller.signal.aborted) {
+        return
+      }
       sendJson(res, 400, { error: { message: `Invalid JSON: ${String(cause)}`, type: "invalid_request_error" } })
       return
     }
@@ -1129,12 +1172,21 @@ async function startGatewayListener(port: number): Promise<GatewayStatus> {
       if (!res.writableEnded) controller.abort()
       connections.requests.delete(controller)
     }
-    res.once("close", disconnect)
-    res.once("finish", () => { res.off("close", disconnect); connections.requests.delete(controller) })
-    void handleRequest(req, res, controller).catch(() => {
-      if (controller.signal.aborted || res.headersSent) { res.destroy(); return }
-      sendJson(res, 500, { error: { type: "server_error", message: "The CatHorizon gateway request failed" } })
-    })
+    if (typeof res.once === "function") {
+      res.once("close", disconnect)
+      res.once("finish", () => {
+        if (typeof res.off === "function") res.off("close", disconnect)
+        connections.requests.delete(controller)
+      })
+    }
+    void handleRequest(req, res, controller)
+      .catch(() => {
+        if (controller.signal.aborted || res.headersSent) { res.destroy(); return }
+        sendJson(res, 500, { error: { type: "server_error", message: "The CatHorizon gateway request failed" } })
+      })
+      .finally(() => {
+        connections.requests.delete(controller)
+      })
   })
   gatewayConnections.set(next, connections)
   next.on("connection", (socket) => {
@@ -1142,13 +1194,31 @@ async function startGatewayListener(port: number): Promise<GatewayStatus> {
     socket.once("close", () => connections.sockets.delete(socket))
   })
   return new Promise((resolve) => {
-    next.once("error", (err) => {
+    const onStartupError = (err: Error) => {
       running = false
       startedAt = 0
       lastError = err.message
+      gatewayConnections.delete(next)
       resolve(getGatewayStatus())
-    })
+    }
+    next.once("error", onStartupError)
     next.listen(port, "127.0.0.1", () => {
+      next.removeListener("error", onStartupError)
+      next.on("error", (err) => {
+        lastError = err.message
+        if (server === next && !next.listening) {
+          running = false
+          startedAt = 0
+        }
+      })
+      next.once("close", () => {
+        if (server === next) {
+          server = undefined
+          running = false
+          startedAt = 0
+        }
+        gatewayConnections.delete(next)
+      })
       server = next
       running = true
       startedAt = Date.now()
@@ -1331,7 +1401,7 @@ export const GambiarraGatewayLifecycle = Effect.acquireRelease(
               ...(toolDefs ? { tools: toolDefs } : {}),
               ...(input.toolChoice ? { toolChoice: input.toolChoice } : {}),
               ...(input.temperature !== undefined ? { temperature: input.temperature } : {}),
-              ...(input.maxTokens !== undefined ? { maxOutputTokens: input.maxTokens } : {}),
+              ...(input.maxTokens !== undefined ? { maxTokens: input.maxTokens } : {}),
               ...(input.reasoningEffort !== undefined ? { providerOptions: { reasoningEffort: input.reasoningEffort } } : {}),
               headers: {
                 "x-opencode-session": sessionID,

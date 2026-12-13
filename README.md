@@ -1,4 +1,8 @@
-# CatHorizon 0.8.1
+# CatHorizon 0.8.2 — tamanho do chat e estabilidade geral
+
+A conversa e o editor usam largura adequada (`960px` confortável, `680px` focado, `1200px` amplo e divisão equilibrada com o painel lateral), exibindo todos os controles do composer sem cortes em telas desktop e mantendo o seletor de modelo acessível com rolagem horizontal em janelas pequenas. A `0.8.2` também corrige problemas de streaming com Auto JB, roteamento Tor/WARP, gateway local `4199`, host Rust (tamanho mínimo/DPI/reinício com Tor), instalador/CLI (`stdout` limpo, proteção `/toString`) e browser externo CDP. Detalhes e limites em [validação 0.8.2](analysis/version-0.8.2-validation.md) e [notas 0.8.2](analysis/release-0.8.2-release-notes.md).
+
+## Versão publicada 0.8.1
 
 A `0.8.1` foi publicada stable/latest, tag `v0.8.1`, commit `8176a4a12ffc2480d81df29c5d83625c2fef37d0`, com 23 assets conferidos no [recibo remoto](analysis/release-0.8.1-publication-verification.json). A instalação local também foi validada. Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
 
@@ -748,7 +752,7 @@ checkout limpo, obtenha um payload verificado da release indicada abaixo antes
 de extrair os helpers. A cópia local antiga da `0.1.2` não é requisito disponível
 presumido; recuperar dependências não valida um novo build.
 
-No checkout público, obtenha o payload da release estável `v0.8.0`, confira
+No checkout público, obtenha o payload da release estável mais recente em `/releases/latest` (por exemplo `v0.8.1` ou superior), confira
 `release.json` e `SHA256SUMS` e use uma pasta de extração livre. A partir da raiz, com
 Bun 1.4.4, Rust e MSVC disponíveis, conclua primeiro a sincronização de
 procedência descrita abaixo. Os comandos seguintes são uma referência; não
@@ -867,7 +871,7 @@ os documentos arquivados e a instalação. Não amplie a seleção por padrões 
 
 Para recompilar em outra pasta, instale as dependências com Bun 1.4.4 usando
 `bun install --frozen-lockfile --ignore-scripts` em `source/`. Extraia o payload
-`v0.7.0` publicado e verificado e forneça sua pasta `engine/deps` a
+da release estável mais recente publicada e verificada e forneça sua pasta `engine/deps` a
 `-EngineDependencies`, ou use a dependência da instalação preservada. O
 builder exige `source/node_modules`, removido na limpeza: 32 roots, 109427
 arquivos, 2048747647 bytes lógicos e 5869 junctions, sem remover lock/patches.

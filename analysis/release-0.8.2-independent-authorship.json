@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "version": "0.8.2",
+  "generated_for": "CatHorizon 0.8.2 independent MIT source updates",
+  "records": [
+    {
+      "path": "packages/core/src/cathorizon-session-migration.ts",
+      "sha256": "8c30c47bf0e15ad235bc605539ba7fa98396414b9b90bf4a494ef8c08f2c553b",
+      "bytes": 15745,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Independent CatHorizon 0.8.2 fix: Windows path normalization (trailing slash removal and case-insensitive win32 comparison) in session migration, authored without copying recovered code."
+    },
+    {
+      "path": "packages/plugin-browser/src/external/cdp.ts",
+      "sha256": "beefd10a621cff393a64e9fafd05067b62018da708242f4316abb5676ac715ef",
+      "bytes": 5128,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Independent CatHorizon 0.8.2 fix: O(N) chunk accumulator in external CDP frame reader preserving the 128 MiB cap, authored without copying recovered code."
+    },
+    {
+      "path": "packages/plugin-browser/src/external/launcher.ts",
+      "sha256": "6cc70b62d452b77097de1b84afff4a1038026653b8d91d63e8a042278868e815",
+      "bytes": 9787,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Independent CatHorizon 0.8.2 fix: default SOCKS5 WarpProxy endpoint, CATHORIZON_WARP_PROXY/CATHORIZON_TOR_PROXY env support, socks5h normalization and egress precedence parity, authored without copying recovered code."
+    },
+    {
+      "path": "packages/plugin-browser/src/external/page.ts",
+      "sha256": "c4f4c068d3176b0023c662dd6b6b2f0506e703daff120ba8e1d23eb1b3cd9b5b",
+      "bytes": 43068,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Independent CatHorizon 0.8.2 fix: post-scroll element screenshot ordering, non-scrolling snapshot boxes, OOPIF session routing for input/network, press('+') handling and CPU/trace/upload cleanup, authored without copying recovered code."
+    },
+    {
+      "path": "packages/plugin-browser/src/external/runtime.ts",
+      "sha256": "27122b27e53b8126106587bbdf5e8dbf2671649ade5b7e46dcb1e2742f0f14b5",
+      "bytes": 14075,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Independent CatHorizon 0.8.2 fix: clear attachFailures before early return in targetDestroyed and on successful attach/close, authored without copying recovered code."
+    },
+    {
+      "path": "packages/server/src/handlers/cathorizon-provider-proxy.ts",
+      "sha256": "16392b55471355d47cd5b95f8773358fb3b24520737e730b5b1dc2bbc1684c6b",
+      "bytes": 16464,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Independent CatHorizon 0.8.2 fix: preserve active quick-key credential when provider metadata updates omit apiKey/keys, authored without copying recovered code."
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-onboarding.js",
+      "sha256": "d815fa6115292f70e1115eb0d838130808ebe88ffc8d17899cfbe1aece2a14f4",
+      "bytes": 11032,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Independent CatHorizon 0.8.2 fix: guard event.target instanceof Element before calling closest() in keyboard handler, authored without copying recovered code."
+    }
+  ]
+}

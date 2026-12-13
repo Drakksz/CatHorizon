@@ -186,19 +186,28 @@ export const CathorizonProviderProxyLayer = HttpRouter.use((router) => Effect.ge
     if (input.headers && typeof input.headers === "object" && !Array.isArray(input.headers)) {
       for (const [name, value] of Object.entries(input.headers)) if (typeof value === "string") headers[name] = value
     }
+    const keys =
+      Array.isArray(input.apiKeys) || typeof input.apiKeys === "string"
+        ? GambiarraCustomProviders.parseApiKeys(input.apiKeys)
+        : undefined
     const saved = yield* Effect.result(Effect.try(() => {
       const previous = GambiarraCustomProviders.list().providers.find((entry) => entry.id === String(input.id).toLowerCase())
+      const apiKey = typeof input.apiKey === "string" ? input.apiKey : keys !== undefined ? keys[0] ?? "" : previous?.apiKey ?? ""
       return GambiarraCustomProviders.upsert({
-      id: input.id as string, name: typeof input.name === "string" ? input.name : input.id as string,
-      baseURL: input.baseURL as string, package: input.package as string,
-      apiKey: typeof input.apiKey === "string" ? input.apiKey : previous?.apiKey ?? "",
-      apiKeys: Array.isArray(input.apiKeys) || typeof input.apiKeys === "string"
-        ? GambiarraCustomProviders.parseApiKeys(input.apiKeys) : undefined,
-      proxy: input.proxy as boolean, models, headers: Object.keys(headers).length ? headers : undefined,
+        id: input.id as string, name: typeof input.name === "string" ? input.name : input.id as string,
+        baseURL: input.baseURL as string, package: input.package as string,
+        apiKey,
+        apiKeys: keys ?? (input.apiKey === undefined ? previous?.apiKeys : undefined),
+        proxy: input.proxy as boolean, models, headers: Object.keys(headers).length ? headers : undefined,
       })
     }))
     if (saved._tag === "Failure") return failure(400, "provider_save_failed", "O provedor não foi salvo. Verifique URL, protocolo e IDs personalizados.")
-    const credentials = yield* Effect.result(CathorizonProviderCredentials.sync(saved.success.provider.id, saved.success.provider.apiKey))
+    const credentialKey = keys?.length
+      ? keys[0]
+      : input.apiKey !== undefined || keys !== undefined
+        ? saved.success.provider.apiKey
+        : undefined
+    const credentials = yield* Effect.result(CathorizonProviderCredentials.sync(saved.success.provider.id, credentialKey))
     if (credentials._tag === "Failure") return failure(500, "credential_sync_failed", "A configuração local foi salva, mas a credencial não foi atualizada.")
     const started = yield* Effect.result(Effect.try(() => CathorizonProviderProxy.startProviderProxy()))
     if (started._tag === "Failure") return failure(503, "proxy_start_failed", "O provedor foi salvo, mas o proxy não iniciou. Verifique a porta local.")

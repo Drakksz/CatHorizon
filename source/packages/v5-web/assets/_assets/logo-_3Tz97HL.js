@@ -6629,7 +6629,7 @@ var hc = e => e.toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu, ` `).trim().
   yc = x(`<button type=button data-component=settings-row class="-mx-4 w-[calc(100%+32px)] px-4 text-start first:rounded-t-lg last:rounded-b-lg hover:bg-v2-overlay-simple-overlay-hover focus-visible:bg-v2-overlay-simple-overlay-hover focus-visible:outline-none"><div data-slot=settings-row-copy><div data-slot=settings-row-title class="flex items-center gap-2"></div></div><div data-slot=settings-row-control class=size-4>`),
   bc = x(`<div class="flex min-h-0 flex-1 flex-col"><div data-slot=model-selector-search class="shrink-0 pt-px pb-3"></div><div class="relative min-h-0"><div class="settings-panel settings-models pt-1 pb-4">`),
   xc = x(`<div class=settings-models-status>`),
-  Sc = x(`<div class=min-w-0>`),
+  Sc = x(`<div class="min-w-0 shrink-0">`),
   Cc = x(`<div class="flex min-h-10 items-center gap-2 border-t border-v2-border-border-muted px-3 py-2 text-[13px] leading-5 text-v2-text-text-base"><span class="min-w-0 flex-1 truncate">`),
   wc = x(`<div tabindex=-1 data-slot=model-selector-drawer class="flex min-h-0 flex-col gap-2 outline-none"><div class="flex min-h-0 flex-col"></div><div data-slot=model-selector-actions class="flex flex-col gap-2">`),
   Tc = x(`<div class="h-px bg-v2-border-border-muted">`),
@@ -10435,7 +10435,7 @@ var Bd = x(`<button type=button class=gb-pe-banner-btn title="Pausar envio para 
   Kd = x(`<span class="hidden sm:block">`),
   qd = x(`<div data-slot=composer-actions class="flex shrink-0 items-center gap-1.5">`),
   usageComposerButton = x(`<button type=button data-component=button-v2 data-variant=ghost-muted data-size=normal data-slot=composer-usage class="ch-usage-composer-button gap-1 px-1.5" aria-label="Uso da sessão" aria-haspopup=dialog style=height:28px>`),
-  Jd = x(`<div><input type=file multiple class=hidden><form data-component=composer class="group/composer relative w-full overflow-clip rounded-xl bg-v2-background-bg-base"><div data-slot=composer-content class=min-h-0><div data-component=composer-scroll data-scrollable class="relative overflow-y-auto"><div data-component=composer-editor role=textbox aria-multiline=true autocomplete=off class="relative z-10 block w-full whitespace-pre-wrap bg-transparent ps-4 pe-[var(--composer-scroll-end)] pt-4 pb-2 text-[13px] font-[440] leading-5 text-v2-text-text-base focus:outline-none [&amp;_[data-mention=file]]:text-syntax-property [&amp;_[data-mention=agent]]:text-syntax-type [&amp;_[data-mention=reference]]:text-v2-text-text-muted"style=text-align:start></div></div></div><div class="flex h-11 shrink-0 items-center px-2"><div data-slot=composer-controls class="h-full min-w-0 flex-1 overflow-x-auto overscroll-x-contain no-scrollbar"><div class="flex h-full w-full min-w-0 items-center gap-0.5">`),
+  Jd = x(`<div><input type=file multiple class=hidden><form data-component=composer class="group/composer relative w-full overflow-clip rounded-xl bg-v2-background-bg-base"><div data-slot=composer-content class=min-h-0><div data-component=composer-scroll data-scrollable class="relative overflow-y-auto"><div data-component=composer-editor role=textbox aria-multiline=true autocomplete=off class="relative z-10 block w-full whitespace-pre-wrap bg-transparent ps-4 pe-[var(--composer-scroll-end)] pt-4 pb-2 text-[13px] font-[440] leading-5 text-v2-text-text-base focus:outline-none [&amp;_[data-mention=file]]:text-syntax-property [&amp;_[data-mention=agent]]:text-syntax-type [&amp;_[data-mention=reference]]:text-v2-text-text-muted"style=text-align:start></div></div></div><div class="flex h-11 shrink-0 items-center px-2"><div data-slot=composer-controls class="h-full min-w-0 flex-1 overflow-x-auto overscroll-x-contain no-scrollbar"><div class="flex h-full w-max min-w-full items-center gap-0.5">`),
   Yd = x(`<button type=button class=gb-pe-banner-btn title="Enviar sua mensagem original sem aguardar">Enviar direto`),
   Xd = x(`<button type=button class="gb-pe-banner-btn gb-pe-banner-btn-muted"title="Cancelar e voltar ao rascunho (Esc)">Cancelar`),
   Zd = x(`<div data-component=composer-attachments data-slot=composer-attachments class=relative><div data-slot=composer-attachments-scroll class="flex flex-nowrap gap-2 overflow-x-auto no-scrollbar px-2 pt-2 pb-1"></div><div data-slot=composer-attachments-fade-left class="pointer-events-none absolute inset-y-0 start-0 z-10 w-6 bg-[linear-gradient(to_right,var(--v2-background-bg-base),transparent)] rtl:bg-[linear-gradient(to_left,var(--v2-background-bg-base),transparent)]"></div><div data-slot=composer-attachments-fade-right class="pointer-events-none absolute inset-y-0 end-0 z-10 w-6 bg-[linear-gradient(to_left,var(--v2-background-bg-base),transparent)] rtl:bg-[linear-gradient(to_right,var(--v2-background-bg-base),transparent)]">`),
@@ -10717,9 +10717,16 @@ function kf(e) {
   r(() => {
     let e = new ResizeObserver(ge);
     e.observe(x), e.observe(D), ge();
+    let onWheel = e => {
+      if (x.scrollWidth <= x.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault(), x.scrollLeft += e.deltaY;
+    };
+    x.addEventListener(`wheel`, onWheel, {
+      passive: !1
+    });
     let t = new ResizeObserver(ye);
     g && t.observe(g), s(() => {
-      e.disconnect(), t.disconnect();
+      e.disconnect(), t.disconnect(), x.removeEventListener(`wheel`, onWheel);
     });
   });
   let be = bd,

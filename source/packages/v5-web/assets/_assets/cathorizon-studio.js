@@ -1131,17 +1131,19 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
 
   function syncHomeUsageCard() {
     const existing = document.querySelector(".ch-pr-home-card");
+    const composer = document.querySelector('[data-slot="new-session-composer"]');
     const wm = document.querySelector("[data-component=new-session-wordmark]");
-    if (!state.hud.enabled || !state.hud.showHomeCard || !wm || !usageStats || !usageStats.available) {
+    const anchor = composer || (wm && !wm.closest(".sr-only") ? wm : wm?.closest(".sr-only"));
+    if (!state.hud.enabled || !state.hud.showHomeCard || !anchor || !usageStats || !usageStats.available) {
       if (existing) existing.remove();
       return;
     }
-    const host = wm.parentElement;
+    const host = anchor.parentElement;
     if (!host) return;
     const card = existing && existing.parentElement === host ? existing : el("div", { className: "ch-pr-home-card" });
     if (card !== existing) {
       if (existing) existing.remove();
-      host.insertBefore(card, wm.nextSibling);
+      host.insertBefore(card, anchor.nextSibling);
     }
     card.replaceChildren(buildUsageNodes(usageStats, true));
   }

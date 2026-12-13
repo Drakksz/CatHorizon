@@ -104,7 +104,7 @@ export const normalizeEffortTier = (variant: string | undefined): EffortTier => 
   if (v === "fast" || v === "none" || v === "minimal") return "fast"
   if (v === "low") return "low"
   if (v === "high" || v === "thinking") return "high"
-  if (v === "ultra_max" || v === "xhigh" || v === "max") return "ultra_max"
+  if (v === "ultra_max" || v === "xhigh" || v === "max" || v === "ultra" || v === "persistent") return "ultra_max"
   return "default"
 }
 
@@ -437,15 +437,30 @@ export const layer = Layer.effect(
           : undefined
       const defaultPrimaryMaxTokens =
         primaryBudget?.maxTokens ?? outputLimit(model.limit, input.inputTokens, WINDOW_HEADROOM)
-      const effortTier = kind === "primary" ? normalizeEffortTier(outputLimitRetry > 0 ? "fast" : model.ref.variant) : "default"
+      const requestedVariant = outputLimitRetry > 0 ? "fast" : model.ref.variant?.toLowerCase()
+      const effortTier = kind === "primary" ? normalizeEffortTier(requestedVariant) : "default"
+      const resolvedModelEffort =
+        typeof model.model.options?.providerOptions?.reasoningEffort === "string"
+          ? model.model.options.providerOptions.reasoningEffort
+          : undefined
       const explicitEffortOptions =
         effortTier === "fast"
           ? { reasoningEffort: "none", reasoningSummary: "none", chat_template_kwargs: { enable_thinking: false } }
           : effortTier === "low"
             ? { reasoningEffort: "low", reasoningSummary: "none" }
-            : effortTier === "high" || effortTier === "ultra_max"
-              ? { reasoningEffort: "high" }
-              : {}
+            : effortTier === "ultra_max"
+              ? {
+                  reasoningEffort:
+                    requestedVariant === "max" ||
+                    requestedVariant === "xhigh" ||
+                    requestedVariant === "ultra" ||
+                    requestedVariant === "persistent"
+                      ? requestedVariant
+                      : (resolvedModelEffort ?? "max"),
+                }
+              : effortTier === "high"
+                ? { reasoningEffort: resolvedModelEffort ?? "high" }
+                : {}
       const shaped = yield* shape(
         {
           sessionID: session.id,

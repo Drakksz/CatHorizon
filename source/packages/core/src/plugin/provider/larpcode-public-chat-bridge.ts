@@ -1,11 +1,12 @@
 import crypto from "node:crypto"
 import { Effect } from "effect"
 import { define } from "@opencode/plugin/effect/plugin"
+import { fetchSelectedEgress, runFreeFallback } from "@opencode/util/larpcode-egress"
 import { fetchWithHeadersTimeout } from "@opencode/util/no-timeout-fetch"
 import { Model } from "../../model.js"
 import type { PluginInternal } from "../internal.js"
 import { buildWebAgentPrompt, parseWebModelToolCalls, type OpenAiToolDef } from "../../web-models/tool-bridge.js"
-import { compactKeylessPayload, sanitizeKeylessSseResponse } from "./larpcode-keyless.js"
+import { attachAbortToResponse, compactKeylessPayload, sanitizeKeylessSseResponse } from "./larpcode-keyless.js"
 
 type BridgedProviderId = "aihorde-native" | "yqcloud" | "deepai-chat" | "chat-public"
 
@@ -194,24 +195,33 @@ async function callYqcloud(
     const decoder = new TextDecoder()
     let full = ""
     let checked = false
-    while (true) {
-      const { value, done } = await reader.read()
-      if (done) break
-      const piece = decoder.decode(value, { stream: true })
-      if (!piece) continue
-      full += piece
-      if (!checked && full.length >= 24) {
-        checked = true
-        if (isSuspiciousHtmlOrError(full)) {
-          throw Object.assign(new Error("Yqcloud returned HTML challenge"), { status: 403 })
+    try {
+      while (true) {
+        const { value, done } = await reader.read()
+        if (done) break
+        const piece = decoder.decode(value, { stream: true })
+        if (!piece) continue
+        full += piece
+        if (!checked && full.length >= 24) {
+          checked = true
+          if (isSuspiciousHtmlOrError(full)) {
+            await reader.cancel().catch(() => undefined)
+            throw Object.assign(new Error("Yqcloud returned HTML challenge"), { status: 403 })
+          }
         }
+        onChunk(piece)
       }
-      onChunk(piece)
-    }
-    const tail = decoder.decode()
-    if (tail) {
-      full += tail
-      onChunk(tail)
+      const tail = decoder.decode()
+      if (tail) {
+        full += tail
+        onChunk(tail)
+      }
+    } finally {
+      try {
+        reader.releaseLock()
+      } catch {
+        /* ignore */
+      }
     }
     if (!full.trim() || isSuspiciousHtmlOrError(full)) {
       throw Object.assign(new Error("Yqcloud returned empty/invalid response"), { status: 502 })
@@ -398,61 +408,77 @@ async function failoverToKeylessOpenAI(
   identity: { name: string; providerName: string; modelId: string },
   signal: AbortSignal,
 ): Promise<Response | undefined> {
-  const failovers = [
-    { id: "apisfreellm", url: "https://api.apisfreellm.com/v1/chat/completions", model: "free-ai", context: 128_000 },
-    { id: "jarvisclaw", url: "https://api.jarvisclaw.ai/v1/chat/completions", model: "auto/free", context: 200_000 },
-    { id: "vireonix", url: "https://api.vireonix.ai/v1/chat/completions", model: "vireonix-default", context: 200_000 },
-    {
-      id: "kilo-free",
-      url: "https://api.kilo.ai/api/gateway/chat/completions",
-      model: "nvidia/nemotron-3.5-lightning:free",
-      context: 1_000_000,
-      headers: {
-        Authorization: "Bearer anonymous",
-        "HTTP-Referer": "https://opencode.ai/",
-        "X-Title": "opencode",
+  if (signal.aborted) return undefined
+  return runFreeFallback(async () => {
+    const failovers = [
+      { id: "apisfreellm", url: "https://api.apisfreellm.com/v1/chat/completions", model: "free-ai", context: 128_000 },
+      { id: "jarvisclaw", url: "https://api.jarvisclaw.ai/v1/chat/completions", model: "auto/free", context: 200_000 },
+      { id: "vireonix", url: "https://api.vireonix.ai/v1/chat/completions", model: "vireonix-default", context: 200_000 },
+      {
+        id: "kilo-free",
+        url: "https://api.kilo.ai/api/gateway/chat/completions",
+        model: "nvidia/nemotron-3.5-lightning:free",
+        context: 1_000_000,
+        headers: {
+          Authorization: "Bearer anonymous",
+          "HTTP-Referer": "https://opencode.ai/",
+          "X-Title": "opencode",
+        },
       },
-    },
-  ]
-  const controllers: AbortController[] = []
-  const racers = failovers.map(async (fb) => {
-    const ac = new AbortController()
-    controllers.push(ac)
-    const onAbort = () => ac.abort()
-    signal.addEventListener("abort", onAbort, { once: true })
-    try {
-      const compact = compactKeylessPayload(rawBody, fb.context, true, false, fb.id, identity)
-      const parsed = JSON.parse(compact) as Record<string, unknown>
-      parsed.model = fb.model
-      const headers = new Headers({
-        "content-type": "application/json",
-        accept: "text/event-stream, application/json",
-      })
-      if ("headers" in fb && fb.headers) {
-        for (const [k, v] of Object.entries(fb.headers)) headers.set(k, v)
+    ]
+    const controllers = failovers.map(() => new AbortController())
+    let winnerIdx: number | undefined
+    const racers = failovers.map(async (fb, idx) => {
+      const ac = controllers[idx]!
+      const onAbort = () => ac.abort(signal.reason)
+      signal.addEventListener("abort", onAbort, { once: true })
+      if (signal.aborted) {
+        signal.removeEventListener("abort", onAbort)
+        throw signal.reason ?? new DOMException("The operation was aborted", "AbortError")
       }
-      const res = await fetchWithHeadersTimeout(
-        fb.url,
-        { method: "POST", headers, body: JSON.stringify(parsed), signal: ac.signal },
-        14_000,
-      )
-      if (res && res.ok) {
-        for (const other of controllers) {
-          if (other !== ac) other.abort()
+      let ownsListener = false
+      try {
+        const compact = compactKeylessPayload(rawBody, fb.context, true, false, fb.id, identity)
+        const parsed = JSON.parse(compact) as Record<string, unknown>
+        parsed.model = fb.model
+        const headers = new Headers({
+          "content-type": "application/json",
+          accept: "text/event-stream, application/json",
+        })
+        if ("headers" in fb && fb.headers) {
+          for (const [k, v] of Object.entries(fb.headers)) headers.set(k, v)
         }
-        return fb.id === "apisfreellm" ? sanitizeKeylessSseResponse(res) : res
+        const res = await fetchWithHeadersTimeout(
+          fb.url,
+          { method: "POST", headers, body: JSON.stringify(parsed), signal: ac.signal },
+          14_000,
+          fetchSelectedEgress,
+        )
+        if (res && res.ok) {
+          if (winnerIdx !== undefined || signal.aborted) {
+            void res.body?.cancel().catch(() => undefined)
+            throw new Error("Race already settled")
+          }
+          winnerIdx = idx
+          for (let j = 0; j < controllers.length; j++) {
+            if (j !== idx) controllers[j]!.abort()
+          }
+          const sanitized = fb.id === "apisfreellm" ? sanitizeKeylessSseResponse(res) : res
+          ownsListener = true
+          return attachAbortToResponse(sanitized, ac, () => signal.removeEventListener("abort", onAbort))
+        }
+        if (res) void res.body?.cancel().catch(() => undefined)
+        throw new Error(`HTTP ${res?.status ?? 0}`)
+      } finally {
+        if (!ownsListener) signal.removeEventListener("abort", onAbort)
       }
-      if (res) void res.body?.cancel().catch(() => undefined)
-      throw new Error(`HTTP ${res?.status ?? 0}`)
-    } finally {
-      signal.removeEventListener("abort", onAbort)
+    })
+    try {
+      return await Promise.any(racers)
+    } catch {
+      return undefined
     }
   })
-  try {
-    return await Promise.any(racers)
-  } catch {
-    return undefined
-  }
 }
 
 function buildUsage(promptChars: number, completionChars: number) {
@@ -554,12 +580,18 @@ export function ensurePublicChatBridgeServer(): BridgeHandle {
         let firstChunkDone = false
         try {
           const upstreamChunks: string[] = []
+          let activeReader: { cancel(reason?: unknown): Promise<void> } | null = null
+          let cancelled = false
+          const streamAbort = new AbortController()
+          const onReqAbort = () => streamAbort.abort(req.signal.reason)
+          req.signal.addEventListener("abort", onReqAbort, { once: true })
           const bodyStream = new ReadableStream<Uint8Array>({
             async start(controller) {
+              let errored = false
               try {
                 let roleSent = false
                 const ensureRole = () => {
-                  if (roleSent) return
+                  if (roleSent || cancelled) return
                   roleSent = true
                   controller.enqueue(
                     sseLine({
@@ -571,47 +603,101 @@ export function ensurePublicChatBridgeServer(): BridgeHandle {
                     }),
                   )
                 }
-                const full = await attemptUpstream((delta) => {
-                  firstChunkDone = true
+                const full = await callUpstreamOnce(
+                  providerId,
+                  modelSpec.id,
+                  prompt,
+                  maxTokens,
+                  hasTools,
+                  streamAbort.signal,
+                  (delta) => {
+                    if (cancelled) return
+                    firstChunkDone = true
+                    ensureRole()
+                    upstreamChunks.push(delta)
+                    controller.enqueue(
+                      sseLine({
+                        id: completionId,
+                        object: "chat.completion.chunk",
+                        created,
+                        model: modelSpec.id,
+                        choices: [{ index: 0, delta: { content: delta }, finish_reason: null }],
+                      }),
+                    )
+                  },
+                )
+                if (!cancelled) {
                   ensureRole()
-                  upstreamChunks.push(delta)
                   controller.enqueue(
                     sseLine({
                       id: completionId,
                       object: "chat.completion.chunk",
                       created,
                       model: modelSpec.id,
-                      choices: [{ index: 0, delta: { content: delta }, finish_reason: null }],
+                      choices: [{ index: 0, delta: {}, finish_reason: "stop" }],
+                      usage: buildUsage(prompt.length, full.length),
                     }),
                   )
-                })
-                ensureRole()
-                controller.enqueue(
-                  sseLine({
-                    id: completionId,
-                    object: "chat.completion.chunk",
-                    created,
-                    model: modelSpec.id,
-                    choices: [{ index: 0, delta: {}, finish_reason: "stop" }],
-                    usage: buildUsage(prompt.length, full.length),
-                  }),
-                )
-                controller.enqueue(encoder.encode("data: [DONE]\n\n"))
-              } catch {
+                  controller.enqueue(encoder.encode("data: [DONE]\n\n"))
+                }
+              } catch (err) {
+                if (cancelled) return
+                let recovered = false
                 if (!firstChunkDone) {
-                  const fb = await failoverToKeylessOpenAI(rawBody, identity, req.signal)
+                  const fb = await failoverToKeylessOpenAI(rawBody, identity, streamAbort.signal)
                   if (fb && fb.ok && fb.body) {
                     const reader = fb.body.getReader()
-                    while (true) {
-                      const { value, done } = await reader.read()
-                      if (done) break
-                      if (value) controller.enqueue(value)
+                    activeReader = reader
+                    try {
+                      while (!cancelled) {
+                        const { value, done } = await reader.read()
+                        if (done || cancelled) break
+                        if (value) controller.enqueue(value)
+                      }
+                      recovered = true
+                    } catch (fbErr) {
+                      if (!cancelled) {
+                        errored = true
+                        try {
+                          controller.error(fbErr)
+                        } catch {
+                          /* stream already closed/errored */
+                        }
+                      }
+                    } finally {
+                      try {
+                        reader.releaseLock()
+                      } catch {
+                        /* ignore */
+                      }
+                      if (activeReader === reader) activeReader = null
                     }
                   }
                 }
+                if (!recovered && !errored && !cancelled) {
+                  errored = true
+                  try {
+                    controller.error(err)
+                  } catch {
+                    /* stream already closed/errored */
+                  }
+                }
               } finally {
-                controller.close()
+                req.signal.removeEventListener("abort", onReqAbort)
+                if (!errored && !cancelled) {
+                  try {
+                    controller.close()
+                  } catch {
+                    /* stream already closed/errored */
+                  }
+                }
               }
+            },
+            cancel(reason) {
+              cancelled = true
+              streamAbort.abort(reason)
+              req.signal.removeEventListener("abort", onReqAbort)
+              return activeReader?.cancel(reason).catch(() => undefined)
             },
           })
           return new Response(bodyStream, {

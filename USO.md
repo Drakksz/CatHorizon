@@ -1,4 +1,8 @@
-# Usar CatHorizon — 0.8.1
+# Usar CatHorizon — 0.8.2
+
+Na `0.8.2`, a coluna do chat e o composer usam largura confortável (`960px` / dock `1040px`, focado `680px`, amplo `1200px`), preservando larguras arrastadas manualmente no painel lateral. Em janelas estreitas ou divididas, use a roda do mouse sobre a barra de controles (fora do pill de esforço, que continua alternando o nível de esforço) ou `Tab` para alcançar `Enhancer`, `Acesso` e `Uso da sessão`. Em janelas baixas, o campo de texto limita a altura automaticamente e rola internamente para manter as mensagens visíveis. Veja [validação](analysis/version-0.8.2-validation.md) e [notas](analysis/release-0.8.2-release-notes.md).
+
+## Versão publicada 0.8.1
 
 A `0.8.1` foi publicada stable/latest, tag `v0.8.1`, commit `8176a4a12ffc2480d81df29c5d83625c2fef37d0`, com 23 assets conferidos no [recibo remoto](analysis/release-0.8.1-publication-verification.json). A instalação local também foi validada. Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
 
@@ -541,7 +545,8 @@ permanece em `analysis/version-0.1.2-validation.md` e
 
 ## Instalar
 
-Para obter a versão estável publicada, use `CatHorizon-Setup.exe` de
+Para obter o instalador publicado, consulte as [releases](https://github.com/Drakksz/CatHorizon/releases/latest).
+Confira o SHA-256 na mesma versão. A referência histórica da 0.7.0 é `CatHorizon-Setup.exe` de
 `https://github.com/Drakksz/CatHorizon/releases/tag/v0.7.0`. O setup publicado
 `4038600c…` e payload `5c211dda…` são os bytes da instalação/reinstalação
 comprovada; confira os hashes completos em `release.json`, `SHA256SUMS` e

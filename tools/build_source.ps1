@@ -3,7 +3,7 @@ param(
     [ValidateSet('Cli', 'Web', 'Desktop')]
     [string]$Target = 'Cli',
     [string]$BunPath,
-    [string]$Version = '0.8.1',
+    [string]$Version = '0.8.2',
     [string]$CliPackage,
     [ValidateSet('V5', 'SourceUi')]
     [string]$Variant = 'V5'
@@ -56,6 +56,8 @@ foreach ($name in @('XDG_CONFIG_HOME', 'XDG_DATA_HOME', 'XDG_CACHE_HOME', 'XDG_S
 }
 $env:OPENCODE_DB = Join-Path $isolation 'build-only.sqlite'
 $env:OPENCODE_CHANNEL = 'local'
+Remove-Item Env:LARPCODE_CLI_DISTRIBUTION -ErrorAction SilentlyContinue
+$env:LARPCODE_DESKTOP_DISTRIBUTION = '1'
 $env:OPENCODE_VERSION = $Version
 $env:VITE_OPENCODE_VERSION = $Version
 $env:VITE_OPENCODE_SERVER_MODE = 'origin'

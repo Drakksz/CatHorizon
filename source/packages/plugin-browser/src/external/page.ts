@@ -9,7 +9,7 @@ import { analyzeCpu, analyzeTrace, parseHeap } from "./analysis.js"
 type Element = { backendID: number; frameID: string; sessionID: string }
 type Frame = { id: string; parentID?: string; url: string; name: string; sessionID: string }
 type Capture = { id: Browser.FileID; name: string; mime: string; data: Uint8Array; resources: string[] }
-type Network = { info: Browser.NetworkRequest; requestHeaders: { name: string; value: string }[];
+type Network = { info: Browser.NetworkRequest; sessionID: string; requestHeaders: { name: string; value: string }[];
   responseHeaders: { name: string; value: string }[]; postData?: string; mime: string }
 
 export function webURL(input: string) {
@@ -87,23 +87,23 @@ export class ExternalPage {
     on("Runtime.exceptionThrown", event => this.log("error", event.exceptionDetails.exception?.description ?? event.exceptionDetails.text, event.timestamp))
     on("Page.javascriptDialogOpening", event => { this.dialog = { type: event.type, message: event.message.slice(0, Browser.MAX_TEXT), defaultValue: (event.defaultPrompt ?? "").slice(0, 2048) }; this.revision++ })
     on("Page.javascriptDialogClosed", () => { this.dialog = null; this.revision++ })
-    on("Network.requestWillBeSent", event => {
+    on("Network.requestWillBeSent", (event, session) => {
       if (this.network.size >= 500) { this.network.delete(this.network.keys().next().value!); this.networkDropped++ }
-      this.network.set(event.requestId, { info: { id: event.requestId, url: event.request.url.slice(0, Browser.MAX_TEXT),
+      this.network.set(event.requestId, { sessionID: session, info: { id: event.requestId, url: event.request.url.slice(0, Browser.MAX_TEXT),
         method: event.request.method.slice(0, 2048), resourceType: resourceType(event.type), timestampMs: event.timestamp * 1000,
         state: "pending" }, requestHeaders: headerList(event.request.headers), responseHeaders: [], postData: event.request.postData?.slice(0, 100_000), mime: "" })
     })
-    on("Network.responseReceived", event => {
+    on("Network.responseReceived", (event, session) => {
       const item = this.network.get(event.requestId)
-      if (item) { item.info = { ...item.info, statusCode: Math.max(0, Math.floor(event.response.status)) }; item.responseHeaders = headerList(event.response.headers); item.mime = event.response.mimeType }
+      if (item && item.sessionID === session) { item.info = { ...item.info, statusCode: Math.max(0, Math.floor(event.response.status)) }; item.responseHeaders = headerList(event.response.headers); item.mime = event.response.mimeType }
     })
-    on("Network.loadingFinished", event => {
+    on("Network.loadingFinished", (event, session) => {
       const item = this.network.get(event.requestId)
-      if (item) item.info = { ...item.info, state: "completed", durationMs: Math.max(0, event.timestamp * 1000 - item.info.timestampMs) }
+      if (item && item.sessionID === session) item.info = { ...item.info, state: "completed", durationMs: Math.max(0, event.timestamp * 1000 - item.info.timestampMs) }
     })
-    on("Network.loadingFailed", event => {
+    on("Network.loadingFailed", (event, session) => {
       const item = this.network.get(event.requestId)
-      if (item) item.info = { ...item.info, state: "failed", durationMs: Math.max(0, event.timestamp * 1000 - item.info.timestampMs), failure: event.errorText.slice(0, 2048) }
+      if (item && item.sessionID === session) item.info = { ...item.info, state: "failed", durationMs: Math.max(0, event.timestamp * 1000 - item.info.timestampMs), failure: event.errorText.slice(0, 2048) }
     })
     this.cleanup.push(cdp.on("Target.attachedToTarget", (event, parent) => {
       if (!parent || !this.sessions.has(parent)) return
@@ -111,6 +111,12 @@ export class ExternalPage {
         this.sessions.add(event.sessionId)
         void this.enable(event.sessionId).finally(() => cdp.send("Runtime.runIfWaitingForDebugger", {}, event.sessionId).catch(() => undefined)).catch(() => undefined)
       } else { void cdp.send("Runtime.runIfWaitingForDebugger", {}, event.sessionId).catch(() => undefined) }
+    }))
+    this.cleanup.push(cdp.on("Target.detachedFromTarget", event => {
+      if (event.sessionId && event.sessionId !== this.sessionID && this.sessions.delete(event.sessionId)) {
+        for (const [frame, context] of this.contexts) if (context.sessionID === event.sessionId) this.contexts.delete(frame)
+        for (const [ref, element] of this.refs) if (element.sessionID === event.sessionId) this.refs.delete(ref)
+      }
     }))
   }
 
@@ -199,8 +205,8 @@ export class ExternalPage {
     } finally { await this.send("Runtime.releaseObject", { objectId: object.objectId }, undefined, element.sessionID).catch(() => undefined) }
   }
 
-  private async rect(element: Element, signal: AbortSignal) {
-    await this.send("DOM.scrollIntoViewIfNeeded", { backendNodeId: element.backendID }, signal, element.sessionID)
+  private async rect(element: Element, signal: AbortSignal, scroll = true) {
+    if (scroll) await this.send("DOM.scrollIntoViewIfNeeded", { backendNodeId: element.backendID }, signal, element.sessionID)
     const { model } = await this.send("DOM.getBoxModel", { backendNodeId: element.backendID }, signal, element.sessionID)
     const points: number[] = model.border
     const x = Math.min(points[0], points[2], points[4], points[6]), y = Math.min(points[1], points[3], points[5], points[7])
@@ -238,7 +244,7 @@ export class ExternalPage {
         const element = { backendID: node.backendDOMNodeId, frameID, sessionID: frame.sessionID }
         if (ref) this.refs.set(ref, element)
         const flags = ["checked", "disabled", "expanded", "selected"].filter(name => properties.has(name)).map(name => `${name}=${properties.get(name)}`)
-        const box = action.type === "snapshot" && action.boxes && ref ? await this.rect(element, signal).catch(() => undefined) : undefined
+        const box = action.type === "snapshot" && action.boxes && ref ? await this.rect(element, signal, false).catch(() => undefined) : undefined
         lines.push(`${"  ".repeat(level)}${ref ? `@${ref} ` : ""}[${role}] ${JSON.stringify(String(node.name?.value ?? "").replace(/\s+/g, " ").slice(0, 300))} ${flags.join(" ")}${box ? ` box=${JSON.stringify(box)}` : ""}`)
       }
       if (/^(textbox|searchbox)$/.test(role) || properties.get("editable")) return
@@ -326,21 +332,24 @@ export class ExternalPage {
         return result({ tab: this.state, value: json })
       }
       case "click": case "hover": {
-        const position = await this.point(this.element(action.ref), signal)
-        if (action.type === "hover") { await this.send("Input.dispatchMouseEvent", { type: "mouseMoved", ...position }, signal); break }
+        const element = this.element(action.ref)
+        const position = await this.point(element, signal)
+        if (action.type === "hover") { await this.send("Input.dispatchMouseEvent", { type: "mouseMoved", ...position }, signal, element.sessionID); break }
         const modifiers = (action.modifiers ?? []).reduce((n, key) => n | ({ Alt: 1, Control: 2, Meta: 4, Shift: 8 }[key]), 0)
         for (let count = 1; count <= (action.count ?? 1); count++) {
-          for (const type of ["mousePressed", "mouseReleased"]) await this.send("Input.dispatchMouseEvent", { type, ...position, button: action.button ?? "left", clickCount: count, modifiers }, signal)
+          for (const type of ["mousePressed", "mouseReleased"]) await this.send("Input.dispatchMouseEvent", { type, ...position, button: action.button ?? "left", clickCount: count, modifiers }, signal, element.sessionID)
         }
         break
       }
       case "drag": {
-        const from = await this.point(this.element(action.from), signal), to = await this.point(this.element(action.to), signal)
-        await this.send("Input.dispatchMouseEvent", { type: "mouseMoved", ...from }, signal)
-        await this.send("Input.dispatchMouseEvent", { type: "mousePressed", ...from, button: "left", buttons: 1, clickCount: 1 }, signal)
+        const source = this.element(action.from), target = this.element(action.to)
+        if (source.sessionID !== target.sessionID) throw new Error("Cross-frame drag between isolated iframes is not supported.")
+        const from = await this.point(source, signal), to = await this.point(target, signal)
+        await this.send("Input.dispatchMouseEvent", { type: "mouseMoved", ...from }, signal, source.sessionID)
+        await this.send("Input.dispatchMouseEvent", { type: "mousePressed", ...from, button: "left", buttons: 1, clickCount: 1 }, signal, source.sessionID)
         try {
-          for (let step = 1; step <= 10; step++) await this.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: from.x + (to.x - from.x) * step / 10, y: from.y + (to.y - from.y) * step / 10, buttons: 1 }, signal)
-        } finally { await this.send("Input.dispatchMouseEvent", { type: "mouseReleased", ...to, button: "left", clickCount: 1 }).catch(() => undefined) }
+          for (let step = 1; step <= 10; step++) await this.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: from.x + (to.x - from.x) * step / 10, y: from.y + (to.y - from.y) * step / 10, buttons: 1 }, signal, source.sessionID)
+        } finally { await this.send("Input.dispatchMouseEvent", { type: "mouseReleased", ...to, button: "left", clickCount: 1 }, undefined, source.sessionID).catch(() => undefined) }
         break
       }
       case "fill": await this.fill(this.element(action.ref), action.text, signal); break
@@ -372,9 +381,9 @@ export class ExternalPage {
       case "screenshot": {
         if (action.ref && action.fullPage) throw new Error("Choose an element ref or fullPage, never both.")
         await this.send("Page.bringToFront", {}, signal)
+        const box = action.ref ? await this.rect(this.element(action.ref), signal) : undefined
         const metrics = await this.send("Page.getLayoutMetrics", {}, signal)
         const viewport = metrics.cssVisualViewport
-        const box = action.ref ? await this.rect(this.element(action.ref), signal) : undefined
         const bounds = box ? { ...box, x: box.x + viewport.pageX, y: box.y + viewport.pageY } : action.fullPage ? metrics.cssContentSize : { x: viewport.pageX, y: viewport.pageY, width: viewport.clientWidth, height: viewport.clientHeight }
         const scale = Math.min(1, (action.maxWidth ?? 2000) / bounds.width)
         if (!(bounds.width > 0 && bounds.height > 0) || bounds.width * bounds.height * scale ** 2 > 16_000_000) throw new Error("Screenshot has no area or exceeds 16 megapixels.")
@@ -398,14 +407,20 @@ export class ExternalPage {
         const directory = path.join(this.directory, "uploads", crypto.randomUUID())
         await mkdir(directory, { recursive: true })
         this.uploads.set(directory, incoming)
-        const files = []
-        for (const [index, file] of uploads.entries()) {
-          const name = path.join(directory, `${index}-${captureName(file.name)}`)
-          await writeFile(name, file.data, { flag: "wx", mode: 0o600 }); files.push(name)
+        try {
+          const files = []
+          for (const [index, file] of uploads.entries()) {
+            const name = path.join(directory, `${index}-${captureName(file.name)}`)
+            await writeFile(name, file.data, { flag: "wx", mode: 0o600 }); files.push(name)
+          }
+          const element = this.element(action.ref)
+          if (action.type === "files.upload") await this.send("DOM.setFileInputFiles", { files, backendNodeId: element.backendID }, signal, element.sessionID)
+          else { const point = await this.point(element, signal); for (const type of ["dragEnter", "dragOver", "drop"]) await this.send("Input.dispatchDragEvent", { type, ...point, data: { items: [], files, dragOperationsMask: 1 } }, signal, element.sessionID) }
+        } catch (error) {
+          this.uploads.delete(directory)
+          await rm(directory, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 }).catch(() => undefined)
+          throw error
         }
-        const element = this.element(action.ref)
-        if (action.type === "files.upload") await this.send("DOM.setFileInputFiles", { files, backendNodeId: element.backendID }, signal, element.sessionID)
-        else { const point = await this.point(element, signal); for (const type of ["dragEnter", "dragOver", "drop"]) await this.send("Input.dispatchDragEvent", { type, ...point, data: { items: [], files, dragOperationsMask: 1 } }, signal) }
         break
       }
       case "files.list": return result({ tab: this.state, files: [...this.captures.values()].map(file => ({ id: file.id, name: file.name, mime: file.mime, bytes: file.data.byteLength, state: "completed" })) })
@@ -427,7 +442,7 @@ export class ExternalPage {
         let responseBody: Browser.Body = { state: "notRequested" }
         if (action.includeBody) {
           if (item.info.state === "pending") responseBody = { state: "pending" }
-          else try { const reply = await this.send("Network.getResponseBody", { requestId: action.id }, signal); responseBody = reply.base64Encoded ? { state: "unavailable", reason: "binary" } : body(reply.body) }
+          else try { const reply = await this.send("Network.getResponseBody", { requestId: action.id }, signal, item.sessionID); responseBody = reply.base64Encoded ? { state: "unavailable", reason: "binary" } : body(reply.body) }
           catch { responseBody = { state: "unavailable", reason: "backendUnavailable" } }
         }
         return result({ tab: this.state, request: item.info, requestHeaders: item.requestHeaders, responseHeaders: item.responseHeaders, headersTruncated: false,
@@ -467,9 +482,20 @@ export class ExternalPage {
   }
 
   private async press(chord: string, signal: AbortSignal) {
-    const parts = chord.split("+"), key = parts.pop()!
+    let parts: string[]
+    let key: string
+    if (chord === "+") {
+      parts = []
+      key = "+"
+    } else if (chord.endsWith("++")) {
+      parts = chord.slice(0, -2).split("+")
+      key = "+"
+    } else {
+      parts = chord.split("+")
+      key = parts.pop()!
+    }
     const modifiers = parts.reduce((n, value) => { const bit = ({ Alt: 1, Control: 2, Meta: 4, Shift: 8 } as Record<string, number>)[value]; if (!bit) throw new Error("Invalid key modifier."); return n | bit }, 0)
-    const codes: Record<string, number> = { Enter: 13, Tab: 9, Escape: 27, Backspace: 8, Delete: 46, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Home: 36, End: 35, PageUp: 33, PageDown: 34, Space: 32 }
+    const codes: Record<string, number> = { Enter: 13, Tab: 9, Escape: 27, Backspace: 8, Delete: 46, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Home: 36, End: 35, PageUp: 33, PageDown: 34, Space: 32, "+": 187 }
     const code = codes[key] ?? (key.length === 1 ? key.toUpperCase().charCodeAt(0) : /^F(?:[1-9]|1[0-2])$/.test(key) ? 111 + Number(key.slice(1)) : undefined)
     if (code === undefined) throw new Error("Unsupported key. Use Enter, Tab, arrows, F1-F12 or one character.")
     const text = key === "Enter" ? "\r" : key === "Space" ? " " : key.length === 1 ? key : undefined
@@ -495,9 +521,11 @@ export class ExternalPage {
       const file = this.save("profile.cpuprofile", "application/json", Buffer.from(JSON.stringify(profile)))
       return { file, durationMs: Math.max(0, (profile.endTime - profile.startTime) / 1000) }
     })()
-    const result = await done
-    if (signal !== this.lifecycle.signal && this.cpu === capture) this.cpu = undefined
-    return result
+    try {
+      return await done
+    } finally {
+      if (signal !== this.lifecycle.signal && this.cpu === capture) this.cpu = undefined
+    }
   }
 
   private async startTrace(duration: number, signal: AbortSignal) {
@@ -533,9 +561,11 @@ export class ExternalPage {
         return { file: this.save("trace.json.gz", "application/gzip", gzipSync(Buffer.concat(chunks))), durationMs: Date.now() - capture.started, incomplete: !!event.dataLossOccurred }
       } finally { off(); this.traceOwner.page = undefined }
     })()
-    const result = await done
-    if (signal !== this.lifecycle.signal && this.trace === capture) this.trace = undefined
-    return result
+    try {
+      return await done
+    } finally {
+      if (signal !== this.lifecycle.signal && this.trace === capture) this.trace = undefined
+    }
   }
 
   private async heap(signal: AbortSignal) {
@@ -557,8 +587,8 @@ export class ExternalPage {
     if (this.closing) return this.closing
     this.closed = true
     this.lifecycle.abort()
-    if (this.cpu) clearTimeout(this.cpu.timer)
-    if (this.trace) clearTimeout(this.trace.timer)
+    if (this.cpu) { clearTimeout(this.cpu.timer); this.cpu = undefined }
+    if (this.trace) { clearTimeout(this.trace.timer); this.trace = undefined }
     this.cleanup.forEach(off => off())
     this.refs.clear(); this.captures.clear(); this.network.clear(); this.console.length = 0
     this.closing = (async () => {
@@ -567,7 +597,7 @@ export class ExternalPage {
         await this.cdp.send("Tracing.end", {}, this.sessionID, AbortSignal.timeout(2000)).catch(() => undefined)
       }
       await this.cdp.send("Target.closeTarget", { targetId: this.targetID }, undefined, AbortSignal.timeout(2000)).catch(() => undefined)
-      await Promise.all([...this.uploads.keys()].map(directory => rm(directory, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 })))
+      await Promise.allSettled([...this.uploads.keys()].map(directory => rm(directory, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 })))
       this.uploads.clear()
     })()
     return this.closing

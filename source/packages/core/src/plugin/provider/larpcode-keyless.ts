@@ -2,11 +2,14 @@ import { Effect } from "effect"
 import { define } from "@opencode/plugin/effect/plugin"
 import type { SessionHttpResponse } from "@opencode/plugin/effect/session"
 import { renewAllowance } from "@opencode/util/larpcode-account-renewal"
-import { fetchSelectedEgress, isInfiniteEgressModel, isIpWideEgressError, recordEgressModel, runFreeFallback } from "@opencode/util/larpcode-egress"
+import { fetchSelectedEgress, isInfiniteEgressModel, isIpWideEgressError, recordEgressModel, registerTorEgressFetch, runFreeFallback } from "@opencode/util/larpcode-egress"
 import { fetchWithHeadersTimeout } from "@opencode/util/no-timeout-fetch"
+import { torFetch } from "../../larpcode-socks-dispatcher.js"
 import { Model } from "../../model.js"
 import { Provider } from "../../provider.js"
 import type { PluginInternal } from "../internal.js"
+
+registerTorEgressFetch(torFetch)
 
 type KeylessModelSpec = {
   id: string
@@ -218,15 +221,102 @@ const KILO_FAST_TOOL_SIBLINGS = [
  * instead of `{}`) which otherwise crash strict OpenAI SSE validators with
  * `Invalid openai-compatible-chat stream event`.
  */
+export function attachAbortToResponse(
+  res: Response,
+  controller: AbortController,
+  onDone: () => void,
+): Response {
+  if (!res.body) {
+    onDone()
+    return res
+  }
+  const reader = res.body.getReader()
+  let ended = false
+  let onAbort: (() => void) | undefined
+  const cleanup = () => {
+    if (ended) return
+    ended = true
+    if (onAbort) controller.signal.removeEventListener("abort", onAbort)
+    onDone()
+  }
+  const stream = new ReadableStream<Uint8Array>({
+    start(output) {
+      onAbort = () => {
+        if (ended) return
+        const reason = controller.signal.reason ?? new DOMException("The operation was aborted", "AbortError")
+        cleanup()
+        try {
+          output.error(reason)
+        } catch {
+          /* stream already closed/errored */
+        }
+        void reader.cancel(reason).catch(() => undefined)
+      }
+      controller.signal.addEventListener("abort", onAbort, { once: true })
+      if (controller.signal.aborted) onAbort()
+    },
+    async pull(output) {
+      if (ended) return
+      try {
+        const { value, done } = await reader.read()
+        if (ended) return
+        if (done) {
+          cleanup()
+          try {
+            reader.releaseLock()
+          } catch {
+            /* ignore */
+          }
+          output.close()
+        } else {
+          output.enqueue(value)
+        }
+      } catch (error) {
+        cleanup()
+        try {
+          reader.releaseLock()
+        } catch {
+          /* ignore */
+        }
+        try {
+          output.error(error)
+        } catch {
+          /* stream already closed/errored */
+        }
+      }
+    },
+    cancel(reason) {
+      cleanup()
+      const cancelled = reader
+        .cancel(reason)
+        .catch(() => undefined)
+        .finally(() => {
+          try {
+            reader.releaseLock()
+          } catch {
+            /* ignore */
+          }
+        })
+      controller.abort(reason)
+      return cancelled
+    },
+  })
+  return new Response(stream, { status: res.status, statusText: res.statusText, headers: res.headers })
+}
+
 export function sanitizeKeylessSseResponse(res: Response): Response {
   const ct = (res.headers.get("content-type") ?? "").toLowerCase()
   if (!res.body || !ct.includes("text/event-stream")) return res
   const decoder = new TextDecoder()
   const encoder = new TextEncoder()
+  let activeReader: { cancel(reason?: unknown): Promise<void> } | null = null
+  let cancelled = false
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       const reader = res.body!.getReader()
+      activeReader = reader
       let buf = ""
+      let errored = false
       const emitLine = (rawLine: string) => {
         const line = rawLine.replace(/\r$/, "")
         if (!line.startsWith("data:")) {
@@ -257,20 +347,43 @@ export function sanitizeKeylessSseResponse(res: Response): Response {
         controller.enqueue(encoder.encode(`${line}\n`))
       }
       try {
-        while (true) {
+        while (!cancelled) {
           const { value, done } = await reader.read()
-          if (done) break
+          if (done || cancelled) break
           buf += decoder.decode(value, { stream: true })
           const lines = buf.split("\n")
           buf = lines.pop() ?? ""
           for (const l of lines) emitLine(l)
         }
-        if (buf.length > 0) emitLine(buf)
-      } catch {
-        /* upstream closed */
+        if (!cancelled && buf.length > 0) emitLine(buf)
+      } catch (err) {
+        if (!cancelled) {
+          errored = true
+          try {
+            controller.error(err)
+          } catch {
+            /* stream already closed/errored */
+          }
+        }
       } finally {
-        controller.close()
+        try {
+          reader.releaseLock()
+        } catch {
+          /* ignore */
+        }
+        if (activeReader === reader) activeReader = null
+        if (!errored && !cancelled) {
+          try {
+            controller.close()
+          } catch {
+            /* stream already closed/errored */
+          }
+        }
       }
+    },
+    cancel(reason) {
+      cancelled = true
+      return activeReader?.cancel(reason).catch(() => undefined)
     },
   })
   const headers = new Headers(res.headers)
@@ -1047,6 +1160,7 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
                   method: evt.request.method,
                   headers,
                   body: compactedRaw,
+                  signal: evt.request.signal,
                 })
                 return
               }
@@ -1216,7 +1330,12 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
                 signal: evt.request.signal,
               }
               const res = yield* Effect.promise(() =>
-                fetchWithHeadersTimeout(evt.request.url, reqInit, spec.headerTimeout ?? 12_000).catch(() => undefined),
+                fetchWithHeadersTimeout(
+                  evt.request.url,
+                  reqInit,
+                  spec.headerTimeout ?? 12_000,
+                  fetchSelectedEgress,
+                ).catch(() => undefined),
               )
               if (res && res.ok) {
                 void evt.response.body?.cancel().catch(() => undefined)
@@ -1266,12 +1385,18 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
               ].filter((fb) => fb.id !== spec.id)
 
               const winner = yield* Effect.promise(() => runFreeFallback(async () => {
-                const controllers: AbortController[] = []
-                const racers = failovers.map(async (fb) => {
-                  const ac = new AbortController()
-                  controllers.push(ac)
-                  const onParentAbort = () => ac.abort()
+                if (evt.request.signal?.aborted) return undefined
+                const controllers = failovers.map(() => new AbortController())
+                let winnerIdx: number | undefined
+                const racers = failovers.map(async (fb, idx) => {
+                  const ac = controllers[idx]!
+                  const onParentAbort = () => ac.abort(evt.request.signal?.reason)
                   evt.request.signal?.addEventListener("abort", onParentAbort, { once: true })
+                  if (evt.request.signal?.aborted) {
+                    evt.request.signal.removeEventListener("abort", onParentAbort)
+                    throw evt.request.signal.reason ?? new DOMException("The operation was aborted", "AbortError")
+                  }
+                  let ownsListener = false
                   try {
                     const fbCompact = compactKeylessPayload(retryBody, fb.context, true, false, fb.id, activeIdentity)
                     const fbParsed = JSON.parse(fbCompact) as Record<string, unknown>
@@ -1294,17 +1419,27 @@ export const KeylessProvidersPlugin: PluginInternal.InternalPlugin = define({
                         signal: ac.signal,
                       },
                       12_000,
+                      fetchSelectedEgress,
                     )
                     if (fbRes && fbRes.ok) {
-                      for (const other of controllers) {
-                        if (other !== ac) other.abort()
+                      if (winnerIdx !== undefined || evt.request.signal?.aborted) {
+                        void fbRes.body?.cancel().catch(() => undefined)
+                        throw new Error("Race already settled")
                       }
-                      return fb.id === "apisfreellm" ? sanitizeKeylessSseResponse(fbRes) : fbRes
+                      winnerIdx = idx
+                      for (let j = 0; j < controllers.length; j++) {
+                        if (j !== idx) controllers[j]!.abort()
+                      }
+                      const sanitized = fb.id === "apisfreellm" ? sanitizeKeylessSseResponse(fbRes) : fbRes
+                      ownsListener = true
+                      return attachAbortToResponse(sanitized, ac, () =>
+                        evt.request.signal?.removeEventListener("abort", onParentAbort),
+                      )
                     }
                     if (fbRes) void fbRes.body?.cancel().catch(() => undefined)
                     throw new Error(`HTTP ${fbRes?.status ?? 0}`)
                   } finally {
-                    evt.request.signal?.removeEventListener("abort", onParentAbort)
+                    if (!ownsListener) evt.request.signal?.removeEventListener("abort", onParentAbort)
                   }
                 })
                 try {

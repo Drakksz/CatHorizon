@@ -10,11 +10,11 @@ export const SESSION_PANEL_WIDTH_MIN = 400
 
 export const SIDE_PANE_WIDTH_MIN = 320
 
-const SESSION_PANEL_WIDTH_FIT = 450
+const SESSION_PANEL_WIDTH_FIT = 520
 
 const REVIEW_PANE_WIDTH_FIT = 480
 
-const REVIEW_PANE_WIDTH_FIT_SPLIT = 800
+const REVIEW_PANE_WIDTH_FIT_SPLIT = 640
 
 export function sessionPanelWidthMax(input: { available: number; split: boolean; resized: boolean }) {
   if (input.resized) return Math.max(SESSION_PANEL_WIDTH_MIN, input.available - SIDE_PANE_WIDTH_MIN)

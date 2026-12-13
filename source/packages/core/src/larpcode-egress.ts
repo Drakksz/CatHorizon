@@ -25,6 +25,7 @@ import {
   recycleTorPool,
   torFetch,
   uninstallGlobalFetchOverride,
+  uninstallTorRoutingDispatcher,
 } from "./larpcode-socks-dispatcher.js"
 
 // One egress rotation entry point for both the automatic free-limit path and
@@ -69,6 +70,7 @@ function sleep(ms: number): Promise<void> {
 async function setTorRouting(enabled: boolean): Promise<{ ok: boolean; reason?: string }> {
   if (!enabled) {
     uninstallGlobalFetchOverride()
+    await uninstallTorRoutingDispatcher()
     uninstallImpersonateFetchOverride()
     installImpersonateFetchOverride()
     diag("[egress] tor routing disabled")

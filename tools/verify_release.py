@@ -183,7 +183,9 @@ def verify_source_inputs(archive: zipfile.ZipFile, index: dict) -> int:
     resources = read_json_entry(archive, "source/packages/v5-recovery/resources.json")
     web = read_json_entry(archive, "source/packages/v5-web/provenance.json")
     version = provenance.get("productVersion")
-    if not isinstance(version, str) or not version or integration.get("version") != version or web.get("version") != version:
+    if (not isinstance(version, str) or not version or integration.get("version") != version
+            or web.get("version") != version
+            or is_current_version(version) and resources.get("version") != version):
         raise ValueError("Versões da procedência V5 são incompatíveis.")
     changes = provenance.get("changes")
     modules = integration.get("sourceModules")
@@ -301,6 +303,15 @@ def verify_source_inputs(archive: zipfile.ZipFile, index: dict) -> int:
         if tuple(map(int, version.split("."))) >= (0, 7, 0) and not {
                 "tools/sync_070_provenance.py", "tools/test_070_provenance.py"} <= delivery_paths:
             raise ValueError("Sincronizador e contratos 0.7.0 ausentes dos inputs de entrega.")
+        if tuple(map(int, version.split("."))) >= (0, 8, 0) and not {
+                "tools/sync_080_provenance.py", "tools/test_080_provenance.py"} <= delivery_paths:
+            raise ValueError("Sincronizador e contratos 0.8.0 ausentes dos inputs de entrega.")
+        if tuple(map(int, version.split("."))) >= (0, 8, 1) and not {
+                "tools/sync_081_provenance.py"} <= delivery_paths:
+            raise ValueError("Sincronizador 0.8.1 ausente dos inputs de entrega.")
+        if tuple(map(int, version.split("."))) >= (0, 8, 2) and not {
+                "tools/sync_082_provenance.py", "tools/test_082_provenance.py"} <= delivery_paths:
+            raise ValueError("Sincronizador e contratos 0.8.2 ausentes dos inputs de entrega.")
         declared_reports = {name for name in delivery_paths if name.startswith("analysis/") and name.count("/") > 1}
         archived_reports = {name.casefold() for name in index if name.startswith("analysis/") and name.count("/") > 1}
         if declared_reports != archived_reports:

@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationFramework
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..')).TrimEnd('\')
 $prefix = $root + '\'
@@ -82,6 +82,22 @@ try {
                 $environment.SetValue('Path', ($parts -join ';'), $kind)
             }
         } finally { $environment.Dispose() }
+        try {
+            if (-not ('CatHorizon.EnvBroadcast' -as [type])) {
+                Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+namespace CatHorizon {
+    public static class EnvBroadcast {
+        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+        public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint Msg, UIntPtr wParam, string lParam, uint fuFlags, uint uTimeout, out UIntPtr lpdwResult);
+    }
+}
+'@ -ErrorAction Stop
+            }
+            $broadcastResult = [UIntPtr]::Zero
+            $null = [CatHorizon.EnvBroadcast]::SendMessageTimeout([IntPtr]0xffff, 0x001a, [UIntPtr]::Zero, 'Environment', 2, 1000, [ref]$broadcastResult)
+        } catch {}
     }
     [Microsoft.Win32.Registry]::CurrentUser.DeleteSubKeyTree($uninstallKey, $false)
     # Remove somente os valores que este instalador escreveu no namespace próprio.

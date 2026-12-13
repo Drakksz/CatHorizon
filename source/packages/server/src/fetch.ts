@@ -1,10 +1,16 @@
 export * as ServerFetch from "./fetch"
 
-import { Context, Effect, Layer } from "effect"
-import { HttpEffect, HttpMiddleware, HttpRouter, HttpServer } from "effect/http"
+import { Context, Effect, Layer, Option } from "effect"
+import { HttpEffect, HttpMiddleware, HttpRouter, HttpServer, HttpServerRequest } from "effect/http"
 import { SessionRestart } from "@opencode/core/session/execution/restart"
+import { hasMcpClientTicketURL } from "@opencode/protocol/groups/mcp"
+import { hasPersistentPtyConnectTicketURL } from "@opencode/protocol/groups/persistent-pty"
+import { hasPtyConnectTicketURL } from "@opencode/protocol/groups/pty"
+import { isPairingConnectURL } from "@opencode/protocol/groups/server"
 import type { LayerNode } from "@opencode/util/effect/layer-node"
+import { ServerAuth } from "./auth"
 import { isAllowedCorsOrigin } from "./cors"
+import { authorizedRequest, unauthorizedResponse } from "./middleware/authorization"
 import { RequestSite } from "./request-site"
 import { withoutParentSpan } from "./request-tracing"
 import { createRoutes } from "./routes"
@@ -48,11 +54,32 @@ export const make = Effect.fn("ServerFetch.make")(function* (options: ServerOpti
   // Forked so the returned handler is never delayed; resumed drains are already
   // logged and durably recorded by the execution layer.
   yield* Effect.forkDetach(Context.get(context, SessionRestart.Service).resumeSuspendedSessions)
-  return Context.get(context, HttpRouter.HttpRouter)
-    .asHttpEffect()
-    .pipe(
-      RequestSite.middleware(options),
-      HttpMiddleware.cors({ allowedOrigins: (origin) => isAllowedCorsOrigin(origin, options), maxAge: 86_400 }),
-      HttpEffect.toWebHandlerWith(context),
-    )
+  const auth = ServerAuth.Config.of({
+    password: options.password ? Option.some(options.password) : Option.none(),
+    username: "opencode",
+  })
+  const httpApp = Context.get(context, HttpRouter.HttpRouter).asHttpEffect()
+  const gatedApp = ServerAuth.required(auth)
+    ? Effect.gen(function* () {
+        const request = yield* HttpServerRequest.HttpServerRequest
+        if (request.method !== "OPTIONS") {
+          const url = new URL(request.url, "http://localhost")
+          if (
+            !isPairingConnectURL(url) &&
+            !hasPtyConnectTicketURL(url) &&
+            !hasPersistentPtyConnectTicketURL(url) &&
+            !hasMcpClientTicketURL(url) &&
+            !(yield* authorizedRequest(request, auth))
+          ) {
+            return unauthorizedResponse(request)
+          }
+        }
+        return yield* httpApp
+      })
+    : httpApp
+  return gatedApp.pipe(
+    RequestSite.middleware(options),
+    HttpMiddleware.cors({ allowedOrigins: (origin) => isAllowedCorsOrigin(origin, options), maxAge: 86_400 }),
+    HttpEffect.toWebHandlerWith(context),
+  )
 })

@@ -1,4 +1,8 @@
-# CatHorizon 0.8.1 — correção do formulário de provedores
+# CatHorizon 0.8.2 — tamanho do chat e estabilidade geral
+
+Pacote validado para Windows x64 (`dist/release-0.8.2`): motor V5 `8589305d…` (`1830` fontes/`2983` assets, manifesto `e5c9cc69…`), host nativo `0.8.2+local` (`afdcabc4…`, 10 bridge + 31 Rust + `--self-test`), QA compilado **15/15** chat UI + **6/6** modal de provedores + **11/11** contratos CLI/HTTP e wizard WebView2 **13/13** sem instalar (`Setup` `ab90269b…`, `Payload` `a97b788f…`). Consulte [validação](analysis/version-0.8.2-validation.md) e [notas](analysis/release-0.8.2-release-notes.md). A instalação local atual permanece na `0.8.1` até atualização explícita.
+
+## CatHorizon 0.8.1 — correção do formulário de provedores
 
 A `0.8.1` foi publicada stable/latest, tag `v0.8.1`, commit `8176a4a12ffc2480d81df29c5d83625c2fef37d0`, com 23 assets conferidos no [recibo remoto](analysis/release-0.8.1-publication-verification.json). A instalação local também foi validada. Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
 
@@ -163,9 +167,9 @@ e relay conservam suas datas; não atestam o estado atual do perfil em uso.
 SOURCE permanece editável. Os totais não medem espaço físico liberado.
 Provas: [release-0.8.0-cleanup-extra-binaries.json](analysis/release-0.8.0-cleanup-extra-binaries.json), [release-0.8.0-cleanup-deferred.json](analysis/release-0.8.0-cleanup-deferred.json), [release-0.8.0-public-files-preservation.json](analysis/release-0.8.0-public-files-preservation.json).
 
-## Baseline publicado 0.7.0
+## Baseline histórico publicado 0.7.0
 
-A estável conferida continua `v0.7.0`, 31 assets, tag no commit
+O baseline histórico `v0.7.0` permanece preservado com 31 assets, tag no commit
 `d352f0c4ef403b308da75855d0fd2e1b91a828a3` e branch documental `5207e8c…`.
 As seções abaixo descrevem essa entrega e sua limpeza histórica, sem atribuir
 à `0.8.0` seus testes, artefatos ou resultados pessoais. Os recibos e textos

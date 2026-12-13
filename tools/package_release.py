@@ -318,12 +318,13 @@ def package(args: argparse.Namespace) -> dict[str, Any]:
             'if exist "%ENGINE%\\deps\\impersonate\\curl-impersonate.exe" set "LARPCODE_CURL_IMPERSONATE=%ENGINE%\\deps\\impersonate\\curl-impersonate.exe"\r\n'
             'if exist "%ENGINE%\\deps\\whisper" set "GAMBIARRA_WHISPER_DIR=%ENGINE%\\deps\\whisper"\r\n'
             'if "%~1"=="--version" goto engine\r\n'
+            'if "%~1"=="-v" goto engine\r\n'
             'if "%~1"=="--help" goto engine\r\n'
             'if "%~1"=="-h" goto engine\r\n'
             'set "CATHORIZON_PROFILE_ROOT=%XDG_ROOT%"\r\n'
             'set "CATHORIZON_NETWORK_CONFIG=%~dp0installer\\network.json"\r\n'
             'set "CATHORIZON_NETWORK_OPERATION=startup-warp"\r\n'
-            '"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%~dp0network\\start-warp.ps1"\r\n'
+            '"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%~dp0network\\start-warp.ps1" >nul\r\n'
             'if errorlevel 1 exit /b 1\r\n'
             ':engine\r\n'
             '"%CLI%" %*\r\nexit /b %ERRORLEVEL%\r\n'
@@ -370,6 +371,17 @@ def package(args: argparse.Namespace) -> dict[str, Any]:
     }
 
 
+def default_version() -> str:
+    version_file = ROOT / "source" / "VERSION"
+    try:
+        text = version_file.read_text(encoding="utf-8").strip()
+        if text:
+            return text
+    except OSError:
+        pass
+    return "0.2.0"
+
+
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(description=__doc__)
     result.add_argument("--native", type=Path, required=True, help="CatHorizon.exe já compilado")
@@ -380,7 +392,7 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--notices", type=Path, help="Pasta com avisos e licenças de dependências")
     result.add_argument("--stage", type=Path, help="Diretório novo para o payload descompactado")
     result.add_argument("--output", type=Path, default=ROOT / "dist" / "CatHorizon-Windows-x64.zip")
-    result.add_argument("--version", default="0.2.0")
+    result.add_argument("--version", default=default_version())
     return result
 
 

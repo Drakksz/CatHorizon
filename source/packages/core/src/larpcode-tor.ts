@@ -568,30 +568,46 @@ export async function probeExitIp(timeoutMs = 20_000): Promise<string | null> {
 // Minimal SOCKS5 CONNECT handshake. No auth. Returns a Duplex stream already
 // tunneled to <host>:<port>. Caller wraps with TLS if needed.
 export async function openSocks5(host: string, port: number, timeoutMs = 10_000): Promise<import("node:net").Socket> {
+  const domainBuf = Buffer.from(host, "ascii")
+  if (domainBuf.length === 0 || domainBuf.length > 255) {
+    throw new Error(`socks5 invalid domain length: ${domainBuf.length}`)
+  }
   return new Promise((resolve, reject) => {
     const sock = netConnect({ host: "127.0.0.1", port: TOR_SOCKS_PORT })
     let step: "greet" | "connect" = "greet"
     let buf = Buffer.alloc(0)
-    const t = setTimeout(() => {
+    let settled = false
+    const cleanupHandshake = () => {
+      clearTimeout(t)
+      sock.removeListener("data", onData)
+      sock.removeListener("error", onError)
+      sock.removeListener("close", onClose)
+    }
+    const fail = (err: Error) => {
+      if (settled) return
+      settled = true
+      cleanupHandshake()
       sock.destroy()
-      reject(new Error("socks5 timeout"))
+      reject(err)
+    }
+    const t = setTimeout(() => {
+      fail(new Error("socks5 timeout"))
     }, timeoutMs)
-    sock.once("connect", () => {
-      // Greet: ver=5, nmethods=1, method=0 (no auth).
-      sock.write(Buffer.from([0x05, 0x01, 0x00]))
-    })
-    sock.on("data", (chunk) => {
+    const onError = (e: Error) => {
+      fail(e)
+    }
+    const onClose = () => {
+      fail(new Error("socks5 socket closed during handshake"))
+    }
+    const onData = (chunk: Buffer) => {
       buf = Buffer.concat([buf, chunk])
       if (step === "greet") {
         if (buf.length < 2) return
         if (buf[0] !== 0x05 || buf[1] !== 0x00) {
-          clearTimeout(t)
-          sock.destroy()
-          return reject(new Error(`socks5 greet rejected: ${buf.slice(0, 2).toString("hex")}`))
+          return fail(new Error(`socks5 greet rejected: ${buf.slice(0, 2).toString("hex")}`))
         }
         buf = buf.slice(2)
         // CONNECT: ver=5, cmd=1 (connect), rsv=0, atyp=3 (domain), len, domain, port.
-        const domainBuf = Buffer.from(host, "ascii")
         const req = Buffer.concat([
           Buffer.from([0x05, 0x01, 0x00, 0x03, domainBuf.length]),
           domainBuf,
@@ -605,9 +621,7 @@ export async function openSocks5(host: string, port: number, timeoutMs = 10_000)
         // Response: ver, rep, rsv, atyp, bnd.addr, bnd.port. Minimum 10 bytes.
         if (buf.length < 10) return
         if (buf[0] !== 0x05 || buf[1] !== 0x00) {
-          clearTimeout(t)
-          sock.destroy()
-          return reject(new Error(`socks5 connect rejected: rep=${buf[1]}`))
+          return fail(new Error(`socks5 connect rejected: rep=${buf[1]}`))
         }
         // Consume the response bytes so leftover data belongs to the tunnel.
         const atyp = buf[3]
@@ -616,15 +630,13 @@ export async function openSocks5(host: string, port: number, timeoutMs = 10_000)
         else if (atyp === 0x04) addrLen = 16
         else if (atyp === 0x03) addrLen = 1 + buf[4]
         else {
-          clearTimeout(t)
-          sock.destroy()
-          return reject(new Error(`socks5 unknown atyp: ${atyp}`))
+          return fail(new Error(`socks5 unknown atyp: ${atyp}`))
         }
         const total = 4 + addrLen + 2
         if (buf.length < total) return
         const tail = buf.slice(total)
-        clearTimeout(t)
-        sock.removeAllListeners("data")
+        settled = true
+        cleanupHandshake()
         // Keep idle Tor tunnels alive while reasoning models think between SSE chunks.
         try {
           sock.setKeepAlive(true, 15_000)
@@ -637,10 +649,13 @@ export async function openSocks5(host: string, port: number, timeoutMs = 10_000)
         if (tail.length > 0) sock.unshift(tail)
         resolve(sock)
       }
+    }
+    sock.once("connect", () => {
+      // Greet: ver=5, nmethods=1, method=0 (no auth).
+      sock.write(Buffer.from([0x05, 0x01, 0x00]))
     })
-    sock.on("error", (e) => {
-      clearTimeout(t)
-      reject(e)
-    })
+    sock.on("data", onData)
+    sock.on("error", onError)
+    sock.once("close", onClose)
   })
 }

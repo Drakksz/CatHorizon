@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "version": "0.8.2",
+  "engine_sha256": "8589305dca0ab3d59faef34b08cda43edc9c2a1b8a0a333a3261517f18035e23",
+  "engine_bytes": 310095360,
+  "compiled_inputs_sha256": "e5c9cc69b50db4afe69b4a0293579142dd7eadc33bfc0cab20dd8a6e6d72c5f6",
+  "passed": 11,
+  "total": 11,
+  "success": true,
+  "checks": [
+    {
+      "name": "cli_doctor_no_autostart",
+      "exit_code": 1,
+      "ok": true
+    },
+    {
+      "name": "cli_upgrade_desktop_distribution",
+      "exit_code": 1,
+      "ok": true,
+      "sample": "\u001b[90mT\u001b[39m  Upgrade\n\u001b[90m|\u001b[39m\n\u001b[31mx\u001b[39m  CatHorizon updates through the desktop app\n\u001b[90m|\u001b[39m\n\u001b[90m|\u001b[39m  This CLI was installed with the CatHorizon desktop app. Use the app's\n\u001b[90m|\u001b[39m  upd"
+    },
+    {
+      "name": "compiled_api_info_version_082",
+      "ok": true,
+      "version": "0.8.2"
+    },
+    {
+      "name": "settings_requires_basic_auth",
+      "status": 401,
+      "ok": true
+    },
+    {
+      "name": "settings_redacts_gateway_key",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "web_ui_proto_safe_toString",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "web_ui_proto_safe_constructor",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "web_ui_proto_safe_valueOf",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "web_ui_proto_safe__assets_toString",
+      "status": 404,
+      "ok": true
+    },
+    {
+      "name": "web_ui_proto_safe__assets_constructor",
+      "status": 404,
+      "ok": true
+    },
+    {
+      "name": "compiled_docs_badge_082",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "profile_touched": false,
+  "upstream_model_calls": 0
+}

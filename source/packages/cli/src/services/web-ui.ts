@@ -47,26 +47,31 @@ export const handler = Effect.fn("cli.web-ui.handler")(function* (options?: {
     })
 })
 
+function own<T>(record: Readonly<Record<string, T>> | undefined, key: string): T | undefined {
+  return record !== undefined && Object.hasOwn(record, key) ? record[key] : undefined
+}
+
 function serveUI(
   request: HttpServerRequest.HttpServerRequest,
   url: URL,
   assets: AssetMap,
   brotli: BrotliMap | undefined,
 ) {
+  if (request.method !== "GET" && request.method !== "HEAD")
+    return Effect.succeed(HttpServerResponse.empty({ status: 405 }))
   const key = url.pathname === "/docs" || url.pathname === "/docs/"
     ? "docs/index.html"
     : url.pathname.replace(/^\//, "")
   // A browser that takes brotli gets the embedded bytes as they are, so the server decompresses nothing. The HTML stays
   // decoded, because its CSP hashes the inline theme script.
-  const encoded = !key.endsWith(".html") && acceptsBrotli(request.headers["accept-encoding"]) ? brotli?.[key] : undefined
-  const requested = encoded ?? assets[key]
+  const encoded =
+    !key.endsWith(".html") && acceptsBrotli(request.headers["accept-encoding"]) ? own(brotli, key) : undefined
+  const requested = encoded ?? own(assets, key)
   if ((key.startsWith("_assets/") || key.startsWith("icons/") || key.startsWith("docs/")) && requested === undefined)
     return Effect.succeed(HttpServerResponse.empty({ status: 404, headers: { "cache-control": "no-store" } }))
   const name = requested !== undefined ? key : "index.html"
-  const file = requested ?? assets["index.html"]
+  const file = requested ?? own(assets, "index.html")
   if (file === undefined) return Effect.succeed(HttpServerResponse.empty({ status: 404 }))
-  if (request.method !== "GET" && request.method !== "HEAD")
-    return Effect.succeed(HttpServerResponse.empty({ status: 405 }))
   const html = name.endsWith(".html")
   const revalidate = html || name.startsWith("docs/") || name === "sw.js" || name === "registerSW.js"
   const headers = {
@@ -76,7 +81,7 @@ function serveUI(
       ? cspForHtml(typeof file === "string" ? file : Buffer.from(file).toString())
       : csp(),
     "x-content-type-options": "nosniff",
-    ...(!html && brotli?.[name] !== undefined ? { vary: "accept-encoding" } : {}),
+    ...(!html && own(brotli, name) !== undefined ? { vary: "accept-encoding" } : {}),
     ...(encoded ? { "content-encoding": "br" } : {}),
   }
   return Effect.succeed(

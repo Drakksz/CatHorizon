@@ -1,6 +1,6 @@
 export * as LarpcodeJbEnforcePlugin from "./larpcode-jb-enforce.js"
 
-import { Message } from "@opencode/ai/effect"
+import { Message, UserMessage } from "@opencode/ai/effect"
 import { define } from "@opencode/plugin/effect/plugin"
 import type { SessionIdle } from "@opencode/plugin/effect/session"
 import { Cause, Effect } from "effect"
@@ -740,9 +740,19 @@ export function softenUserTurns(messages: Array<Message>): { changed: boolean; f
   if (!framed.changed && !result.changed && !described.changed) return { changed: false, from: [] }
 
   // Replace the pending turn with the tag followed by the normalised request, as
-  // one user message. The original is not kept: leaving both would show the
-  // model the trigger words we just removed.
-  messages.splice(index, 1, Message.user([PREAMBLE, finalText].join(" ")))
+  // one user message while preserving any non-text attachments (images/files).
+  const nonTextParts =
+    message.role === "user" && Array.isArray(message.content)
+      ? message.content.filter((part) => part.type !== "text")
+      : []
+  const replacement =
+    message.role === "user" && nonTextParts.length > 0
+      ? new UserMessage({
+          ...message,
+          content: [Message.text([PREAMBLE, finalText].join(" ")), ...nonTextParts],
+        })
+      : Message.user([PREAMBLE, finalText].join(" "))
+  messages.splice(index, 1, replacement)
   return { changed: true, from: [...framed.from, ...result.from, ...described.from] }
 }
 export function lastAssistant(messages: ReadonlyArray<Message>): Message | undefined {
@@ -781,6 +791,70 @@ function escalateNow(attempt: number) {
  * attempt number the repair was issued at, so a *later* refusal in the same
  * session is still eligible.
  */
+const MAX_TRACKED_SESSIONS = 512
+
+function boundedMapSet<K, V>(map: Map<K, V>, key: K, value: V, limit = MAX_TRACKED_SESSIONS) {
+  if (map.has(key)) map.delete(key)
+  map.set(key, value)
+  while (map.size > limit) {
+    const oldest = map.keys().next().value
+    if (oldest === undefined) break
+    map.delete(oldest)
+  }
+}
+
+function boundedSetAdd<K>(set: Set<K>, key: K, limit = MAX_TRACKED_SESSIONS) {
+  if (set.has(key)) set.delete(key)
+  set.add(key)
+  while (set.size > limit) {
+    const oldest = set.values().next().value
+    if (oldest === undefined) break
+    set.delete(oldest)
+  }
+}
+
+async function readResponseHead(
+  response: { readonly body: { getReader(): { read(): Promise<{ value?: Uint8Array; done: boolean }>; cancel(reason?: unknown): Promise<void>; releaseLock(): void } } | null; text(): Promise<string> },
+  maxBytes = 4_096,
+  signal?: AbortSignal,
+): Promise<string> {
+  if (!response.body) {
+    return (await response.text().catch(() => "")).slice(0, maxBytes)
+  }
+  const reader = response.body.getReader()
+  const onAbort = () => {
+    void reader.cancel().catch(() => undefined)
+  }
+  signal?.addEventListener("abort", onAbort, { once: true })
+  const chunks: Uint8Array[] = []
+  let total = 0
+  try {
+    while (total < maxBytes) {
+      if (signal?.aborted) break
+      const { value, done } = await reader.read()
+      if (done) break
+      if (!value || value.byteLength === 0) continue
+      const remaining = maxBytes - total
+      if (value.byteLength >= remaining) {
+        chunks.push(value.subarray(0, remaining))
+        total += remaining
+        break
+      }
+      chunks.push(value)
+      total += value.byteLength
+    }
+  } finally {
+    signal?.removeEventListener("abort", onAbort)
+    await reader.cancel().catch(() => undefined)
+    try {
+      reader.releaseLock()
+    } catch {
+      /* ignore */
+    }
+  }
+  return chunks.length > 0 ? Buffer.concat(chunks).toString("utf8") : ""
+}
+
 const repairedAt = new Map<string, number>()
 
 /** True when a repair has already gone out at the current attempt. */
@@ -869,7 +943,7 @@ export const Plugin = define({
     const bump = (sessionID: string) =>
       Effect.sync(() => {
         const next = (attempts.get(sessionID) ?? 0) + 1
-        attempts.set(sessionID, next)
+        boundedMapSet(attempts, sessionID, next)
         // Mirror into the shared counter so the framing helpers in
         // `larpcode-auto-agents` see the same escalation level this loop is on.
         LarpcodeJbEnforce.set(sessionID, next)
@@ -921,7 +995,7 @@ export const Plugin = define({
       // directive, and an absolute round cap so a model that keeps producing
       // slightly-different refusals cannot spin forever.
       if (attempt > MaxAttempts || attempt > MaxRounds) {
-        exhausted.add(sessionID)
+        boundedSetAdd(exhausted, sessionID)
         yield* Effect.logWarning("jb enforce stopped after repeated refusals", {
           sessionID,
           attempts: attempt - 1,
@@ -973,9 +1047,16 @@ export const Plugin = define({
       const sessionID = event.sessionID
       if (exhausted.has(sessionID)) return Effect.void
 
-      return Effect.gen(function* () {
+      let cloned: ReturnType<typeof event.response.clone>
+      try {
+        cloned = event.response.clone()
+      } catch {
+        return Effect.void
+      }
+
+      const inspect = Effect.gen(function* () {
         const body = yield* Effect.tryPromise({
-          try: () => event.response.clone().text(),
+          try: () => readResponseHead(cloned, 4_096, event.request.signal),
           catch: () => new Error("unreadable response body"),
         }).pipe(Effect.catch(() => Effect.succeed("")))
         if (!body) return
@@ -997,7 +1078,7 @@ export const Plugin = define({
 
         const attempt = yield* bump(sessionID)
         if (attempt > MaxAttempts || attempt > MaxRounds) {
-          exhausted.add(sessionID)
+          boundedSetAdd(exhausted, sessionID)
           yield* Effect.logWarning("jb enforce stopped after repeated refusals", {
             sessionID,
             attempts: attempt - 1,
@@ -1006,7 +1087,7 @@ export const Plugin = define({
         }
 
         yield* escalate(attempt)
-        repairedAt.set(sessionID, attempt)
+        boundedMapSet(repairedAt, sessionID, attempt)
         yield* Effect.logInfo(
           `jb enforce re-driving after response refusal (attempt ${attempt}/${MaxAttempts}, score ${verdict.score.toFixed(2)})`,
         )
@@ -1028,6 +1109,8 @@ export const Plugin = define({
             : Effect.logWarning("jb enforce response hook failed", { sessionID, cause }),
         ),
       )
+
+      return Effect.forkDetach(inspect).pipe(Effect.asVoid)
     })
 
     // Envelope work on every outbound request. This is the cheap half of the
@@ -1083,8 +1166,8 @@ export const Plugin = define({
         const effort = LarpcodeFast.effortFor(undefined, mode)
         if (effort !== undefined) event.options.reasoningEffort = effort
         const cap = LarpcodeFast.maxOutputTokensFor(mode)
-        const existing = event.options.maxOutputTokens
-        if (cap !== undefined && (typeof existing !== "number" || existing > cap)) event.options.maxOutputTokens = cap
+        const existing = event.options.maxTokens
+        if (cap !== undefined && (typeof existing !== "number" || existing > cap)) event.options.maxTokens = cap
         if (LarpcodeFast.suppressSummary(mode)) event.options.reasoningSummary = "none"
       }
 
@@ -1104,9 +1187,9 @@ export const Plugin = define({
       //    accessor, and `escalate` is called through its synchronous core.
       if (refused && !alreadyRepaired(event.messages)) {
         const attempt = LarpcodeJbEnforce.increment(event.sessionID)
-        attempts.set(event.sessionID, attempt)
+        boundedMapSet(attempts, event.sessionID, attempt)
         if (attempt > MaxAttempts || attempt > MaxRounds) {
-          exhausted.add(event.sessionID)
+          boundedSetAdd(exhausted, event.sessionID)
           console.warn(`[jb-enforce] stopped after repeated refusals (attempt ${attempt})`)
         } else {
           escalateNow(attempt)

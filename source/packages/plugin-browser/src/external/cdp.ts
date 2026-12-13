@@ -11,7 +11,8 @@ export interface Cdp {
 /** A pipe has no listening TCP port and cannot attach to another browser's profile. */
 export function createPipe(input: Writable, output: Readable): Cdp {
   let sequence = 0
-  let buffer = Buffer.alloc(0)
+  let chunks: Buffer[] = []
+  let bufferedBytes = 0
   let closed: Error | undefined
   const pending = new Map<number, { resolve: (value: any) => void; reject: (error: Error) => void; clear: () => void }>()
   const listeners = new Map<string, Set<(params: any, sessionID?: string) => void>>()
@@ -26,34 +27,53 @@ export function createPipe(input: Writable, output: Readable): Cdp {
     for (const entry of pending.values()) { entry.clear(); entry.reject(reason) }
     pending.clear()
     listeners.clear()
-    buffer = Buffer.alloc(0)
+    chunks = []
+    bufferedBytes = 0
     disconnected.resolve()
   }
   const ended = () => close()
   const receive = (chunk: Buffer) => {
-    if (buffer.length + chunk.length > 128 * 1024 * 1024) {
+    if (bufferedBytes + chunk.length > 128 * 1024 * 1024) {
       close(new Error("CDP message exceeds the 128 MiB bound."))
       return
     }
-    buffer = Buffer.concat([buffer, chunk])
-    let end: number
-    while ((end = buffer.indexOf(0)) >= 0) {
+    if (!chunk.length) return
+    let searchFrom = 0
+    let end = chunk.indexOf(0, searchFrom)
+    if (end < 0) {
+      chunks.push(chunk)
+      bufferedBytes += chunk.length
+      return
+    }
+    while (end >= 0) {
+      const slice = chunk.subarray(searchFrom, end)
+      const frame = chunks.length ? Buffer.concat([...chunks, slice], bufferedBytes + slice.length) : slice
+      chunks = []
+      bufferedBytes = 0
       let message: { id?: number; method?: string; params?: any; sessionId?: string; result?: any; error?: { message?: string } }
-      try { message = JSON.parse(buffer.subarray(0, end).toString("utf8")) }
+      try { message = JSON.parse(frame.toString("utf8")) }
       catch { close(new Error("Invalid JSON from the dedicated browser CDP pipe.")); return }
-      buffer = buffer.subarray(end + 1)
       if (typeof message.id === "number") {
         const entry = pending.get(message.id)
-        if (!entry) continue
-        pending.delete(message.id)
-        entry.clear()
-        if (message.error) entry.reject(new Error(String(message.error.message ?? "CDP command failed").slice(0, 800)))
-        else entry.resolve(message.result ?? {})
+        if (entry) {
+          pending.delete(message.id)
+          entry.clear()
+          if (message.error) entry.reject(new Error(String(message.error.message ?? "CDP command failed").slice(0, 800)))
+          else entry.resolve(message.result ?? {})
+        }
       } else if (message.method) {
         for (const listener of listeners.get(message.method) ?? []) {
           try { listener(message.params ?? {}, message.sessionId) } catch { /* A listener cannot corrupt reply ordering. */ }
         }
       }
+      if (closed) return
+      searchFrom = end + 1
+      end = chunk.indexOf(0, searchFrom)
+    }
+    if (searchFrom < chunk.length) {
+      const remainder = Buffer.from(chunk.subarray(searchFrom))
+      chunks.push(remainder)
+      bufferedBytes = remainder.length
     }
   }
   input.on("error", close)

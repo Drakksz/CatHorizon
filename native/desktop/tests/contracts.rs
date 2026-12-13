@@ -638,4 +638,60 @@ fn window_geometry_clamps_bounds_and_persists_safely() {
         desktop::load_window_geometry(&config),
         WindowGeometry::default()
     );
+
+    // Monitor clamping preserves sanitized() contract while fitting high-DPI / laptop displays
+    let laptop_150 = WindowGeometry::default().clamped_to_monitor(1280.0, 720.0);
+    assert_eq!(laptop_150.width, 1256.0);
+    assert_eq!(laptop_150.height, 632.0);
+
+    let full_hd_100 = WindowGeometry::default().clamped_to_monitor(1920.0, 1080.0);
+    assert_eq!(full_hd_100.width, 1280.0);
+    assert_eq!(full_hd_100.height, 800.0);
+
+    let oversized = WindowGeometry {
+        width: 2560.0,
+        height: 1440.0,
+        maximized: false,
+    }
+    .clamped_to_monitor(1366.0, 768.0);
+    assert_eq!(oversized.width, 1342.0);
+    assert_eq!(oversized.height, 680.0);
+
+    let invalid_monitor = WindowGeometry::default().clamped_to_monitor(f64::NAN, -1.0);
+    assert_eq!(invalid_monitor, WindowGeometry::default());
+}
+
+#[cfg(windows)]
+#[test]
+fn reject_links_skips_drive_prefix_and_handles_verbatim_paths() {
+    use cathorizon_desktop::paths::reject_links;
+
+    assert!(reject_links(Path::new("C:")).is_ok());
+    let temp = tempfile::tempdir().unwrap();
+    let file = temp.path().join("ok.txt");
+    fs::write(&file, b"ok").unwrap();
+    assert!(reject_links(&file).is_ok());
+    let verbatim = Path::new(&format!(r"\\?\{}", file.display())).to_path_buf();
+    assert!(reject_links(&verbatim).is_ok());
+}
+
+#[test]
+fn manifest_verification_and_locate_honor_cancellation() {
+    use std::sync::atomic::AtomicBool;
+
+    let temp = tempfile::tempdir().unwrap();
+    let engine = temp.path().join("engine");
+    fs::create_dir(&engine).unwrap();
+    let parsed = package(&engine);
+
+    let active = AtomicBool::new(false);
+    assert!(parsed.verify_cancellable(&engine, &active).is_ok());
+    assert!(manifest::locate_cancellable(&temp.path().join("absent"), &engine, &active).is_ok());
+
+    let cancelled = AtomicBool::new(true);
+    assert!(parsed.verify_cancellable(&engine, &cancelled).is_err());
+    assert!(manifest::digest_cancellable(&engine.join("opencode-cli.exe"), &cancelled).is_err());
+    assert!(
+        manifest::locate_cancellable(&temp.path().join("absent"), &engine, &cancelled).is_err()
+    );
 }

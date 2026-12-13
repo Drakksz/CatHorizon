@@ -14,6 +14,7 @@ import { testEffect } from "../../core/test/lib/effect"
 const it = testEffect(NodeServices.layer)
 
 declare const OPENCODE_CLI_NAME: string | undefined
+declare const LARPCODE_DESKTOP_DISTRIBUTION: string | undefined
 
 function fixture(
   respond: (command: {
@@ -730,6 +731,46 @@ test("Node distribution honors the compile-time CLI name", async () => {
   expect(code, stderr).toBe(0)
   expect(stderr).toContain("1 pass")
 })
+
+test("Desktop distribution routes managed() and upgrade() to CatHorizon desktop updater", async () => {
+  const child = Bun.spawn(
+    [
+      process.execPath,
+      "test",
+      import.meta.path,
+      "--define",
+      'LARPCODE_DESKTOP_DISTRIBUTION="1"',
+      "--test-name-pattern",
+      "^Desktop distribution blocks external package-manager channels$",
+    ],
+    {
+      cwd: path.join(import.meta.dir, ".."),
+      stdout: "ignore",
+      stderr: "pipe",
+      env: { ...process.env, BUN_RUNTIME_TRANSPILER_CACHE_PATH: "0" },
+    },
+  )
+  const [code, stderr] = await Promise.all([child.exited, new Response(child.stderr).text()])
+  expect(code, stderr).toBe(0)
+  expect(stderr).toContain("1 pass")
+})
+
+if (typeof LARPCODE_DESKTOP_DISTRIBUTION === "string" && LARPCODE_DESKTOP_DISTRIBUTION === "1") {
+  it.live("Desktop distribution blocks external package-manager channels", () =>
+    Effect.gen(function* () {
+      const test = yield* fixture()
+      expect(yield* test.updater.method()).toBeUndefined()
+      const managed = yield* test.updater.managed()
+      expect(managed).toBeInstanceOf(Updater.UpgradeError)
+      expect(managed?.title).toBe("CatHorizon updates through the desktop app")
+      const upgradeError = yield* test.updater.upgrade("npm", "2.3.4").pipe(Effect.flip)
+      expect(upgradeError).toBeInstanceOf(Updater.UpgradeError)
+      expect(upgradeError.title).toBe("CatHorizon updates through the desktop app")
+      expect(test.commands).toEqual([])
+      expect(test.requests).toEqual([])
+    }),
+  )
+}
 
 if (typeof OPENCODE_CLI_NAME === "string" && OPENCODE_CLI_NAME === "opencode2-node") {
   it.live("Node distribution resolves the published npm package", () =>

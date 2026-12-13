@@ -13,9 +13,9 @@ type ExternalTarget = {
   readonly request: (files: readonly Browser.File[], target?: Browser.Target) => Effect.Effect<Browser.Result, Tool.Error>
 }
 
-async function startPageSession(lifetime: AbortSignal, startup: AbortSignal) {
+export async function startPageSession(lifetime: AbortSignal, startup: AbortSignal, launcher = launchBrowser) {
   const signal = AbortSignal.any([lifetime, startup])
-  const browser = await launchBrowser(signal)
+  const browser = await launcher(signal)
   const pages = new Map<Browser.TabID, ExternalPage>()
   const attaching = new Map<string, Promise<void>>()
   const traceOwner: { page?: ExternalPage } = {}
@@ -38,6 +38,7 @@ async function startPageSession(lifetime: AbortSignal, startup: AbortSignal) {
         return
       }
       pages.set(page.state.id, page)
+      attachFailures.delete(targetID)
     })()
     attaching.set(targetID, task)
     try { await task } finally { if (attaching.get(targetID) === task) attaching.delete(targetID) }
@@ -50,14 +51,15 @@ async function startPageSession(lifetime: AbortSignal, startup: AbortSignal) {
     await browser.cdp.send("Target.setDiscoverTargets", { discover: true }, undefined, signal)
     const offCreated = browser.cdp.on("Target.targetCreated", event => {
       if (event.targetInfo?.type === "page") void attach(event.targetInfo.targetId).catch(() => {
+        if (closed || lifetime.aborted) return
         attachFailures.set(event.targetInfo.targetId, "Dedicated browser tab failed to attach; inspect tabs.list before retrying.")
       })
     })
     const offDestroyed = browser.cdp.on("Target.targetDestroyed", event => {
+      attachFailures.delete(event.targetId)
       const entry = [...pages.entries()].find(([, page]) => page.targetID === event.targetId)
       if (!entry) return
       pages.delete(entry[0])
-      attachFailures.delete(event.targetId)
       if (focusedTabID === entry[0]) focusedTabID = null
       void entry[1].close().catch(() => undefined)
     })
@@ -77,6 +79,7 @@ async function startPageSession(lifetime: AbortSignal, startup: AbortSignal) {
           await Promise.allSettled([...attaching.values()])
           await Promise.all([...pages.values()].map(page => page.close().catch(() => undefined)))
           pages.clear()
+          attachFailures.clear()
           await browser.close()
         })()
         return closing

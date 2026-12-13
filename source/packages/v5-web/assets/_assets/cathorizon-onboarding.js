@@ -292,10 +292,10 @@
           event.preventDefault();
           first.focus();
         }
-      } else if (phase === "tour" && !event.target.closest("input,textarea,select,button,a[href],[contenteditable='true']") && event.key === "ArrowLeft") {
+      } else if (phase === "tour" && !(event.target instanceof Element && event.target.closest("input,textarea,select,button,a[href],[contenteditable='true']")) && event.key === "ArrowLeft") {
         event.preventDefault();
         back();
-      } else if (phase === "tour" && !event.target.closest("input,textarea,select,button,a[href],[contenteditable='true']") && event.key === "ArrowRight") {
+      } else if (phase === "tour" && !(event.target instanceof Element && event.target.closest("input,textarea,select,button,a[href],[contenteditable='true']")) && event.key === "ArrowRight") {
         event.preventDefault();
         advance();
       }

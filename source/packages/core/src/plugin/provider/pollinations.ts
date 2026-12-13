@@ -1,4 +1,4 @@
-import { activeWarpProxyUrl, isInfiniteEgressModel, isIpWideEgressError, recordEgressModel, runFreeFallback } from "@opencode/util/larpcode-egress"
+import { activeWarpProxyUrl, fetchSelectedEgress, isInfiniteEgressModel, isIpWideEgressError, recordEgressModel, runFreeFallback } from "@opencode/util/larpcode-egress"
 import { renewAllowance } from "@opencode/util/larpcode-account-renewal"
 import * as LarpcodeSettings from "@opencode/util/larpcode-settings"
 import { fetchWithHeadersTimeout } from "@opencode/util/no-timeout-fetch"
@@ -8,7 +8,7 @@ import { Effect } from "effect"
 import { Model } from "../../model.js"
 import { Provider } from "../../provider.js"
 import type { PluginInternal } from "../internal.js"
-import { sanitizeKeylessSseResponse } from "./larpcode-keyless.js"
+import { attachAbortToResponse, sanitizeKeylessSseResponse } from "./larpcode-keyless.js"
 
 const PROVIDER_ID = "pollinations"
 const PROVIDER_NAME = "Pollinations (Free)"
@@ -657,6 +657,7 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
             ...(proxy ? { proxy } : {}),
           },
           45_000,
+          fetchSelectedEgress,
         ).catch(() => undefined)
         if (res && res.ok) return res
         if (res) void res.body?.cancel().catch(() => undefined)
@@ -676,15 +677,22 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
       const decoder = new TextDecoder()
       const encoder = new TextEncoder()
 
+      let activeReader: { cancel(reason?: unknown): Promise<void> } | null = null
+      let cancelled = false
+      const cancelController = new AbortController()
+      const hopSignal = signal ? AbortSignal.any([signal, cancelController.signal]) : cancelController.signal
+
       const stream = new ReadableStream<Uint8Array>({
         async start(controller) {
           let currentBody: ReadableStream<Uint8Array> | null = initialRes.body
           let accumulated = ""
+          let errored = false
           const pendingToolCalls = new Map<number, { id: string; type: string; name: string; args: string }>()
 
           for (let hop = 0; hop <= MAX_POLLINATIONS_CONTINUATIONS; hop++) {
-            if (!currentBody) break
+            if (!currentBody || cancelled || hopSignal.aborted) break
             const reader = currentBody.getReader()
+            activeReader = reader
             let buffer = ""
             let finishReason: string | null = null
             let hopText = ""
@@ -758,18 +766,35 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
             }
 
             try {
-              while (true) {
+              while (!cancelled) {
                 const { value, done } = await reader.read()
-                if (done) break
+                if (done || cancelled) break
                 buffer += decoder.decode(value, { stream: true })
                 const lines = buffer.split("\n")
                 buffer = lines.pop() ?? ""
                 for (const l of lines) processLine(l)
               }
-              if (buffer.trim()) processLine(buffer)
-            } catch {
-              /* stream closed early */
+              if (!cancelled && buffer.trim()) processLine(buffer)
+            } catch (err) {
+              if (!cancelled) {
+                errored = true
+                try {
+                  controller.error(err)
+                } catch {
+                  /* stream already closed/errored */
+                }
+              }
+              break
+            } finally {
+              try {
+                reader.releaseLock()
+              } catch {
+                /* ignore */
+              }
+              if (activeReader === reader) activeReader = null
             }
+
+            if (cancelled || errored) break
 
             if (pendingToolCalls.size > 0) {
               const entries = [...pendingToolCalls.entries()].sort(([a], [b]) => a - b)
@@ -786,6 +811,7 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
                     lastEntry.name
                   let shouldContinue = true
                   for (let toolHop = 0; shouldContinue && toolHop < MAX_POLLINATIONS_CONTINUATIONS; toolHop++) {
+                    if (cancelled || hopSignal.aborted) break
                     const nextBody = buildToolContinuationBody(
                       basePayload,
                       lastEntry.name,
@@ -793,7 +819,7 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
                       extracted.field,
                       fullValue,
                     )
-                    const nextRes = await fetchPollinationsHop(requestHeaders, nextBody, signal, proxy)
+                    const nextRes = await fetchPollinationsHop(requestHeaders, nextBody, hopSignal, proxy)
                     if (!nextRes || !nextRes.body) break
                     const hopRes = await readRawPollinationsHop(nextRes.body, decoder)
                     const cleaned = spliceContinuationChunk(fullValue, stripOuterMarkdownFence(hopRes.text))
@@ -805,6 +831,7 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
                   lastEntry.args = JSON.stringify(extracted.parsed)
                 }
               }
+              if (cancelled) break
 
               const toolCallsDelta = entries.map(([index, tc]) => ({
                 index,
@@ -834,7 +861,11 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
             }
 
             const nextBody = buildTextContinuationBody(basePayload, accumulated, true)
-            const nextRes = await fetchPollinationsHop(requestHeaders, nextBody, signal, proxy)
+            const nextRes = await fetchPollinationsHop(requestHeaders, nextBody, hopSignal, proxy)
+            if (cancelled) {
+              if (nextRes) void nextRes.body?.cancel().catch(() => undefined)
+              break
+            }
             if (!nextRes || !nextRes.body) {
               controller.enqueue(
                 encoder.encode(
@@ -846,7 +877,18 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
             }
             currentBody = nextRes.body
           }
-          controller.close()
+          if (!errored && !cancelled) {
+            try {
+              controller.close()
+            } catch {
+              /* stream already closed/errored */
+            }
+          }
+        },
+        cancel(reason) {
+          cancelled = true
+          cancelController.abort(reason)
+          return activeReader?.cancel(reason).catch(() => undefined)
         },
       })
 
@@ -884,6 +926,7 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
               method: evt.request.method,
               headers,
               body: compacted,
+              signal: evt.request.signal,
             })
           } else if (auth !== null && auth.replace(/^Bearer\s*/i, "").trim() === "") {
             evt.request = new Request(evt.request, { headers })
@@ -986,6 +1029,7 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
                   ...(retryProxy ? { proxy: retryProxy } : {}),
                 },
                 12_000,
+                fetchSelectedEgress,
               ).catch(() => undefined),
             )
             if (res && res.ok) {
@@ -1043,12 +1087,18 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
             } catch {
               return undefined
             }
-            const controllers: AbortController[] = []
-            const racers = rescueTargets.map(async (fb) => {
-              const ac = new AbortController()
-              controllers.push(ac)
-              const onAbort = () => ac.abort()
+            if (evt.request.signal?.aborted) return undefined
+            const controllers = rescueTargets.map(() => new AbortController())
+            let winnerIdx: number | undefined
+            const racers = rescueTargets.map(async (fb, idx) => {
+              const ac = controllers[idx]!
+              const onAbort = () => ac.abort(evt.request.signal?.reason)
               evt.request.signal?.addEventListener("abort", onAbort, { once: true })
+              if (evt.request.signal?.aborted) {
+                evt.request.signal.removeEventListener("abort", onAbort)
+                throw evt.request.signal.reason ?? new DOMException("The operation was aborted", "AbortError")
+              }
+              let ownsListener = false
               try {
                 const payload = JSON.stringify({
                   ...baseObj,
@@ -1064,17 +1114,27 @@ export const PollinationsPlugin: PluginInternal.InternalPlugin = define({
                   fb.url,
                   { method: "POST", headers: h, body: payload, signal: ac.signal },
                   12_000,
+                  fetchSelectedEgress,
                 )
                 if (fbRes && fbRes.ok) {
-                  for (const other of controllers) {
-                    if (other !== ac) other.abort()
+                  if (winnerIdx !== undefined || evt.request.signal?.aborted) {
+                    void fbRes.body?.cancel().catch(() => undefined)
+                    throw new Error("Race already settled")
                   }
-                  return fb.id === "apisfreellm" ? sanitizeKeylessSseResponse(fbRes) : fbRes
+                  winnerIdx = idx
+                  for (let j = 0; j < controllers.length; j++) {
+                    if (j !== idx) controllers[j]!.abort()
+                  }
+                  const sanitized = fb.id === "apisfreellm" ? sanitizeKeylessSseResponse(fbRes) : fbRes
+                  ownsListener = true
+                  return attachAbortToResponse(sanitized, ac, () =>
+                    evt.request.signal?.removeEventListener("abort", onAbort),
+                  )
                 }
                 if (fbRes) void fbRes.body?.cancel().catch(() => undefined)
                 throw new Error(`HTTP ${fbRes?.status ?? 0}`)
               } finally {
-                evt.request.signal?.removeEventListener("abort", onAbort)
+                if (!ownsListener) evt.request.signal?.removeEventListener("abort", onAbort)
               }
             })
             try {

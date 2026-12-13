@@ -230,3 +230,59 @@ test("import reports an existing session without a stack trace", async () => {
     await fs.rm(root, { recursive: true, force: true })
   }
 })
+
+test("import rolls back created session when a subsequent batch fails over HTTP or network", async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-import-rollback-"))
+  const file = path.join(root, "session.json")
+  const messages = Array.from({ length: 251 }, (_, index) => ({
+    id: `msg_${index}`,
+    type: "user",
+    text: `Message ${index}`,
+    time: { created: index + 1 },
+  }))
+  await fs.writeFile(file, JSON.stringify({ info, messages }))
+  let deleted = false
+  const server = Bun.serve({
+    port: 0,
+    fetch(request) {
+      const url = new URL(request.url)
+      if (url.pathname === "/api/info") return status()
+      if (url.pathname === "/api/location") {
+        return Response.json({
+          directory: root,
+          project: { id: "global", directory: root, canonical: root },
+        })
+      }
+      if (url.pathname === "/api/experimental/session/import") {
+        return Response.json({ data: { ...info, location: { directory: root } } })
+      }
+      if (url.pathname === `/api/experimental/session/${info.id}/import`) {
+        return new Response("", { status: 500 })
+      }
+      if (url.pathname === `/api/session/${info.id}` && request.method === "DELETE") {
+        deleted = true
+        return new Response(null, { status: 204 })
+      }
+      return new Response("Not found", { status: 404 })
+    },
+  })
+
+  try {
+    const [stdout, stderr, exitCode] = await run([
+      "session",
+      "import",
+      file,
+      "--directory",
+      root,
+      "--server",
+      server.url.toString(),
+    ])
+    expect(exitCode).toBe(1)
+    expect(stdout).toBe("")
+    expect(stderr).toMatch(/Failed to import session messages: (Internal Server Error|500)/)
+    expect(deleted).toBe(true)
+  } finally {
+    await server.stop(true)
+    await fs.rm(root, { recursive: true, force: true })
+  }
+})

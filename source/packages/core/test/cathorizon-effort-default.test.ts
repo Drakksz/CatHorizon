@@ -1,5 +1,10 @@
 import { describe, expect, test } from "bun:test"
-import { applyEffortDirective } from "@opencode/core/session/model-request"
+import { Effect } from "effect"
+import { applyEffortDirective, normalizeEffortTier } from "@opencode/core/session/model-request"
+import { ModelResolver } from "@opencode/core/model-resolver"
+import { Model } from "@opencode/core/model"
+import { Provider } from "@opencode/core/provider"
+import { Variant } from "@opencode/core/variant"
 
 describe("CatHorizon default effort preserves provider output limits", () => {
   test("an unselected or normal effort keeps the provider's full output allowance", () => {
@@ -27,5 +32,21 @@ describe("CatHorizon default effort preserves provider output limits", () => {
     expect(high.system).toHaveLength(1)
     expect(system).toHaveLength(0)
     expect(applyEffortDirective("high", [], 2_048).maxTokens).toBe(2_048)
+  })
+
+  test("ultra_max prefers max over xhigh and openaiResponses exposes max by default", async () => {
+    const info = Model.Info.default(Provider.ID.make("xingchi"), Model.ID.make("gpt-6.1-sol")) as Model.MutableInfo
+    info.package = "@opencode/ai/providers/openai/responses"
+    info.modelID = Model.ID.make("gpt-6.1-sol")
+    const variants = Variant.resolve(Model.Info.make(info), [{ type: "effort" }])
+    expect(variants.map((v) => String(v.id))).toContain("max")
+
+    info.variants = variants as Model.MutableInfo["variants"]
+    const resolved = await Effect.runPromise(ModelResolver.withVariant(Model.Info.make(info), Model.VariantID.make("ultra_max")))
+    expect(resolved.settings?.reasoningEffort).toBe("max")
+
+    for (const v of ["ultra_max", "max", "xhigh", "ultra", "persistent"]) {
+      expect(normalizeEffortTier(v)).toBe("ultra_max")
+    }
   })
 })

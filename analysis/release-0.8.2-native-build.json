@@ -1,0 +1,23 @@
+﻿{
+    "rust_unit_tests":  {
+                            "passed":  9,
+                            "failed":  0
+                        },
+    "schema_version":  1,
+    "host_version":  "0.8.2+local",
+    "bridge_tests":  {
+                         "passed":  10,
+                         "failed":  0
+                     },
+    "version":  "0.8.2",
+    "engine_started":  false,
+    "rust_integration_tests":  {
+                                   "passed":  22,
+                                   "failed":  0
+                               },
+    "sha256":  "afdcabc4c4e1e68ba996a0ab07b50bdb48fa479f5cd47ab0bd28f6c55ceb5084",
+    "bytes":  2118656,
+    "path":  "dist/native/CatHorizon.exe",
+    "profile_modified":  false,
+    "self_test_ok":  true
+}

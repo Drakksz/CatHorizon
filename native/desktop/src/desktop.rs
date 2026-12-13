@@ -43,6 +43,9 @@ const MIN_WINDOW_HEIGHT: f64 = 480.0;
 const MAX_WINDOW_HEIGHT: f64 = 4320.0;
 const DEFAULT_WINDOW_WIDTH: f64 = 1280.0;
 const DEFAULT_WINDOW_HEIGHT: f64 = 800.0;
+const MONITOR_HORIZONTAL_MARGIN: f64 = 24.0;
+const MONITOR_VERTICAL_MARGIN: f64 = 88.0;
+const RESTART_EXIT_CODE: i32 = 75;
 
 #[derive(Debug, Clone, Copy, PartialEq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -79,6 +82,28 @@ impl WindowGeometry {
             width,
             height,
             maximized: self.maximized,
+        }
+    }
+
+    pub fn clamped_to_monitor(self, monitor_width: f64, monitor_height: f64) -> Self {
+        let sanitized = self.sanitized();
+        if !monitor_width.is_finite()
+            || !monitor_height.is_finite()
+            || monitor_width <= 0.0
+            || monitor_height <= 0.0
+        {
+            return sanitized;
+        }
+        let max_width =
+            (monitor_width - MONITOR_HORIZONTAL_MARGIN).max(MIN_WINDOW_WIDTH.min(monitor_width));
+        let max_height =
+            (monitor_height - MONITOR_VERTICAL_MARGIN).max(MIN_WINDOW_HEIGHT.min(monitor_height));
+        let min_width = MIN_WINDOW_WIDTH.min(max_width);
+        let min_height = MIN_WINDOW_HEIGHT.min(max_height);
+        Self {
+            width: sanitized.width.clamp(min_width, max_width),
+            height: sanitized.height.clamp(min_height, max_height),
+            maximized: sanitized.maximized,
         }
     }
 }
@@ -224,10 +249,21 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
     let mut event_loop = EventLoopBuilder::<HostEvent>::with_user_event().build();
     let icon = Icon::from_rgba(WINDOW_ICON_RGBA.to_vec(), 32, 32)
         .context("Invalid embedded CatHorizon window icon")?;
-    let initial_geometry = load_window_geometry(&paths.config);
+    let loaded_geometry = load_window_geometry(&paths.config);
+    let initial_geometry = match event_loop.primary_monitor() {
+        Some(monitor) => {
+            let logical = monitor.size().to_logical::<f64>(monitor.scale_factor());
+            loaded_geometry.clamped_to_monitor(logical.width, logical.height)
+        }
+        None => loaded_geometry,
+    };
+    let min_width = MIN_WINDOW_WIDTH.min(initial_geometry.width);
+    let min_height = MIN_WINDOW_HEIGHT.min(initial_geometry.height);
     let window = WindowBuilder::new()
         .with_title("CatHorizon")
         .with_window_icon(Some(icon))
+        .with_visible(false)
+        .with_min_inner_size(LogicalSize::new(min_width, min_height))
         .with_inner_size(LogicalSize::new(
             initial_geometry.width,
             initial_geometry.height,
@@ -248,8 +284,9 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
     let mut web_context = WebContext::new(Some(paths.webview.clone()));
     let webview = WebViewBuilder::with_web_context(&mut web_context)
         .with_html(SPLASH)
+        .with_background_color((0, 0, 0, 255))
         .with_devtools(false)
-        .with_initialization_script_for_main_only(&script, true)
+        .with_initialization_script(&script)
         .with_ipc_handler(move |request| {
             if request.body().len() <= ipc::MAX_IPC_BYTES {
                 let _ = ipc_proxy.send_event(HostEvent::Ipc {
@@ -272,6 +309,7 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
         })
         .build(&window)
         .context("WebView2 could not start. Install Microsoft Edge WebView2 Runtime")?;
+    window.set_visible(true);
     let stop = Arc::new(AtomicBool::new(false));
     let worker_stop = stop.clone();
     let (status_tx, status_rx) = mpsc::channel();
@@ -284,7 +322,13 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
             // succeed before the engine can start any provider or gateway work.
             let engine = prepare_startup(
                 &worker_stop,
-                || crate::manifest::locate(&worker_paths.engine, &adjacent_engine),
+                |cancel| {
+                    crate::manifest::locate_cancellable(
+                        &worker_paths.engine,
+                        &adjacent_engine,
+                        cancel,
+                    )
+                },
                 |cancel| crate::network::prepare(&worker_paths, package, cancel),
             )?;
             ensure!(
@@ -315,10 +359,10 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
                     crate::platform::trim_working_set();
                 }
                 was_minimized = minimized;
-                if !minimized {
+                if !minimized && window.fullscreen().is_none() {
                     let maximized = window.is_maximized();
                     last_geometry.maximized = maximized;
-                    if !maximized && window.fullscreen().is_none() {
+                    if !maximized {
                         let logical = window.inner_size().to_logical::<f64>(window.scale_factor());
                         if logical.width >= MIN_WINDOW_WIDTH && logical.height >= MIN_WINDOW_HEIGHT {
                             last_geometry.width = logical.width;
@@ -328,7 +372,7 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
                 }
             }
             Event::WindowEvent { event: WindowEvent::CloseRequested, .. } => {
-                if !window.is_minimized() {
+                if !window.is_minimized() && window.fullscreen().is_none() {
                     last_geometry.maximized = window.is_maximized();
                 }
                 let _ = save_window_geometry(&paths.config, last_geometry);
@@ -358,7 +402,7 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
                         } else { Err(anyhow::anyhow!("Untrusted IPC origin or capability")) };
                         let _ = resolve(&webview, Response::from_result(id, result));
                         if restart || pending_installer.is_some() {
-                            if !window.is_minimized() {
+                            if !window.is_minimized() && window.fullscreen().is_none() {
                                 last_geometry.maximized = window.is_maximized();
                             }
                             let _ = save_window_geometry(&paths.config, last_geometry);
@@ -415,8 +459,13 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
     if let Some(installer) = pending_installer {
         crate::platform::spawn_as_invoker(&installer)?;
     } else if restart {
+        if std::env::var_os("CATHORIZON_LAUNCH_WRAPPER").is_some_and(|v| v == "1") {
+            std::process::exit(RESTART_EXIT_CODE);
+        }
         let exe = std::env::current_exe()?;
         std::process::Command::new(exe)
+            .env_remove("CATHORIZON_TOR_AUTO")
+            .env_remove("CATHORIZON_TOR_PROXY")
             .spawn()
             .context("Restart CatHorizon")?;
     }
@@ -425,25 +474,47 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
 
 fn prepare_startup<T: Send>(
     stop: &AtomicBool,
-    verify: impl FnOnce() -> Result<T> + Send,
+    verify: impl FnOnce(&AtomicBool) -> Result<T> + Send,
     network: impl FnOnce(&AtomicBool) -> Result<()>,
 ) -> Result<T> {
     ensure!(!stop.load(Ordering::Acquire), "Inicialização cancelada.");
+    let verify_cancel = AtomicBool::new(false);
+    let verify_failed = AtomicBool::new(false);
     thread::scope(|scope| {
-        let verification = scope.spawn(move || {
-            let result = verify();
-            if result.is_err() {
+        let verification = scope.spawn(|| {
+            let result = verify(&verify_cancel);
+            if result.is_err() && !verify_cancel.load(Ordering::Acquire) {
+                verify_failed.store(true, Ordering::Release);
                 stop.store(true, Ordering::Release);
             }
             result
         });
         let network = network(stop);
-        let engine = verification
+        let cancelled_by_network = !verify_failed.load(Ordering::Acquire)
+            && (network.is_err() || stop.load(Ordering::Acquire));
+        if cancelled_by_network {
+            verify_cancel.store(true, Ordering::Release);
+        }
+        while !verification.is_finished() {
+            if stop.load(Ordering::Acquire) {
+                verify_cancel.store(true, Ordering::Release);
+                break;
+            }
+            thread::sleep(Duration::from_millis(25));
+        }
+        let verification = verification
             .join()
-            .map_err(|_| anyhow::anyhow!("Engine verification panicked"))??;
-        network?;
-        ensure!(!stop.load(Ordering::Acquire), "Inicialização cancelada.");
-        Ok(engine)
+            .map_err(|_| anyhow::anyhow!("Engine verification panicked"))?;
+        if cancelled_by_network {
+            network?;
+            ensure!(!stop.load(Ordering::Acquire), "Inicialização cancelada.");
+            verification
+        } else {
+            let engine = verification?;
+            network?;
+            ensure!(!stop.load(Ordering::Acquire), "Inicialização cancelada.");
+            Ok(engine)
+        }
     })
 }
 
@@ -465,7 +536,7 @@ mod tests {
         let (release_tx, release_rx) = mpsc::channel();
         let result = prepare_startup(
             &stop,
-            move || {
+            move |_| {
                 started_tx.send(()).unwrap();
                 release_rx.recv_timeout(Duration::from_secs(5)).unwrap();
                 Ok("verified engine")
@@ -486,7 +557,7 @@ mod tests {
         let (failed_tx, failed_rx) = mpsc::channel();
         let error = prepare_startup::<()>(
             &stop,
-            || {
+            |_| {
                 failed_tx.send(()).unwrap();
                 anyhow::bail!("fixture hash mismatch")
             },
@@ -510,16 +581,17 @@ mod tests {
         let stop = AtomicBool::new(false);
         let result = prepare_startup(
             &stop,
-            || Ok("verified"),
+            |_| Ok("verified"),
             |_| anyhow::bail!("fixture WARP failure"),
         );
         assert!(result
             .unwrap_err()
             .to_string()
             .contains("fixture WARP failure"));
+        assert!(!stop.load(Ordering::Acquire));
         let result = prepare_startup(
             &stop,
-            || Ok("verified"),
+            |_| Ok("verified"),
             |cancel| {
                 cancel.store(true, Ordering::Release);
                 Ok(())
@@ -528,10 +600,35 @@ mod tests {
         assert!(result.is_err());
         let result = prepare_startup::<()>(
             &stop,
-            || panic!("must not verify"),
+            |_| panic!("must not verify"),
             |_| panic!("must not prepare"),
         );
         assert!(result.is_err());
+    }
+
+    #[test]
+    fn network_failure_cancels_slow_verification_without_mutating_caller_stop() {
+        let stop = AtomicBool::new(false);
+        let (started_tx, started_rx) = mpsc::channel();
+        let error = prepare_startup::<()>(
+            &stop,
+            |cancel| {
+                started_tx.send(()).unwrap();
+                let deadline = Instant::now() + Duration::from_secs(5);
+                while !cancel.load(Ordering::Acquire) && Instant::now() < deadline {
+                    thread::yield_now();
+                }
+                assert!(cancel.load(Ordering::Acquire));
+                anyhow::bail!("Inicialização cancelada.")
+            },
+            |_| {
+                started_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+                anyhow::bail!("fixture fast network failure")
+            },
+        )
+        .unwrap_err();
+        assert!(!stop.load(Ordering::Acquire));
+        assert!(error.to_string().contains("fixture fast network failure"));
     }
 }
 

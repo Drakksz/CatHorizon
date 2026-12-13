@@ -139,7 +139,8 @@ export const make = Effect.gen(function* () {
     // A local execution starts only after its Tool.Called publication completes.
     // Read to the end, not just the finish event, so the next request can reuse this response.
     // The span covers only the provider stream, so model time separates from tools, which run in this consumer.
-    const isTextOnlyContentError = (cause: unknown) => {
+    const isTextOnlyContentError = (cause: unknown, requestHasMedia: boolean) => {
+      if (isContextOverflowFailure(cause)) return false
       const msg = cause instanceof Error ? cause.message : String(cause)
       const body = cause instanceof AIError && typeof cause.reason.body === "string" ? cause.reason.body : ""
       const status = cause instanceof AIError ? cause.status : undefined
@@ -151,10 +152,11 @@ export const make = Effect.gen(function* () {
       ) {
         return true
       }
-      if (status === 400 && !/model is unavailable|model_not_found|incorrect api key|invalid api key/i.test(combined)) {
-        return true
-      }
-      if (/^Provider request failed with HTTP 400/i.test(msg.trim())) {
+      if (
+        requestHasMedia &&
+        ((status === 400 && !/model is unavailable|model_not_found|incorrect api key|invalid api key/i.test(combined)) ||
+          /^Provider request failed with HTTP 400/i.test(msg.trim()))
+      ) {
         return true
       }
       return false
@@ -193,9 +195,10 @@ export const make = Effect.gen(function* () {
 
     const providerStream = runProviderStream(input.prepared.request).pipe(
       Effect.catch((error) => {
-        if (!publisher.record().outputStarted && isTextOnlyContentError(error)) {
+        const requestHasMedia = SessionModelRequest.hasMedia(input.prepared.request.messages)
+        if (!publisher.record().outputStarted && isTextOnlyContentError(error, requestHasMedia)) {
           return Effect.gen(function* () {
-            const bridgedMessages = SessionModelRequest.hasMedia(input.prepared.request.messages)
+            const bridgedMessages = requestHasMedia
               ? yield* Effect.promise(() =>
                   GambiarraVisionBridge.resolveUnsupportedImagesWithVision(
                     input.prepared.request.messages,

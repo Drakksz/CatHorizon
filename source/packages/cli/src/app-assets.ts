@@ -41,18 +41,22 @@ const sourceAssets = Effect.fnUntraced(function* () {
   return lazy(assets, (key) => readFileSync(assets[key]!))
 })
 
-function lazy(assets: Readonly<Record<string, unknown>>, load: (key: string) => Uint8Array): AssetMap {
+export function lazy(assets: Readonly<Record<string, unknown>>, load: (key: string) => Uint8Array): AssetMap {
   // Immutable browser caching makes retaining decompressed copies in the server unnecessary.
-  return new Proxy(
-    {},
-    {
-      get: (_, key) => {
-        if (typeof key !== "string" || assets[key] === undefined) return
-        const body = load(key)
-        return isText(key) ? Buffer.from(body).toString() : body
-      },
+  const target = Object.create(null) as Record<string, string | Uint8Array>
+  return new Proxy(target, {
+    get: (_, key) => {
+      if (typeof key !== "string" || !Object.hasOwn(assets, key)) return
+      const body = load(key)
+      return isText(key) ? Buffer.from(body).toString() : body
     },
-  )
+    has: (_, key) => typeof key === "string" && Object.hasOwn(assets, key),
+    getOwnPropertyDescriptor: (_, key) => {
+      if (typeof key !== "string" || !Object.hasOwn(assets, key)) return
+      return { configurable: true, enumerable: true, writable: false }
+    },
+    ownKeys: () => Object.keys(assets),
+  })
 }
 
 function isText(file: string) {

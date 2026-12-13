@@ -576,6 +576,68 @@ test("updates a config draft while preserving JSONC comments", async () => {
   expect(await Bun.file(path.join(directory.path, "cli.json")).text()).toContain("// Keep this comment")
 })
 
+test("recovers from corrupt cli.json during update and cleans temporary files on rename error", async () => {
+  await using directory = await tmpdir()
+  const file = path.join(directory.path, "cli.json")
+  await Bun.write(file, "{ invalid json")
+
+  const recovered = await run(
+    directory.path,
+    Effect.gen(function* () {
+      const service = yield* Config.Service
+      return yield* service.update((draft) => {
+        draft.animations = false
+      })
+    }),
+  )
+  expect(recovered).toEqual({ $schema: "https://opencode.ai/v2/cli.json", animations: false })
+  expect(await Bun.file(file).json()).toEqual(recovered)
+
+  const node = await Effect.runPromise(FileSystem.FileSystem.pipe(Effect.provide(NodeFileSystem.layer)))
+  const failingFs = new Proxy(node, {
+    get(target, property, receiver) {
+      if (property === "rename") return () => Effect.fail(new Error("simulated rename failure") as never)
+      // oxlint-disable-next-line no-restricted-globals -- Proxy forwarding requires receiver-aware property access.
+      return Reflect.get(target, property, receiver)
+    },
+  })
+  const failed = await Effect.runPromise(
+    Effect.gen(function* () {
+      const service = yield* Config.Service
+      return yield* service.update((draft) => {
+        draft.mouse = false
+      })
+    }).pipe(
+      Effect.provide(Config.layer),
+      Effect.provide(Global.layerWith({ config: directory.path, state: directory.path })),
+      Effect.provideService(FileSystem.FileSystem, failingFs),
+      Effect.exit,
+    ),
+  )
+  expect(failed._tag).toBe("Failure")
+  expect(await Array.fromAsync(new Bun.Glob("*.tmp").scan(directory.path))).toEqual([])
+})
+
+test("ignores prototype keys in inline OPENCODE_CLI_CONFIG_CONTENT", async () => {
+  await using directory = await tmpdir()
+  const previous = process.env.OPENCODE_CLI_CONFIG_CONTENT
+  process.env.OPENCODE_CLI_CONFIG_CONTENT = '{"__proto__":{"polluted":true},"animations":false}'
+  try {
+    const config = await run(
+      directory.path,
+      Effect.gen(function* () {
+        const service = yield* Config.Service
+        return yield* service.get()
+      }),
+    )
+    expect(config.animations).toBe(false)
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined()
+  } finally {
+    if (previous === undefined) delete process.env.OPENCODE_CLI_CONFIG_CONTENT
+    else process.env.OPENCODE_CLI_CONFIG_CONTENT = previous
+  }
+})
+
 async function waitForFile(file: string, exited: Promise<number>) {
   const found = await Promise.race([
     (async () => {

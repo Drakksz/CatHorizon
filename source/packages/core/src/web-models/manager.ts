@@ -433,11 +433,14 @@ async function startLogin(id: WebModelProviderId, options: { accountId?: string;
   patchAccount(id, slotId, { lastError: undefined })
 
   const handleLoginWindowClosed = async () => {
-    if (activeLoginBrowsers.get(key) !== running || running.closing) return
-    activeLoginBrowsers.delete(key)
-    await stopRunningBrowser(running)
+    const shouldVerify = await withProviderLock(id, async () => {
+      if (activeLoginBrowsers.get(key) !== running || running.closing) return false
+      activeLoginBrowsers.delete(key)
+      await stopRunningBrowser(running)
+      return !accounts.get(id, slotId).connected
+    })
     // If the user closed the window right after finishing login, run a quick background verify
-    if (!accounts.get(id, slotId).connected) {
+    if (shouldVerify) {
       void verifyWebModelLogin(id, slotId).catch(() => undefined)
     }
   }
@@ -470,24 +473,31 @@ async function startLogin(id: WebModelProviderId, options: { accountId?: string;
         }
         const check = await webModelRuntime.inspectProviderSession(running.cdp, id)
         if (check.authenticated && !running.closing && activeLoginBrowsers.get(key) === running) {
-          const cleanUa = await saveSessionBackup(running.cdp, id, slotId, () => !running.closing && activeLoginBrowsers.get(key) === running)
-          if (running.closing || activeLoginBrowsers.get(key) !== running) return
-          patchAccount(id, slotId, {
-            connected: true,
-            accountLabel: check.accountLabel,
-            connectedAt: accounts.get(id, slotId).connectedAt ?? new Date().toISOString(),
-            lastCheckedAt: new Date().toISOString(),
-            lastError: undefined,
-            cookiesCount: check.cookiesCount,
-            planTier: check.planTier,
-            quota: revalidatedQuota(id, slotId),
-            ...(cleanUa ? { userAgent: cleanUa } : {}),
+          const committed = await withProviderLock(id, async () => {
+            if (running.closing || activeLoginBrowsers.get(key) !== running || !running.cdp) return false
+            const cleanUa = await saveSessionBackup(running.cdp, id, slotId, () => !running.closing && activeLoginBrowsers.get(key) === running)
+            if (running.closing || activeLoginBrowsers.get(key) !== running) return false
+            patchAccount(id, slotId, {
+              connected: true,
+              accountLabel: check.accountLabel,
+              connectedAt: accounts.get(id, slotId).connectedAt ?? new Date().toISOString(),
+              lastCheckedAt: new Date().toISOString(),
+              lastError: undefined,
+              cookiesCount: check.cookiesCount,
+              planTier: check.planTier,
+              quota: revalidatedQuota(id, slotId),
+              ...(cleanUa ? { userAgent: cleanUa } : {}),
+            })
+            return true
           })
+          if (!committed) return
           // Give Chrome 2s to flush SQLite cookies/localStorage cleanly, then gracefully Browser.close
           await webModelRuntime.pause(2000)
-          if (activeLoginBrowsers.get(key) === running) {
-            await closeLoginBrowserInternal(id, slotId)
-          }
+          await withProviderLock(id, async () => {
+            if (activeLoginBrowsers.get(key) === running) {
+              await closeLoginBrowserInternal(id, slotId)
+            }
+          })
         }
       } catch {
         /* user may still be navigating/logging in */
@@ -799,6 +809,7 @@ export interface WebModelExecutionOptions {
   rolloverPrompt?: string
   effort?: WebEffortLevel
   images?: WebImageAttachment[]
+  signal?: AbortSignal
 }
 
 export function resolveWebEffortLevel(headerEffort: string | null | undefined, reasoningEffort: unknown): WebEffortLevel {
@@ -823,8 +834,10 @@ export async function executeWebModelCompletion(
   callbacks?: Web2ApiStreamCallbacks,
   options?: WebModelExecutionOptions,
 ): Promise<Web2ApiCompletionResult> {
+  if (options?.signal?.aborted) throw new WebModelError(499, "Requisição cancelada.")
   const providerSpec = getWebModelProviderSpec(spec.provider)
   return await withProviderLock(spec.provider, async () => {
+    if (options?.signal?.aborted) throw new WebModelError(499, "Requisição cancelada.")
     const pool = accounts.read()[spec.provider]
     const { connected, ready, nextResetAt } = availableAccounts(pool)
     if (!connected.length) throw new WebModelError(400, `O modelo Web "${providerSpec.name}" ainda não está configurado.`)
@@ -889,10 +902,39 @@ export async function executeWebModelCompletion(
         const effort: WebEffortLevel = options?.effort ?? "default"
         const turnImages: readonly WebImageAttachment[] = options?.images ?? []
         const runOnce = async (textToSend: string, keepCtx: boolean): Promise<Web2ApiCompletionResult> => {
-          if (spec.provider === "claude") return webModelRuntime.runClaudeWeb2Api(cdp, textToSend, spec, effort, guardedCallbacks, keepCtx, turnImages)
-          if (spec.provider === "gemini") return webModelRuntime.runGeminiWeb2Api(cdp, textToSend, spec, effort, guardedCallbacks, keepCtx, turnImages)
-          if (spec.provider === "grok") return webModelRuntime.runGrokWeb2Api(cdp, textToSend, spec, effort, guardedCallbacks, keepCtx, turnImages)
-          return webModelRuntime.runChatGptWeb2Api(cdp, textToSend, spec, effort, guardedCallbacks, turnImages)
+          const sig = options?.signal
+          if (sig?.aborted) throw new WebModelError(499, "Requisição cancelada.")
+          const work =
+            spec.provider === "claude"
+              ? webModelRuntime.runClaudeWeb2Api(cdp, textToSend, spec, effort, guardedCallbacks, keepCtx, turnImages)
+              : spec.provider === "gemini"
+                ? webModelRuntime.runGeminiWeb2Api(cdp, textToSend, spec, effort, guardedCallbacks, keepCtx, turnImages)
+                : spec.provider === "grok"
+                  ? webModelRuntime.runGrokWeb2Api(cdp, textToSend, spec, effort, guardedCallbacks, keepCtx, turnImages)
+                  : webModelRuntime.runChatGptWeb2Api(cdp, textToSend, spec, effort, guardedCallbacks, turnImages)
+          if (!sig) return work
+          return new Promise<Web2ApiCompletionResult>((resolve, reject) => {
+            const onAbort = () => {
+              running.activeSessionKey = undefined
+              try {
+                running.cdp?.close()
+              } catch {
+                /* ignore */
+              }
+              reject(new WebModelError(499, "Requisição cancelada."))
+            }
+            sig.addEventListener("abort", onAbort, { once: true })
+            work.then(
+              (val) => {
+                sig.removeEventListener("abort", onAbort)
+                resolve(val)
+              },
+              (err) => {
+                sig.removeEventListener("abort", onAbort)
+                reject(err)
+              },
+            )
+          })
         }
         try {
           result = await runOnce(activePrompt, canActuallyContinue)
@@ -1119,6 +1161,7 @@ export async function handleWebModelOpenAiFetch(
       rolloverPrompt: buildWebRolloverPrompt(parsed.messages, parsed.tools),
       effort: resolveWebEffortLevel(reqHeaders.get("x-gb-effort-tier"), parsed.reasoning_effort),
       images: extractLatestTurnImages(parsed.messages),
+      signal: init?.signal ?? undefined,
     }
 
     // Immediate unconfigured guard BEFORE opening SSE stream so error is HTTP 400 JSON on first attempt
@@ -1194,9 +1237,29 @@ export async function handleWebModelOpenAiFetch(
       '{\n"name"',
       '{\n  "name"',
     ]
+    let closed = false
+    let keepalive: ReturnType<typeof setInterval> | undefined
+    const streamAbort = new AbortController()
+    const onReqAbort = () => {
+      closed = true
+      if (keepalive !== undefined) {
+        clearInterval(keepalive)
+        keepalive = undefined
+      }
+      streamAbort.abort(init?.signal?.reason)
+    }
+    init?.signal?.addEventListener("abort", onReqAbort, { once: true })
+    if (init?.signal?.aborted) onReqAbort()
+    const cleanupStream = () => {
+      if (keepalive !== undefined) {
+        clearInterval(keepalive)
+        keepalive = undefined
+      }
+      init?.signal?.removeEventListener("abort", onReqAbort)
+    }
+
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
-        let closed = false
         const completionId = `chatcmpl-web-${Date.now()}`
         const created = Math.floor(Date.now() / 1000)
         const safeEnqueue = (chunk: string) => {
@@ -1208,6 +1271,7 @@ export async function handleWebModelOpenAiFetch(
           }
         }
         const safeClose = () => {
+          cleanupStream()
           if (closed) return
           closed = true
           try {
@@ -1230,7 +1294,7 @@ export async function handleWebModelOpenAiFetch(
         safeEnqueue(": web-models-connected\n\n")
         sendDelta({ role: "assistant" })
 
-        const keepalive = setInterval(() => {
+        keepalive = setInterval(() => {
           safeEnqueue(": keepalive\n\n")
         }, 4000)
 
@@ -1241,12 +1305,12 @@ export async function handleWebModelOpenAiFetch(
 
         const callbacks: Web2ApiStreamCallbacks = {
           onReasoningDelta: (delta) => {
-            if (!delta) return
+            if (!delta || closed) return
             streamedAnyReasoning = true
             sendDelta({ reasoning_content: delta })
           },
           onTextDelta: (delta) => {
-            if (!delta) return
+            if (!delta || closed) return
             rawBuffer += delta
             if (toolHoldback) return
             if (hasTools) {
@@ -1278,9 +1342,10 @@ export async function handleWebModelOpenAiFetch(
           },
         }
 
-        void executeWebModelCompletion(found.model, prompt, callbacks, execOpts)
+        void executeWebModelCompletion(found.model, prompt, callbacks, { ...execOpts, signal: streamAbort.signal })
           .then((result) => {
-            clearInterval(keepalive)
+            cleanupStream()
+            if (closed) return
             if (!streamedAnyReasoning && result.reasoning?.trim()) {
               sendDelta({ reasoning_content: result.reasoning.trim() })
             }
@@ -1315,7 +1380,8 @@ export async function handleWebModelOpenAiFetch(
             safeClose()
           })
           .catch((err) => {
-            clearInterval(keepalive)
+            cleanupStream()
+            if (closed || streamAbort.signal.aborted) return
             const msg = err instanceof WebModelError ? err.message : "Falha de comunicação com o Web Model."
             const formatted =
               err instanceof WebPlanRequiredError || isWebPlanRequiredErrorMessage(msg)
@@ -1326,6 +1392,11 @@ export async function handleWebModelOpenAiFetch(
             safeEnqueue("data: [DONE]\n\n")
             safeClose()
           })
+      },
+      cancel(reason) {
+        closed = true
+        cleanupStream()
+        streamAbort.abort(reason)
       },
     })
 

@@ -1,4 +1,4 @@
-param([switch] $Cli)
+﻿param([switch] $Cli)
 $ErrorActionPreference = 'Stop'
 
 function Get-LaunchEgress([object] $Settings) {
@@ -105,14 +105,25 @@ try {
         & (Join-Path $root 'CatHorizon-CLI.cmd') @args
         $code = $LASTEXITCODE
     } else {
-        $app = Start-Process -FilePath (Join-Path $root 'CatHorizon.exe') -WorkingDirectory $root -PassThru
-        $app.WaitForExit()
-        $code = $app.ExitCode
+        $env:CATHORIZON_LAUNCH_WRAPPER = '1'
+        do {
+            $app = Start-Process -FilePath (Join-Path $root 'CatHorizon.exe') -WorkingDirectory $root -PassThru
+            try {
+                $app.WaitForExit()
+                $code = $app.ExitCode
+            } finally {
+                $app.Dispose()
+            }
+        } while ($code -eq 75)
     }
     exit $code
 } catch {
-    Add-Type -AssemblyName PresentationFramework
-    [Windows.MessageBox]::Show($_.Exception.Message, 'CatHorizon — inicialização', 'OK', 'Error') | Out-Null
+    if ($Cli) {
+        [Console]::Error.WriteLine($_.Exception.Message)
+    } else {
+        Add-Type -AssemblyName PresentationFramework
+        [Windows.MessageBox]::Show($_.Exception.Message, 'CatHorizon — inicialização', 'OK', 'Error') | Out-Null
+    }
     exit 1
 } finally {
     # Nunca encerra electron, opencode-cli ou um Tor que este wrapper não criou.

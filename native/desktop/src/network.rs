@@ -138,8 +138,14 @@ pub fn prepare(paths: &AppPaths, package: &Path, stop: &AtomicBool) -> Result<()
         Err(error) => serde_json::json!({"ok": false, "error": format!("{error:#}")}),
     };
     let report_path = paths.root.join("network-startup.json");
+    reject_links(&paths.root)?;
     reject_links(&report_path)?;
-    fs::write(report_path, serde_json::to_vec_pretty(&report)?)?;
+    let mut report_file = tempfile::NamedTempFile::new_in(&paths.root)?;
+    report_file.write_all(&serde_json::to_vec_pretty(&report)?)?;
+    report_file.as_file().sync_all()?;
+    report_file
+        .persist(&report_path)
+        .context("Persist network startup report")?;
     result.map(|_| ())
 }
 

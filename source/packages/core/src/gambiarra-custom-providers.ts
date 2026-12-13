@@ -478,6 +478,7 @@ export function upsert(input: CustomProviderRecord): { configPath: string; provi
 export function remove(id: string): { configPath: string; removed: boolean } {
   const safe = id.trim()
   if (!safe) throw new Error("Provider ID is required.")
+  const canonical = safe.toLowerCase()
   const filepath = configFilePath()
   const { text, data } = readRawConfig(filepath)
   let nextText = text
@@ -485,23 +486,29 @@ export function remove(id: string): { configPath: string; removed: boolean } {
 
   for (const rootKey of ["providers", "provider"] as const) {
     const section = data[rootKey]
-    if (section && typeof section === "object" && !Array.isArray(section) && safe in section) {
-      const edits = modify(nextText, [rootKey, safe], undefined, {
-        formattingOptions: { tabSize: 2, insertSpaces: true },
-      })
-      nextText = applyEdits(nextText, edits)
-      removed = true
+    if (section && typeof section === "object" && !Array.isArray(section)) {
+      for (const existingKey of Object.keys(section as Record<string, unknown>)) {
+        if (existingKey === safe || existingKey.toLowerCase() === canonical) {
+          const edits = modify(nextText, [rootKey, existingKey], undefined, {
+            formattingOptions: { tabSize: 2, insertSpaces: true },
+          })
+          nextText = applyEdits(nextText, edits)
+          removed = true
+        }
+      }
     }
   }
 
   if (removed) writeRawConfig(filepath, nextText)
-  if (removed) CathorizonProviderProxy.removeBinding(safe.toLowerCase())
-  const pool = readKeyPool()
-  if (Object.hasOwn(pool, safe.toLowerCase())) {
-    delete pool[safe.toLowerCase()]
-    writeKeyPool(pool)
+  if (removed) CathorizonProviderProxy.removeBinding(canonical)
+  if (removed) {
+    const pool = readKeyPool()
+    if (Object.hasOwn(pool, canonical)) {
+      delete pool[canonical]
+      writeKeyPool(pool)
+    }
+    notifyKeyPoolChanged(canonical)
   }
-  notifyKeyPoolChanged(safe.toLowerCase())
   return { configPath: filepath, removed }
 }
 

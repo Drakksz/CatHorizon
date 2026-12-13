@@ -62,13 +62,39 @@ export function isPermanentKeyDeath(status: number, bodyText: string): boolean {
   return false
 }
 
-function applyKeyToHeaders(headers: Headers, apiKey: string): void {
+export function shouldRotateKeyForResponse(status: number, bodyText: string): boolean {
+  if (
+    status === 401 ||
+    status === 402 ||
+    status === 403 ||
+    status === 429 ||
+    status === 500 ||
+    status === 502 ||
+    status === 503 ||
+    status === 504
+  ) {
+    return true
+  }
+  if (status === 400 || status === 404 || status === 413 || status === 422) {
+    if (isPermanentKeyDeath(status, bodyText)) return true
+    return /\b(?:rate[_ ]?limit|too many requests|quota|api[_ ]?key|unauthorized|insufficient[_ ]?(?:quota|balance|credits))\b/i.test(
+      bodyText,
+    )
+  }
+  return false
+}
+
+export function applyKeyToHeaders(headers: Headers, apiKey: string): void {
   const hasAnthropicKey = headers.has("x-api-key")
+  const hasGoogKey = headers.has("x-goog-api-key")
   const hasBearer = headers.has("authorization")
   if (hasAnthropicKey) {
     headers.set("x-api-key", apiKey)
   }
-  if (hasBearer || !hasAnthropicKey) {
+  if (hasGoogKey) {
+    headers.set("x-goog-api-key", apiKey)
+  }
+  if (hasBearer || (!hasAnthropicKey && !hasGoogKey)) {
     headers.set("authorization", `Bearer ${apiKey}`)
   }
   headers.delete("content-length")
@@ -171,6 +197,8 @@ export const CustomProviderKeyRotationPlugin: PluginInternal.InternalPlugin = de
         const keys = GambiarraCustomProviders.getApiKeys(meta.providerId)
         if (keys.length <= 1) return
 
+        if (evt.request.signal?.aborted) return
+
         const ring = getRing(meta.providerId)
         const initialErrorText = yield* Effect.promise(() =>
           evt.response
@@ -178,6 +206,10 @@ export const CustomProviderKeyRotationPlugin: PluginInternal.InternalPlugin = de
             .text()
             .catch(() => ""),
         )
+
+        if (!shouldRotateKeyForResponse(evt.response.status, initialErrorText)) {
+          return
+        }
 
         if (isPermanentKeyDeath(evt.response.status, initialErrorText)) {
           ring.deadKeys.add(meta.usedKey)
@@ -188,6 +220,7 @@ export const CustomProviderKeyRotationPlugin: PluginInternal.InternalPlugin = de
         let lastBody = initialErrorText
 
         for (const nextIdx of rotationOrder) {
+          if (evt.request.signal?.aborted) return
           const candidateKey = keys[nextIdx]!
           const headers = new Headers(evt.request.headers)
           applyKeyToHeaders(headers, candidateKey)
@@ -205,6 +238,11 @@ export const CustomProviderKeyRotationPlugin: PluginInternal.InternalPlugin = de
             ).catch(() => undefined),
           )
 
+          if (evt.request.signal?.aborted) {
+            if (res) void res.body?.cancel().catch(() => undefined)
+            return
+          }
+
           if (res && res.ok) {
             ring.activeIndex = nextIdx
             void evt.response.body?.cancel().catch(() => undefined)
@@ -213,13 +251,22 @@ export const CustomProviderKeyRotationPlugin: PluginInternal.InternalPlugin = de
           }
 
           if (res) {
+            const candidateBody = yield* Effect.promise(() => res.clone().text().catch(() => ""))
+            if (!shouldRotateKeyForResponse(res.status, candidateBody)) {
+              void evt.response.body?.cancel().catch(() => undefined)
+              evt.response = res
+              return
+            }
+            void res.body?.cancel().catch(() => undefined)
             lastStatus = res.status
-            lastBody = yield* Effect.promise(() => res.text().catch(() => ""))
+            lastBody = candidateBody
             if (isPermanentKeyDeath(res.status, lastBody)) {
               ring.deadKeys.add(candidateKey)
             }
           }
         }
+
+        if (evt.request.signal?.aborted) return
 
         // Full cycle completed and all keys failed — advance pointer to next index (if any alive) or surface clean death
         ring.activeIndex = (meta.usedKeyIndex + 1) % keys.length

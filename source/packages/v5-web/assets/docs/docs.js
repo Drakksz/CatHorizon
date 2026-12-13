@@ -15,12 +15,30 @@
   const menuToggle = document.getElementById("menu-toggle");
   const main = document.getElementById("conteudo");
   const normalize = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR");
-  const index = articles.map((article) => ({
-    article,
-    title: article.dataset.title,
-    text: article.textContent.replace(/\s+/g, " ").trim(),
-    terms: normalize(`${article.dataset.title} ${article.dataset.keywords} ${article.textContent}`),
-  }));
+  const articleText = (article) => {
+    const parts = [];
+    const walk = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const value = node.nodeValue.replace(/\s+/g, " ").trim();
+        if (value) parts.push(value);
+        return;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      if (node.tagName === "BR") { parts.push(" "); return; }
+      for (const child of node.childNodes) walk(child);
+    };
+    walk(article);
+    return parts.join(" ").replace(/\s+([.,;:!?)])/g, "$1").replace(/\(\s+/g, "(").replace(/\s+/g, " ").trim();
+  };
+  const index = articles.map((article) => {
+    const text = articleText(article);
+    return {
+      article,
+      title: article.dataset.title,
+      text,
+      terms: normalize(`${article.dataset.title} ${article.dataset.keywords} ${text}`),
+    };
+  });
   let current = articles[0];
 
   function closeMenu() {

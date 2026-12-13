@@ -118,24 +118,39 @@ async function ensureWhisperServer(paths: { dir: string; server: string | null; 
         { cwd: paths.dir, windowsHide: true, stdio: "ignore" },
       )
       proc.unref()
+      let spawnFailed = false
+      proc.on("error", () => {
+        spawnFailed = true
+        if (serverProc === proc) {
+          serverProc = null
+          serverPort = null
+        }
+      })
       proc.once("exit", () => {
         if (serverProc === proc) {
           serverProc = null
           serverPort = null
         }
       })
-      serverProc = proc
-      serverPort = port
 
       for (let i = 0; i < 60; i++) {
-        if (proc.exitCode !== null) return null
+        if (spawnFailed || proc.exitCode !== null) return null
         try {
           const r = await fetch(`http://127.0.0.1:${port}/`, { signal: AbortSignal.timeout(400) })
-          if (r.status < 500) return port
+          if (r.status < 500) {
+            serverProc = proc
+            serverPort = port
+            return port
+          }
         } catch {
           /* wait for whisper-server to finish loading model and bind */
         }
         await new Promise((r) => setTimeout(r, 120))
+      }
+      try {
+        proc.kill()
+      } catch {
+        /* ignore */
       }
       return null
     } catch {

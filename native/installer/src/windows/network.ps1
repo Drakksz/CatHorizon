@@ -193,7 +193,13 @@ function Connect-Warp {
         $sc = Join-Path $env:SystemRoot 'System32\sc.exe'
         $started = Start-Process -FilePath $sc -ArgumentList 'start CloudflareWARP' -Verb RunAs -Wait -PassThru
         try { if ($started.ExitCode -notin @(0, 1056)) { throw "Serviço WARP não iniciou (exit=$($started.ExitCode))." } } finally { $started.Dispose() }
-        $service = Get-WarpService
+        $service = $null
+        for ($attempt = 0; $attempt -lt 75; $attempt++) {
+            $service = Get-WarpService
+            if ($null -ne $service -and $service.State -eq 'Running') { break }
+            if ($null -eq $service -or $service.State -ne 'Start Pending') { break }
+            Start-Sleep -Milliseconds 200
+        }
         if ($null -eq $service -or $service.State -ne 'Running') { throw 'Serviço WARP ainda não está Running.' }
     }
     $cli = $installed.cli
@@ -279,8 +285,45 @@ function Start-WarpGui([string] $Cli) {
         try { $acquired = $mutex.WaitOne(10000) }
         catch [Threading.AbandonedMutexException] { $acquired = $true }
         if (-not $acquired) { throw 'Outra inicialização da interface WARP não terminou em 10 segundos.' }
+        $resolveImagePath = {
+            param($proc)
+            $path = $null
+            try { $path = $proc.Path } catch { $path = $null }
+            if (-not [string]::IsNullOrEmpty($path)) { return $path }
+            if ($null -eq $proc.Id) { return $null }
+            try {
+                if (-not ('CatHorizon.NativeProcessPath' -as [type])) {
+                    Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+namespace CatHorizon {
+    public static class NativeProcessPath {
+        [DllImport("kernel32.dll", SetLastError = true)]
+        public static extern IntPtr OpenProcess(uint access, bool inheritHandle, int processId);
+        [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+        public static extern bool QueryFullProcessImageName(IntPtr hProcess, int flags, StringBuilder exeName, ref int size);
+        [DllImport("kernel32.dll", SetLastError = true)]
+        public static extern bool CloseHandle(IntPtr hObject);
+        public static string GetPath(int pid) {
+            IntPtr h = OpenProcess(0x1000u, false, pid);
+            if (h == IntPtr.Zero) return null;
+            try {
+                int cap = 1024;
+                StringBuilder sb = new StringBuilder(cap);
+                if (QueryFullProcessImageName(h, 0, sb, ref cap)) return sb.ToString(0, cap);
+                return null;
+            } finally { CloseHandle(h); }
+        }
+    }
+}
+'@ -ErrorAction Stop
+                }
+                return [CatHorizon.NativeProcessPath]::GetPath([int]$proc.Id)
+            } catch { return $null }
+        }
         $existing = @(Get-Process -Name 'Cloudflare WARP' -ErrorAction SilentlyContinue | Where-Object {
-            $_.SessionId -eq $session -and $_.Path -eq $gui
+            $_.SessionId -eq $session -and (& $resolveImagePath $_) -eq $gui
         })
         if ($existing.Count -gt 0) { return [pscustomobject]@{ running = $true; reused = $true; pid = $existing[0].Id } }
         $process = Start-Process -FilePath $gui -WorkingDirectory (Split-Path -Parent $gui) -PassThru
@@ -289,7 +332,7 @@ function Start-WarpGui([string] $Cli) {
             for ($attempt = 0; $attempt -lt 25; $attempt++) {
                 Start-Sleep -Milliseconds 200
                 $running = @(Get-Process -Name 'Cloudflare WARP' -ErrorAction SilentlyContinue | Where-Object {
-                    $_.SessionId -eq $session -and $_.Path -eq $gui
+                    $_.SessionId -eq $session -and (& $resolveImagePath $_) -eq $gui
                 })
                 if ($running.Count -gt 0) { return [pscustomobject]@{ running = $true; reused = $false; pid = $running[0].Id } }
             }

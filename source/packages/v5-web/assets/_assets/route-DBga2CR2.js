@@ -8933,8 +8933,10 @@ function zm() {
         actionsWidth: 0
       },
       a = () => {
+        const headerHeight = `${n.getBoundingClientRect().height}px`;
         const fade = n.closest(`[data-session-title]`)?.nextElementSibling;
-        if (fade?.classList.contains(`session-header-fade`)) fade.style.setProperty(`--ch-session-header-height`, `${n.getBoundingClientRect().height}px`);
+        if (fade?.classList.contains(`session-header-fade`)) fade.style.setProperty(`--ch-session-header-height`, headerHeight);
+        n.closest(`[data-slot="session-timeline-scroll"]`)?.style.setProperty(`--session-header-height`, headerHeight);
         let a = n.querySelector(`.session-header-location`),
           s = n.querySelector(`.session-header-title`),
           c = n.querySelector(`.session-header-title-measure > span`),
@@ -18149,9 +18151,9 @@ function kS(e) {
   });
 }
 F([`click`]);
-var AS = 450,
+var AS = 520,
   jS = 480,
-  MS = 800;
+  MS = 640;
 function NS(e) {
   if (e.resized) return Math.max(400, e.available - 320);
   let t = e.split ? MS : jS;
@@ -19572,6 +19574,8 @@ function AC(e, t) {
       if (e !== void 0) return e - 8;
     }),
     u = O(() => i() && t.wide()),
+    // Keep the measured divider and the CSS width in sync, including saved widths.
+    chatWidth = O(() => r().session.resized() ? r().session.width() : 960),
     d = O(() => {
       let e = a(),
         t = l();
@@ -19581,7 +19585,7 @@ function AC(e, t) {
         split: u(),
         resized: !0
       } : {
-        width: r().session.width(),
+        width: chatWidth(),
         available: t,
         split: u(),
         resized: r().session.resized()
@@ -19591,7 +19595,7 @@ function AC(e, t) {
       if (!i()) return `100%`;
       let e = a();
       return e ? FS(e.width) : PS({
-        width: r().session.width(),
+        width: chatWidth(),
         split: u(),
         resized: r().session.resized()
       });

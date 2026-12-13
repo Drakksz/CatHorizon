@@ -47,6 +47,8 @@ function diagnosticOrigin(value: string): string {
 type UndiciModule = typeof import("undici")
 
 let installed = false
+let previousGlobalDispatcher: import("undici").Dispatcher | null = null
+let activeRouterDispatcher: import("undici").Dispatcher | null = null
 
 const TOR_ROUTED_HOSTS = new Set([
   "opencode.ai",
@@ -246,9 +248,41 @@ export async function installTorRoutingDispatcher(): Promise<{ installed: boolea
     }
   }
 
-  undici.setGlobalDispatcher(new RouterDispatcher())
+  if (!previousGlobalDispatcher && typeof undici.getGlobalDispatcher === "function") {
+    previousGlobalDispatcher = undici.getGlobalDispatcher()
+  }
+  const router = new RouterDispatcher()
+  activeRouterDispatcher = router
+  undici.setGlobalDispatcher(router)
   installed = true
   return { installed: true }
+}
+
+export async function uninstallTorRoutingDispatcher(): Promise<{ removed: boolean }> {
+  resetTorFetchAgent()
+  if (!installed) return { removed: false }
+  let undici: UndiciModule | undefined
+  try {
+    undici = (await import("undici")) as UndiciModule
+  } catch {
+    undici = undefined
+  }
+  const router = activeRouterDispatcher
+  activeRouterDispatcher = null
+  const fallback = previousGlobalDispatcher ?? (undici?.Agent ? new undici.Agent() : null)
+  previousGlobalDispatcher = null
+  if (undici?.setGlobalDispatcher && fallback) {
+    undici.setGlobalDispatcher(fallback)
+  }
+  installed = false
+  if (router) {
+    try {
+      await (router as unknown as { destroy?: (e?: Error | null) => Promise<void> }).destroy?.(null)
+    } catch {
+      /* ignore */
+    }
+  }
+  return { removed: true }
 }
 
 // Exposed for the opencode provider: a `fetch`-compatible function that
@@ -400,11 +434,13 @@ export function uninstallGlobalFetchOverride(): { removed: boolean } {
 // Tor is routing per NEWNYM).
 export async function recycleTorPool(): Promise<void> {
   try {
-    const undici = (await import("undici")) as UndiciModule
-    const current = undici.getGlobalDispatcher()
-    try {
-      await (current as unknown as { destroy?: (e?: Error) => Promise<void> }).destroy?.()
-    } catch { /* ignore */ }
+    const router = activeRouterDispatcher
+    activeRouterDispatcher = null
+    if (router) {
+      try {
+        await (router as unknown as { destroy?: (e?: Error | null) => Promise<void> }).destroy?.(null)
+      } catch { /* ignore */ }
+    }
     installed = false
     await installTorRoutingDispatcher()
   } catch {

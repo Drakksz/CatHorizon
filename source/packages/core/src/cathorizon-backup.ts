@@ -54,6 +54,7 @@ export type RecordBackupInput = {
   reason?: string
   changes?: string | readonly string[]
   revert?: string | readonly string[]
+  excludeIds?: readonly string[]
 }
 
 export type RecordBackupResult =
@@ -324,7 +325,7 @@ export function record(input: RecordBackupInput): RecordBackupResult {
       restoredCount: 0,
     }
     atomicWriteFile(path.join(folder, "manifest.json"), Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, "utf8"))
-    prune()
+    prune({ excludeIds: input.excludeIds })
     return { ok: true, id, folder, name: manifest.name, path: manifest.path }
   } catch (err) {
     try {
@@ -432,6 +433,7 @@ export function restore(backupId: string): RestoreBackupResult {
       kind: manifest.kind || "file",
       reason: `Safety snapshot before restoring backup ${backupId}`,
       changes: [`Saved current state of ${target} before restoring ${backupId}`],
+      excludeIds: [backupId],
     })
 
     if (beforeExists) {
@@ -476,10 +478,13 @@ export function remove(backupId: string): DeleteBackupResult {
 }
 
 /** Prune backup history enforcing `KEEP_PER_PATH` per target path and `MAX_TOTAL` globally. */
-export function prune(options: { keepPerPath?: number; maxTotal?: number } = {}): { removed: number; remaining: number } {
+export function prune(
+  options: { keepPerPath?: number; maxTotal?: number; excludeIds?: readonly string[] } = {},
+): { removed: number; remaining: number } {
   const store = storeDir()
   const keepPerPath = Math.max(1, Math.floor(options.keepPerPath ?? KEEP_PER_PATH))
   const maxTotal = Math.max(1, Math.floor(options.maxTotal ?? MAX_TOTAL))
+  const excluded = new Set(options.excludeIds ?? [])
 
   let names: string[]
   try {
@@ -503,7 +508,7 @@ export function prune(options: { keepPerPath?: number; maxTotal?: number } = {})
     const count = (seenPerPath.get(key) ?? 0) + 1
     seenPerPath.set(key, count)
 
-    if (count <= keepPerPath && kept < maxTotal) {
+    if (excluded.has(name) || (count <= keepPerPath && kept < maxTotal)) {
       kept++
       continue
     }

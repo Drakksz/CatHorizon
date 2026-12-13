@@ -4867,7 +4867,7 @@ var hc = e => e.status === `hydrating` || e.status === `pruned` ? e.active : voi
   gc = e => e.status === `awaiting-active` || e.status === `pruned`,
   _c = 344,
   vc = 200,
-  yc = 600,
+  yc = 960,
   bc = 280,
   xc = (e, t) => {
     let n = e.split(`/`).filter(Boolean);
@@ -11083,10 +11083,11 @@ var {
       });
       let a = $(() => e.general?.newIcons, Q.general.newIcons);
       C(() => re(a()));
-      let o = $(() => e.appearance?.reduceMotion, Q.appearance.reduceMotion);
-      Ve(`(prefers-reduced-motion: reduce)`), C(() => {
+      let o = $(() => e.appearance?.reduceMotion, Q.appearance.reduceMotion),
+        osReduce = Ve(`(prefers-reduced-motion: reduce)`);
+      C(() => {
         if (typeof document > `u`) return;
-        let e = o() === `on`;
+        let e = o() === `system` ? osReduce() : o() === `on`;
         document.documentElement.dataset.motion = e ? `reduce` : `full`;
       });
       let s = $(() => e.general?.timelineWidth, Q.general.timelineWidth);

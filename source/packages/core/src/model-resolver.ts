@@ -164,7 +164,10 @@ const UNIVERSAL_EFFORT_FALLBACKS: Record<string, readonly string[]> = {
   balanced: ["medium", "low"],
   medium: ["medium", "low"],
   high: ["high", "thinking", "medium"],
-  ultra_max: ["xhigh", "max", "high", "thinking"],
+  max: ["max", "xhigh", "high", "thinking"],
+  ultra_max: ["max", "xhigh", "high", "thinking"],
+  ultra: ["ultra", "max", "xhigh", "high", "thinking"],
+  persistent: ["persistent", "max", "xhigh", "high", "thinking"],
 }
 
 // Variant resolution adds request-local overlays without changing the committed model snapshot.

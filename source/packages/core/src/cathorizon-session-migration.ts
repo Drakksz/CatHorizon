@@ -84,6 +84,20 @@ const identity = (prefix: string, values: string[]) => prefix + createHash("sha2
 export const copiedSessionID = (instanceId: string, sourceID: string) =>
   Session.ID.make(identity("ses_", [FORMAT, instanceId, sourceID]))
 
+function normalizeDirectory(directory: string): string {
+  const normalized = path.normalize(directory)
+  const root = path.parse(normalized).root
+  if (normalized === root) return normalized
+  return normalized.replace(/[\\/]+$/, "")
+}
+
+function sameDirectory(left: unknown, right: unknown): boolean {
+  if (typeof left !== "string" || typeof right !== "string") return false
+  const a = normalizeDirectory(left)
+  const b = normalizeDirectory(right)
+  return process.platform === "win32" ? a.toLowerCase() === b.toLowerCase() : a === b
+}
+
 export function prepare(input: unknown) {
   // Check the complete supplied JSON, including opaque metadata and provider replay data.
   jsonHash(input)
@@ -100,7 +114,8 @@ export function prepare(input: unknown) {
   requireInput(typeof directory === "string" && directory.length <= 4096 && path.isAbsolute(directory)
     && !/[\x00-\x1f\x7f]/.test(directory) && !directory.startsWith("\\\\") && !directory.startsWith("//")
     && !directory.split(/[\\/]/).includes(".."))
-  const location = { directory: AbsolutePath.make(path.normalize(directory)) }
+  const normalizedDir = normalizeDirectory(directory)
+  const location = { directory: AbsolutePath.make(normalizedDir) }
   requireInput(Array.isArray(input.transcript.messages) && input.transcript.messages.length <= MAX_MESSAGES, "limit_exceeded")
   const sourceHash = jsonHash(input.transcript)
   const time = (value: unknown) => {
@@ -250,7 +265,7 @@ export const importSession = (input: unknown) => Effect.gen(function* () {
       && marker.instanceId === prepared.marker.instanceId && marker.sourceSessionID === prepared.marker.sourceSessionID,
       "destination_conflict")
     requireInput(marker.sourceHash === prepared.marker.sourceHash, "source_changed")
-    requireInput(marker.destinationDirectory === prepared.marker.destinationDirectory, "destination_conflict")
+    requireInput(sameDirectory(marker.destinationDirectory, prepared.marker.destinationDirectory), "destination_conflict")
     // A locally continued, renamed or moved copy must survive an identical source reimport untouched.
     return result(true)
   }, catch: (error) => error instanceof MigrationError ? error : new MigrationError("destination_conflict") })
@@ -261,7 +276,7 @@ export const importSession = (input: unknown) => Effect.gen(function* () {
     const provenance = parent?.metadata?.[MARKER]
     if (!parent || !object(provenance) || provenance.instanceId !== prepared.marker.instanceId
       || provenance.sourceSessionID !== prepared.sourceParentID
-      || provenance.destinationDirectory !== prepared.location.directory)
+      || !sameDirectory(provenance.destinationDirectory, prepared.location.directory))
       return yield* Effect.fail(new MigrationError("parent_not_imported"))
   }
   return yield* transfer.import({ data: prepared.data, location: prepared.location }).pipe(

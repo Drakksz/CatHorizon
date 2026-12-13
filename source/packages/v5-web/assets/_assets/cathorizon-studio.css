@@ -3,6 +3,73 @@
  * with CatHorizon V5 SolidJS styles, Auto JB, Marketplace, Providers, or About.
  */
 
+/* Give the default session room for the full toolbar, respecting explicit reading widths. */
+:root:not([data-timeline-width]),
+:root[data-timeline-width="comfortable"] {
+  --container-session: 960px;
+}
+
+:root[data-timeline-width="focused"] {
+  --container-session: 680px;
+}
+
+:root[data-timeline-width="wide"] {
+  --container-session: 1200px;
+}
+
+/* Reserve space for the queue action without shifting the editor as typing starts. */
+:root:is(:not([data-timeline-width]), [data-timeline-width="comfortable"]) [data-component="session-composer-dock"] {
+  --container-session: 1040px;
+}
+
+/* ResizeObserver must see the natural width as controls arrive. The parent scrolls. */
+[data-component="composer"] [data-slot="composer-controls"] > div {
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Keep the compact model trigger legible without starving the remaining controls. */
+@media (max-width: 767px) {
+  [data-component="composer"] [data-action="composer-model"] {
+    max-width: min(210px, 44vw);
+  }
+}
+
+/* Keep enough vertical space for messages when a tall draft is typed in short windows. */
+@media (max-height: 580px) {
+  [data-slot="composer-content"]:not([data-history-preview]) > [data-component="composer-scroll"] {
+    max-height: min(180px, 24dvh);
+  }
+}
+
+/* Prevent the ambient session composer halo from overflowing horizontally. */
+[data-component="session-composer-dock"] {
+  overflow-x: clip;
+}
+
+.gb-composer-stage--session .gb-composer-halo-canvas {
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+
+/* Keep the New Session hero comfortably spaced on tall screens without clipping short ones. */
+[data-component="new-session"] > div:has([data-slot="new-session-composer"]) {
+  padding-top: clamp(16px, 10vh, 112px);
+}
+
+/* Prevent scrolled messages and code blocks from bleeding behind the sticky session header. */
+body [data-session-title] > div {
+  background-color: var(--kit-bg-base, var(--v2-background-bg-base, #0b0b0e));
+}
+
+html[data-ch-bg-active="1"] [data-session-title] > div,
+html[data-user-theme="clear"] [data-session-title] > div {
+  background-color: var(--v2-background-bg-deep, rgba(11, 14, 20, 0.88));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 /* Suppress built-in ambient canvas only when ASCII or custom image wallpaper is active */
 html[data-ch-bg-active="1"] .gb-void-ambient {
   display: none !important;
@@ -1115,6 +1182,13 @@ body [data-slot="session-location-bar"] {
 
 body .session-header-fade {
   top: var(--ch-session-header-height, 48px);
+  z-index: 25;
+  background: linear-gradient(to bottom, var(--kit-bg-base, var(--v2-background-bg-base, #0b0b0e)), transparent);
+}
+
+html[data-ch-bg-active="1"] .session-header-fade,
+html[data-user-theme="clear"] .session-header-fade {
+  background: linear-gradient(to bottom, var(--v2-background-bg-deep, rgba(11, 14, 20, 0.72)), transparent);
 }
 
 body [data-action="prompt-project"] {
@@ -1148,5 +1222,8 @@ body [data-slot="new-session-location-path"] {
 @media (max-width: 640px) {
   body .session-header-layout .session-header-location {
     flex-basis: 100%;
+  }
+  .ch-pr-home-card {
+    grid-template-columns: 1fr;
   }
 }

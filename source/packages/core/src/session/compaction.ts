@@ -18,7 +18,7 @@ import type { StreamOptions } from "@opencode/ai/route"
 import type { SessionCompactionResult } from "@opencode/plugin/effect/session"
 import type { SessionError } from "@opencode/schema/session-error"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { Clock, Context, DateTime, Effect, Exit, Fiber, Layer, Result, Scope, Stream } from "effect"
+import { Cause, Clock, Context, DateTime, Effect, Exit, Fiber, Layer, Result, Scope, Stream } from "effect"
 import { Agent } from "../agent.js"
 import { Bus } from "../bus.js"
 import { CathorizonInfinite } from "../cathorizon-infinite.js"
@@ -312,7 +312,7 @@ export const layer = Layer.effect(
         !due(context, calculateCeiling(context.model.limit, settings.buffer), trigger.estimate)
       )
         return { status: "skipped" }
-      if (trigger.reason === "overflow" && !hasEnoughHistoryToCompact(context.messages)) {
+      if (trigger.reason === "overflow" && splitConversation(context.messages, settings.keep) === undefined) {
         return { status: "skipped" }
       }
       if (
@@ -589,8 +589,9 @@ export const layer = Layer.effect(
         Effect.catch(() =>
           Effect.succeed<Result>({ text: buildFallbackTemplateSummary(messages) }),
         ),
-        Effect.catchCause(() =>
-          Effect.succeed<Result>({ text: buildFallbackTemplateSummary(messages) }),
+        Effect.catchCauseIf(
+          (cause) => !Cause.hasInterrupts(cause),
+          () => Effect.succeed<Result>({ text: buildFallbackTemplateSummary(messages) }),
         ),
       )
       if (!keepID) return result

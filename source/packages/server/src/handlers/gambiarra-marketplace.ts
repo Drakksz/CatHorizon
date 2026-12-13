@@ -743,7 +743,7 @@ export const GambiarraMarketplaceLayer = HttpRouter.use((router) =>
       Effect.gen(function* () {
         const request = yield* HttpServerRequest.HttpServerRequest
         const input = yield* parseJsonBody(request)
-        const id = typeof input?.id === "string" ? input.id.trim() : ""
+        const id = typeof input?.id === "string" ? input.id.trim().toLowerCase() : ""
         if (!id) return jsonError(400, "invalid_id", "Provider ID is required.")
         try {
           CathorizonBackup.recordFileSnapshot({

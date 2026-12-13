@@ -8,6 +8,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { brotliCompressSync } from "node:zlib"
+import { lazy } from "../src/app-assets"
 import { WebUi } from "../src/services/web-ui"
 import { it } from "../../core/test/lib/effect"
 
@@ -171,6 +172,58 @@ describe("web UI", () => {
           expect(api.status).toBe(401)
           const proxy = yield* Effect.promise(() => fetch(`${origin}/_cathorizon/provider-proxy`))
           expect(proxy.status).toBe(401)
+        }),
+      ).pipe(Effect.provide(NodeFileSystem.layer)),
+    )
+  })
+
+  test("ignores Object.prototype keys and rejects non-GET/HEAD before lazy decompression", async () => {
+    const html = "<html><body>safe-spa</body></html>"
+    const script = "console.log('safe-asset')"
+    let decompressions = 0
+    const raw = {
+      "index.html": new TextEncoder().encode(html),
+      "_assets/app.js": new TextEncoder().encode(script),
+    }
+    const assets = lazy(raw, (key) => {
+      decompressions++
+      return raw[key as keyof typeof raw]
+    })
+    const brotli = {
+      "_assets/app.js": brotliCompressSync(script),
+    }
+
+    await Effect.runPromise(
+      Effect.scoped(
+        Effect.gen(function* () {
+          const transform = yield* WebUi.handler({ assets, brotli })
+          const http = yield* NodeHttpServer.make(createServer, { host: "127.0.0.1", port: 0 })
+          yield* http.serve(transform(Effect.succeed(HttpServerResponse.empty({ status: 404 }))))
+          const origin = HttpServer.formatAddress(http.address)
+
+          const beforePost = decompressions
+          const post = yield* Effect.promise(() => fetch(`${origin}/_assets/app.js`, { method: "POST" }))
+          expect(post.status).toBe(405)
+          expect(decompressions).toBe(beforePost)
+
+          for (const pathname of ["/toString", "/constructor", "/valueOf", "/__proto__"]) {
+            const response = yield* Effect.promise(() =>
+              fetch(`${origin}${pathname}`, { headers: { "accept-encoding": "br" } }),
+            )
+            expect(response.status).toBe(200)
+            expect(yield* Effect.promise(() => response.text())).toContain("safe-spa")
+          }
+
+          const missingAsset = yield* Effect.promise(() =>
+            fetch(`${origin}/_assets/toString`, { headers: { "accept-encoding": "br" } }),
+          )
+          expect(missingAsset.status).toBe(404)
+
+          const js = yield* Effect.promise(() =>
+            fetch(`${origin}/_assets/app.js`, { headers: { "accept-encoding": "identity" } }),
+          )
+          expect(js.status).toBe(200)
+          expect(yield* Effect.promise(() => js.text())).toBe(script)
         }),
       ).pipe(Effect.provide(NodeFileSystem.layer)),
     )

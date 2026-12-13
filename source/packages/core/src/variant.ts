@@ -105,7 +105,7 @@ const vertexChat: Protocol = (model, support) => {
 
 const openaiResponses: Protocol = (_, support) => {
   if (support.type !== "effort") return []
-  return efforts(support.values ?? ["none", "minimal", ...EFFORTS, "xhigh"], responsesEffort)
+  return efforts(support.values ?? ["none", "minimal", ...EFFORTS, "xhigh", "max"], responsesEffort)
 }
 
 const responsesEffort = (effort: string): Overlay => ({

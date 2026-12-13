@@ -27,33 +27,53 @@ async function proxyIsListening(proxy: string) {
   } catch { return false }
 }
 
-async function browserProxy(): Promise<string | undefined> {
+export function resolveEgress(
+  settings?: { egress?: unknown; forceTor?: unknown } | null,
+  env: NodeJS.ProcessEnv = process.env,
+): "warp" | "tor" {
+  const selected = (env.LARPCODE_EGRESS ?? "").trim().toLowerCase()
+  if (selected === "warp" || selected === "tor") return selected
+  const forced = (env.LARPCODE_FORCE_TOR ?? "").trim().toLowerCase()
+  if (forced === "1" || forced === "true" || forced === "yes" || forced === "on") return "tor"
+  if (forced === "0" || forced === "false" || forced === "no" || forced === "off") return "warp"
+  if (typeof settings?.egress === "string" && (settings.egress === "warp" || settings.egress === "tor")) {
+    return settings.egress
+  }
+  if (settings?.forceTor === true) return "tor"
+  return "warp"
+}
+
+function normalizeProxyUrl(raw: string) {
+  const url = new URL(raw)
+  if (!(["http:", "https:", "socks5:", "socks5h:"].includes(url.protocol)) || url.username || url.password || !url.hostname)
+    throw new Error("Dedicated browser proxy must use HTTP(S) or SOCKS5 and cannot include credentials.")
+  const protocol = url.protocol === "socks5h:" ? "socks5:" : url.protocol
+  const defaultPort = protocol === "socks5:" ? "1080" : protocol === "https:" ? "443" : "80"
+  return `${protocol}//${url.hostname}:${url.port || defaultPort}`
+}
+
+export async function browserProxy(): Promise<string | undefined> {
   const configured = process.env.CATHORIZON_BROWSER_PROXY || process.env.HTTPS_PROXY || process.env.https_proxy ||
     process.env.HTTP_PROXY || process.env.http_proxy || process.env.ALL_PROXY || process.env.all_proxy
-  const forced = process.env.LARPCODE_FORCE_TOR?.toLowerCase()
-  let egress = process.env.LARPCODE_EGRESS || (forced === "1" || forced === "true" ? "tor" : forced === "0" || forced === "false" ? "warp" : undefined)
-  if (egress !== "tor" && egress !== "warp") {
-    try {
-      const data = process.env.XDG_DATA_HOME || path.join(os.homedir(), ".local", "share")
-      const settings = JSON.parse(await readFile(path.join(data, "opencode", "larpcode-settings.json"), "utf8"))
-      egress = settings.egress === "tor" || settings.forceTor === true ? "tor" : "warp"
-    } catch { egress = process.env.LARPCODE_FORCE_TOR === "1" ? "tor" : "warp" }
-  }
-  const proxy = configured || (egress === "tor" ? process.env.LARPCODE_TOR_PROXY || "socks5://127.0.0.1:9150" : undefined)
+  let settings: { egress?: unknown; forceTor?: unknown } | null = null
+  try {
+    const data = process.env.XDG_DATA_HOME || path.join(os.homedir(), ".local", "share")
+    settings = JSON.parse(await readFile(path.join(data, "opencode", "larpcode-settings.json"), "utf8"))
+  } catch { settings = null }
+  const egress = resolveEgress(settings)
+  const proxy = configured || (egress === "tor" ? process.env.LARPCODE_TOR_PROXY || process.env.CATHORIZON_TOR_PROXY || "socks5://127.0.0.1:9150" : undefined)
   if (proxy) {
-    const url = new URL(proxy)
-    if (!(["http:", "https:", "socks5:", "socks5h:"].includes(url.protocol)) || url.username || url.password || !url.hostname)
-      throw new Error("Dedicated browser proxy must use HTTP(S) or SOCKS5 and cannot include credentials.")
-    if (!(await proxyIsListening(proxy))) throw new Error("Selected browser proxy is unavailable; refusing direct-network fallback.")
-    return `${url.protocol === "socks5h:" ? "socks5:" : url.protocol}//${url.host}`
+    const normalized = normalizeProxyUrl(proxy)
+    if (!(await proxyIsListening(normalized))) throw new Error("Selected browser proxy is unavailable; refusing direct-network fallback.")
+    return normalized
   }
   if (egress === "tor") throw new Error("Tor is selected but its SOCKS proxy is unavailable; refusing direct-network fallback.")
   // WARP system-wide mode already routes child processes. WarpProxy mode is an
   // explicit per-process proxy and is used only when its local listener answers.
-  const warp = process.env.LARPCODE_WARP_PROXY || "http://127.0.0.1:40000"
-  if (egress === "warp" && await proxyIsListening(warp)) {
-    const url = new URL(warp)
-    return `${url.protocol}//${url.hostname}:${url.port || "80"}`
+  const warp = process.env.LARPCODE_WARP_PROXY || process.env.CATHORIZON_WARP_PROXY || "socks5://127.0.0.1:40000"
+  if (egress === "warp") {
+    const normalized = normalizeProxyUrl(warp)
+    if (await proxyIsListening(normalized)) return normalized
   }
 }
 

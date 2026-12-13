@@ -55,9 +55,14 @@ enum UiEvent {
     Finished(Result<PathBuf, String>),
 }
 
-fn show_error(view: &WebView, error: &str) {
-    // A recuperação do backend reabre as opções; o HTML extraído continua intacto.
-    let reset = "(()=>{const pane=document.getElementById('optionsPane');if(pane)pane.style.display='';})();";
+fn show_error(view: &WebView, error: &str, reopen_options: bool) {
+    // A recuperação do backend reabre as opções quando a instalação ainda não terminou;
+    // o HTML extraído continua intacto.
+    let reset = if reopen_options {
+        "(()=>{const box=document.getElementById('progressBox');if(box)box.classList.remove('active');const pane=document.getElementById('optionsPane');if(pane)pane.style.display='';})();"
+    } else {
+        "(()=>{const box=document.getElementById('progressBox');if(box)box.classList.remove('active');})();"
+    };
     let _ = view.evaluate_script(&format!(
         "{reset}{}",
         callback("__onError", &[json!(error)])
@@ -145,7 +150,13 @@ pub fn run(payload: &'static [u8], digest: &str) -> Result<(), String> {
                     }
                 }
                 "launch" if installed.is_some() && !busy => {
-                    if let Err(e) = launch(installed.as_ref().unwrap()) { show_error(&view, &e); }
+                    match launch(installed.as_ref().unwrap()) {
+                        Ok(()) => {
+                            let _ = view.evaluate_script("(()=>{const b=document.getElementById('launchBtn');if(b)b.disabled=true;})();");
+                            *flow = ControlFlow::Exit;
+                        }
+                        Err(e) => show_error(&view, &e, false),
+                    }
                 }
                 _ if message.starts_with('{') && !busy && installed.is_none() => {
                     let request = InstallRequest::parse(&message).and_then(|request| {
@@ -154,7 +165,7 @@ pub fn run(payload: &'static [u8], digest: &str) -> Result<(), String> {
                         Ok(request)
                     });
                     match request {
-                        Err(e) => show_error(&view, &e),
+                        Err(e) => show_error(&view, &e, true),
                         Ok(request) => {
                             busy = true;
                             last_progress = 0;
@@ -180,7 +191,7 @@ pub fn run(payload: &'static [u8], digest: &str) -> Result<(), String> {
                 busy = false;
                 match result {
                     Ok(path) => { installed = Some(path); let _ = view.evaluate_script(&callback("__onDone", &[])); }
-                    Err(e) => show_error(&view, &e),
+                    Err(e) => show_error(&view, &e, true),
                 }
             }
             _ => {}
