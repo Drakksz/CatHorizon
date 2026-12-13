@@ -1,5 +1,7 @@
 # Usar CatHorizon — 0.8.2
 
+A `0.8.2` foi publicada stable/latest, tag `v0.8.2`, commit `55b131339a6ba867a1d7bf7798a4ae0312181989`, com 21 assets conferidos no [recibo remoto](analysis/release-0.8.2-publication-verification.json).
+
 Na `0.8.2`, a coluna do chat e o composer usam largura confortável (`960px` / dock `1040px`, focado `680px`, amplo `1200px`), preservando larguras arrastadas manualmente no painel lateral. Em janelas estreitas ou divididas, use a roda do mouse sobre a barra de controles (fora do pill de esforço, que continua alternando o nível de esforço) ou `Tab` para alcançar `Enhancer`, `Acesso` e `Uso da sessão`. Em janelas baixas, o campo de texto limita a altura automaticamente e rola internamente para manter as mensagens visíveis. Veja [validação](analysis/version-0.8.2-validation.md) e [notas](analysis/release-0.8.2-release-notes.md).
 
 ## Versão publicada 0.8.1

@@ -1,5 +1,7 @@
 # Documentação própria CatHorizon
 
+A `0.8.2` foi publicada stable/latest, tag `v0.8.2`, commit `55b131339a6ba867a1d7bf7798a4ae0312181989`, com 21 assets conferidos no [recibo remoto](../analysis/release-0.8.2-publication-verification.json).
+
 Na `0.8.2`, os guias em `source/packages/v5-web/assets/docs/` trazem badge `0.8.2` (`NOASSERTION` preservado) e correção da busca offline para manter espaços entre blocos HTML. O chat usa largura confortável (`960px`), rolagem horizontal na barra do composer em janelas estreitas e cabeçalho sticky opaco. Veja [uso](../USO.md) e [validação 0.8.2](../analysis/version-0.8.2-validation.md).
 
 A `0.8.1` foi publicada stable/latest, tag `v0.8.1`, commit `8176a4a12ffc2480d81df29c5d83625c2fef37d0`, com 23 assets conferidos no [recibo remoto](../analysis/release-0.8.1-publication-verification.json). A instalação local também foi validada. Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.

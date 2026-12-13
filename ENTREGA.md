@@ -1,5 +1,7 @@
 # CatHorizon 0.8.2 — tamanho do chat e estabilidade geral
 
+A `0.8.2` foi publicada stable/latest, tag `v0.8.2`, commit `55b131339a6ba867a1d7bf7798a4ae0312181989`, com 21 assets conferidos no [recibo remoto](analysis/release-0.8.2-publication-verification.json). Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
+
 Pacote validado para Windows x64 (`dist/release-0.8.2`): motor V5 `8589305d…` (`1830` fontes/`2983` assets, manifesto `e5c9cc69…`), host nativo `0.8.2+local` (`afdcabc4…`, 10 bridge + 31 Rust + `--self-test`), QA compilado **15/15** chat UI + **6/6** modal de provedores + **11/11** contratos CLI/HTTP e wizard WebView2 **13/13** sem instalar (`Setup` `ab90269b…`, `Payload` `a97b788f…`). Consulte [validação](analysis/version-0.8.2-validation.md) e [notas](analysis/release-0.8.2-release-notes.md). A instalação local atual permanece na `0.8.1` até atualização explícita.
 
 ## CatHorizon 0.8.1 — correção do formulário de provedores

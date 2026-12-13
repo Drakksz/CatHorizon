@@ -22624,7 +22624,7 @@
     }
   ],
   "sourceArchive": {
-    "requiredInputFiles": 4938,
+    "requiredInputFiles": 4940,
     "missingOrExcluded": [],
     "externalRecoveredTreeRequiredForBuild": false,
     "compiledInputManifest": "analysis/release-0.8.2-engine-inputs.json",
@@ -24972,6 +24972,15 @@
       "publicReportSanitized": false
     },
     {
+      "path": "analysis/release-0.8.2-docs-published.json",
+      "sha256": "e84992bed220e50fceab3a3146f3ab328bf8fd94a62deedcf0b0ac43ab4180c4",
+      "bytes": 3498,
+      "reason": "Completed 0.8.2 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "e84992bed220e50fceab3a3146f3ab328bf8fd94a62deedcf0b0ac43ab4180c4",
+      "localBytes": 3498,
+      "publicReportSanitized": false
+    },
+    {
       "path": "analysis/release-0.8.2-engine-build.json",
       "sha256": "a3e32f49116eb70689dec2b77b366faf8e951d24a87432b558e9663f5294488f",
       "bytes": 1891,
@@ -25008,12 +25017,21 @@
       "publicReportSanitized": false
     },
     {
+      "path": "analysis/release-0.8.2-publication-verification.json",
+      "sha256": "11772e21345301a941166a1e48916d90e1e8d0fc71d5a0a2b0d8d04bdeaacb41",
+      "bytes": 7140,
+      "reason": "Completed 0.8.2 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "11772e21345301a941166a1e48916d90e1e8d0fc71d5a0a2b0d8d04bdeaacb41",
+      "localBytes": 7140,
+      "publicReportSanitized": false
+    },
+    {
       "path": "analysis/release-0.8.2-release-notes.md",
-      "sha256": "d4878a2b85896b6bf14208630d39780716f9f3fa10558b432a39ccac9b0c9811",
-      "bytes": 5750,
+      "sha256": "2a67f6fbe9759114d2f203f458d108cac090dfb2684bea453a07e946b7d49d26",
+      "bytes": 5935,
       "reason": "0.8.2 changes and explicit limits",
-      "localSha256": "d4878a2b85896b6bf14208630d39780716f9f3fa10558b432a39ccac9b0c9811",
-      "localBytes": 5750,
+      "localSha256": "2a67f6fbe9759114d2f203f458d108cac090dfb2684bea453a07e946b7d49d26",
+      "localBytes": 5935,
       "publicReportSanitized": false
     },
     {
@@ -25090,11 +25108,11 @@
     },
     {
       "path": "analysis/version-0.8.2-validation.md",
-      "sha256": "06acaa28a572e16e656fed44c68dc9e4b8386bf1463c9046e2e40906ffa82599",
-      "bytes": 10718,
+      "sha256": "28b3b43edb66a3661a73d2a208839410493293e79788e6dfc34b89fb6e815741",
+      "bytes": 10960,
       "reason": "0.8.2 validation evidence with explicit scope and limitations",
-      "localSha256": "06acaa28a572e16e656fed44c68dc9e4b8386bf1463c9046e2e40906ffa82599",
-      "localBytes": 10718,
+      "localSha256": "28b3b43edb66a3661a73d2a208839410493293e79788e6dfc34b89fb6e815741",
+      "localBytes": 10960,
       "publicReportSanitized": false
     },
     {

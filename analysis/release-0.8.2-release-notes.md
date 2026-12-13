@@ -21,5 +21,6 @@
 - **CLI e `plugin-browser`:** proteção `Object.hasOwn`/`Object.create(null)` contra HTTP 500 em `/toString`/`/constructor`/`/valueOf`, `LARPCODE_DESKTOP_DISTRIBUTION=1` em `build_source.ps1`, rollback de rede em `session import`, `doctor` sem iniciar daemon em segundo plano, atomicidade/proteção de protótipo em `config.ts`; no `plugin-browser/src/external/`, WarpProxy default `socks5://127.0.0.1:40000`, limpeza de `attachFailures`, `screenshot` pós-scroll, `snapshot(boxes)` sem scroll, roteamento OOPIF em input/network, `press("+")` e acumulador O(N) em `cdp.ts`.
 
 ## Validação e limites
+- Publicada stable/latest em `v0.8.2` (commit `55b131339a6ba867a1d7bf7798a4ae0312181989`), com 21/21 assets verificados no [recibo remoto](release-0.8.2-publication-verification.json).
 - Provas completas de fonte, compilação, QA compilado (`15/15` chat UI, `6/6` modal provedores, `11/11` contratos CLI/HTTP) e wizard WebView2 (`13/13` sem instalar) em [version-0.8.2-validation.md](version-0.8.2-validation.md).
 - Nenhuma funcionalidade foi removida. Testes visuais e de contratos executados em perfis descartáveis sem inferência em modelos remotos ou modificação da instalação local atual.

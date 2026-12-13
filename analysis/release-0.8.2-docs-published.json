@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "version": "0.8.2",
+  "phase": "post-publication-branch-docs",
+  "recorded_at_utc": "2026-12-13T14:30:56.131339+00:00",
+  "publication": {
+    "tag": "v0.8.2",
+    "commit": "55b131339a6ba867a1d7bf7798a4ae0312181989",
+    "repository": "Drakksz/CatHorizon",
+    "assets_verified": 21,
+    "receipt": "analysis/release-0.8.2-publication-verification.json",
+    "receipt_sha256": "11772e21345301a941166a1e48916d90e1e8d0fc71d5a0a2b0d8d04bdeaacb41"
+  },
+  "pre_publication_freeze": {
+    "path": "analysis/release-0.8.2-docs-final.json",
+    "sha256": "95e0be4a6bb53e4a1cdcdab61d8d1dc239214f5505148fcdf5d5f400670a5f6a",
+    "bytes": 1439
+  },
+  "evidence": [
+    {
+      "path": "analysis/release-0.8.2-publication-verification.json",
+      "sha256": "11772e21345301a941166a1e48916d90e1e8d0fc71d5a0a2b0d8d04bdeaacb41",
+      "bytes": 7140
+    }
+  ],
+  "subjects": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 137987,
+      "sha256": "bad6c7fae27a3a756c4f24851b06d45f55b43dcffcf84105701350d663ad3027"
+    },
+    {
+      "path": "README.md",
+      "bytes": 59996,
+      "sha256": "aaa2cf61f52bb4404e3ae713bf2ecc2be4a46f4e969dba5311d91a7aba9d24c3"
+    },
+    {
+      "path": "USO.md",
+      "bytes": 60363,
+      "sha256": "32188191401c7135e5d21a6f67517f763381a71ce502a3a8a3acf7b1c91c4ac8"
+    },
+    {
+      "path": "ENTREGA.md",
+      "bytes": 90779,
+      "sha256": "f0ae8abd310c8df9380230857693a1e072cd3207a1db166b311e8e421a74e35a"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 25356,
+      "sha256": "f6c4ccd5f900187b2473fbfe6b82b994205687712b586b9eccbc6c430ee81f52"
+    },
+    {
+      "path": "docs/source-map.md",
+      "bytes": 33960,
+      "sha256": "748f3955d64b2ff7bfa434a0bede10c25f9c2ce43cb7dd11415d59fdf0c61b37"
+    },
+    {
+      "path": "analysis/version-0.8.2-validation.md",
+      "bytes": 10960,
+      "sha256": "28b3b43edb66a3661a73d2a208839410493293e79788e6dfc34b89fb6e815741"
+    },
+    {
+      "path": "analysis/release-0.8.2-release-notes.md",
+      "bytes": 5935,
+      "sha256": "2a67f6fbe9759114d2f203f458d108cac090dfb2684bea453a07e946b7d49d26"
+    }
+  ],
+  "previous_release_subjects": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "0d5b7a46e892376070492bfa48e90a4d024f376e99120850d9158011a63ae9a9",
+      "bytes": 135062
+    },
+    {
+      "path": "README.md",
+      "sha256": "2c6badc540e28f2079403625fa2f477531b63157444168b2436ae60e115d5e3e",
+      "bytes": 58870
+    },
+    {
+      "path": "USO.md",
+      "sha256": "4912c1ba94b22a6cc9e758df3c33b517450a576e4160dee26073127d4ddc11e0",
+      "bytes": 59345
+    },
+    {
+      "path": "ENTREGA.md",
+      "sha256": "2d0a781f5a6059fa83707cd4c7696254286ebcafdced696c08371503104f933d",
+      "bytes": 89798
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "f658e9ac92cb027bf9b14b75dacc41388be95e26ba81cb97121769c168011f1e",
+      "bytes": 24751
+    },
+    {
+      "path": "docs/source-map.md",
+      "sha256": "1ea056373d0ca8d743b8281cc94bb742c1c63f8119ca28aa1caf1efa920e0557",
+      "bytes": 33226
+    },
+    {
+      "path": "analysis/version-0.8.1-validation.md",
+      "sha256": "031210b2e8894053e143d30ceeeeb837cdf035a2b60f27acc0032541fc05d4c6",
+      "bytes": 3877
+    },
+    {
+      "path": "analysis/release-0.8.1-release-notes.md",
+      "sha256": "dc7e7c68cb318aefa3f4d4b1449e4a98b39ff4f732a3c9523994010fc6ac66d2",
+      "bytes": 1087
+    }
+  ]
+}

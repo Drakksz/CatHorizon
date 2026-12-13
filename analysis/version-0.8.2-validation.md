@@ -38,4 +38,4 @@ Escopo: corrigir definitivamente o bug do tamanho reduzido do chat e da barra de
 
 - Todas as verificações visuais, de contratos e do wizard rodaram em perfis descartáveis com fixtures loopback; não houve inferência remota em modelos LLM, nem alteração/instalação no perfil real `%LOCALAPPDATA%\CatHorizon` ou em `%LOCALAPPDATA%\Programs\CatHorizon`.
 - A instalação/reinstalação real sobre `%LOCALAPPDATA%\Programs\CatHorizon` fica pendente de execução/autorização do usuário.
-- O recibo remoto de publicação `0.8.2` será registrado em `analysis/release-0.8.2-publication-verification.json` após o upload e conferência byte a byte na release `v0.8.2`.
+- Publicação confirmada em `Drakksz/CatHorizon` como `latest`/estável: tag `v0.8.2`, commit `55b131339a6ba867a1d7bf7798a4ae0312181989`, 21/21 assets conferidos por SHA-256/tamanho e `release.json` + `SHA256SUMS` baixados e conferidos byte a byte no [recibo remoto](release-0.8.2-publication-verification.json). Tag, Source ZIP e assets publicados preservam o freeze pré-publicação (`release-0.8.2-docs-final.json`).

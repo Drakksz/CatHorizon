@@ -1,5 +1,7 @@
 # CatHorizon 0.8.2 — tamanho do chat e estabilidade geral
 
+A `0.8.2` foi publicada stable/latest, tag `v0.8.2`, commit `55b131339a6ba867a1d7bf7798a4ae0312181989`, com 21 assets conferidos no [recibo remoto](analysis/release-0.8.2-publication-verification.json). Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
+
 A conversa e o editor usam largura adequada (`960px` confortável, `680px` focado, `1200px` amplo e divisão equilibrada com o painel lateral), exibindo todos os controles do composer sem cortes em telas desktop e mantendo o seletor de modelo acessível com rolagem horizontal em janelas pequenas. A `0.8.2` também corrige problemas de streaming com Auto JB, roteamento Tor/WARP, gateway local `4199`, host Rust (tamanho mínimo/DPI/reinício com Tor), instalador/CLI (`stdout` limpo, proteção `/toString`) e browser externo CDP. Detalhes e limites em [validação 0.8.2](analysis/version-0.8.2-validation.md) e [notas 0.8.2](analysis/release-0.8.2-release-notes.md).
 
 ## Versão publicada 0.8.1
