@@ -1,6 +1,14 @@
 # CatHorizon — orientações para agentes
 
+## GitHub CLI no Windows — antes de pedir login
+
+Quando a tarefa exigir GitHub, confira a conta com `gh api user --hostname github.com --jq .login`. Se o `gh` não encontrar o login, verifique se o CatHorizon definiu `XDG_CONFIG_HOME` como `%LOCALAPPDATA%\CatHorizon\config`. Nesse caso, o `gh` procura a configuração na pasta interna antes de consultar `%APPDATA%\GitHub CLI`.
+
+Se o XDG for interno e não houver `GH_CONFIG_DIR` nem outra configuração explícita do GitHub, defina `GH_CONFIG_DIR` como `Join-Path $env:APPDATA 'GitHub CLI'` apenas no ambiente do processo filho `gh`. Repita a verificação e use o mesmo ajuste em cada nova chamada necessária. Preserve `XDG_CONFIG_HOME` e o ambiente permanente. Não leia nem copie tokens. Só peça novo login se a autenticação estiver ausente ou inválida no perfil correto. Falhas de rede ou de permissão no repositório não bastam para concluir isso.
+
 ## Versão 0.9.0 — revisão contextual, perguntas, Ultra Max, Matrix e pets
+
+A [v0.9.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.9.0) foi publicada como estável e mais recente no commit `8bd4311a75ae07fca3f2eae795ea0e486aec822d`. O [recibo remoto](analysis/release-0.9.0-publication-verification.json) confirma os 24 anexos. Mantenha a tag, os pacotes e os [documentos da publicação](analysis/release-0.9.0-docs-final.json) intactos.
 
 Atualização minor compatível sobre a `0.8.2`: a revisão editável com recuperação do original é um novo recurso. O envio automático é opcional e separado da preferência de ativação do Enhancer. As duas interfaces de perguntas usam a área do painel de conversa e reservam espaço para as ações. Ultra Max prioriza `max` quando anunciado pelo modelo e mostra a variante selecionada. O protocolo `WIRE_VERSION=2.3.0` não muda.
 

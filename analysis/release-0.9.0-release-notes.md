@@ -1,5 +1,7 @@
 # CatHorizon 0.9.0
 
+[Baixar a versão estável para Windows x64](https://github.com/Drakksz/CatHorizon/releases/tag/v0.9.0) · [Conferir os 24 anexos](release-0.9.0-publication-verification.json)
+
 ## Perguntas mais fáceis de ler e responder
 
 - O enunciado ganha contraste, as descrições quebram linha e as ações ficam fora da área de rolagem. Funciona nas visualizações clássica e experimental.

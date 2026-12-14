@@ -1,5 +1,7 @@
 # Documentação própria CatHorizon
 
+Os guias incorporados à [v0.9.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.9.0) correspondem ao motor publicado. A [verificação remota](../analysis/release-0.9.0-publication-verification.json) registra os 24 anexos.
+
 Na `0.9.0`, a página inicial de `/docs/` explica as perguntas, a comparação de rascunhos, o contexto da revisão, as consultas externas, a pausa do envio automático e o nível selecionado por Ultra Max. Em **Studio, pets e tokens**, veja as paletas Infinity Matrix e os controles dos pets. Ver [uso](../USO.md) e [validação](../analysis/version-0.9.0-validation.md). O HTML segue com `NOASSERTION`.
 
 A `0.8.2` foi publicada stable/latest, tag `v0.8.2`, commit `55b131339a6ba867a1d7bf7798a4ae0312181989`, com 21 assets conferidos no [recibo remoto](../analysis/release-0.8.2-publication-verification.json).

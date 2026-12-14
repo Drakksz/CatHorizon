@@ -1,5 +1,7 @@
 # Fontes dos guias CatHorizon
 
+Para a `0.9.0`, consulte os [hashes dos oito textos publicados](../analysis/release-0.9.0-docs-final.json) e os [hashes da revisão posterior na branch](../analysis/release-0.9.0-docs-published.json). O guia incorporado consta do [manifesto do motor](../analysis/release-0.9.0-engine-inputs.json).
+
 Na `0.9.0`, os guias de perguntas e revisão em `source/packages/v5-web/assets/docs/index.html` descrevem a interface incorporada em `_assets/route-DBga2CR2.js`, `_assets/logo-_3Tz97HL.js`, `_assets/br-CjnH2Nes.js`, `_assets/br-Cg4MZhzu.js` e `_assets/cathorizon-studio.css`. A máquina de revisão está em `_assets/cathorizon-enhancer-machine.js`. A rota `/_larpcode/prompt-enhancer/enhance` usa `server/src/handlers/gambiarra-prompt-enhancer.ts`, `core/src/session/prompt.ts` e `core/src/{cathorizon,gambiarra}-prompt-enhancer.ts`.
 
 O catálogo e a chuva Infinity Matrix estão em `_assets/gambiarra-glitch-fx-BstKj5Fg.js`, a seleção em `_assets/shell-LvijhyD3.js` e os pets em `_assets/cathorizon-studio.js`. Confira `tools/check_090_{questions,enhancer,visuals}.py`, `tools/test_090_review.cjs` e a [validação](../analysis/version-0.9.0-validation.md).

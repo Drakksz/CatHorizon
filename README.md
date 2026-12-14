@@ -6,7 +6,7 @@ O **Enhancer** diferencia um pedido novo de uma correção ou continuação. **C
 
 Em **Configurações > Aparência**, Infinity Matrix ganhou cinco paletas bicolores: Aurora, Órbita, Solar, Sakura e Glacial. Em **Pets**, veja o gato e o cachorro redesenhados no estilo do ícone CatHorizon, sozinhos ou em dupla.
 
-Windows x64: use `CatHorizon-Setup.exe` da [release correspondente](https://github.com/Drakksz/CatHorizon/releases) e confira o hash em `SHA256SUMS`. Veja [uso](USO.md), [entrega](ENTREGA.md), [notas](analysis/release-0.9.0-release-notes.md) e [validação](analysis/version-0.9.0-validation.md).
+Windows x64: [baixe o instalador da versão estável 0.9.0](https://github.com/Drakksz/CatHorizon/releases/download/v0.9.0/CatHorizon-Setup.exe) e confira o hash em [SHA256SUMS](https://github.com/Drakksz/CatHorizon/releases/download/v0.9.0/SHA256SUMS). Veja [uso](USO.md), [entrega](ENTREGA.md), [notas](analysis/release-0.9.0-release-notes.md) e [validação](analysis/version-0.9.0-validation.md).
 
 ## Histórico 0.8.2 — tamanho do chat e estabilidade geral
 

@@ -1,5 +1,7 @@
 # Usar CatHorizon — 0.9.0
 
+Na [release v0.9.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.9.0), baixe `CatHorizon-Setup.exe` para Windows x64. O instalador já inclui o conteúdo de `CatHorizon-Payload.zip`. [Como conferir o download](ENTREGA.md#conferir-o-download).
+
 ## Perguntas no chat
 
 Leia o enunciado e escolha uma opção ou digite uma resposta própria. Para selecionar várias alternativas, siga a indicação abaixo da pergunta. Textos longos e listas têm rolagem; **Próximo**, **Voltar** e **Enviar** ficam no rodapé. **Ctrl+Enter** executa a ação principal. As escolhas ficam guardadas enquanto você volta às etapas anteriores. O envio exige uma resposta para cada pergunta obrigatória. Se a conexão falhar, confira sua resposta e tente novamente.

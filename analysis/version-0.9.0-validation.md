@@ -64,7 +64,13 @@ A candidata incluía caminhos locais nos manifestos externos. A correção em `t
 
 `tools/run_090_delivery.py --freeze-docs` registra os oito documentos antes da sincronização de entrega. Depois do empacotamento, `tools/run_090_delivery.py dist/release-0.9.0 --snapshot github` compara o ZIP com os arquivos e o índice Git do snapshot preparado. `tools/check_090_updater.ts` recebe a pasta da distribuição e usa o leitor real do atualizador para conferir o manifesto, `SHA256SUMS` e o instalador x64 em modo offline.
 
-Este documento registra o estado anterior à publicação. A disponibilização dos artefatos no GitHub exige conferência remota própria.
+## Publicação verificada
+
+O pacote final passou na verificação com 4.967 entradas de procedência, 39 arquivos do payload e 13.234 arquivos de fontes correspondentes ao snapshot. O leitor do atualizador aceitou o manifesto, os checksums e o Setup x64 em modo offline. A cópia da Área de Trabalho passou na conferência dos 24 arquivos.
+
+A [v0.9.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.9.0) foi publicada como estável e mais recente no commit `8bd4311a75ae07fca3f2eae795ea0e486aec822d`. O [recibo remoto](release-0.9.0-publication-verification.json) registra os 24 nomes, tamanhos e hashes SHA-256 comparados com os dados do GitHub. Os downloads de `release.json` e `SHA256SUMS` coincidiram byte a byte com a entrega local. A tag e os anexos conservam a [revisão pré-publicação](release-0.9.0-docs-final.json).
+
+O GitHub CLI inicialmente não encontrou o login porque o `XDG_CONFIG_HOME` do CatHorizon mudou a busca da configuração. A validação com `gh api user --hostname github.com --jq .login` e a publicação em processos novos usaram o diretório padrão do Windows por meio de `GH_CONFIG_DIR` no processo filho. A orientação está em [AGENTS.md](../AGENTS.md).
 
 ## Limites
 

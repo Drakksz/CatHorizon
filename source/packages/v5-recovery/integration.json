@@ -22757,7 +22757,7 @@
     }
   ],
   "sourceArchive": {
-    "requiredInputFiles": 4967,
+    "requiredInputFiles": 4969,
     "missingOrExcluded": [],
     "externalRecoveredTreeRequiredForBuild": false,
     "compiledInputManifest": "analysis/release-0.9.0-engine-inputs.json",
@@ -25222,6 +25222,15 @@
       "publicReportSanitized": false
     },
     {
+      "path": "analysis/release-0.9.0-docs-published.json",
+      "sha256": "9f6e9e4963b2c8fd2908d87ca8b068e7b2d21dffb1dfbec52b647ad23f7dd69d",
+      "bytes": 3389,
+      "reason": "Completed 0.9.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "9f6e9e4963b2c8fd2908d87ca8b068e7b2d21dffb1dfbec52b647ad23f7dd69d",
+      "localBytes": 3389,
+      "publicReportSanitized": false
+    },
+    {
       "path": "analysis/release-0.9.0-engine-build.json",
       "sha256": "dd3be241ffe4bffdd4610a52feac9cd684ee95bcbdb9f2742e84665066ad7aee",
       "bytes": 1003,
@@ -25267,12 +25276,21 @@
       "publicReportSanitized": false
     },
     {
+      "path": "analysis/release-0.9.0-publication-verification.json",
+      "sha256": "a63aa48a2b9af340ffe0809eef43e2677b0ca9d8eb3ba926b089355da2d106f6",
+      "bytes": 7908,
+      "reason": "Completed 0.9.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "a63aa48a2b9af340ffe0809eef43e2677b0ca9d8eb3ba926b089355da2d106f6",
+      "localBytes": 7908,
+      "publicReportSanitized": false
+    },
+    {
       "path": "analysis/release-0.9.0-release-notes.md",
-      "sha256": "60473ef81e7c839e9333e68907da23bd5e9ec6c1e45539faf396fcc419091ac0",
-      "bytes": 2119,
+      "sha256": "84a55469bd633c8e021d3831e3b0dda4d4b613b8ef1e5958c7de53646f987e55",
+      "bytes": 2296,
       "reason": "0.9.0 changes and explicit limits",
-      "localSha256": "60473ef81e7c839e9333e68907da23bd5e9ec6c1e45539faf396fcc419091ac0",
-      "localBytes": 2119,
+      "localSha256": "84a55469bd633c8e021d3831e3b0dda4d4b613b8ef1e5958c7de53646f987e55",
+      "localBytes": 2296,
       "publicReportSanitized": false
     },
     {
@@ -25358,11 +25376,11 @@
     },
     {
       "path": "analysis/version-0.9.0-validation.md",
-      "sha256": "751a8d5f0a4e30ea748be4d95cc7d163f80322cc5a38783895be932d45b65197",
-      "bytes": 9486,
+      "sha256": "99332ef9416947582fa56d6f2df031a0f59b29345feba099816c90235ccc7fbd",
+      "bytes": 10547,
       "reason": "0.9.0 validation evidence with explicit scope and limitations",
-      "localSha256": "751a8d5f0a4e30ea748be4d95cc7d163f80322cc5a38783895be932d45b65197",
-      "localBytes": 9486,
+      "localSha256": "99332ef9416947582fa56d6f2df031a0f59b29345feba099816c90235ccc7fbd",
+      "localBytes": 10547,
       "publicReportSanitized": false
     },
     {
