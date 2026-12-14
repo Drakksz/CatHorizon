@@ -67,6 +67,9 @@ def main():
                  'QA_RUNNER':'github-hosted', 'RUNNER_OS':'Windows'}
     qa.require(sys.argv[1:] == ['--execute'] and sys.version_info[:2] == (3, 13) and
                all(os.environ.get(k) == v for k, v in expected.items()), 'Expected Windows 2025 hosted QA')
+    # Elevated WebView2 ignores WEBVIEW2_* environment overrides. The companion
+    # runner script pins the same port through a temporary HKLM policy.
+    os.environ['CATHORIZON_FIXED_CDP_PORT'] = '49222'
     pins = {k: qa.sha256(os.environ['QA_' + k.upper()]) for k in ('payload', 'host', 'engine', 'tool')}
     qa.require(qa.native.digest(qa.__file__) == pins['tool'], 'Native test identity differs')
     target = extract(qa.ROOT / 'dist/CatHorizon-Payload.zip', pins)

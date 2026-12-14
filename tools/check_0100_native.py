@@ -121,11 +121,11 @@ def stage(args, base, scratch, stack, report):
     return host, engine
 
 
-def reservation():
+def reservation(port=0):
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     try:
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-        sock.bind(('127.0.0.1', 0))
+        sock.bind(('127.0.0.1', port))
         return sock  # Never listen. Keep the proxy destination reserved for the entire test.
     except BaseException:
         sock.close()
@@ -579,7 +579,13 @@ async def lifecycle(host, engine, profile, env, args, report, protected_images=N
             for phase in ('initial', 'reopen'):
                 report['step'] = phase + '_startup'
                 record = report[phase] = {}
-                with reservation() as sock:
+                requested_cdp = os.environ.get('CATHORIZON_FIXED_CDP_PORT')
+                cdp_port = 0
+                if requested_cdp:
+                    require(requested_cdp.isdecimal() and 1024 <= int(requested_cdp) <= 65535,
+                            'Invalid fixed CDP port')
+                    cdp_port = int(requested_cdp)
+                with reservation(cdp_port) as sock:
                     port = sock.getsockname()[1]
                     switches = env['WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS'].replace(
                         '--remote-debugging-port=0 ', f'--remote-debugging-port={port} ')

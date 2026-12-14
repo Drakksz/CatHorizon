@@ -8,6 +8,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $phase = 'preflight'
+$cdpPort = '49222'
+$policyPath = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+$policyName = 'CatHorizon.Desktop'
+$policyValue = "--remote-debugging-port=$cdpPort"
 trap {
     [Console]::Error.WriteLine("CH0100_FIREWALL $phase $($_.InvocationInfo.ScriptLineNumber)")
     exit 1
@@ -19,6 +23,11 @@ if ($env:GITHUB_ACTIONS -ne 'true' -or $env:GITHUB_REPOSITORY -ne 'Drakksz/CatHo
 }
 if ($Mode -eq 'Remove') {
     $phase = 'remove'
+    if (Test-Path -LiteralPath $policyPath) {
+        $value = (Get-ItemProperty -LiteralPath $policyPath -Name $policyName -ErrorAction SilentlyContinue).$policyName
+        if ($null -ne $value -and $value -ne $policyValue) { throw 'Unexpected pre-existing WebView2 policy' }
+        if ($null -ne $value) { Remove-ItemProperty -LiteralPath $policyPath -Name $policyName -ErrorAction Stop }
+    }
     $rules = @(Get-NetFirewallRule -PolicyStore PersistentStore -ErrorAction Stop | Where-Object Group -eq $GroupId)
     foreach ($rule in $rules) {
         if ($rule.Name -notlike "$GroupId-*") { throw 'Unexpected firewall rule' }
@@ -49,6 +58,11 @@ $browsers = @(foreach ($root in @(${env:ProgramFiles(x86)}, $env:ProgramFiles, $
     }
 })
 if (!$browsers.Count) { throw 'WebView2 Runtime missing.' }
+$phase = 'policy'
+$existingPolicy = (Get-ItemProperty -LiteralPath $policyPath -Name $policyName -ErrorAction SilentlyContinue).$policyName
+if ($null -ne $existingPolicy) { throw 'WebView2 policy slot is already occupied.' }
+New-Item -ItemType Directory -Path $policyPath -Force | Out-Null
+New-ItemProperty -LiteralPath $policyPath -Name $policyName -PropertyType String -Value $policyValue -ErrorAction Stop | Out-Null
 $programs = @($DesktopExe, $EngineExe, "$env:SystemRoot\System32\conhost.exe",
     "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe") + $browsers
 $programs = @($programs | Sort-Object -Unique)
@@ -66,6 +80,8 @@ for ($i=0; $i -lt $programs.Count; $i++) {
             -Program $program -RemoteAddress $ranges | Out-Null
     }
     $phase = 'verify'
+    $policy = (Get-ItemProperty -LiteralPath $policyPath -Name $policyName -ErrorAction Stop).$policyName
+    if ($policy -ne $policyValue) { throw 'WebView2 CDP policy changed.' }
     $rule = Get-NetFirewallRule -PolicyStore ActiveStore -Name $name
     $image = [Environment]::ExpandEnvironmentVariables(($rule | Get-NetFirewallApplicationFilter).Program)
     $remote = @(($rule | Get-NetFirewallAddressFilter).RemoteAddress)
