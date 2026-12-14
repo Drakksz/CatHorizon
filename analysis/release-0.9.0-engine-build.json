@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "version": "0.9.0",
+  "responsible": "coordinator",
+  "baseCommit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+  "buildRevision": "20261213-215836-3e53cf",
+  "variant": "V5",
+  "target": "Cli",
+  "bun": "1.4.4",
+  "command": "powershell -NoProfile -File tools/build_source.ps1 -Target Cli -Variant V5 -Version 0.9.0",
+  "started": "2026-12-13T21:58:36.1743265-03:00",
+  "finished": "2026-12-13T21:59:45.5897335-03:00",
+  "local_build_result_sha256": "04f1d874b46d01766b3458fd322f86c52ed213d12f3486868eb0656c7051ad7d",
+  "success": true,
+  "exitCode": 0,
+  "artifacts": [
+    {"path":"cathorizon.exe","bytes":310166016,"sha256":"0bdcea3627b2620f9d07cd1a0a1181544f3695ccb29c71e2e821a18dbc978cba"},
+    {"path":"opencode.exe","bytes":310166016,"sha256":"0bdcea3627b2620f9d07cd1a0a1181544f3695ccb29c71e2e821a18dbc978cba"}
+  ],
+  "verification": "analysis/release-0.9.0-engine-verification.json",
+  "testsRun": false,
+  "productStarted": false,
+  "dependenciesInstalled": false
+}

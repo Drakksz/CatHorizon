@@ -537,6 +537,7 @@ import { t as Y } from "./button-OngjAQ2b.js";
 import { a as jt, i as Mt, n as Nt, o as Pt, r as Ft, t as It } from "./dialog-Doyo_TVA.js";
 import { t as Lt } from "./dist-BCzSB-0r.js";
 import { t as Rt } from "./menu-scroll-C9Vf7cAY.js";
+import * as PromptReview from "./cathorizon-enhancer-machine.js";
 import { t as zt } from "./text-input-D5cDrw0p.js";
 import { J as Bt, X as Vt, s as Ht } from "./session-message-BRfjdhv1.js";
 import { t as Ut } from "./session-8b-msFne.js";
@@ -4273,6 +4274,7 @@ function Eo(e, t) {
       type: `submit.retry`,
       alternate: e.snapshot.alternate,
       first: e.snapshot.first,
+      reviewedText: e.snapshot.reviewed ? e.snapshot.text : undefined,
       done: e.done
     }]
   } : Ro(e);
@@ -4431,6 +4433,7 @@ function Ao(e, t, n, r, i) {
       prompt: t.draft.prompt,
       context: t.draft.context,
       text: t.text,
+      reviewed: t.reviewed,
       images: t.draft.prompt.filter(e => e.type === `image`),
       selection: n,
       delivery: t.delivery,
@@ -4612,7 +4615,7 @@ function Wo(e) {
       }
       if (n.type === `submit.retry`) return r({
         type: `submit`,
-        snapshot: Go(e, n.alternate, n.first),
+        snapshot: Go(e, n.alternate, n.first, n.reviewedText),
         done: n.done
       });
       if (n.type === `hold.show`) return e.adapter.beforeSubmit?.(), n.session.handoff.hold({
@@ -4736,7 +4739,7 @@ function Wo(e) {
     submit(t, n) {
       return t.preventDefault(), new Promise(t => r({
         type: `submit`,
-        snapshot: Go(e, n?.alternate ?? !1, n?.first),
+        snapshot: Go(e, n?.alternate ?? !1, n?.first, n?.reviewedText),
         done: () => t()
       }));
     },
@@ -4765,7 +4768,7 @@ function Wo(e) {
     }
   };
 }
-function Go(e, t, n = !1) {
+function Go(e, t, n = !1, reviewedText) {
   let r = e.adapter.state,
     i = K(r.current()),
     a = $o(i),
@@ -4804,6 +4807,7 @@ function Go(e, t, n = !1) {
     },
     serialized: JSON.stringify(r.current()),
     text: a,
+    reviewed: o === `normal` && reviewedText === a,
     mode: o,
     alternate: t,
     delivery: s ? `queue` : e.delivery?.(t) ?? `steer`,
@@ -5123,6 +5127,7 @@ async function ls(e, t, n) {
       skills: r.skills,
       metadata: {
         displayText: r.displayText,
+        ...(t.reviewed && { promptEnhancerReviewed: true }),
         comments: r.comments,
         attachments: r.attachments,
         agent: t.selection.agent,
@@ -5420,7 +5425,7 @@ function gs(e, t) {
     }, {
       id: `ultra_max`,
       label: `Ultra Max`,
-      prefer: [`xhigh`, `max`, `high`, `thinking`]
+      prefer: [`max`, `xhigh`, `high`, `thinking`, `medium`, `balanced`, `low`, `minimal`, `none`]
     }];
   function ie() {
     try {
@@ -5438,7 +5443,10 @@ function gs(e, t) {
     if (e === "default") return;
     let n = ee.find(t => t.id === e);
     if (n) {
-      for (let e of n.prefer) if (t.includes(e)) return e;
+      for (const level of n.prefer) {
+        const variant = t.find(name => name.toLowerCase() === level);
+        if (variant) return variant;
+      }
       return e;
     }
   }
@@ -5448,10 +5456,10 @@ function gs(e, t) {
     if (t.loading) return;
     let n = ce(),
       r = t.selection.variant.current();
-    if (n !== "default" && !r) {
-      let e = se(n, t.selection.variant.list());
-      e && t.selection.variant.set(e);
-    }
+    if (n === `default`) return;
+    const resolved = se(n, t.selection.variant.list());
+    // A concrete variant saved on this model outranks the global picker preference.
+    if (resolved && (!r || (r === `ultra_max` && n === r && r !== resolved))) t.selection.variant.set(resolved);
   });
   let W = Wo({
       adapter: e,
@@ -5646,9 +5654,18 @@ function gs(e, t) {
             label: e.label
           })),
           current: () => {
-            let t = e.controls().model.preview?.variant ?? e.controls().model.selection.variant.current();
+            const model = e.controls().model;
+            const t = model.preview?.variant ?? model.selection.variant.current();
+            if (ce() === `ultra_max` && t === se(ce(), model.preview?.variants ?? model.selection.variant.list())) return ce();
             return t && t !== "default" ? oe(t) : ce();
           },
+          effective: () => {
+            const model = e.controls().model;
+            const variants = model.preview?.variants ?? model.selection.variant.list();
+            const variant = model.preview?.variant ?? model.selection.variant.current();
+            return variants.includes(variant) ? variant : undefined;
+          },
+          isPreferred: tier => tier === ce() && e.controls().model.selection.variant.current() === se(tier, e.controls().model.selection.variant.list()),
           onSelect: t => {
             let n = ee.some(e => e.id === t) ? t : `default`;
             le(n);
@@ -5696,6 +5713,7 @@ function gs(e, t) {
     });
   return Object.defineProperties(G, {
     model: { get: () => e.controls().model },
+    enhancerConnection: { get: () => i.conn },
     usageContext: {
       get: () => {
         const session = e.kind === `active-session` ? e.session() : null;
@@ -9059,41 +9077,78 @@ var cu = x(`<svg viewBox="0 0 24 24"width=13 height=13 fill=none stroke=currentC
     id: `auto`,
     name: `Auto (Inteligente)`,
     shortName: `Auto`,
-    description: `Detecta intenção + stack do workspace automaticamente e gera o prompt ideal sem exagero.`
+    description: `Clarifica o pedido no seu idioma, sem acrescentar requisitos.`
   }, {
     id: `architect`,
     name: `Arquiteto / Build Pro`,
     shortName: `Build Pro`,
-    description: `Transforma ideias de sites, apps, jogos e features em especificações completas de produção.`
+    description: `Organiza objetivos, componentes e restrições do projeto.`
   }, {
     id: `surgical`,
     name: `Cirúrgico / Debug`,
     shortName: `Debug`,
-    description: `Foco em causa raiz, arquivos exatos do projeto, correção mínima segura e verificação.`
+    description: `Separa os sintomas do comportamento esperado, sem presumir a causa.`
   }, {
     id: `ultra`,
     name: `Ultra / God Mode`,
     shortName: `Ultra`,
-    description: `Especificação XML completa (<objective>, <context>, <requirements>, <constraints>, <verification>).`
-  }],
-  [bu, xu] = l(!1),
-  [Su, Cu] = l(!1),
-  [wu, Tu] = l(`auto`),
-  [Eu, Du] = l(yu),
-  [Ou, ku] = l(``),
-  [Au, ju] = l(!1);
-function Mu() {
-  return bu();
+    description: `Estrutura o pedido em XML com as seções relevantes.`
+  }];
+// A new composer can mount while the previous connection is still hydrating.
+// Scope the settings, including custom rules, to its actual server.
+function enhancerPreferences(server) {
+  const [enabled, setEnabled] = l(false);
+  const [mode, setMode] = l(`auto`);
+  const [modes, setModes] = l(yu);
+  const [rules, setRules] = l(``);
+  const [ready, setReady] = l(false);
+  const [saving, setSaving] = l(false);
+  const selected = b(() => modes().find(item => item.id === mode()) ?? yu[0]);
+  let load, pending;
+  function refresh() {
+    const active = server();
+    if (!active || load) return pending;
+    const request = load = new AbortController();
+    setSaving(true);
+    pending = fetch(new URL(`/_larpcode/prompt-enhancer`, active.http.url), {
+      headers: Iu(active), signal: AbortSignal.any([request.signal, AbortSignal.timeout(6000)])
+    }).then(async response => {
+      const result = response.ok && await response.json();
+      if (request !== load || typeof result?.enabled !== `boolean`) return;
+      setEnabled(result.enabled);
+      setMode(result.mode || `auto`);
+      setModes(Array.isArray(result.modes) && result.modes.length ? result.modes : yu);
+      setRules(typeof result.customInstructions === `string` ? result.customInstructions : ``);
+      setReady(true);
+    }).catch(() => {
+      if (request === load) setReady(false);
+    }).finally(() => {
+      if (request === load) { load = undefined; setSaving(false); }
+    });
+    return pending;
+  }
+  _(() => {
+    server();
+    setReady(false);
+    setEnabled(false);
+    setSaving(false);
+    refresh();
+    s(() => { load?.abort(); load = pending = undefined; });
+  });
+  return { enabled, setEnabled, mode, setMode, modes, rules, setRules, ready, saving, setSaving, selected, refresh };
 }
-function Nu() {
-  return wu();
+const autoSendKey = `cathorizon:enhancer:auto-send`;
+const [autoSend, setAutoSend] = l((() => {
+  try { return localStorage.getItem(autoSendKey) === `true`; } catch { return false; }
+})());
+function toggleAutoSend() {
+  const next = !autoSend();
+  try { localStorage.setItem(autoSendKey, String(next)); }
+  catch { te({ title: `Não foi possível salvar a preferência de envio.` }); return; }
+  setAutoSend(next);
 }
-function Pu() {
-  let e = wu();
-  return Eu().find(t => t.id === e) ?? yu[0];
-}
-function Fu(e) {
-  ju(e);
+function enhancerNotice(title) {
+  te({ title });
 }
 function Iu(e) {
   if (!e?.http) return {};
@@ -9112,7 +9167,7 @@ async function Lu(e, t, n) {
     },
     body: JSON.stringify({
       text: t.text,
-      mode: t.mode ?? wu(),
+      mode: t.mode,
       directory: t.directory,
       sessionID: t.sessionID,
       attachmentNames: t.attachmentNames,
@@ -9122,69 +9177,37 @@ async function Lu(e, t, n) {
   });
   return r.ok ? await r.json() : null;
 }
-async function Ru(e, t) {
-  if (!(!e?.http?.url || !t.trim())) try {
-    await fetch(new URL(`/_larpcode/prompt-enhancer/enhance`, e.http.url), {
-      method: `POST`,
-      headers: {
-        ...Iu(e),
-        "content-type": `application/json`
-      },
-      body: JSON.stringify({
-        text: t,
-        markOnly: !0
-      })
-    });
-  } catch {}
+async function markReviewed(server, text, sessionID, signal) {
+  const response = await fetch(new URL(`/_larpcode/prompt-enhancer/enhance`, server.http.url), {
+    method: `POST`,
+    headers: { ...Iu(server), 'content-type': `application/json` },
+    body: JSON.stringify({ text, sessionID, markOnly: true }),
+    signal
+  });
+  return response.ok && (await response.json()).marked === true;
 }
 function zu(e) {
-  let t = Et(),
-    n = Ge(),
-    i = bu,
-    a = xu,
-    o = Su,
-    c = Cu,
-    [f, p] = l(!1),
-    [h, g] = l(!1),
-    v = wu,
-    x = Tu,
-    S = Eu,
-    T = Du,
-    E = Ou,
-    D = ku,
-    O = b(() => h() || Au()),
-    k = b(() => {
-      let e = t.list.find(e => `http` in e && e.http?.url);
-      return e && `http` in e ? e : void 0;
-    }),
-    A = (e = k()) => Iu(e),
-    j = async () => {
-      let e = k();
-      if (e?.http?.url) try {
-        let t = await fetch(new URL(`/_larpcode/prompt-enhancer`, e.http.url), {
-          headers: A(e)
-        });
-        if (!t.ok) return;
-        let n = await t.json();
-        a(n.enabled === !0), n.mode && x(n.mode), Array.isArray(n.modes) && n.modes.length > 0 && T(n.modes), typeof n.customInstructions == `string` && D(n.customInstructions), c(!0);
-      } catch {}
-    };
-  _(() => {
-    k() && j();
-  });
+  const n = Ge(), k = e.server, A = Iu, O = () => e.busy;
+  const { enabled: i, setEnabled: a, ready: o, saving: f, setSaving: p, mode: v, setMode: x,
+    modes: S, rules: E, setRules: D, selected: L, refresh: j } = e.preferences;
   let N = async () => {
       let e = k();
       if (!e?.http?.url || f()) return;
+      if (!o()) return j();
       let t = !i();
       p(!0);
       try {
         let n = await fetch(new URL(`/_larpcode/prompt-enhancer?enabled=${+!!t}`, e.http.url), {
           method: `POST`,
+          signal: AbortSignal.timeout(6000),
           headers: A(e)
         });
-        if (!n.ok) return;
+        if (!n.ok) throw new Error();
         let r = await n.json();
-        r.ok && a(r.enabled === !0), c(!0);
+        if (!r.ok || r.enabled !== t) throw new Error();
+        if (k() === e) a(r.enabled);
+      } catch {
+        enhancerNotice(`Não foi possível alterar o Enhancer. Tente novamente.`);
       } finally {
         p(!1);
       }
@@ -9194,8 +9217,9 @@ function zu(e) {
       if (!(!t?.http?.url || f())) {
         p(!0);
         try {
-          if (!(await fetch(new URL(`/_larpcode/prompt-enhancer`, t.http.url), {
+          const response = await fetch(new URL(`/_larpcode/prompt-enhancer`, t.http.url), {
             method: `POST`,
+            signal: AbortSignal.timeout(6000),
             headers: {
               ...A(t),
               "content-type": `application/json`
@@ -9203,49 +9227,19 @@ function zu(e) {
             body: JSON.stringify({
               mode: e
             })
-          })).ok) return;
-          x(e);
+          });
+          if (!response.ok || (await response.json()).mode !== e) throw new Error();
+          if (k() === t) x(e);
+        } catch {
+          enhancerNotice(`Não foi possível salvar o modo. Tente novamente.`);
         } finally {
           p(!1);
         }
       }
     },
-    F = async () => {
-      let t = k();
-      if (!t?.http?.url || h() || e.disabled) return;
-      let n = (e.getText?.() ?? ``).trim();
-      if (n) {
-        g(!0);
-        try {
-          let r = await fetch(new URL(`/_larpcode/prompt-enhancer/enhance`, t.http.url), {
-            method: `POST`,
-            headers: {
-              ...A(t),
-              "content-type": `application/json`
-            },
-            body: JSON.stringify({
-              text: n,
-              mode: v(),
-              force: !0
-            })
-          });
-          if (!r.ok) return;
-          let i = await r.json();
-          i.ok && typeof i.enhanced == `string` && i.enhanced.trim() && e.onApplyEnhanced?.(i.enhanced);
-        } finally {
-          g(!1);
-        }
-      }
+    F = () => {
+      if (!e.disabled && !f()) e.improve?.();
     };
-  r(() => {
-    let t = t => {
-      if ((t.ctrlKey || t.metaKey) && t.shiftKey && t.key.toLowerCase() === `e`) {
-        if (!(e.getText?.() ?? ``).trim()) return;
-        t.preventDefault(), F();
-      }
-    };
-    window.addEventListener(`keydown`, t), s(() => window.removeEventListener(`keydown`, t));
-  });
   let I = () => {
       let e = k();
       if (!e?.http?.url) return;
@@ -9256,8 +9250,10 @@ function zu(e) {
           return E();
         },
         onSave: async e => {
-          (await fetch(new URL(`/_larpcode/prompt-enhancer`, t), {
+          if (k()?.http.url !== t || e.length > 16000) throw new Error();
+          const response = await fetch(new URL(`/_larpcode/prompt-enhancer`, t), {
             method: `POST`,
+            signal: AbortSignal.timeout(6000),
             headers: {
               ...r,
               "content-type": `application/json`
@@ -9265,11 +9261,12 @@ function zu(e) {
             body: JSON.stringify({
               customInstructions: e
             })
-          })).ok && D(e);
+          });
+          if (!response.ok || (await response.json()).customInstructions !== e) throw new Error();
+          if (k()?.http.url === t) D(e);
         }
       }));
-    },
-    L = b(() => S().find(e => e.id === v()) ?? yu[0]);
+    };
   return (() => {
     var t = hu();
     return C(t, m(Y, {
@@ -9287,12 +9284,15 @@ function zu(e) {
       get "aria-pressed"() {
         return i();
       },
-      "aria-label": `Toggle Prompt Enhancer`,
+      get "aria-label"() {
+        return o() ? `Prompt Enhancer` : `Recarregar configurações do Enhancer`;
+      },
       get title() {
-        return M(() => !!i())() ? `Prompt Enhancer ativo (${L().name}) — reformula visualmente seu prompt antes de enviar` : `Prompt Enhancer desativado (${L().name}) — clique para ativar`;
+        if (!o()) return `Recarregar configurações do Enhancer`;
+        return i() ? `${L().name} · ${autoSend() ? `Envio automático` : `Revisar antes de enviar`}` : `Ativar Prompt Enhancer (${L().name})`;
       },
       get disabled() {
-        return !o() || f();
+        return e.disabled || f();
       },
       onClick: N,
       get children() {
@@ -9324,10 +9324,10 @@ function zu(e) {
           class: `px-0`,
           style: {
             height: `28px`,
-            width: `20px`
+            width: `28px`
           },
           get disabled() {
-            return !o() || f();
+            return !o() || f() || e.disabled;
           },
           get "aria-label"() {
             return `Modo do Prompt Enhancer (${L().name})`;
@@ -9345,9 +9345,9 @@ function zu(e) {
         }), m(X.Portal, {
           get children() {
             return m(X.Content, {
-              class: `gb-rich-menu min-w-[290px] max-w-[350px]`,
+              class: `gb-rich-menu ch-enhancer-menu`,
               get children() {
-                return [m(X.Group, {
+                const items = () => [m(X.Group, {
                   get children() {
                     return [m(X.GroupLabel, {
                       class: `px-2.5 py-1 text-[11px] opacity-65`,
@@ -9382,22 +9382,28 @@ function zu(e) {
                   class: `my-1`
                 }), m(d, {
                   get when() {
-                    return !!e.onApplyEnhanced;
+                    return !!e.improve;
                   },
                   get children() {
                     return m(X.Item, {
                       class: `gb-rich-menu-action`,
                       get disabled() {
-                        return h() || e.disabled || !(e.getText?.() ?? ``).trim();
+                        return e.disabled || !e.getText?.().trim();
                       },
                       onSelect: () => void F(),
                       get children() {
                         return [du(), (() => {
                           var e = fu();
-                          return C(e, () => h() ? `Melhorando rascunho…` : `Melhorar rascunho agora`), e;
+                          return C(e, `Melhorar rascunho agora`), e;
                         })(), pu()];
                       }
                     });
+                  }
+                }), m(X.Item, {
+                  class: `gb-rich-menu-action ch-enhancer-send`,
+                  onSelect: toggleAutoSend,
+                  get children() {
+                    return [m(J, { get name() { return autoSend() ? `check` : `eye`; }, size: `small` }), M(() => autoSend() ? `Envio automático: ligado` : `Envio automático: desligado`)];
                   }
                 }), m(X.Item, {
                   class: `gb-rich-menu-action`,
@@ -9409,10 +9415,14 @@ function zu(e) {
                       class: `shrink-0`
                     }), (() => {
                       var e = mu();
-                      return C(e, () => E().trim() ? `Regras customizadas (ativo)…` : `Adicionar regras customizadas…`), e;
+                      return C(e, () => E().trim() ? `Editar regras personalizadas…` : `Adicionar regras personalizadas…`), e;
                     })()];
                   }
                 })];
+                return m(Rt, {
+                  viewportClass: `ch-enhancer-options`,
+                  get children() { return items(); }
+                });
               }
             });
           }
@@ -9421,41 +9431,50 @@ function zu(e) {
     }), null), t;
   })();
 }
+const rulesSaveError = x(`<p class=ch-enhancer-rules-error role=alert>As regras não foram salvas. Tente novamente.</p>`);
 function Bu(e) {
   let t = Ge(),
     [n, r] = l(e.initialValue),
     [i, a] = l(!1),
+    [failed, setFailed] = l(false),
     o = async () => {
+      if (i()) return;
+      setFailed(false);
       a(!0);
       try {
         await e.onSave(n()), t.close();
+      } catch {
+        setFailed(true);
       } finally {
         a(!1);
       }
     };
   return m(It, {
     size: `large`,
-    class: `max-w-[640px]`,
+    class: `ch-enhancer-rules max-w-[640px]`,
     get children() {
       return [m(Mt, {
         get children() {
           return m(Pt, {
-            title: `Prompt Enhancer · Regras customizadas`,
-            description: `Preferências opcionais aplicadas em toda melhoria de prompt (ex: estilo de UI, stack preferida, convenções de código).`
+            title: `Prompt Enhancer · Regras personalizadas`,
+            description: `Defina preferências de linguagem e formato. O pedido atual tem prioridade sobre essas regras.`
           });
         }
       }), m(Nt, {
         class: `flex flex-col gap-3`,
         get children() {
-          return m(rn, {
+          return [m(rn, {
             class: `!w-full [&_textarea]:font-mono [&_textarea]:text-[12px]`,
             rows: 10,
+            maxLength: 16000,
+            "aria-label": `Regras personalizadas do Enhancer`,
+            get disabled() { return i(); },
             get value() {
               return n();
             },
-            placeholder: `Ex: Sempre priorizar estética dark minimalista, código TypeScript estrito, e pedir verificação automática ao final.`,
+            placeholder: `Ex.: Organize pedidos novos por objetivo. Nas continuações, destaque apenas o que mudou.`,
             onInput: e => r(e.currentTarget.value)
-          });
+          }), M(() => failed() && rulesSaveError())];
         }
       }), m(Ft, {
         get children() {
@@ -9522,7 +9541,7 @@ var Vu = x(`<svg><g><rect class=gb-brain-sheen x=-14 y=3 width=14 height=26 rx=4
     id: `ultra_max`,
     label: `Ultra Max`,
     short: `Ultra Max`,
-    desc: `Profundidade máxima: raciocínio exaustivo, auditoria total e código completo.`
+    desc: `Usa o maior nível de esforço disponível neste modelo. Pode levar mais tempo.`
   }],
   Qu = [4, 6, 8, 10, 12];
 function $u(e, t) {
@@ -9713,6 +9732,10 @@ function nd(e) {
       return n >= 0 ? n : 2;
     }),
     T = b(() => Zu[S()]),
+    effortLabel = b(() => {
+      const level = T().id === `ultra_max` && e.control.effective?.();
+      return level ? `${T().label} · ${level}` : T().label;
+    }),
     E = b(() => {
       let e = a();
       return e === null ? S() / (Zu.length - 1) : e;
@@ -9721,7 +9744,7 @@ function nd(e) {
     k = b(() => .86 + E() * .36),
     j = t => {
       let n = Zu[Math.max(0, Math.min(Zu.length - 1, Math.round(t)))];
-      n.id !== e.control.current() && e.control.onSelect(n.id);
+      if (n.id !== e.control.current() || n.id === `ultra_max` && !e.control.isPreferred?.(n.id)) e.control.onSelect(n.id);
     },
     M = () => {
       if (!g) return;
@@ -9801,7 +9824,7 @@ function nd(e) {
           t: void 0
         }), n;
       })()
-    })), C(s, () => T().label), C(n, m(d, {
+    })), C(s, effortLabel), C(n, m(d, {
       get when() {
         return t();
       },
@@ -9823,7 +9846,7 @@ function nd(e) {
               _ = s.nextSibling;
             e.addEventListener(`wheel`, F);
             var b = v;
-            typeof b == `function` ? N(b, e) : v = e, C(i, () => T().label), a.$$click = () => f(e => !e), s.addEventListener(`pointercancel`, z), s.$$pointerup = z, s.$$pointermove = R, s.$$pointerdown = L;
+            typeof b == `function` ? N(b, e) : v = e, C(i, effortLabel), a.$$click = () => f(e => !e), s.addEventListener(`pointercancel`, z), s.$$pointerup = z, s.$$pointermove = R, s.$$pointerdown = L;
             var O = x;
             return typeof O == `function` ? N(O, s) : x = s, C(l, m(td, {
               ratio: E,
@@ -9891,7 +9914,7 @@ function nd(e) {
                 h = D() ? `true` : `false`,
                 _ = Zu.length - 1,
                 v = S(),
-                y = T().label,
+                y = effortLabel(),
                 b = D() ? `true` : `false`,
                 x = `calc(20px + (100% - 40px) * ${E()})`,
                 C = `translate(-50%, -50%) scale(${k().toFixed(3)})`;
@@ -9920,8 +9943,8 @@ function nd(e) {
         a = T().id,
         o = T().id === `ultra_max` ? `true` : `false`,
         s = t(),
-        c = `${e.title ?? `Effort`}: ${T().label}`,
-        l = `${T().label} — clique para arrastar o cérebro ou use o scroll`;
+        c = `${e.title ?? `Effort`}: ${effortLabel()}`,
+        l = `${effortLabel()} — clique para ajustar ou use a roda do mouse`;
       return r !== n.e && w(i, `data-open`, n.e = r), a !== n.t && w(i, `data-tier`, n.t = a), o !== n.a && w(i, `data-ultra`, n.a = o), s !== n.o && w(i, `aria-expanded`, n.o = s), c !== n.i && w(i, `aria-label`, n.i = c), l !== n.n && w(i, `title`, n.n = l), n;
     }, {
       e: void 0,
@@ -10426,9 +10449,47 @@ function zd(e) {
     left: t.left
   };
 }
-var Bd = x(`<button type=button class=gb-pe-banner-btn title="Pausar envio para editar o prompt aprimorado (Esc)">Editar`),
-  Vd = x(`<button type=button class="gb-pe-banner-btn gb-pe-banner-btn-primary"title="Enviar agora (Enter)">Enviar agora ↵`),
-  Hd = x(`<div class=gb-pe-countdown aria-hidden=true>`),
+const comparePromptButton = x(`<button type=button class=gb-pe-banner-btn aria-haspopup=dialog>Comparar`);
+const comparePromptPane = x(`<section class=ch-enhancer-pane><h3></h3><pre dir=auto tabindex=0 data-scrollable></pre></section>`);
+function PromptComparison(props) {
+  const dialog = Ge();
+  function pane(label, text) {
+    const section = comparePromptPane();
+    const heading = section.firstElementChild;
+    const content = section.lastElementChild;
+    heading.textContent = label;
+    content.setAttribute(`aria-label`, label);
+    content.textContent = text;
+    return section;
+  }
+  return m(It, {
+    size: `large`, class: `ch-enhancer-comparison`,
+    get children() {
+      return [m(Mt, {
+        get children() {
+          return m(Pt, { title: `Comparar versões`, description: props.detail });
+        }
+      }), m(Nt, {
+        class: `ch-enhancer-panes`,
+        get children() {
+          return [pane(`Original`, props.original), pane(`Versão atual`, props.current)];
+        }
+      }), m(Ft, {
+        get children() {
+          return [m(Y, {
+            type: `button`, variant: `ghost`, children: `Restaurar original`,
+            onClick: () => { dialog.close(); props.restore(); }
+          }), m(Y, {
+            type: `button`, variant: `submit`, children: `Voltar ao editor`, onClick: () => dialog.close()
+          })];
+        }
+      })];
+    }
+  });
+}
+var Bd = x(`<button type=button class=gb-pe-banner-btn title="Recuperar o rascunho anterior">Restaurar original`),
+  Vd = x(`<button type=button class="gb-pe-banner-btn gb-pe-banner-btn-primary" title="Enviar esta versão (Enter)">Enviar`),
+  Hd = x(`<button type=button class=gb-pe-banner-btn title="Interromper o envio automático (Esc)">Pausar`),
   Ud = x(`<div class=gb-pe-banner role=status aria-live=polite><div class=gb-pe-beam aria-hidden=true></div><div class=gb-pe-banner-left><svg viewBox="0 0 24 24"width=13 height=13 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M19 3v4M21 5h-4"></path></svg><span class=gb-pe-banner-title></span><span class=gb-pe-banner-mode></span></div><div class=gb-pe-banner-actions>`),
   Wd = x(`<div class="pointer-events-none absolute inset-x-0 top-0 ps-4 pe-[var(--composer-scroll-end)] pt-4 text-[13px] font-[440] leading-5 text-v2-text-text-faint"style=text-align:start>`),
   Gd = x(`<div class="flex shrink-0 items-center">`),
@@ -10483,9 +10544,29 @@ var Bd = x(`<button type=button class=gb-pe-banner-btn title="Pausar envio para 
   Ef = 6,
   Df = 28,
   Of = 80;
+// Keep structured mentions and offsets when replacing the text of a draft. If a
+// reference disappeared, the proposed rewrite cannot safely replace the draft.
+function enhancedParts(text, parts) {
+  const result = [];
+  let start = 0;
+  function append(end) {
+    if (end > start) result.push({ type: `text`, content: text.slice(start, end), start, end });
+  }
+  for (const part of parts) {
+    if (part.type === `text` || q(part)) continue;
+    const index = part.content && text.indexOf(part.content, start);
+    if (typeof index !== `number` || index < 0) return;
+    append(index);
+    start = index + part.content.length;
+    result.push({ ...part, start: index, end: start });
+  }
+  append(text.length);
+  return result;
+}
 function kf(e) {
   let t = qe(),
     i = on(),
+    dialogs = Ge(),
     a = (() => {
       try {
         return Et();
@@ -10509,23 +10590,23 @@ function kf(e) {
     v,
     x,
     D,
-    [k, P] = l(`idle`),
-    [F, I] = l(`Auto`),
-    L = 0,
-    R,
-    z,
-    B,
-    V = ``,
-    H,
-    U = !1,
+    [review, setReview] = l(PromptReview.idle),
+    dispatchReview = event => setReview(state => PromptReview.transition(state, event)),
+    k = () => review().phase,
+    F = () => review().detail ?? ``,
+    processing = () => k() === `loading` || k() === `reformulating` || k() === `sending`,
+    sendTimer,
     usageButton,
     usageController,
     usageAnchor,
     usageModule,
-    ee = () => {
-      let e = a?.list.find(e => `http` in e && e.http?.url);
-      return e && `http` in e ? e : void 0;
-    },
+    ee = b(() => {
+      const connection = e.controller.enhancerConnection ?? a?.list.find(item => a.current(item));
+      const http = connection && Tt.http(connection);
+      return http?.url ? { http } : undefined;
+    }),
+    preferences = enhancerPreferences(ee),
+    comparisonID = `prompt-comparison-${f}`,
     te = () => {
       try {
         return o?.location.default().directory;
@@ -10567,124 +10648,179 @@ function kf(e) {
       else if (typeof n.setContext === `function`) n.setContext(t);
       else if (typeof usageController?.setSession === `function` && t.sessionID) usageController.setSession(t.sessionID);
     },
-    re = e => {
-      g && (g.textContent = e, g.dispatchEvent(new InputEvent(`input`, {
-        bubbles: !0,
-        inputType: `insertText`,
-        data: e
-      })), v && (v.scrollTop = v.scrollHeight));
+    draftScope = () => {
+      const context = usageContext();
+      return JSON.stringify([context.sessionID ?? null, context.location?.directory, ee()?.http.url]);
     },
-    ie = () => {
-      R &&= (R.abort(), void 0), z !== void 0 && (clearTimeout(z), z = void 0), B !== void 0 && (cancelAnimationFrame(B), B = void 0);
+    editing = () => PromptReview.isReview(review()),
+    canSend = () => !e.disabled && !e.readOnly && e.controller.canSubmit(),
+    pause = () => {
+      clearInterval(sendTimer);
+      dispatchReview({ type: `pause` });
     },
-    ae = () => {
-      ie(), P(`idle`), Fu(!1), H = void 0;
+    reset = (type = `reset`) => {
+      clearInterval(sendTimer);
+      review().attempt?.abort();
+      dispatchReview({ type });
+      if (dialogs.active?.id === comparisonID) dialogs.close(comparisonID);
     },
-    oe = t => {
-      let n = k();
-      if (n === `idle`) return;
-      L += 1;
-      let r = V;
-      ae(), t && r ? (re(r), U = !1) : (n === `ready` || n === `revealing`) && (U = !0), requestAnimationFrame(() => e.controller.restoreFocus());
+    replaceDraft = (text, parts) => {
+      e.controller.onInput(text, [...parts, ...e.controller.attachments()], text.length);
+      if (v) v.scrollTop = 0;
     },
-    se = () => {
-      let t = k();
-      if (t === `idle`) return;
-      let n = H,
-        r = V;
-      if (L += 1, ae(), t === `reformulating` && r) {
-        U = !1, Ru(ee(), r).finally(() => {
-          e.controller.submit(n);
-        });
-        return;
-      }
-      U = !1, e.controller.submit(n);
+    restore = () => {
+      const original = review().draft;
+      if (editing() && original?.scope === draftScope()) replaceDraft(original.text, original.parts);
+      reset();
+      e.controller.restoreFocus();
     },
-    ce = (e, t) => new Promise(n => {
-      let r = e.length;
-      if (!g || r === 0) {
-        n(t === L);
-        return;
-      }
-      let i = Math.min(620, Math.max(360, r * .45)),
-        a = performance.now(),
-        o = s => {
-          if (t !== L) {
-            n(!1);
-            return;
-          }
-          let c = Math.min(1, (s - a) / i),
-            l = 1 - (1 - c) ** 3,
-            u = c >= 1 ? r : Math.max(1, Math.floor(r * l));
-          re(e.slice(0, u)), c < 1 ? B = requestAnimationFrame(o) : (B = void 0, n(!0));
-        };
-      B = requestAnimationFrame(o);
-    }),
-    le = t => {
-      if (K() === 'normal' && parseLocalAction(e.controller.value())) {
-        e.controller.submit(t);
-        return;
-      }
-      let n = k();
-      if (n === `ready`) {
-        se();
-        return;
-      }
-      if (n !== `idle`) return;
-      let r = e.controller.value().trim(),
-        i = ee(),
-        a = /(?:^|\s)#(?:raw|noenhance|skip)\b/i.test(r);
-      if (!Mu() || K() !== `normal` || e.disabled || e.readOnly || !r || r.startsWith(`/`) || a || !i?.http?.url) {
-        U = !1, e.controller.submit(t);
-        return;
-      }
-      if (U) {
-        U = !1, Ru(i, r).finally(() => {
-          e.controller.submit(t);
-        });
-        return;
-      }
-      let o = ++L,
-        s = Pu(),
-        c = Nu(),
-        l = e.controller.attachments().map(e => e.filename || e.mime || `attachment`).filter(Boolean);
-      V = e.controller.value(), H = t, I(s.shortName), P(`reformulating`), Fu(!0);
-      let u = new AbortController();
-      R = u, (async () => {
-        try {
-          let n = await Lu(i, {
-            text: r,
-            mode: c,
-            directory: te(),
-            sessionID: ne(),
-            attachmentNames: l.length > 0 ? l : void 0,
-            force: !1
-          }, u.signal);
-          if (o !== L) return;
-          let a = typeof n?.enhanced == `string` ? n.enhanced.trim() : ``;
-          if (!n?.ok || n.skipped || !a || a === r) {
-            ae(), e.controller.submit(t);
-            return;
-          }
-          if (P(`revealing`), !(await ce(a, o)) || o !== L) return;
-          P(`ready`), z = setTimeout(() => {
-            if (o !== L) return;
-            let t = H;
-            ae(), U = !1, e.controller.submit(t);
-          }, 1150);
-        } catch {
-          if (o !== L) return;
-          ae(), e.controller.submit(t);
+    compare = () => {
+      const draft = review().draft;
+      if (!editing() || draft?.scope !== draftScope()) return;
+      pause();
+      const current = e.controller.value();
+      const detail = F();
+      dialogs.show(() => m(PromptComparison, {
+        original: draft.text, current, detail,
+        restore: () => {
+          if (draft === review().draft && current === e.controller.value()) restore();
         }
-      })();
+      }), () => {
+        if (g?.isConnected && !dialogs.active && draft.scope === draftScope()) e.controller.restoreFocus();
+      }, comparisonID);
+    },
+    sendReviewed = async (options = review().draft?.delivery) => {
+      const previous = review();
+      if (!previous.draft || previous.phase === `sending` || previous.draft.scope !== draftScope() || !canSend()) return;
+      pause();
+      previous.attempt?.abort();
+      const attempt = new AbortController();
+      const text = e.controller.value();
+      dispatchReview({ type: `send`, attempt });
+      if (review().attempt !== attempt) return;
+      try {
+        const signal = AbortSignal.any([attempt.signal, AbortSignal.timeout(5000)]);
+        const sessionID = usageContext().sessionID;
+        if (preferences.enabled() && sessionID && !await markReviewed(ee(), text, sessionID, signal)) throw new Error();
+        if (review().attempt !== attempt) return;
+        if (previous.draft.scope !== draftScope() || text !== e.controller.value() || !canSend()) throw new Error();
+        e.controller.submit({ ...options, reviewedText: text });
+        dispatchReview({ type: `sent`, attempt });
+      } catch {
+        if (review().attempt !== attempt) return;
+        dispatchReview({ type: `failed`, attempt });
+        enhancerNotice(`Envio interrompido. Seu rascunho foi mantido.`);
+      }
+    },
+    improve = async (manual, options) => {
+      if (k() !== `idle` || e.readOnly || e.disabled) return;
+      const server = ee();
+      const text = e.controller.value();
+      const skip = K() !== `normal` || !text.trim() || text.trimStart().startsWith(`/`) ||
+        parseLocalAction(text) || /(?:^|\s)#(?:raw|noenhance|skip)\b/i.test(text);
+      if (skip || !server) {
+        if (manual) enhancerNotice(`Use o Enhancer em um rascunho de texto.`);
+        else e.controller.submit(options);
+        return;
+      }
+      if (preferences.ready() && preferences.saving()) return enhancerNotice(`Aguarde enquanto o Enhancer salva suas preferências.`);
+      if (!manual && preferences.ready() && !preferences.enabled()) return e.controller.submit(options);
+      const attempt = new AbortController();
+      const original = { text, parts: e.controller.parts().filter(part => !q(part)).map(part => ({ ...part })),
+        scope: draftScope(), delivery: options };
+      dispatchReview({ type: `start`, attempt, draft: original });
+      try {
+        if (!preferences.ready()) {
+          await preferences.refresh();
+          if (review().attempt !== attempt) return;
+          if (!g?.isConnected || text !== e.controller.value() || original.scope !== draftScope() || e.disabled || e.readOnly) return reset();
+          if (!preferences.ready()) {
+            reset();
+            enhancerNotice(`Não foi possível carregar o Enhancer. Tente novamente ou use #raw para enviar sem revisão.`);
+            return;
+          }
+          if (!manual && !preferences.enabled()) {
+            reset();
+            if (canSend()) e.controller.submit(options);
+            return;
+          }
+        }
+        const mode = preferences.selected();
+        dispatchReview({ type: `loaded`, attempt, mode: mode.shortName });
+        const context = usageContext();
+        const names = e.controller.attachments().map(item => item.filename || item.mime).filter(Boolean);
+        const result = await Lu(server, {
+          text, mode: mode.id, force: manual,
+          directory: context.location?.directory ?? te(),
+          sessionID: context.sessionID ?? (e.controller.usageContext ? undefined : ne()),
+          attachmentNames: names.length ? names : undefined
+        }, AbortSignal.any([attempt.signal, AbortSignal.timeout(22000)]));
+        if (review().attempt !== attempt) return;
+        if (text !== e.controller.value() || original.scope !== draftScope() || K() !== `normal` || e.disabled || e.readOnly) return reset();
+        const next = typeof result?.enhanced === `string` ? result.enhanced : ``;
+        if (!result?.ok || !next.trim()) throw new Error();
+        if (result.skipped || next.trim() === text.trim()) {
+          reset();
+          if (manual) enhancerNotice(`O texto original foi mantido.`);
+          else if (canSend()) e.controller.submit({ ...options, reviewedText: text });
+          return;
+        }
+        const parts = enhancedParts(next, original.parts);
+        if (!parts || next.trimStart().startsWith(`/`) || parseLocalAction(next)) throw new Error();
+        const turn = result.turn === `followup` ? `Continuação` : result.turn === `initial` ? `Pedido inicial` : ``;
+        const detail = [turn, mode.shortName, result.engine === `local-compiler` ? `Local` : ``].filter(Boolean).join(` · `);
+        const automatic = !manual && autoSend() && !document.hidden && document.hasFocus() && !dialogs.active;
+        replaceDraft(next, parts);
+        dispatchReview({ type: `proposal`, attempt, detail, automatic });
+        if (document.activeElement === document.body && document.hasFocus() && !dialogs.active) g?.focus({ preventScroll: true });
+        if (automatic) sendTimer = setInterval(() => {
+          if (review().attempt !== attempt || k() !== `countdown`) return;
+          if (e.controller.value() !== next || !canSend() || document.hidden || !document.hasFocus() || dialogs.active || !autoSend()) return pause();
+          if (review().seconds > 1) dispatchReview({ type: `tick`, attempt });
+          else void sendReviewed();
+        }, 1000);
+      } catch {
+        if (review().attempt !== attempt) return;
+        dispatchReview({ type: `failed`, attempt });
+        enhancerNotice(`Não foi possível melhorar o texto. O original foi mantido.`);
+      }
+    },
+    le = options => {
+      if (editing()) {
+        if (parseLocalAction(e.controller.value()) || K() !== `normal`) {
+          reset();
+          return e.controller.submit(options);
+        }
+        return sendReviewed(options);
+      }
+      return improve(false, options);
     };
+  _(() => {
+    const draft = review().draft;
+    if (draft && (draft.scope !== draftScope() || K() !== `normal`)) reset();
+  });
   r(() => {
-    let e = e => {
-      let t = k();
-      t !== `idle` && (e.key === `Escape` ? (e.preventDefault(), e.stopPropagation(), oe(t === `reformulating`)) : e.key === `Enter` && !e.shiftKey && t === `ready` && (e.preventDefault(), e.stopPropagation(), se()));
+    const shortcut = event => {
+      if (event.isComposing || event.keyCode === 229 || event.defaultPrevented) return;
+      if (!p?.contains(event.target) && !(event.target === document.body && k() !== `idle`)) return;
+      if (event.key === `Escape` && (k() === `loading` || k() === `reformulating` || k() === `countdown`)) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (editing()) pause();
+        else restore();
+      } else if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === `e`) {
+        event.preventDefault();
+        if (!event.repeat && e.controller.value().trim()) void improve(true);
+      }
     };
-    window.addEventListener(`keydown`, e, !0), s(() => {
-      window.removeEventListener(`keydown`, e, !0), ae();
+    window.addEventListener(`keydown`, shortcut, true);
+    window.addEventListener(`blur`, pause);
+    document.addEventListener(`visibilitychange`, pause);
+    s(() => {
+      window.removeEventListener(`keydown`, shortcut, true);
+      window.removeEventListener(`blur`, pause);
+      document.removeEventListener(`visibilitychange`, pause);
+      reset(`dispose`);
     });
   });
   let [W, de] = Te({
@@ -10818,7 +10954,7 @@ function kf(e) {
     var L = p;
     typeof L == `function` ? N(L, a) : p = a, C(a, m(d, {
       get when() {
-        return k() !== `idle`;
+        return !!review().draft;
       },
       get children() {
         var e = Ud(),
@@ -10827,39 +10963,47 @@ function kf(e) {
           r = n.nextSibling,
           i = r.nextSibling,
           a = t.nextSibling;
-        return C(r, (() => {
-          var e = M(() => k() === `reformulating`);
-          return () => e() ? `Reformulando prompt…` : k() === `revealing` ? `Montando versão completa…` : `Prompt aprimorado · enviando…`;
-        })()), C(i, F), C(a, m(d, {
+        return C(r, () => {
+          if (k() === `loading`) return `Carregando preferências…`;
+          if (k() === `reformulating`) return `Melhorando o prompt…`;
+          if (k() === `sending`) return `Enviando…`;
+          if (k() === `countdown`) return `Envio automático em ${review().seconds} s`;
+          return `Revise antes de enviar`;
+        }), C(i, F), C(a, m(d, {
           get when() {
-            return k() === `ready`;
+            return editing();
           },
           get fallback() {
+            if (k() === `sending`) return null;
             return [(() => {
               var e = Yd();
-              return e.$$click = () => se(), e;
+              return e.$$click = () => sendReviewed(), y(() => e.disabled = !canSend()), e;
             })(), (() => {
               var e = Xd();
-              return e.$$click = () => oe(!0), e;
+              return e.$$click = restore, e;
             })()];
           },
           get children() {
             return [(() => {
-              var e = Bd();
-              return e.$$click = () => oe(!1), e;
+              const button = comparePromptButton();
+              button.$$click = compare;
+              return button;
             })(), (() => {
+              var e = Bd();
+              return e.$$click = restore, e;
+            })(), m(d, {
+              get when() { return k() === `countdown`; },
+              get children() {
+                const button = Hd();
+                button.$$click = pause;
+                return button;
+              }
+            }), (() => {
               var e = Vd();
-              return e.$$click = () => se(), e;
+              return e.$$click = () => sendReviewed(), y(() => e.disabled = !canSend()), e;
             })()];
           }
-        })), C(e, m(d, {
-          get when() {
-            return k() === `ready`;
-          },
-          get children() {
-            return Hd();
-          }
-        }), null), y(t => {
+        })), y(t => {
           var r = k(),
             i = k() === `reformulating` ? `gb-pe-banner-icon animate-spin` : `gb-pe-banner-icon`;
           return r !== t.e && w(e, `data-phase`, t.e = r), i !== t.t && w(n, `class`, t.t = i), t;
@@ -10958,7 +11102,8 @@ function kf(e) {
         i = e.controller.parts();
       be = Ad(be, t.currentTarget.firstChild && _a(n) ? Sd : xd).state;
       let a = n.length === 1 ? n[0].content : n.map(e => e.content).join(``);
-      !a.trim() && k() === `idle` && (U = !1), e.controller.onInput(a, i.some(q) ? [...n, ...i.filter(q)] : n, r);
+      if (editing()) a.trim() ? pause() : reset();
+      e.controller.onInput(a, i.some(q) ? [...n, ...i.filter(q)] : n, r);
     }, l.$$contextmenu = e => {
       let t = (e.target instanceof Element ? e.target : void 0)?.closest(`[data-mention="session"]`),
         n = t ? Af.get(t) : void 0,
@@ -11096,13 +11241,14 @@ function kf(e) {
         return e.activeModel;
       }
     }), null), C(P, m(zu, {
+      preferences,
+      server: ee,
       get disabled() {
-        return e.disabled || k() !== `idle`;
+        return e.disabled || e.readOnly || k() !== `idle`;
       },
+      get busy() { return k() === `reformulating`; },
       getText: () => e.controller.value(),
-      onApplyEnhanced: e => {
-        U = !0, re(e);
-      }
+      improve: () => improve(true)
     }), null), C(P, m(Y, {
       type: `button`,
       variant: `ghost-muted`,
@@ -11147,6 +11293,8 @@ function kf(e) {
           },
           get children() {
             return m(Bf, {
+              onSubmit: le,
+              get disabled() { return processing() || !canSend(); },
               get controller() {
                 return e.controller;
               },
@@ -11198,10 +11346,10 @@ function kf(e) {
             return u.submit.stopping();
           },
           get busy() {
-            return (u.submit.busy?.() ?? !1) || k() === `reformulating` || k() === `revealing`;
+            return (u.submit.busy?.() ?? !1) || processing();
           },
           get disabled() {
-            return M(() => !e.controller.canSubmit())() && k() === `idle`;
+            return !canSend() || processing();
           },
           get sendLabel() {
             return t.t(`ui.promptInput.send`);
@@ -11226,6 +11374,7 @@ function kf(e) {
           },
           get fallback() {
             return m(Hf, {
+              get busy() { return processing(); },
               get controller() {
                 return e.controller;
               },
@@ -11238,6 +11387,7 @@ function kf(e) {
             },
             get children() {
               return m(Hf, {
+                get busy() { return processing(); },
                 get controller() {
                   return e.controller;
                 },
@@ -11266,7 +11416,7 @@ function kf(e) {
         x = t.t(`ui.promptInput.label`),
         C = c.popover.type === `history` ? f : void 0,
         D = K() === `normal` ? `auto` : `ltr`,
-        O = !e.disabled && !e.readOnly && k() === `idle`,
+        O = !e.disabled && !e.readOnly && (k() === `idle` || editing()),
         j = K() === `normal` ? `sentences` : `off`,
         M = K() === `normal` ? `on` : `off`,
         N = fe() ? `enter` : void 0,
@@ -11274,8 +11424,7 @@ function kf(e) {
         F = {
           "font-mono! tracking-[-0.04px]": K() === `shell`,
           "opacity-50": e.disabled,
-          "gb-pe-editor-scanning": k() === `reformulating`,
-          "gb-pe-editor-revealing": k() === `revealing` || k() === `ready`
+          "gb-pe-editor-scanning": k() === `reformulating`
         },
         I = K() === `normal` ? `plaintext` : void 0,
         L = !!(fe() && K() === `shell`),
@@ -12294,9 +12443,8 @@ function Bf(e) {
           variant: `ghost-faint`,
           size: `small`,
           class: `me-3 gap-1.5 px-1.5 ![font-weight:530]`,
-          onClick: () => e.controller.submit({
-            alternate: !0
-          }),
+          get disabled() { return e.disabled; },
+          onClick: () => e.onSubmit({ alternate: true }),
           get children() {
             return [M(() => r === `steer` ? t.t(`ui.promptInput.steer`) : t.t(`ui.promptInput.queue`)), (() => {
               var t = Kd();
@@ -12377,7 +12525,7 @@ function Hf(e) {
       let r = n.submit.queue;
       return e.controller.mode() !== `normal` || !r ? t.t(`ui.promptInput.send`) : r.editing() ? t.t(`ui.promptInput.queue`) : r.alternate() ? r.delivery() === `queue` ? t.t(`ui.promptInput.queue`) : t.t(`ui.promptInput.steer`) : t.t(`ui.promptInput.send`);
     },
-    c = () => (n.submit.busy?.() ?? !1) && !n.submit.stopping();
+    c = () => (e.busy || n.submit.busy?.()) && !n.submit.stopping();
   return (() => {
     var r = bf(),
       s = r.firstChild;
@@ -12507,6 +12655,7 @@ function Hf(e) {
             "data-action": `composer-alternate-delivery`,
             variant: `neutral`,
             class: `h-11 rounded-xl px-4 text-[15px] leading-5`,
+            get disabled() { return e.busy; },
             onMouseDown: i,
             onClick: () => e.onSubmit ? e.onSubmit({
               alternate: !0
@@ -12522,7 +12671,7 @@ function Hf(e) {
           variant: `submit`,
           class: `h-11 gap-1.5 rounded-xl px-4 text-[15px] leading-5`,
           get disabled() {
-            return !e.controller.canSubmit();
+            return e.busy || !e.controller.canSubmit();
           },
           get "aria-busy"() {
             return c();

@@ -6,11 +6,11 @@ import { SessionInbox } from "@opencode/schema/session-inbox"
 import type { Session } from "@opencode/schema/session"
 import type { SessionMessage } from "@opencode/schema/session-message"
 import { FSUtil } from "@opencode/util/fs-util"
-import { and, desc, eq, inArray } from "drizzle-orm"
-import { Effect, Option, Schema } from "effect"
+import { and, desc, eq, inArray, lt } from "drizzle-orm"
+import { Cause, Effect, Option, Schema } from "effect"
 import path from "path"
 import { fileURLToPath } from "url"
-import { enhancePrompt } from "../cathorizon-prompt-enhancer.js"
+import { enhancePrompt, historyLine, HISTORY_SCAN_LIMIT, HISTORY_TURN_LIMIT, isLiteralPrompt } from "../cathorizon-prompt-enhancer.js"
 import { CatHorizonStudioState } from "../cathorizon-studio-state.js"
 import { Database } from "../database/database.js"
 import { GambiarraPromptEnhancer } from "../gambiarra-prompt-enhancer.js"
@@ -22,7 +22,7 @@ import { Skill } from "../skill.js"
 import { SessionBlob } from "./blob.js"
 import { AttachmentError, SkillNotFoundError } from "./error.js"
 import { withParts } from "./history.js"
-import { SessionMessageTable } from "./sql.js"
+import { SessionMessageTable, SessionTable } from "./sql.js"
 import { SessionStored } from "./stored.js"
 
 // Image types the resizer can decode; others such as HEIC and AVIF go to the provider unchanged.
@@ -39,48 +39,74 @@ export type Input = {
 
 /** Automatic rewriting must preserve commands, source code and literal output requests. */
 export function shouldBypassAutomaticEnhancement(authored: string) {
-  const text = authored.trim().normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
-  return [
-    /^[!/$`~>]|^[a-z_$][\w$.]*\(|^[a-z]+-[a-z][\w-]*(?:\s|$)/,
-    /^(?:create|alter|drop)\s+(?:or replace\s+)?(?:table|index|view|trigger|database|schema|function|procedure)\b/,
-    /^explain\s+(?:analyze\s+|query plan\s+)?(?:select|with|insert|update|delete)\b/,
-    /^make\s+[\w./:=+-]+$|^make\s+(?:-\S+|test|install|build|check|clean)(?:\s|$)|^(?:build|make)\s+--?\S/,
-    /\b(?:verbatim|exactly|literally|literalmente|exatamente|palavra por palavra)\b/,
-    /\b(?:return|output|print|answer|reply|respond|responda|retorne|devolva|imprima|usando)\s+(?:(?:with|in|em|com)\s+)?(?:only|just|apenas|somente|so)\b/,
-    /\b(?:only|somente|apenas|so)\s+(?:json|xml|yaml|csv|codigo|code)\b/,
-    /\b(?:single|one)\s+(?:line|word)\b|\b(?:uma unica|uma so)\s+(?:linha|palavra)\b/,
-    /(?:^|\s)#(?:raw|noenhance|skip)\b/,
-  ].some((rule) => rule.test(text))
+  return isLiteralPrompt(authored) || /(?:^|\s)#(?:raw|noenhance|skip)\b/i.test(authored)
 }
 
-export const loadRecentEnhancerHistory = Effect.fn("SessionPrompt.loadRecentEnhancerHistory")(function* (
+export const loadEnhancerContext = Effect.fn("SessionPrompt.loadEnhancerContext")(function* (
   sessionID: Session.ID,
+  revisionOnly = false,
 ) {
   const { db } = yield* Database.Service
+  // Both editor preview and admission can precede a staged revert's commit.
+  const session = yield* db
+    .select({ revert: SessionTable.revert, directory: SessionTable.directory })
+    .from(SessionTable)
+    .where(eq(SessionTable.id, sessionID))
+    .get()
+    .pipe(Effect.catch(() => Effect.succeed(undefined)))
+  if (!session) return
+  const turns: GambiarraPromptEnhancer.RecentHistoryTurn[] = []
+  const before = session.revert?.messageID
+  // A mark on an abandoned branch must not suppress a new draft after undo. Never send these IDs to a model.
+  const context = { directory: session.directory, recentHistory: turns, historyRevision: JSON.stringify([before, null]) }
+  const boundary = before
+    ? yield* db
+        .select({ seq: SessionMessageTable.seq })
+        .from(SessionMessageTable)
+        .where(and(eq(SessionMessageTable.session_id, sessionID), eq(SessionMessageTable.id, before)))
+        .get()
+        .pipe(Effect.catch(() => Effect.succeed(undefined)))
+    : undefined
+  if (before && !boundary) return context
   const rows = yield* db
     .select()
     .from(SessionMessageTable)
-    .where(and(eq(SessionMessageTable.session_id, sessionID), inArray(SessionMessageTable.type, ["user", "assistant"])))
+    .where(and(
+      eq(SessionMessageTable.session_id, sessionID),
+      inArray(SessionMessageTable.type, ["user", "assistant"]),
+      boundary ? lt(SessionMessageTable.seq, boundary.seq) : undefined,
+    ))
     .orderBy(desc(SessionMessageTable.seq))
-    .limit(12)
+    .limit(revisionOnly ? 1 : HISTORY_SCAN_LIMIT)
     .all()
     .pipe(Effect.catch(() => Effect.succeed([])))
-  if (rows.length === 0) return [] as GambiarraPromptEnhancer.RecentHistoryTurn[]
-  const hydrated = yield* withParts(db, rows).pipe(Effect.catch(() => Effect.succeed(rows)))
-  const turns: GambiarraPromptEnhancer.RecentHistoryTurn[] = []
-  const recentFiles = new Set<string>()
-  for (const row of [...hydrated].reverse()) {
+  if (rows.length === 0) return context
+  context.historyRevision = JSON.stringify([before, rows[0].id])
+  if (revisionOnly) return context
+  // Optional history hydration can fail as a defect. Never turn cancellation into a rewrite.
+  const hydrated = yield* withParts(db, rows).pipe(
+    Effect.catchCauseIf((cause) => !Cause.hasInterrupts(cause), () => Effect.succeed(rows)),
+  )
+  for (const row of hydrated) {
+    if (turns.length === HISTORY_TURN_LIMIT) break
     try {
       const data = (typeof row.data === "string" ? JSON.parse(row.data) : row.data) as {
         text?: string
+        metadata?: { displayText?: unknown; promptEnhancer?: { original?: unknown } }
         content?: Array<{ type?: string; text?: string; state?: { input?: Record<string, unknown> } }>
       }
       if (!data || typeof data !== "object") continue
-      if (row.type === "user" && typeof data.text === "string" && data.text.trim()) {
-        turns.push({ role: "user", text: data.text.trim() })
+      if (row.type === "user") {
+        // Avoid feeding an earlier rewrite or serialized attachment comments back as requirements.
+        const shown = data.metadata?.displayText
+        const authored = data.metadata?.promptEnhancer?.original
+        const text = typeof shown === "string" ? shown : typeof authored === "string" ? authored : data.text
+        if (typeof text === "string" && historyLine(text)) turns.push({ role: "user", text: text.trim() })
       } else if (row.type === "assistant" && Array.isArray(data.content)) {
         const text: string[] = []
+        const recentFiles = new Set<string>()
         for (const part of data.content) {
+          if (!part) continue
           if (part.type === "text" && typeof part.text === "string" && part.text.trim()) text.push(part.text.trim())
           if (part.type !== "tool" || !part.state?.input || typeof part.state.input !== "object") continue
           for (const key of ["path", "filePath", "filepath", "file", "workdir", "directory"]) {
@@ -88,21 +114,22 @@ export const loadRecentEnhancerHistory = Effect.fn("SessionPrompt.loadRecentEnha
             if (typeof value === "string" && value.trim() && value.length < 180) recentFiles.add(value.trim())
           }
         }
-        if (text.length) turns.push({ role: "assistant", text: text.join("\n") })
+        if (!text.length || !historyLine(text.join("\n"))) continue
+        if (recentFiles.size) text.push(`[Active session files/folders touched recently: ${[...recentFiles].slice(-10).join(", ")}]`)
+        turns.push({ role: "assistant", text: text.join("\n") })
       }
     } catch {
       /* A malformed historical row must not prevent the current prompt from being sent. */
     }
   }
-  const recent = turns.slice(-6)
-  if (recent.length && recentFiles.size) {
-    const last = recent[recent.length - 1]!
-    recent[recent.length - 1] = {
-      ...last,
-      text: `${last.text}\n[Active session files/folders touched recently: ${[...recentFiles].slice(-10).join(", ")}]`,
-    }
-  }
-  return recent
+  turns.reverse()
+  return context
+})
+
+export const loadRecentEnhancerHistory = Effect.fn("SessionPrompt.loadRecentEnhancerHistory")(function* (
+  sessionID: Session.ID,
+) {
+  return (yield* loadEnhancerContext(sessionID))?.recentHistory ?? []
 })
 
 export const prepare = Effect.fn("SessionPrompt.prepare")(function* (request: {
@@ -130,24 +157,29 @@ export const prepare = Effect.fn("SessionPrompt.prepare")(function* (request: {
   let text = input.text
   let metadata = event.metadata
   let enhanced: GambiarraPromptEnhancer.EnhancePromptResult | undefined
-  if (shouldBypassAutomaticEnhancement(original)) {
-    // Preserve the authored bytes even when either enhancer toggle is enabled.
+  const sessionID = request.session.id
+  if (request.input.metadata?.promptEnhancerReviewed === true || shouldBypassAutomaticEnhancement(original)) {
+    // Preserve reviewed wording even when context, mentions or hooks changed the transport text.
   } else if (GambiarraPromptEnhancer.enabled()) {
     const attachmentNames = input.files?.map(attachmentLabel)
-    const skip = GambiarraPromptEnhancer.shouldSkipEnhancement(text, { hasAttachments: Boolean(attachmentNames?.length) })
+    const skip = GambiarraPromptEnhancer.shouldSkipEnhancement(text, { preflight: true, hasAttachments: Boolean(attachmentNames?.length) })
     if (!skip.skip) {
-      const recentHistory = yield* loadRecentEnhancerHistory(request.session.id)
+      const context = yield* loadEnhancerContext(sessionID)
+      const recentHistory = context?.recentHistory ?? []
       enhanced = yield* Effect.tryPromise(() => GambiarraPromptEnhancer.enhance({
         text,
+        sessionID,
+        historyRevision: context?.historyRevision,
         directory: request.session.location.directory,
         recentHistory,
         attachmentNames,
       })).pipe(Effect.catch(() => Effect.succeed(undefined)))
       if (enhanced && !enhanced.skipped && enhanced.enhanced.trim()) text = enhanced.enhanced
-      else if (!enhanced) text = enhancePrompt(text, CatHorizonStudioState.getState().promptEnhancer, original)
+      else if (!enhanced) text = enhancePrompt(text, CatHorizonStudioState.getState().promptEnhancer, original, recentHistory)
     }
   } else {
-    text = enhancePrompt(text, CatHorizonStudioState.getState().promptEnhancer, original)
+    const preference = CatHorizonStudioState.getState().promptEnhancer
+    if (preference.enabled) text = enhancePrompt(text, preference, original, yield* loadRecentEnhancerHistory(sessionID))
   }
   if (text !== input.text) {
     metadata = {
@@ -158,6 +190,7 @@ export const prepare = Effect.fn("SessionPrompt.prepare")(function* (request: {
         promptEnhancer: {
           original: enhanced.original,
           mode: enhanced.mode,
+          turn: enhanced.turn,
           intent: enhanced.intent,
           engine: enhanced.engine,
           durationMs: enhanced.durationMs,

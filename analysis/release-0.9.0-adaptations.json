@@ -1,0 +1,40 @@
+[
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-enhancer-machine.js",
+    "reason": "0.9.0 independent editor state transitions for draft review, cancellation, countdown, delivery and retry",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "authorshipEvidence": {
+      "path": "analysis/release-0.9.0-independent-authorship.json",
+      "sha256": "1be129741b926c8f2857624c919799295db024731afb5039858c699f71f8cfe9"
+    }
+  },
+  {"path":"packages/cli/script/v5-web-assets.ts","reason":"0.9.0 standalone V5 manifest version check; preserve the wire version and TUI"},
+  {"path":"packages/core/src/cathorizon-prompt-enhancer.ts","reason":"0.9.0 local brief organization, intent, active topic and conservative follow-up handling"},
+  {"path":"packages/core/src/gambiarra-prompt-enhancer.ts","reason":"0.9.0 contextual rewrite validation, session and history scoped marks, atomic preference updates"},
+  {"path":"packages/core/src/session/prompt.ts","reason":"0.9.0 bounded history, visible wording, undo boundary and reviewed prompt admission"},
+  {"path":"packages/server/src/handlers/gambiarra-prompt-enhancer.ts","reason":"0.9.0 session context for review and marking, single settings transaction and explicit write failure"},
+  {"path":"packages/core/src/config/plugin/provider.ts","reason":"0.9.0 preserve disabled variant exclusions when overlaying a provider catalog"},
+  {"path":"packages/core/src/variant.ts","reason":"0.9.0 effort preference order and protocol defaults for available reasoning levels"},
+  {"path":"packages/core/src/model-resolver.ts","reason":"0.9.0 resolve the selected effort without leaking an incompatible inherited request field"},
+  {"path":"packages/core/src/session/model-request.ts","reason":"0.9.0 preserve the selected variant and the runtime reasoning ceiling during request construction"},
+  {"path":"packages/core/src/plugin/larpcode-jb-enforce.ts","reason":"0.9.0 prevent fast mode from overwriting explicit maximum effort choices"},
+  {"path":"packages/core/test/cathorizon-current-enhancer.test.ts","reason":"0.9.0 offline contracts for initial and contextual editing, literals, fallback and bounded history"},
+  {"path":"packages/core/test/cathorizon-current-http.test.ts","reason":"0.9.0 HTTP settings, failed save, retry and per-session review markers"},
+  {"path":"packages/core/test/cathorizon-current-session.test.ts","reason":"0.9.0 regression tests for visible history, reviewed drafts and staged undo"},
+  {"path":"packages/core/test/cathorizon-effort-default.test.ts","reason":"0.9.0 synthetic effort selection and protocol compatibility contracts"},
+  {"path":"packages/core/test/cathorizon-prompt-enhancer.test.ts","reason":"0.9.0 local editor style, literal preservation and follow-up tests"},
+  {"path":"packages/v5-web/assets/_assets/br-Cg4MZhzu.js","reason":"0.9.0 pt-BR guidance for option types and free text"},
+  {"path":"packages/v5-web/assets/_assets/br-CjnH2Nes.js","reason":"0.9.0 pt-BR question title and progress"},
+  {"path":"packages/v5-web/assets/_assets/cathorizon-studio.css","reason":"0.9.0 responsive question and review dialogs, appearance controls and pet layout"},
+  {"path":"packages/v5-web/assets/_assets/cathorizon-studio.js","reason":"0.9.0 pet silhouettes, shared preview, scale and placement in the conversation window"},
+  {"path":"packages/v5-web/assets/_assets/current-BIhNefvl.js","reason":"0.9.0 exclude disabled levels from model variant selection"},
+  {"path":"packages/v5-web/assets/_assets/current-CVmUuhob.js","reason":"0.9.0 keep disabled levels out of the second V5 catalog adapter"},
+  {"path":"packages/v5-web/assets/_assets/gambiarra-glitch-fx-BstKj5Fg.js","reason":"0.9.0 five two-color Infinity Matrix presets and rendering"},
+  {"path":"packages/v5-web/assets/_assets/logo-C5YwOsu_.js","reason":"0.9.0 alternative V5 effort picker and effective level indicator"},
+  {"path":"packages/v5-web/assets/_assets/logo-_3Tz97HL.js","reason":"0.9.0 active V5 editor, review, comparison, delivery, custom rules and Ultra Max indicator"},
+  {"path":"packages/v5-web/assets/_assets/route-DBga2CR2.js","reason":"0.9.0 classic and experimental question flow, navigation, validation and retry"},
+  {"path":"packages/v5-web/assets/_assets/shell-LvijhyD3.js","reason":"0.9.0 appearance previews and persisted Matrix selection"},
+  {"path":"packages/v5-web/assets/docs/index.html","reason":"0.9.0 embedded pt-BR guide to questions, review, external context, effort, palettes and pets"}
+]

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "version": "0.9.0",
+  "responsible": "coordinator",
+  "engine_sha256": "0bdcea3627b2620f9d07cd1a0a1181544f3695ccb29c71e2e821a18dbc978cba",
+  "compiled_inputs_sha256": "0e51aec2e4de497239bb802da5c9fac81cf019c8e12dcfb00c2eaabf5406490b",
+  "runtime_tool": "tools/check_current_runtime.py",
+  "version_argument": "--version 0.9.0",
+  "report_sha256": "c00df2dde9d36ad95cbd8b8b5b4a266096cdcecdb8f6de1978e79bbd9757de4a",
+  "timestamp": "2026-12-14T01:02:05.334682+00:00",
+  "passed": 24,
+  "total": 24,
+  "scope": "Includes repeated HTTP status checks. Local engine PID/version, authentication, four modes and custom settings, skipped prompts, empty input, saved OFF and pairing. No remote rewriting tested.",
+  "isolated_profile": true,
+  "remote_model_calls": 0,
+  "real_pc_actions": 0,
+  "cleanup": {"exited": true, "tree_termination_confirmed": true},
+  "additional_version_checks": {"cli_version":"0.9.0", "cli_exit_code":0, "root_html_verified":true, "docs_assets_verified":5, "docs_badge":"0.9.0", "forced_owned_job":true},
+  "success": true
+}

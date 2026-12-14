@@ -9,6 +9,7 @@ import {
   ImageModelSchema,
   LanguageModel,
   ProviderConfigurationError,
+  ReasoningEfforts,
   type ProviderPackage,
 } from "@opencode/ai/effect"
 import { Auth, mergeTransport } from "@opencode/ai/route"
@@ -19,7 +20,9 @@ import { Integration } from "./integration.js"
 import { Capabilities, Compatibility, ID, Info, Model, Ref, VariantID } from "./model.js"
 import type { RuntimeInfo } from "./model.js"
 import { Npm } from "@opencode/util/npm"
+import { isRecord } from "@opencode/util/record"
 import { Provider } from "./provider.js"
+import { Variant } from "./variant.js"
 
 export class VariantUnavailableError extends Schema.TaggedError<VariantUnavailableError>()(
   "SessionRunnerModel.VariantUnavailableError",
@@ -164,10 +167,18 @@ const UNIVERSAL_EFFORT_FALLBACKS: Record<string, readonly string[]> = {
   balanced: ["medium", "low"],
   medium: ["medium", "low"],
   high: ["high", "thinking", "medium"],
-  max: ["max", "xhigh", "high", "thinking"],
-  ultra_max: ["max", "xhigh", "high", "thinking"],
-  ultra: ["ultra", "max", "xhigh", "high", "thinking"],
-  persistent: ["persistent", "max", "xhigh", "high", "thinking"],
+}
+
+// A body override is applied *after* protocol lowering. Remove just the inherited effort
+// when a selected variant supplies it, leaving variant.body last and native updates intact.
+function inheritedBody(body: Info["body"], effort: unknown) {
+  if (!body || typeof effort !== "string") return body
+  if (typeof body.reasoning_effort === "string") body = Struct.omit(body, ["reasoning_effort"])
+  if (isRecord(body.reasoning) && typeof body.reasoning.effort === "string") {
+    const reasoning = Struct.omit(body.reasoning, ["effort"])
+    return Object.keys(reasoning).length ? { ...body, reasoning } : Struct.omit(body, ["reasoning"])
+  }
+  return body
 }
 
 // Variant resolution adds request-local overlays without changing the committed model snapshot.
@@ -176,19 +187,18 @@ export const withVariant = (
   variantID: VariantID | undefined,
 ): Effect.Effect<Info, VariantUnavailableError> => {
   const id = variantID === "default" ? undefined : variantID
-  let variant = model.variants?.find((item) => item.id === id)
-  if (!variant && id !== undefined && id in UNIVERSAL_EFFORT_FALLBACKS) {
-    const candidates = UNIVERSAL_EFFORT_FALLBACKS[id]!
-    for (const candidate of candidates) {
-      const found = model.variants?.find((item) => item.id === candidate)
-      if (found) {
-        variant = found
-        break
-      }
+  if (id === undefined) return Effect.succeed(model)
+  const maximum = Variant.maximumEfforts(id)
+  const available = maximum ? model.variants.filter((item) => item.settings?.disabled !== true) : model.variants
+  let variant = available.find((item) => item.id === id)
+  if (!variant && (maximum || Object.hasOwn(UNIVERSAL_EFFORT_FALLBACKS, id))) {
+    for (const candidate of maximum ?? UNIVERSAL_EFFORT_FALLBACKS[id]) {
+      variant = available.find((item) => (maximum ? item.id.toLowerCase() : item.id) === candidate)
+      if (variant) break
     }
     if (!variant) return Effect.succeed(model)
   }
-  if (!variant && id !== undefined)
+  if (!variant)
     return Effect.fail(
       new VariantUnavailableError({
         providerID: model.providerID,
@@ -196,20 +206,22 @@ export const withVariant = (
         variant: id,
       }),
     )
-  return Effect.succeed(
-    variant
-      ? {
-          ...model,
-          // Config accepts unknown variant keys, so drop `cache` here too; a variant can't change the prompt cache.
-          settings: Provider.mergeOverlay(
-            model.settings,
-            Provider.modelSettings(variant.settings && Struct.omit(variant.settings, ["cache"])),
-          ),
-          headers: Provider.mergeHeaders(model.headers, variant.headers),
-          body: Provider.mergeOverlay(model.body, variant.body),
-        }
-      : model,
-  )
+  // Configured variants can advertise a level by ID alone. Ask the protocol for its
+  // spelling instead of assuming every host accepts an OpenAI reasoningEffort.
+  const level = variant.id.toLowerCase()
+  if (maximum && !variant.body && !Object.keys(variant.settings ?? {}).length && ReasoningEfforts.some((id) => id === level)) {
+    const native = Variant.resolve(model, [{ type: "effort", values: [level] }]).find((item) => item.id === level)
+    if (native) variant = { ...native, headers: variant.headers }
+  }
+  // Config accepts unknown variant keys, so drop `cache` here too; a variant can't change the prompt cache.
+  const settings = Provider.modelSettings(variant.settings && Struct.omit(variant.settings, ["cache"]))
+  const body = maximum ? inheritedBody(model.body, settings?.reasoningEffort) : model.body
+  return Effect.succeed({
+    ...model,
+    settings: Provider.mergeOverlay(model.settings, settings),
+    headers: Provider.mergeHeaders(model.headers, variant.headers),
+    body: Provider.mergeOverlay(body, variant.body),
+  })
 }
 
 export interface Dependencies {

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "version": "0.9.0",
+  "records": [
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-enhancer-machine.js",
+      "sha256": "f7e118c47834a08e98ef5774973b1dbfe4419e97d53f64dac2f4357542b6224e",
+      "bytes": 1998,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "New standalone CatHorizon 0.9.0 review state machine written for the editor's loading, proposal, pause, cancellation, retry and delivery events. Its pure transitions and opaque per-attempt identity are covered by tools/test_090_review.cjs. This claim excludes the existing V5 editor, markup and styles that integrate it."
+    }
+  ]
+}

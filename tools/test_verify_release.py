@@ -17,6 +17,8 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -290,6 +292,21 @@ class ReleaseCounterexamples(unittest.TestCase):
             return
         self.assertFalse(result.get("success"), explanation)
 
+    def test_relatorio_distribuivel_independe_da_pasta_local(self) -> None:
+        manifest = self.directory / "release.json"
+        release = json.loads(manifest.read_bytes())
+        for artifact in release["artifacts"]:
+            artifact["path"] = Path(artifact["path"]).name
+        manifest.write_bytes(encoded(release))
+        output = self.directory / "integrity-verification.json"
+        result = subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", str(SUBJECT),
+                                 str(self.directory), "--report", str(output)],
+                                capture_output=True, check=True, timeout=30)
+        local = json.loads(result.stdout)
+        self.assertEqual(local["directory"], str(self.directory))
+        self.assertEqual(json.loads(output.read_bytes()), {**local, "directory": "."})
+        self.assertNotIn(self.directory.name, output.read_text(encoding="utf-8"))
+
     def test_manifesto_interno_engine_divergente_nao_aprova(self) -> None:
         inner = json.loads(self.payload["engine/manifest.json"])
         inner["files"][0]["sha256"] = "0" * 64
@@ -426,17 +443,17 @@ def main() -> int:
             "observed": "verify_release retorna runtime_parity_verified=False; build_release grava runtimeParityVerified=False. O coordenador vincula SourceBuildReport ao hash do engine fornecido e exige sucesso do verificador antes de integrityVerified=True.",
         },
         "limitations": [
-            "Somente três contraexemplos novos foram executados, sem repetir a suíte sintética anterior de quatro contratos.",
+            "A contagem inclui os contratos de rejeição e o teste de portabilidade do relatório de integridade.",
             "Todas as entradas e saídas dos testes são temporárias. O carrier sintético contém o payload exato e não é um executável; nenhum programa de produto foi iniciado.",
             "Nenhum builder, packager, arquivo original, serviço, provedor, modelo ou rede externa foi executado ou alterado.",
-            "A validação da entrega real e de seus componentes permanece fora desta execução: o build está em andamento e o sinal do ZIP final ainda não foi recebido. Não houve polling de arquivos.",
+            "A validação da entrega real e de seus componentes é separada desta execução sintética.",
             "A leitura de build_release.ps1 foi estática; não houve execução do coordenador ou edição dos scripts revisados.",
         ],
     }
     if args.report_json is not None:
         args.report_json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.report_md is not None:
-        lines = ["# Revisão final da entrega", "", f"{result.testsRun} contraexemplos novos; {len(result.failures)} falhas; {len(result.errors)} erros. Scripts preservados durante os testes: {'sim' if before == after else 'houve alteração externa'}.", "", "## Falhas reproduzidas", ""]
+        lines = ["# Revisão final da entrega", "", f"{result.testsRun} testes sintéticos; {len(result.failures)} falhas; {len(result.errors)} erros. Scripts preservados durante os testes: {'sim' if before == after else 'houve alteração externa'}.", "", "## Falhas reproduzidas", ""]
         for finding in findings:
             lines.extend([
                 f"### {finding['id']} — {finding['severity']}: {finding['summary']}", "",
@@ -446,7 +463,7 @@ def main() -> int:
         lines.extend([
             "## Origem e alcance", "", report["provenance_and_parity"]["source_scope"], "",
             report["provenance_and_parity"]["observed"], "",
-            "Os contraexemplos mostram limites da aprovação por hashes e manifestos, sem demonstrar ocorrência dessas omissões na entrega real ainda em compilação.", "",
+            "Os contraexemplos testam a rejeição de entregas inconsistentes. A distribuição real requer verificação própria.", "",
             "## Reprodução", "", "```powershell", report["command"], "```", "",
             "## Hashes revisados", "",
         ])

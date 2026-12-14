@@ -37,6 +37,16 @@ export function resolve(model: Model.Info, supports: readonly Support[] = [{ typ
   return variants.filter((variant, index) => variants.findIndex((other) => other.id === variant.id) === index)
 }
 
+// Universal picker order, independent of the order in the catalog. A concrete xhigh
+// selection may fall back to a lower level, but must not silently upgrade to max.
+const XHIGH_EFFORTS = ["xhigh", "high", "thinking", "medium", "balanced", "low", "minimal", "none"] as const
+const MAXIMUM_EFFORTS = ["max", ...XHIGH_EFFORTS] as const
+export function maximumEfforts(id: string | undefined) {
+  const value = id?.toLowerCase()
+  if (value === "xhigh") return XHIGH_EFFORTS
+  if (value === "ultra_max" || value === "max" || value === "ultra" || value === "persistent") return MAXIMUM_EFFORTS
+}
+
 const EFFORTS = ["low", "medium", "high"]
 const ENCRYPTED_REASONING = ["reasoning.encrypted_content"]
 const ADAPTIVE_THINKING = { type: "adaptive", display: "summarized" }
@@ -65,6 +75,14 @@ function budgets(
 
 const modelID = (model: Model.Info) => model.modelID ?? model.id
 
+// Legacy custom connections may have no capability list. Keep the known Xingchi defaults
+// narrow: a Responses endpoint alone does not imply support for max.
+function openAIEfforts(model: Model.Info, defaults: readonly string[]) {
+  const id = modelID(model)
+  const known = model.providerID === "xingchi" && (id === "gpt-6.3-astra" || id === "gpt-6.1-sol")
+  return known || model.settings?.reasoningEffort === "max" ? [...defaults, "max"] : defaults
+}
+
 function claudeInfo(model: Model.Info) {
   const id = modelID(model)
   const familyFirst = /(?:claude-)?(opus|sonnet|haiku|fable|mythos)-(\d+)(?:[.-](\d+))?/i.exec(id)
@@ -87,9 +105,10 @@ function manualThinking(model: Model.Info): Overlay | undefined {
   return { settings: { thinking: { type: "enabled", budgetTokens: tokens } } }
 }
 
-const openaiChat: Protocol = (_, support) => {
+const openaiChat: Protocol = (model, support) => {
   if (support.type !== "effort") return []
-  return efforts(support.values ?? EFFORTS, (effort) => ({ settings: { reasoningEffort: effort } }))
+  const values = support.values ?? openAIEfforts(model, EFFORTS)
+  return efforts(values, (effort) => ({ settings: { reasoningEffort: effort } }))
 }
 
 // Vertex MaaS models switch thinking through the chat template. DeepSeek names the flag `thinking`; the
@@ -103,18 +122,19 @@ const vertexChat: Protocol = (model, support) => {
   )
 }
 
-const openaiResponses: Protocol = (_, support) => {
+const openaiResponses: Protocol = (model, support) => {
   if (support.type !== "effort") return []
-  return efforts(support.values ?? ["none", "minimal", ...EFFORTS, "xhigh", "max"], responsesEffort)
+  const values = support.values ?? openAIEfforts(model, ["none", "minimal", ...EFFORTS, "xhigh"])
+  return efforts(values, responsesEffort)
 }
 
 const responsesEffort = (effort: string): Overlay => ({
   settings: { reasoningEffort: effort, reasoningSummary: "auto", include: ENCRYPTED_REASONING },
 })
 
-const openResponses: Protocol = (_, support) => {
+const openResponses: Protocol = (model, support) => {
   if (support.type !== "effort") return []
-  return efforts(support.values ?? EFFORTS, responsesEffort)
+  return efforts(support.values ?? openAIEfforts(model, EFFORTS), responsesEffort)
 }
 
 const googleInteractions: Protocol = (_, support) => {

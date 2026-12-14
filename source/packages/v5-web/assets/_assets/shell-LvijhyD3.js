@@ -1,7 +1,7 @@
 import { r as e } from "./rolldown-runtime-hePW80VL.js";
 import { E as t, F as n, H as r, N as i, P as a, T as o, a as s, c, d as l, h as u, i as d, s as f, v as p, x as m, y as h } from "./solid-DqNkeKnl.js";
 import { _ as g, a as _, c as v, f as y, g as b, o as x, p as S, u as C, v as w } from "./web-9Hb5TzXy.js";
-import { _ as T, a as E, c as D, d as O, f as k, l as A, p as j, r as M, s as N, u as P } from "./gambiarra-glitch-fx-BstKj5Fg.js";
+import { _ as T, a as E, c as D, d as O, f as k, l as A, matrixPreview, p as j, r as M, s as N, u as P } from "./gambiarra-glitch-fx-BstKj5Fg.js";
 import { Ct as F, En as I, Et as ee, Mt as L, O as R, On as te, Pt as z, Qn as ne, S as re, T as ie, Tn as ae, Tt as oe, X as se, Z as ce, _ as le, a as ue, at as de, bt as fe, c as pe, ct as me, dt as he, et as ge, f as _e, gt as B, ht as ve, it as ye, l as be, lt as xe, n as Se, nt as Ce, o as we, ot as Te, p as Ee, qt as De, r as Oe, rt as ke, st as Ae, t as je, tt as Me, ut as Ne, v as Pe, wn as Fe, y as Ie, yt as Le } from "./current-BIhNefvl.js";
 import { t as Re } from "./store-Dd_eI9Ib.js";
 import { t as V } from "./icon-DBZoqc_u.js";
@@ -2447,7 +2447,7 @@ var Lr = g(`<div data-action=settings-auto-accept-permissions>`),
     })()];
   },
   ni = g(`<div class="w-full sm:w-[220px]">`),
-  ri = g(`<div class=settings-tab-header><div class=settings-tab-header-row><div class="flex flex-col gap-1"><h2 class=settings-tab-title></h2><span class="text-11-regular text-v2-text-text-muted">Performance, Lite Mode, tema, fundo e Matrix — 100% compatível com Auto JB.`),
+  ri = g(`<div class=settings-tab-header data-slot=appearance-header><div class=settings-tab-header-row><div class="flex flex-col gap-1"><h2 class=settings-tab-title></h2><span class="text-11-regular text-v2-text-text-muted">Lite Mode, temas e Matrix.`),
   ii = g(`<div data-action=settings-lite-mode>`),
   ai = g(`<div class=gb-ap-wallpaper-box><input type=file accept=image/* style=display:none>`),
   oi = g(`<div class=gb-ap-slider-wrap><input type=range class=gb-ap-slider min=10 max=100 step=5><span class=gb-ap-slider-val>%`),
@@ -2475,7 +2475,11 @@ var Lr = g(`<div data-action=settings-auto-accept-permissions>`),
   yi = [{
     value: `default`,
     label: `Infinity Matrix V5 (Padrão)`
-  }, {
+  }, ...E.filter(preset => preset.matrixTrailRgb).map(preset => ({
+    value: preset.id,
+    label: preset.name,
+    preset: preset.id
+  })), {
     value: `image`,
     label: `Imagem personalizada (Wallpaper)`
   }, {
@@ -2588,20 +2592,17 @@ var Lr = g(`<div data-action=settings-auto-accept-permissions>`),
           }
         });
       },
-      x = e => {
-        let t = N(e);
-        O({
-          ...r(),
-          preset: t.id,
-          customColors: !1,
-          colors: {
-            bgBase: t.bgBase,
-            bgSurface: t.bgLayer1,
-            accent: t.accent,
-            text: t.text,
-            border: t.border
-          }
-        });
+      // The saved colors belong to the manual palette. Selecting a preset only
+      // changes which palette is active; the manual switch restores those colors.
+      selectPreset = (id, backgroundMode = r().backgroundMode) => {
+        _({ preset: id, customColors: !1, backgroundMode });
+      },
+      matrixVariant = () => !r().customColors && !!N(r().preset).matrixTrailRgb,
+      selectBackground = option => {
+        if (!option) return;
+        if (option.preset) return selectPreset(option.preset, `default`);
+        if (option.value === `default` && matrixVariant()) return selectPreset(`ink`, `default`);
+        _({ backgroundMode: option.value });
       },
       T = async e => {
         let t = e.currentTarget,
@@ -2691,64 +2692,60 @@ var Lr = g(`<div data-action=settings-auto-accept-permissions>`),
         }
       }), null), v(f, u(s, {
         each: E,
-        children: e => {
-          let t = () => !r().customColors && r().preset === e.id;
-          return (() => {
-            var n = mi(),
-              r = n.firstChild,
-              i = r.firstChild,
-              a = i.firstChild,
-              o = a.nextSibling,
-              s = i.nextSibling,
-              l = r.nextSibling.firstChild,
-              d = l.firstChild,
-              f = l.nextSibling;
-            return n.$$click = () => x(e.id), v(d, () => e.name), v(l, u(c, {
-              get when() {
-                return t();
-              },
-              get children() {
-                return pi();
-              }
-            }), null), v(f, () => e.tagline), m(i => {
-              var c = t() ? `true` : `false`,
-                l = `linear-gradient(135deg, ${e.bgBase} 0%, ${e.bgLayer2} 100%)`,
-                u = e.border,
-                d = e.text,
-                f = e.textMuted,
-                p = e.accent,
-                m = e.accent;
-              return c !== i.e && y(n, `data-selected`, i.e = c), l !== i.t && S(r, `background`, i.t = l), u !== i.a && S(r, `border-color`, i.a = u), d !== i.o && S(a, `background`, i.o = d), f !== i.i && S(o, `background`, i.i = f), p !== i.n && S(s, `background`, i.n = p), m !== i.s && S(s, `color`, i.s = m), i;
-            }, {
-              e: void 0,
-              t: void 0,
-              a: void 0,
-              o: void 0,
-              i: void 0,
-              n: void 0,
-              s: void 0
-            }), n;
-          })();
+        children: preset => {
+          const selected = () => !r().customColors && r().preset === preset.id;
+          const card = mi(), preview = card.firstChild, bars = preview.firstChild, dot = bars.nextSibling;
+          const name = preview.nextSibling.firstChild;
+          card.$$click = () => selectPreset(preset.id);
+          y(card, `data-preset`, preset.id);
+          y(card, `aria-label`, preset.name);
+          y(card, `aria-description`, preset.tagline);
+          y(preview, `aria-hidden`, `true`);
+          S(preview, `background`, `linear-gradient(135deg, ${preset.bgBase} 0%, ${preset.bgLayer2} 100%)`);
+          S(preview, `border-color`, preset.border);
+          S(dot, `background`, preset.accent);
+          S(dot, `color`, preset.accent);
+          const sample = matrixPreview(preset);
+          if (sample) bars.replaceWith(sample);
+          else {
+            S(bars.firstChild, `background`, preset.text);
+            S(bars.lastChild, `background`, preset.textMuted);
+          }
+          v(name.firstChild, preset.name);
+          v(name, u(c, {
+            get when() { return selected(); },
+            get children() { return pi(); }
+          }), null);
+          v(name.nextSibling, preset.tagline);
+          m(() => {
+            const active = String(selected());
+            y(card, `data-selected`, active);
+            y(card, `aria-pressed`, active);
+          });
+          return card;
         }
       })), v(h, u(J, {
         get children() {
           return [u(Z, {
             title: `Estilo de fundo`,
-            description: `Escolha entre o fundo padrão Obsidian Matrix, um wallpaper próprio ou uma cor sólida escura.`,
+            description: `Escolha uma paleta Infinity Matrix, uma imagem ou uma cor sólida. As cores manuais ficam salvas.`,
             get children() {
               return u(H, {
                 "data-action": `settings-bg-mode`,
+                "aria-label": `Estilo de fundo`,
                 options: yi,
                 get current() {
-                  return yi.find(e => e.value === r().backgroundMode);
+                  const { backgroundMode, preset } = r();
+                  const value = backgroundMode === `default` && matrixVariant() ? preset : backgroundMode;
+                  return yi.find(option => option.value === value);
                 },
                 placement: `bottom-end`,
+                fitViewport: !0,
                 gutter: 6,
                 value: e => e.value,
-                label: e => e.label,
-                onSelect: e => e && _({
-                  backgroundMode: e.value
-                })
+                label: option => option.value === `default` && !matrixVariant() && (r().customColors || r().preset !== `ink`)
+                  ? `Fundo do tema` : option.label,
+                onSelect: selectBackground
               });
             }
           }), u(c, {
@@ -2876,7 +2873,7 @@ var Lr = g(`<div data-action=settings-auto-accept-permissions>`),
           }), u(Z, {
             title: `Matrix animada de fundo`,
             get description() {
-              return i() ? `Desativada automaticamente no Lite Mode. Desligue o Lite Mode para reativar os quadrinhos.` : `Exibe os quadrinhos animados que acompanham a cor do tema (e ficam vermelhos no Auto JB).`;
+              return i() ? `A animação fica pausada no Lite Mode.` : `Os pontos acompanham o tema. As variantes coloridas do Infinity Matrix também exibem chuva. A redução de movimento pausa a animação.`;
             },
             get children() {
               return u(Y, {
@@ -2900,7 +2897,7 @@ var Lr = g(`<div data-action=settings-auto-accept-permissions>`),
             get children() {
               return u(Z, {
                 title: `Intensidade da Matrix`,
-                description: `Ajusta a visibilidade dos quadrinhos animados no fundo.`,
+                description: `Ajusta a visibilidade dos pontos e da chuva no fundo.`,
                 get children() {
                   var e = ui(),
                     t = e.firstChild,

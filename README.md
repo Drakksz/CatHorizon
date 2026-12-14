@@ -1,4 +1,14 @@
-# CatHorizon 0.8.2 — tamanho do chat e estabilidade geral
+# CatHorizon 0.9.0 — revisão contextual, perguntas, Ultra Max e aparência
+
+No editor, **Ctrl+Shift+E** melhora o rascunho sem enviá-lo. Revise o resultado, edite o texto ou restaure o original. A opção de envio automático fica no menu do **Enhancer**. As perguntas mantêm os botões no rodapé, mesmo quando o texto e as alternativas precisam rolar. **Ultra Max** prioriza `max` nos modelos compatíveis e mostra o nível selecionado.
+
+O **Enhancer** diferencia um pedido novo de uma correção ou continuação. **Comparar** mostra o original e a versão editada. A melhoria pode consultar serviços externos antes do envio ao chat. Consulte [uso e privacidade](USO.md#enhancer-e-esforço).
+
+Em **Configurações > Aparência**, Infinity Matrix ganhou cinco paletas bicolores: Aurora, Órbita, Solar, Sakura e Glacial. Em **Pets**, veja o gato e o cachorro redesenhados no estilo do ícone CatHorizon, sozinhos ou em dupla.
+
+Windows x64: use `CatHorizon-Setup.exe` da [release correspondente](https://github.com/Drakksz/CatHorizon/releases) e confira o hash em `SHA256SUMS`. Veja [uso](USO.md), [entrega](ENTREGA.md), [notas](analysis/release-0.9.0-release-notes.md) e [validação](analysis/version-0.9.0-validation.md).
+
+## Histórico 0.8.2 — tamanho do chat e estabilidade geral
 
 A `0.8.2` foi publicada stable/latest, tag `v0.8.2`, commit `55b131339a6ba867a1d7bf7798a4ae0312181989`, com 21 assets conferidos no [recibo remoto](analysis/release-0.8.2-publication-verification.json). Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
 

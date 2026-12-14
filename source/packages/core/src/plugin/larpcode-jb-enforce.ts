@@ -8,6 +8,7 @@ import { LarpcodeAbliterated } from "../larpcode-abliterated.js"
 import { LarpcodeFast } from "../larpcode-fast.js"
 import { LarpcodeJbEnforce } from "../larpcode-jb-enforce-access.js"
 import { LarpcodeJbFrame } from "../larpcode-jb-frame.js"
+import { Variant } from "../variant.js"
 
 // LarpCode Auto JB enforcement.
 //
@@ -1162,7 +1163,7 @@ export const Plugin = define({
       // 4. Speed. Respect explicit effort choices from the composer bar (fast/low/high/ultra_max);
       //    only apply LarpcodeFast trimming when effort was left on default (undefined).
       const mode = LarpcodeFast.mode()
-      if (mode !== "off" && event.options.reasoningEffort === undefined) {
+      if (mode !== "off" && event.options.reasoningEffort === undefined && !Variant.maximumEfforts(event.model.variant)) {
         const effort = LarpcodeFast.effortFor(undefined, mode)
         if (effort !== undefined) event.options.reasoningEffort = effort
         const cap = LarpcodeFast.maxOutputTokensFor(mode)

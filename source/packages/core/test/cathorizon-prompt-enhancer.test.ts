@@ -58,4 +58,69 @@ describe("local prompt enhancement", () => {
     expect(enhancePrompt("Implement a widget", prefs, "")).toBe("Implement a widget")
     expect(enhancePrompt("", prefs, authored)).toBe("")
   })
+
+  test("structures a brief once and keeps the trigger with its observable outcome", () => {
+    const draft = "Adicione o filtro apenas no painel, sem mudar a API. Ao limpar, não esconda os itens."
+    const result = enhancePrompt(draft, prefs)
+    expect(result).toBe("Objetivo: Adicione o filtro\n\nEscopo: apenas no painel\n\nRestrições: sem mudar a API.\n\nCritério de aceite: Ao limpar, não esconda os itens.")
+    expect(enhancePrompt(result, prefs)).toBe(result)
+    const report = "Fix the report. Currently, it opens blank. When opened, it should list the orders."
+    const debug = enhancePrompt(report, { ...prefs, mode: "surgical" })
+    expect(debug).toBe("Fix the report.\nContext: Currently, it opens blank.\nAcceptance criterion: When opened, it should list the orders.")
+    expect(enhancePrompt(debug, prefs)).toBe(debug)
+  })
+
+  test("makes a casual first request direct without inventing a stack or an acceptance checklist", () => {
+    expect(enhancePrompt("quero que vc crie um painel", prefs)).toBe("Crie um painel.")
+    expect(enhancePrompt("adiciona uma coluna, mas sem alterar o arquivo original.", prefs))
+      .toBe("Objetivo: Adicione uma coluna\n\nRestrições: sem alterar o arquivo original.")
+    expect(enhancePrompt("I want you to add a filter to the report.", prefs)).toBe("Add a filter to the report.")
+    const draft = "quero um site simples sem bibliotecas"
+    const result = enhancePrompt(draft, prefs)
+    expect(result).toContain("Restrições: sem bibliotecas")
+    expect(result).not.toMatch(/React|CSS|framework|critério|testes/iu)
+  })
+
+  test("the reported failure is not an acceptance criterion, and inline literals keep their boundaries", () => {
+    const draft = 'Corrija o painel. Ao abrir, a tela trava. Deve mostrar "Ativo. Sem filtros". Não altere `src/view.ts`.'
+    expect(enhancePrompt(draft, prefs)).toBe([
+      "Objetivo: Corrija o painel.", "Contexto: Ao abrir, a tela trava.",
+      'Critério de aceite: Deve mostrar "Ativo. Sem filtros".', "Restrições: Não altere `src/view.ts`.",
+    ].join("\n\n"))
+    const english = "Fix the report. On load, the screen freezes. It should show the totals."
+    expect(enhancePrompt(english, prefs)).toContain("Context: On load, the screen freezes.\n\nAcceptance criterion: It should show the totals.")
+  })
+
+  test("Studio uses only relevant user context and keeps the transport suffix intact", () => {
+    const history = [
+      { role: "user", text: "Crie um painel." },
+      { role: "assistant", text: "Posso também criar uma tabela." },
+    ] as const
+    const change = "agora só no celular"
+    const suffix = "\r\nAttached file: `design.png`"
+    expect(enhancePrompt(change + suffix, prefs, change, history)).toBe("Considere o painel apenas no celular." + suffix)
+    expect(enhancePrompt(change, prefs, change)).toBe(change)
+    expect(enhancePrompt(change, { ...prefs, enabled: false }, change, history)).toBe(change)
+    expect(enhancePrompt("e o outro?", prefs, undefined, history)).toBe("E quanto ao outro?")
+    expect(enhancePrompt("e o outro?", prefs, undefined, [])).toBe("e o outro?")
+    expect(enhancePrompt("actually, use 3 instead of 2", prefs, undefined, history)).toBe("Correction: use 3 instead of 2")
+    expect(enhancePrompt("now only on mobile", prefs, undefined, [{ role: "user", text: "Add a date filter." }])).toBe("Apply the date filter only on mobile.")
+    expect(enhancePrompt("agora só no celular", prefs, undefined, [{ role: "assistant", text: "Crie um formulário." }])).not.toContain("formulário")
+    const fresh = "Outro assunto: crie um poema. Sem rimas."
+    expect(enhancePrompt(fresh, prefs, fresh, history)).toBe(enhancePrompt(fresh, prefs))
+    for (const raw of ["agora só no celular #skip", "e o outro? #raw", "agora responda só JSON.", "!git log"]) {
+      expect(enhancePrompt(raw, prefs, raw, history)).toBe(raw)
+    }
+  })
+
+  test("uses a complete focus, never a bare verb, a broken identifier or a truncated draft", () => {
+    const draft = "Corrija `parse()`. Sem alterar a porta 3000."
+    const result = enhancePrompt(draft, prefs)
+    expect(result.match(/`parse\(\)`/g)).toHaveLength(1)
+    expect(result).not.toMatch(/Causa a investigar: Corrija\s*$/i)
+    const code = 'Explique este exemplo:\r\n```ts\r\n  const x = "a. Sem b."\r\n```'
+    expect(enhancePrompt(code, prefs)).toBe(code)
+    const large = "Crie " + "x".repeat(8970) + ". Sem dependências."
+    expect(enhancePrompt(large, prefs)).toBe(large)
+  })
 })

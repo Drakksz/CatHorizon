@@ -1,4 +1,21 @@
-# CatHorizon 0.8.2 — tamanho do chat e estabilidade geral
+# CatHorizon 0.9.0 — entrega Windows x64
+
+Distribuição: `dist/release-0.9.0`. O instalador é `CatHorizon-Setup.exe`; os arquivos de distribuição e reconstrução são `CatHorizon-Payload.zip` e `CatHorizon-Source.zip`. Confira `release.json` e `SHA256SUMS` com `python -B tools/verify_release.py dist/release-0.9.0`. A execução do instalador é separada da preparação do pacote.
+
+Consulte os [resultados e limites](analysis/version-0.9.0-validation.md) e as [notas da versão](analysis/release-0.9.0-release-notes.md). Os documentos internos do ZIP registram a revisão anterior à publicação; a identidade do próprio arquivo consta no manifesto externo.
+
+### Conferir o download
+
+No PowerShell, abra a pasta do download e execute `Get-FileHash .\CatHorizon-Setup.exe -Algorithm SHA256`. Compare o resultado completo antes de abrir o instalador.
+
+| Arquivo | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `CatHorizon-Setup.exe` | 355.129.344 | `6187f58a6e4ddcabe80971a9574f3621f15967f7b0c5c8a488a1b6604c3902b7` |
+| `CatHorizon-Payload.zip` | 353.323.068 | `3a8c8d4bae66cd08bca074105444c81893ae57f779ec8eaa95a3b021e4d77b32` |
+
+O Setup incorpora os 39 arquivos do payload. O teste do [assistente WebView2](analysis/release-0.9.0-setup-ui.json) verificou a interface, com a ação de instalar interceptada. Para conferir o conjunto completo, reúna os três artefatos, `SHA256SUMS` e `release.json` na mesma pasta e passe essa pasta a `tools/verify_release.py` a partir da raiz dos fontes extraídos. Os nomes no manifesto são relativos à distribuição.
+
+## CatHorizon 0.8.2 — tamanho do chat e estabilidade geral
 
 A `0.8.2` foi publicada stable/latest, tag `v0.8.2`, commit `55b131339a6ba867a1d7bf7798a4ae0312181989`, com 21 assets conferidos no [recibo remoto](analysis/release-0.8.2-publication-verification.json). Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação.
 

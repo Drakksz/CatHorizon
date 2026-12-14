@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "version": "0.9.0",
+  "coordinator": "Integração, correções após revisão, inventários, compilação, QA e distribuição",
+  "source": "Histórico da mesma rodada 0.9.0. Cinco auxiliares acionados; o resumo preservado não contém os identificadores das sessões. Resultados sem atribuição individual disponível constam como provas da rodada.",
+  "auxiliaries": [
+    {"number":1,"status":"concluído","result":"Ultra Max: 108 testes e 370 asserções reportados com transporte sintético. Checagem direcionada de 2.995 arquivos sem diagnósticos."},
+    {"number":2,"status":"concluído","result":"Enhancer contextual: revisão offline com 42 testes e 422 asserções antes das correções finais. Detectou a marca obsoleta após desfazer e a perda do assunto por confirmações curtas."},
+    {"number":3,"status":"conclusão registrada no histórico","result":"O resumo não preservou o retorno individual detalhado. Sem atribuição de contagens da integração ao auxiliar."},
+    {"number":4,"status":"conclusão registrada no histórico","result":"O resumo não preservou o retorno individual detalhado. Sem atribuição de contagens da integração ao auxiliar."},
+    {"number":5,"status":"concluído","result":"Pets: 13 testes isolados e 144 quadros rasterizados reportados. O QA do editor integrado tem prova separada."}
+  ],
+  "closing_review": {
+    "scope": "Equipe recomposta após a indisponibilidade dos identificadores anteriores. Cinco revisões concluídas em modo somente leitura; sem reatribuir testes da fase de implementação.",
+    "results": [
+      {"number":1,"topic":"Atualizador","result":"Confirmou o contrato de versão, nomes, tamanho e digest. Recomendou repetir a verificação após a escrita final do manifesto."},
+      {"number":2,"topic":"Editor e API","result":"Conferiu os dez cenários de editor e as 24 verificações da API. O comando de runtime precisa informar --version 0.9.0 explicitamente."},
+      {"number":3,"topic":"Instalador","result":"Conferiu as identidades registradas do host, motor, payload e Setup da candidata. A prova do wizard não inclui instalação."},
+      {"number":4,"topic":"Perguntas e aparência","result":"Conferiu as medições e os limites das sete provas de perguntas e das três de Matrix e pets. Não encontrou divergência nos relatórios examinados."},
+      {"number":5,"topic":"Exportação","result":"Conferiu as regras de seleção, a exclusão de QA e a sincronização de entrega. Indicou a comparação das entradas de ambos os manifestos por nome, tamanho e SHA-256."}
+    ]
+  },
+  "validation": "analysis/version-0.9.0-validation.md"
+}

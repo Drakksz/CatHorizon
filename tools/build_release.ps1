@@ -9,7 +9,7 @@ param(
     [string]$SourceBuildInputs,
     [string]$InstallerPath,
     [string]$InstallerSha256,
-    [string]$Version = '0.8.2',
+    [string]$Version = '0.9.0',
     [string]$OutputDirectory
 )
 
@@ -151,7 +151,36 @@ $result = [ordered]@{
     runtimeParityVerified = $false
     networkComponentsInstalledDuringBuild = $false
 }
-$result | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $OutputDirectory 'release.json') -Encoding UTF8
+# The caller can use the full local paths returned on stdout. The downloadable
+# manifest contains only distribution names, build facts and verified identities.
+function Write-DistributionManifest {
+    $build = $null
+    if ($sourceEvidence) {
+        $build = $sourceEvidence | Select-Object source, baseCommit, buildRevision, variant, target, version, bun, started, finished, success, exitCode, testsRun, productStarted, dependenciesInstalled
+        $buildArtifacts = @($sourceEvidence.artifacts | ForEach-Object {
+            [ordered]@{ path = [IO.Path]::GetFileName($_.path); bytes = $_.bytes; sha256 = $_.sha256 }
+        })
+        $build | Add-Member -NotePropertyName artifacts -NotePropertyValue $buildArtifacts
+    }
+    $manifest = [ordered]@{
+        name = $result.name
+        version = $result.version
+        payload = $packageResult | Select-Object status, artifact_type, file_count, sha256, parity_verified, @{Name='archive'; Expression={ [IO.Path]::GetFileName($_.archive) }}
+        sourceBuildEvidence = $build
+        sourceBuildInputs = $sourceBuildInputEvidence
+        validatedInstallerSha256 = $InstallerSha256
+        artifacts = @($artifacts | ForEach-Object {
+            [ordered]@{ path = [IO.Path]::GetFileName($_.path); size = $_.size; sha256 = $_.sha256 }
+        })
+        runtimeParityVerified = $result.runtimeParityVerified
+        networkComponentsInstalledDuringBuild = $result.networkComponentsInstalledDuringBuild
+        integrityVerified = ($result.integrityVerified -eq $true)
+    }
+    if ($manifest.integrityVerified) { $manifest['integrityReport'] = 'integrity-verification.json' }
+    $json = $manifest | ConvertTo-Json -Depth 8
+    [IO.File]::WriteAllText((Join-Path $OutputDirectory 'release.json'), $json + "`n", [Text.UTF8Encoding]::new($false))
+}
+Write-DistributionManifest
 $artifacts | ForEach-Object { $_.sha256 + '  ' + [IO.Path]::GetFileName($_.path) } |
     Set-Content -LiteralPath (Join-Path $OutputDirectory 'SHA256SUMS') -Encoding ASCII
 $verificationReport = Join-Path $OutputDirectory 'integrity-verification.json'
@@ -167,5 +196,5 @@ foreach ($document in @('USO.md', 'ENTREGA.md')) {
 }
 $result['integrityVerified'] = $true
 $result['integrityReport'] = $verificationReport
-$result | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $OutputDirectory 'release.json') -Encoding UTF8
+Write-DistributionManifest
 $result | ConvertTo-Json -Depth 8

@@ -1,5 +1,9 @@
 # Fontes dos guias CatHorizon
 
+Na `0.9.0`, os guias de perguntas e revisão em `source/packages/v5-web/assets/docs/index.html` descrevem a interface incorporada em `_assets/route-DBga2CR2.js`, `_assets/logo-_3Tz97HL.js`, `_assets/br-CjnH2Nes.js`, `_assets/br-Cg4MZhzu.js` e `_assets/cathorizon-studio.css`. A máquina de revisão está em `_assets/cathorizon-enhancer-machine.js`. A rota `/_larpcode/prompt-enhancer/enhance` usa `server/src/handlers/gambiarra-prompt-enhancer.ts`, `core/src/session/prompt.ts` e `core/src/{cathorizon,gambiarra}-prompt-enhancer.ts`.
+
+O catálogo e a chuva Infinity Matrix estão em `_assets/gambiarra-glitch-fx-BstKj5Fg.js`, a seleção em `_assets/shell-LvijhyD3.js` e os pets em `_assets/cathorizon-studio.js`. Confira `tools/check_090_{questions,enhancer,visuals}.py`, `tools/test_090_review.cjs` e a [validação](../analysis/version-0.9.0-validation.md).
+
 A `0.8.2` foi publicada stable/latest, tag `v0.8.2`, commit `55b131339a6ba867a1d7bf7798a4ae0312181989`, com 21 assets conferidos no [recibo remoto](../analysis/release-0.8.2-publication-verification.json).
 
 Na `0.8.2`, as adaptações de layout/chat abrangem `_assets/cathorizon-studio.{css,js}`, `_assets/route-DBga2CR2.js`, `_assets/logo-_3Tz97HL.js`, `_assets/current-BIhNefvl.js`, `_assets/route-BjKTRUi0.js`, `_assets/dialog-BUYQZsMU.css` (`NOASSERTION`) e `_assets/cathorizon-onboarding.js` (`MIT` com recibo `analysis/release-0.8.2-independent-authorship.json`), além de `docs/index.html` (`0.8.2`) e `docs/docs.js`. Validação em `tools/check_082_chat_ui.py` e [validação 0.8.2](../analysis/version-0.8.2-validation.md).

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "version": "0.9.0",
+  "responsible": "coordinator",
+  "engine_build_revision": "20261213-215836-3e53cf",
+  "engine_sha256": "0bdcea3627b2620f9d07cd1a0a1181544f3695ccb29c71e2e821a18dbc978cba",
+  "compiled_inputs_sha256": "0e51aec2e4de497239bb802da5c9fac81cf019c8e12dcfb00c2eaabf5406490b",
+  "chromium": "140.0.7339.16",
+  "scope": "Compiled V5 static assets checked against the build manifest. Browser sessions, HTTP/SSE and model replies used loopback fixtures.",
+  "questions": {
+    "tool": "tools/check_090_questions.py",
+    "report_sha256": "5600104099824ec99c75429fa92f21fb368632e8b705cee9c8125e3482c4e749",
+    "cases": ["desktop", "compact", "low", "free", "multi", "retry", "experimental"],
+    "passed": 7,
+    "distinct_assets": 199,
+    "screenshots": 22,
+    "retry_fixture_statuses": [400, 204]
+  },
+  "enhancer": {
+    "tool": "tools/check_090_enhancer.py",
+    "report_sha256": "20b73efbc255ea1b819ab3d33aaf741453866199a0d351c49fd2699046daa864",
+    "cases": ["initial", "loading", "alternate", "rules", "max", "xhigh", "high", "cancel", "reject-mark", "auto"],
+    "passed": 10,
+    "screenshots": 12,
+    "auto_elapsed_s": 5.065,
+    "editor_unchanged_after_run": true
+  },
+  "visuals": {
+    "tool": "tools/check_090_visuals.py",
+    "report_sha256": "0c6ecaa6a4e3b3d196b32858547fc6af1a0830a663fc45e6ec5be98d43dff9ce",
+    "cases": ["matrix", "desktop", "small"],
+    "passed": 3,
+    "distinct_assets": 251,
+    "screenshots": 30,
+    "palette_cases": "Six presets with animation on at 1280x800 and off at 626x481; persisted after reload.",
+    "pet_cases": "Cat, dog and pair, preview, position, scale, glow, question, return and OFF at both sizes."
+  },
+  "cleanup": {"forced_owned_jobs": 3, "tree_termination_confirmed": true},
+  "full_manual_screenshot_review": false,
+  "installed_application_tested": false,
+  "remote_inference_tested": false,
+  "success": true
+}

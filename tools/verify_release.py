@@ -312,6 +312,11 @@ def verify_source_inputs(archive: zipfile.ZipFile, index: dict) -> int:
         if tuple(map(int, version.split("."))) >= (0, 8, 2) and not {
                 "tools/sync_082_provenance.py", "tools/test_082_provenance.py"} <= delivery_paths:
             raise ValueError("Sincronizador e contratos 0.8.2 ausentes dos inputs de entrega.")
+        if tuple(map(int, version.split("."))) >= (0, 9, 0) and not {
+                "tools/sync_090_provenance.py", "tools/test_090_provenance.py",
+                "tools/check_090_questions.py", "tools/check_090_enhancer.py",
+                "tools/check_090_visuals.py", "tools/test_090_review.cjs"} <= delivery_paths:
+            raise ValueError("Sincronizador e testes do composer 0.9.0 ausentes dos inputs de entrega.")
         declared_reports = {name for name in delivery_paths if name.startswith("analysis/") and name.count("/") > 1}
         archived_reports = {name.casefold() for name in index if name.startswith("analysis/") and name.count("/") > 1}
         if declared_reports != archived_reports:
@@ -511,8 +516,12 @@ def main() -> int:
         print(json.dumps({"success": False, "error": str(error)}, ensure_ascii=False))
         return 1
     if args.report:
+        # A report shipped alongside its artifacts must not expose the build user's home.
+        report = result
+        if args.directory and args.report.parent.resolve() == args.directory.resolve():
+            report = {**result, "directory": "."}
         with args.report.open("x", encoding="utf-8", newline="\n") as stream:
-            json.dump(result, stream, ensure_ascii=False, indent=2)
+            json.dump(report, stream, ensure_ascii=False, indent=2)
             stream.write("\n")
     print(json.dumps(result, ensure_ascii=False))
     return 0

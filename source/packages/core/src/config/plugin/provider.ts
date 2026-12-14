@@ -121,19 +121,20 @@ export const Plugin = define({
             source?.base !== undefined &&
             source.base.variants.length > 0 &&
             models.get(providerID, id)?.package !== source.base.package
+          // A legacy list containing only disabled levels subtracts from the protocol defaults.
+          // An empty list or a positive list still defines the custom model's available variants.
+          const exclusions = new Set(config.variants?.filter((v) => v.settings?.disabled === true).map((v) => v.id))
           if (
-            config.variants === undefined &&
+            (config.variants === undefined || (exclusions.size > 0 && config.variants.every((v) => exclusions.has(v.id)))) &&
             config.capabilities?.reasoning === undefined &&
             // Custom models start without variants, so non-empty variants here came from an earlier transform.
             ((!source?.base && !hadVariants) || repackaged)
           )
             models.update(providerID, id, (model) => {
-              model.variants = [
-                ...Variant.resolve({
-                  ...model,
-                  package: model.package ?? models.provider.get(providerID)?.provider.package,
-                }),
-              ]
+              model.variants = Variant.resolve({
+                ...model,
+                package: model.package ?? models.provider.get(providerID)?.provider.package,
+              }).filter((variant) => !exclusions.has(variant.id))
             })
         }
       }
@@ -247,6 +248,10 @@ function overlay(
     if (config.variants !== undefined) {
       model.variants ??= []
       for (const variant of config.variants) {
+        if (variant.settings?.disabled === true) {
+          model.variants = model.variants.filter((item) => item.id !== variant.id)
+          continue
+        }
         let existing = model.variants.find((item) => item.id === variant.id)
         if (!existing) {
           existing = { id: variant.id }

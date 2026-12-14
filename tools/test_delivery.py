@@ -200,12 +200,16 @@ class SourceArchiveTests(unittest.TestCase):
         report = b'{"source":"synthetic fixture","secrets":false}\n'
         self.write("analysis/source-build.json", report)
         self.write("analysis/README.md", b"Procedencia sintetica.\n")
+        self.write("analysis/github-preparation.json", b'{"files":0}\n')
+        self.write("analysis/qa-090-enhancer/run-private/report.json", b"nao incluir")
         self.write("analysis/runtime/profile/private.json", b"nao incluir")
         self.write("analysis/stdout.private.log", b"nao incluir")
         self.module.archive(self.output)
         with zipfile.ZipFile(self.output) as archive:
             self.assertEqual(archive.read("analysis/source-build.json"), report)
             self.assertIn("analysis/README.md", archive.namelist())
+            self.assertNotIn("analysis/github-preparation.json", archive.namelist())
+            self.assertNotIn("analysis/qa-090-enhancer/run-private/report.json", archive.namelist())
             self.assertNotIn("analysis/runtime/profile/private.json", archive.namelist())
             self.assertNotIn("analysis/stdout.private.log", archive.namelist())
 

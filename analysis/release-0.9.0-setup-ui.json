@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "version": "0.9.0",
+  "responsible": "coordinator",
+  "tool": "tools/smoke_installer_ui.py",
+  "report_sha256": "817a3d09b1f2e73333f83907032c6169f2d58daebc8bc767dab06dc17ae3b85d",
+  "setup_sha256": "6187f58a6e4ddcabe80971a9574f3621f15967f7b0c5c8a488a1b6604c3902b7",
+  "payload_sha256": "3a8c8d4bae66cd08bca074105444c81893ae57f779ec8eaa95a3b021e4d77b32",
+  "manifest_sha256": "4d5aa8006ec65869d0333055e0a9cc7addd8cc9234949e995323839cb3900d1a",
+  "checks_passed": 13,
+  "checks": {
+    "document_title_cathorizon": true,
+    "brand_cathorizon_version": true,
+    "heading_instalar": true,
+    "viewport_880x610_without_emulation": true,
+    "three_original_checkboxes_checked": true,
+    "destination_uses_disposable_localappdata": true,
+    "both_logos_loaded": true,
+    "initial_options_ready": true,
+    "native_host_contains_real_880x610_webview": true,
+    "ipc_three_flags_true_and_false_without_native_transport": true,
+    "dom_restored_after_capture": true,
+    "no_observed_console_errors": true,
+    "no_product_installed_in_disposable_destination": true
+  },
+  "installation_executed": false,
+  "product_modified": false,
+  "cleanup": {"wm_close_sent":true, "forced_owned_job":true, "root_exit_code":1, "root_stopped":true},
+  "scope": "Real WebView2 wizard; test intercepted the installation action. No installation or network setup.",
+  "success": true
+}

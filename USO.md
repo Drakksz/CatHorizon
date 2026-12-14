@@ -1,4 +1,27 @@
-# Usar CatHorizon — 0.8.2
+# Usar CatHorizon — 0.9.0
+
+## Perguntas no chat
+
+Leia o enunciado e escolha uma opção ou digite uma resposta própria. Para selecionar várias alternativas, siga a indicação abaixo da pergunta. Textos longos e listas têm rolagem; **Próximo**, **Voltar** e **Enviar** ficam no rodapé. **Ctrl+Enter** executa a ação principal. As escolhas ficam guardadas enquanto você volta às etapas anteriores. O envio exige uma resposta para cada pergunta obrigatória. Se a conexão falhar, confira sua resposta e tente novamente.
+
+## Enhancer e esforço
+
+- **Ctrl+Shift+E** melhora só o rascunho. Com o **Enhancer** ligado, a tentativa de enviar também propõe uma melhoria quando aplicável. Revise no próprio editor. Clique em **Enviar** ou use **Enter** para confirmar. **Restaurar original** recupera o texto anterior à melhoria. Durante o processamento, use **Cancelar** ou **Enviar direto**.
+- A seta do **Enhancer** abre os quatro modos e as regras personalizadas. **Envio automático** vem desligado. Ao ativá-lo, a proposta gerada ao enviar aguarda cinco segundos. **Pausar**, **Esc**, editar o texto ou sair da janela interrompe a contagem. O atalho de melhoria manual nunca inicia a contagem.
+- Em **Effort**, **Ultra Max** escolhe `max` quando disponível, depois `xhigh` ou o nível reconhecido compatível. A indicação ao lado de Ultra Max mostra a variante do catálogo, não uma medição interna do provedor. **Default** conserva o padrão do modelo.
+
+**Exemplo:** depois de “Crie um filtro de datas”, escreva “agora só no celular”. O Enhancer pode propor “Considere o filtro de datas apenas no celular.” Para deixar o tema anterior de lado, comece com “Outro assunto:”. O histórico da revisão considera até seis mensagens úteis nas últimas 24 mensagens de usuário e assistente da sessão. Confirmações curtas e mensagens desfeitas ficam de fora.
+
+**Comparar** abre o original e a versão atual, inclusive suas edições. **Voltar ao editor** mantém essas edições. Se optar por colocar a mensagem na fila, a revisão mantém essa escolha. Se as regras não puderem ser salvas, corrija o problema e tente **Salvar** novamente na mesma janela. **Limpar** só apaga as regras salvas quando você confirma em **Salvar**.
+
+**Privacidade:** a melhoria manual ou automática pode consultar Kilo e Vireonix em paralelo, com Pollinations e OVHcloud como alternativas. O rascunho, regras, nomes de anexos, informações do projeto e trechos da conversa podem sair do computador antes de você confirmar o envio ao chat. A indicação **Local** identifica a proposta gerada localmente após as tentativas remotas. Para dispensar a melhoria de um pedido, inclua `#raw` no texto e envie normalmente. Isso não impede o envio da mensagem ao modelo da conversa.
+
+## Infinity Matrix e pets
+
+- Em **Configurações > Aparência**, escolha **Infinity Matrix V5** ou Aurora, Órbita, Solar, Sakura e Glacial. O controle **Matrix animada de fundo** permite usar qualquer paleta sem a chuva.
+- Abra **Pets** e escolha **Gato**, **Cachorro** ou **Gato + cachorro**. A prévia acompanha as opções de escala, posição e brilho. Os pets ficam na janela do aplicativo e saem do caminho durante as perguntas. **Desativar pets** mantém a escolha depois de recarregar.
+
+## Histórico 0.8.2
 
 A `0.8.2` foi publicada stable/latest, tag `v0.8.2`, commit `55b131339a6ba867a1d7bf7798a4ae0312181989`, com 21 assets conferidos no [recibo remoto](analysis/release-0.8.2-publication-verification.json).
 

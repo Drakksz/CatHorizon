@@ -40,6 +40,7 @@ import { Permission } from "../permission.js"
 import { PluginHooks } from "../plugin/hooks.js"
 import { QuestionTool } from "../tool/plugin/question.js"
 import { Tool } from "../tool.js"
+import { Variant } from "../variant.js"
 import { SessionAffinity } from "./affinity.js"
 import { GambiarraBackendContext } from "./gambiarra-backend-context.js"
 import { GambiarraVisionBridge } from "./gambiarra-vision-bridge.js"
@@ -104,8 +105,25 @@ export const normalizeEffortTier = (variant: string | undefined): EffortTier => 
   if (v === "fast" || v === "none" || v === "minimal") return "fast"
   if (v === "low") return "low"
   if (v === "high" || v === "thinking") return "high"
-  if (v === "ultra_max" || v === "xhigh" || v === "max" || v === "ultra" || v === "persistent") return "ultra_max"
+  if (Variant.maximumEfforts(v)) return "ultra_max"
   return "default"
+}
+
+// The resolver already applied the selected variant, including provider-specific controls
+// such as Gemini thinkingConfig. Never turn a UI alias into a provider option.
+function maximumEffortOptions(model: SessionRunnerModel.Resolved, resolved: string | undefined) {
+  const { capabilities, route } = model.model
+  const levels = capabilities?.reasoning?.effort
+  const order = Variant.maximumEfforts(model.ref.variant)
+  const selected = resolved === undefined ? {} : { reasoningEffort: resolved }
+  if (!levels || !order || !["openai-chat", "openai-responses", "open-responses"].includes(route.protocol))
+    return selected
+  // The catalog already excluded disabled variants and applied any custom mapping.
+  // Runtime capabilities can lower that ceiling, but cannot re-enable a higher level.
+  const ceiling = resolved === undefined ? 0 : order.findIndex((level) => level === resolved.toLowerCase())
+  if (ceiling < 0) return selected
+  const effort = order.find((value, index) => index >= ceiling && levels.includes(value))
+  return effort === undefined ? selected : { reasoningEffort: effort }
 }
 
 const EFFORT_SYSTEM_DIRECTIVES: Record<Exclude<EffortTier, "default">, string> = {
@@ -437,8 +455,7 @@ export const layer = Layer.effect(
           : undefined
       const defaultPrimaryMaxTokens =
         primaryBudget?.maxTokens ?? outputLimit(model.limit, input.inputTokens, WINDOW_HEADROOM)
-      const requestedVariant = outputLimitRetry > 0 ? "fast" : model.ref.variant?.toLowerCase()
-      const effortTier = kind === "primary" ? normalizeEffortTier(requestedVariant) : "default"
+      const effortTier = primaryBudget?.tier ?? "default"
       const resolvedModelEffort =
         typeof model.model.options?.providerOptions?.reasoningEffort === "string"
           ? model.model.options.providerOptions.reasoningEffort
@@ -449,15 +466,7 @@ export const layer = Layer.effect(
           : effortTier === "low"
             ? { reasoningEffort: "low", reasoningSummary: "none" }
             : effortTier === "ultra_max"
-              ? {
-                  reasoningEffort:
-                    requestedVariant === "max" ||
-                    requestedVariant === "xhigh" ||
-                    requestedVariant === "ultra" ||
-                    requestedVariant === "persistent"
-                      ? requestedVariant
-                      : (resolvedModelEffort ?? "max"),
-                }
+              ? maximumEffortOptions(model, resolvedModelEffort)
               : effortTier === "high"
                 ? { reasoningEffort: resolvedModelEffort ?? "high" }
                 : {}

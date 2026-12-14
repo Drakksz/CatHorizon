@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "version": "0.9.0",
+  "responsible": "coordinator",
+  "path": "dist/native/CatHorizon.exe",
+  "host_version": "0.9.0+local",
+  "product_version": "0.9.0",
+  "file_version": "0.9.0.0",
+  "bytes": 2118656,
+  "sha256": "55d09fabb9c787fbdda755ad847a4917b681c137c0e3c881a6177c473b45f421",
+  "bridge_tests_passed": 10,
+  "rust_tests_passed": 31,
+  "installer_library_tests_passed": 12,
+  "self_test_ok": true,
+  "engine_started": false,
+  "profile_modified": false,
+  "scope": "Host identity and self-test. Installer library tests are separate from the wizard and do not establish installation."
+}

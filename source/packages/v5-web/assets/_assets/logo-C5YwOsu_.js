@@ -4912,7 +4912,7 @@ function hs(e, t) {
     }, {
       id: `ultra_max`,
       label: `Ultra Max`,
-      prefer: [`xhigh`, `max`, `high`, `thinking`]
+      prefer: [`max`, `xhigh`, `high`, `thinking`, `medium`, `balanced`, `low`, `minimal`, `none`]
     }];
   function ne() {
     try {
@@ -4930,7 +4930,10 @@ function hs(e, t) {
     if (e === "default") return;
     let n = W.find(t => t.id === e);
     if (n) {
-      for (let e of n.prefer) if (t.includes(e)) return e;
+      for (const level of n.prefer) {
+        const variant = t.find(name => name.toLowerCase() === level);
+        if (variant) return variant;
+      }
       return e;
     }
   }
@@ -4940,10 +4943,9 @@ function hs(e, t) {
     if (t.loading) return;
     let n = oe(),
       r = t.selection.variant.current();
-    if (n !== "default" && !r) {
-      let e = ae(n, t.selection.variant.list());
-      e && t.selection.variant.set(e);
-    }
+    if (n === `default`) return;
+    const resolved = ae(n, t.selection.variant.list());
+    if (resolved && (!r || (r === `ultra_max` && n === r && r !== resolved))) t.selection.variant.set(resolved);
   });
   let K = Uo({
       adapter: e,
@@ -5138,9 +5140,18 @@ function hs(e, t) {
             label: e.label
           })),
           current: () => {
-            let t = e.controls().model.preview?.variant ?? e.controls().model.selection.variant.current();
+            const model = e.controls().model;
+            const t = model.preview?.variant ?? model.selection.variant.current();
+            if (oe() === `ultra_max` && t === ae(oe(), model.preview?.variants ?? model.selection.variant.list())) return oe();
             return t && t !== "default" ? ie(t) : oe();
           },
+          effective: () => {
+            const model = e.controls().model;
+            const variants = model.preview?.variants ?? model.selection.variant.list();
+            const variant = model.preview?.variant ?? model.selection.variant.current();
+            return variants.includes(variant) ? variant : undefined;
+          },
+          isPreferred: tier => tier === oe() && e.controls().model.selection.variant.current() === ae(tier, e.controls().model.selection.variant.list()),
           onSelect: t => {
             let n = W.some(e => e.id === t) ? t : `default`;
             se(n);
@@ -8962,7 +8973,7 @@ var ou = x(`<svg viewBox="0 0 36 32"fill=none aria-hidden=true><g class=gb-brain
     id: `ultra_max`,
     label: `Ultra Max`,
     short: `Ultra Max`,
-    desc: `Profundidade máxima: raciocínio exaustivo, auditoria total e código completo.`
+    desc: `Usa o maior nível de esforço disponível neste modelo. Pode levar mais tempo.`
   }],
   gu = [4, 6, 8, 10, 12];
 function _u(e, t) {
@@ -9086,7 +9097,11 @@ function bu(e) {
         n = hu.findIndex(e => e.id === t);
       return n >= 0 ? n : 2;
     }),
-    T = b(() => hu[S()]),
+    T = b(() => {
+      const tier = hu[S()];
+      const level = tier.id === `ultra_max` && e.control.effective?.();
+      return level ? { ...tier, label: `${tier.label} · ${level}` } : tier;
+    }),
     E = b(() => {
       let e = a();
       return e === null ? S() / (hu.length - 1) : e;
@@ -9095,7 +9110,7 @@ function bu(e) {
     k = b(() => .86 + E() * .36),
     j = t => {
       let n = hu[Math.max(0, Math.min(hu.length - 1, Math.round(t)))];
-      n.id !== e.control.current() && e.control.onSelect(n.id);
+      if (n.id !== e.control.current() || n.id === `ultra_max` && !e.control.isPreferred?.(n.id)) e.control.onSelect(n.id);
     },
     M = () => {
       if (!g) return;

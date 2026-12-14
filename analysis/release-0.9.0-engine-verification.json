@@ -1,0 +1,12 @@
+{
+  "path": "analysis/release-0.9.0-engine-inputs.json",
+  "sha256": "0e51aec2e4de497239bb802da5c9fac81cf019c8e12dcfb00c2eaabf5406490b",
+  "bytes": 892812,
+  "engine": {
+    "sha256": "0bdcea3627b2620f9d07cd1a0a1181544f3695ccb29c71e2e821a18dbc978cba",
+    "bytes": 310166016
+  },
+  "source_inputs": 1830,
+  "web_inputs": 2984,
+  "success": true
+}

@@ -7938,7 +7938,7 @@ function Bu(e, t) {
       options: e.settings ?? {},
       headers: e.headers ?? {},
       release_date: e.time.released === 0 ? `` : new Date(e.time.released).toISOString().slice(0, 10),
-      variants: Object.fromEntries(e.variants.map(e => [e.id, e.settings ?? {}]))
+      variants: Object.fromEntries(e.variants.filter(v => v.settings?.disabled !== true).map(e => [e.id, e.settings ?? {}]))
     };
   }
   let o = {

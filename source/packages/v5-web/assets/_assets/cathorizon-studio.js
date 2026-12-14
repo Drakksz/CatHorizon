@@ -555,8 +555,8 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
   });
   const hudDrawer = el("div", { className: "ch-pr-drawer" });
 
-  // Original CatHorizon companion artwork. Paths use a 96 × 88 logical canvas;
-  // ears, muzzles, paws and tails have separate silhouettes for each species.
+  // Keep the face, glasses and paws in assets/cathorizon-cat.svg coordinates.
+  // Crop around the pets and condense the horizon into a small chest badge.
   const companionPaths = new Map();
   function companionPath(ctx, data, fill, stroke, width = 2) {
     let path = companionPaths.get(data);
@@ -575,6 +575,30 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); }
   }
 
+  function companionShades(ctx, ink, fur, blink, sleeping, jump) {
+    ctx.save();
+    if (sleeping) ctx.translate(0, -42);
+    companionPath(ctx, "m143 144 104 0 9 10 9-10h104v21h-13v24h-12v13h-55v-13h-12v-24h-42v24h-12v13h-55v-13h-12v-24h-13Z", ink);
+    if (blink || jump) {
+      companionPath(ctx, jump ? "M172 180 Q195 151 218 180 M294 180 Q317 151 340 180"
+        : "M172 170 Q195 192 218 170 M294 170 Q317 192 340 170", null, fur, 10);
+    } else {
+      // Snap the six tiny reflections to backing pixels even when the head tilts.
+      const { a, b, c, d, e, f } = ctx.getTransform();
+      const side = Math.max(1, Math.round(10 * Math.hypot(a, b)));
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = fur;
+      for (const start of [172, 294]) {
+        for (let i = 0; i < 3; i++) {
+          const x = start + i * 20, y = 162 + i * 10;
+          ctx.fillRect(Math.round(a * x + c * y + e - side / 2), Math.round(b * x + d * y + f - side / 2), side, side);
+        }
+      }
+    }
+    ctx.restore();
+    if (sleeping) companionPath(ctx, "M168 177 Q195 199 222 177 M290 177 Q317 199 344 177", null, ink, 10);
+  }
+
   function drawCompanion(canvas, kind, blink, step, jump, scale, activity = {}) {
     const width = Math.round(60 * scale);
     const height = Math.round(55 * scale);
@@ -584,6 +608,8 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     if (canvas.width !== bitmapWidth || canvas.height !== bitmapHeight) {
       canvas.width = bitmapWidth;
       canvas.height = bitmapHeight;
+    }
+    if (canvas.style.width !== width + "px" || canvas.style.height !== height + "px") {
       canvas.style.width = width + "px";
       canvas.style.height = height + "px";
     }
@@ -591,104 +617,94 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     if (!ctx) return;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.setTransform(canvas.width / 96, 0, 0, canvas.height / 88, 0, 0);
+    const unit = Math.min(canvas.width / 400, canvas.height / 366);
+    ctx.setTransform(unit, 0, 0, unit, canvas.width / 2 - 256 * unit, canvas.height - 366 * unit);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     const cat = kind === "cat";
-    const ink = cat ? "#101319" : "#51372b";
-    const fur = cat ? "#1c2129" : "#e8b679";
-    const shade = cat ? "#343d49" : "#c68b50";
-    const cream = cat ? "#fafbf9" : "#fff0d7";
+    const ink = "#080808", fur = "#f8f8fa", shade = "#a5a5af";
+    const outline = Math.max(9, 1.1 / unit), detail = Math.max(6, 0.85 / unit);
     const sleeping = activity.mode === "sleeping";
     const walking = activity.mode === "walking";
-    const breath = Math.sin(step * 0.16) * 0.45;
-    const stride = walking ? Math.sin(step * 1.7) * 2 : 0;
-    companionOval(ctx, 48, 83, jump ? 23 : 29, 2.5, "rgba(30, 24, 44, 0.18)");
+    const breath = Math.sin(step * 0.16) * 3;
+    const stride = walking ? Math.sin(step * 1.7) * 13 : 0;
+    companionOval(ctx, 256, 335, jump ? 104 : 146, 13, "rgba(8,8,8,0.18)");
     ctx.save();
-    ctx.translate(0, jump ? -4 : 0);
+    ctx.translate(0, jump ? -17 : -Math.abs(stride) * 0.35);
 
     // The cat curls a long tail; the dog wags a shorter, rounded tail.
     ctx.save();
-    ctx.translate(67, 67);
-    ctx.rotate(sleeping ? 0 : Math.sin(step * (cat ? 0.16 : 0.5)) * (cat ? 0.08 : 0.18));
-    ctx.translate(-67, -67);
+    ctx.translate(382, 273);
+    ctx.rotate(sleeping ? 0 : Math.sin(step * (cat ? 0.16 : 0.5)) * (cat ? 0.08 : 0.17));
+    ctx.translate(-382, -273);
     if (cat) {
-      companionPath(ctx, "M65 68 C81 73 88 66 88 54 C88 47 82 43 83 38 C84 34 89 35 91 40 C97 55 94 75 80 79 C74 81 67 79 63 76 Z", shade, ink);
-      companionPath(ctx, "M84 38 C85 35 88 36 90 40 L92 46 Q88 48 85 45 Z", cream);
+      companionPath(ctx, "M350 275 Q423 265 401 192 C394 172 383 144 400 125 Q411 113 422 125 Q427 132 421 143 Q416 154 427 182 C452 247 426 302 368 307Z", fur, ink, outline);
+      companionPath(ctx, "M400 155 Q396 141 406 129 Q417 122 417 135 Q410 145 414 153Z", shade);
     } else {
-      companionPath(ctx, "M65 64 Q77 65 80 56 Q82 51 80 46 Q79 41 83 40 Q88 39 90 45 Q96 64 81 73 Q74 77 66 74 Z", shade, ink);
-      companionPath(ctx, "M80 46 Q78 41 83 40 Q88 39 90 45 L91 49 Q86 52 81 49 Z", cream);
+      companionPath(ctx, "M369 267 Q403 264 409 213 C413 190 439 197 439 221 Q441 290 376 302Z", fur, ink, outline);
+      companionPath(ctx, "M413 230 Q413 199 425 205 Q436 207 434 235Z", shade);
     }
     ctx.restore();
 
-    companionPath(ctx, "M34 58 Q23 66 25 77 Q28 83 39 81 L60 81 Q74 84 75 76 Q75 64 63 58 Z", shade, ink);
-    companionOval(ctx, 49, 69 + breath, 18, 13, fur, ink);
-    companionOval(ctx, 49, 71 + breath, cat ? 10 : 12, 10, cream);
-    companionPath(ctx, "M36 66 L35 77 Q32 82 38 83 L44 83 Q48 82 46 77 L45 68 M53 68 L52 77 Q50 82 55 83 L61 83 Q67 82 63 77 L62 66", fur, ink, 1.8);
-    companionOval(ctx, 40 + stride, 80 - Math.max(0, stride), 7, 3.6, cream, ink, 1.5);
-    companionOval(ctx, 58 - stride, 80 - Math.max(0, -stride), 7, 3.6, cream, ink, 1.5);
-    companionPath(ctx, "M38 80 L38 82 M42 80 L42 82 M56 80 L56 82 M60 80 L60 82", null, cat ? "#89929c" : "#c9a784", 1);
-
-    companionPath(ctx, "M32 61 Q48 65 65 61 L64 67 Q48 72 33 67 Z", activity.autoJB ? "#bb4b87" : cat ? "#4b9ca5" : "#318d93", ink, 1.5);
-    companionOval(ctx, 49, 68, 3.3, 3.8, "#f7d37b", ink, 1.1);
-    companionPath(ctx, "M50 65.8 Q46.5 68 50 70.3 Q47 70.4 47 68 Q47 65.7 50 65.8", "#fff7d6");
-
+    companionPath(ctx, "M115 285 Q127 235 195 225 H317 Q385 235 397 285 L374 315 Q256 340 138 315Z", shade, ink, outline);
     ctx.save();
-    ctx.translate(48, 60 + breath + (sleeping ? 3 : 0));
-    ctx.rotate(sleeping ? -0.07 : Math.sin(step * 0.1) * (cat ? 0.012 : 0.02));
-    ctx.translate(-48, -60);
+    ctx.translate(256, 245 + breath + (sleeping ? 13 : 0));
+    ctx.rotate(sleeping ? -0.08 : stride * 0.002);
+    ctx.scale(1, sleeping ? 0.89 : 1);
+    ctx.translate(-256, -245);
     if (cat) {
-      companionPath(ctx, "M20 36 L22 11 Q22 7 26 10 L40 22 Q48 20 56 22 L70 10 Q74 7 74 12 L77 36 Q83 42 80 51 Q79 62 65 65 Q48 70 31 65 Q16 62 16 48 Q15 41 20 36 Z", fur, "#778391", 1.7);
-      companionPath(ctx, "M25 15 L27 32 L37 25 Z M70 15 L60 25 L71 32 Z", "#e7a9c7", ink, 1.2);
-      companionPath(ctx, "M21 39 Q25 33 28 34 M67 34 Q73 34 76 40", null, "#747f8e", 1.7);
-      companionPath(ctx, "M48 23 C44 33 42 38 39 46 Q38 51 39 55 L57 55 Q58 51 57 46 C53 38 52 33 48 23 Z", cream);
-      companionOval(ctx, 39, 55, 9, 6, cream);
-      companionOval(ctx, 56, 55, 9, 6, cream);
-      if (blink || sleeping) {
-        companionPath(ctx, "M28 44 Q33 48 39 44 M57 44 Q62 48 68 44", null, cream, 2.2);
-      } else {
-        companionPath(ctx, "M27 43 Q32 36 40 42 Q39 50 31 48 Q28 47 27 43 Z M56 42 Q64 36 69 43 Q68 48 62 48 Q57 48 56 42 Z", "#bce8c5", ink, 1.5);
-        companionOval(ctx, 34, 43, 1.8, 4.3, ink);
-        companionOval(ctx, 62, 43, 1.8, 4.3, ink);
-        companionOval(ctx, 32.3, 41, 1.2, 1.4, "#fffdfa");
-        companionOval(ctx, 60.3, 41, 1.2, 1.4, "#fffdfa");
-      }
-      companionPath(ctx, "M44 51 Q48 49 52 51 L48 55 Z", "#cf83a7", ink, 1.1);
-      companionPath(ctx, "M48 55 L48 57 M41 57 Q44 61 48 57 Q52 61 55 57", null, ink, 1.3);
-      companionPath(ctx, "M27 52 L14 49 M27 56 L12 56 M28 60 L17 63 M68 52 L81 49 M69 56 L84 56 M67 60 L78 63", null, "#bdc5ce", 1.2);
+      companionPath(ctx, "M135 170 151 39Q153 29 163 36L227 86Q256 75 285 86L349 36Q359 29 361 39L377 170Q399 191 379 222L354 259Q313 290 256 289 199 290 158 259L133 222Q113 191 135 170Z", fur, ink, outline);
+      companionPath(ctx, "m155 139 9-71 43 35Z m150-36 43-35 9 71Z", shade);
+      companionPath(ctx, "m140 199-20 17 30 11-19 18 45 11M372 199l20 17-30 11 19 18-45 11", fur, ink, outline);
+      companionPath(ctx, "m189 208-39-5m39 18-34 6m168-19 39-5m-39 18 34 6", null, ink, detail);
+      companionPath(ctx, "M226 228q9 15 30 0 21 15 30 0M256 216v12", null, ink, detail + 1);
+      companionPath(ctx, "m244 205 12 12 12-12Z", ink, ink, 3);
     } else {
-      companionPath(ctx, "M25 25 Q15 22 11 33 Q6 52 17 57 Q25 61 29 42 L31 29 Z M66 25 Q77 22 82 33 Q88 53 77 57 Q69 61 65 42 L62 29 Z", "#ad703e", ink, 2.2);
-      companionPath(ctx, "M24 32 Q24 21 46 20 Q68 19 73 32 L76 45 Q78 58 64 64 Q47 71 31 64 Q18 60 19 47 Z", fur, ink, 2.2);
-      companionPath(ctx, "M43 22 Q48 21 52 23 L55 43 Q48 48 40 43 Z", cream);
-      companionPath(ctx, "M25 27 Q17 26 15 37 L14 47 M71 27 Q78 28 79 39 L80 47", null, "#dca16a", 2.8);
-      companionPath(ctx, "M28 34 Q33 31 37 34 M59 34 Q63 31 68 34", null, ink, 1.6);
-      if (blink || sleeping) {
-        companionPath(ctx, "M28 42 Q33 46 38 42 M58 42 Q63 46 68 42", null, ink, 2.2);
-      } else {
-        companionOval(ctx, 33, 41, 4.6, 5.5, ink);
-        companionOval(ctx, 63, 41, 4.6, 5.5, ink);
-        companionOval(ctx, 31.5, 39, 1.6, 1.9, "#fffdfa");
-        companionOval(ctx, 61.5, 39, 1.6, 1.9, "#fffdfa");
+      // A spaniel silhouette: folded ears, rounded muzzle and an eager grin.
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.translate(256, 0);
+        ctx.scale(side, 1);
+        ctx.translate(-256, jump ? -17 : 0);
+        companionPath(ctx, "M301 86 C362 40 395 77 412 135 C427 183 432 227 392 236 Q360 244 341 190Z", shade, ink, outline);
+        companionPath(ctx, "M365 91 Q390 107 396 151", null, fur, detail + 1);
+        ctx.restore();
       }
-      companionOval(ctx, 48, 54, 18, 11, cream, "#d39c64", 1.2);
-      if (sleeping) {
-        companionPath(ctx, "M40 57 Q48 62 56 57", null, ink, 1.4);
-      } else {
-        companionPath(ctx, "M39 56 Q48 66 57 56 Q52 57 48 57 Q44 57 39 56 Z", ink);
-        companionPath(ctx, "M44 59 Q48 58 52 59 L52 63 Q48 69 44 63 Z", "#e99caa", ink, 1);
-        companionPath(ctx, "M48 61 L48 64", null, "#bf728b", 0.9);
+      companionPath(ctx, "M126 173 Q131 67 237 64 L226 46 Q255 41 283 65 Q382 70 386 173 C405 267 326 287 256 287 C186 287 107 267 126 173Z", fur, ink, outline);
+      companionOval(ctx, 256, 227, 63, 40, shade);
+      if (!sleeping) {
+        companionPath(ctx, "M236 234 Q234 261 256 261 Q278 261 276 234Z", fur, ink, detail);
+        companionPath(ctx, "M256 233v12", null, ink, detail);
       }
-      companionPath(ctx, "M41 49 Q48 45 55 49 Q54 54 48 55 Q42 54 41 49 Z", ink);
-      companionPath(ctx, "M44 49 Q47 48 49 49", null, "#9c8177", 1.2);
-      companionPath(ctx, "M48 55 L48 57 M37 54 L38 54 M58 54 L59 54", null, ink, 1.2);
+      companionPath(ctx, "M213 224 Q229 248 256 228 Q283 248 299 224 M256 228v-10", null, ink, detail + 1);
+      companionPath(ctx, "M230 204 C230 190 282 190 282 204 Q280 220 256 225 Q232 220 230 204Z", ink);
+      companionPath(ctx, "M242 204l11-2", null, fur, detail);
     }
+    companionShades(ctx, ink, fur, blink && !sleeping, sleeping, jump && !sleeping);
     ctx.restore();
+
+    companionPath(ctx, "M256 266 340 310 256 355 172 310Z", fur, ink, outline);
+    companionOval(ctx, 256, 310, 31, 31, ink);
+    companionPath(ctx, "M225 303 Q255 294 287 311", null, fur, detail + 1);
+    companionPath(ctx, "M247 308l3 7 8 2-6 5 1 8-6-4-7 4 2-8-6-5 8-2Z", fur);
+    companionOval(ctx, 269, 322, 4, 4, fur);
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(256, 7 - Math.max(0, side * stride) - (jump ? 16 : 0));
+      ctx.scale(side, 1);
+      ctx.translate(-256, 0);
+      companionPath(ctx, "M128 248q-29 0-34 29l-4 14q-3 18 14 22 9 2 16-4 8 8 20 2 11 4 19-5 16 2 18-13l-3-17q-7-28-46-28Z", fur, ink, outline);
+      companionPath(ctx, "m114 281 6 28m17-29 4 30m14-32 4 28", null, ink, detail);
+      ctx.restore();
+    }
     ctx.restore();
     if (sleeping) {
-      companionPath(ctx, "M78 16 L85 16 L78 23 L85 23 M85 8 L90 8 L85 13 L90 13", null, cat ? "#9fa9b7" : "#bd8b54", 1.7);
+      const snooze = "M384 63h28l-28 31h28M418 29h19l-19 21h19";
+      companionPath(ctx, snooze, null, ink, 18);
+      companionPath(ctx, snooze, null, fur, 9);
     }
     if (activity.autoJB) {
-      companionPath(ctx, "M10 15 L11.5 19 L16 20.5 L11.5 22 L10 26 L8.5 22 L4 20.5 L8.5 19 Z", "#efb9dc", "#96537a", 1);
+      companionPath(ctx, "M94 31 102 53 124 61 102 69 94 91 86 69 64 61 86 53Z", fur, ink, detail);
     }
   }
 
@@ -797,7 +813,7 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
       for (const node of document.querySelectorAll(selector)) {
         if (node.closest('[aria-hidden="true"]')) continue;
         const r = visiblePetBounds(node);
-        if (r && r.right - r.left > 40 && r.bottom - r.top > 20) return node;
+        if (r && r.right - r.left > 40 && r.bottom - r.top > 20) return { comp: node, bounds: r };
       }
     }
     return null;
@@ -828,7 +844,13 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     return bounds.right > bounds.left && bounds.bottom > bounds.top ? bounds : null;
   }
 
+  // A multiline draft or a review banner can move the form without a window resize.
+  const petResize = typeof ResizeObserver === "function" ? new ResizeObserver(() => positionMascotDock()) : null;
+  let petAnchor = null;
+
   function clearMascotDock() {
+    petResize?.disconnect();
+    petAnchor = null;
     mascotDock.querySelectorAll("canvas").forEach((cv) => { cv.width = 0; cv.height = 0; });
     mascotDock.replaceChildren();
     petSlots.length = 0;
@@ -846,32 +868,42 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
   }
 
   function positionMascotDock() {
-    if (disposed || !state.mascot.enabled) {
-      mascotDock.style.display = "none";
-      return;
+    const anchor = disposed || !state.mascot.enabled ? null : findVisibleComposer();
+    const comp = anchor?.comp ?? null;
+    if (comp !== petAnchor) {
+      petResize?.disconnect();
+      petAnchor = comp;
+      if (comp) petResize?.observe(comp);
     }
-    const comp = findVisibleComposer();
     if (!comp) {
       mascotDock.style.display = "none";
       return;
     }
-    // A mounted but hidden/clipped native sprite cannot replace the fallback.
-    // Studio now renders both single pets and pairs with the same original art.
-    const r = comp.getBoundingClientRect();
-    if (r.width <= 0 || r.height <= 0 || r.bottom < 0 || r.top > window.innerHeight) {
+    const r = anchor.bounds;
+    const panel = comp.closest('[data-slot="session-chat-panel"]');
+    mascotDock.style.display = "flex";
+    const dockW = mascotDock.offsetWidth || 60;
+    const dockH = mascotDock.offsetHeight || 55;
+    let left = r.right - dockW - 18;
+    if (state.mascot.position === "left") left = r.left + 18;
+    else if (state.mascot.position === "center") left = (r.left + r.right - dockW) / 2;
+    left = Math.round(Math.max(r.left + 6, Math.min(r.right - dockW - 6, left)));
+    const bottom = Math.floor(r.top - (comp.querySelector(".gb-pe-banner") ? 10 : 0));
+    const top = bottom - dockH;
+    // During a dock transition both the question and the editor can be mounted.
+    // Yield the hit targets, including the focus outline, without changing the saved position.
+    const blocked = '[data-session-title], [data-component="session-question-dock"], [data-component="dock-prompt"][data-kind="question"], [data-slot="question-header"], [data-slot="question-footer"], .gb-pe-banner';
+    if (dockW + 12 > r.right - r.left || top < (panel?.getBoundingClientRect().top ?? 0) + 8 ||
+        [...(panel || document).querySelectorAll(blocked)].some((node) => {
+          const box = node.getBoundingClientRect();
+          return box.right > left - 6 && box.left < left + dockW + 6 && box.bottom > top - 8 && box.top < bottom + 8 && visiblePetBounds(node);
+        })) {
       mascotDock.style.display = "none";
       return;
     }
-    mascotDock.style.display = "flex";
-    const dockW = mascotDock.offsetWidth || 60;
-    const dockH = mascotDock.offsetHeight || 39;
-    let left = r.right - dockW - 18;
-    if (state.mascot.position === "left") left = r.left + 18;
-    else if (state.mascot.position === "center") left = r.left + (r.width - dockW) / 2;
-    left = Math.max(8, Math.min(window.innerWidth - dockW - 8, left));
-    const top = Math.max(4, r.top - dockH + 5);
-    mascotDock.style.left = Math.round(left) + "px";
-    mascotDock.style.top = Math.round(top) + "px";
+    mascotDock.style.left = left + "px";
+    mascotDock.style.top = top + "px";
+    return comp;
   }
 
   function syncMascots() {
@@ -917,6 +949,34 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
       });
     }
     positionMascotDock();
+  }
+
+  // Mirror the backing pixels 1:1. The preview has no separate clock, pet controls
+  // or data-cathorizon-pet markers that would be counted as live companions.
+  function copyPetFrame(source, target) {
+    if (target.width !== source.width) target.width = source.width;
+    if (target.height !== source.height) target.height = source.height;
+    target.style.width = source.style.width;
+    target.style.height = source.style.height;
+    target.style.transform = source.style.transform;
+    const ctx = target.getContext("2d");
+    if (!ctx) return;
+    ctx.globalCompositeOperation = "copy";
+    ctx.drawImage(source, 0, 0);
+  }
+
+  function renderPetPreview() {
+    if (!state.mascot.enabled || !petSlots.length) return null;
+    const position = state.mascot.position;
+    const labels = petSlots.map(({ kind }) => MASCOT_OPTIONS.find((option) => option.id === kind)?.label || kind);
+    return el("div", {
+      className: "ch-st-row ch-pet-preview", role: "img", "aria-label": "Prévia: " + labels.join(" + "),
+      style: { justifyContent: position === "left" ? "flex-start" : position === "center" ? "center" : "flex-end", alignItems: "flex-end", gap: "6px" },
+    }, petSlots.map(({ kind, cv, wrap }) => {
+      const preview = el("canvas", { "data-cathorizon-pet-preview": kind, "aria-hidden": "true" });
+      copyPetFrame(cv, preview);
+      return el("span", { className: "ch-pr-pet", inert: true, dataset: { kind, art: wrap.dataset.art, glow: wrap.dataset.glow } }, preview);
+    }));
   }
 
   function syncComposerRim() {
@@ -1523,6 +1583,7 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
         el("span", { className: "ch-st-badge" }, state.mascot.enabled ? "Ativados" : "Desativados"),
       ),
       el("p", { className: "ch-st-muted" }, "Gato, cachorro ou dupla acima do campo de mensagem. Sua escolha permanece ao fechar as configurações e reabrir o app."),
+      renderPetPreview(),
       el("div", { className: "ch-pet-choices" },
         ...[
           ["Gato", { enabled: true, primary: "cat", duo: false }],
@@ -3047,12 +3108,13 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
 
   const petTimer = setInterval(() => {
     if (disposed || document.hidden || winBlurred || !state.mascot.enabled) return;
-    positionMascotDock();
-    if (petSlots.length === 0 || mascotDock.style.display === "none") return;
+    const comp = positionMascotDock();
+    const previews = modalOpen && activeTab === "appearance" ? modalBody.querySelectorAll("canvas[data-cathorizon-pet-preview]") : null;
+    if (!petSlots.length || (!comp && !previews?.length)) return;
     const reduce = reducedMotion();
     if (!reduce) petStep++;
     const now = performance.now();
-    const activity = companionActivity(findVisibleComposer());
+    const activity = companionActivity(comp);
     for (let i = petSlots.length - 1; i >= 0; i--) {
       const s = petSlots[i];
       if (!s.cv.isConnected) {
@@ -3068,8 +3130,12 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
       s.wrap.dataset.jbActive = String(activity.autoJB);
       const blink = !reduce && (petStep + s.phase) % 34 === 0;
       const jump = !reduce && now < s.jumpUntil;
-      s.cv.style.transform = !reduce && activity.mode === "walking" ? "translateX(" + (Math.sin((petStep + s.phase) * 0.23) * 4).toFixed(1) + "px)" : "none";
+      const density = window.devicePixelRatio || 1;
+      const dx = Math.round(Math.sin((petStep + s.phase) * 0.23) * 4 * density) / density;
+      s.cv.style.transform = !reduce && activity.mode === "walking" ? `translateX(${dx}px)` : "none";
       drawPet(s.cv, s.kind, blink, reduce ? 0 : petStep + s.phase, jump, state.mascot.scale || 1, activity);
+      const preview = previews?.[i];
+      if (preview?.dataset.cathorizonPetPreview === s.kind) copyPetFrame(s.cv, preview);
     }
   }, 120);
 

@@ -1,6 +1,16 @@
 # CatHorizon — orientações para agentes
 
-## Versão atual: 0.8.2 publicada — correção do tamanho do chat e estabilidade geral
+## Versão 0.9.0 — revisão contextual, perguntas, Ultra Max, Matrix e pets
+
+Atualização minor compatível sobre a `0.8.2`: a revisão editável com recuperação do original é um novo recurso. O envio automático é opcional e separado da preferência de ativação do Enhancer. As duas interfaces de perguntas usam a área do painel de conversa e reservam espaço para as ações. Ultra Max prioriza `max` quando anunciado pelo modelo e mostra a variante selecionada. O protocolo `WIRE_VERSION=2.3.0` não muda.
+
+Os testes de navegador usam `py -3.13 -B tools/check_090_questions.py` e `py -3.13 -B tools/check_090_enhancer.py`. As capturas e as mensagens das sessões sintéticas ficam em subpastas privadas, fora do snapshot. Selo: `tools/sync_090_provenance.py`; os recibos até `0.8.2` permanecem históricos. Consulte [validação, equipe e limites](analysis/version-0.9.0-validation.md) e [notas](analysis/release-0.9.0-release-notes.md). O host passou no autoteste `0.9.0+local`, 10 testes de bridge e 31 de Rust. Nenhuma instalação ou reinicialização do aplicativo em uso foi solicitada.
+
+A revisão usa até seis mensagens úteis dentre as últimas 24 da sessão, com corte em reversões. `promptEnhancerReviewed` impede uma segunda reescrita. A gravação das preferências confirma a substituição do arquivo antes de atualizar a memória. As cinco paletas bicolores preservam Infinity Matrix V5 e a opção de desligar a chuva. Os pets seguem o ícone oficial e permanecem dentro da janela. Valide com `py -3.13 -B tools/check_090_visuals.py` e `node --test tools/test_090_review.cjs`.
+
+O motor `20261213-215836-3e53cf` (`0bdcea36…`) foi conferido contra 1.830 fontes e 2.984 assets. O QA compilado passou em 7 cenários de perguntas, 10 de editor e 3 de aparência com APIs simuladas. A API local passou em 24 verificações. O assistente WebView2 do Setup `6187f58a…` passou em 13 verificações sem instalar. A verificação dos originais externos continua em 17/19, com as duas divergências históricas documentadas. Após o build, use apenas `--delivery-only --compiled-inputs analysis/release-0.9.0-engine-inputs.json` para sincronizar os documentos de entrega. Os resultados locais e o registro de publicação são distintos.
+
+## Histórico: 0.8.2 publicada — correção do tamanho do chat e estabilidade geral
 
 A `0.8.2` foi publicada stable/latest, tag `v0.8.2`, commit `55b131339a6ba867a1d7bf7798a4ae0312181989`, com 21 assets conferidos no [recibo remoto](analysis/release-0.8.2-publication-verification.json). Estes textos atualizam a branch; tag, Source ZIP e assets preservam o freeze pré-publicação (`analysis/release-0.8.2-docs-final.json`).
 A `0.8.2` corrige a largura do chat/composer (`960px` confortável / `1040px` dock, `680px` focado, `1200px` amplo, split `AS=520`/`MS=640`, seletor de modelo limitado em `<= 767px`, `wheel` horizontal na barra preservando `Effort`, limite de altura do composer em janelas baixas e cabeçalho sticky opaco), além de correções P1/P2 em backend/provedores (`core`/`server`/`util`), host Rust (`native/desktop`), instalador/rede (`native/installer`), empacotamento (`tools/`), CLI (`packages/cli`) e adapter CDP externo (`packages/plugin-browser`), com zero remoção de recursos.
@@ -266,7 +276,7 @@ auxiliares cumprem seus escopos sem criar uma segunda equipe.
 - `source/.cathorizon-build/` e `dist/`: saídas geradas identificadas nos
   recibos de build/entrega e limpeza. Caminhos de outputs descrevem a época
   das provas; não garantem binários ainda locais. `smoke-source.ps1` é código.
-  A distribuição online comprovada mais recente é `v0.8.1`, com 23 assets.
+  O recibo da versão anterior à `0.9.0` identifica `v0.8.2`, com 21 assets.
   Tag, Source ZIP e assets permanecem imutáveis.
 - `analysis/build-output-history/`: documentos e manifestos arquivados antes
   das exclusões. Os outputs finais têm arquivo em
@@ -1417,7 +1427,7 @@ Após validação do pacote e snapshot, a publicação está autorizada. Faça c
 a release correspondente à versão atual com os artefatos finais e os documentos
 pertinentes, conferindo `release.json`, `SHA256SUMS`, setup, payload e ZIP de
 fontes. As publicações `v0.5.0` e `v0.6.0` conservam seus recibos históricos.
-A versão publicada anterior `v0.7.0` foi stable/latest, com 31 assets conferidos. Os artefatos/tag publicados
+A versão anterior à `0.9.0` foi `v0.8.2`, stable/latest, com 21 assets conferidos. Os artefatos/tag publicados
 ficam imutáveis; recibos e documentos posteriores atualizam a branch. A integração e a publicação
 de cada rodada pertencem ao main.
 Conferir integridade completa e relatório remoto da versão nova. A autorização já foi
@@ -1940,6 +1950,7 @@ Diferencie sempre:
 
 ### 8. Changelog deste `AGENTS.md`
 
+- **0.9.0:** revisão contextual editável e comparação no Enhancer, perguntas legíveis, Ultra Max por modelo, cinco paletas Infinity Matrix e pets redesenhados.
 - **0.8.2:** largura do chat, controles do editor e teste de regressão em janela pequena.
 - **0.8.1:** formulário rolável de provedores e acesso a Modelos.
 - **0.8.0:** troca de chave e importação de conversas.

@@ -299,7 +299,8 @@ def source_files() -> list[tuple[str, Path]]:
     if reports.exists():
         checked_directory(reports)
         for path in reports.iterdir():
-            if path.suffix.lower() in {".json", ".md"}:
+            # Generated after the export; including it would publish the previous snapshot's counts.
+            if path.name != "github-preparation.json" and path.suffix.lower() in {".json", ".md"}:
                 checked_file(path)
                 selected[path.relative_to(ROOT).as_posix()] = path
     integration = ROOT / "source/packages/v5-recovery/integration.json"

@@ -1,7 +1,7 @@
 {
-  "version": "0.8.2",
+  "version": "0.9.0",
   "upstreamVersion": "5.0.1",
-  "buildRevision": "082-stable-candidate-2",
+  "buildRevision": "090-stable-candidate-1",
   "sourceModules": [
     {
       "path": "packages/ai/src/ai-client.ts",
@@ -5710,8 +5710,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "61f9ab3d689c792d4dbaaf42efe2c6c1c902b24da3a91c5745578ebcd93c77f0",
       "integratedSha256": "61f9ab3d689c792d4dbaaf42efe2c6c1c902b24da3a91c5745578ebcd93c77f0",
-      "finalSha256": "61f9ab3d689c792d4dbaaf42efe2c6c1c902b24da3a91c5745578ebcd93c77f0",
-      "bytes": 13260,
+      "finalSha256": "478ff7ec393c5dbad721b231840630fd53304481132309176aade94056654570",
+      "bytes": 13822,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -7558,8 +7558,8 @@
       "sourceMapOccurrence": "occ_56fb0254b1612ce2aa68fbdac14c1bc0c4a041533106cc2997769f199ade5a94",
       "recoveredSha256": "1cd6c9378bfc5dd0ba5140aa80560479a744bc5bf607acd03455a79ed9ace1cd",
       "integratedSha256": "1cd6c9378bfc5dd0ba5140aa80560479a744bc5bf607acd03455a79ed9ace1cd",
-      "finalSha256": "70204db9e84ef64258d9d57d32f41849073abe0ad779638e877896f4447a50a9",
-      "bytes": 37099,
+      "finalSha256": "948e19b42a9258a42c8e468bd7c5f5843f4b4be201308378eac2029a13d806c3",
+      "bytes": 38158,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -8244,8 +8244,8 @@
       "sourceMapOccurrence": "occ_206be4f6d2b05728935edb15d5e94b6175f2877644ae4732860171dcc7d6a24f",
       "recoveredSha256": "42e0ebe27aa35a05ef60c0759318ad3b744b1936bfcb0606c1f4ff3022c30f0c",
       "integratedSha256": "42e0ebe27aa35a05ef60c0759318ad3b744b1936bfcb0606c1f4ff3022c30f0c",
-      "finalSha256": "bb3d1d3d85b675c613c378c28011bb63ad4862be25fda9eca73abe259274bbf0",
-      "bytes": 25923,
+      "finalSha256": "03d2cb846cc0e7691fd7386c1a4cc92199e5e505e81c89be0135ec8780e0c41e",
+      "bytes": 27143,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -8622,8 +8622,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "4a47fc064ffa7720532256906064315984f9d61d97e8c53e5dd68d4b8344b13b",
       "integratedSha256": "4a47fc064ffa7720532256906064315984f9d61d97e8c53e5dd68d4b8344b13b",
-      "finalSha256": "22406b389dae987ec632622e91058d956a856c65692d496cbd0e028009b8b020",
-      "bytes": 53502,
+      "finalSha256": "98eff439f1b1ca9ad20806ea6c566812cab182d816dc4de1657ec8d409a66aa1",
+      "bytes": 53590,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -10624,8 +10624,8 @@
       "sourceMapOccurrence": "occ_56fb0254b1612ce2aa68fbdac14c1bc0c4a041533106cc2997769f199ade5a94",
       "recoveredSha256": "b4b242440bd5fb86ff987e81b0b82eea66eb3e439ea4a8bf945c0f540906c61c",
       "integratedSha256": "b4b242440bd5fb86ff987e81b0b82eea66eb3e439ea4a8bf945c0f540906c61c",
-      "finalSha256": "b2e5fe86a42822cb7276d5ef217da0917693f74a15ebe2e6b05fa1087601b691",
-      "bytes": 30568,
+      "finalSha256": "b377a2ae4ca59ea168c4b77ac304b669bb7e9767a3cc51d96abc6991758c7e48",
+      "bytes": 31207,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -10680,8 +10680,8 @@
       "sourceMapOccurrence": "occ_56fb0254b1612ce2aa68fbdac14c1bc0c4a041533106cc2997769f199ade5a94",
       "recoveredSha256": "c1478bfaa4191446884e4388d7a19d1dd37658787a91525241c6d8219e671878",
       "integratedSha256": "c1478bfaa4191446884e4388d7a19d1dd37658787a91525241c6d8219e671878",
-      "finalSha256": "7d67208f36a7105d569a0bea113c0d3772d9151165707daf8c9fd6518af6ee66",
-      "bytes": 15902,
+      "finalSha256": "13dbbe70df44e481b2b97f7a55e375dec33e768b4feaadf90253e2c50a1d6ed0",
+      "bytes": 17441,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -11842,8 +11842,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "9bf0c552eecf8c63c99054180eaaae2e72b7e548003dfb8329134f44e67437a5",
       "integratedSha256": "9bf0c552eecf8c63c99054180eaaae2e72b7e548003dfb8329134f44e67437a5",
-      "finalSha256": "5c5198b453c27921729527a31a03bad9282414942673ba97398f213f69d504c1",
-      "bytes": 30060,
+      "finalSha256": "6a076b24130a50ee9a17db78cbadcc5b700ff1cc11e5f22f4b57fce7b351548f",
+      "bytes": 31230,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -15510,8 +15510,8 @@
       "sourceMapOccurrence": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "recoveredSha256": "3bba791b942555887a861e70dccca3f7141fbc4263fd95684594194db58e79ab",
       "integratedSha256": "3bba791b942555887a861e70dccca3f7141fbc4263fd95684594194db58e79ab",
-      "finalSha256": "3bba791b942555887a861e70dccca3f7141fbc4263fd95684594194db58e79ab",
-      "bytes": 5085,
+      "finalSha256": "828b8e853e85fde8d8d9eebd7a5dd589063130157be62f991c04052579e9f9e4",
+      "bytes": 5375,
       "license": "NOASSERTION",
       "sourceRepresentation": "stored_source_text"
     },
@@ -21246,7 +21246,7 @@
     {
       "path": "VERSION",
       "reason": "Freeze the CatHorizon product version as an explicitly hashed build input",
-      "sha256": "ceb9b2c03afb769df3b1e518520c4e1798e9a3313a1c5ffffcb054fef5d6d6fb",
+      "sha256": "9d8c94f1ad3ea96b1e2ac4914fda4cb93c76b4a3e0d8cc6dd8976d6c0b227d15",
       "bytes": 6
     },
     {
@@ -21282,8 +21282,8 @@
     },
     {
       "path": "packages/cli/script/v5-web-assets.ts",
-      "sha256": "82acedd6346ea68696b71eb7431bcb7caa102051317fe63b507c6616ba2ce830",
-      "reason": "CatHorizon 0.8.0 product version metadata; preserve independent wire compatibility version",
+      "sha256": "6d27e656f68ceb7a4dcc5980a4080603c690ea1f30ce5e41ad861973e470c392",
+      "reason": "0.9.0 standalone V5 manifest version check; preserve the wire version and TUI",
       "bytes": 2375
     },
     {
@@ -21395,9 +21395,9 @@
     },
     {
       "path": "packages/core/src/cathorizon-prompt-enhancer.ts",
-      "reason": "Preserve the preexisting CatHorizon optional prompt enhancer, original text and exact-output exclusions during current source integration",
-      "sha256": "f00010b0c71b3c335a4952b44379ea5f8dbed801a6344ef374cba5a68c15515c",
-      "bytes": 5672
+      "reason": "0.9.0 local brief organization, intent, active topic and conservative follow-up handling",
+      "sha256": "9920f502df017caf61cb95185d597460b478fd63d0d847011043350fbadf0500",
+      "bytes": 23565
     },
     {
       "path": "packages/core/src/cathorizon-provider-credentials.ts",
@@ -21485,6 +21485,13 @@
       "license": "NOASSERTION"
     },
     {
+      "path": "packages/core/src/config/plugin/provider.ts",
+      "reason": "0.9.0 preserve disabled variant exclusions when overlaying a provider catalog",
+      "sha256": "478ff7ec393c5dbad721b231840630fd53304481132309176aade94056654570",
+      "bytes": 13822,
+      "license": "NOASSERTION"
+    },
+    {
       "path": "packages/core/src/gambiarra-jb-catalog.ts",
       "sha256": "50d59690f41ea2083fc5e88338eac81305d403d1a20c938ea7c4648743f9a341",
       "reason": "Original CatHorizon implementation for public Marketplace browsing and local installation",
@@ -21495,6 +21502,13 @@
       "reason": "Preserve installed profiles and bind an optional repository profile to an exact provider/model",
       "sha256": "002156fc7d7637a81eb94c6373e1ab03cd3cddeca406130efb74722fc8fc2663",
       "bytes": 20572,
+      "license": "NOASSERTION"
+    },
+    {
+      "path": "packages/core/src/gambiarra-prompt-enhancer.ts",
+      "reason": "0.9.0 contextual rewrite validation, session and history scoped marks, atomic preference updates",
+      "sha256": "948e19b42a9258a42c8e468bd7c5f5843f4b4be201308378eac2029a13d806c3",
+      "bytes": 38158,
       "license": "NOASSERTION"
     },
     {
@@ -21516,6 +21530,13 @@
       "sha256": "1d4bc8f4f7d47f7fb62fec21b5b23558019fbf4599f7cd6347235373116884ae",
       "reason": "CatHorizon 0.2.0: bootstrap wiring for egress diagnostics and Tor controls",
       "bytes": 3747
+    },
+    {
+      "path": "packages/core/src/model-resolver.ts",
+      "reason": "0.9.0 resolve the selected effort without leaking an incompatible inherited request field",
+      "sha256": "03d2cb846cc0e7691fd7386c1a4cc92199e5e505e81c89be0135ec8780e0c41e",
+      "bytes": 27143,
+      "license": "NOASSERTION"
     },
     {
       "path": "packages/core/src/models-dev/snapshot.txt",
@@ -21574,9 +21595,9 @@
     },
     {
       "path": "packages/core/src/plugin/larpcode-jb-enforce.ts",
-      "reason": "Preserve explicit profile selection and existing enforcement behavior",
-      "sha256": "22406b389dae987ec632622e91058d956a856c65692d496cbd0e028009b8b020",
-      "bytes": 53502,
+      "reason": "0.9.0 prevent fast mode from overwriting explicit maximum effort choices",
+      "sha256": "98eff439f1b1ca9ad20806ea6c566812cab182d816dc4de1657ec8d409a66aa1",
+      "bytes": 53590,
       "license": "NOASSERTION"
     },
     {
@@ -21589,6 +21610,20 @@
       "additionalReferenceVersion": "5.6.0",
       "additionalReferenceEvidence": "analysis/release-0.7.0-reference-plan.json",
       "sourceRepresentation": "adapted_generated_or_structural_javascript_not_original_typescript"
+    },
+    {
+      "path": "packages/core/src/session/model-request.ts",
+      "reason": "0.9.0 preserve the selected variant and the runtime reasoning ceiling during request construction",
+      "sha256": "b377a2ae4ca59ea168c4b77ac304b669bb7e9767a3cc51d96abc6991758c7e48",
+      "bytes": 31207,
+      "license": "NOASSERTION"
+    },
+    {
+      "path": "packages/core/src/session/prompt.ts",
+      "reason": "0.9.0 bounded history, visible wording, undo boundary and reviewed prompt admission",
+      "sha256": "13dbbe70df44e481b2b97f7a55e375dec33e768b4feaadf90253e2c50a1d6ed0",
+      "bytes": 17441,
+      "license": "NOASSERTION"
     },
     {
       "path": "packages/core/src/tool/plugin/autojb.ts",
@@ -21604,6 +21639,13 @@
       "origin": "independent_cathorizon_implementation",
       "license": "MIT",
       "licenseFile": "LICENSE"
+    },
+    {
+      "path": "packages/core/src/variant.ts",
+      "reason": "0.9.0 effort preference order and protocol defaults for available reasoning levels",
+      "sha256": "6a076b24130a50ee9a17db78cbadcc5b700ff1cc11e5f22f4b57fce7b351548f",
+      "bytes": 31230,
+      "license": "NOASSERTION"
     },
     {
       "path": "packages/core/src/web-models/accounts.ts",
@@ -21667,6 +21709,30 @@
       "bytes": 25035
     },
     {
+      "path": "packages/core/test/cathorizon-current-enhancer.test.ts",
+      "reason": "0.9.0 offline contracts for initial and contextual editing, literals, fallback and bounded history",
+      "sha256": "f4174e5cef3bcb5f17975223cf0562fb1d652cd9f477a4c7ec332285e2ca64c9",
+      "bytes": 27212
+    },
+    {
+      "path": "packages/core/test/cathorizon-current-http.test.ts",
+      "reason": "0.9.0 HTTP settings, failed save, retry and per-session review markers",
+      "sha256": "ca89d1df7b5fcf3557b438f2c3b1fca9bbe7ff805a555365966cc2e7222bdc87",
+      "bytes": 7821
+    },
+    {
+      "path": "packages/core/test/cathorizon-current-session.test.ts",
+      "reason": "0.9.0 regression tests for visible history, reviewed drafts and staged undo",
+      "sha256": "7bf2416a09e9ed4d31c198c2e9248369071479017d056202485a8c3498e3b7cb",
+      "bytes": 11641
+    },
+    {
+      "path": "packages/core/test/cathorizon-effort-default.test.ts",
+      "reason": "0.9.0 synthetic effort selection and protocol compatibility contracts",
+      "sha256": "a65b32c39a77b7d65b5ca5878808af0a231496208edcad3ca35b55b0f10243f2",
+      "bytes": 14822
+    },
+    {
       "path": "packages/core/test/cathorizon-jb-repository.test.ts",
       "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
       "sha256": "e2ea32fea7771b2ac9185d0f2fc56d91964ca56f37701e7800bbd178afac05ad",
@@ -21680,6 +21746,12 @@
       "reason": "Bounded model discovery and protocol/header preservation fixtures",
       "sha256": "3c1cb4d203ee27b105d726a45bc1d616f5770cd8c49b16a3a0ffc2d00ecc5189",
       "bytes": 1411
+    },
+    {
+      "path": "packages/core/test/cathorizon-prompt-enhancer.test.ts",
+      "reason": "0.9.0 local editor style, literal preservation and follow-up tests",
+      "sha256": "3961d054002be0c0745950765aedad2f77da081600277f4fddf74883ded7fa56",
+      "bytes": 7914
     },
     {
       "path": "packages/core/test/cathorizon-provider-proxy.test.ts",
@@ -21968,6 +22040,13 @@
       "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts",
       "sha256": "184d2ee7b7d106164a4db1571bf82e458bea3fcc3f269736a24572991c9dc7c0",
       "bytes": 59457,
+      "license": "NOASSERTION"
+    },
+    {
+      "path": "packages/server/src/handlers/gambiarra-prompt-enhancer.ts",
+      "reason": "0.9.0 session context for review and marking, single settings transaction and explicit write failure",
+      "sha256": "828b8e853e85fde8d8d9eebd7a5dd589063130157be62f991c04052579e9f9e4",
+      "bytes": 5375,
       "license": "NOASSERTION"
     },
     {
@@ -22283,6 +22362,24 @@
       "bytes": 1360
     },
     {
+      "path": "packages/v5-web/assets/_assets/br-Cg4MZhzu.js",
+      "reason": "0.9.0 pt-BR guidance for option types and free text",
+      "sha256": "736cea78686f68273e0b11b8af97cf4ef1576833ddb4dde9f895f08488ecf05d",
+      "bytes": 14977,
+      "license": "NOASSERTION",
+      "origin": "cathorizon_adaptation_of_recovered_source",
+      "sourceRepresentation": "adapted_generated_web_asset_not_original_tsx"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/br-CjnH2Nes.js",
+      "reason": "0.9.0 pt-BR question title and progress",
+      "sha256": "bbf2fc976962dffe83b3e7402097fa250ef9183d3a2dcb8d6ca347489825d438",
+      "bytes": 64789,
+      "license": "NOASSERTION",
+      "origin": "cathorizon_adaptation_of_recovered_source",
+      "sourceRepresentation": "adapted_generated_web_asset_not_original_tsx"
+    },
+    {
       "path": "packages/v5-web/assets/_assets/cathorizon-access.css",
       "reason": "New independent CatHorizon 0.4 implementation or focused contract; external prompt bodies are not bundled",
       "sha256": "3daf3c39bdfa5825e3b219c2acbfe47ba4376060fe7bef456a13e719c81defdc",
@@ -22321,6 +22418,22 @@
       "additionalReferenceVersion": "5.6.0",
       "additionalReferenceEvidence": "analysis/release-0.7.0-reference-plan.json",
       "sourceRepresentation": "adapted_generated_or_structural_javascript_not_original_typescript"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-enhancer-machine.js",
+      "reason": "0.9.0 independent editor state transitions for draft review, cancellation, countdown, delivery and retry",
+      "sha256": "f7e118c47834a08e98ef5774973b1dbfe4419e97d53f64dac2f4357542b6224e",
+      "bytes": 1998,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "authorshipEvidence": {
+        "path": "analysis/release-0.9.0-independent-authorship.json",
+        "sha256": "1be129741b926c8f2857624c919799295db024731afb5039858c699f71f8cfe9",
+        "bytes": 814,
+        "localSha256": "1be129741b926c8f2857624c919799295db024731afb5039858c699f71f8cfe9",
+        "localBytes": 814
+      }
     },
     {
       "path": "packages/v5-web/assets/_assets/cathorizon-jb-library.css",
@@ -22431,9 +22544,9 @@
     },
     {
       "path": "packages/v5-web/assets/_assets/cathorizon-studio.css",
-      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION",
-      "sha256": "e28abcb3068f6294b943ef39f8e34dd61ee79ce6a8d3239dd5948512505d182a",
-      "bytes": 28587,
+      "reason": "0.9.0 responsive question and review dialogs, appearance controls and pet layout",
+      "sha256": "087567b030282e66fd99622e447fc02889ba35e8168b021936c2680b8ecc5ec6",
+      "bytes": 47279,
       "license": "NOASSERTION",
       "origin": "cathorizon_adaptation_of_recovered_source",
       "additionalReferenceVersion": "5.6.0",
@@ -22442,9 +22555,9 @@
     },
     {
       "path": "packages/v5-web/assets/_assets/cathorizon-studio.js",
-      "reason": "5.6.0 adaptation: compatible behavior and routing documented by the 0.7.0 reference plan; preserve historical 5.0.1 origins and NOASSERTION",
-      "sha256": "4363df25db550d40d9af982b4d7a9dd84fd1470aad7b905d14c8d6fa9db707ca",
-      "bytes": 145994,
+      "reason": "0.9.0 pet silhouettes, shared preview, scale and placement in the conversation window",
+      "sha256": "39bec16b85ca1b68ee531bd265daa05936372de97e2bfa39700021fec71e8c5d",
+      "bytes": 149102,
       "license": "NOASSERTION",
       "origin": "cathorizon_adaptation_of_recovered_source",
       "additionalReferenceVersion": "5.6.0",
@@ -22482,9 +22595,18 @@
     },
     {
       "path": "packages/v5-web/assets/_assets/current-BIhNefvl.js",
-      "reason": "0.8.2 chat width default alignment (DEFAULT_SESSION_WIDTH=960) and prefers-reduced-motion system setting fix",
-      "sha256": "171a35f1e506727f9d6483eb7fa2aad110de703ba9fa32e4b2664053aae0cd10",
-      "bytes": 361721,
+      "reason": "0.9.0 exclude disabled levels from model variant selection",
+      "sha256": "dcb243463b909fa3ef42506bc3d2546d5eb302a6a725b1a4ec23df35f2bc633e",
+      "bytes": 361764,
+      "license": "NOASSERTION",
+      "origin": "cathorizon_adaptation_of_recovered_source",
+      "sourceRepresentation": "adapted_generated_web_asset_not_original_tsx"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/current-CVmUuhob.js",
+      "reason": "0.9.0 keep disabled levels out of the second V5 catalog adapter",
+      "sha256": "6537bb0f9facd6fb33c249e27d6d0e206a0ad6fd676884aa2b6430a8aed57355",
+      "bytes": 361713,
       "license": "NOASSERTION",
       "origin": "cathorizon_adaptation_of_recovered_source",
       "sourceRepresentation": "adapted_generated_web_asset_not_original_tsx"
@@ -22513,6 +22635,15 @@
       "license": "NOASSERTION"
     },
     {
+      "path": "packages/v5-web/assets/_assets/gambiarra-glitch-fx-BstKj5Fg.js",
+      "reason": "0.9.0 five two-color Infinity Matrix presets and rendering",
+      "sha256": "bdb306d90e3cbe10b774a976d24026e0df9d10ee04646e0ead2b2ab844d3cf33",
+      "bytes": 34367,
+      "license": "NOASSERTION",
+      "origin": "cathorizon_adaptation_of_recovered_source",
+      "sourceRepresentation": "adapted_generated_web_asset_not_original_tsx"
+    },
+    {
       "path": "packages/v5-web/assets/_assets/index-DQ8o4doe.js",
       "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts",
       "sha256": "c8d4313cfa019d59d2060568bef82d4ee5271bb7008cb25fe4be50f5d0c1cb39",
@@ -22528,16 +22659,18 @@
     },
     {
       "path": "packages/v5-web/assets/_assets/logo-C5YwOsu_.js",
-      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts",
-      "sha256": "7ee6c9b790dd1d40bdf7438f9a21a0e134b02aaf7a895886dd5f2de5183ea66a",
-      "bytes": 387001,
-      "license": "NOASSERTION"
+      "reason": "0.9.0 alternative V5 effort picker and effective level indicator",
+      "sha256": "ad95d314af0d33676abcbc57d93b6d648cc42ec9dfae11540b34f0618faf6e40",
+      "bytes": 388092,
+      "license": "NOASSERTION",
+      "origin": "cathorizon_adaptation_of_recovered_source",
+      "sourceRepresentation": "adapted_generated_web_asset_not_original_tsx"
     },
     {
       "path": "packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
-      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts",
-      "sha256": "12d13e0d52339cb54fe243415f0e273b099620ebf378c211be6a155d15fd3763",
-      "bytes": 423245,
+      "reason": "0.9.0 active V5 editor, review, comparison, delivery, custom rules and Ultra Max indicator",
+      "sha256": "b9d68c11e0ee085a6f77bccaa801af91e8b38924390a538ca9ef4edb65f242b5",
+      "bytes": 434713,
       "license": "NOASSERTION",
       "origin": "cathorizon_adaptation_of_recovered_source",
       "additionalReferenceVersion": "5.6.0",
@@ -22562,9 +22695,9 @@
     },
     {
       "path": "packages/v5-web/assets/_assets/route-DBga2CR2.js",
-      "reason": "0.8.2 chat panel width/split defaults (chatWidth=960, AS=520, MS=640) and wrapped sticky header height sync",
-      "sha256": "0b41345461e4f61bc7fbadf854f3c0ea7ea6018ba30c7940dd8dace99a153c89",
-      "bytes": 1091229,
+      "reason": "0.9.0 classic and experimental question flow, navigation, validation and retry",
+      "sha256": "4664b46057d79deacb1861a919506ddf66b43348603fe36626d07d79c9567c05",
+      "bytes": 1091244,
       "license": "NOASSERTION",
       "origin": "cathorizon_adaptation_of_recovered_source",
       "sourceRepresentation": "adapted_generated_web_asset_not_original_tsx"
@@ -22582,9 +22715,9 @@
     },
     {
       "path": "packages/v5-web/assets/_assets/shell-LvijhyD3.js",
-      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts",
-      "sha256": "6751467a72ebcedce298c3e031d0e461cf030d5f00e85e83fbb7ca6ed9a6257a",
-      "bytes": 535809,
+      "reason": "0.9.0 appearance previews and persisted Matrix selection",
+      "sha256": "b193defc8539742cba17f54b6ddfd4356d63dc273c0b7abb92eed2eb2bd8a82e",
+      "bytes": 536531,
       "license": "NOASSERTION",
       "origin": "cathorizon_adaptation_of_recovered_source",
       "additionalReferenceVersion": "5.6.0",
@@ -22602,9 +22735,9 @@
     },
     {
       "path": "packages/v5-web/assets/docs/index.html",
-      "reason": "CatHorizon 0.8.0 requested key editing and local session copy; preserve existing origin, licensing and protocol contracts",
-      "sha256": "50784b7d3eb4ddd1541ac24a400a93eb052d5b617329af3f42f25df7e5916029",
-      "bytes": 50269,
+      "reason": "0.9.0 embedded pt-BR guide to questions, review, external context, effort, palettes and pets",
+      "sha256": "7693e7af8eb060eb18101513d69968ff9663295289dd0ea7652c20fa049f5995",
+      "bytes": 52477,
       "license": "NOASSERTION",
       "origin": "cathorizon_adaptation_of_recovered_source",
       "additionalReferenceVersion": "5.6.0",
@@ -22624,10 +22757,10 @@
     }
   ],
   "sourceArchive": {
-    "requiredInputFiles": 4940,
+    "requiredInputFiles": 4967,
     "missingOrExcluded": [],
     "externalRecoveredTreeRequiredForBuild": false,
-    "compiledInputManifest": "analysis/release-0.8.2-engine-inputs.json",
+    "compiledInputManifest": "analysis/release-0.9.0-engine-inputs.json",
     "compiledInputManifestGeneratedAfterBuild": true
   },
   "originalExecutableUsedAsProduct": false,
@@ -22668,7 +22801,7 @@
     "referenceRuntimeObserved": "Bun 1.4.5"
   },
   "currentIntegration": "current-integration.json",
-  "currentIntegrationSha256": "6a12aed1867762a52986be9b6311209264fb2d8f39427e12eb99a8077428e4e2",
+  "currentIntegrationSha256": "e3663a70abac7bfdea60cc153b2507e5ea7bfc76e3fda89bfc1d0d64918dcbd4",
   "runtimeParityVerified": false,
   "deliveryInputScope": "Completed packaging tools and explicitly selected stable evidence; team and in-progress composer reports are excluded from this hash set.",
   "independentSources": {
@@ -25044,6 +25177,114 @@
       "publicReportSanitized": false
     },
     {
+      "path": "analysis/release-0.9.0-adaptations.json",
+      "sha256": "3b9b96e491fbe4fc55aff7df8099a6f39e5637901564619a824d72cd0a9e81ca",
+      "bytes": 4546,
+      "reason": "Completed 0.9.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "3b9b96e491fbe4fc55aff7df8099a6f39e5637901564619a824d72cd0a9e81ca",
+      "localBytes": 4546,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.9.0-baseline.json",
+      "sha256": "ba766afb494fb77e4b669813d19c029e8fd6405a474b69d08ff23ad1e19106f9",
+      "bytes": 3351,
+      "reason": "Pinned published 0.8.2 branch, tag, history and MIT identities for 0.9.0",
+      "localSha256": "ba766afb494fb77e4b669813d19c029e8fd6405a474b69d08ff23ad1e19106f9",
+      "localBytes": 3351,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.9.0-compiled-contracts.json",
+      "sha256": "e0cac2561041fdcea9eb5bc6cc254958b5dfe659de142ca9de7a77b2541275ae",
+      "bytes": 1072,
+      "reason": "Completed 0.9.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "e0cac2561041fdcea9eb5bc6cc254958b5dfe659de142ca9de7a77b2541275ae",
+      "localBytes": 1072,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.9.0-compiled-ui.json",
+      "sha256": "648b2cc30df6020828590eb3e2418efe214e8dd83d9006e6b2bbd6c1bbe0ea90",
+      "bytes": 1917,
+      "reason": "Completed 0.9.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "648b2cc30df6020828590eb3e2418efe214e8dd83d9006e6b2bbd6c1bbe0ea90",
+      "localBytes": 1917,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.9.0-docs-final.json",
+      "sha256": "fdf0dcfce41dc20addf036f8bae4720d18e00d5b35649d407972628d3d991746",
+      "bytes": 1390,
+      "reason": "Completed 0.9.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "fdf0dcfce41dc20addf036f8bae4720d18e00d5b35649d407972628d3d991746",
+      "localBytes": 1390,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.9.0-engine-build.json",
+      "sha256": "dd3be241ffe4bffdd4610a52feac9cd684ee95bcbdb9f2742e84665066ad7aee",
+      "bytes": 1003,
+      "reason": "Completed 0.9.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "dd3be241ffe4bffdd4610a52feac9cd684ee95bcbdb9f2742e84665066ad7aee",
+      "localBytes": 1003,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.9.0-engine-verification.json",
+      "sha256": "53c99d4ff4cf955cdcca33eca42a4811f97a680f7180de50211d43b2465938e9",
+      "bytes": 347,
+      "reason": "Completed 0.9.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "53c99d4ff4cf955cdcca33eca42a4811f97a680f7180de50211d43b2465938e9",
+      "localBytes": 347,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.9.0-independent-authorship.json",
+      "sha256": "1be129741b926c8f2857624c919799295db024731afb5039858c699f71f8cfe9",
+      "bytes": 814,
+      "localSha256": "1be129741b926c8f2857624c919799295db024731afb5039858c699f71f8cfe9",
+      "localBytes": 814,
+      "publicReportSanitized": false,
+      "reason": "Exact-source independent authorship evidence; not a recovered-source license"
+    },
+    {
+      "path": "analysis/release-0.9.0-native-build.json",
+      "sha256": "d637e52c6c5d42a5b8f2f2eb4ae4bbc80bb2c1c8ad92254a331051dc1cf7b983",
+      "bytes": 619,
+      "reason": "Completed 0.9.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "d637e52c6c5d42a5b8f2f2eb4ae4bbc80bb2c1c8ad92254a331051dc1cf7b983",
+      "localBytes": 619,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.9.0-provenance.json",
+      "sha256": "0ada2a562456aad681e7dd8128e9d7089e16225fad6d7036561dae30ff50a7f0",
+      "bytes": 1429,
+      "reason": "Completed 0.9.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "0ada2a562456aad681e7dd8128e9d7089e16225fad6d7036561dae30ff50a7f0",
+      "localBytes": 1429,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.9.0-release-notes.md",
+      "sha256": "60473ef81e7c839e9333e68907da23bd5e9ec6c1e45539faf396fcc419091ac0",
+      "bytes": 2119,
+      "reason": "0.9.0 changes and explicit limits",
+      "localSha256": "60473ef81e7c839e9333e68907da23bd5e9ec6c1e45539faf396fcc419091ac0",
+      "localBytes": 2119,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.9.0-setup-ui.json",
+      "sha256": "270a5e6a821d9100372ab2e84b3ea9766efc96fb4e5249a3c386abb0d9b01a97",
+      "bytes": 1395,
+      "reason": "Completed 0.9.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "270a5e6a821d9100372ab2e84b3ea9766efc96fb4e5249a3c386abb0d9b01a97",
+      "localBytes": 1395,
+      "publicReportSanitized": false
+    },
+    {
       "path": "analysis/version-0.3.0-validation.md",
       "sha256": "e2650c3c25a9ab9f7d87c8a3dfb400aefd00f36a9743b152f83c87d4d1d720e7",
       "bytes": 11470,
@@ -25116,20 +25357,29 @@
       "publicReportSanitized": false
     },
     {
+      "path": "analysis/version-0.9.0-validation.md",
+      "sha256": "751a8d5f0a4e30ea748be4d95cc7d163f80322cc5a38783895be932d45b65197",
+      "bytes": 9486,
+      "reason": "0.9.0 validation evidence with explicit scope and limitations",
+      "localSha256": "751a8d5f0a4e30ea748be4d95cc7d163f80322cc5a38783895be932d45b65197",
+      "localBytes": 9486,
+      "publicReportSanitized": false
+    },
+    {
       "path": "tools/build_release.ps1",
-      "sha256": "16d1885fe26462492fd5cc80fb7766cf9c9dd1c68eb73d1840bad8cbdcdf56fc",
-      "bytes": 10043,
+      "sha256": "e71ed603ddc94490d9c2b1e7ee8d6e86d9e6feb42ce158489a0dc3eac5ec6762",
+      "bytes": 11663,
       "reason": "Release coordinator requiring exact compiled engine/source/web inputs before Source ZIP creation",
-      "localSha256": "16d1885fe26462492fd5cc80fb7766cf9c9dd1c68eb73d1840bad8cbdcdf56fc",
-      "localBytes": 10043,
+      "localSha256": "e71ed603ddc94490d9c2b1e7ee8d6e86d9e6feb42ce158489a0dc3eac5ec6762",
+      "localBytes": 11663,
       "publicReportSanitized": false
     },
     {
       "path": "tools/build_source.ps1",
-      "sha256": "9ffe812c546e26a1e02002b8bb82809c8926d28f0a63b9686ad1a656f03904cd",
+      "sha256": "ab91140b1311a9c20c472c51a4f5458f3d0ba40c141728624cbd6e258d5ce9ff",
       "bytes": 7619,
       "reason": "Explicit version propagation to the new engine and web build",
-      "localSha256": "9ffe812c546e26a1e02002b8bb82809c8926d28f0a63b9686ad1a656f03904cd",
+      "localSha256": "ab91140b1311a9c20c472c51a4f5458f3d0ba40c141728624cbd6e258d5ce9ff",
       "localBytes": 7619,
       "publicReportSanitized": false
     },
@@ -25332,6 +25582,42 @@
       "publicReportSanitized": false
     },
     {
+      "path": "tools/check_090_enhancer.py",
+      "sha256": "a528a72c9916b571ffe3bec782049e26c18783c34470e7d601c14c97e12766e5",
+      "bytes": 25945,
+      "reason": "0.9.0 composer prompt enhancer validation harness",
+      "localSha256": "a528a72c9916b571ffe3bec782049e26c18783c34470e7d601c14c97e12766e5",
+      "localBytes": 25945,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/check_090_questions.py",
+      "sha256": "bb80a6974c5f6d62866df5b58cdc71daed014b5eee17f782b4292fe065a039a3",
+      "bytes": 24901,
+      "reason": "0.9.0 composer question validation harness",
+      "localSha256": "bb80a6974c5f6d62866df5b58cdc71daed014b5eee17f782b4292fe065a039a3",
+      "localBytes": 24901,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/check_090_updater.ts",
+      "sha256": "775572d2b3a8eb9d7dff678b4abb8b718a16674cfd0a6d32da0508f430e4fb88",
+      "bytes": 1413,
+      "reason": "Completed 0.9.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "775572d2b3a8eb9d7dff678b4abb8b718a16674cfd0a6d32da0508f430e4fb88",
+      "localBytes": 1413,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/check_090_visuals.py",
+      "sha256": "03fb52fc9f87dc535ee00945d2a26a641632eab051776a25f53328dc0c31e056",
+      "bytes": 20107,
+      "reason": "0.9.0 Matrix and pet rendering, persistence and compact viewport checks",
+      "localSha256": "03fb52fc9f87dc535ee00945d2a26a641632eab051776a25f53328dc0c31e056",
+      "localBytes": 20107,
+      "publicReportSanitized": false
+    },
+    {
       "path": "tools/check_access_ui.py",
       "sha256": "2c4e8cc218644ad873b1bf5bd3ed2f2cd3ce3c867d219e59ad9c4cf75eeb44fd",
       "bytes": 7528,
@@ -25432,11 +25718,11 @@
     },
     {
       "path": "tools/make_source_archive.py",
-      "sha256": "e488dc6855a6f6ef3b520f207035de4dc1916e0bcb826df042926fcaa9d6eb4c",
-      "bytes": 20550,
+      "sha256": "587173cbab6caf240ab8ca76d2914158120e0f286ed14fc96865c375531056c8",
+      "bytes": 20694,
       "reason": "Source archive exporter with current-build exclusion",
-      "localSha256": "e488dc6855a6f6ef3b520f207035de4dc1916e0bcb826df042926fcaa9d6eb4c",
-      "localBytes": 20550,
+      "localSha256": "587173cbab6caf240ab8ca76d2914158120e0f286ed14fc96865c375531056c8",
+      "localBytes": 20694,
       "publicReportSanitized": false
     },
     {
@@ -25464,6 +25750,15 @@
       "reason": "Actual installed WebView2 proof for the new host/engine identities",
       "localSha256": "49a38eb04f7588152a7176bfd9f75cc4a9adbeb3b5cefe6343002bd3ec9438b1",
       "localBytes": 77950,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/run_090_delivery.py",
+      "sha256": "35bdebd9fcfac41a615b7944661700bedb791f55fd58e99f44ffd2c3c16ca7e6",
+      "bytes": 11293,
+      "reason": "Completed 0.9.0 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "35bdebd9fcfac41a615b7944661700bedb791f55fd58e99f44ffd2c3c16ca7e6",
+      "localBytes": 11293,
       "publicReportSanitized": false
     },
     {
@@ -25545,6 +25840,15 @@
       "reason": "Additive 0.8.1-to-0.8.2 provenance and immutable historical evidence",
       "localSha256": "5d53d65228a9fbee7e6711860cbd34ecddb0320e1d607f488364a027efa521f1",
       "localBytes": 31085,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/sync_090_provenance.py",
+      "sha256": "09813f30e6e22a9c555c6127583d509e73ce77cbc919902f603602e84a86bcd1",
+      "bytes": 21360,
+      "reason": "Additive 0.8.2-to-0.9.0 provenance and historical evidence guards",
+      "localSha256": "09813f30e6e22a9c555c6127583d509e73ce77cbc919902f603602e84a86bcd1",
+      "localBytes": 21360,
       "publicReportSanitized": false
     },
     {
@@ -25647,6 +25951,24 @@
       "publicReportSanitized": false
     },
     {
+      "path": "tools/test_090_provenance.py",
+      "sha256": "4643c309a1c3ac09b6dfcec4bd1abf42e22ec27f9704bbe490ab63bc2f52567f",
+      "bytes": 23419,
+      "reason": "Offline 0.9.0 migration, authorship and delivery regression contracts",
+      "localSha256": "4643c309a1c3ac09b6dfcec4bd1abf42e22ec27f9704bbe490ab63bc2f52567f",
+      "localBytes": 23419,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "tools/test_090_review.cjs",
+      "sha256": "72d0b552e0e0e3852bc26d9764d9b38149189b6e6325b942a98721c6f7d28a15",
+      "bytes": 2665,
+      "reason": "0.9.0 cancellation, stale response, direct delivery and retry contracts",
+      "localSha256": "72d0b552e0e0e3852bc26d9764d9b38149189b6e6325b942a98721c6f7d28a15",
+      "localBytes": 2665,
+      "publicReportSanitized": false
+    },
+    {
       "path": "tools/test_jb_repository.py",
       "sha256": "902ca82e8ceb303d0faf80bd4c53e7d8937c93b3a319a8e7fda67abcbbf6f1bb",
       "bytes": 6133,
@@ -25657,11 +25979,11 @@
     },
     {
       "path": "tools/verify_release.py",
-      "sha256": "0aac82c8f0b927766853c89a6170651e945466fc2f2574da99adbbf4550612c8",
-      "bytes": 33630,
+      "sha256": "3594f23819ae087d179fb4802d20a947c8e15c46839745f904cd78ab80f534eb",
+      "bytes": 34310,
       "reason": "Release verifier requiring complete current source origins and hashes",
-      "localSha256": "0aac82c8f0b927766853c89a6170651e945466fc2f2574da99adbbf4550612c8",
-      "localBytes": 33630,
+      "localSha256": "3594f23819ae087d179fb4802d20a947c8e15c46839745f904cd78ab80f534eb",
+      "localBytes": 34310,
       "publicReportSanitized": false
     }
   ],
@@ -25686,12 +26008,12 @@
     "sourceAndWebInputHashesRequired": true
   },
   "previousProductRelease": {
-    "version": "0.8.1",
-    "buildRevision": "081-provider-dialog-candidate-1",
-    "integrationSha256": "d39f6f303a832d9be026ba318a236e743685dffead88dacddf3e3760fde0c6b7",
-    "compiledInputManifest": "analysis/release-0.8.1-engine-inputs.json",
-    "compiledInputManifestSha256": "ed8a0d7d3ec24491cf9a703b29859ab78aaca16d92b28bf78d1787c4bc181cbb",
-    "evidenceScope": "Post-publication 0.8.1 branch identities; not validation of 0.8.2"
+    "version": "0.8.2",
+    "buildRevision": "082-stable-candidate-2",
+    "integrationSha256": "9c86490382129bc12c39cdad6d351f64fad535c7f6feb25599ce61170bfde913",
+    "compiledInputManifest": "analysis/release-0.8.2-engine-inputs.json",
+    "compiledInputManifestSha256": "e5c9cc69b50db4afe69b4a0293579142dd7eadc33bfc0cab20dd8a6e6d72c5f6",
+    "evidenceScope": "Post-publication 0.8.2 branch identities; not validation of 0.9.0"
   },
   "historicalProductReleases": [
     {
@@ -25741,6 +26063,14 @@
       "compiledInputManifest": "analysis/release-0.8.0-engine-inputs.json",
       "compiledInputManifestSha256": "623341db9cd196ec1742341204ed675ac026133fad9bd900454cc2ac7f84016c",
       "evidenceScope": "Published 0.8.0 baseline identities; not validation of the 0.8.1 patch"
+    },
+    {
+      "version": "0.8.1",
+      "buildRevision": "081-provider-dialog-candidate-1",
+      "integrationSha256": "d39f6f303a832d9be026ba318a236e743685dffead88dacddf3e3760fde0c6b7",
+      "compiledInputManifest": "analysis/release-0.8.1-engine-inputs.json",
+      "compiledInputManifestSha256": "ed8a0d7d3ec24491cf9a703b29859ab78aaca16d92b28bf78d1787c4bc181cbb",
+      "evidenceScope": "Post-publication 0.8.1 branch identities; not validation of 0.8.2"
     }
   ]
 }

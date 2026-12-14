@@ -53,6 +53,16 @@ function j() {
   let e = O();
   return () => e() ? _ : g;
 }
+// Keep the OLED base and derive both canvas colors from the same swatches as the UI.
+function matrixPreset(palette) {
+  return {
+    ...palette,
+    bgBase: `#000000`,
+    onAccent: `#000000`,
+    matrixRgb: H(palette.accent),
+    matrixTrailRgb: H(palette.accentHover)
+  };
+}
 var M = [{
     id: `ink`,
     name: `Infinity Matrix V5`,
@@ -69,7 +79,72 @@ var M = [{
     textMuted: `#8f8f99`,
     border: `#1f1f26`,
     matrixRgb: [255, 255, 255]
-  }, {
+  }, matrixPreset({
+    id: `matrix-aurora`,
+    name: `Infinity Matrix · Aurora`,
+    tagline: `Verde e turquesa · OLED`,
+    bgDeep: `#020605`,
+    bgLayer1: `#06100d`,
+    bgLayer2: `#0a1915`,
+    bgLayer3: `#102520`,
+    accent: `#52f59c`,
+    accentHover: `#2cdecf`,
+    text: `#effff7`,
+    textMuted: `#99b9ad`,
+    border: `#24483d`
+  }), matrixPreset({
+    id: `matrix-orbita`,
+    name: `Infinity Matrix · Órbita`,
+    tagline: `Violeta e azul · OLED`,
+    bgDeep: `#05030a`,
+    bgLayer1: `#0e0a18`,
+    bgLayer2: `#15112a`,
+    bgLayer3: `#201c3a`,
+    accent: `#bd90ff`,
+    accentHover: `#66a7ff`,
+    text: `#f6f3ff`,
+    textMuted: `#b0a8cd`,
+    border: `#3d355c`
+  }), matrixPreset({
+    id: `matrix-solar`,
+    name: `Infinity Matrix · Solar`,
+    tagline: `Ouro e âmbar · OLED`,
+    bgDeep: `#080502`,
+    bgLayer1: `#120e05`,
+    bgLayer2: `#1e1608`,
+    bgLayer3: `#2a2010`,
+    accent: `#ffdb57`,
+    accentHover: `#ff993d`,
+    text: `#fff9e8`,
+    textMuted: `#c3ae8a`,
+    border: `#50401e`
+  }), matrixPreset({
+    id: `matrix-sakura`,
+    name: `Infinity Matrix · Sakura`,
+    tagline: `Rosa e coral · OLED`,
+    bgDeep: `#080306`,
+    bgLayer1: `#150a11`,
+    bgLayer2: `#21101b`,
+    bgLayer3: `#301824`,
+    accent: `#ff91cc`,
+    accentHover: `#ff776d`,
+    text: `#fff3f9`,
+    textMuted: `#c5a2b6`,
+    border: `#533043`
+  }), matrixPreset({
+    id: `matrix-glacial`,
+    name: `Infinity Matrix · Glacial`,
+    tagline: `Gelo e ciano · OLED`,
+    bgDeep: `#020508`,
+    bgLayer1: `#060f16`,
+    bgLayer2: `#0a1923`,
+    bgLayer3: `#102531`,
+    accent: `#bbebff`,
+    accentHover: `#40d9ff`,
+    text: `#effbff`,
+    textMuted: `#9eb8c8`,
+    border: `#284557`
+  }), {
     id: `obsidian-violet`,
     name: `Obsidian Violet`,
     tagline: `Roxo neon escuro`,
@@ -547,6 +622,42 @@ function ye(e, t) {
   let n = Math.imul(e, 374761393) + Math.imul(t, 668265263) ^ 1540483477;
   return n = Math.imul(n ^ n >>> 13, 1274126177), ((n ^ n >>> 16) >>> 0) / 4294967296;
 }
+// Each stream has a fixed phase and speed, so it needs no timer or particle store.
+// The appearance cards use the same renderer at a fixed time and smaller pitch.
+function drawMatrixRain(ctx, preset, time, intensity, sample = false) {
+  const { width, height } = ctx.canvas;
+  const gap = sample ? 8 : 42;
+  const step = sample ? 5 : 10;
+  const span = height + step * (sample ? 2 : 6);
+  const trail = `rgb(${preset.matrixTrailRgb.join(`,`)})`;
+  ctx.save();
+  for (let column = 0; column * gap < width; column++) {
+    const speed = 18 + 22 * ye(column, 1);
+    const x = Math.floor((column + .5 + (sample ? 0 : .6 * (ye(column, 2) - .5))) * gap);
+    const y = Math.floor((ye(column, 3) * span + time * speed) % span);
+    ctx.fillStyle = preset.accent;
+    ctx.globalAlpha = intensity;
+    ctx.fillRect(x - 1, y, 3, 3);
+    ctx.fillStyle = trail;
+    for (let offset = 1; offset <= 6 && y >= offset * step; offset++) {
+      ctx.globalAlpha = intensity * (7 - offset) / 8;
+      ctx.fillRect(x - 1, y - offset * step, 2, 2);
+    }
+  }
+  ctx.restore();
+}
+function matrixPreview(preset) {
+  if (!preset.matrixTrailRgb) return;
+  const sample = document.createElement(`canvas`);
+  sample.className = `gb-ap-matrix-sample`;
+  sample.setAttribute(`aria-hidden`, `true`);
+  sample.width = 88;
+  sample.height = 36;
+  const ctx = sample.getContext(`2d`);
+  if (!ctx) return;
+  drawMatrixRain(ctx, preset, 0, 1, true);
+  return sample;
+}
 function be(i) {
   let a = () => i.phrases && i.phrases.length > 0 ? i.phrases : [`Create.`, `CatHorizon`],
     c = O(),
@@ -872,7 +983,9 @@ function Ce() {
           let t = p[e];
           t.r += (430 + u * 130) * h, t.str *= D, (t.r > t.maxR || t.str < .02) && p.splice(e, 1);
         }
-        let [O, k, A] = le(),
+        const appearance = q();
+        const preset = appearance.customColors ? null : G(appearance.preset);
+        let [O, k, A] = preset ? preset.matrixRgb : le(),
           j = Math.round(O + (255 - O) * u),
           M = Math.round(k + (30 - k) * u),
           N = Math.round(A + (52 - A) * u);
@@ -929,6 +1042,10 @@ function Ce() {
           let n = t.a * (.65 + .35 * Math.sin(f * 2 + t.ph)) * (1 + u * .45);
           S.globalAlpha = n > .28 ? .28 : n, S.fillRect(t.x, t.y, t.s, t.s);
         }
+        // Fade back to the original crimson effect when the JB override takes over.
+        if (preset?.matrixTrailRgb && u < .99 && e.dataset.chBgActive !== `1`) {
+          drawMatrixRain(S, preset, f, .32 * (1 - u));
+        }
         S.globalAlpha = 1;
       };
     r = requestAnimationFrame(E), n(() => {
@@ -952,4 +1069,4 @@ function Ce() {
   });
 }
 p([`click`]);
-export { g as _, M as a, pe as c, $ as d, de as f, j as g, D as h, be as i, fe as l, A as m, Ce as n, Q as o, ie as p, xe as r, G as s, Se as t, ue as u };
+export { g as _, M as a, pe as c, $ as d, de as f, j as g, D as h, be as i, fe as l, A as m, matrixPreview, Ce as n, Q as o, ie as p, xe as r, G as s, Se as t, ue as u };

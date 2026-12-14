@@ -26230,7 +26230,7 @@ function Zk(e) {
   return e.fields.filter(e => e.type === `string` || e.type === `multiselect`).map(e => ({
     field: e,
     header: e.title ?? ``,
-    question: e.description ?? e.title ?? ``,
+    question: e.description?.trim() || e.title || ``,
     options: e.type === `string` ? e.options ?? [] : e.options,
     multiple: e.type === `multiselect`
   }));
@@ -26482,15 +26482,18 @@ function fA(e) {
   }));
   let _ = O(() => iA(i())),
     v = e => aA(i(), e);
+  const answered = index => !!r()[index] && oA(r()[index], v(index)).length > 0;
+  const complete = index => answered(index) || r()[index]?.field.optional === true;
+  const pending = () => r().findIndex((_, index) => !complete(index));
   return {
     questions: r,
     tab: _,
     busy: () => rA(i()),
     draft: v,
-    answered: e => {
-      let t = r()[e];
-      return !!t && oA(t, v(e)).length > 0;
-    },
+    answered,
+    canAdvance: () => complete(_()),
+    last: () => _() === r().length - 1 && (pending() === -1 || pending() === _()),
+    next: () => _() + 1 < r().length ? _() + 1 : pending(),
     selectTab: e => p({
       type: `tab.select`,
       tab: e
@@ -26514,7 +26517,7 @@ function fA(e) {
     }),
     reply() {
       let e = o(i);
-      e.status === `answering` && p({
+      e.status === `answering` && pending() === -1 && p({
         type: `send`,
         action: {
           type: `reply`,
@@ -26642,6 +26645,24 @@ function kA(e) {
     }), n;
   })();
 }
+// The dock may be in a split pane, above a mobile keyboard or next to other cards.
+// Measure its own panel rather than the first timeline in the document.
+function questionHeight(prompt) {
+  const panel = prompt.closest(`[data-slot="session-chat-panel"]`);
+  const bounds = panel?.getBoundingClientRect();
+  const dock = prompt.closest(`[data-component="session-composer-dock"]`);
+  const timeline = panel?.querySelector(`[data-slot="session-timeline-scroll"] > .scroll-view__viewport`);
+  const title = timeline?.firstElementChild;
+  const viewport = window.visualViewport;
+  const top = Math.max(viewport?.offsetTop ?? 0, bounds?.top ?? 0,
+    (title?.classList.contains(`sticky`) ? title.getBoundingClientRect().bottom : timeline?.getBoundingClientRect().top) ?? 0);
+  const bottom = Math.min(window.innerHeight, bounds?.bottom ?? Infinity,
+    viewport ? viewport.offsetTop + viewport.height : Infinity);
+  const extra = dock ? Math.max(0, dock.offsetHeight - prompt.offsetHeight) : 0;
+  const available = Math.max(128, Math.floor(bottom - top - extra - 8));
+  prompt.dataset.compact = String(available < 225);
+  return available;
+}
 var AA = e => {
   let t = Z(),
     n = kt(),
@@ -26684,7 +26705,7 @@ var AA = e => {
       });
     }),
     A = () => t.t(`ui.question.custom.answerPlaceholder`),
-    ee = O(() => r.tab() >= o() - 1),
+    ee = r.last,
     N = Jk(() => +!!s.minimized, {
       visualDuration: .3,
       bounce: 0
@@ -26693,18 +26714,7 @@ var AA = e => {
     te = O(() => P() > .98),
     F = () => {
       if (!l) return;
-      let e = document.querySelector(`[data-slot="session-timeline-scroll"] > .scroll-view__viewport`),
-        t = e instanceof HTMLElement ? e.firstElementChild : void 0,
-        n = t instanceof HTMLElement && t.classList.contains(`sticky`) ? t.getBoundingClientRect().bottom : e instanceof HTMLElement ? e.getBoundingClientRect().top : 0,
-        r = l.closest(`[data-component="session-composer-dock"]`),
-        i = jA(r?.parentElement),
-        a = r?.parentElement?.getBoundingClientRect(),
-        o = a && a.width > 0 ? a.bottom : 1 / 0,
-        s = window.visualViewport ? window.visualViewport.offsetTop + window.visualViewport.height : 1 / 0,
-        c = Math.min(window.innerHeight, s, i?.bottom ?? 1 / 0, o),
-        u = r instanceof HTMLElement ? Math.max(0, r.getBoundingClientRect().height - l.getBoundingClientRect().height) : 0,
-        d = Math.max(240, Math.floor(c - Math.max(0, n, i?.top ?? 0) - u - 8));
-      l.style.setProperty(`--question-prompt-max-height`, `${d}px`);
+      l.style.setProperty(`--question-prompt-max-height`, `${questionHeight(l)}px`);
     },
     ne = e => Math.max(0, Math.min(T() - 1, e)),
     re = (e = r.tab()) => {
@@ -26721,7 +26731,9 @@ var AA = e => {
           preventScroll: !0
         });
         let n = e?.closest(`[data-slot="question-option"]`);
-        !n || !f || (f.scrollTop = Math.min(n.offsetTop, Math.max(f.scrollTop, n.offsetTop + n.offsetHeight - f.clientHeight)));
+        if (!n || !f) return;
+        if (l.dataset.compact === `true` && s.keyboard) n.scrollIntoView({ block: `nearest` });
+        else f.scrollTop = Math.min(n.offsetTop, Math.max(f.scrollTop, n.offsetTop + n.offsetHeight - f.clientHeight));
       }));
     };
   a(() => {
@@ -26733,7 +26745,7 @@ var AA = e => {
       };
     F(), gt(window, `resize`, t), window.visualViewport && (gt(window.visualViewport, `resize`, t), gt(window.visualViewport, `scroll`, t));
     let n = l?.closest(`[data-component="session-composer-dock"]`),
-      r = document.querySelector(`[data-slot="session-timeline-scroll"] > .scroll-view__viewport`);
+      r = l?.closest(`[data-slot="session-chat-panel"]`);
     On([n, r], t), u(() => {
       e !== void 0 && cancelAnimationFrame(e);
     }), z(re());
@@ -26764,6 +26776,7 @@ var AA = e => {
     },
     W = e => {
       if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+      if (e.key === `Escape` && s.editing) return;
       if (e.key === `Escape`) {
         e.preventDefault(), ie();
         return;
@@ -26817,19 +26830,22 @@ var AA = e => {
       c(`editing`, !1), z(x().length);
     },
     ue = () => {
-      if (!B()) {
-        if (s.editing && le(), r.tab() >= o() - 1) {
-          r.reply();
-          return;
-        }
-        de(r.tab() + 1);
-      }
+      if (B() || !r.canAdvance()) return;
+      if (s.editing) le();
+      if (r.last()) r.reply();
+      else de(r.next());
     },
     G = () => {
       B() || r.tab() <= 0 || de(r.tab() - 1);
     },
     de = e => {
-      B() || e === r.tab() || (r.selectTab(e), c(`editing`, !1), d && (d.scrollTop = 0), f && (f.scrollTop = 0, c(`optionsHeight`, f.scrollHeight)), s.minimized || z(re(e)));
+      if (B() || e === r.tab()) return;
+      r.selectTab(e);
+      c({ editing: false, keyboard: false });
+      if (d) d.scrollTop = 0;
+      if (f) { f.scrollTop = 0; c(`optionsHeight`, f.scrollHeight); }
+      l.firstElementChild.scrollTop = 0;
+      if (!s.minimized) z(re(e));
     };
   n.register(`session.question.back`, () => [{
     id: `session.question.back`,
@@ -26927,7 +26943,7 @@ var AA = e => {
             },
             get children() {
               var e = xA();
-              return j(e, () => t.t(w() ? `ui.question.classic.multiHint` : `ui.question.singleHint`)), e;
+              return j(e, () => x().length ? t.t(w() ? `ui.question.classic.multiHint` : `ui.question.singleHint`) : A()), e;
             }
           }), null), D(t => {
             var r = !s.minimized || void 0,
@@ -27003,7 +27019,7 @@ var AA = e => {
                 },
                 size: `large`,
                 get disabled() {
-                  return B();
+                  return B() || !r.canAdvance();
                 },
                 onClick: ue,
                 get "aria-label"() {
@@ -27157,11 +27173,6 @@ var AA = e => {
     })), D(() => M(e, `data-keyboard`, s.keyboard)), e;
   })();
 };
-function jA(e) {
-  if (!e) return;
-  let t = e.getBoundingClientRect();
-  return t.height >= 1 ? t : jA(e.parentElement);
-}
 F([`pointerdown`, `click`, `keydown`]);
 var MA = k(`<span data-component=rolling-number>`),
   NA = k(`<span data-slot=rolling-number-digit><span data-slot=rolling-number-glyph></span><span data-slot=rolling-number-glyph data-leaving aria-hidden=true>`),
@@ -27684,7 +27695,7 @@ var Lj = e => {
       total: o()
     }).split(`\0`)),
     re = () => t.t(`ui.question.custom.answerPlaceholder`),
-    z = O(() => r.tab() >= o() - 1),
+    z = r.last,
     B = {
       details: 0,
       list: 0
@@ -27744,18 +27755,12 @@ var Lj = e => {
     },
     Ee = () => {
       if (!l) return;
-      let e = document.querySelector(`[data-slot="session-timeline-scroll"] > .scroll-view__viewport`),
-        t = e instanceof HTMLElement ? e.firstElementChild : void 0,
-        n = t instanceof HTMLElement && t.classList.contains(`sticky`) ? t.getBoundingClientRect().bottom : e instanceof HTMLElement ? e.getBoundingClientRect().top : 0,
-        r = l.closest(`[data-component="session-composer-dock"]`),
-        i = $j(r?.parentElement),
-        a = r?.parentElement?.getBoundingClientRect(),
-        o = a && a.width > 0 ? a.bottom : 1 / 0,
-        c = window.visualViewport ? window.visualViewport.offsetTop + window.visualViewport.height : 1 / 0,
-        u = Math.min(window.innerHeight, c, i?.bottom ?? 1 / 0, o),
-        d = r instanceof HTMLElement ? Math.max(0, r.getBoundingClientRect().height - l.getBoundingClientRect().height) : 0,
-        p = u - Math.max(0, n, i?.top ?? 0) - d;
-      K.max = Math.max(240, Math.floor(p - 8)), !s.minimized && g && f && (K.chrome = l.offsetHeight - g.offsetHeight - f.offsetHeight), l.style.setProperty(`--question-prompt-max-height`, `${K.max}px`), B.details > 0 && V.details.snap(Se()), B.list > 0 && V.list.snap(Math.min(B.list, we())), Ze();
+      K.max = questionHeight(l);
+      if (!s.minimized && g && f) K.chrome = l.offsetHeight - g.offsetHeight - f.offsetHeight;
+      l.style.setProperty(`--question-prompt-max-height`, `${K.max}px`);
+      if (B.details > 0) V.details.snap(Se());
+      if (B.list > 0) V.list.snap(Math.min(B.list, we()));
+      Ze();
     },
     De = e => Math.max(0, Math.min(te() - 1, e)),
     Oe = (e = r.tab()) => {
@@ -27794,7 +27799,11 @@ var Lj = e => {
   a(() => {
     Ee(), gt(window, `resize`, Pe), window.visualViewport && (gt(window.visualViewport, `resize`, Pe), gt(window.visualViewport, `scroll`, Pe));
     let e = l?.closest(`[data-component="session-composer-dock"]`),
-      t = document.querySelector(`[data-slot="session-timeline-scroll"] > .scroll-view__viewport`);
+      t = l?.closest(`[data-slot="session-chat-panel"]`);
+    if (window.visualViewport) {
+      gt(window.visualViewport, `resize`, Pe);
+      gt(window.visualViewport, `scroll`, Pe);
+    }
     On([e, t], Pe), ke(Oe());
   }), E(() => {
     let e = b,
@@ -27830,6 +27839,7 @@ var Lj = e => {
     s.listHeight, !(!e || !n || !b) && (e.style.clipPath = `inset(${n.offsetTop}px 0 ${b.offsetHeight - n.offsetTop - n.offsetHeight}px round 6px)`);
   });
   let Fe = r.busy,
+    advanceDisabled = () => Fe() || !r.canAdvance(),
     Le = () => _j ? `⌘⏎` : `${t.t(`common.key.ctrl`)}+⏎`,
     Re = () => _j ? `⌘[` : `${t.t(`common.key.alt`)}+←`,
     ze = r.dismiss,
@@ -27851,7 +27861,7 @@ var Lj = e => {
     },
     We = e => s.editing ? `input` : e instanceof HTMLElement ? e.closest(`.question-custom-field`) ? `input` : e.matches(`[data-slot="question-custom-toggle"]`) ? `custom` : e.matches(`[data-slot="question-option"]`) ? `option` : `other` : `other`,
     Ge = e => {
-      if (e.defaultPrevented) return;
+      if (e.defaultPrevented || e.key === `Escape` && s.editing) return;
       let t = RA(e, {
         mac: _j,
         zone: We(e.target),
@@ -27882,6 +27892,7 @@ var Lj = e => {
             if (t.type === `commit`) return Ue();
             if (t.type === `activate`) return s.focus === A().length ? He() : Ke(s.focus);
             ke(t.type === `edge` ? t.to === `first` ? 0 : te() - 1 : s.focus + t.step);
+            if (l.dataset.compact === `true`) Ae(s.focus)?.scrollIntoView({ block: `nearest` });
           }
         }
       }
@@ -27895,13 +27906,10 @@ var Lj = e => {
       c(`editing`, !1), ke(A().length);
     },
     Je = () => {
-      if (!Fe()) {
-        if (s.editing && qe(), r.tab() >= o() - 1) {
-          r.reply();
-          return;
-        }
-        rt(r.tab() + 1);
-      }
+      if (Fe() || !r.canAdvance()) return;
+      if (s.editing) qe();
+      if (r.last()) r.reply();
+      else rt(r.next());
     },
     Ye = () => {
       Fe() || r.tab() <= 0 || rt(r.tab() - 1);
@@ -28021,6 +28029,7 @@ var Lj = e => {
       _(() => {
         c(`focus`, Oe(e)), r.selectTab(e), c(`editing`, !1);
       }), T.length = A().length, f && (f.scrollTop = Te.details = 0), g && (g.scrollTop = Te.top = 0);
+      l.firstElementChild.scrollTop = 0;
       let n = !UA();
       n ? le.snap(de(e)) : qj(le, Cj.spring()).set(de(e)), fe.shift.value += t - (ve?.offsetLeft ?? 0);
       let i = {
@@ -28193,11 +28202,11 @@ var Lj = e => {
             }
           })), j(n, y(h, {
             get when() {
-              return L(() => !s.minimized)() && P();
+              return !s.minimized;
             },
             get children() {
               var e = uj();
-              return j(e, () => t.t(`ui.question.multiHint`)), e;
+              return j(e, () => A().length ? t.t(P() ? `ui.question.multiHint` : `ui.question.singleHint`) : re()), e;
             }
           }), null), D(t => {
             var n = !s.minimized || void 0,
@@ -28268,7 +28277,7 @@ var Lj = e => {
                 variant: `neutral`,
                 size: `large`,
                 get disabled() {
-                  return Fe();
+                  return advanceDisabled();
                 },
                 onClick: Je,
                 "aria-keyshortcuts": `Meta+Enter Control+Enter`,
@@ -28281,7 +28290,7 @@ var Lj = e => {
                 variant: `submit`,
                 size: `large`,
                 get disabled() {
-                  return Fe();
+                  return advanceDisabled();
                 },
                 onClick: Je,
                 "aria-keyshortcuts": `Meta+Enter Control+Enter`,
@@ -28508,11 +28517,6 @@ function Qj(e, t, n = 0) {
   r.removeAttribute(`id`), r.querySelectorAll(`[id]`).forEach(e => e.removeAttribute(`id`)), r.querySelector(`[data-slot="question-highlight"]`)?.remove();
   let i = e.querySelectorAll(`input`);
   return r.querySelectorAll(`input`).forEach((e, t) => e.value = i[t]?.value ?? ``), r.dataset.ghost = `true`, r.inert = !0, r.setAttribute(`aria-hidden`, `true`), r.style.position = `absolute`, r.style.top = `${n}px`, r.style.insetInline = `var(--question-gutter)`, r.style.pointerEvents = `none`, t.append(r), r;
-}
-function $j(e) {
-  if (!e) return;
-  let t = e.getBoundingClientRect();
-  return t.height >= 1 ? t : $j(e.parentElement);
 }
 F([`pointerdown`, `click`, `keyup`]);
 function eM(e) {

@@ -1,4 +1,4 @@
-import { Effect } from "effect"
+import { Effect, Schema } from "effect"
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"
 import { GambiarraPromptEnhancer } from "@opencode/core/gambiarra-prompt-enhancer"
 import { SessionPrompt } from "@opencode/core/session/prompt"
@@ -40,26 +40,21 @@ export const GambiarraPromptEnhancerLayer = HttpRouter.use((router) =>
             ? (parsed.success as Record<string, unknown>)
             : {}
 
-        let state = GambiarraPromptEnhancer.getState()
+        const patch: Partial<GambiarraPromptEnhancer.PromptEnhancerState> = {}
         if (enabledParam === "1" || enabledParam === "true") {
-          state = GambiarraPromptEnhancer.setEnabled(true)
+          patch.enabled = true
         } else if (enabledParam === "0" || enabledParam === "false") {
-          state = GambiarraPromptEnhancer.setEnabled(false)
+          patch.enabled = false
         } else if (typeof body.enabled === "boolean") {
-          state = GambiarraPromptEnhancer.setEnabled(body.enabled)
+          patch.enabled = body.enabled
         }
-
-        if (
-          body.mode === "auto" ||
-          body.mode === "architect" ||
-          body.mode === "surgical" ||
-          body.mode === "ultra"
-        ) {
-          state = GambiarraPromptEnhancer.setMode(body.mode)
-        }
-
-        if (typeof body.customInstructions === "string") {
-          state = GambiarraPromptEnhancer.setCustomInstructions(body.customInstructions)
+        if (GambiarraPromptEnhancer.isValidMode(body.mode)) patch.mode = body.mode
+        if (typeof body.customInstructions === "string") patch.customInstructions = body.customInstructions
+        let state: GambiarraPromptEnhancer.PromptEnhancerState
+        try {
+          state = Object.keys(patch).length ? GambiarraPromptEnhancer.updateState(patch) : GambiarraPromptEnhancer.getState()
+        } catch {
+          return HttpServerResponse.jsonUnsafe({ ok: false, error: "Não foi possível salvar as preferências do Enhancer." }, { status: 500 })
         }
 
         return HttpServerResponse.jsonUnsafe({
@@ -86,8 +81,14 @@ export const GambiarraPromptEnhancerLayer = HttpRouter.use((router) =>
         if (!text.trim()) {
           return HttpServerResponse.jsonUnsafe({ ok: false, error: "Prompt vazio" }, { status: 400 })
         }
+        const id = typeof body.sessionID === "string" ? body.sessionID.trim() : body.sessionID
+        if (id != null && id !== "" && !Schema.is(SessionID)(id)) {
+          return HttpServerResponse.jsonUnsafe({ ok: false, error: "Sessão inválida" }, { status: 400 })
+        }
+        const sessionID = id || undefined
+        const context = sessionID ? yield* SessionPrompt.loadEnhancerContext(sessionID, body.markOnly === true) : undefined
         if (body.markOnly === true) {
-          GambiarraPromptEnhancer.markEnhanced(text)
+          GambiarraPromptEnhancer.markEnhanced(text, sessionID, context?.historyRevision)
           return HttpServerResponse.jsonUnsafe({ ok: true, marked: true })
         }
         const directory =
@@ -104,18 +105,14 @@ export const GambiarraPromptEnhancerLayer = HttpRouter.use((router) =>
         const attachmentNames = Array.isArray(body.attachmentNames)
           ? body.attachmentNames.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
           : undefined
-        const rawSessionID = typeof body.sessionID === "string" && body.sessionID.trim() ? body.sessionID.trim() : undefined
-        const recentHistory = rawSessionID
-          ? yield* SessionPrompt.loadRecentEnhancerHistory(SessionID.make(rawSessionID)).pipe(
-              Effect.catch(() => Effect.succeed([] as GambiarraPromptEnhancer.RecentHistoryTurn[])),
-            )
-          : undefined
         const result = yield* Effect.promise(() =>
           GambiarraPromptEnhancer.enhance({
             text,
-            directory: typeof directory === "string" ? directory : undefined,
+            sessionID,
+            historyRevision: context?.historyRevision,
+            directory: sessionID ? context?.directory : directory,
             mode,
-            recentHistory,
+            recentHistory: context?.recentHistory,
             attachmentNames,
             force: body.force !== false,
           }),

@@ -19,7 +19,7 @@
       <img class="cat-mark" src="/docs/cathorizon-icon.png" width="48" height="48" alt="Gato do ícone oficial CatHorizon">
       <span>CatHorizon <span class="brand-docs">/ docs</span></span>
     </a>
-    <span class="version">0.8.2</span>
+    <span class="version">0.9.0</span>
     <div class="top-actions">
       <a href="https://github.com/Drakksz/CatHorizon/releases/latest" rel="noreferrer">Versão estável <span aria-hidden="true">↗</span></a>
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacao" hidden>Guias</button>
@@ -71,6 +71,14 @@
           </div>
           <h2 id="inicio-primeira-sessao">Sua primeira sessão</h2>
           <ol class="steps"><li><strong>Instale a versão estável.</strong> Use o instalador da release oficial e abra o atalho CatHorizon.</li><li><strong>Escolha a pasta do projeto e um modelo.</strong> Confira a conexão em <em>Configurações &gt; Provedores</em>. O catálogo pode levar um momento para carregar.</li><li><strong>Confira Acesso.</strong> O controle ao lado do enhancer permite revisar as permissões antes de enviar o pedido.</li><li><strong>Envie uma tarefa curta.</strong> Por exemplo: “Leia este projeto e explique por onde começar”. Acompanhe respostas e solicitações de ferramentas.</li></ol>
+          <h2 id="inicio-perguntas">Perguntas e envio</h2>
+          <p>Escolha uma opção ou escreva uma resposta própria. Use <strong>Próximo</strong> para avançar e <strong>Voltar</strong> para rever uma escolha. O botão <strong>Enviar</strong> fica no rodapé. O atalho <kbd>Ctrl</kbd> + <kbd>Enter</kbd> aciona o botão principal.</p>
+          <h2 id="inicio-enhancer">Revisar um prompt</h2>
+          <p>Use <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> para revisar o rascunho sem enviá-lo à conversa. Em <strong>Comparar</strong>, leia o original e a versão atual. Volte ao editor para ajustar a proposta ou selecione <strong>Restaurar original</strong>.</p>
+          <p>Em pedidos novos, o Enhancer organiza o objetivo e as condições informadas. Em continuações, usa a conversa recente para entender o que mudou. Por exemplo, depois de pedir um filtro de datas, escreva “agora só no celular” para limitar o escopo. Para começar outra tarefa, use “Outro assunto:”.</p>
+          <p>O menu do <strong>Enhancer</strong> permite escolher o modo e salvar regras. O envio automático vem desligado. Quando ligado, só as propostas geradas ao tentar enviar iniciam a contagem de cinco segundos. Edite o texto ou use <strong>Pausar</strong> para interromper a contagem.</p>
+          <p><strong>Privacidade:</strong> a revisão pode enviar o rascunho, regras, trechos recentes da conversa, contexto do projeto e nomes de anexos a serviços externos antes da confirmação no chat. Use <code>#raw</code> para dispensar a revisão daquele pedido.</p>
+          <p>Em <strong>Effort</strong>, <strong>Ultra Max</strong> prioriza <code>max</code>, depois <code>xhigh</code> ou o maior nível reconhecido disponível no modelo. <strong>Default</strong> usa o padrão do modelo.</p>
           <h2 id="inicio-encontre">O que você quer fazer?</h2>
           <ul><li>Trocar a chave de uma conexão: <a href="#provedores-chave">Alterar chave</a>.</li><li>Trazer uma conversa: <a href="#sessoes-importar">importação do OpenCode</a>.</li><li>Consultar APIs e JBs: <a href="#marketplace">Marketplace</a> e <a href="#autojb">perfis locais</a>.</li><li>Conectar outro cliente: <a href="#gateway">Servidor de APIs CatHorizon</a>.</li><li>Ver consumo ou escolher pets: <a href="#studio">Studio, pets e tokens</a>.</li></ul>
           <p class="reading-tip">A qualquer momento, pressione <kbd>/</kbd> para pesquisar um assunto ou use os capítulos à esquerda.</p>
@@ -222,11 +230,12 @@ Invoke-RestMethod -Uri "http://127.0.0.1:4199/v1/chat/completions" `
           <p>A ferramenta de computador identifica a janela e seu processo antes de agir. Além de captura, clique e texto, oferece foco explícito, minimizar/maximizar/restaurar, rolagem e controles acessíveis via UI Automation. Cada ação passa pelas permissões da sessão. Caminhos de controles podem mudar: inspecione a janela novamente antes de executar outra ação.</p>
           <p>Controles de senha, clipboard, atalhos globais e captura de toda a área de trabalho ficam fora desse caminho. Alguns aplicativos não aceitam mensagens ou não expõem controles acessíveis; uma ação enviada não comprova que o aplicativo a processou.</p>
         </article>
-        <article id="studio" data-title="Studio, pets e tokens" data-keywords="studio aparência tema wallpaper imagem gif pets gato cachorro duo tokens custo analytics cache ttft uso contexto">
+        <article id="studio" data-title="Studio, pets e tokens" data-keywords="studio aparência tema infinity matrix aurora órbita solar sakura glacial wallpaper imagem gif pets gato cachorro duo tokens custo analytics cache ttft uso contexto">
           <p class="eyebrow">PERSONALIZE / ACOMPANHE</p><h1>Studio, pets e tokens</h1><p class="lead">Personalize a janela e acompanhe os números registrados na sua sessão e no perfil.</p>
           <h2 id="studio-aparencia">Aparência e pets</h2>
           <p>Em <strong>Studio &gt; Aparência</strong>, escolha tema, cenas ASCII, wallpaper e opções visuais. O upload de wallpaper aceita PNG, JPG, WEBP, GIF ou BMP, até 25 MiB, com validação do arquivo. ASCII e wallpaper são alternativas de fundo.</p>
-          <p>Os pets ficam dentro da janela: gato, cachorro ou dupla. Você pode desativá-los e manter OFF salvo. Não são mascotes nativos soltos na área de trabalho. O aplicativo preserva escala, posição e demais escolhas salvas.</p>
+          <p>Em <strong>Configurações &gt; Aparência</strong>, escolha <strong>Infinity Matrix V5</strong> ou uma das cinco paletas com chuva bicolor: Aurora, Órbita, Solar, Sakura e Glacial. Para manter as cores sem a chuva, desligue <strong>Matrix animada de fundo</strong>.</p>
+          <p>Abra <strong>Pets</strong> para conferir a prévia do gato, do cachorro ou da dupla. Ajuste a posição, a escala e o brilho. Eles ficam dentro da janela, acima do editor, e dão lugar às perguntas. Use <strong>Desativar pets</strong> para guardar a preferência de exibição desligada.</p>
           <h2 id="studio-sessao">Uso da sessão</h2>
           <p>O botão inline mostra consumo sem abrir um modal. O painel detalha entrada, saída, raciocínio, cache lido/escrito, total, custo registrado, modelo, mensagens e contexto. Totais da sessão e tokens do último passo são medidas diferentes.</p>
           <ul><li><strong>Atualizar</strong> relê os dados, preservando foco.</li><li><strong>Copiar snapshot</strong> copia os valores visíveis.</li><li><strong>Compactar contexto</strong> solicita compactação explicitamente.</li><li>Valor desconhecido deve aparecer como indisponível, não virar zero.</li></ul>
@@ -265,7 +274,7 @@ Invoke-RestMethod -Uri "http://127.0.0.1:4199/v1/chat/completions" `
         </article>
       </div>
       <nav id="article-pagination" class="pagination" aria-label="Continuar leitura" hidden></nav>
-      <footer class="page-footer"><span>CatHorizon · Documentação própria</span><span>0.8.2 · pt-BR</span></footer>
+      <footer class="page-footer"><span>CatHorizon · Documentação própria</span><span>0.9.0 · pt-BR</span></footer>
     </main>
     <aside class="on-this-page" aria-label="Nesta página"><p>NESTA PÁGINA</p><nav id="page-toc"></nav><span class="reading-note">Guia local, no seu ritmo.</span></aside>
   </div>
