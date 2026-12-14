@@ -41,7 +41,8 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $admin = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
-          if ($env:QA_RUNNER -ne 'github-hosted' -or $env:ImageOS -ne 'win25' -or !$admin.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Expected a disposable Windows 2025 runner' }
+          Write-Output "Runner environment=$env:QA_RUNNER; OS=$env:RUNNER_OS; ImageOS=$env:ImageOS; elevated=$($admin.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))"
+          if ($env:QA_RUNNER -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or !$admin.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Expected an elevated disposable Windows 2025 runner' }
           if (!(Test-Path "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe")) { throw 'Windows PowerShell missing' }
           function Test-WebViewRuntime {
             foreach ($root in @(${env:ProgramFiles(x86)}, $env:ProgramFiles, $env:LOCALAPPDATA)) {

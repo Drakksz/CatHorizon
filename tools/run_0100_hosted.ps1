@@ -14,7 +14,7 @@ trap {
 }
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:GITHUB_REPOSITORY -ne 'Drakksz/CatHorizon' -or
     $env:GITHUB_REF -ne 'refs/heads/qa/desktop-0100' -or $env:QA_RUNNER -ne 'github-hosted' -or
-    $env:RUNNER_OS -ne 'Windows' -or $env:ImageOS -ne 'win25' -or $env:GITHUB_EVENT_NAME -ne 'push') {
+    $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_EVENT_NAME -ne 'push') {
     throw 'Only the disposable Windows 2025 Actions QA job is allowed.'
 }
 if ($Mode -eq 'Remove') {

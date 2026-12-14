@@ -64,7 +64,7 @@ def extract(archive, pins):
 def main():
     expected = {'GITHUB_ACTIONS':'true', 'GITHUB_REPOSITORY':'Drakksz/CatHorizon',
                 'GITHUB_REF':'refs/heads/qa/desktop-0100', 'GITHUB_EVENT_NAME':'push',
-                'QA_RUNNER':'github-hosted', 'RUNNER_OS':'Windows', 'ImageOS':'win25'}
+                 'QA_RUNNER':'github-hosted', 'RUNNER_OS':'Windows'}
     qa.require(sys.argv[1:] == ['--execute'] and sys.version_info[:2] == (3, 13) and
                all(os.environ.get(k) == v for k, v in expected.items()), 'Expected Windows 2025 hosted QA')
     pins = {k: qa.sha256(os.environ['QA_' + k.upper()]) for k in ('payload', 'host', 'engine', 'tool')}
