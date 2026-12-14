@@ -1,0 +1,85 @@
+name: CatHorizon 0.10.0 desktop QA
+on:
+  push:
+    branches: ['qa/desktop-0100']
+permissions:
+  contents: read
+jobs:
+  desktop:
+    if: github.repository == 'Drakksz/CatHorizon' && github.actor == 'Drakksz' && github.triggering_actor == 'Drakksz' && !github.event.deleted
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      QA_PAYLOAD: '5c563128ac83f0466740fe2eca23e84c3ecdca24c2219bb8340c57560ef051ba'
+      QA_HOST: '8af3d973b20f3242a0d5233b468a238bf32efa28002da27a127f0266ec569d51'
+      QA_ENGINE: '415c8060b07329926d4ccfc7b24185c26ac13df41efe413b79a772a18074eaec'
+      QA_TOOL: '5eadc17f047f7af1f69d12cca780fd256e0f7e8c8c8833f4e11d002c1a14eccc'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitattributes
+            /tools/check_0100_native.py
+            /tools/check_0100_hosted.py
+            /tools/run_0100_hosted.ps1
+            /tools/smoke_installer_ui.py
+            /tools/smoke_native.py
+            /tools/check_050_session_runtime.py
+            /tools/check_050_installed_ui.py
+            /tools/check_studio_020.py
+            /tools/run_050_installed_ui.py
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Prepare the disposable Windows desktop
+        shell: pwsh
+        env:
+          QA_RUNNER: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $admin = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
+          if ($env:QA_RUNNER -ne 'github-hosted' -or $env:ImageOS -ne 'win25' -or !$admin.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Expected a disposable Windows 2025 runner' }
+          if (!(Test-Path "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe")) { throw 'Windows PowerShell missing' }
+          function Test-WebViewRuntime {
+            foreach ($root in @(${env:ProgramFiles(x86)}, $env:ProgramFiles, $env:LOCALAPPDATA)) {
+              if (Test-Path "$root\Microsoft\EdgeWebView\Application\*\msedgewebview2.exe" -PathType Leaf) { return $true }
+            }
+            return $false
+          }
+          if (!(Test-WebViewRuntime)) {
+            $bootstrap = Join-Path $env:RUNNER_TEMP 'MicrosoftEdgeWebview2Setup.exe'
+            Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $bootstrap
+            $sig = Get-AuthenticodeSignature -LiteralPath $bootstrap
+            if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch '(^|, )O=Microsoft Corporation(,|$)') { throw 'Invalid WebView2 signature' }
+            $install = Start-Process -FilePath $bootstrap -ArgumentList '/silent','/install' -Wait -PassThru
+            if ($install.ExitCode -ne 0 -or !(Test-WebViewRuntime)) { throw 'WebView2 runtime unavailable' }
+          }
+          python -m pip install --disable-pip-version-check --only-binary=:all: playwright==1.55.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Fetch the exact candidate from the draft
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = 'dist/CatHorizon-Payload.zip'
+          New-Item -ItemType Directory -Path dist | Out-Null
+          @'
+          import re, subprocess, sys
+          with open(sys.argv[1], 'xb') as output:
+              fetched = subprocess.run(['gh','api','repos/Drakksz/CatHorizon/releases/assets/882263130',
+                                        '-H','Accept: application/octet-stream'], stdout=output, stderr=subprocess.PIPE)
+          if fetched.returncode:
+              status = re.search(rb'HTTP (\d{3})', fetched.stderr)
+              print('Draft download failed:', status[0].decode('ascii') if status else 'transport error')
+              sys.exit(1)
+          '@ | python - $zip
+          if ($LASTEXITCODE -or (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $env:QA_PAYLOAD) { throw 'Draft payload unavailable or digest mismatch' }
+      - name: Check minimize, activation, quit and cross-origin recovery
+        shell: pwsh
+        env:
+          QA_RUNNER: ${{ runner.environment }}
+        run: python -B -X utf8 tools/check_0100_hosted.py --execute
