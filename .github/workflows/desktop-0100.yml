@@ -3,7 +3,7 @@ on:
   push:
     branches: ['qa/desktop-0100']
 permissions:
-  contents: read
+  contents: write
 jobs:
   desktop:
     if: github.repository == 'Drakksz/CatHorizon' && github.actor == 'Drakksz' && github.triggering_actor == 'Drakksz' && !github.event.deleted
