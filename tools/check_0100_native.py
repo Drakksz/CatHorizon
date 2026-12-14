@@ -574,12 +574,13 @@ async def lifecycle(host, engine, profile, env, args, report, protected_images=N
     draft_id = first_origin = None
     workspace = profile.parent / 'workspace'
     workspace.mkdir()
+    # driver_environment replaces os.environ with the isolated profile.
+    requested_cdp = os.environ.get('CATHORIZON_FIXED_CDP_PORT')
     with gui.driver_environment(env):
         async with async_playwright() as playwright:
             for phase in ('initial', 'reopen'):
                 report['step'] = phase + '_startup'
                 record = report[phase] = {}
-                requested_cdp = os.environ.get('CATHORIZON_FIXED_CDP_PORT')
                 cdp_port = 0
                 if requested_cdp:
                     require(requested_cdp.isdecimal() and 1024 <= int(requested_cdp) <= 65535,

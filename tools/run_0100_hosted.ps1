@@ -59,10 +59,12 @@ $browsers = @(foreach ($root in @(${env:ProgramFiles(x86)}, $env:ProgramFiles, $
 })
 if (!$browsers.Count) { throw 'WebView2 Runtime missing.' }
 $phase = 'policy'
-$existingPolicy = (Get-ItemProperty -LiteralPath $policyPath -Name $policyName -ErrorAction SilentlyContinue).$policyName
-if ($null -ne $existingPolicy) { throw 'WebView2 policy slot is already occupied.' }
-New-Item -ItemType Directory -Path $policyPath -Force | Out-Null
-New-ItemProperty -LiteralPath $policyPath -Name $policyName -PropertyType String -Value $policyValue -ErrorAction Stop | Out-Null
+if ($Mode -eq 'Apply') {
+    $existingPolicy = (Get-ItemProperty -LiteralPath $policyPath -Name $policyName -ErrorAction SilentlyContinue).$policyName
+    if ($null -ne $existingPolicy) { throw 'WebView2 policy slot is already occupied.' }
+    if (!(Test-Path -LiteralPath $policyPath)) { New-Item -ItemType Directory -Path $policyPath -Force | Out-Null }
+    New-ItemProperty -LiteralPath $policyPath -Name $policyName -PropertyType String -Value $policyValue -ErrorAction Stop | Out-Null
+}
 $programs = @($DesktopExe, $EngineExe, "$env:SystemRoot\System32\conhost.exe",
     "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe") + $browsers
 $programs = @($programs | Sort-Object -Unique)
