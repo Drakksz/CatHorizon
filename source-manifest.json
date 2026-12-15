@@ -1057,6 +1057,11 @@
       "sha256": "55918235742f94735961effc3f02fa18232cb91b04fb9942f062f1b287bacd88"
     },
     {
+      "path": "analysis/release-0.10.0-docs-published.json",
+      "size": 3395,
+      "sha256": "e327efcad1e6010dab67dfdee335ce5155f6eda3d321b5d24452da2f83ecacee"
+    },
+    {
       "path": "analysis/release-0.10.0-engine-build-b47daa.json",
       "size": 1052,
       "sha256": "4684df8dc71aba014b735d9d6bae09a0b6f38e762c360348894981504a6a216c"
@@ -1100,6 +1105,11 @@
       "path": "analysis/release-0.10.0-provenance.json",
       "size": 1330,
       "sha256": "95d0598ca54cb9221a39bed03b7e0f59aee8fbccd312cb2790ac0ca8043ecd73"
+    },
+    {
+      "path": "analysis/release-0.10.0-publication-verification.json",
+      "size": 9137,
+      "sha256": "966b902be7cb58c6463b10812f5926f1fee2907ac78d996471ae828ad75960b3"
     },
     {
       "path": "analysis/release-0.10.0-release-notes.md",

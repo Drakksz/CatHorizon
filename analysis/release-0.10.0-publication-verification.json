@@ -1,0 +1,243 @@
+{
+  "assets": [
+    {
+      "bytes": 143989,
+      "local_sha256": "a7c2dad0b70af49ea934de6d7eecd8a338aa9bab79ceadcc09b44cf00af84a5e",
+      "matched": true,
+      "name": "AGENTS.md",
+      "remote_sha256": "a7c2dad0b70af49ea934de6d7eecd8a338aa9bab79ceadcc09b44cf00af84a5e",
+      "remote_size": 143989
+    },
+    {
+      "bytes": 353369023,
+      "local_sha256": "5c563128ac83f0466740fe2eca23e84c3ecdca24c2219bb8340c57560ef051ba",
+      "matched": true,
+      "name": "CatHorizon-Payload.zip",
+      "remote_sha256": "5c563128ac83f0466740fe2eca23e84c3ecdca24c2219bb8340c57560ef051ba",
+      "remote_size": 353369023
+    },
+    {
+      "bytes": 355176960,
+      "local_sha256": "b4dc22ae78d02b1d396bb2a40d4ff7f4034b102719164d7212e5f70dcfb1ff76",
+      "matched": true,
+      "name": "CatHorizon-Setup.exe",
+      "remote_sha256": "b4dc22ae78d02b1d396bb2a40d4ff7f4034b102719164d7212e5f70dcfb1ff76",
+      "remote_size": 355176960
+    },
+    {
+      "bytes": 87626903,
+      "local_sha256": "76d0423c6c487b27b37732c982142fd032e96c839fab6f61d4ce17be29bf3936",
+      "matched": true,
+      "name": "CatHorizon-Source.zip",
+      "remote_sha256": "76d0423c6c487b27b37732c982142fd032e96c839fab6f61d4ce17be29bf3936",
+      "remote_size": 87626903
+    },
+    {
+      "bytes": 92125,
+      "local_sha256": "17053d823e8ef951dbbcc4aba5ff337014c7edbc120f2ec663b6eb7bf38aca0a",
+      "matched": true,
+      "name": "ENTREGA.md",
+      "remote_sha256": "17053d823e8ef951dbbcc4aba5ff337014c7edbc120f2ec663b6eb7bf38aca0a",
+      "remote_size": 92125
+    },
+    {
+      "bytes": 63325,
+      "local_sha256": "b143f3b0967f530e6b9c11593ff382050da500e5ffe26594e094c8f39ffda2a5",
+      "matched": true,
+      "name": "README.md",
+      "remote_sha256": "b143f3b0967f530e6b9c11593ff382050da500e5ffe26594e094c8f39ffda2a5",
+      "remote_size": 63325
+    },
+    {
+      "bytes": 267,
+      "local_sha256": "782d670d310fc9ca028c056cb08bea9aedefd99ea03ff65a126fc78558706eed",
+      "matched": true,
+      "name": "SHA256SUMS",
+      "remote_sha256": "782d670d310fc9ca028c056cb08bea9aedefd99ea03ff65a126fc78558706eed",
+      "remote_size": 267
+    },
+    {
+      "bytes": 67886,
+      "local_sha256": "739c2a1c6eb8633981d361602e383c56e20ae2ea8287ad4c3f64437998c0247b",
+      "matched": true,
+      "name": "USO.md",
+      "remote_sha256": "739c2a1c6eb8633981d361602e383c56e20ae2ea8287ad4c3f64437998c0247b",
+      "remote_size": 67886
+    },
+    {
+      "bytes": 27742,
+      "local_sha256": "b42ca0bafefa7460e8a01b512fd831ea3ad33876bae19b23ed9107f796135016",
+      "matched": true,
+      "name": "docs-README.md",
+      "remote_sha256": "b42ca0bafefa7460e8a01b512fd831ea3ad33876bae19b23ed9107f796135016",
+      "remote_size": 27742
+    },
+    {
+      "bytes": 38370,
+      "local_sha256": "539bb62ea740221d59f6fa7d7244b3ffaf8f686e26d5e80eb560963a8eb139e9",
+      "matched": true,
+      "name": "docs-source-map.md",
+      "remote_sha256": "539bb62ea740221d59f6fa7d7244b3ffaf8f686e26d5e80eb560963a8eb139e9",
+      "remote_size": 38370
+    },
+    {
+      "bytes": 1789,
+      "local_sha256": "84cbae532b2ac9f4534ac788db9176edfb747d165b3a592f345eb8b8c5cdd29c",
+      "matched": true,
+      "name": "integrity-verification.json",
+      "remote_sha256": "84cbae532b2ac9f4534ac788db9176edfb747d165b3a592f345eb8b8c5cdd29c",
+      "remote_size": 1789
+    },
+    {
+      "bytes": 5872,
+      "local_sha256": "363071dab1722c9edfa10ced96c599dfc11ecc10449398f20dd1435b7b0d3379",
+      "matched": true,
+      "name": "release-0.10.0-adaptations.json",
+      "remote_sha256": "363071dab1722c9edfa10ced96c599dfc11ecc10449398f20dd1435b7b0d3379",
+      "remote_size": 5872
+    },
+    {
+      "bytes": 3390,
+      "local_sha256": "de894bb39be438f14625869a8581f54493db0f05753019dc59987e7f6a1fc49e",
+      "matched": true,
+      "name": "release-0.10.0-baseline.json",
+      "remote_sha256": "de894bb39be438f14625869a8581f54493db0f05753019dc59987e7f6a1fc49e",
+      "remote_size": 3390
+    },
+    {
+      "bytes": 2650,
+      "local_sha256": "88424e7be0f1f5db8a549588b135f77128e5ea676d1bd8a3a09cfc0d562f8b7a",
+      "matched": true,
+      "name": "release-0.10.0-compiled-contracts.json",
+      "remote_sha256": "88424e7be0f1f5db8a549588b135f77128e5ea676d1bd8a3a09cfc0d562f8b7a",
+      "remote_size": 2650
+    },
+    {
+      "bytes": 1793,
+      "local_sha256": "baa762e91df56662da50b97b4bbf75d986ada080c7b845adac3e71cf307bf04a",
+      "matched": true,
+      "name": "release-0.10.0-compiled-ui.json",
+      "remote_sha256": "baa762e91df56662da50b97b4bbf75d986ada080c7b845adac3e71cf307bf04a",
+      "remote_size": 1793
+    },
+    {
+      "bytes": 1393,
+      "local_sha256": "55918235742f94735961effc3f02fa18232cb91b04fb9942f062f1b287bacd88",
+      "matched": true,
+      "name": "release-0.10.0-docs-final.json",
+      "remote_sha256": "55918235742f94735961effc3f02fa18232cb91b04fb9942f062f1b287bacd88",
+      "remote_size": 1393
+    },
+    {
+      "bytes": 1052,
+      "local_sha256": "95fde0e083628e87f56589464c7c3748f3ea882b52be8f0dd404e7bed334e9db",
+      "matched": true,
+      "name": "release-0.10.0-engine-build.json",
+      "remote_sha256": "95fde0e083628e87f56589464c7c3748f3ea882b52be8f0dd404e7bed334e9db",
+      "remote_size": 1052
+    },
+    {
+      "bytes": 893191,
+      "local_sha256": "611ee8d169a0049c78ab8644ee7b1df3de353f7b2d6ce2363af9107eec54250a",
+      "matched": true,
+      "name": "release-0.10.0-engine-inputs.json",
+      "remote_sha256": "611ee8d169a0049c78ab8644ee7b1df3de353f7b2d6ce2363af9107eec54250a",
+      "remote_size": 893191
+    },
+    {
+      "bytes": 348,
+      "local_sha256": "5c39b2618cc5ffcebfb0500b66ad5d388c2f3d6b8c8efba7004806b65eafe6cf",
+      "matched": true,
+      "name": "release-0.10.0-engine-verification.json",
+      "remote_sha256": "5c39b2618cc5ffcebfb0500b66ad5d388c2f3d6b8c8efba7004806b65eafe6cf",
+      "remote_size": 348
+    },
+    {
+      "bytes": 2849,
+      "local_sha256": "d17a955994b3e702bec7467a4d4f92bcca01c8cd040be35b3b1ca07e58cf353f",
+      "matched": true,
+      "name": "release-0.10.0-independent-authorship.json",
+      "remote_sha256": "d17a955994b3e702bec7467a4d4f92bcca01c8cd040be35b3b1ca07e58cf353f",
+      "remote_size": 2849
+    },
+    {
+      "bytes": 617,
+      "local_sha256": "6d99c953b8ad187aaa6f43b3cdc116e5bae2f50f8aa41d12e2e02e3d51fba6ae",
+      "matched": true,
+      "name": "release-0.10.0-native-build.json",
+      "remote_sha256": "6d99c953b8ad187aaa6f43b3cdc116e5bae2f50f8aa41d12e2e02e3d51fba6ae",
+      "remote_size": 617
+    },
+    {
+      "bytes": 2280,
+      "local_sha256": "9fa2283c6fe87afc7bdbde2f5e6493491a512b163867e3a33f9112e0a4236a2d",
+      "matched": true,
+      "name": "release-0.10.0-native-smoke.json",
+      "remote_sha256": "9fa2283c6fe87afc7bdbde2f5e6493491a512b163867e3a33f9112e0a4236a2d",
+      "remote_size": 2280
+    },
+    {
+      "bytes": 1330,
+      "local_sha256": "95d0598ca54cb9221a39bed03b7e0f59aee8fbccd312cb2790ac0ca8043ecd73",
+      "matched": true,
+      "name": "release-0.10.0-provenance.json",
+      "remote_sha256": "95d0598ca54cb9221a39bed03b7e0f59aee8fbccd312cb2790ac0ca8043ecd73",
+      "remote_size": 1330
+    },
+    {
+      "bytes": 2309,
+      "local_sha256": "e605160babbca8564ac91cb999fefecad863ccaaa08a13d42158cecc0b1c0de8",
+      "matched": true,
+      "name": "release-0.10.0-release-notes.md",
+      "remote_sha256": "e605160babbca8564ac91cb999fefecad863ccaaa08a13d42158cecc0b1c0de8",
+      "remote_size": 2309
+    },
+    {
+      "bytes": 1411,
+      "local_sha256": "f9698c9a624c52c14cc081837ab4a25434f28777a09f9eb740b7eb031701bf5e",
+      "matched": true,
+      "name": "release-0.10.0-setup-ui.json",
+      "remote_sha256": "f9698c9a624c52c14cc081837ab4a25434f28777a09f9eb740b7eb031701bf5e",
+      "remote_size": 1411
+    },
+    {
+      "bytes": 3883,
+      "local_sha256": "2ceabd6599b8ac0b37483abb2e3a47377b7e6767bc238c4035056dd4db7ccf28",
+      "matched": true,
+      "name": "release-0.10.0-team.json",
+      "remote_sha256": "2ceabd6599b8ac0b37483abb2e3a47377b7e6767bc238c4035056dd4db7ccf28",
+      "remote_size": 3883
+    },
+    {
+      "bytes": 4154,
+      "local_sha256": "786c5b304e5695e638fc0dec84f7c93ee952c843100c161ae593ee8f19ccfe2a",
+      "matched": true,
+      "name": "release.json",
+      "remote_sha256": "786c5b304e5695e638fc0dec84f7c93ee952c843100c161ae593ee8f19ccfe2a",
+      "remote_size": 4154
+    },
+    {
+      "bytes": 5102,
+      "local_sha256": "8171ef99db0b29b55c3dae4322c28a30ab09a6e010ca195e282bce26143d7e7b",
+      "matched": true,
+      "name": "version-0.10.0-validation.md",
+      "remote_sha256": "8171ef99db0b29b55c3dae4322c28a30ab09a6e010ca195e282bce26143d7e7b",
+      "remote_size": 5102
+    }
+  ],
+  "assets_count": 28,
+  "assets_matched": 28,
+  "commit": "65ac91141a94386aac0f016d7d8388ed890bdb9b",
+  "downloaded_manifests_byte_equal": true,
+  "draft": false,
+  "is_latest": true,
+  "prerelease": false,
+  "release_id": 482440270,
+  "release_url": "https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.0",
+  "repository": "Drakksz/CatHorizon",
+  "schema_version": 1,
+  "success": true,
+  "tag": "v0.10.0",
+  "verified_at_utc": "2026-12-15T00:25:12.970973+00:00",
+  "version": "0.10.0"
+}
