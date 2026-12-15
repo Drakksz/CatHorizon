@@ -261,6 +261,19 @@ async def probe(host, profile, env, record, *, shortcut, primary=None, hwnd=None
     require(record.get('exit_code') == expected, f'Expected secondary exit code {expected}')
 
 
+def confirmed_exit(job, pid):
+    # Job membership may outlast the image mapping during Windows teardown.
+    # A missing image alone is never enough. Keep the original TCP sample.
+    handle = job.kernel.OpenProcess(0x00100000, False, pid)  # SYNCHRONIZE
+    if handle:
+        try:
+            if job.kernel.WaitForSingleObject(handle, 50) == 0:  # WAIT_OBJECT_0
+                return True
+        finally:
+            job.kernel.CloseHandle(handle)
+    return pid not in job.pids()
+
+
 class Desktop:
     """Pin the two loopback listeners to the staged engine and owned WebView2."""
 
@@ -288,7 +301,8 @@ class Desktop:
             if image := self.job.image(pid):
                 images[pid] = Path(image)
             else:
-                require(pid not in self.job.pids(), 'Unidentified live desktop process')
+                require(pid not in self.job.pids() or (self.quitting and confirmed_exit(self.job, pid)),
+                        'Unidentified live desktop process')
         for pid, image in images.items():
             require(image in (self.engine, self.shell) or (image == self.host and pid == self.job.pid)
                     or image.name.lower() in ('conhost.exe', 'msedgewebview2.exe'), 'Unexpected process in desktop job')
