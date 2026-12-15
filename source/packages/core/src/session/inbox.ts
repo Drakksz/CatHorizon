@@ -3,6 +3,7 @@ export * as SessionInbox from "./inbox.js"
 import { and, asc, eq, or } from "drizzle-orm"
 import { Context, DateTime, Effect, Layer, Schema } from "effect"
 import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { isRecord } from "@opencode/util/record"
 import {
   Compaction,
   CompactionPayload,
@@ -526,12 +527,31 @@ const publishMutation = <A, E, R>(input: PendingRef, effect: Effect.Effect<A, E,
     Effect.catchDefect((defect) => (defect instanceof LifecycleConflict ? Effect.fail(defect) : Effect.die(defect))),
   )
 
+/** Only a newly delivered queued user prompt can supply a turn-local effort. */
+export type QueuedEffort = {
+  readonly sessionID: SessionSchema.ID
+  readonly enqueuedSeq: number
+  readonly providerID: string
+  readonly modelID: string
+  readonly variant: string
+}
+
+function queuedEffort(row: typeof SessionInboxTable.$inferSelect): QueuedEffort | undefined {
+  if (row.delivery !== "queue" || row.type !== "user" || !("metadata" in row.payload)) return
+  const model = row.payload.metadata?.model
+  if (!isRecord(model)) return
+  const { providerID, modelID, variant } = model
+  if (typeof providerID !== "string" || typeof modelID !== "string" || typeof variant !== "string") return
+  return { sessionID: row.session_id, enqueuedSeq: row.enqueued_seq, providerID, modelID, variant }
+}
+
 const publish = Effect.fn("SessionInbox.publish")(function* (
   db: DatabaseService,
   bus: Bus.Interface,
   sessionID: SessionSchema.ID,
   rows: ReadonlyArray<typeof SessionInboxTable.$inferSelect>,
 ) {
+  let effort: QueuedEffort | undefined
   yield* Effect.forEach(
     rows,
     (row) => {
@@ -543,6 +563,10 @@ const publish = Effect.fn("SessionInbox.publish")(function* (
           inboxID: row.id,
         })
         .pipe(
+          // A reconciled delivery is already history and must not reapply its metadata.
+          Effect.map(() => {
+            if (row.delivery === "queue") effort = queuedEffort(row)
+          }),
           Effect.catchDefect((defect) =>
             defect instanceof LifecycleConflict
               ? promotedFromMessage(db, sessionID, row.id, row.delivery).pipe(
@@ -555,16 +579,16 @@ const publish = Effect.fn("SessionInbox.publish")(function* (
     },
     { discard: true },
   )
-  return rows.length
+  return { count: rows.length, effort }
 })
 
 /**
- * Promotes pending input into visible messages and returns the promoted count,
+ * Promotes pending input into visible messages and returns the promoted count and effort,
  * or undefined when the runner must first handle a pending control.
  * Steered compaction takes priority over pending prompts, without crossing a move.
  * Only the "input" scope may fall through to one queued input.
  */
-export const promote = Effect.fn("SessionInbox.promote")(function* (
+export const promoteForRunner = Effect.fn("SessionInbox.promote")(function* (
   db: DatabaseService,
   bus: Bus.Interface,
   sessionID: SessionSchema.ID,
@@ -580,13 +604,17 @@ export const promote = Effect.fn("SessionInbox.promote")(function* (
       }
 
       const queued = yield* firstQueued(db, sessionID)
-      if (!queued) return 0
+      if (!queued) return { count: 0, effort: undefined }
       if (isControl(queued)) return undefined
       const promoted = yield* publish(db, bus, sessionID, [queued])
-      return promoted + (yield* publish(db, bus, sessionID, beforeControl(yield* pendingSteers(db, sessionID))))
+      const following = yield* publish(db, bus, sessionID, beforeControl(yield* pendingSteers(db, sessionID)))
+      return { count: promoted.count + following.count, effort: promoted.effort }
     }),
   )
 })
+
+export const promote = (...args: Parameters<typeof promoteForRunner>) =>
+  promoteForRunner(...args).pipe(Effect.map((result) => result?.count))
 
 const isControl = (row: typeof SessionInboxTable.$inferSelect) => row.type === "compaction" || row.type === "move"
 

@@ -230,9 +230,16 @@ function migrateModel(info: typeof ConfigProviderV1.Model.Type, npm: string | un
         ]
       : []),
   ]
+  // A positive V1 flag has no level list: let the provider infer its controls.
+  // An explicit opt-out must survive even without tool or modality overrides.
   const capabilities =
-    info.tool_call !== undefined || info.modalities?.input !== undefined || info.modalities?.output !== undefined
-      ? { tools: info.tool_call, input: info.modalities?.input, output: info.modalities?.output }
+    info.reasoning === false || info.tool_call !== undefined || info.modalities?.input !== undefined || info.modalities?.output !== undefined
+      ? {
+          tools: info.tool_call,
+          input: info.modalities?.input,
+          output: info.modalities?.output,
+          ...(info.reasoning === false ? { reasoning: { supported: false as const } } : {}),
+        }
       : undefined
   return {
     modelID: info.id,

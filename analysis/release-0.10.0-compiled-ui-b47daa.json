@@ -1,0 +1,59 @@
+{
+  "compiled_inputs_sha256": "195c1c82c77f3980b4fe41f586d490c39035605f7ce9d9bb5c34cbeda3585ffb",
+  "editor": {
+    "cases": [
+      "startup",
+      "max",
+      "xhigh",
+      "high",
+      "disabled",
+      "return",
+      "levels",
+      "manual",
+      "manual-max",
+      "small"
+    ],
+    "chromium": "140.0.7339.16",
+    "cleanup": {
+      "exited": true,
+      "forced_owned_job": true,
+      "tree_termination_confirmed": true
+    },
+    "distinct_assets": 200,
+    "harness_sha256": "2d4a2dc7c56b71e87dba6a66757b3b074fb91345b98eecde6b3ebe3faadd1d22",
+    "passed": 10,
+    "report_sha256": "a0e03d08675fac710baaa1855606355bd31b5ce6a36b8849f8ffb8046c95351b",
+    "screenshots": 26,
+    "tool": "tools/check_0100_ui.py"
+  },
+  "engine_build_revision": "20261214-195519-b47daa",
+  "engine_sha256": "415c8060b07329926d4ccfc7b24185c26ac13df41efe413b79a772a18074eaec",
+  "full_manual_screenshot_review": false,
+  "installed_application_tested": false,
+  "remote_inference_tested": false,
+  "responsible": "coordinator",
+  "schema_version": 1,
+  "scope": "Pinned compiled V5 static assets in Chromium. Synthetic session API, models and desktop bridge.",
+  "success": true,
+  "tabs": {
+    "cases": [
+      "four_fresh_contexts",
+      "preview_and_origin_reuse",
+      "missing_selection",
+      "isolated_preview"
+    ],
+    "chromium": "140.0.7339.16",
+    "cleanup": {
+      "exited": true,
+      "forced_owned_job": true,
+      "tree_termination_confirmed": true
+    },
+    "distinct_assets": 207,
+    "harness_sha256": "24268b5fb12801af095e7886557ba6f6efede02bd8198724050efe85a9dd1cf7",
+    "passed": 4,
+    "report_sha256": "a085faed2034002c7ec4a12630ede2b01095c114ba949a3a6417eff9521f0671",
+    "screenshots": 4,
+    "tool": "tools/check_0100_tabs.py"
+  },
+  "version": "0.10.0"
+}

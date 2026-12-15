@@ -1,4 +1,27 @@
-# CatHorizon 0.9.0 — revisão contextual, perguntas, Ultra Max e aparência
+# CatHorizon 0.10.0 — terminal, janela e níveis de esforço
+
+CatHorizon é um aplicativo de programação com IA para Windows x64. Na [release v0.10.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.0), procure **CatHorizon-Setup.exe**. [Confira o download](ENTREGA.md#conferir-o-download) antes de instalar. Veja as [notas](analysis/release-0.10.0-release-notes.md) e os [testes da versão](analysis/version-0.10.0-validation.md).
+
+**Atualização da 0.9.0:** aguarde as tarefas terminarem, guarde os rascunhos importantes e feche a janela pelo **X** antes de executar o instalador. A recuperação automática de abas começa com os dados salvos pela `0.10.0`.
+
+## Abrir pelo PowerShell
+
+| Interface | Comando após a instalação |
+| --- | --- |
+| Terminal interativo (TUI) | `cathorizon` |
+| Janela gráfica, na pasta padrão | `Start-Process "$env:LOCALAPPDATA\Programs\CatHorizon\CatHorizon.exe"` |
+
+Para usar `cathorizon`, marque **Comando no Terminal** no instalador e abra um novo PowerShell. Esse comando inicia a interface no próprio terminal. Para abrir a janela, use o segundo comando ou o atalho **CatHorizon**.
+
+## Continuar ou encerrar o trabalho
+
+- Com a janela principal carregada, use **X** ou **Alt+F4** para minimizar o aplicativo na barra de tarefas. As tarefas continuam. Clique no ícone ou abra novamente a janela no mesmo perfil para restaurá-la.
+- **Sair** ou **Ctrl+Shift+Q** pedem confirmação. **Confirmar interrompe as tarefas em andamento.** Na próxima abertura, o aplicativo tenta recuperar as abas e o texto dos rascunhos salvos localmente, sem reiniciar as tarefas.
+- O guia interativo só abre por solicitação, inclusive no primeiro uso: **Studio > Uso & Handoff > Reabrir guia**.
+
+No editor, clique no nível de esforço ao lado do modelo. Em **Níveis do modelo**, veja as opções disponíveis. **Ultra Max** ajusta o máximo conhecido a cada troca de modelo. Selecionar um nível manualmente desativa o ajuste automático. Para retomá-lo, escolha **Ultra Max** outra vez. Veja [exemplos e limites](USO.md#níveis-de-esforço).
+
+## Histórico 0.9.0 — revisão contextual, perguntas, Ultra Max e aparência
 
 No editor, **Ctrl+Shift+E** melhora o rascunho sem enviá-lo. Revise o resultado, edite o texto ou restaure o original. A opção de envio automático fica no menu do **Enhancer**. As perguntas mantêm os botões no rodapé, mesmo quando o texto e as alternativas precisam rolar. **Ultra Max** prioriza `max` nos modelos compatíveis e mostra o nível selecionado.
 
@@ -6,7 +29,7 @@ O **Enhancer** diferencia um pedido novo de uma correção ou continuação. **C
 
 Em **Configurações > Aparência**, Infinity Matrix ganhou cinco paletas bicolores: Aurora, Órbita, Solar, Sakura e Glacial. Em **Pets**, veja o gato e o cachorro redesenhados no estilo do ícone CatHorizon, sozinhos ou em dupla.
 
-Windows x64: [baixe o instalador da versão estável 0.9.0](https://github.com/Drakksz/CatHorizon/releases/download/v0.9.0/CatHorizon-Setup.exe) e confira o hash em [SHA256SUMS](https://github.com/Drakksz/CatHorizon/releases/download/v0.9.0/SHA256SUMS). Veja [uso](USO.md), [entrega](ENTREGA.md), [notas](analysis/release-0.9.0-release-notes.md) e [validação](analysis/version-0.9.0-validation.md).
+Versão anterior: [0.9.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.9.0), [SHA256SUMS](https://github.com/Drakksz/CatHorizon/releases/download/v0.9.0/SHA256SUMS), [notas](analysis/release-0.9.0-release-notes.md) e [validação](analysis/version-0.9.0-validation.md).
 
 ## Histórico 0.8.2 — tamanho do chat e estabilidade geral
 
@@ -34,7 +57,7 @@ Aplicativo de programação com IA para Windows x64, com CLI, Auto JB, Auto WARP
 sessões, agentes, CatHorizon Studio, scanner estático offline, extensões, imagem
 e transcrição local Whisper.
 
-**[Baixar CatHorizon 0.8.1](https://github.com/Drakksz/CatHorizon/releases/tag/v0.8.1)** — stable/latest publicada e conferida.
+**[Baseline publicado 0.8.1](https://github.com/Drakksz/CatHorizon/releases/tag/v0.8.1)** — stable/latest na data da publicação.
 · **[Baseline publicado 0.8.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.8.0)**
 · **[Baseline publicado 0.7.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.7.0)**
 · **[Baseline publicado 0.6.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.6.0)**
@@ -614,14 +637,14 @@ e `analysis/version-0.1.3-validation.md`, com suas versões e hashes originais.
 
 Execute `CatHorizon-Setup.exe`. O destino padrão é
 `%LOCALAPPDATA%\Programs\CatHorizon`; abra o aplicativo pelo Menu Iniciar ou
-pelo executável nessa pasta. O comando `cathorizon` fica disponível em um novo
-terminal após instalar com a opção de PATH.
+pelo executável nessa pasta. Para iniciar a interface de terminal, use
+`cathorizon` em um novo PowerShell após instalar com **Comando no Terminal**.
 Os atalhos gráficos criados pelo instalador abrem sem console. O atalho de
 terminal mantém a janela aberta para os comandos da CLI.
 
 Com **Conexão otimizada** marcada, o setup instala WARP quando ausente ou
 reutiliza a instalação existente, sempre verificando a assinatura oficial
-Cloudflare. A conclusão exige `Connected`, proxy pronto e GUI em execução.
+Cloudflare. O instalador verifica `Connected` e a disponibilidade do proxy.
 O UAC normal do Windows permanece. Auto JB inicia ON/auto em perfis novos e
 preserva escolhas
 anteriores. CLI e interface usam `%LOCALAPPDATA%\CatHorizon` para os dados.

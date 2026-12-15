@@ -6,6 +6,8 @@ import { t as ve } from "./helper-lIsiF35T.js";
 import { a as ye, n as be, r as xe, t as Se } from "./i18n-Ce8SjTLp.js";
 import { n as Ce } from "./toast-BWEndE8g.js";
 import { r as we } from "./encode-DO9V0ZMq.js";
+import { registerWorkspaceFlush, trackWorkspaceWrite, workspaceKey } from "./cathorizon-workspace.js";
+import { v as watchWorkspaceCommit, V as joinNavigation } from "./solid-DqNkeKnl.js";
 import { t as Te } from "./path-m0dFCAHb.js";
 import { a as Ee, i as De, o as Oe, r as ke, s as Ae, t as je } from "./desktop-native-zlwENlK-.js";
 import { t as P } from "./preload-helper-Czpn1I53.js";
@@ -230,6 +232,7 @@ var Ze = 100,
 function et() {
   for (let e of [...Qe]) e();
 }
+if (typeof window !== 'undefined') registerWorkspaceFlush(et, joinNavigation);
 typeof document < `u` && (document.addEventListener(`visibilitychange`, () => {
   document.visibilityState === `hidden` && et();
 }), window.addEventListener(`pagehide`, et));
@@ -266,6 +269,7 @@ function tt(t) {
           fallback: e.fallback
         }),
         r = t.write ? t.write(t.store, e.serialized) : t.storage.setItem(t.name, e.serialized);
+      trackWorkspaceWrite(t.workspaceKey, r);
       if (r === !1) return n();
       r instanceof Promise && r.catch(e => {
         console.error(`[persistence] write failed for ${t.name}`, e), n();
@@ -278,6 +282,11 @@ function tt(t) {
       });
     },
     _ = t.setStore;
+  // Solid can keep the old, clean signal visible until a navigation commits.
+  // Re-arm a timer consumed before commit, including the very first draft.
+  if (o() && (workspaceKey(t.workspaceKey) || t.workspaceKey.startsWith('opencode.window.'))) watchWorkspaceCommit(() => {
+    if (Ge(d()) && !Qe.has(g)) h({type: `schedule-save`});
+  });
   return u.effects.forEach(h), s instanceof Promise && s.then(e => m({
     type: `init.resolved`,
     raw: e
@@ -814,12 +823,14 @@ function Zt(e, t, r, i) {
     store: m[0],
     setStore: m[1],
     name: o.key,
+    workspaceKey: b + o.key,
     storage: T,
     serialize: f,
     deserialize: _(c),
     sync: E ? Pe(E) : void 0,
     write: y ? e => y.setDocument(b + o.key, ee(e)) : void 0
   });
+  if (y && D.init instanceof Promise) trackWorkspaceWrite(b + o.key, D.init);
   return [m[0], D.setStore, D.init, Object.assign(D.ready, {
     promise: D.init instanceof Promise ? D.init : void 0
   })];

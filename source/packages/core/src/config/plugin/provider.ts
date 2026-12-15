@@ -123,9 +123,9 @@ export const Plugin = define({
             models.get(providerID, id)?.package !== source.base.package
           // A legacy list containing only disabled levels subtracts from the protocol defaults.
           // An empty list or a positive list still defines the custom model's available variants.
-          const exclusions = new Set(config.variants?.filter((v) => v.settings?.disabled === true).map((v) => v.id))
+          const exclusions = new Set(config.variants?.filter((v) => !Variant.enabled(v)).map((v) => Variant.exclusionKey(v.id)))
           if (
-            (config.variants === undefined || (exclusions.size > 0 && config.variants.every((v) => exclusions.has(v.id)))) &&
+            (config.variants === undefined || (exclusions.size > 0 && !config.variants.some(Variant.enabled))) &&
             config.capabilities?.reasoning === undefined &&
             // Custom models start without variants, so non-empty variants here came from an earlier transform.
             ((!source?.base && !hadVariants) || repackaged)
@@ -134,7 +134,7 @@ export const Plugin = define({
               model.variants = Variant.resolve({
                 ...model,
                 package: model.package ?? models.provider.get(providerID)?.provider.package,
-              }).filter((variant) => !exclusions.has(variant.id))
+              }).filter((variant) => !exclusions.has(Variant.exclusionKey(variant.id)))
             })
         }
       }
@@ -247,11 +247,12 @@ function overlay(
       ]
     if (config.variants !== undefined) {
       model.variants ??= []
+      const excluded = new Set(config.variants.filter((v) => !Variant.enabled(v)).map((v) => Variant.exclusionKey(v.id)))
+      if (excluded.size) model.variants = model.variants.filter((item) => !excluded.has(Variant.exclusionKey(item.id)))
       for (const variant of config.variants) {
-        if (variant.settings?.disabled === true) {
-          model.variants = model.variants.filter((item) => item.id !== variant.id)
-          continue
-        }
+        if (excluded.has(Variant.exclusionKey(variant.id))) continue
+        // A negative capability rules out effort levels, not unrelated custom variants.
+        if (config.capabilities?.reasoning?.supported === false && Variant.isEffortID(variant.id)) continue
         let existing = model.variants.find((item) => item.id === variant.id)
         if (!existing) {
           existing = { id: variant.id }

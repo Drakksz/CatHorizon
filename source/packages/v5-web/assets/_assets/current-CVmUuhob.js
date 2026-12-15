@@ -1,4 +1,5 @@
 import { r as e } from "./rolldown-runtime-hePW80VL.js";
+import { catalogVariants as chEffortCatalog } from "./cathorizon-effort.js";
 import { C as t, E as n, F as r, H as i, I as a, L as o, M as s, N as c, P as l, S as u, T as d, U as f, V as p, _ as m, a as h, c as g, f as _, g as v, h as y, i as b, k as x, p as S, v as C, x as w, y as T } from "./solid-DqNkeKnl.js";
 import { _ as E, a as D, c as O, f as k, m as A, o as j, p as ee, u as te, v as ne } from "./web-9Hb5TzXy.js";
 import { a as M, n as N, r as P, t as F } from "./store-Dd_eI9Ib.js";
@@ -7894,6 +7895,7 @@ function Bu(e, t) {
     let t = a.get(e.providerID);
     if (!t || e.status === `deprecated`) continue;
     let n = e.cost.find(e => e.tier === void 0) ?? e.cost[0];
+    const variants = chEffortCatalog(e.variants);
     t.models[e.id] = {
       id: e.id,
       providerID: e.providerID,
@@ -7906,7 +7908,7 @@ function Bu(e, t) {
       family: e.family,
       capabilities: {
         temperature: !1,
-        reasoning: e.compatibility?.reasoningField !== void 0 || e.variants.some(e => e.id !== `none`),
+        reasoning: e.compatibility?.reasoningField !== void 0 || Object.keys(variants).some(id => id !== `none`),
         attachment: e.capabilities.input.some(e => e !== `text`),
         toolcall: e.capabilities.tools,
         input: {
@@ -7938,7 +7940,7 @@ function Bu(e, t) {
       options: e.settings ?? {},
       headers: e.headers ?? {},
       release_date: e.time.released === 0 ? `` : new Date(e.time.released).toISOString().slice(0, 10),
-      variants: Object.fromEntries(e.variants.filter(v => v.settings?.disabled !== true).map(e => [e.id, e.settings ?? {}]))
+      variants
     };
   }
   let o = {

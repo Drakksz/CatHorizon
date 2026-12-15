@@ -1,6 +1,8 @@
 #[cfg(windows)]
 pub mod desktop;
 pub mod file_dialog;
+#[cfg(windows)]
+mod instance;
 pub mod ipc;
 pub mod manifest;
 #[cfg(windows)]

@@ -51,7 +51,7 @@ const unsupportedExperimental = [
   "continue_loop_on_deny",
 ] as const
 const unsupportedProvider = ["id", "whitelist", "blacklist"] as const
-const unsupportedModel = ["release_date", "attachment", "reasoning", "temperature", "experimental"] as const
+const unsupportedModel = ["release_date", "attachment", "temperature", "experimental"] as const
 const LegacyAutoupdate = Schema.Literals([true, false, "notify"])
 
 export function normalize(input: unknown): Result {
@@ -598,6 +598,9 @@ function diagnoseProviderUnsupported(value: unknown, path: string[], diagnostics
   Object.entries(value.models).forEach(([name, model]) => {
     if (!isRecord(model)) return
     unsupportedModel.forEach((key) => unsupportedIfPresent(model, key, [...path, "models", name, key], diagnostics))
+    // V1 migration maps an explicit opt-out; true still relies on catalog inference.
+    if (model.reasoning !== false)
+      unsupportedIfPresent(model, "reasoning", [...path, "models", name, "reasoning"], diagnostics)
     if (own(model, "status") && model.status !== "deprecated")
       unsupportedIfPresent(model, "status", [...path, "models", name, "status"], diagnostics)
     if (own(model, "interleaved") && typeof model.interleaved === "boolean")

@@ -1,5 +1,23 @@
 # Fontes dos guias CatHorizon
 
+## Contratos da 0.10.0
+
+Os destinos abaixo identificam seções de `source/packages/v5-web/assets/docs/index.html`. Os caminhos `_assets/` são relativos a `source/packages/v5-web/assets/`. O mapa descreve o código-fonte, sem atribuir à `0.10.0` resultados de versões anteriores.
+
+| Seção | Onde conferir o comportamento |
+| --- | --- |
+| PowerShell (`#instalacao-powershell`) | `native/installer/ui/index.html` oferece **Comando no Terminal**. `tools/package_release.py` gera `bin/cathorizon.cmd` e `CatHorizon-CLI.cmd`. O comando `cathorizon` sem argumentos inicia a interface de terminal em `source/packages/cli/src/commands/handlers/default.ts`. Na instalação padrão, `Start-Process "$env:LOCALAPPDATA\Programs\CatHorizon\CatHorizon.exe"` inicia o host gráfico. |
+| Janela (`#instalacao-janela`) | Em `native/desktop/src/`, `bridge.js` e `desktop.rs` tratam **X** e **Alt+F4** como minimizar na barra de tarefas quando a janela principal está carregada. `paths.rs` e `instance.rs` identificam o perfil e restauram a janela existente; `native/installer/src/windows/launch.ps1` usa `--activate-existing` no atalho. **Sair** e **Ctrl+Shift+Q** pedem confirmação antes de encerrar e interromper as tarefas. |
+| Recuperação (`#sessoes-recuperacao`) | `_assets/cathorizon-ui-bootstrap.js` chama `startWorkspace` de `_assets/cathorizon-workspace.js` antes de abrir o editor. `workspaceGet` e `workspaceSet` em `native/desktop/src/bridge.js` e `desktop.rs` leem e gravam `state/desktop-workspace.json` no perfil. Na abertura, o módulo associa as abas locais ao motor atual, recupera a aba ativa e repõe os rascunhos em `opencode-drafts`. O limite de 8 MiB vale para a cópia completa em JSON. |
+| Guia interativo (`#studio-perfil`) | `_assets/cathorizon-studio.js` abre o guia em **Studio > Uso & Handoff > Reabrir guia**. `_assets/cathorizon-onboarding.js` registra a abertura manual sem iniciar o guia na primeira visita. |
+| Esforço (`#inicio-esforco`) | `_assets/cathorizon-effort.js` filtra níveis desativados, preserva identificadores próprios e exibe todos os níveis disponíveis. `_assets/logo-_3Tz97HL.js` e `_assets/logo-C5YwOsu_.js` ligam a escolha ao editor. Selecionar um nível manual desativa o máximo automático. |
+
+Para **Ultra Max**, `resolveVariant` em `_assets/cathorizon-effort.js` segue a prioridade de `source/packages/core/src/variant.ts`: `max`, `xhigh`, `high`, `thinking`, `medium`, `balanced`, `low`, `minimal`, `none`. A seleção é recalculada para o catálogo de cada modelo. Um nome fora dessa ordem continua disponível manualmente, sem posição presumida. Sem níveis anunciados, vale o padrão do modelo.
+
+Em `source/packages/core/src/model-resolver.ts`, o Xingchi com OpenAI Responses usa o esforço atual no campo principal por padrão. A opção explícita `supportsEffortUpdates` continua tendo precedência. `session/model-request.ts` respeita o teto anunciado em execução e conserva a escolha explícita nas tentativas após esgotamento de saída sem texto. Em **Padrão**, a recuperação pode reduzir o esforço. `tools/check_0100_effort_runtime.py` compara a variante pedida, a do assistente e o corpo HTTP recebido por um servidor de teste local.
+
+## Histórico da 0.9.0 à 0.8.1
+
 Para a `0.9.0`, consulte os [hashes dos oito textos publicados](../analysis/release-0.9.0-docs-final.json) e os [hashes da revisão posterior na branch](../analysis/release-0.9.0-docs-published.json). O guia incorporado consta do [manifesto do motor](../analysis/release-0.9.0-engine-inputs.json).
 
 Na `0.9.0`, os guias de perguntas e revisão em `source/packages/v5-web/assets/docs/index.html` descrevem a interface incorporada em `_assets/route-DBga2CR2.js`, `_assets/logo-_3Tz97HL.js`, `_assets/br-CjnH2Nes.js`, `_assets/br-Cg4MZhzu.js` e `_assets/cathorizon-studio.css`. A máquina de revisão está em `_assets/cathorizon-enhancer-machine.js`. A rota `/_larpcode/prompt-enhancer/enhance` usa `server/src/handlers/gambiarra-prompt-enhancer.ts`, `core/src/session/prompt.ts` e `core/src/{cathorizon,gambiarra}-prompt-enhancer.ts`.

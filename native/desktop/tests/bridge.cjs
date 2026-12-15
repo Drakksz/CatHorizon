@@ -18,7 +18,7 @@ function context(origin = "http://127.0.0.1:43210", childFrame = false) {
   const configuration = { origin: "http://127.0.0.1:43210", token: "private-window-capability", version: "5.0.0+test" };
   const source = fs.readFileSync(path.join(__dirname, "../src/bridge.js"), "utf8").replaceAll("__BUILD_CONFIG__", JSON.stringify(configuration));
   vm.runInContext(source, runtime);
-  return { window, messages, listeners };
+  return { window, messages, listeners, document: runtime.document };
 }
 
 test("native calls carry the real request envelope and settle from response envelopes", async () => {
@@ -66,6 +66,109 @@ test("foreign origins and child frames receive no native capabilities", () => {
   assert.equal(context("http://127.0.0.1:43210", true).window.__CATHORIZON_NATIVE__, undefined);
 });
 
+function answer({ window, messages }, method, result = { ok: true }) {
+  const request = messages.shift();
+  assert.equal(request?.method, method);
+  assert.equal(request.token, "private-window-capability");
+  if (method !== "confirmDialog") assert.deepEqual(request.params, {});
+  window.__catHorizonIpcResolve({ id: request.id, ok: true, result, error: null });
+  return request.params;
+}
+
+function keydown({ listeners }, key, modifiers = {}) {
+  let prevented = false, stopped = false;
+  listeners.get("keydown")({ key, ...modifiers,
+    preventDefault() { prevented = true; }, stopImmediatePropagation() { stopped = true; } });
+  return prevented && stopped;
+}
+
+const nextTurn = () => new Promise(resolve => setImmediate(resolve));
+
+test("close and Alt+F4 minimize without flushing, quitting, or hijacking child window.close", async () => {
+  const f = context();
+  let writes = 0;
+  f.window.__CATHORIZON_FLUSH_UI__ = () => { writes++; };
+  assert.equal(f.window.close, undefined);
+  for (const bridge of [f.window.__CATHORIZON_NATIVE__, f.window.electron.larpcode]) {
+    for (const action of [bridge.close, bridge.minimize]) {
+      const pending = action();
+      answer(f, "minimize");
+      assert.equal((await pending).ok, true);
+    }
+  }
+  f.document.readyState = "loading";
+  assert.equal(keydown(f, "F4", { altKey: true }), false);
+  f.document.readyState = "complete";
+  f.document.getElementById = id => id === "cathorizon-window-close";
+  assert.equal(keydown(f, "F4", { altKey: true, ctrlKey: true }), false);
+  assert.equal(keydown(f, "F4", { altKey: true }), true);
+  assert.equal(keydown(f, "F4", { altKey: true, repeat: true }), true);
+  answer(f, "minimize");
+  assert.equal(f.messages.length, 0);
+  assert.equal(writes, 0);
+});
+
+test("Ctrl+Shift+Q serializes confirmation, cancellation, a delayed save and a single quit", async () => {
+  const f = context();
+  const shortcut = () => keydown(f, "Q", { ctrlKey: true, shiftKey: true });
+  let save;
+  f.window.__CATHORIZON_FLUSH_UI__ = () => new Promise(resolve => { save = resolve; });
+  assert.equal(keydown(f, "q", { ctrlKey: true }), false);
+  assert.equal(shortcut(), true);
+  shortcut();
+  assert.match(answer(f, "confirmDialog", false).message, /interrompe/);
+  await nextTurn();
+  assert.equal(save, undefined);
+  assert.equal(f.messages.length, 0);
+  shortcut();
+  answer(f, "confirmDialog", true);
+  await nextTurn();
+  shortcut();
+  assert.equal((await f.window.__CATHORIZON_NATIVE__.restart()).ok, false);
+  assert.equal(f.messages.length, 0);
+  save({ ok: true });
+  await nextTurn();
+  answer(f, "quit");
+  assert.equal(f.messages.length, 0);
+});
+
+test("explicit quit and restart await the UI hook, and remain available on older frontends", async () => {
+  for (const method of ["quit", "restart"]) {
+    const f = context();
+    const native = f.window.__CATHORIZON_NATIVE__;
+    const legacy = native[method]();
+    answer(f, method);
+    assert.equal((await legacy).ok, true);
+    let save;
+    f.window.__CATHORIZON_FLUSH_UI__ = () => new Promise(resolve => { save = resolve; });
+    const pending = native[method]();
+    assert.equal(f.messages.length, 0);
+    save();
+    await nextTurn();
+    answer(f, method);
+    assert.equal((await pending).ok, true);
+    assert.equal(f.messages.length, 0);
+  }
+});
+
+test("a rejected or unsuccessful UI save requires a separate decision and allows retry", async () => {
+  const f = context();
+  for (const failure of [async () => { throw Error("fixture"); }, async () => ({ ok: false })]) {
+    f.window.__CATHORIZON_FLUSH_UI__ = failure;
+    const cancelled = f.window.__CATHORIZON_NATIVE__.quit();
+    await nextTurn();
+    assert.match(answer(f, "confirmDialog", false).title, /salvar/);
+    assert.equal((await cancelled).ok, false);
+    assert.equal(f.messages.length, 0);
+  }
+  const pending = f.window.__CATHORIZON_NATIVE__.restart();
+  await nextTurn();
+  assert.match(answer(f, "confirmDialog", true).message, /Reiniciar/);
+  await nextTurn();
+  answer(f, "restart");
+  assert.equal((await pending).ok, true);
+});
+
 test("compatibility aliases expose this build and observed unavailable updater flags", async () => {
   const { window, messages, listeners } = context();
   assert.equal(window.__GAMBIARRA_RUST__, window.__CATHORIZON_NATIVE__);
@@ -111,6 +214,20 @@ test("launchVerifiedInstaller sends strict version IPC envelope from native and 
   assert.deepEqual(req2.params, { version: "0.2.1" });
   window.__catHorizonIpcResolve({ id: req2.id, ok: false, result: null, error: "SHA-256 mismatch" });
   await assert.rejects(p2, /SHA-256 mismatch/);
+});
+
+test("installer handoff cannot overtake a draft save or silently discard an unsaved edit", async () => {
+  const f = context();
+  let complete;
+  f.window.__CATHORIZON_FLUSH_UI__ = () => new Promise(resolve => { complete = resolve; });
+  const pending = f.window.electron.larpcode.launchVerifiedInstaller("0.10.0");
+  assert.equal((await f.window.__CATHORIZON_NATIVE__.quit()).ok, false);
+  assert.equal(f.messages.length, 0);
+  complete(false);
+  await nextTurn();
+  assert.match(answer(f, "confirmDialog", false).message, /atualizar/);
+  await assert.rejects(pending, /cancelada/);
+  assert.equal(f.messages.length, 0);
 });
 
 test("openWebsite opens Drakksz/CatHorizon GitHub repository", async () => {

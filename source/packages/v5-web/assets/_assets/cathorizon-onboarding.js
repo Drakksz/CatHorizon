@@ -1,4 +1,4 @@
-/* Standalone CatHorizon first-visit guide. No external content or dependencies. */
+/* Standalone CatHorizon guide. Open only on request, even on a new WebView origin. */
 (() => {
   "use strict";
 
@@ -37,9 +37,7 @@
   let phase = "closed";
   let stepIndex = 0;
   let returnFocus;
-  let firstVisitTimer;
   let syncFrame = 0;
-  let memoryState = "";
 
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -48,16 +46,7 @@
     return node;
   };
 
-  function readState() {
-    try {
-      return window.localStorage.getItem(STORAGE_KEY) || memoryState;
-    } catch {
-      return memoryState;
-    }
-  }
-
   function writeState(value) {
-    memoryState = value;
     try {
       window.localStorage.setItem(STORAGE_KEY, value);
     } catch {
@@ -157,10 +146,7 @@
   }
 
   function openWelcome(opener) {
-    if (firstVisitTimer) {
-      window.clearTimeout(firstVisitTimer);
-      firstVisitTimer = undefined;
-    }
+    if (phase !== "closed") return;
     const active = opener instanceof HTMLElement ? opener : document.activeElement;
     returnFocus = active instanceof HTMLElement && active !== document.body ? active : null;
     phase = "welcome";
@@ -168,7 +154,9 @@
     root.dataset.phase = phase;
     welcome.hidden = false;
     tour.hidden = true;
-    window.setTimeout(() => root.querySelector(".ch-onboarding-start")?.focus(), 0);
+    window.queueMicrotask(() => {
+      if (phase === "welcome") root.querySelector(".ch-onboarding-start")?.focus();
+    });
   }
 
   function start() {
@@ -180,7 +168,9 @@
     welcome.hidden = true;
     tour.hidden = false;
     renderStep();
-    window.setTimeout(() => next.focus(), 0);
+    window.queueMicrotask(() => {
+      if (phase === "tour") next.focus();
+    });
   }
 
   function advance() {
@@ -303,9 +293,6 @@
     window.addEventListener("cathorizon:onboarding-open", openWelcome);
 
     window.__CATHORIZON_ONBOARDING__ = Object.freeze({ open: openWelcome });
-    if (!readState()) {
-      firstVisitTimer = window.setTimeout(openWelcome, 500);
-    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });

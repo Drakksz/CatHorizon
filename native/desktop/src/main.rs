@@ -34,7 +34,14 @@ fn run() -> Result<()> {
     match command.as_deref().and_then(|arg| arg.to_str()) {
         Some("--version") => { anyhow::ensure!(arguments.next().is_none(), "Unexpected arguments"); println!("CatHorizon {}", cathorizon_desktop::BUILD_VERSION); }
         Some("--self-test") => { anyhow::ensure!(arguments.next().is_none(), "Unexpected arguments"); println!("{}", cathorizon_desktop::self_test()?); }
-        Some("--help" | "-h") => println!("CatHorizon [--version | --self-test | --extract-engine [--package-dir DIR] | --verify-engine DIR]\nEngine extraction reads DIR/engine/manifest.json and writes LOCALAPPDATA/CatHorizon/engine.\nNo engine is downloaded or recovered by this host."),
+        Some("--help" | "-h") => println!("CatHorizon [--version | --self-test | --activate-existing | --extract-engine [--package-dir DIR] | --verify-engine DIR]\n--activate-existing signals this profile's desktop (exit 3 if absent).\nEngine extraction reads DIR/engine/manifest.json and writes LOCALAPPDATA/CatHorizon/engine.\nNo engine is downloaded or recovered by this host."),
+        #[cfg(windows)]
+        Some("--activate-existing") => {
+            anyhow::ensure!(arguments.next().is_none(), "Unexpected arguments");
+            if !cathorizon_desktop::desktop::activate_existing()? {
+                std::process::exit(3);
+            }
+        }
         Some("--verify-engine") => {
             let directory = PathBuf::from(arguments.next().context("--verify-engine requires a directory")?);
             anyhow::ensure!(arguments.next().is_none(), "Unexpected arguments");

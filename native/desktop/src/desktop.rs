@@ -237,13 +237,35 @@ enum FrontendState {
     Failed,
 }
 
+impl FrontendState {
+    fn minimize_on_close(&self) -> bool {
+        // Startup can be cancelled and a failed splash must remain dismissible.
+        matches!(self, Self::Loaded)
+    }
+}
+
+enum Shutdown {
+    Quit,
+    Restart,
+    Install(PathBuf),
+}
+
 #[derive(Default, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct Theme {
     id: Option<String>,
 }
 
+pub fn activate_existing() -> Result<bool> {
+    crate::instance::activate_existing(&AppPaths::discover()?.root)
+}
+
 pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
+    reject_links(&paths.root)?;
+    fs::create_dir_all(&paths.root)?;
+    let Some((lease, mut activation)) = crate::instance::claim(&paths.root)? else {
+        return Ok(());
+    };
     paths.create()?;
     crate::platform::set_app_user_model_id(APP_USER_MODEL_ID);
     let mut event_loop = EventLoopBuilder::<HostEvent>::with_user_event().build();
@@ -309,6 +331,7 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
         })
         .build(&window)
         .context("WebView2 could not start. Install Microsoft Edge WebView2 Runtime")?;
+    activation.attach(window.hwnd())?;
     window.set_visible(true);
     let stop = Arc::new(AtomicBool::new(false));
     let worker_stop = stop.clone();
@@ -344,16 +367,19 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
             }
         }
     });
-    let mut restart = false;
-    let mut pending_installer: Option<PathBuf> = None;
+    let mut shutdown = None;
     let mut fatal_error: Option<String> = None;
     let mut frontend = FrontendState::Splash;
     let mut last_geometry = initial_geometry;
     let mut was_minimized = window.is_minimized();
     event_loop.run_return(|event, _, control_flow| {
+        if shutdown.is_some() {
+            *control_flow = ControlFlow::Exit;
+            return;
+        }
         *control_flow = ControlFlow::WaitUntil(Instant::now() + Duration::from_millis(100));
         match event {
-            Event::WindowEvent { event: WindowEvent::Resized(_), .. } => {
+            Event::WindowEvent { window_id, event: WindowEvent::Resized(_), .. } if window_id == window.id() => {
                 let minimized = window.is_minimized();
                 if minimized && !was_minimized {
                     crate::platform::trim_working_set();
@@ -371,13 +397,14 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
                     }
                 }
             }
-            Event::WindowEvent { event: WindowEvent::CloseRequested, .. } => {
-                if !window.is_minimized() && window.fullscreen().is_none() {
-                    last_geometry.maximized = window.is_maximized();
+            // The system X, Alt+F4 and taskbar close all arrive here. Native child
+            // dialogs and tab-close actions never trigger this main-window policy.
+            Event::WindowEvent { window_id, event: WindowEvent::CloseRequested, .. } if window_id == window.id() => {
+                if frontend.minimize_on_close() {
+                    window.set_minimized(true);
+                } else {
+                    shutdown = Some(Shutdown::Quit);
                 }
-                let _ = save_window_geometry(&paths.config, last_geometry);
-                stop.store(true, Ordering::Release);
-                *control_flow = ControlFlow::Exit;
             }
             Event::UserEvent(HostEvent::External(value)) => {
                 if let Ok(url) = ipc::external_url(&value) { let _ = crate::platform::open(std::ffi::OsStr::new(url.as_str())); }
@@ -395,20 +422,9 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
                     Ok(request) => {
                         let id = request.id.clone();
                         let result = if same_origin(&source, &origin) && request.token == token {
-                            let is_restart = matches!(request.method, Method::Restart);
-                            let result = handle(request, &paths, &window, &mut pending_installer);
-                            if is_restart && result.is_ok() { restart = true; }
-                            result
+                            handle(request, &paths, &window, &mut shutdown)
                         } else { Err(anyhow::anyhow!("Untrusted IPC origin or capability")) };
                         let _ = resolve(&webview, Response::from_result(id, result));
-                        if restart || pending_installer.is_some() {
-                            if !window.is_minimized() && window.fullscreen().is_none() {
-                                last_geometry.maximized = window.is_maximized();
-                            }
-                            let _ = save_window_geometry(&paths.config, last_geometry);
-                            stop.store(true, Ordering::Release);
-                            *control_flow = ControlFlow::Exit;
-                        }
                     }
                     Err(error) => {
                         // Recover only a syntactically valid ID; never execute any part of an invalid request.
@@ -421,6 +437,7 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
                 }
             }
             Event::MainEventsCleared => {
+                activation.restore_if_requested();
                 while let Ok(status) = status_rx.try_recv() {
                     match status {
                         Status::Ready { url, username_compatibility } => {
@@ -448,7 +465,16 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
             }
             _ => {},
         }
+        if shutdown.is_some() {
+            if !window.is_minimized() && window.fullscreen().is_none() {
+                last_geometry.maximized = window.is_maximized();
+            }
+            let _ = save_window_geometry(&paths.config, last_geometry);
+            stop.store(true, Ordering::Release);
+            *control_flow = ControlFlow::Exit;
+        }
     });
+    drop(activation);
     stop.store(true, Ordering::Release);
     worker
         .join()
@@ -456,18 +482,21 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
     drop(webview);
     drop(web_context);
     drop(window);
-    if let Some(installer) = pending_installer {
-        crate::platform::spawn_as_invoker(&installer)?;
-    } else if restart {
-        if std::env::var_os("CATHORIZON_LAUNCH_WRAPPER").is_some_and(|v| v == "1") {
-            std::process::exit(RESTART_EXIT_CODE);
+    drop(lease);
+    match shutdown {
+        Some(Shutdown::Install(installer)) => crate::platform::spawn_as_invoker(&installer)?,
+        Some(Shutdown::Restart) => {
+            if std::env::var_os("CATHORIZON_LAUNCH_WRAPPER").is_some_and(|v| v == "1") {
+                std::process::exit(RESTART_EXIT_CODE);
+            }
+            let exe = std::env::current_exe()?;
+            std::process::Command::new(exe)
+                .env_remove("CATHORIZON_TOR_AUTO")
+                .env_remove("CATHORIZON_TOR_PROXY")
+                .spawn()
+                .context("Restart CatHorizon")?;
         }
-        let exe = std::env::current_exe()?;
-        std::process::Command::new(exe)
-            .env_remove("CATHORIZON_TOR_AUTO")
-            .env_remove("CATHORIZON_TOR_PROXY")
-            .spawn()
-            .context("Restart CatHorizon")?;
+        Some(Shutdown::Quit) | None => {}
     }
     Ok(())
 }
@@ -528,6 +557,14 @@ fn same_origin(candidate: &str, expected: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn close_preserves_only_a_loaded_workspace() {
+        assert!(!FrontendState::Splash.minimize_on_close());
+        assert!(!FrontendState::Loading(Instant::now()).minimize_on_close());
+        assert!(FrontendState::Loaded.minimize_on_close());
+        assert!(!FrontendState::Failed.minimize_on_close());
+    }
 
     #[test]
     fn verification_and_network_overlap_but_both_must_finish() {
@@ -667,13 +704,87 @@ fn dialog(options: &ipc::DialogOptions, window: &Window) -> Result<rfd::FileDial
     Ok(dialog)
 }
 
+// Keep editor contents in the local desktop profile, outside the HTTP preferences API.
+const WORKSPACE_LIMIT: usize = 8 * 1024 * 1024;
+
+fn validate_workspace(value: &Value) -> Result<()> {
+    ensure!(
+        value["version"] == 1
+            && value["tabs"].is_array()
+            && value["documents"].is_array()
+            && value["blobs"].is_array(),
+        "Invalid desktop workspace"
+    );
+    Ok(())
+}
+
+fn load_workspace(dir: &Path) -> Result<Value> {
+    let path = dir.join("desktop-workspace.json");
+    reject_links(&path)?;
+    let file = match File::open(&path) {
+        Ok(file) => file,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Value::Null),
+        Err(error) => return Err(error.into()),
+    };
+    ensure!(file.metadata()?.is_file(), "Invalid desktop workspace file");
+    let mut bytes = Vec::new();
+    file.take(WORKSPACE_LIMIT as u64 + 1)
+        .read_to_end(&mut bytes)?;
+    ensure!(
+        bytes.len() <= WORKSPACE_LIMIT,
+        "Desktop workspace too large"
+    );
+    let value = serde_json::from_slice(&bytes)?;
+    validate_workspace(&value)?;
+    Ok(value)
+}
+
+fn save_workspace(dir: &Path, snapshot: Value) -> Result<Value> {
+    validate_workspace(&snapshot)?;
+    let bytes = serde_json::to_vec(&snapshot)?;
+    ensure!(
+        bytes.len() <= WORKSPACE_LIMIT,
+        "Desktop workspace too large"
+    );
+    let path = dir.join("desktop-workspace.json");
+    reject_links(&path)?;
+    let mut file = tempfile::NamedTempFile::new_in(dir)?;
+    file.write_all(&bytes)?;
+    file.as_file().sync_all()?;
+    reject_links(&path)?;
+    file.persist(path).context("Persist desktop workspace")?;
+    Ok(json!({"ok":true}))
+}
+
+#[test]
+fn workspace_is_local_and_bad_writes_preserve_the_last_snapshot() {
+    let profile = tempfile::tempdir().unwrap();
+    let dir = profile.path();
+    assert_eq!(load_workspace(dir).unwrap(), Value::Null);
+    let mut data = json!({"version":1,"tabs":[{"draftID":"a"}],"documents":[],"blobs":[]});
+    save_workspace(dir, data.clone()).unwrap();
+    assert!(save_workspace(dir, json!({"version":2})).is_err());
+    assert_eq!(load_workspace(dir).unwrap(), data);
+    data["documents"] = json!(["a".repeat(WORKSPACE_LIMIT)]);
+    assert!(save_workspace(dir, data).is_err());
+    assert_eq!(load_workspace(dir).unwrap()["tabs"][0]["draftID"], "a");
+    let empty = json!({"version":1,"tabs":[],"documents":[],"blobs":[]});
+    save_workspace(dir, empty.clone()).unwrap();
+    assert_eq!(load_workspace(dir).unwrap(), empty);
+}
+
 fn handle(
     request: Request,
     paths: &AppPaths,
     window: &Window,
-    pending_installer: &mut Option<PathBuf>,
+    shutdown: &mut Option<Shutdown>,
 ) -> Result<Value> {
     match request.method {
+        Method::WorkspaceGet => {
+            ipc::no_arguments(request.params)?;
+            load_workspace(&paths.state)
+        }
+        Method::WorkspaceSet => save_workspace(&paths.state, request.params),
         Method::OpenExternal => {
             let argument: ipc::UrlArgument = serde_json::from_value(request.params)?;
             let url = ipc::external_url(&argument.url)?;
@@ -785,14 +896,24 @@ fn handle(
             });
             Ok(json!({"fullscreen":enabled}))
         }
-        Method::Restart => {
+        Method::Minimize => {
             ipc::no_arguments(request.params)?;
+            window.set_minimized(true);
+            Ok(json!({"ok":true}))
+        }
+        Method::Quit | Method::Restart => {
+            ipc::no_arguments(request.params)?;
+            *shutdown = Some(if matches!(request.method, Method::Restart) {
+                Shutdown::Restart
+            } else {
+                Shutdown::Quit
+            });
             Ok(json!({"ok":true}))
         }
         Method::LaunchVerifiedInstaller => {
             let argument: ipc::VerifiedInstallerArgument = serde_json::from_value(request.params)?;
             let installer = verify_staged_installer(paths, &argument.version)?;
-            *pending_installer = Some(installer);
+            *shutdown = Some(Shutdown::Install(installer));
             Ok(json!({"ok":true,"version":argument.version}))
         }
     }

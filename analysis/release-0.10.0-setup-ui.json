@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "both_logos_loaded": true,
+    "brand_cathorizon_version": true,
+    "destination_uses_disposable_localappdata": true,
+    "document_title_cathorizon": true,
+    "dom_restored_after_capture": true,
+    "heading_instalar": true,
+    "initial_options_ready": true,
+    "ipc_three_flags_true_and_false_without_native_transport": true,
+    "native_host_contains_real_880x610_webview": true,
+    "no_observed_console_errors": true,
+    "no_product_installed_in_disposable_destination": true,
+    "three_original_checkboxes_checked": true,
+    "viewport_880x610_without_emulation": true
+  },
+  "checks_passed": 13,
+  "cleanup": {
+    "forced_owned_job": true,
+    "root_exit_code": 1,
+    "root_stopped": true,
+    "wm_close_sent": true
+  },
+  "installation_executed": false,
+  "manifest_sha256": "c95cf8ce4892757b1eee6f8e38707acf579d1a49a1ef5c86d8fbee192dc9c80b",
+  "payload_sha256": "5c563128ac83f0466740fe2eca23e84c3ecdca24c2219bb8340c57560ef051ba",
+  "product_modified": false,
+  "report_sha256": "e209492f8e60660198d1e13e551c477907a1180e02cd64c47cb8b03faaadabf2",
+  "responsible": "coordinator",
+  "schema_version": 1,
+  "scope": "Real WebView2 wizard, installation action intercepted. No installation or network setup.",
+  "setup_sha256": "b4dc22ae78d02b1d396bb2a40d4ff7f4034b102719164d7212e5f70dcfb1ff76",
+  "success": true,
+  "tool": "tools/smoke_installer_ui.py",
+  "version": "0.10.0"
+}

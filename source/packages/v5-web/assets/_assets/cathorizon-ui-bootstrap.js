@@ -1,5 +1,6 @@
 /* Restore engine UI preferences before evaluating modules that cache local defaults. */
 import { startUiPreferencesSync, uiPreferencesConnection } from "./cathorizon-client-integrations.js";
+import { startWorkspace } from "./cathorizon-workspace.js";
 
 const ENTRIES = new Set(["/_assets/index-DwT3m3xH.js", "/_assets/index-DQ8o4doe.js"]);
 const ENHANCEMENTS = [
@@ -39,11 +40,11 @@ export function bootstrapUi() {
   startup = (async () => {
     const entry = document.querySelector("script[data-cathorizon-entry]")?.dataset.cathorizonEntry;
     if (!ENTRIES.has(entry)) throw Error("Unknown CatHorizon UI entry.");
-    try {
-      const sync = startUiPreferencesSync();
-      // The sync deadline is 1400 ms. Failures and timeout resolve ready without restoring defaults remotely.
-      await sync.ready;
-    } catch { /* A synchronous sync failure must not prevent the cookie-authenticated UI from mounting. */ }
+    let sync;
+    try { sync = startUiPreferencesSync(); }
+    catch { /* Local desktop recovery works independently of HTTP preferences. */ }
+    // Both have a 1400 ms deadline. Never send defaults after a failed read.
+    await Promise.allSettled([sync?.ready, startWorkspace(sync)]);
     // The server turns an authenticated auth_token document navigation into an
     // HttpOnly session cookie. Legacy modules still Base64-encode Latin-1 strings;
     // let that same-origin cookie authenticate them when the password needs UTF-8.

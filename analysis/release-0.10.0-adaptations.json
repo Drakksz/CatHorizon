@@ -1,0 +1,63 @@
+[
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-effort.js",
+    "reason": "Independent 0.10.0 effort catalog, Ultra Max resolution, manual levels, accessibility and localized labels",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "authorshipEvidence": {
+      "path": "analysis/release-0.10.0-independent-authorship.json",
+      "sha256": "d17a955994b3e702bec7467a4d4f92bcca01c8cd040be35b3b1ca07e58cf353f"
+    }
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-onboarding.js",
+    "reason": "Independent 0.10.0 manual-only onboarding and Studio handoff behavior",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "authorshipEvidence": {
+      "path": "analysis/release-0.10.0-independent-authorship.json",
+      "sha256": "d17a955994b3e702bec7467a4d4f92bcca01c8cd040be35b3b1ca07e58cf353f"
+    }
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-workspace.js",
+    "reason": "Independent 0.10.0 cross-origin desktop tab, draft, active-selection and workspace recovery",
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "authorshipEvidence": {
+      "path": "analysis/release-0.10.0-independent-authorship.json",
+      "sha256": "d17a955994b3e702bec7467a4d4f92bcca01c8cd040be35b3b1ca07e58cf353f"
+    }
+  },
+  {"path":"packages/cli/script/v5-web-assets.ts","reason":"0.10.0 standalone V5 web inventory version check"},
+  {"path":"packages/core/src/config/normalize.ts","reason":"0.10.0 exclude migrated reasoning opt-outs from unsupported model diagnostics"},
+  {"path":"packages/core/src/config/plugin/provider.ts","reason":"0.10.0 preserve disabled variant exclusions and negative reasoning capability semantics"},
+  {"path":"packages/core/src/model-resolver.ts","reason":"0.10.0 preserve explicit effort precedence and native controls; default Xingchi Responses to current top-level effort unless configuration updates are supported explicitly"},
+  {"path":"packages/core/src/plugin/larpcode-jb-enforce.ts","reason":"0.10.0 keep automatic speed adjustment from overriding explicit composer effort"},
+  {"path":"packages/core/src/session/model-request.ts","reason":"0.10.0 preserve explicit effort through output-limit recovery, runtime ceilings and provider-native request fields"},
+  {"path":"packages/core/src/session/inbox.ts","reason":"0.10.0 carry only newly promoted queued effort metadata into the next runner boundary"},
+  {"path":"packages/core/src/session/context.ts","reason":"0.10.0 resolve queued effort against the selected session model without changing provider or agent"},
+  {"path":"packages/core/src/session/runner/llm.ts","reason":"0.10.0 preserve queued effort through active turns, retries and neutral explicit-effort continuation"},
+  {"path":"packages/core/test/cathorizon-queue-effort.test.ts","reason":"0.10.0 independent queued-effort, active-turn and retry regression contracts","origin":"independent_cathorizon_implementation","license":"MIT","licenseFile":"LICENSE","authorshipEvidence":{"path":"analysis/release-0.10.0-independent-authorship.json","sha256":"d17a955994b3e702bec7467a4d4f92bcca01c8cd040be35b3b1ca07e58cf353f"}},
+  {"path":"packages/core/src/v1/config/migrate.ts","reason":"0.10.0 retain explicit V1 reasoning opt-out during migration"},
+  {"path":"packages/core/src/variant.ts","reason":"0.10.0 align core effort order, aliases, disabled-level filtering and native control overlays"},
+  {"path":"packages/core/test/cathorizon-effort-default.test.ts","reason":"0.10.0 offline effort, migration, disabled-level and wire-contract regressions"},
+  {"path":"packages/v5-web/assets/_assets/br-Cg4MZhzu.js","reason":"0.10.0 pt-BR effort labels and help strings"},
+  {"path":"packages/v5-web/assets/_assets/cathorizon-client-integrations.js","reason":"0.10.0 coordinate pending preference writes and restore profile effort on desktop port reuse"},
+  {"path":"packages/v5-web/assets/_assets/cathorizon-studio.css","reason":"0.10.0 responsive effort controls and scrolling for provider levels"},
+  {"path":"packages/v5-web/assets/_assets/cathorizon-ui-bootstrap.js","reason":"0.10.0 workspace recovery before V5 UI mount"},
+  {"path":"packages/v5-web/assets/_assets/current-BIhNefvl.js","reason":"0.10.0 normalize enabled model variants in the V5 catalog"},
+  {"path":"packages/v5-web/assets/_assets/current-CVmUuhob.js","reason":"0.10.0 normalize enabled model variants in the alternate V5 catalog"},
+  {"path":"packages/v5-web/assets/_assets/index-DQ8o4doe.js","reason":"0.10.0 V5 alternate entry version and active local preview recovery"},
+  {"path":"packages/v5-web/assets/_assets/index-DwT3m3xH.js","reason":"0.10.0 V5 primary entry version and active local preview recovery"},
+  {"path":"packages/v5-web/assets/_assets/language-B_v-O6-g.js","reason":"0.10.0 persistence flush and workspace key integration"},
+  {"path":"packages/v5-web/assets/_assets/language-BrHO2Rsk.js","reason":"0.10.0 persistence flush and workspace key integration"},
+  {"path":"packages/v5-web/assets/_assets/logo-C5YwOsu_.js","reason":"0.10.0 alternate V5 effort picker integration"},
+  {"path":"packages/v5-web/assets/_assets/logo-_3Tz97HL.js","reason":"0.10.0 active V5 effort picker, session model-selection persistence and native controls"},
+  {"path":"packages/v5-web/assets/_assets/route-DBga2CR2.js","reason":"0.10.0 preserve current model and effort metadata when editing queued prompts and reordering the inbox"},
+  {"path":"packages/v5-web/assets/_assets/route-DxQ6_lIR.js","reason":"0.10.0 preserve current model and effort metadata in the alternate queued-prompt editor"},
+  {"path":"packages/v5-web/assets/docs/index.html","reason":"0.10.0 embedded guide for terminal, window, recovery and effort behavior"}
+]

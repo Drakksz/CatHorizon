@@ -19,7 +19,7 @@
       <img class="cat-mark" src="/docs/cathorizon-icon.png" width="48" height="48" alt="Gato do ícone oficial CatHorizon">
       <span>CatHorizon <span class="brand-docs">/ docs</span></span>
     </a>
-    <span class="version">0.9.0</span>
+    <span class="version">0.10.0</span>
     <div class="top-actions">
       <a href="https://github.com/Drakksz/CatHorizon/releases/latest" rel="noreferrer">Versão estável <span aria-hidden="true">↗</span></a>
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacao" hidden>Guias</button>
@@ -71,6 +71,7 @@
           </div>
           <h2 id="inicio-primeira-sessao">Sua primeira sessão</h2>
           <ol class="steps"><li><strong>Instale a versão estável.</strong> Use o instalador da release oficial e abra o atalho CatHorizon.</li><li><strong>Escolha a pasta do projeto e um modelo.</strong> Confira a conexão em <em>Configurações &gt; Provedores</em>. O catálogo pode levar um momento para carregar.</li><li><strong>Confira Acesso.</strong> O controle ao lado do enhancer permite revisar as permissões antes de enviar o pedido.</li><li><strong>Envie uma tarefa curta.</strong> Por exemplo: “Leia este projeto e explique por onde começar”. Acompanhe respostas e solicitações de ferramentas.</li></ol>
+          <p>Prefere usar o PowerShell? Veja os comandos para <a href="#instalacao-powershell">abrir o terminal ou a janela gráfica</a>. Para conhecer os controles da janela, inicie o <a href="#studio-perfil">guia interativo no Studio</a>.</p>
           <h2 id="inicio-perguntas">Perguntas e envio</h2>
           <p>Escolha uma opção ou escreva uma resposta própria. Use <strong>Próximo</strong> para avançar e <strong>Voltar</strong> para rever uma escolha. O botão <strong>Enviar</strong> fica no rodapé. O atalho <kbd>Ctrl</kbd> + <kbd>Enter</kbd> aciona o botão principal.</p>
           <h2 id="inicio-enhancer">Revisar um prompt</h2>
@@ -78,22 +79,43 @@
           <p>Em pedidos novos, o Enhancer organiza o objetivo e as condições informadas. Em continuações, usa a conversa recente para entender o que mudou. Por exemplo, depois de pedir um filtro de datas, escreva “agora só no celular” para limitar o escopo. Para começar outra tarefa, use “Outro assunto:”.</p>
           <p>O menu do <strong>Enhancer</strong> permite escolher o modo e salvar regras. O envio automático vem desligado. Quando ligado, só as propostas geradas ao tentar enviar iniciam a contagem de cinco segundos. Edite o texto ou use <strong>Pausar</strong> para interromper a contagem.</p>
           <p><strong>Privacidade:</strong> a revisão pode enviar o rascunho, regras, trechos recentes da conversa, contexto do projeto e nomes de anexos a serviços externos antes da confirmação no chat. Use <code>#raw</code> para dispensar a revisão daquele pedido.</p>
-          <p>Em <strong>Effort</strong>, <strong>Ultra Max</strong> prioriza <code>max</code>, depois <code>xhigh</code> ou o maior nível reconhecido disponível no modelo. <strong>Default</strong> usa o padrão do modelo.</p>
+          <h2 id="inicio-esforco">Níveis de esforço</h2>
+          <p>Clique no nível de esforço ao lado do modelo, por exemplo <strong>Padrão</strong>. A lista <strong>Níveis do modelo</strong> mostra todos os níveis disponíveis para o modelo atual, inclusive os nomes próprios do provedor.</p>
+          <ul>
+            <li><strong>Ultra Max</strong> escolhe o maior nível reconhecido a cada troca de modelo. Por exemplo, a indicação passa de <strong>Ultra Max · max</strong> para <strong>Ultra Max · xhigh</strong> se o novo modelo só vai até <code>xhigh</code>.</li>
+            <li><strong>Escolha manual:</strong> clique em um nível da lista para desativar o ajuste automático. Para reativá-lo, escolha <strong>Ultra Max</strong> novamente.</li>
+            <li><strong>Padrão</strong> usa o esforço padrão do modelo. É o que vale quando o modelo não anuncia níveis. Se a lista só tiver nomes sem ordem conhecida, escolha um deles manualmente ou use <strong>Padrão</strong>.</li>
+          </ul>
           <h2 id="inicio-encontre">O que você quer fazer?</h2>
           <ul><li>Trocar a chave de uma conexão: <a href="#provedores-chave">Alterar chave</a>.</li><li>Trazer uma conversa: <a href="#sessoes-importar">importação do OpenCode</a>.</li><li>Consultar APIs e JBs: <a href="#marketplace">Marketplace</a> e <a href="#autojb">perfis locais</a>.</li><li>Conectar outro cliente: <a href="#gateway">Servidor de APIs CatHorizon</a>.</li><li>Ver consumo ou escolher pets: <a href="#studio">Studio, pets e tokens</a>.</li></ul>
           <p class="reading-tip">A qualquer momento, pressione <kbd>/</kbd> para pesquisar um assunto ou use os capítulos à esquerda.</p>
         </article>
-        <article id="instalacao" data-title="Instalação e atualização" data-keywords="getting started windows setup instalar reinstalar atualizar webview payload perfil backup">
+        <article id="instalacao" data-title="Instalação e atualização" data-keywords="getting started windows setup instalar reinstalar atualizar webview payload perfil backup CLI TUI PowerShell abrir janela fechar minimizar restaurar sair Alt+F4 Ctrl+Shift+Q">
           <p class="eyebrow">COMECE AQUI / WINDOWS</p><h1>Instalação e atualização</h1><p class="lead">O aplicativo e seu perfil ficam em pastas separadas. Atualize o programa preservando suas escolhas.</p>
           <h2 id="instalacao-requisitos">Antes de instalar</h2>
           <ul><li>Windows 10/11 x64 com Microsoft Edge WebView2 Runtime.</li><li>Componentes de voz podem exigir bibliotecas Visual C++ x64/OpenMP.</li><li>Acesso à internet para serviços de modelos, catálogos e preparação de rede quando selecionada.</li></ul>
           <h2 id="instalacao-passo">Instale ou atualize</h2>
-          <ol><li>Baixe <code>CatHorizon-Setup.exe</code> da <a href="https://github.com/Drakksz/CatHorizon/releases/latest" rel="noreferrer">release estável</a>. Confira os arquivos publicados nessa release.</li><li>Abra o instalador. Confira a pasta de destino, atalhos e opções de rede do assistente.</li><li>Se selecionar WARP, permita a instalação oficial quando estiver ausente e siga o UAC normal do Windows.</li><li>Aguarde a conclusão e abra CatHorizon pelo atalho. Se uma reinstalação encontrar arquivos bloqueados, feche o aplicativo e tente novamente.</li></ol>
+          <ol>
+            <li>Baixe <code>CatHorizon-Setup.exe</code> da <a href="https://github.com/Drakksz/CatHorizon/releases/latest" rel="noreferrer">release estável</a>. Confira os arquivos publicados nessa release.</li>
+            <li>Se já usa o CatHorizon, aguarde as tarefas terminarem e guarde os rascunhos importantes. Na <strong>0.9.0</strong>, feche a janela pelo <strong>X</strong>. Na <strong>0.10.0</strong>, clique em <strong>Sair</strong> e confirme.</li>
+            <li>Abra o instalador. Confira a pasta de destino, atalhos e opções de rede do assistente.</li>
+            <li>Se selecionar WARP, permita a instalação oficial quando estiver ausente e siga o UAC normal do Windows.</li>
+            <li>Aguarde a conclusão e abra o CatHorizon pelo atalho.</li>
+          </ol>
+          <h2 id="instalacao-powershell">Abrir pelo PowerShell</h2>
+          <p><strong>Interface de terminal (TUI).</strong> Marque <strong>Comando no Terminal</strong> no instalador. Abra um novo PowerShell na pasta do projeto e execute:</p>
+          <pre><code>cathorizon</code></pre>
+          <p>A conversa abre no próprio terminal. Esse comando não abre a janela gráfica.</p>
+          <p><strong>Janela gráfica.</strong> Use o atalho CatHorizon ou execute o comando abaixo. Se escolheu outra pasta de instalação, ajuste o caminho:</p>
+          <pre><code>Start-Process "$env:LOCALAPPDATA\Programs\CatHorizon\CatHorizon.exe"</code></pre>
+          <h2 id="instalacao-janela">Minimizar ou sair</h2>
+          <p>Com a janela principal carregada, clique no <strong>X</strong> ou pressione <kbd>Alt+F4</kbd> para minimizar na barra de tarefas. As tarefas continuam. Clique no ícone ou abra o aplicativo gráfico novamente no mesmo perfil para restaurar a janela existente.</p>
+          <p>Para encerrar, clique em <strong>Sair</strong> ou pressione <kbd>Ctrl+Shift+Q</kbd>. <strong>Confirmar interrompe as tarefas em andamento.</strong> Se quiser mantê-las, cancele e minimize. Veja como funciona a <a href="#sessoes-recuperacao">recuperação de abas e rascunhos</a>.</p>
           <h2 id="instalacao-pastas">Onde ficam meus dados?</h2>
           <div class="table-wrap"><table><thead><tr><th>Pasta padrão</th><th>Conteúdo</th></tr></thead><tbody><tr><td><code>%LOCALAPPDATA%\Programs\CatHorizon</code></td><td>Aplicativo, motor e dependências instaladas.</td></tr><tr><td><code>%LOCALAPPDATA%\CatHorizon</code></td><td>Perfil, sessões, preferências e dados locais.</td></tr></tbody></table></div>
           <p>O instalador reconhece uma instalação anterior pelo manifesto, preserva entradas anteriores em backup durante a substituição e tenta reverter em caso de falha. Uma pasta desconhecida não deve ser tratada como instalação CatHorizon. Não apague seu perfil para atualizar.</p>
           <h2 id="instalacao-portatil">Abrir sem instalar</h2>
-          <p>Extraia o payload completo, mantendo manifestos, motor e dependências juntos, e abra o launcher fornecido. Copiar apenas o executável não basta. Esse modo também usa o perfil CatHorizon; não cria automaticamente um perfil portátil isolado.</p>
+          <p>Extraia o payload completo, mantendo manifestos, motor e dependências juntos. Abra <code>CatHorizon.exe</code> para a janela gráfica ou <code>CatHorizon-CLI.cmd</code> para o terminal. Esse modo também usa o perfil CatHorizon; não cria automaticamente um perfil portátil isolado.</p>
           <div class="note"><strong>Guarde seu perfil.</strong> Ele contém suas sessões e preferências. Ao fazer backup ou pedir ajuda, mantenha credenciais e capturas pessoais fora de arquivos compartilhados.</div>
         </article>
         <article id="rede" data-title="Rede e WARP" data-keywords="warp tor masque proxy rede conexão connected rotação ip 429 cooldown infinite">
@@ -204,6 +226,9 @@ Invoke-RestMethod -Uri "http://127.0.0.1:4199/v1/chat/completions" `
           <h2 id="sessoes-organizar">Uma tarefa, um contexto claro</h2>
           <p>Crie ou selecione uma sessão na pasta do projeto. Antes de enviar, confira título, localização, agente e modelo. Sessões distintas mantêm seus próprios totais e contexto; o painel do perfil agrega atividade de várias sessões.</p>
           <p>Trocar de modelo não implica alterar a configuração de todas as outras sessões. Ao continuar trabalho antigo, revise as mensagens e o acesso efetivo antes de autorizar ferramentas.</p>
+          <h2 id="sessoes-recuperacao">Recuperar abas e rascunhos</h2>
+          <p>Depois de sair, abra a janela no mesmo perfil. O CatHorizon tenta recuperar as abas do motor local, a conversa ativa e os rascunhos salvos pela 0.10.0. A cópia de recuperação tem limite de <strong>8 MiB no total</strong>. Mantenha o arquivo <code>state/desktop-workspace.json</code> do perfil privado: ele pode conter texto não enviado e anexos. Confira o conteúdo antes de enviar. Tarefas interrompidas não recomeçam com a recuperação.</p>
+          <p>Se a saída mostrar um aviso de falha ao salvar, cancele e guarde o texto antes de tentar novamente. Para deixar uma tarefa em andamento, <a href="#instalacao-janela">minimize a janela</a>.</p>
           <h2 id="sessoes-importar">Traga uma conversa do OpenCode</h2>
           <ol><li>Exporte a sessão de origem como JSON nativo, com <code>info</code> e <code>messages</code>. O mesmo conteúdo dentro de <code>data</code> também é aceito. Backups <code>.db</code> e <code>.sqlite</code> não são aceitos por esse painel.</li><li>Abra <strong>Configurações &gt; Exportar / Importar</strong>, ou use <strong>Importar sessão</strong> no menu do projeto.</li><li>Em <strong>Importar conversas do OpenCode</strong>, clique em <strong>Escolher JSON</strong>. Confira a prévia de título, projeto de origem, provedor histórico e contagens, sem expor o corpo da conversa.</li><li>Confira <strong>Projeto de destino</strong>, com caminho absoluto, e clique em <strong>Confirmar importação</strong>. A prévia sozinha não grava o histórico.</li><li>Confira o resultado e os avisos. Use <strong>Abrir conversa</strong> quando essa ação estiver disponível ou selecione a cópia nas sessões do projeto. Confira o modelo e Acesso antes de enviar um novo pedido.</li></ol>
           <p>O arquivo e a requisição completa devem caber no teto de <strong>64 MiB</strong>; os campos adicionais da transferência também ocupam esse limite. A importação copia os dados para o CatHorizon sem alterar o arquivo original, mantém a ordem e remapeia IDs e referências de compactação. Importe a sessão pai antes das filhas.</p>
@@ -240,13 +265,14 @@ Invoke-RestMethod -Uri "http://127.0.0.1:4199/v1/chat/completions" `
           <p>O botão inline mostra consumo sem abrir um modal. O painel detalha entrada, saída, raciocínio, cache lido/escrito, total, custo registrado, modelo, mensagens e contexto. Totais da sessão e tokens do último passo são medidas diferentes.</p>
           <ul><li><strong>Atualizar</strong> relê os dados, preservando foco.</li><li><strong>Copiar snapshot</strong> copia os valores visíveis.</li><li><strong>Compactar contexto</strong> solicita compactação explicitamente.</li><li>Valor desconhecido deve aparecer como indisponível, não virar zero.</li></ul>
           <h2 id="studio-perfil">Uso &amp; Handoff</h2>
+          <p>O guia interativo só abre por solicitação, inclusive no primeiro uso. Escolha <strong>Studio &gt; Uso &amp; Handoff &gt; Reabrir guia</strong> e clique em <strong>Começar guia</strong>.</p>
           <p>O Studio mostra tokens de hoje, totais, sessões, mensagens, TPS, cache hit, TTFT, heatmap e modelos. Analytics usa cache normal de 15 s; aguarde a próxima atualização antes de comparar com uma sessão recém-concluída. Formatação arredondada, como “5 mil”, não altera o total registrado.</p>
           <p>O contexto pode ser estimado por caracteres quando não há contador upstream. Nem essa estimativa nem um custo registrado garantem o faturamento final do provedor. O painel não testa microfone, transcrição Whisper ou disponibilidade remota.</p>
         </article>
         <article id="problemas" data-title="Resolver problemas" data-keywords="troubleshooting erro falha 401 403 404 429 503 connected vazio quota catálogo console reinstalação stats range">
           <p class="eyebrow">CONSULTA / DIAGNÓSTICO</p><h1>Resolver problemas</h1><p class="lead">Identifique a etapa que falhou: inicialização, rede, catálogo, autorização ou resposta do modelo.</p>
           <h2 id="problemas-rede">O app não abre ou a rede não fica pronta</h2>
-          <ul><li>Confira WebView2 e os arquivos completos da instalação/payload.</li><li>No fluxo WARP, confira serviço/interface, <code>Connected</code>, proxy e trace. TCP aberto não basta.</li><li>Se escolheu Tor, confira a rota salva e sua inicialização. Instalar Tor não obriga usar essa rota.</li><li>Em arquivo bloqueado durante atualização, feche o próprio aplicativo e tente novamente. Preserve perfil e backups.</li></ul>
+          <ul><li>Confira WebView2 e os arquivos completos da instalação/payload.</li><li>No fluxo WARP, confira serviço/interface, <code>Connected</code>, proxy e trace. TCP aberto não basta.</li><li>Se escolheu Tor, confira a rota salva e sua inicialização. Instalar Tor não obriga usar essa rota.</li><li>Se um arquivo estiver bloqueado durante a atualização, aguarde as tarefas terminarem e <a href="#instalacao-passo">encerre a versão em uso</a>: <strong>X</strong> na 0.9.0 ou <strong>Sair</strong> com confirmação na 0.10.0. Tente novamente. Na 0.10.0, o X minimiza a janela principal já carregada e encerra o aplicativo durante a inicialização ou após uma falha de abertura. Preserve perfil e backups.</li></ul>
           <h2 id="problemas-http">Erros HTTP mais comuns</h2>
           <div class="table-wrap"><table><thead><tr><th>Resposta</th><th>O que conferir</th></tr></thead><tbody><tr><td>401 no gateway</td><td>Chave própria do CatHorizon e cabeçalho Bearer; não use a credencial de outro serviço.</td></tr><tr><td>401 no Marketplace</td><td>Confira a chave se estiver usando o catálogo autenticado. A consulta pública de APIs e JBs não exige chave do Marketplace.</td></tr><tr><td>403/429 do provedor</td><td>Corpo/classe da recusa, conta e quota. Rotação só cabe nas condições elegíveis de limite por IP.</td></tr><tr><td>404 de modelo no gateway</td><td>ID realmente listado, exclusões e configuração. Não conte com substituição silenciosa de modelo explícito.</td></tr><tr><td>503 ou catálogo vazio</td><td>Inicialização do catálogo/serviço, conexão e modelo disponível; aguarde o carregamento antes de testar.</td></tr></tbody></table></div>
           <h2 id="problemas-tokens">Tokens ausentes ou diferentes</h2>
@@ -274,7 +300,7 @@ Invoke-RestMethod -Uri "http://127.0.0.1:4199/v1/chat/completions" `
         </article>
       </div>
       <nav id="article-pagination" class="pagination" aria-label="Continuar leitura" hidden></nav>
-      <footer class="page-footer"><span>CatHorizon · Documentação própria</span><span>0.9.0 · pt-BR</span></footer>
+      <footer class="page-footer"><span>CatHorizon · Documentação própria</span><span>0.10.0 · pt-BR</span></footer>
     </main>
     <aside class="on-this-page" aria-label="Nesta página"><p>NESTA PÁGINA</p><nav id="page-toc"></nav><span class="reading-note">Guia local, no seu ritmo.</span></aside>
   </div>

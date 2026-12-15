@@ -1,6 +1,8 @@
 export * as Variant from "./variant.js"
 
+import { LanguageModel, ReasoningEfforts } from "@opencode/ai/effect"
 import { ConfigProvider } from "@opencode/schema/config/provider"
+import { isRecord } from "@opencode/util/record"
 import { Model } from "./model.js"
 import { Provider } from "./provider.js"
 
@@ -32,7 +34,11 @@ export function resolve(model: Model.Info, supports: readonly Support[] = [{ typ
   const toggle = supports.some((support) => support.type === "toggle") ? protocol(model, { type: "toggle" }) : []
   const effort = supports.find((support) => support.type === "effort")
   const budget = supports.find((support) => support.type === "budget_tokens")
-  const main = effort ? protocol(model, effort) : budget ? protocol(model, budget) : toggle
+  // An empty/default-only list must not hide a usable budget or the toggle's on position.
+  const values = effort?.values?.filter((value) => value.trim() && !isPickerAlias(value))
+  const levels = effort && values?.length !== 0 ? protocol(model, { ...effort, values }) : []
+  const tokens = !levels.length && budget ? protocol(model, budget) : []
+  const main = levels.length ? levels : tokens.length ? tokens : toggle
   const variants = [...toggle.filter((variant) => variant.id === "none"), ...main]
   return variants.filter((variant, index) => variants.findIndex((other) => other.id === variant.id) === index)
 }
@@ -45,6 +51,141 @@ export function maximumEfforts(id: string | undefined) {
   const value = id?.toLowerCase()
   if (value === "xhigh") return XHIGH_EFFORTS
   if (value === "ultra_max" || value === "max" || value === "ultra" || value === "persistent") return MAXIMUM_EFFORTS
+}
+
+// These are picker preferences, not native effort values. A named custom variant
+// may still map one of them to an explicit protocol overlay.
+const PICKER_ALIASES = new Set(["default", "fast", "ultra_max", "ultra", "persistent"])
+export function isPickerAlias(value: string) {
+  return PICKER_ALIASES.has(value.toLowerCase())
+}
+
+// Match the picker's case-insensitive level lookup without folding custom variant names.
+export function isEffortID(id: string) {
+  const level = id.toLowerCase()
+  return MAXIMUM_EFFORTS.some((value) => value === level) || isPickerAlias(level)
+}
+
+export function exclusionKey(id: string) {
+  return isEffortID(id) ? id.toLowerCase() : id
+}
+
+export function enabled(item: Variants[number]) {
+  return item.settings?.disabled !== true && !("disabled" in item && item.disabled === true)
+}
+
+// The HTTP overlay wins over the provider option. Only touch existing fields: the
+// protocol below owns the spelling of a new control, including toggles and budgets.
+type Fields = NonNullable<Overlay["body"]>
+const OPTION_LEVELS = [
+  "reasoningEffort", "effort", "reasoning.effort", "output_config.effort", "outputConfig.effort",
+  "thinking.effort", "thinkingConfig.thinkingLevel", "thinkingLevel",
+]
+const BODY_LEVELS = [
+  "reasoning_effort", "reasoning.effort", "output_config.effort", "generationConfig.thinkingConfig.thinkingLevel",
+  "generation_config.thinking_level", "chat_template_kwargs.reasoning_effort",
+]
+
+function readLevel(fields: Fields | undefined, paths: readonly string[]): string | undefined {
+  if (!fields) return
+  for (const path of paths) {
+    let value: unknown = fields
+    for (const key of path.split(".")) value = isRecord(value) ? value[key] : undefined
+    if (typeof value === "string") return value
+  }
+}
+
+export function effortValue({ settings, body }: Overlay) {
+  return readLevel(body, BODY_LEVELS) ?? readLevel(settings, OPTION_LEVELS)
+}
+
+function replaceField(fields: Fields, path: string, value: string | null): Fields {
+  const [key, ...rest] = path.split(".")
+  if (!Object.hasOwn(fields, key)) return fields
+  const current = fields[key]
+  if (rest.length && !isRecord(current)) return fields
+  const next = rest.length ? replaceField(current, rest.join("."), value) : value
+  if (current === next && next !== null) return fields
+  if (next !== null && (typeof next === "string" || Object.keys(next).length)) return { ...fields, [key]: next }
+  const { [key]: removed, ...remaining } = fields
+  return remaining
+}
+
+export function withoutFields(fields: Fields, ...paths: string[]): Fields {
+  return paths.reduce((result, path) => replaceField(result, path, null), fields)
+}
+
+/** Change an existing effort in place of its original encoding, never the stored model. */
+export function restrictEffort({ settings, body }: Overlay, value: string | null): Overlay {
+  if (settings) {
+    for (const path of OPTION_LEVELS) settings = replaceField(settings, path, value)
+    if (value === null) {
+      settings = withoutFields(settings, "reasoningSummary", "thinking", "thinkingConfig", "thinkingSummaries",
+        "enableThinking", "thinkingBudget", "reasoning.enabled", "reasoning.max_tokens")
+      if (Array.isArray(settings.include) && settings.include.includes("reasoning.encrypted_content")) {
+        const include = settings.include.filter((item: unknown) => item !== "reasoning.encrypted_content")
+        settings = include.length ? { ...settings, include } : withoutFields(settings, "include")
+      }
+    }
+  }
+  if (body) {
+    for (const path of BODY_LEVELS) body = replaceField(body, path, value)
+    if (value === null) {
+      body = withoutFields(body, "reasoning.summary", "reasoning.enabled", "reasoning.max_tokens", "thinking",
+        "generationConfig.thinkingConfig", "generation_config.thinking_summaries", "enable_thinking", "thinking_budget",
+        "chat_template_kwargs.enable_thinking", "chat_template_kwargs.thinking", "chat_template_kwargs.thinking_mode")
+    }
+  }
+  return { settings, body }
+}
+
+// Provider packages can add defaults after the catalog was resolved. Apply the
+// same limit to their options and the later HTTP overlay, retaining route policy.
+export function restrictModel(model: LanguageModel, effort: string | null): LanguageModel {
+  const options = model.options
+  if (!options) return model
+  const { settings, body } = restrictEffort({ settings: options.providerOptions, body: options.http?.body }, effort)
+  if (settings === options.providerOptions && body === options.http?.body) return model
+  const http = options.http && { ...options.http, body }
+  // LanguageModel.update would merge the route's original defaults back in.
+  return new LanguageModel({ ...LanguageModel.input(model), options: { ...options, providerOptions: settings, http } })
+}
+
+function hasControl(item: Overlay) {
+  const { settings, body } = item
+  return effortValue(item) !== undefined || settings?.thinking !== undefined || settings?.enableThinking !== undefined ||
+    settings?.thinkingConfig?.thinkingBudget !== undefined || settings?.thinkingBudget !== undefined ||
+    settings?.reasoning?.enabled !== undefined || settings?.reasoning?.max_tokens !== undefined ||
+    settings?.modelParams !== undefined || body?.thinking !== undefined || body?.enable_thinking !== undefined ||
+    body?.generationConfig?.thinkingConfig?.thinkingBudget !== undefined || body?.reasoning?.enabled !== undefined ||
+    body?.reasoning?.max_tokens !== undefined || body?.chat_template_kwargs !== undefined ||
+    body?.chat_template_args !== undefined || body?.additionalModelRequestFields !== undefined
+}
+
+// Configured variants can advertise a level by ID alone. Ask the protocol for its
+// spelling instead of assuming every host accepts an OpenAI reasoningEffort.
+export function concrete(model: Model.Info, item: Variants[number]): Variants[number] {
+  const level = item.id.toLowerCase()
+  if ((level !== "thinking" && !ReasoningEfforts.some((id) => id === level)) || hasControl(item)) return item
+  const supports: Support[] = []
+  if (level === "thinking" || level === "none") supports.push({ type: "toggle" })
+  if (level !== "thinking") supports.push({ type: "effort", values: [level] })
+  const native = resolve(model, supports).find((variant) => variant.id === level)
+  if (!native) return item
+  return {
+    ...item,
+    settings: Provider.mergeOverlay(native.settings, item.settings),
+    body: Provider.mergeOverlay(native.body, item.body),
+  }
+}
+
+/** Runtime caps can only select concrete native values of enabled, ranked variants. */
+export function effortLevels(model: Model.Info): readonly string[] {
+  return model.variants.filter(enabled).flatMap((item) => {
+    if (!isEffortID(item.id) || isPickerAlias(item.id)) return []
+    const value = effortValue(concrete(model, item))
+    return value !== undefined && !isPickerAlias(value) ? [value] : []
+  })
 }
 
 const EFFORTS = ["low", "medium", "high"]

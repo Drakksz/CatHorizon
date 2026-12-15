@@ -186,6 +186,46 @@ fn recognizes_the_directory_only_ipc_method() {
     assert!(ipc::parse(request).is_ok());
 }
 
+#[test]
+fn desktop_actions_require_distinct_methods_and_no_arguments() {
+    for method in ["minimize", "quit", "restart"] {
+        let raw = json!({"id":"ch_window", "method":method, "params":{}});
+        let request = ipc::parse(&raw.to_string()).unwrap();
+        assert!(matches!(
+            (method, request.method),
+            ("minimize", ipc::Method::Minimize)
+                | ("quit", ipc::Method::Quit)
+                | ("restart", ipc::Method::Restart)
+        ));
+        ipc::no_arguments(request.params).unwrap();
+        let mut invalid = raw;
+        invalid["params"] = json!({"window": "other"});
+        let invalid = ipc::parse(&invalid.to_string()).unwrap();
+        assert!(ipc::no_arguments(invalid.params).is_err());
+    }
+    // close is a JS alias for minimize, never an additional shutdown opcode.
+    assert!(ipc::parse(r#"{"id":"ch_window","method":"close"}"#).is_err());
+}
+
+#[cfg(windows)]
+#[test]
+fn shortcut_probe_distinguishes_absence_from_invalid_invocation_without_startup() {
+    let temp = tempfile::tempdir().unwrap();
+    let run = |args: &[&str]| {
+        std::process::Command::new(env!("CARGO_BIN_EXE_CatHorizon"))
+            .env("LOCALAPPDATA", temp.path())
+            .arg("--activate-existing")
+            .args(args)
+            .output()
+            .unwrap()
+            .status
+            .code()
+    };
+    assert_eq!(run(&[]), Some(3));
+    assert_eq!(run(&["unexpected"]), Some(1));
+    assert!(!temp.path().join("CatHorizon").exists());
+}
+
 #[cfg(windows)]
 #[test]
 fn open_directory_accepts_existing_folders_and_rejects_files_and_missing_paths() {

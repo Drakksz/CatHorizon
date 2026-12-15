@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "version": "0.10.0",
+  "coordinator": "Integration, source changes, serial builds, packaging, publication and final acceptance",
+  "scope": "Five auxiliary reviews and the coordinator's final integration for the 0.10.0 update.",
+  "auxiliaries": [
+    {
+      "number": 1,
+      "scope": "Compatibility, providers and effort transport",
+      "status": "completed",
+      "result": "Reviewed Xingchi Astra effort resolution and V1 migration. Coordinator rerun of four focused Bun suites passed 146 tests and 1,250 assertions; the explicit Max/Xhigh and output-recovery contracts are covered by source tests and the exact compiled fixture is separate."
+    },
+    {
+      "number": 2,
+      "scope": "Product UI, workspace recovery and queued prompt editor",
+      "status": "completed",
+      "result": "Implemented and validated workspace recovery regressions: inherited effort selection and isolated project previews. Source Playwright passed four queue/tab scenarios. The queued editor review passed both V5 routes, including asynchronous confirmation, variant-only edits, foreign model/provider preservation and reorder."
+    },
+    {
+      "number": 3,
+      "scope": "Host, WebView2, installer and Windows isolation",
+      "status": "completed",
+      "result": "Reviewed the native lifecycle harness and hosted Windows strategy. Local runs exposed WebView2 exit traffic; the strict TCP monitor was preserved. The disposable GitHub Actions Windows 2025 run 49425019417 passed with temporary per-program outbound blocks, same-window activation, cross-origin recovery and cleanup checks."
+    },
+    {
+      "number": 4,
+      "scope": "Validation, regression review and evidence limits",
+      "status": "completed",
+      "result": "Reviewed source, compiled UI, tabs, runtime and packaging evidence. Confirmed that fixtures do not prove upstream inference, installation, OS-wide network isolation or runtime parity. The coordinator retained failed native attempts as failures and did not promote them to PASS."
+    },
+    {
+      "number": 5,
+      "scope": "Provenance, documentation, snapshot and release storage",
+      "status": "completed",
+      "result": "Reviewed the additive provenance plan, delivery-only seal, public-document freeze and snapshot rules. New independent queue-test authorship is recorded separately from recovered assets. Publication and desktop export remain pending until final artifacts and hosted native evidence are verified."
+    }
+  ],
+  "coordinator_checks": {
+    "source_queue_test": "8/8 tests, 34 assertions, isolated Bun 1.4.4 profile",
+    "source_effort_tests": "146 tests, 1,250 assertions, zero failures",
+    "source_queue_browser": "Both V5 route assets PASS in loopback Playwright fixture",
+    "compiled_candidate": "20261214-204815-8a9c5a; engine 415c8060, manifest 611ee8d1; editor 10/10, tabs 4/4, local API 24/24, synthetic effort 7/7, installer wizard 13/13 without installing",
+    "native_acceptance": "PASS hosted run 49425019417; native-smoke receipt 1f3bbd59; host, engine and payload hashes pinned",
+    "publication": "Not published in this receipt"
+  },
+  "closing_reviews": [
+    "Provider review confirmed the seven synthetic effort turns, including a queued request during an active turn.",
+    "UI review confirmed four browser tab scenarios and source coverage for both queue editors. The browser bridge was mocked.",
+    "Host review located the fixed port lookup after environment replacement and the attempt to recreate policy during verification. Both were corrected in the QA harness.",
+    "Manifest review found matching model-resolver.ts records in both inventories; the coordinator separately verified current inputs.",
+    "Delivery review checked 28 expected names, staged snapshot verification and the separation between installer UI validation and installation."
+  ]
+}

@@ -30384,17 +30384,19 @@ function fP(e, t) {
   let o = e.items.findIndex(t => t.id === e.edit.id),
     s = e.items[o] ?? e.edit.item,
     c = MP(s, t.prompt);
-  if (c && t.delivery === `queue`) return kP(n, [r]);
-  if (c) return xP(n, {
-    type: `steer`,
-    id: s.id
-  }, [r]);
+  const model = s.payload.metadata?.model;
+  const selected = sameQueueModel(model, t.model) ? t.model : undefined;
+  if (c && (!selected || model.variant === selected.variant)) {
+    if (t.delivery === `queue`) return kP(n, [r]);
+    return xP(n, { type: `steer`, id: s.id }, [r]);
+  }
   let l = t.delivery === `queue` && o >= 0 ? e.items.slice(o + 1) : [];
   return xP(n, {
     type: `edit`,
     original: s.id,
     delivery: t.delivery,
-    item: s,
+    selected,
+    variantOnly: c,
     prompt: t.prompt,
     raw: i,
     text: i.trim(),
@@ -30749,6 +30751,16 @@ function LP(e) {
 function RP(e) {
   return e.map(e => `content` in e ? e.content : ``).join(``);
 }
+// Snapshot the resolved level before the draft is restored or another mutation finishes.
+function queueEditSelection({ loading, selection }) {
+  if (loading) return;
+  const model = selection.current();
+  if (!model?.provider?.id || !model.id) return;
+  return { providerID: model.provider.id, modelID: model.id, variant: selection.variant.current() };
+}
+function sameQueueModel(model, selected) {
+  return !!model && !!selected && model.providerID === selected.providerID && model.modelID === selected.modelID;
+}
 function zP(e) {
   let t = Ce(),
     n = se(),
@@ -30923,24 +30935,29 @@ function zP(e) {
       });
     },
     v = async (i, a) => {
-      let o = a.controller.signal,
-        s = {
-          ...(await HP(e.sessionID, r().directory, i.item, i.prompt, i.raw)),
-          id: i.moved[i.original],
-          delivery: i.delivery
-        };
+      const o = a.controller.signal;
+      const parts = i.variantOnly ? undefined : await prepareQueueEdit(r().directory, i.prompt, i.raw);
+      // The optimistic row may lack files or skills. Use the existing inbox check
+      // for the full payload, but never read the editor again after confirmation.
+      const admission = item => {
+        const body = i.variantOnly ? queueReplay(e.sessionID, item.payload) : HP(e.sessionID, item, i.raw, parts);
+        const model = body.metadata?.model;
+        if (sameQueueModel(model, i.selected)) {
+          body.metadata = { ...body.metadata, model: { ...model, variant: i.selected.variant } };
+        }
+        return { ...body, id: i.moved[i.original], delivery: i.delivery };
+      };
       if (i.delivery === `queue`) return y(i.attempt, a, void 0, {
         original: i.original,
-        admission: {
-          ...s,
-          resume: !1
-        },
+        admission,
         moved: i.moved
       });
-      if (o.throwIfAborted(), !(await n.api.session.inbox.list({
-        sessionID: e.sessionID
-      })).some(e => e.id === i.original && e.type === `user` && e.delivery === `queue`)) throw Error(`Queued prompt was delivered before the edit`);
       o.throwIfAborted();
+      const inbox = await n.api.session.inbox.list({ sessionID: e.sessionID });
+      o.throwIfAborted();
+      const item = inbox.find(e => e.id === i.original && e.type === `user` && e.delivery === `queue`);
+      if (!item) throw Error(`Queued prompt was delivered before the edit`);
+      const s = admission(item);
       let c = e.background();
       a.stage = `committed`, await t.session.prompt(s), c?.move(), h({
         type: `mutation.admitted`,
@@ -30979,19 +30996,9 @@ function zP(e) {
         moved: g
       });
       for (let n of u.slice(d)) {
-        let r = n.id === o?.original ? o.admission : {
+        let r = n.id === o?.original ? { ...o.admission(n), resume: !1 } : {
             id: g[n.id],
-            sessionID: e.sessionID,
-            text: n.payload.text,
-            files: n.payload.files?.map(e => ({
-              uri: VP(e),
-              name: e.name,
-              description: e.description,
-              mention: e.mention
-            })),
-            agents: n.payload.agents,
-            skills: n.payload.skills,
-            metadata: n.payload.metadata,
+            ...queueReplay(e.sessionID, n.payload),
             delivery: `queue`,
             resume: !1
           },
@@ -31046,6 +31053,7 @@ function zP(e) {
       type: `edit.confirm`,
       delivery: t,
       reverted: b(),
+      model: queueEditSelection(e.controls().model),
       prompt: Ae(e.draft.current()),
       ids: a().map(() => Nn.create())
     }),
@@ -31098,19 +31106,25 @@ function VP(e) {
   let t = e.source;
   return t?.type === `uri` ? t.uri : `uri` in e ? e.uri : `data:${e.mime};base64,${e.data}`;
 }
-async function HP(e, t, n, r, i) {
-  let a = await Promise.all(r.filter(e => e.type === `image`).map(async e => ({
-      ...e,
-      dataUrl: await ie(e.blob, e.mime)
-    }))),
-    o = Vi({
-      prompt: r,
-      context: [],
-      images: a,
-      text: i,
-      sessionDirectory: t
-    }),
-    s = n?.payload,
+// Preserve the original text, mentions and attachments when only the level changed.
+function queueReplay(sessionID, { text, files, agents, skills, metadata }) {
+  return {
+    sessionID, text,
+    files: files?.map(file => ({
+      uri: VP(file), name: file.name, description: file.description, mention: file.mention
+    })),
+    agents, skills, metadata
+  };
+}
+async function prepareQueueEdit(sessionDirectory, prompt, text) {
+  const images = await Promise.all(prompt.filter(e => e.type === `image`).map(async e => ({
+    ...e,
+    dataUrl: await ie(e.blob, e.mime)
+  })));
+  return Vi({ prompt, context: [], images, text, sessionDirectory });
+}
+function HP(e, n, i, o) {
+  let s = n?.payload,
     c = n ? FP(n) : ``,
     l = s && c && s.text.startsWith(c) ? s.text.slice(c.length) : ``,
     u = e => {
@@ -31187,6 +31201,7 @@ function WP(e) {
     }),
     p = zP({
       sessionID: e.sessionID,
+      controls: e.controls,
       draft: f.state,
       working: f.working,
       behavior: t.general.followUpBehavior,

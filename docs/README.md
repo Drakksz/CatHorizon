@@ -1,5 +1,18 @@
 # Documentação própria CatHorizon
 
+## Guias da 0.10.0
+
+A página de ajuda fica em `source/packages/v5-web/assets/docs/index.html`. Para consultá-la sem iniciar o aplicativo, siga a [prévia isolada](#prévia-isolada). Consulte também o [guia de uso](../USO.md) e o [mapa de fontes](source-map.md#contratos-da-0100).
+
+- **Instalação e atualização** (`#instalacao-powershell` e `#instalacao-janela`): no PowerShell, `cathorizon` inicia a interface de terminal; `Start-Process "$env:LOCALAPPDATA\Programs\CatHorizon\CatHorizon.exe"` abre a janela gráfica na instalação padrão. **X** e **Alt+F4** minimizam a janela principal já carregada na barra de tarefas. Reabrir no mesmo perfil restaura a janela. **Sair** e **Ctrl+Shift+Q** pedem confirmação antes de interromper as tarefas.
+- **Sessões e agentes** (`#sessoes-recuperacao`): a recuperação local das abas e do texto dos rascunhos após a saída não reinicia tarefas interrompidas.
+- **Studio, pets e tokens** (`#studio-perfil`): o guia interativo é manual, inclusive no primeiro uso. O caminho é **Studio > Uso & Handoff > Reabrir guia**.
+- **Primeiros passos** (`#inicio-esforco`): **Níveis do modelo** mostra os níveis disponíveis no modelo atual. **Ultra Max** acompanha a troca de modelo. Uma escolha manual desativa o ajuste até que o usuário selecione **Ultra Max** novamente.
+
+A versão no cabeçalho e no rodapé identifica o conteúdo dos guias. Os resultados de validação e publicação de versões anteriores pertencem ao histórico abaixo.
+
+## Histórico da 0.9.0 à 0.8.1
+
 Os guias incorporados à [v0.9.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.9.0) correspondem ao motor publicado. A [verificação remota](../analysis/release-0.9.0-publication-verification.json) registra os 24 anexos.
 
 Na `0.9.0`, a página inicial de `/docs/` explica as perguntas, a comparação de rascunhos, o contexto da revisão, as consultas externas, a pausa do envio automático e o nível selecionado por Ultra Max. Em **Studio, pets e tokens**, veja as paletas Infinity Matrix e os controles dos pets. Ver [uso](../USO.md) e [validação](../analysis/version-0.9.0-validation.md). O HTML segue com `NOASSERTION`.
@@ -18,7 +31,7 @@ Resultados próprios em [validação 0.8.1](../analysis/version-0.8.1-validation
 ## Baseline documental 0.8.0
 
 O site canônico está em `source/packages/v5-web/assets/docs/`. A documentação
-da árvore atual acompanha a versão publicada `0.8.0`, compilada e instalada,
+daquela revisão acompanha a versão publicada `0.8.0`, compilada e instalada,
 com importação real concluída. Produto final passou 105/105 e navegador 12/12.
 O aceite local do main passou 18/18 gates em `analysis/release-0.8.0-acceptance.json`.
 A `0.8.0` foi publicada stable/latest em 2026-12-12, tag `v0.8.0`,
@@ -356,7 +369,11 @@ Abrir `index.html` diretamente em `file://` não resolve URLs absolutas `/docs/`
 
 Edite os arquivos canônicos diretamente; não mantenha uma segunda cópia HTML.
 Confira os contratos no [mapa de fontes](source-map.md) antes de alterar os guias.
-Nesta fase `0.8.0`, o auxiliar 5 mantém os oito textos e somente o HTML
+Na prévia, teste a busca por `PowerShell`, `Ctrl+Shift+Q`, `rascunhos`,
+`Reabrir guia` e `Ultra Max`. Verifique os links entre capítulos e os exemplos
+de terminal e janela separadamente, sem executar os comandos.
+
+Na fase `0.8.0`, o auxiliar 5 manteve os oito textos e somente o HTML
 incorporado transferido pelo main. O freeze pré-build desses nove arquivos
 está em `analysis/release-0.8.0-docs-prebuild.json`. As identidades antigas
 permanecem em `analysis/release-0.7.0-docs-published.json`; o freeze pré-publicação
@@ -366,7 +383,7 @@ permanecem em `analysis/release-0.7.0-docs-published.json`; o freeze pré-public
 `analysis/release-0.7.0-docs.json` permanecem históricos, sem regeneração.
 Preserve campos, métodos HTTP, números, negações e limites. Credenciais dos
 exemplos são placeholders; não inserir conteúdo do perfil nem capturas privadas.
-Novos resultados pertencem a `analysis/version-0.8.0-validation.md`; os recibos
+Os resultados da `0.8.0` estão em `analysis/version-0.8.0-validation.md`; os recibos
 `0.6.0` permanecem congelados. O P3 histórico continua `NOASSERTION`.
 Uma revisão futura de autoria exige evidência específica e inventário de
 uma nova revisão, sob responsabilidade do main. Nesta entrega, os três

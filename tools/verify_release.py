@@ -317,6 +317,9 @@ def verify_source_inputs(archive: zipfile.ZipFile, index: dict) -> int:
                 "tools/check_090_questions.py", "tools/check_090_enhancer.py",
                 "tools/check_090_visuals.py", "tools/test_090_review.cjs"} <= delivery_paths:
             raise ValueError("Sincronizador e testes do composer 0.9.0 ausentes dos inputs de entrega.")
+        if tuple(map(int, version.split("."))) >= (0, 10, 0) and not {
+                "tools/sync_0100_provenance.py", "tools/test_0100_provenance.py", "tools/check_0100_ui.py"} <= delivery_paths:
+            raise ValueError("Sincronizador e testes de interface 0.10.0 ausentes dos inputs de entrega.")
         declared_reports = {name for name in delivery_paths if name.startswith("analysis/") and name.count("/") > 1}
         archived_reports = {name.casefold() for name in index if name.startswith("analysis/") and name.count("/") > 1}
         if declared_reports != archived_reports:

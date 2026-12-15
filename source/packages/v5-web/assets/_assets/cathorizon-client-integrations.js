@@ -451,7 +451,7 @@ export function startUiPreferencesSync(connection) {
   if (origin !== window.location.origin) throw Error("UI preferences require the current engine origin.");
   if (currentPreferencesSync?.origin === origin && currentPreferencesSync.password === connection.password) return currentPreferencesSync.instance;
   currentPreferencesSync?.instance.dispose();
-  let stopped = false, enabled = false, running = false, timer, retry = false;
+  let stopped = false, enabled = false, running, timer;
   const controller = new AbortController();
   const headers = { accept: "application/json" };
   if (connection.password) headers.authorization = basicAuthorization(connection.password);
@@ -467,23 +467,30 @@ export function startUiPreferencesSync(connection) {
     return values;
   }
   const initial = snapshot();
+  // A fresh desktop launch may reuse a port from an older engine. Its cached
+  // effort predates the profile; a reload, by contrast, can contain unsaved edits.
+  const coldDesktop = !!window.__CATHORIZON_NATIVE__?.workspaceGet &&
+    performance.getEntriesByType('navigation')[0]?.type !== 'reload';
   let previous = initial;
   async function flush() {
-    if (stopped || !enabled) return;
-    if (running) { retry = true; return; }
+    while (running) await running;
+    if (stopped || !enabled) return false;
     const current = snapshot();
     const changes = {};
     for (const [key, value] of Object.entries(current)) if (previous[key] !== value) changes[key] = value;
-    if (!Object.keys(changes).length) return;
-    running = true;
+    if (!Object.keys(changes).length) return true;
+    let done;
+    running = new Promise(resolve => { done = resolve; });
     try {
       const response = await fetch(endpoint, { method: "POST", headers: { ...headers, "content-type": "application/json" },
         body: JSON.stringify({ state: changes }), cache: "no-store", credentials: "same-origin", redirect: "error", signal: controller.signal });
       const result = await response.json().catch(() => null);
-      if (response.ok && result?.ok === true) previous = current;
-    } catch {} finally {
-      running = false;
-      if (retry) { retry = false; schedule(); }
+      if (!response.ok || result?.ok !== true) return false;
+      previous = current;
+      return true;
+    } catch { return false; } finally {
+      running = undefined;
+      done();
     }
   }
   function schedule() {
@@ -503,7 +510,10 @@ export function startUiPreferencesSync(connection) {
         if (!PREFERENCE_KEYS.has(key) || typeof value !== "string" || value.length > 262144) continue;
         if (/"(?:api[_-]?key|auth[_-]?token|password|secret|cookie|private[_-]?key)"\s*:/i.test(value)) continue;
         try {
-          if (initial[key] === null && localStorage.getItem(key) === null) localStorage.setItem(key, value);
+          const profileEffort = coldDesktop && key === 'gambiarra:effort-tier' &&
+            ['default', 'fast', 'low', 'high', 'max', 'ultra_max'].includes(value);
+          if ((initial[key] === null || profileEffort) && localStorage.getItem(key) === initial[key] && initial[key] !== value)
+            localStorage.setItem(key, value);
         } catch {}
       }
       previous = {};

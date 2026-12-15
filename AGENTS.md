@@ -6,7 +6,17 @@ Quando a tarefa exigir GitHub, confira a conta com `gh api user --hostname githu
 
 Se o XDG for interno e não houver `GH_CONFIG_DIR` nem outra configuração explícita do GitHub, defina `GH_CONFIG_DIR` como `Join-Path $env:APPDATA 'GitHub CLI'` apenas no ambiente do processo filho `gh`. Repita a verificação e use o mesmo ajuste em cada nova chamada necessária. Preserve `XDG_CONFIG_HOME` e o ambiente permanente. Não leia nem copie tokens. Só peça novo login se a autenticação estiver ausente ou inválida no perfil correto. Falhas de rede ou de permissão no repositório não bastam para concluir isso.
 
-## Versão 0.9.0 — revisão contextual, perguntas, Ultra Max, Matrix e pets
+## Versão 0.10.0 — continuidade da janela e esforço por modelo
+
+Minor compatível sobre a `0.9.0`. O host mantém uma janela por perfil. Com a interface carregada, **X** e **Alt+F4** minimizam. **Sair** e **Ctrl+Shift+Q** pedem confirmação antes de interromper as tarefas. A reabertura tenta recuperar abas e rascunhos locais; não reinicia tarefas. O arquivo `state/desktop-workspace.json` contém dados privados e tem limite total de 8 MiB. O guia só abre em **Studio > Uso & Handoff > Reabrir guia**. Os comandos de terminal e janela estão em [USO](USO.md#abrir-pelo-powershell).
+
+**Ultra Max** acompanha o maior nível reconhecido e habilitado no modelo. A escolha manual desativa o ajuste automático. O contrato do Xingchi Responses usa `reasoning.effort` na raiz por padrão e preserva suporte explícito a `configuration_update`. Valide a troca na mesma conversa e o próximo pedido da fila com `tools/check_0100_effort_runtime.py` em perfil descartável. Preserve `WIRE_VERSION=2.3.0`, as configurações e o JSONC de origem.
+
+O selo desta rodada usa `tools/sync_0100_provenance.py`. Depois de selecionar o manifesto definitivo, use somente `--delivery-only --compiled-inputs analysis/release-0.10.0-engine-inputs.json` para anexar as provas. A validação nativa exige o host e o motor exatos, com monitor TCP até o encerramento. `tools/run_0100_hosted.ps1` é exclusivo da VM descartável do GitHub Actions; seus bloqueios temporários por executável também abrangem instâncias da mesma imagem na VM. Não o execute na máquina pessoal. Consulte a [validação](analysis/version-0.10.0-validation.md), as [notas](analysis/release-0.10.0-release-notes.md) e a [equipe](analysis/release-0.10.0-team.json).
+
+O build `20261214-204815-8a9c5a` (selo `0100-stable-candidate-8`) foi verificado contra 1.830 fontes e 2.986 assets. Passaram 10 cenários do editor, quatro de abas, 24 verificações de API e sete turnos sintéticos de esforço. O wizard passou em 13 verificações sem instalar. A recuperação após saída real tem prova separada na VM Windows.
+
+## Histórico da 0.9.0 — revisão contextual, perguntas, Ultra Max, Matrix e pets
 
 A [v0.9.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.9.0) foi publicada como estável e mais recente no commit `8bd4311a75ae07fca3f2eae795ea0e486aec822d`. O [recibo remoto](analysis/release-0.9.0-publication-verification.json) confirma os 24 anexos. Mantenha a tag, os pacotes e os [documentos da publicação](analysis/release-0.9.0-docs-final.json) intactos.
 
@@ -1957,6 +1967,8 @@ Diferencie sempre:
 - scan `Report only` de certificação de ausência de malware.
 
 ### 8. Changelog deste `AGENTS.md`
+
+- **0.10.0:** instância por perfil, minimizar ao fechar, saída confirmada, recuperação local de abas e rascunhos, guia manual, níveis de esforço e validação da troca de `xhigh` para `max`.
 
 - **0.9.0:** revisão contextual editável e comparação no Enhancer, perguntas legíveis, Ultra Max por modelo, cinco paletas Infinity Matrix e pets redesenhados.
 - **0.8.2:** largura do chat, controles do editor e teste de regressão em janela pequena.

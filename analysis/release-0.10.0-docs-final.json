@@ -1,0 +1,48 @@
+{
+  "phase": "pre-publication-freeze",
+  "recorded_at_utc": "2026-12-15T00:08:12.022522+00:00",
+  "schema_version": 1,
+  "subjects": [
+    {
+      "bytes": 143989,
+      "path": "AGENTS.md",
+      "sha256": "a7c2dad0b70af49ea934de6d7eecd8a338aa9bab79ceadcc09b44cf00af84a5e"
+    },
+    {
+      "bytes": 63325,
+      "path": "README.md",
+      "sha256": "b143f3b0967f530e6b9c11593ff382050da500e5ffe26594e094c8f39ffda2a5"
+    },
+    {
+      "bytes": 67886,
+      "path": "USO.md",
+      "sha256": "739c2a1c6eb8633981d361602e383c56e20ae2ea8287ad4c3f64437998c0247b"
+    },
+    {
+      "bytes": 92125,
+      "path": "ENTREGA.md",
+      "sha256": "17053d823e8ef951dbbcc4aba5ff337014c7edbc120f2ec663b6eb7bf38aca0a"
+    },
+    {
+      "bytes": 27742,
+      "path": "docs/README.md",
+      "sha256": "b42ca0bafefa7460e8a01b512fd831ea3ad33876bae19b23ed9107f796135016"
+    },
+    {
+      "bytes": 38370,
+      "path": "docs/source-map.md",
+      "sha256": "539bb62ea740221d59f6fa7d7244b3ffaf8f686e26d5e80eb560963a8eb139e9"
+    },
+    {
+      "bytes": 5102,
+      "path": "analysis/version-0.10.0-validation.md",
+      "sha256": "8171ef99db0b29b55c3dae4322c28a30ab09a6e010ca195e282bce26143d7e7b"
+    },
+    {
+      "bytes": 2309,
+      "path": "analysis/release-0.10.0-release-notes.md",
+      "sha256": "e605160babbca8564ac91cb999fefecad863ccaaa08a13d42158cecc0b1c0de8"
+    }
+  ],
+  "version": "0.10.0"
+}

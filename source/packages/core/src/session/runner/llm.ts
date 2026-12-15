@@ -22,7 +22,7 @@ import { SessionStore } from "../store.js"
 import { SessionMessageTable } from "../sql.js"
 import { SessionTitle } from "../title.js"
 import { toSessionError } from "../to-session-error.js"
-import { DrainResult, Service, type Interface } from "./index.js"
+import { DrainResult, Service, type Continuation, type Interface } from "./index.js"
 import { Snapshot } from "../../snapshot.js"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { llmClient } from "../../effect/app-node-platform.js"
@@ -258,7 +258,9 @@ function inspectCurrentTurnToolUsage(
   }
 }
 
-type DrainInput = Parameters<Interface["drain"]>[0]
+// Location handoffs pass this transient continuation through unchanged. Never recover it from history.
+type TurnContinuation = Continuation & { readonly queuedEffort?: SessionInbox.QueuedEffort }
+type DrainInput = Parameters<Interface["drain"]>[0] & { readonly continuation?: TurnContinuation }
 
 const layer = Layer.effect(
   Service,
@@ -285,6 +287,9 @@ const layer = Layer.effect(
       let force = input.force
       let continuing = input.continuation !== undefined
       let step = input.continuation?.step ?? 1
+      let queuedEffort = input.continuation?.queuedEffort
+      const continuation = (): TurnContinuation | undefined =>
+        continuing ? { step, ...(queuedEffort && { queuedEffort }) } : undefined
       let entering = true
       let stepped = input.stepped ?? false
       const promotable = input.promotable ?? "input"
@@ -306,7 +311,7 @@ const layer = Layer.effect(
                 yield* restore(modelTransport.close(sessionID))
                 return DrainResult.Reloaded({
                   force,
-                  continuation: continuing ? { step } : undefined,
+                  continuation: continuation(),
                   stepped: !continuing && stepped ? true : undefined,
                 })
               }
@@ -343,7 +348,7 @@ const layer = Layer.effect(
               }
               if (pending?.type === "move")
                 return DrainResult.Moved({
-                  continuation: continuing ? { step } : undefined,
+                  continuation: continuation(),
                   stepped: !continuing && stepped ? true : undefined,
                 })
               if (pending?.type === "compaction") {
@@ -411,7 +416,7 @@ const layer = Layer.effect(
               const ready = yield* restore(
                 Effect.gen(function* () {
                   const selected = yield* prepareContext(sessionID)
-                  const promoted = yield* SessionInbox.promote(
+                  const promoted = yield* SessionInbox.promoteForRunner(
                     db,
                     bus,
                     sessionID,
@@ -419,12 +424,13 @@ const layer = Layer.effect(
                   )
                   // A control admitted during context preparation owns this boundary.
                   if (promoted === undefined) return undefined
-                  if (promoted > 0 && !selected.session.parentID && SessionTitle.isUntitled(selected.session))
+                  if (promoted.count > 0 && !selected.session.parentID && SessionTitle.isUntitled(selected.session))
                     yield* FiberMap.run(titles, sessionID, title.generate(sessionID), {
                       onlyIfMissing: true,
                     })
-                  if (promoted > 0) step = 1
-                  return { _tag: "Ready" as const, context: yield* context.load(selected) }
+                  if (promoted.count > 0) step = 1
+                  const loaded = yield* context.load(selected, continuing ? queuedEffort : promoted.effort)
+                  return { _tag: "Ready" as const, context: loaded }
                 }),
               )
               if (ready) return ready
@@ -436,7 +442,9 @@ const layer = Layer.effect(
       while (true) {
         const next = yield* advanceToStep()
         if (next._tag !== "Ready") return next
-        continuing = yield* runStep(next.context, step, input.interruption)
+        const result = yield* runStep(next.context, step, input.interruption)
+        continuing = result.continuing
+        queuedEffort = result.queuedEffort
         stepped = true
         step++
         force = false
@@ -463,6 +471,7 @@ const layer = Layer.effect(
       let assistantMessageID = SessionMessage.ID.create()
       const retry = yield* SessionRunnerRetry.make(bus, sessionID)
       let initial: SessionContext.Loaded | undefined = first
+      let queuedEffort = first.queuedEffort
       let recoverOverflow = true
       let recoverContinuation = true
       let contentFilterAttempt = 0
@@ -473,8 +482,10 @@ const layer = Layer.effect(
           LarpcodeJbEnforce.setContentFilterAttempt(sessionID, contentFilterAttempt)
           LarpcodeJbEnforce.setOutputLimitAttempt(sessionID, outputLimitAttempt)
           // Reuse boundary preparation once; retries refresh context without delivering more input.
-          const loaded = initial ?? (yield* prepareContext(sessionID).pipe(Effect.flatMap(context.load)))
+          const loaded = initial ?? (yield* context.load(yield* prepareContext(sessionID), queuedEffort))
           initial = undefined
+          // Once superseded or unavailable, an effort cannot reappear on a later attempt or step.
+          queuedEffort = loaded.queuedEffort
           const estimate = SessionCompaction.estimatePrompt(loaded)
           const compacted = yield* compaction.compact({ reason: "auto", context: loaded, estimate })
           if (compacted.status === "failed") {
@@ -621,7 +632,9 @@ const layer = Layer.effect(
                 if (!outcome.needsContinuation) {
                   yield* bus.publish(SessionEvent.Synthetic, {
                     sessionID,
-                    text: CONTINUE_AFTER_ZERO_OUTPUT_LIMIT,
+                    text: loaded.model.ref.variant !== undefined && loaded.model.ref.variant !== "default"
+                      ? CONTINUE_AFTER_OUTPUT_LIMIT
+                      : CONTINUE_AFTER_ZERO_OUTPUT_LIMIT,
                   })
                 }
                 assistantMessageID = SessionMessage.ID.create()
@@ -669,7 +682,7 @@ const layer = Layer.effect(
               if (outcome.freshAssistant) assistantMessageID = SessionMessage.ID.create()
             }),
           })
-          if (completed !== undefined) return completed
+          if (completed !== undefined) return { continuing: completed, queuedEffort: completed ? queuedEffort : undefined }
         }
       }).pipe(
         Effect.ensuring(

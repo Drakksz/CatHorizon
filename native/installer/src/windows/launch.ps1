@@ -42,15 +42,38 @@ function Invoke-LaunchWarpGui([string] $Root, [string] $ProfileRoot, [string] $N
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $configPath = Join-Path $PSScriptRoot 'network.json'
 $tor = $null
+$launchGate = $null
+$ownsGate = $false
 try {
     $profileRoot = Join-Path $env:LOCALAPPDATA 'CatHorizon'
+    if (-not $Cli) {
+        # Serialize graphical shortcuts through cold startup (including Tor bootstrap).
+        # The host, not this wrapper, owns the actual per-profile lifetime lock.
+        $sha = [Security.Cryptography.SHA256]::Create()
+        try {
+            $identity = [IO.Path]::GetFullPath($profileRoot).ToUpperInvariant()
+            $key = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($identity)))
+        } finally { $sha.Dispose() }
+        $launchGate = [Threading.Mutex]::new($false, "Local\CatHorizon.Shortcut.$key")
+        try { $ownsGate = $launchGate.WaitOne(120000) }
+        catch [Threading.AbandonedMutexException] { $ownsGate = $true }
+        if (-not $ownsGate) { throw 'Outra inicialização do CatHorizon ainda está em andamento.' }
+
+        # Restoring an existing window must work even when the network is down or
+        # the live wrapper already owns both Tor ports. No CLI or network startup.
+        $probe = Start-Process -FilePath (Join-Path $root 'CatHorizon.exe') -ArgumentList '--activate-existing' -WorkingDirectory $root -Wait -PassThru
+        try {
+            if ($probe.ExitCode -eq 0) { exit 0 }
+            if ($probe.ExitCode -ne 3) { throw 'Não foi possível consultar a janela do CatHorizon.' }
+        } finally { $probe.Dispose() }
+    }
     $env:XDG_CONFIG_HOME = Join-Path $profileRoot 'config'
     $env:XDG_DATA_HOME = Join-Path $profileRoot 'data'
     $env:XDG_STATE_HOME = Join-Path $profileRoot 'state'
     $env:XDG_CACHE_HOME = Join-Path $profileRoot 'cache'
     $env:OPENCODE_CONFIG_DIR = Join-Path $env:XDG_CONFIG_HOME 'opencode'
     $config = Get-Content -LiteralPath $configPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    # Run on every shortcut launch, even when the application reuses a live engine.
+    # Run for every new desktop or CLI launch, including CLI engine reuse.
     Invoke-LaunchWarpGui $root $profileRoot $configPath
     $settings = $null
     if ($config.enable_tor_auto) {
@@ -109,6 +132,14 @@ try {
         do {
             $app = Start-Process -FilePath (Join-Path $root 'CatHorizon.exe') -WorkingDirectory $root -PassThru
             try {
+                if ($ownsGate) {
+                    # The native election precedes creation of the UI message loop.
+                    # A competing direct launch may also make this child exit at once.
+                    try { $null = $app.WaitForInputIdle(15000) }
+                    catch [InvalidOperationException] { }
+                    $launchGate.ReleaseMutex()
+                    $ownsGate = $false
+                }
                 $app.WaitForExit()
                 $code = $app.ExitCode
             } finally {
@@ -126,6 +157,8 @@ try {
     }
     exit 1
 } finally {
+    if ($ownsGate) { $launchGate.ReleaseMutex() }
+    if ($null -ne $launchGate) { $launchGate.Dispose() }
     # Nunca encerra electron, opencode-cli ou um Tor que este wrapper não criou.
     if ($null -ne $tor) {
         $tor.Refresh()

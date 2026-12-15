@@ -36,8 +36,16 @@ pub enum Method {
     RevealPath,
     #[serde(rename = "openExternal")]
     OpenExternal,
+    #[serde(rename = "minimize")]
+    Minimize,
+    #[serde(rename = "quit")]
+    Quit,
     #[serde(rename = "restart")]
     Restart,
+    #[serde(rename = "workspaceGet")]
+    WorkspaceGet,
+    #[serde(rename = "workspaceSet")]
+    WorkspaceSet,
     #[serde(rename = "themeGet")]
     ThemeGet,
     #[serde(rename = "themeSet")]

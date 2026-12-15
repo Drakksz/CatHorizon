@@ -1,0 +1,89 @@
+{
+  "cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true
+  },
+  "compiled_inputs_sha256": "195c1c82c77f3980b4fe41f586d490c39035605f7ce9d9bb5c34cbeda3585ffb",
+  "effort_fixture": {
+    "cleanup": {
+      "exited": true,
+      "forced_owned_job": true,
+      "tree_termination_confirmed": true
+    },
+    "compiled_inputs_sha256": "195c1c82c77f3980b4fe41f586d490c39035605f7ce9d9bb5c34cbeda3585ffb",
+    "engine_sha256": "415c8060b07329926d4ccfc7b24185c26ac13df41efe413b79a772a18074eaec",
+    "harness_sha256": "62e20d5a4491dc6269b5a8801f792a739dbfaca54e010e5df051600bf2c509f7",
+    "queued_during_active_turn": true,
+    "report_sha256": "afebc17824999d21c289e495054119ed9e416e4a4738d2b04e36af624de162c0",
+    "scope": "Synthetic Xingchi Responses SSE. Medium default, same session, idle and busy queue; no upstream inference.",
+    "success": true,
+    "turns": [
+      {
+        "assistant": "xhigh",
+        "delivery": "steer",
+        "requested": "xhigh",
+        "root": "xhigh",
+        "updates": []
+      },
+      {
+        "assistant": "max",
+        "delivery": "steer",
+        "requested": "max",
+        "root": "max",
+        "updates": []
+      },
+      {
+        "assistant": "max",
+        "delivery": "steer",
+        "requested": "max",
+        "root": "max",
+        "updates": []
+      },
+      {
+        "assistant": "xhigh",
+        "delivery": "steer",
+        "requested": "xhigh",
+        "root": "xhigh",
+        "updates": []
+      },
+      {
+        "assistant": "max",
+        "delivery": "queue",
+        "requested": "max",
+        "root": "max",
+        "updates": []
+      },
+      {
+        "assistant": "xhigh",
+        "delivery": "steer",
+        "requested": "xhigh",
+        "root": "xhigh",
+        "updates": []
+      },
+      {
+        "assistant": "max",
+        "delivery": "queue",
+        "requested": "max",
+        "root": "max",
+        "updates": []
+      }
+    ],
+    "utc": "2026-12-14T23:02:32.214051+00:00",
+    "version": "0.10.0"
+  },
+  "engine_sha256": "415c8060b07329926d4ccfc7b24185c26ac13df41efe413b79a772a18074eaec",
+  "isolated_profile": true,
+  "passed": 24,
+  "real_pc_actions": 0,
+  "remote_model_calls": 0,
+  "report_sha256": "a674cd1e788ead34a27f3ededc72b7968a7ccd0eaba615ba3bd31ab5748deeb7",
+  "responsible": "coordinator",
+  "runtime_tool": "tools/check_current_runtime.py",
+  "schema_version": 1,
+  "scope": "Includes repeated HTTP status checks, PID/version, authentication, modes, rules, OFF and pairing.",
+  "success": true,
+  "timestamp": "2026-12-14T23:15:23.699354+00:00",
+  "total": 24,
+  "version": "0.10.0",
+  "version_argument": "--version 0.10.0"
+}

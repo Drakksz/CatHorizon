@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "version": "0.10.0",
+  "records": [
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-effort.js",
+      "sha256": "24f11ffb82c976df413aabefe6af8e6085451e8a1ce253102219ac1a846c0b51",
+      "bytes": 14859,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "New CatHorizon effort catalog, Ultra Max resolver, manual-level picker, accessibility controls and provider-label fallback authored for the 0.10.0 UI. It does not copy recovered frontend implementation."
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-onboarding.js",
+      "sha256": "e42ee5a4a0e6cf732603b803c1996d384fe7abb46c02cb2abaa38279a12bc1f1",
+      "bytes": 10719,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Updated CatHorizon onboarding controller for 0.10.0 manual-only opening, Studio handoff entrypoint, keyboard handling and no automatic first-visit dialog. The implementation remains independently authored."
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-workspace.js",
+      "sha256": "8a048ab1509bedc048d59dba6d84591dd006189ec514acb9f2238582cbeee08c",
+      "bytes": 15084,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "New CatHorizon desktop workspace recovery module authored for 0.10.0. It serializes local tabs, the active project preview, their editor documents, selections and referenced blobs through the native bridge. It handles inherited session choices on origin reuse and retirement of standalone previews. It uses the V5 storage contract and imports existing utilities; the recovered entry points and storage adapters are excluded from this claim."
+    },
+    {
+      "path": "packages/core/test/cathorizon-queue-effort.test.ts",
+      "sha256": "afe1197e65c71f580e2dbd809edddfa14b926adc436c41ecadf16fab0c1c2305",
+      "bytes": 13866,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "New CatHorizon queue-effort regression suite authored for 0.10.0. It verifies queued model hints, active-turn boundaries, explicit effort recovery, disabled and foreign selections, and local Responses wire behavior without copying recovered implementation."
+    }
+  ]
+}

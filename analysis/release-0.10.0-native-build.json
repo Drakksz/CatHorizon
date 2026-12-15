@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "version": "0.10.0",
+  "responsible": "coordinator",
+  "path": "dist/native/CatHorizon.exe",
+  "host_version": "0.10.0+local",
+  "product_version": "0.10.0",
+  "file_version": "0.10.0.0",
+  "bytes": 2141696,
+  "sha256": "8af3d973b20f3242a0d5233b468a238bf32efa28002da27a127f0266ec569d51",
+  "bridge_tests_passed": 15,
+  "rust_tests_passed": 37,
+  "installer_library_tests_passed": 12,
+  "self_test_ok": true,
+  "engine_started": false,
+  "profile_modified": false,
+  "scope": "Desktop build and self-test only. Installer library, WebView2 lifecycle and wizard tests have separate scopes."
+}

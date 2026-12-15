@@ -1,4 +1,5 @@
 import { createLocalComposerActions } from './cathorizon-composer-actions.js';
+import * as Effort from './cathorizon-effort.js';
 import { parseLocalAction } from '../cathorizon-local-actions.js';
 import './cathorizon-access.js';
 import './cathorizon-jb-library.js';
@@ -911,11 +912,8 @@ function lr(e) {
 function ur(e) {
   if (e.agent?.variant && e.agent.model && e.model?.variants && e.agent.model.providerID === e.model.providerID && e.agent.model.modelID === e.model.modelID) return e.agent.variant;
 }
-var dr = new Set([`fast`, `low`, `high`, `ultra_max`]);
 function fr(e) {
-  if (e.selected.type === "default") return;
-  let t = e.selected.type === `named` ? e.selected.value : e.preferred ?? e.configured;
-  return t && t !== "default" && (e.variants.includes(t) || dr.has(t)) ? t : void 0;
+  return Effort.resolveVariant(e);
 }
 function pr(e) {
   let t = fr(e);
@@ -1628,7 +1626,7 @@ var {
             let t = e ? o.find(e) : N(),
               n = !e || N()?.provider.id === e.providerID && N()?.id === e.modelID;
             return fr({
-              variants: Object.keys(t?.variants ?? {}),
+              variants: Effort.levelIDs(t?.variants),
               selected: n ? Sr(T(), k(), j.current()?.name, S) : or,
               configured: L(t),
               preferred: t ? o.variant.get({
@@ -1638,19 +1636,21 @@ var {
             });
           },
           list() {
-            let e = N();
-            return e?.variants ? Object.keys(e.variants) : [];
+            return Effort.levelIDs(N()?.variants);
           },
-          set(e) {
+          set(e, tier) {
             p(() => {
               let t = N();
-              t && (z({
+              if (!t || e !== undefined && !Effort.levelIDs(t.variants).includes(e)) return;
+              Effort.setTier(tier);
+              z({
                 providerID: t.provider.id,
                 modelID: t.id
-              }, lr(e)), o.variant.set({
+              }, lr(e));
+              o.variant.set({
                 providerID: t.provider.id,
                 modelID: t.id
-              }, e));
+              }, e);
             });
           },
           cycle() {
@@ -5404,63 +5404,7 @@ function gs(e, t) {
       title: e.title,
       description: e.description,
       keybind: h.keybindParts(e.id)
-    }))]),
-    U = `gambiarra:effort-tier`,
-    ee = [{
-      id: `fast`,
-      label: `Fast`,
-      prefer: [`none`, `minimal`, `low`]
-    }, {
-      id: `low`,
-      label: `Low`,
-      prefer: [`low`, `minimal`]
-    }, {
-      id: `default`,
-      label: `Default`,
-      prefer: []
-    }, {
-      id: `high`,
-      label: `High`,
-      prefer: [`high`, `thinking`, `medium`]
-    }, {
-      id: `ultra_max`,
-      label: `Ultra Max`,
-      prefer: [`max`, `xhigh`, `high`, `thinking`, `medium`, `balanced`, `low`, `minimal`, `none`]
-    }];
-  function ie() {
-    try {
-      let e = localStorage.getItem(U);
-      if (ee.some(t => t.id === e)) return e;
-    } catch {}
-    return `default`;
-  }
-  function oe(e) {
-    if (!e || e === "default") return ie();
-    let t = e.toLowerCase();
-    return t === `none` || t === `minimal` || t === `fast` ? `fast` : t === `low` ? `low` : t === `medium` || t === `balanced` ? `default` : t === `high` || t === `thinking` ? `high` : t === `xhigh` || t === `max` || t === `ultra_max` ? `ultra_max` : ie();
-  }
-  function se(e, t) {
-    if (e === "default") return;
-    let n = ee.find(t => t.id === e);
-    if (n) {
-      for (const level of n.prefer) {
-        const variant = t.find(name => name.toLowerCase() === level);
-        if (variant) return variant;
-      }
-      return e;
-    }
-  }
-  let [ce, le] = l(ie());
-  _(() => {
-    let t = e.controls().model;
-    if (t.loading) return;
-    let n = ce(),
-      r = t.selection.variant.current();
-    if (n === `default`) return;
-    const resolved = se(n, t.selection.variant.list());
-    // A concrete variant saved on this model outranks the global picker preference.
-    if (resolved && (!r || (r === `ultra_max` && n === r && r !== resolved))) t.selection.variant.set(resolved);
-  });
+    }))]);
   let W = Wo({
       adapter: e,
       mode: E,
@@ -5648,36 +5592,7 @@ function gs(e, t) {
             keybind: () => h.keybindParts(`agent.cycle`)
           } : void 0;
         },
-        variant: {
-          options: () => ee.map(e => ({
-            id: e.id,
-            label: e.label
-          })),
-          current: () => {
-            const model = e.controls().model;
-            const t = model.preview?.variant ?? model.selection.variant.current();
-            if (ce() === `ultra_max` && t === se(ce(), model.preview?.variants ?? model.selection.variant.list())) return ce();
-            return t && t !== "default" ? oe(t) : ce();
-          },
-          effective: () => {
-            const model = e.controls().model;
-            const variants = model.preview?.variants ?? model.selection.variant.list();
-            const variant = model.preview?.variant ?? model.selection.variant.current();
-            return variants.includes(variant) ? variant : undefined;
-          },
-          isPreferred: tier => tier === ce() && e.controls().model.selection.variant.current() === se(tier, e.controls().model.selection.variant.list()),
-          onSelect: t => {
-            let n = ee.some(e => e.id === t) ? t : `default`;
-            le(n);
-            try {
-              localStorage.setItem(U, n);
-            } catch {}
-            if (e.controls().model.loading) return;
-            let r = se(n, e.controls().model.selection.variant.list());
-            e.controls().model.selection.variant.set(r);
-          },
-          keybind: () => h.keybindParts(`model.variant.cycle`)
-        },
+        variant: Effort.createControl(() => e.controls().model, g, () => h.keybindParts(`model.variant.cycle`), effortHints),
         submit: {
           available: () => a() || localActions.matches(),
           stopping: M,
@@ -7293,7 +7208,7 @@ function Xc(e) {
       let e = V();
       return e ? z(e) : void 0;
     },
-    ee = e => Object.keys(e.variants ?? {}),
+    ee = e => Effort.levelIDs(e.variants),
     te = e => R().has($(e)),
     ne = e => $(e) in S ? S[$(e)] ?? void 0 : r.variant(e),
     re = (e, t) => r.select(e, t === void 0 ? S[$(e)] : t),
@@ -8166,7 +8081,7 @@ function cl(e = {}) {
         model: e.all.get(n.model.providerID)?.models[n.model.modelID]
       }).find(e => !!e?.model);
       if (!o?.model) return;
-      let c = Object.keys(o.model.variants ?? {});
+      let c = Effort.levelIDs(o.model.variants);
       return {
         provider: il(n.model.providerID, o.all, o.connected),
         model: o.model.name.replace(`(latest)`, ``).trim(),
@@ -8316,7 +8231,7 @@ function ll(e) {
             r = !e || g()?.provider.id === e.providerID && g()?.id === e.modelID,
             a = i.model.current();
           return fr({
-            variants: Object.keys(t?.variants ?? {}),
+            variants: Effort.levelIDs(t?.variants),
             selected: r && a && d(a) ? cr(a.variant) : or,
             configured: this.configured(t),
             preferred: t ? n.variant.get({
@@ -8326,19 +8241,22 @@ function ll(e) {
           });
         },
         list() {
-          return Object.keys(g()?.variants ?? {});
+          return Effort.levelIDs(g()?.variants);
         },
-        set(e) {
+        set(e, tier) {
           p(() => {
             let t = g();
-            t && (i.model.set({
+            if (!t || e !== undefined && !Effort.levelIDs(t.variants).includes(e)) return;
+            Effort.setTier(tier);
+            i.model.set({
               providerID: t.provider.id,
               modelID: t.id,
               variant: e ?? null
-            }), n.variant.set({
+            });
+            n.variant.set({
               providerID: t.provider.id,
               modelID: t.id
-            }, e));
+            }, e);
           });
         },
         cycle() {
@@ -9511,39 +9429,21 @@ var Vu = x(`<svg><g><rect class=gb-brain-sheen x=-14 y=3 width=14 height=26 rx=4
   Hu = x(`<svg viewBox="0 0 36 32"fill=none aria-hidden=true><defs><linearGradient x1=18 y1=5 x2=18 y2=27 gradientUnits=userSpaceOnUse><stop offset=0% stop-color=currentColor stop-opacity=1></stop><stop offset=68% stop-color=currentColor stop-opacity=0.95></stop><stop offset=100% stop-color=currentColor stop-opacity=0.8></stop></linearGradient><linearGradient x1=0% y1=0% x2=100% y2=20%><stop offset=0% stop-color=#ffffff stop-opacity=0></stop><stop offset=46% stop-color=#ffffff stop-opacity=0.55></stop><stop offset=54% stop-color=#ffffff stop-opacity=0.72></stop><stop offset=100% stop-color=#ffffff stop-opacity=0></stop></linearGradient><mask maskUnits=userSpaceOnUse x=0 y=0 width=36 height=32><rect x=0 y=0 width=36 height=32 fill=#ffffff></rect><g stroke=#000000 stroke-width=1.38 stroke-linecap=round stroke-linejoin=round fill=none><path d="M14.9 9.4C13.2 9.7 12.2 11.0 12.6 12.5"></path><path d="M9.0 14.5C11.0 14.4 12.7 15.3 13.6 16.9C14.1 17.7 15.0 18.1 16.2 18.0"></path><path d="M14.8 22.1C13.1 22.3 11.7 21.5 11.1 20.1"></path><path d="M21.1 9.4C22.8 9.7 23.8 11.0 23.4 12.5"></path><path d="M27.0 14.5C25.0 14.4 23.3 15.3 22.4 16.9C21.9 17.7 21.0 18.1 19.8 18.0"></path><path d="M21.2 22.1C22.9 22.3 24.3 21.5 24.9 20.1"></path></g></mask><clipPath><path d="M16.9 7.6C16.4 5.9 14.3 5.2 12.6 6.0C11.1 6.7 10.3 8.1 10.4 9.5C8.5 10.0 7.3 11.7 7.6 13.7C6.5 15.0 6.5 17.3 7.8 18.7C7.4 20.8 8.7 22.8 10.8 23.4C11.6 25.3 13.9 26.2 15.8 25.3C16.5 24.9 16.9 24.2 16.9 23.2Z"></path><path d="M19.1 7.6C19.6 5.9 21.7 5.2 23.4 6.0C24.9 6.7 25.7 8.1 25.6 9.5C27.5 10.0 28.7 11.7 28.4 13.7C29.5 15.0 29.5 17.3 28.2 18.7C28.6 20.8 27.3 22.8 25.2 23.4C24.4 25.3 22.1 26.2 20.2 25.3C19.5 24.9 19.1 24.2 19.1 23.2Z"></path></clipPath></defs><g class=gb-brain-glints><path class="gb-brain-glint gb-brain-glint-a"d="M31.4 3.4L32.0 5.3L33.9 5.9L32.0 6.5L31.4 8.4L30.8 6.5L28.9 5.9L30.8 5.3Z"fill=currentColor></path><path class="gb-brain-glint gb-brain-glint-b"d="M4.6 22.4L5.05 23.8L6.45 24.25L5.05 24.7L4.6 26.1L4.15 24.7L2.75 24.25L4.15 23.8Z"fill=currentColor></path><circle class="gb-brain-glint gb-brain-glint-c"cx=5.2 cy=7.2 r=0.85 fill=currentColor></circle><circle class="gb-brain-glint gb-brain-glint-d"cx=31.5 cy=24.5 r=0.7 fill=currentColor></circle></g><g class=gb-brain-body><path d="M16.9 7.6C16.4 5.9 14.3 5.2 12.6 6.0C11.1 6.7 10.3 8.1 10.4 9.5C8.5 10.0 7.3 11.7 7.6 13.7C6.5 15.0 6.5 17.3 7.8 18.7C7.4 20.8 8.7 22.8 10.8 23.4C11.6 25.3 13.9 26.2 15.8 25.3C16.5 24.9 16.9 24.2 16.9 23.2Z"></path><path d="M19.1 7.6C19.6 5.9 21.7 5.2 23.4 6.0C24.9 6.7 25.7 8.1 25.6 9.5C27.5 10.0 28.7 11.7 28.4 13.7C29.5 15.0 29.5 17.3 28.2 18.7C28.6 20.8 27.3 22.8 25.2 23.4C24.4 25.3 22.1 26.2 20.2 25.3C19.5 24.9 19.1 24.2 19.1 23.2Z"></path></g><g class=gb-brain-synapse fill=currentColor><circle cx=18 cy=13.2 r=0.72></circle><circle cx=18 cy=18.8 r=0.72>`),
   Uu = x(`<canvas class=gb-effort-capsule-canvas aria-hidden=true>`),
   Wu = x(`<div class=gb-effort-desc>`),
-  Gu = x(`<div class=gb-effort-popover role=dialog aria-label=Effort><div class=gb-effort-pop-head><div class=gb-effort-title-group><span class=gb-effort-pop-kicker>Effort</span><span class=gb-effort-pop-value></span></div><button type=button class=gb-effort-info-btn aria-label="Sobre os níveis de esforço"><svg viewBox="0 0 16 16"fill=none class=size-3.5 stroke=currentColor stroke-width=1.35><circle cx=8 cy=8 r=6.25></circle><path d="M8 7.2v3.6"stroke-linecap=round></path><circle cx=8 cy=5.1 r=0.7 fill=currentColor stroke=none></circle></svg></button></div><div class=gb-effort-axis><span>Faster</span><span>Smarter</span></div><div class=gb-effort-capsule role=slider tabindex=0 aria-valuemin=0><div class=gb-effort-capsule-inner><div class=gb-effort-capsule-notches aria-hidden=true></div></div><div class=gb-effort-brain-thumb></div></div><div class=gb-effort-stops>`),
+  Gu = x(`<div class=gb-effort-popover role=dialog><div class=gb-effort-pop-head><div class=gb-effort-title-group><span class=gb-effort-pop-kicker></span><span class=gb-effort-pop-value></span></div><button type=button class=gb-effort-info-btn><svg viewBox="0 0 16 16" fill=none class=size-3.5 stroke=currentColor stroke-width=1.35 aria-hidden=true><circle cx=8 cy=8 r=6.25></circle><path d="M8 7.2v3.6" stroke-linecap=round></path><circle cx=8 cy=5.1 r=0.7 fill=currentColor stroke=none></circle></svg></button></div><div class=gb-effort-axis><span></span><span></span></div><div class=gb-effort-capsule role=slider tabindex=0 aria-valuemin=0><div class=gb-effort-capsule-inner><div class=gb-effort-capsule-notches aria-hidden=true></div></div><div class=gb-effort-brain-thumb></div></div><div class=gb-effort-stops>`),
   Ku = x(`<div class=gb-effort-wrap><button type=button class=gb-effort-pill aria-haspopup=dialog><span class=gb-effort-bars aria-hidden=true></span><span class=gb-effort-label>`),
   qu = x(`<span class=gb-effort-bar-seg>`),
   Ju = x(`<span class=gb-effort-capsule-dot>`),
-  Yu = x(`<span class=gb-effort-rec-tag>Recommended`),
+  Yu = x(`<span class=gb-effort-rec-tag aria-hidden=true>`),
   Xu = x(`<button type=button class=gb-effort-stop-btn><span>`),
-  Zu = [{
-    id: `fast`,
-    label: `Fast`,
-    short: `Fast`,
-    desc: `Máxima velocidade: resposta direta, concisa e menor latência.`
-  }, {
-    id: `low`,
-    label: `Low`,
-    short: `Low`,
-    desc: `Raciocínio leve e objetivo para tarefas rápidas do dia a dia.`
-  }, {
-    id: `default`,
-    label: `Default`,
-    short: `Default`,
-    desc: `Recomendado: equilíbrio padrão do modelo sem sobrecarga.`
-  }, {
-    id: `high`,
-    label: `High`,
-    short: `High`,
-    desc: `Análise profunda de arquitetura, edge cases e validação rigorosa.`
-  }, {
-    id: `ultra_max`,
-    label: `Ultra Max`,
-    short: `Ultra Max`,
-    desc: `Usa o maior nível de esforço disponível neste modelo. Pode levar mais tempo.`
-  }],
-  Qu = [4, 6, 8, 10, 12];
+  Zu = Effort.presets,
+  effortHints = {
+    adjust: `Clique para ajustar ou use a roda do mouse.`,
+    'help.fast': `Máxima velocidade: resposta direta, concisa e menor latência.`,
+    'help.low': `Raciocínio leve e objetivo para tarefas rápidas do dia a dia.`,
+    'help.default': `Recomendado: equilíbrio padrão do modelo sem sobrecarga.`,
+    'help.high': `Análise profunda de arquitetura, edge cases e validação rigorosa.`,
+    'help.ultra_max': `Usa o maior nível de esforço disponível neste modelo. Pode levar mais tempo.`
+  };
 function $u(e, t) {
   let n = Math.imul(e, 374761393) + Math.imul(t, 668265263) ^ 1540483477;
   return n = Math.imul(n ^ n >>> 13, 1274126177), ((n ^ n >>> 16) >>> 0) / 4294967296;
@@ -9715,6 +9615,7 @@ function td(e) {
   })();
 }
 function nd(e) {
+  const control = e.control, effortLabel = control.label;
   let [t, n] = l(!1),
     [r, i] = l(!1),
     [a, o] = l(null),
@@ -9731,31 +9632,19 @@ function nd(e) {
         n = Zu.findIndex(e => e.id === t);
       return n >= 0 ? n : 2;
     }),
-    T = b(() => Zu[S()]),
-    effortLabel = b(() => {
-      const level = T().id === `ultra_max` && e.control.effective?.();
-      return level ? `${T().label} · ${level}` : T().label;
-    }),
     E = b(() => {
       let e = a();
       return e === null ? S() / (Zu.length - 1) : e;
     }),
-    D = b(() => E() >= .88),
+    D = b(() => control.mode() === `ultra_max`),
     k = b(() => .86 + E() * .36),
     j = t => {
       let n = Zu[Math.max(0, Math.min(Zu.length - 1, Math.round(t)))];
-      if (n.id !== e.control.current() || n.id === `ultra_max` && !e.control.isPreferred?.(n.id)) e.control.onSelect(n.id);
+      if (!control.isPreferred(n.id)) control.onSelect(n.id);
     },
     M = () => {
       if (!g) return;
-      let e = g.getBoundingClientRect(),
-        t = e.left + e.width / 2 - 170,
-        n = Math.max(12, Math.min(window.innerWidth - 340 - 12, t)),
-        r = Math.max(12, window.innerHeight - e.top + 10);
-      h({
-        left: n,
-        bottom: r
-      });
+      h(Effort.position(g.getBoundingClientRect(), window.innerWidth, window.innerHeight));
     },
     P = () => {
       t() || M(), n(e => !e);
@@ -9793,7 +9682,7 @@ function nd(e) {
         t && (g?.contains(t) || v?.contains(t) || n(!1));
       },
       r = e => {
-        e.key === `Escape` ? (n(!1), g?.focus()) : e.key === `ArrowLeft` || e.key === `ArrowDown` ? (e.preventDefault(), j(S() - 1)) : (e.key === `ArrowRight` || e.key === `ArrowUp`) && (e.preventDefault(), j(S() + 1));
+        if (e.key === `Escape`) { e.preventDefault(); n(!1); g?.focus(); }
       },
       i = () => M();
     window.addEventListener(`pointerdown`, e, !0), window.addEventListener(`keydown`, r), window.addEventListener(`resize`, i), s(() => {
@@ -9805,24 +9694,21 @@ function nd(e) {
       a = i.firstChild,
       s = a.nextSibling;
     i.addEventListener(`wheel`, F), i.$$click = P;
+    y(() => {
+      w(i, `aria-description`, control.summary());
+      a.style.setProperty('--effort-count', String(Math.max(1, control.levels().length)));
+    });
     var l = g;
     return typeof l == `function` ? N(l, i) : g = i, C(i, m(ed, {
       class: `gb-effort-pill-brain`,
       get overdrive() {
-        return T().id === `ultra_max`;
+        return D();
       }
     }), a), C(a, m(u, {
-      each: Qu,
-      children: (e, t) => (() => {
+      get each() { return control.levels(); },
+      children: (id, index) => (() => {
         var n = qu();
-        return A(n, `height`, `${e}px`), y(e => {
-          var r = t() <= S() ? `true` : `false`,
-            i = `${t() * 70}ms`;
-          return r !== e.e && w(n, `data-lit`, e.e = r), i !== e.t && A(n, `animation-delay`, e.t = i), e;
-        }, {
-          e: void 0,
-          t: void 0
-        }), n;
+        return Effort.indicateLevel(n, control, id, index), n;
       })()
     })), C(s, effortLabel), C(n, m(d, {
       get when() {
@@ -9844,7 +9730,9 @@ function nd(e) {
               h = l.firstChild,
               g = l.nextSibling,
               _ = s.nextSibling;
-            e.addEventListener(`wheel`, F);
+            Effort.attachLevels(e, control, Rt, p, c);
+            s.addEventListener(`wheel`, F);
+            s.addEventListener(`keydown`, event => Effort.sliderKey(event, S(), j));
             var b = v;
             typeof b == `function` ? N(b, e) : v = e, C(i, effortLabel), a.$$click = () => f(e => !e), s.addEventListener(`pointercancel`, z), s.$$pointerup = z, s.$$pointermove = R, s.$$pointerdown = L;
             var O = x;
@@ -9879,16 +9767,20 @@ function nd(e) {
                   r = n.firstChild;
                 return n.$$click = () => {
                   o(null), j(t());
-                }, C(r, () => e.short), C(n, m(d, {
+                }, C(r, () => control.text(e.id)), C(n, m(d, {
                   get when() {
                     return e.id === "default";
                   },
                   get children() {
-                    return Yu();
+                    const tag = Yu();
+                    C(tag, () => control.text('recommended'));
+                    return tag;
                   }
                 }), null), y(r => {
-                  var i = t() === S() ? `true` : `false`,
+                  var i = control.isPreferred(e.id) ? `true` : `false`,
                     a = e.id === "default" ? `true` : `false`;
+                  w(n, `aria-pressed`, i);
+                  n.disabled = control.loading() && e.id !== 'ultra_max';
                   return i !== r.e && w(n, `data-active`, r.e = i), a !== r.t && w(n, `data-center`, r.t = a), r;
                 }, {
                   e: void 0,
@@ -9901,15 +9793,15 @@ function nd(e) {
               },
               get children() {
                 var e = Wu();
-                return C(e, () => T().desc), e;
+                return C(e, control.description), e;
               }
             }), null), y(t => {
               var n = D() ? `true` : `false`,
                 o = `${p().left}px`,
                 l = `${p().bottom}px`,
-                u = T().id,
+                u = control.mode(),
                 d = c() ? `true` : `false`,
-                f = T().desc,
+                f = control.description(),
                 m = r() ? `true` : `false`,
                 h = D() ? `true` : `false`,
                 _ = Zu.length - 1,
@@ -9940,11 +9832,11 @@ function nd(e) {
       }
     }), null), y(n => {
       var r = t() ? `true` : `false`,
-        a = T().id,
-        o = T().id === `ultra_max` ? `true` : `false`,
+        a = control.mode(),
+        o = D() ? `true` : `false`,
         s = t(),
-        c = `${e.title ?? `Effort`}: ${effortLabel()}`,
-        l = `${effortLabel()} — clique para ajustar ou use a roda do mouse`;
+        c = `${e.title ?? control.text('title')}: ${effortLabel()}`,
+        l = `${effortLabel()}\n${control.summary()}\n${control.text('adjust')}`;
       return r !== n.e && w(i, `data-open`, n.e = r), a !== n.t && w(i, `data-tier`, n.t = a), o !== n.a && w(i, `data-ultra`, n.a = o), s !== n.o && w(i, `aria-expanded`, n.o = s), c !== n.i && w(i, `aria-label`, n.i = c), l !== n.n && w(i, `title`, n.n = l), n;
     }, {
       e: void 0,

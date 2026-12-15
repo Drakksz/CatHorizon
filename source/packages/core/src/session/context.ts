@@ -1,6 +1,8 @@
 export * as SessionContext from "./context.js"
 
+import { and, eq, gt } from "drizzle-orm"
 import { Model } from "../model.js"
+import { Variant } from "../variant.js"
 import { Permission } from "../permission.js"
 import { Context, Effect, Layer } from "effect"
 import { Agent } from "../agent.js"
@@ -19,11 +21,13 @@ import { SkillInstructions } from "../skill/instructions.js"
 import { Tool } from "../tool.js"
 import { AgentNotFoundError } from "./error.js"
 import { SessionHistory } from "./history.js"
+import type { QueuedEffort } from "./inbox.js"
 import { InstructionEntry } from "./instruction-entry.js"
 import { SessionMessage } from "./message.js"
 import { SessionModelRequest } from "./model-request.js"
 import { SessionRunnerModel } from "./runner/model.js"
 import { SessionSchema } from "./schema.js"
+import { SessionMessageTable } from "./sql.js"
 import { SessionStore } from "./store.js"
 
 export interface Selection {
@@ -37,6 +41,7 @@ export interface Loaded {
   readonly session: SessionSchema.Info
   readonly agent: Agent.Selection & { readonly info: Agent.Info }
   readonly model: SessionRunnerModel.Resolved
+  readonly queuedEffort?: QueuedEffort
   readonly initial: ReadonlyArray<Instructions.Rendered>
   readonly messages: ReadonlyArray<SessionMessage.Info>
   readonly tools: Tool.Snapshot
@@ -52,7 +57,7 @@ export interface Interface {
   /** Selects the Session, agent, instructions, and tools used by subsequent work. */
   readonly select: (sessionID: SessionSchema.ID) => Effect.Effect<Selection, AgentNotFoundError>
   /** Resolves the model and active history for that selection. */
-  readonly load: (selection: Selection) => Effect.Effect<Loaded, SessionRunnerModel.Error>
+  readonly load: (selection: Selection, effort?: QueuedEffort) => Effect.Effect<Loaded, SessionRunnerModel.Error>
   readonly resolveModel: (
     session: SessionSchema.Info,
     request: { readonly kind: SessionRequestKind; readonly agent: Agent.ID },
@@ -175,18 +180,60 @@ const layer = Layer.effect(
       }
     })
 
-    const load = Effect.fn("SessionContext.load")(function* (selection: Selection) {
-      const model = yield* resolveModel(selection.session, { kind: "primary", agent: selection.agent.id })
+    const primary = Effect.fnUntraced(function* ({ session, agent }: Selection, effort?: QueuedEffort) {
+      const request = { kind: "primary" as const, agent: agent.id }
+      const ref = session.model
+      if (
+        !effort ||
+        effort.sessionID !== session.id ||
+        !ref ||
+        ref.providerID !== effort.providerID ||
+        ref.id !== effort.modelID ||
+        !Variant.isEffortID(effort.variant) ||
+        Variant.isPickerAlias(effort.variant)
+      )
+        return { model: yield* resolveModel(session, request) }
+
+      // Use the same catalog snapshot for eligibility and resolution. No alias or fallback from metadata.
+      const available = yield* model.available()
+      const info = available.find((item) => item.enabled && item.providerID === ref.providerID && item.id === ref.id)
+      const level = info?.variants.find((item) => item.id === effort.variant && Variant.enabled(item))
+      // The preflight snapshot can predate a switch. Compare durable sequence numbers, not timestamps
+      // or message metadata, so switching away and back also supersedes the queued preference.
+      const switched = yield* db
+        .select({ seq: SessionMessageTable.seq })
+        .from(SessionMessageTable)
+        .where(
+          and(
+            eq(SessionMessageTable.session_id, session.id),
+            eq(SessionMessageTable.type, "model-switched"),
+            gt(SessionMessageTable.seq, effort.enqueuedSeq),
+          ),
+        )
+        .limit(1)
+        .get()
+        .pipe(Effect.orDie)
+      if (switched) {
+        const current = yield* store.get(session.id)
+        return { model: yield* resolveModel(current ?? session, request) }
+      }
+      const selected = level ? { ...session, model: Model.Ref.make({ ...ref, variant: level.id }) } : session
+      const resolved = yield* models.resolve(selected, () => Effect.succeed(available), request)
+      return { model: resolved, queuedEffort: level ? effort : undefined }
+    })
+
+    const load = Effect.fn("SessionContext.load")(function* (selection: Selection, effort?: QueuedEffort) {
+      const resolved = yield* primary(selection, effort)
       const history = yield* SessionHistory.entriesForRunner(
         db,
         selection.session.id,
         selection.instructions,
-        model.ref,
+        resolved.model.ref,
       )
       return {
         session: selection.session,
         agent: selection.agent,
-        model,
+        ...resolved,
         initial: history.initial,
         messages: history.entries.map((entry) => entry.message),
         tools: selection.tools,

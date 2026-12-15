@@ -109,21 +109,48 @@ export const normalizeEffortTier = (variant: string | undefined): EffortTier => 
   return "default"
 }
 
+function effortAvailable(model: SessionRunnerModel.Resolved, value: string) {
+  const levels = model.model.capabilities?.reasoning?.effort
+  return (!model.effortLevels || model.effortLevels.includes(value)) && (!levels || levels.includes(value))
+}
+
+// Native updates replay the first marker's previous effort as the top-level value.
+// If any link is stale, use the current setting for the whole request instead.
+function compatibleEffortHistory(messages: LLMRequest["messages"], model: SessionRunnerModel.Resolved, incompatible: boolean) {
+  const marker = (message: Message) => {
+    if (message.role !== "system" || message.content.length !== 1) return
+    const part = message.content[0]
+    return part.type === "effort" ? part : undefined
+  }
+  const stale = messages.some((message) => {
+    const update = marker(message)
+    return update && (incompatible || [update.previous, update.effort].some(
+      (value) => value !== undefined && !effortAvailable(model, value),
+    ))
+  })
+  return stale ? messages.filter((message) => !marker(message)) : messages
+}
+
 // The resolver already applied the selected variant, including provider-specific controls
 // such as Gemini thinkingConfig. Never turn a UI alias into a provider option.
-function maximumEffortOptions(model: SessionRunnerModel.Resolved, resolved: string | undefined) {
-  const { capabilities, route } = model.model
-  const levels = capabilities?.reasoning?.effort
-  const order = Variant.maximumEfforts(model.ref.variant)
-  const selected = resolved === undefined ? {} : { reasoningEffort: resolved }
-  if (!levels || !order || !["openai-chat", "openai-responses", "open-responses"].includes(route.protocol))
-    return selected
+function primaryEffort(model: SessionRunnerModel.Resolved, retry: boolean) {
+  const { capabilities, options, route } = model.model
+  const resolved = Variant.effortValue({ settings: options?.providerOptions, body: options?.http?.body })
+  const support = capabilities?.reasoning
+  if (support?.supported === false || (resolved !== undefined && Variant.isPickerAlias(resolved))) return null
+  const levels = support?.effort
+  const available = (value: string) => effortAvailable(model, value)
+  if (retry && model.effortLevels && ["openai-chat", "openai-responses", "open-responses"].includes(route.protocol)) {
+    const fast = ["none", "minimal", "low"].find(available)
+    if (fast) return fast
+  }
+  if (resolved === undefined || !levels || levels.includes(resolved)) return undefined
   // The catalog already excluded disabled variants and applied any custom mapping.
   // Runtime capabilities can lower that ceiling, but cannot re-enable a higher level.
-  const ceiling = resolved === undefined ? 0 : order.findIndex((level) => level === resolved.toLowerCase())
-  if (ceiling < 0) return selected
-  const effort = order.find((value, index) => index >= ceiling && levels.includes(value))
-  return effort === undefined ? selected : { reasoningEffort: effort }
+  const order = Variant.maximumEfforts(model.ref.variant)
+  if (!order) return null
+  const ceiling = order.findIndex((level) => level === resolved.toLowerCase())
+  return ceiling < 0 ? null : order.slice(ceiling).find(available) ?? null
 }
 
 const EFFORT_SYSTEM_DIRECTIVES: Record<Exclude<EffortTier, "default">, string> = {
@@ -444,32 +471,18 @@ export const layer = Layer.effect(
       )
       // Hooks see the default output limit and may change or remove it. Titles and generate keep the provider default,
       // because their reasoning is hard to budget.
-      const outputLimitRetry = kind === "primary" ? LarpcodeJbEnforce.outputLimitAttemptFor(session.id) : 0
+      const explicit = model.ref.variant !== undefined && model.ref.variant !== "default"
+      // Recovery may trade reasoning for visible output only in default mode.
+      const fastRecovery = kind === "primary" && !explicit && LarpcodeJbEnforce.outputLimitAttemptFor(session.id) > 0
+      const ceiling = outputLimit(model.limit, input.inputTokens, WINDOW_HEADROOM)
       const primaryBudget =
         kind === "primary"
-          ? applyEffortDirective(
-              outputLimitRetry > 0 ? "fast" : model.ref.variant,
-              input.system,
-              outputLimit(model.limit, input.inputTokens, WINDOW_HEADROOM),
-            )
+          ? applyEffortDirective(fastRecovery ? "fast" : model.ref.variant, input.system, ceiling)
           : undefined
-      const defaultPrimaryMaxTokens =
-        primaryBudget?.maxTokens ?? outputLimit(model.limit, input.inputTokens, WINDOW_HEADROOM)
-      const effortTier = primaryBudget?.tier ?? "default"
-      const resolvedModelEffort =
-        typeof model.model.options?.providerOptions?.reasoningEffort === "string"
-          ? model.model.options.providerOptions.reasoningEffort
-          : undefined
-      const explicitEffortOptions =
-        effortTier === "fast"
-          ? { reasoningEffort: "none", reasoningSummary: "none", chat_template_kwargs: { enable_thinking: false } }
-          : effortTier === "low"
-            ? { reasoningEffort: "low", reasoningSummary: "none" }
-            : effortTier === "ultra_max"
-              ? maximumEffortOptions(model, resolvedModelEffort)
-              : effortTier === "high"
-                ? { reasoningEffort: resolvedModelEffort ?? "high" }
-                : {}
+      const defaultPrimaryMaxTokens = primaryBudget?.maxTokens ?? ceiling
+      const effort = kind === "primary" ? primaryEffort(model, fastRecovery) : undefined
+      const native = model.model.options?.providerOptions?.reasoningEffort
+      const flat = effort === undefined ? (explicit ? native : undefined) : effort
       const shaped = yield* shape(
         {
           sessionID: session.id,
@@ -479,9 +492,10 @@ export const layer = Layer.effect(
           options:
             kind === "primary"
               ? {
-                  maxTokens:
-                    outputLimitRetry > 0 ? Math.max(defaultPrimaryMaxTokens, 16_384) : defaultPrimaryMaxTokens,
-                  ...explicitEffortOptions,
+                  maxTokens: fastRecovery ? Math.min(ceiling, 16_384) : defaultPrimaryMaxTokens,
+                  ...(typeof flat === "string" && (typeof native === "string" || fastRecovery)
+                    ? { reasoningEffort: flat }
+                    : {}),
                 }
               : kind === "compaction"
                 ? { maxTokens: outputLimit(model.limit, input.inputTokens) }
@@ -500,20 +514,26 @@ export const layer = Layer.effect(
       )
       const entries = Object.entries(shaped.options)
       const generation = Object.fromEntries(entries.filter(([k]) => GENERATION_KEYS.has(k))) as GenerationOptionsFields
-      const providerOptions = Object.fromEntries(entries.filter(([k]) => !GENERATION_KEYS.has(k)))
+      const shapedOptions = Object.fromEntries(entries.filter(([k]) => !GENERATION_KEYS.has(k)))
+      const providerOptions = effort === undefined
+        ? shapedOptions
+        : Variant.restrictEffort({ settings: shapedOptions }, effort).settings ?? {}
       const affinity = SessionAffinity.get(session)
       const cfAttempt = kind === "primary" ? LarpcodeJbEnforce.contentFilterAttemptFor(session.id) : 0
       const strippedMetaMessages = shaped.messages.map((message) => {
         const { metadata, ...rest } = message
         return metadata === undefined ? message : Message.make(rest)
       })
+      const messages = kind === "primary"
+        ? compatibleEffortHistory(strippedMetaMessages, model, effort === null)
+        : strippedMetaMessages
       const visionBridgedMessages = yield* Effect.tryPromise(() =>
         GambiarraVisionBridge.resolveUnsupportedImagesWithVision(
-          strippedMetaMessages,
+          messages,
           model.capabilities,
           model.model.provider,
         ),
-      ).pipe(Effect.catch(() => Effect.succeed(strippedMetaMessages)))
+      ).pipe(Effect.catch(() => Effect.succeed(messages)))
       const base = ai.request({
         model: model.model,
         headers: {
@@ -560,9 +580,11 @@ export const layer = Layer.effect(
         modelHook.baseURL !== undefined && modelHook.baseURL !== baseURL
           ? base.model.route.with({ endpoint: { baseURL: modelHook.baseURL } })
           : base.model.route
+      // An endpoint-only change must not reapply a discarded route preset.
+      const runtime = route === base.model.route ? base.model : new LanguageModel({ ...LanguageModel.input(base.model), route })
       const request = {
         ...base,
-        model: route === base.model.route ? base.model : LanguageModel.update(base.model, { route }),
+        model: effort === undefined ? runtime : Variant.restrictModel(runtime, effort),
         headers: Object.keys(modelHook.headers).length === 0 ? undefined : modelHook.headers,
       }
       const hasHttpHooks =

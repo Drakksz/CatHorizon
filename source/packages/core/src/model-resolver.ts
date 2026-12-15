@@ -9,7 +9,6 @@ import {
   ImageModelSchema,
   LanguageModel,
   ProviderConfigurationError,
-  ReasoningEfforts,
   type ProviderPackage,
 } from "@opencode/ai/effect"
 import { Auth, mergeTransport } from "@opencode/ai/route"
@@ -20,7 +19,6 @@ import { Integration } from "./integration.js"
 import { Capabilities, Compatibility, ID, Info, Model, Ref, VariantID } from "./model.js"
 import type { RuntimeInfo } from "./model.js"
 import { Npm } from "@opencode/util/npm"
-import { isRecord } from "@opencode/util/record"
 import { Provider } from "./provider.js"
 import { Variant } from "./variant.js"
 
@@ -126,6 +124,8 @@ export interface Resolved {
   readonly ref: Ref
   /** Catalog capabilities used to shape requests before provider lowering. */
   readonly capabilities: Capabilities
+  /** Enabled native values, after catalog exclusions and custom effort mappings. */
+  readonly effortLevels?: readonly string[]
   /** Catalog pricing in dollars per million tokens. */
   readonly cost: Info["cost"]
   /** Catalog token limits used by Core for context management. */
@@ -163,66 +163,87 @@ export class Service extends Context.Service<Service, Interface>()("@opencode/Mo
 
 const UNIVERSAL_EFFORT_FALLBACKS: Record<string, readonly string[]> = {
   fast: ["none", "minimal", "low"],
+  none: ["none"],
+  minimal: ["minimal"],
   low: ["low", "minimal"],
-  balanced: ["medium", "low"],
+  balanced: ["balanced", "medium", "low"],
   medium: ["medium", "low"],
+  thinking: ["thinking"],
   high: ["high", "thinking", "medium"],
 }
 
 // A body override is applied *after* protocol lowering. Remove just the inherited effort
 // when a selected variant supplies it, leaving variant.body last and native updates intact.
-function inheritedBody(body: Info["body"], effort: unknown) {
-  if (!body || typeof effort !== "string") return body
-  if (typeof body.reasoning_effort === "string") body = Struct.omit(body, ["reasoning_effort"])
-  if (isRecord(body.reasoning) && typeof body.reasoning.effort === "string") {
-    const reasoning = Struct.omit(body.reasoning, ["effort"])
-    return Object.keys(reasoning).length ? { ...body, reasoning } : Struct.omit(body, ["reasoning"])
+function inheritedControls(model: Info, variant: Info["variants"][number]) {
+  let { settings, body } = model
+  const next = variant.settings
+  const thinking = variant.body?.thinking ?? next?.thinking
+  if (thinking?.type === "disabled" || next?.enableThinking === false || next?.reasoning?.enabled === false) {
+    return Variant.restrictEffort(model, null)
   }
-  return body
+  if (body && typeof thinking?.type === "string") {
+    body = Variant.withoutFields(body, "thinking.type")
+    if (thinking.type !== "enabled" || thinking.budgetTokens !== undefined)
+      body = Variant.withoutFields(body, "thinking.budget_tokens")
+  }
+  if (body && (typeof next?.reasoningEffort === "string" || typeof next?.reasoning?.effort === "string"))
+    body = Variant.withoutFields(body, "reasoning_effort", "reasoning.effort")
+  if (body && typeof next?.effort === "string") body = Variant.withoutFields(body, "output_config.effort")
+  if (body && typeof next?.thinkingLevel === "string") body = Variant.withoutFields(body, "generation_config.thinking_level")
+  // Gemini accepts one control at a time. Zero is an explicit budget, not an absent value.
+  const gemini = variant.body?.generationConfig?.thinkingConfig ?? next?.thinkingConfig
+  if (gemini?.thinkingLevel !== undefined || gemini?.thinkingBudget !== undefined) {
+    if (settings) settings = Variant.withoutFields(settings, "thinkingConfig.thinkingLevel", "thinkingConfig.thinkingBudget")
+    if (body) body = Variant.withoutFields(body, "generationConfig.thinkingConfig.thinkingLevel", "generationConfig.thinkingConfig.thinkingBudget")
+  }
+  if (body && next?.thinkingConfig?.includeThoughts !== undefined)
+    body = Variant.withoutFields(body, "generationConfig.thinkingConfig.includeThoughts")
+  return { settings, body }
 }
 
-// Variant resolution adds request-local overlays without changing the committed model snapshot.
-export const withVariant = (
+// Keep a missing effort distinct from a request for the model's default. A route
+// preset (e.g. GPT-5's medium) must not resurrect an unavailable choice.
+const selectVariant = (
   model: Info,
   variantID: VariantID | undefined,
-): Effect.Effect<Info, VariantUnavailableError> => {
-  const id = variantID === "default" ? undefined : variantID
-  if (id === undefined) return Effect.succeed(model)
+): Effect.Effect<{ info: Info; missingEffort: boolean }, VariantUnavailableError> => {
+  if (variantID === undefined || variantID === "default") return Effect.succeed({ info: model, missingEffort: false })
+  const id = variantID.toLowerCase()
   const maximum = Variant.maximumEfforts(id)
-  const available = maximum ? model.variants.filter((item) => item.settings?.disabled !== true) : model.variants
-  let variant = available.find((item) => item.id === id)
+  const available = model.variants.filter(Variant.enabled)
+  let variant = id === "ultra_max" ? undefined : available.find((item) => item.id === variantID)
   if (!variant && (maximum || Object.hasOwn(UNIVERSAL_EFFORT_FALLBACKS, id))) {
     for (const candidate of maximum ?? UNIVERSAL_EFFORT_FALLBACKS[id]) {
-      variant = available.find((item) => (maximum ? item.id.toLowerCase() : item.id) === candidate)
+      variant = available.find((item) => item.id.toLowerCase() === candidate)
       if (variant) break
     }
-    if (!variant) return Effect.succeed(model)
+    // A stale explicit selection must not silently inherit a higher, disabled or unsupported level.
+    if (!variant) return Effect.succeed({ info: { ...model, ...Variant.restrictEffort(model, null) }, missingEffort: true })
   }
   if (!variant)
     return Effect.fail(
       new VariantUnavailableError({
         providerID: model.providerID,
         modelID: model.id,
-        variant: id,
+        variant: variantID,
       }),
     )
-  // Configured variants can advertise a level by ID alone. Ask the protocol for its
-  // spelling instead of assuming every host accepts an OpenAI reasoningEffort.
-  const level = variant.id.toLowerCase()
-  if (maximum && !variant.body && !Object.keys(variant.settings ?? {}).length && ReasoningEfforts.some((id) => id === level)) {
-    const native = Variant.resolve(model, [{ type: "effort", values: [level] }]).find((item) => item.id === level)
-    if (native) variant = { ...native, headers: variant.headers }
-  }
+  variant = Variant.concrete(model, variant)
   // Config accepts unknown variant keys, so drop `cache` here too; a variant can't change the prompt cache.
-  const settings = Provider.modelSettings(variant.settings && Struct.omit(variant.settings, ["cache"]))
-  const body = maximum ? inheritedBody(model.body, settings?.reasoningEffort) : model.body
-  return Effect.succeed({
+  const settings = Provider.modelSettings(variant.settings && Struct.omit(variant.settings, ["cache", "disabled"]))
+  const inherited = inheritedControls(model, variant)
+  const info = {
     ...model,
-    settings: Provider.mergeOverlay(model.settings, settings),
+    settings: Provider.mergeOverlay(inherited.settings, settings),
     headers: Provider.mergeHeaders(model.headers, variant.headers),
-    body: Provider.mergeOverlay(body, variant.body),
-  })
+    body: Provider.mergeOverlay(inherited.body, variant.body),
+  }
+  return Effect.succeed({ info, missingEffort: false })
 }
+
+// Variant resolution adds request-local overlays without changing the committed model snapshot.
+export const withVariant = (model: Info, variantID: VariantID | undefined): Effect.Effect<Info, VariantUnavailableError> =>
+  selectVariant(model, variantID).pipe(Effect.map((selection) => selection.info))
 
 export interface Dependencies {
   readonly loadPackage?: (specifier: string) => Effect.Effect<ProviderPackage.Definition, Provider.LoadError>
@@ -273,20 +294,39 @@ const resolveCatalogModel = Effect.fn("ModelResolver.resolveCatalogModel")(funct
         nativeCredentialSettings(resolved, resolved.package ?? "", credential),
       ) ?? {},
     )
-    return yield* loadAISDK({ ...resolved, settings }).pipe(
+    const runtime = yield* loadAISDK({ ...resolved, settings }).pipe(
       Effect.mapError((error) => initialization(resolved, "init", error.cause)),
     )
+    // Xingchi's Responses relay must receive the current effort at the root by
+    // default. Do not infer native configuration_update support from the GPT
+    // model name; only an explicit compatibility declaration opts into it.
+    if (
+      resolved.providerID === "xingchi" &&
+      ["openai-responses", "open-responses"].includes(runtime.route.protocol) &&
+      resolved.compatibility?.supportsEffortUpdates === undefined &&
+      runtime.capabilities?.reasoning?.updates === undefined
+    ) {
+      return LanguageModel.update(runtime, {
+        capabilities: { ...runtime.capabilities, reasoning: { ...runtime.capabilities?.reasoning, updates: false } },
+      })
+    }
+    return runtime
   }
   const { resolved, configured, module, settings } = yield* loadCatalogPackage(model, credential, dependencies)
   return yield* Effect.try({
     try: () => {
       const runtime = module.model(resolved.modelID ?? resolved.id, settings)
       const timeouts = Provider.timeouts(configured)
+      // The GPT model name alone doesn't establish that a relay understands
+      // configuration_update. Send the current level at the root on Xingchi
+      // unless the route or model explicitly declares update support.
+      const compatibility = resolved.providerID === "xingchi" && runtime.route.protocol === "openai-responses" &&
+        resolved.compatibility?.supportsEffortUpdates === undefined && runtime.capabilities?.reasoning?.updates === undefined
+        ? { ...resolved.compatibility, supportsEffortUpdates: false }
+        : resolved.compatibility
       return LanguageModel.update(runtime, {
         provider: resolved.canonical ?? resolved.providerID,
-        capabilities: resolved.compatibility
-          ? capabilities(runtime.capabilities, resolved.compatibility)
-          : runtime.capabilities,
+        capabilities: compatibility ? capabilities(runtime.capabilities, compatibility) : runtime.capabilities,
         compatibility: resolved.compatibility
           ? Object.assign({}, runtime.compatibility, Struct.omit(resolved.compatibility, CAPABILITY_KEYS))
           : runtime.compatibility,
@@ -493,7 +533,11 @@ export const resolveModel = (
   variant: VariantID | undefined,
   credential?: Credential.Value,
   dependencies?: Dependencies,
-) => withVariant(model, variant).pipe(Effect.flatMap((model) => fromCatalogModel(model, credential, dependencies)))
+) => selectVariant(model, variant).pipe(
+  Effect.flatMap(({ info, missingEffort }) => fromCatalogModel(info, credential, dependencies).pipe(
+    Effect.map((runtime) => missingEffort ? Variant.restrictModel(runtime, null) : runtime),
+  )),
+)
 
 export const hasPackage = (model: Info) => Boolean(model.package)
 
@@ -516,15 +560,13 @@ export const layer = Layer.effect(
         provider?.integrationID ?? Integration.ID.make(selected.providerID),
       )
       const credential = connection ? yield* integrations.connection.resolve(connection) : undefined
-      const selectedVariant = yield* withVariant(selected, variant)
-      const runtimeInfo: RuntimeInfo = {
-        ...selectedVariant,
-        settings: Provider.mergeOverlay(provider?.settings, Provider.modelSettings(selectedVariant.settings)),
-      }
-      return { provider, credential, runtimeInfo }
+      // Merge once, before variant selection, so a removed provider default cannot be reintroduced.
+      const settings = Provider.mergeOverlay(provider?.settings, Provider.modelSettings(selected.settings))
+      const { info: runtimeInfo, missingEffort } = yield* selectVariant({ ...selected, settings }, variant)
+      return { provider, credential, runtimeInfo, missingEffort }
     })
     const load = Effect.fn("ModelResolver.resolveModel")(function* (selected: Info, variant?: VariantID) {
-      const { provider, credential, runtimeInfo } = yield* prepare(selected, variant)
+      const { provider, credential, runtimeInfo, missingEffort } = yield* prepare(selected, variant)
       const model = yield* fromCatalogModel(runtimeInfo, credential, dependencies)
       const runtime =
         provider?.activation === "enabled" &&
@@ -534,13 +576,14 @@ export const layer = Layer.effect(
           ? LanguageModel.update(model, { route: model.route.with({ auth: Auth.none }) })
           : model
       return {
-        model: runtime,
+        model: missingEffort ? Variant.restrictModel(runtime, null) : runtime,
         ref: Ref.make({
           id: selected.id,
           providerID: selected.providerID,
           ...(variant === undefined ? {} : { variant }),
         }),
         capabilities: selected.capabilities,
+        effortLevels: Variant.effortLevels(selected),
         cost: selected.cost,
         limit: selected.limit,
         compaction: runtimeInfo.settings?.compaction,

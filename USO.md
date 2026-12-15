@@ -1,6 +1,31 @@
-# Usar CatHorizon — 0.9.0
+# Usar CatHorizon — 0.10.0
 
-Na [release v0.9.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.9.0), baixe `CatHorizon-Setup.exe` para Windows x64. O instalador já inclui o conteúdo de `CatHorizon-Payload.zip`. [Como conferir o download](ENTREGA.md#conferir-o-download).
+Em [Releases](https://github.com/Drakksz/CatHorizon/releases), confira a versão e baixe `CatHorizon-Setup.exe` para Windows x64. O instalador já inclui o conteúdo de `CatHorizon-Payload.zip`. [Como conferir o download](ENTREGA.md#conferir-o-download).
+
+## Abrir pelo PowerShell
+
+**Interface de terminal (TUI).** Marque **Comando no Terminal** ao instalar. Abra um novo PowerShell na pasta do projeto e execute:
+
+```powershell
+cathorizon
+```
+
+O comando inicia a conversa no próprio terminal, sem abrir a janela gráfica. Se o PowerShell não reconhecer o comando, confira a opção do instalador ou abra `CatHorizon-CLI.cmd` na pasta de instalação.
+
+**Janela gráfica.** Use o atalho **CatHorizon** ou execute o comando abaixo. Se instalou em outra pasta, ajuste o caminho:
+
+```powershell
+Start-Process "$env:LOCALAPPDATA\Programs\CatHorizon\CatHorizon.exe"
+```
+
+O guia interativo não aparece automaticamente, nem na primeira abertura. Para iniciá-lo, escolha **Studio > Uso & Handoff > Reabrir guia** e clique em **Começar guia**.
+
+## Minimizar ou sair
+
+- **Para deixar as tarefas em execução**, clique no **X** da janela principal ou pressione **Alt+F4**. Com a interface carregada, a janela minimiza na barra de tarefas. Clique no ícone, use o atalho ou execute novamente o comando da janela. No mesmo perfil, o CatHorizon restaura a janela existente.
+- **Para encerrar**, clique em **Sair** ou pressione **Ctrl+Shift+Q**. A confirmação interrompe as tarefas em andamento. Se quiser mantê-las, cancele e minimize. Se aparecer um aviso de falha ao salvar, cancele a saída e guarde o texto antes de tentar novamente.
+
+Ao abrir a janela depois de sair, o CatHorizon tenta recuperar as abas do motor local, a conversa ativa e o texto dos rascunhos no mesmo perfil. A cópia de recuperação em `%LOCALAPPDATA%\CatHorizon\state\desktop-workspace.json` tem limite de **8 MiB no total**. Ela pode conter texto não enviado e anexos. Mantenha esse arquivo privado. Confira o texto e os anexos antes de enviar. A recuperação não retoma tarefas interrompidas.
 
 ## Perguntas no chat
 
@@ -10,7 +35,6 @@ Leia o enunciado e escolha uma opção ou digite uma resposta própria. Para sel
 
 - **Ctrl+Shift+E** melhora só o rascunho. Com o **Enhancer** ligado, a tentativa de enviar também propõe uma melhoria quando aplicável. Revise no próprio editor. Clique em **Enviar** ou use **Enter** para confirmar. **Restaurar original** recupera o texto anterior à melhoria. Durante o processamento, use **Cancelar** ou **Enviar direto**.
 - A seta do **Enhancer** abre os quatro modos e as regras personalizadas. **Envio automático** vem desligado. Ao ativá-lo, a proposta gerada ao enviar aguarda cinco segundos. **Pausar**, **Esc**, editar o texto ou sair da janela interrompe a contagem. O atalho de melhoria manual nunca inicia a contagem.
-- Em **Effort**, **Ultra Max** escolhe `max` quando disponível, depois `xhigh` ou o nível reconhecido compatível. A indicação ao lado de Ultra Max mostra a variante do catálogo, não uma medição interna do provedor. **Default** conserva o padrão do modelo.
 
 **Exemplo:** depois de “Crie um filtro de datas”, escreva “agora só no celular”. O Enhancer pode propor “Considere o filtro de datas apenas no celular.” Para deixar o tema anterior de lado, comece com “Outro assunto:”. O histórico da revisão considera até seis mensagens úteis nas últimas 24 mensagens de usuário e assistente da sessão. Confirmações curtas e mensagens desfeitas ficam de fora.
 
@@ -18,10 +42,26 @@ Leia o enunciado e escolha uma opção ou digite uma resposta própria. Para sel
 
 **Privacidade:** a melhoria manual ou automática pode consultar Kilo e Vireonix em paralelo, com Pollinations e OVHcloud como alternativas. O rascunho, regras, nomes de anexos, informações do projeto e trechos da conversa podem sair do computador antes de você confirmar o envio ao chat. A indicação **Local** identifica a proposta gerada localmente após as tentativas remotas. Para dispensar a melhoria de um pedido, inclua `#raw` no texto e envie normalmente. Isso não impede o envio da mensagem ao modelo da conversa.
 
+### Níveis de esforço
+
+Clique no nível de esforço ao lado do modelo, por exemplo **Padrão**. **Níveis do modelo** lista todos os níveis disponíveis, inclusive os nomes próprios do provedor. A lista varia com o modelo selecionado.
+
+- **Ultra Max** escolhe automaticamente o maior nível reconhecido a cada troca de modelo. Por exemplo, se o primeiro oferece `max` e o segundo vai até `xhigh`, a indicação muda de **Ultra Max · max** para **Ultra Max · xhigh**. Ao voltar ao primeiro, o ajuste volta a `max`.
+- **Escolha manual:** clique no nível desejado na lista. Isso desativa o máximo automático, mesmo que você escolha `max`. Para reativá-lo, selecione **Ultra Max** no controle de esforço.
+- **Padrão** usa o esforço padrão do modelo. Se o catálogo não anunciar níveis, esse é o comportamento do envio. Se houver apenas nomes sem uma ordem conhecida, escolha manualmente ou use **Padrão**.
+
+Ao trocar de `xhigh` para `max` no Xingchi com a API Responses, o CatHorizon envia o nível atual em `reasoning.effort`. Se a conexão declarar suporte a atualizações de esforço no histórico, o pedido pode trazer o nível inicial nesse campo e o atual em `configuration_update`. O editor mostra a variante do catálogo. Um limite informado em execução pode reduzir `max` para `xhigh`, por exemplo. A indicação não mede o processamento interno do provedor.
+
+Uma mudança de esforço vale para o próximo pedido. Se o modelo já estiver gerando uma resposta, a mudança não altera o pedido enviado. Quando o limite de saída é atingido antes de aparecer texto, as novas tentativas da conversa mantêm a escolha explícita, dentro dos limites do modelo.
+
 ## Infinity Matrix e pets
 
 - Em **Configurações > Aparência**, escolha **Infinity Matrix V5** ou Aurora, Órbita, Solar, Sakura e Glacial. O controle **Matrix animada de fundo** permite usar qualquer paleta sem a chuva.
 - Abra **Pets** e escolha **Gato**, **Cachorro** ou **Gato + cachorro**. A prévia acompanha as opções de escala, posição e brilho. Os pets ficam na janela do aplicativo e saem do caminho durante as perguntas. **Desativar pets** mantém a escolha depois de recarregar.
+
+## Histórico 0.9.0
+
+A [release v0.9.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.9.0) introduziu a revisão contextual editável, alterações nas perguntas, a prioridade de `max` no Ultra Max, as paletas Infinity Matrix e o novo desenho dos pets. Consulte as [notas da 0.9.0](analysis/release-0.9.0-release-notes.md).
 
 ## Histórico 0.8.2
 
@@ -588,16 +628,20 @@ O wizard conserva as três opções do original:
   quando ausente e disponibiliza o Tor empacotado. O instalador usa o componente
   oficial assinado e reutiliza a instalação existente quando presente.
   Quando precisa instalar, o MSI oficial usa modo passivo; o UAC normal do
-  Windows pode solicitar elevação. O fluxo abre a interface WARP se estiver
-  fechada e verifica `Connected`, proxy pronto e GUI em execução antes de
-  informar conclusão.
+  Windows pode solicitar elevação. O instalador verifica `Connected` e o proxy.
+  Na inicialização com WARP selecionado, o CatHorizon também abre a interface
+  Cloudflare se estiver fechada e verifica se ela está em execução.
 - **Atalhos no Windows:** acrescenta o atalho da Área de Trabalho. Os atalhos
   de aplicativo e terminal também ficam no Menu Iniciar. Os atalhos gráficos
   iniciam sem console; o atalho de terminal mantém a janela aberta para a CLI.
 - **Comando no Terminal:** acrescenta `bin` da instalação ao PATH do usuário.
   Abra outro terminal depois da instalação para usar `cathorizon`.
 
-Para reinstalar, feche o CatHorizon antes de executar o setup. Terminais e
+Antes de atualizar, aguarde as tarefas terminarem e guarde os rascunhos importantes.
+Na `0.9.0`, feche a janela pelo **X**. Na `0.10.0`, escolha **Sair** ou pressione
+**Ctrl+Shift+Q** e confirme: o **X** minimiza a janela já carregada. Só então execute
+`CatHorizon-Setup.exe`. A recuperação automática de abas depende de uma cópia
+salva pela `0.10.0` e não recupera rascunhos perdidos na versão anterior. Terminais e
 watchers que mantêm somente a pasta aberta podem continuar em execução. O
 instalador preserva as entradas substituídas em uma pasta `.cathorizon-backup-*`
 ao lado da instalação e tenta restaurá-las se a publicação dos arquivos falhar.
