@@ -2,6 +2,8 @@
 
 Em [Releases](https://github.com/Drakksz/CatHorizon/releases), confira a versão e baixe `CatHorizon-Setup.exe` para Windows x64. O instalador já inclui o conteúdo de `CatHorizon-Payload.zip`. [Como conferir o download](ENTREGA.md#conferir-o-download).
 
+A [0.10.1](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.1) está publicada como estável. Na entrega deste computador, `Desktop/CatHorizon-0.10.1` contém somente o instalador conferido. A instalação continua manual; o aplicativo em uso não foi atualizado nem encerrado pela entrega.
+
 ## Abrir pelo PowerShell
 
 **Interface de terminal (TUI).** Marque **Comando no Terminal** ao instalar. Abra um novo PowerShell na pasta do projeto e execute:

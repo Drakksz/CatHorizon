@@ -1,0 +1,216 @@
+{
+  "bytes": 36365049040,
+  "executed": true,
+  "files": 31247,
+  "groups": [
+    {
+      "bytes": 696101207,
+      "files": 1327,
+      "path": "source/.cathorizon-build/20261212-111422-699f40",
+      "preserved": 0
+    },
+    {
+      "bytes": 696102231,
+      "files": 1327,
+      "path": "source/.cathorizon-build/20261212-145748-8ef192",
+      "preserved": 0
+    },
+    {
+      "bytes": 696102231,
+      "files": 1327,
+      "path": "source/.cathorizon-build/20261213-093115-c26904",
+      "preserved": 0
+    },
+    {
+      "bytes": 8632166,
+      "files": 480,
+      "path": "source/.cathorizon-build/20261213-102645-7386ef",
+      "preserved": 0
+    },
+    {
+      "bytes": 696348478,
+      "files": 1327,
+      "path": "source/.cathorizon-build/20261213-111511-38daf0",
+      "preserved": 0
+    },
+    {
+      "bytes": 696530379,
+      "files": 1327,
+      "path": "source/.cathorizon-build/20261213-215836-3e53cf",
+      "preserved": 0
+    },
+    {
+      "bytes": 696625865,
+      "files": 1327,
+      "path": "source/.cathorizon-build/20261214-093057-2fe42a",
+      "preserved": 0
+    },
+    {
+      "bytes": 696625865,
+      "files": 1327,
+      "path": "source/.cathorizon-build/20261214-095409-bd582c",
+      "preserved": 0
+    },
+    {
+      "bytes": 696626158,
+      "files": 1327,
+      "path": "source/.cathorizon-build/20261214-100831-7e5045",
+      "preserved": 0
+    },
+    {
+      "bytes": 696627182,
+      "files": 1327,
+      "path": "source/.cathorizon-build/20261214-185843-1109c8",
+      "preserved": 0
+    },
+    {
+      "bytes": 696660756,
+      "files": 1327,
+      "path": "source/.cathorizon-build/20261214-194218-83a7a0",
+      "preserved": 0
+    },
+    {
+      "bytes": 696663767,
+      "files": 1327,
+      "path": "source/.cathorizon-build/20261214-195519-b47daa",
+      "preserved": 0
+    },
+    {
+      "bytes": 696663767,
+      "files": 1327,
+      "path": "source/.cathorizon-build/20261214-204815-8a9c5a",
+      "preserved": 0
+    },
+    {
+      "bytes": 696690702,
+      "files": 1327,
+      "path": "source/.cathorizon-build/20261216-112948-9921fa",
+      "preserved": 0
+    },
+    {
+      "bytes": 1354302855,
+      "files": 49,
+      "path": "dist/release-0.10.0",
+      "preserved": 0
+    },
+    {
+      "bytes": 708527610,
+      "files": 2,
+      "path": "dist/release-0.10.0-candidate-6",
+      "preserved": 0
+    },
+    {
+      "bytes": 708545983,
+      "files": 2,
+      "path": "dist/release-0.10.0-candidate-7",
+      "preserved": 0
+    },
+    {
+      "bytes": 1349939957,
+      "files": 49,
+      "path": "dist/release-0.10.1",
+      "preserved": 0
+    },
+    {
+      "bytes": 1261682309,
+      "files": 42,
+      "path": "dist/release-0.10.1-candidate-1",
+      "preserved": 0
+    },
+    {
+      "bytes": 1352310026,
+      "files": 50,
+      "path": "dist/release-0.8.0",
+      "preserved": 0
+    },
+    {
+      "bytes": 1352226097,
+      "files": 48,
+      "path": "dist/release-0.8.0-candidate-1",
+      "preserved": 0
+    },
+    {
+      "bytes": 794787863,
+      "files": 7,
+      "path": "dist/release-0.8.1",
+      "preserved": 0
+    },
+    {
+      "bytes": 1352455909,
+      "files": 47,
+      "path": "dist/release-0.8.1-candidate-1",
+      "preserved": 0
+    },
+    {
+      "bytes": 1353186087,
+      "files": 48,
+      "path": "dist/release-0.8.2",
+      "preserved": 0
+    },
+    {
+      "bytes": 1353790823,
+      "files": 49,
+      "path": "dist/release-0.8.2-candidate-1",
+      "preserved": 0
+    },
+    {
+      "bytes": 1353173736,
+      "files": 48,
+      "path": "dist/release-0.8.2-candidate-2",
+      "preserved": 0
+    },
+    {
+      "bytes": 1353728416,
+      "files": 50,
+      "path": "dist/release-0.9.0",
+      "preserved": 0
+    },
+    {
+      "bytes": 1353701733,
+      "files": 48,
+      "path": "dist/release-0.9.0-candidate-1",
+      "preserved": 0
+    },
+    {
+      "bytes": 3388429759,
+      "files": 6364,
+      "path": "native/desktop/target",
+      "preserved": 0
+    },
+    {
+      "bytes": 4747988527,
+      "files": 5416,
+      "path": "native/installer/target",
+      "preserved": 0
+    },
+    {
+      "bytes": 570475089,
+      "files": 1140,
+      "path": "dist/native-0.8.2",
+      "preserved": 0
+    },
+    {
+      "bytes": 2168832,
+      "files": 1,
+      "path": "dist/native",
+      "preserved": 0
+    },
+    {
+      "bytes": 797542003,
+      "files": 28,
+      "path": "Desktop/CatHorizon-0.10.0",
+      "preserved": 0
+    },
+    {
+      "bytes": 793084672,
+      "files": 28,
+      "path": "analysis/qa-0101-assets",
+      "preserved": 0
+    }
+  ],
+  "plan_sha256": "cf32e7fea29927928be15cc5f11db0d038ba4df7e13a4011fa84327fc421a3ae",
+  "published_setup_verified": true,
+  "scope": "Identified generated files only; logical bytes.",
+  "setup_sha256": "e09149a7578c453bc15e47ecefd8ceb9ec08e8146c1ed9058ef695a76d0e58f1",
+  "version": "0.10.1"
+}

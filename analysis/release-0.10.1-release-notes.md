@@ -19,3 +19,7 @@ Baixe **CatHorizon-Setup.exe**. O instalador já inclui o pacote completo. Confi
 - O terminal exibe o gato pixelado centralizado conforme a largura disponível. O README agora apresenta o programa, a instalação e o uso.
 
 [Guia de uso](https://github.com/Drakksz/CatHorizon/blob/v0.10.1/USO.md) · [Validação e limites](https://github.com/Drakksz/CatHorizon/blob/v0.10.1/analysis/version-0.10.1-validation.md)
+
+## Registro posterior na branch
+
+A `v0.10.1` foi publicada stable/latest no commit `6f906af3f7795030a2e3f9f6eb8f4d1a1a40f08f`, com [28 anexos conferidos](release-0.10.1-publication-verification.json). O Setup foi entregue sozinho no Desktop; a instalação permanece manual. A [limpeza identificada](release-0.10.1-cleanup-preservation.json) preservou fontes e pacote instalado. Esta seção atualiza somente a branch: o texto da release, a tag, o ZIP de fontes e os anexos públicos mantêm o freeze original.

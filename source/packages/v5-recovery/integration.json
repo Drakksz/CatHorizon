@@ -22969,7 +22969,7 @@
     }
   ],
   "sourceArchive": {
-    "requiredInputFiles": 5047,
+    "requiredInputFiles": 5054,
     "missingOrExcluded": [],
     "externalRecoveredTreeRequiredForBuild": false,
     "compiledInputManifest": "analysis/release-0.10.1-engine-inputs.json",
@@ -23256,6 +23256,33 @@
       "publicReportSanitized": false
     },
     {
+      "path": "analysis/release-0.10.1-cleanup-failed-packaging.json",
+      "sha256": "acbd8d50de772aed562600521c26a2146f091aa22ea3b5c259eeb1603e1f138b",
+      "bytes": 267,
+      "reason": "Completed 0.10.1 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "acbd8d50de772aed562600521c26a2146f091aa22ea3b5c259eeb1603e1f138b",
+      "localBytes": 267,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.10.1-cleanup-preservation.json",
+      "sha256": "760409b023f6313b11cde750b369321bb92d12e51c21c4242ba28c8d9017645e",
+      "bytes": 927,
+      "reason": "Completed 0.10.1 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "760409b023f6313b11cde750b369321bb92d12e51c21c4242ba28c8d9017645e",
+      "localBytes": 927,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.10.1-cleanup.json",
+      "sha256": "47671ada077935833290c5d74e42699d6074149d89421d0a6c56dec462dc79e6",
+      "bytes": 4842,
+      "reason": "Completed 0.10.1 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "47671ada077935833290c5d74e42699d6074149d89421d0a6c56dec462dc79e6",
+      "localBytes": 4842,
+      "publicReportSanitized": false
+    },
+    {
       "path": "analysis/release-0.10.1-compiled-contracts.json",
       "sha256": "455561f5857c61633ec5e512a9206aaf30c4add4e88c0d53729d0d2739959674",
       "bytes": 2704,
@@ -23274,12 +23301,39 @@
       "publicReportSanitized": false
     },
     {
+      "path": "analysis/release-0.10.1-delivery-review.json",
+      "sha256": "1ec90fd242161d2296e19ba30a8aa18b9453ae95c6e823abe50832d37781889f",
+      "bytes": 4947,
+      "reason": "Completed 0.10.1 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "1ec90fd242161d2296e19ba30a8aa18b9453ae95c6e823abe50832d37781889f",
+      "localBytes": 4947,
+      "publicReportSanitized": false
+    },
+    {
       "path": "analysis/release-0.10.1-docs-final.json",
       "sha256": "40b45d6d997d3211279b23ed61cd5b14dea4d00f31317642915617e7c810e5b9",
       "bytes": 1392,
       "reason": "Completed 0.10.1 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "40b45d6d997d3211279b23ed61cd5b14dea4d00f31317642915617e7c810e5b9",
       "localBytes": 1392,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.10.1-docs-published-final.json",
+      "sha256": "8f2675a72fac84a25b1e4b64c49c13507e7058e93af9a8cea9517245330ba0a7",
+      "bytes": 4430,
+      "reason": "Completed 0.10.1 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "8f2675a72fac84a25b1e4b64c49c13507e7058e93af9a8cea9517245330ba0a7",
+      "localBytes": 4430,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.10.1-docs-published.json",
+      "sha256": "113071f2765e8028070af425833cdb7e7cbc0571d1720c4783be1ead428f52a9",
+      "bytes": 3395,
+      "reason": "Completed 0.10.1 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "113071f2765e8028070af425833cdb7e7cbc0571d1720c4783be1ead428f52a9",
+      "localBytes": 3395,
       "publicReportSanitized": false
     },
     {
@@ -23337,12 +23391,21 @@
       "publicReportSanitized": false
     },
     {
-      "path": "analysis/release-0.10.1-release-notes.md",
-      "sha256": "e4ca5fed7bf88314eef795a8c4e50bb2d73df735e653d7a6dbf418f4b3c6a31b",
-      "bytes": 2207,
+      "path": "analysis/release-0.10.1-publication-verification.json",
+      "sha256": "ce2d8c74de7ff8f3f2c46fbccbd204fb6c8c3a59e39c7f6d8f218c28cc8b14e2",
+      "bytes": 9135,
       "reason": "Completed 0.10.1 evidence selected by the coordinator; retain scope and failures",
-      "localSha256": "e4ca5fed7bf88314eef795a8c4e50bb2d73df735e653d7a6dbf418f4b3c6a31b",
-      "localBytes": 2207,
+      "localSha256": "ce2d8c74de7ff8f3f2c46fbccbd204fb6c8c3a59e39c7f6d8f218c28cc8b14e2",
+      "localBytes": 9135,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.10.1-release-notes.md",
+      "sha256": "88e136a008ce0fbf4b61738ca42a351eab1a1bd7d41bfded7dc430b42262649a",
+      "bytes": 2719,
+      "reason": "Completed 0.10.1 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "88e136a008ce0fbf4b61738ca42a351eab1a1bd7d41bfded7dc430b42262649a",
+      "localBytes": 2719,
       "publicReportSanitized": false
     },
     {
@@ -25804,11 +25867,11 @@
     },
     {
       "path": "analysis/version-0.10.1-validation.md",
-      "sha256": "3a92e674aab534105dfa2f4be0a3f66081e9a615cb3e61b3bf1486ea69e43146",
-      "bytes": 5764,
+      "sha256": "cf20110ea30f58adf48655d4eec9fb11125c6c168449b940029f09b874a88001",
+      "bytes": 9652,
       "reason": "Completed 0.10.1 evidence selected by the coordinator; retain scope and failures",
-      "localSha256": "3a92e674aab534105dfa2f4be0a3f66081e9a615cb3e61b3bf1486ea69e43146",
-      "localBytes": 5764,
+      "localSha256": "cf20110ea30f58adf48655d4eec9fb11125c6c168449b940029f09b874a88001",
+      "localBytes": 9652,
       "publicReportSanitized": false
     },
     {

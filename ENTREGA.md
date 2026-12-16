@@ -5,7 +5,20 @@ Consulte os [resultados e limites](analysis/version-0.10.1-validation.md) e as
 [notas da versão](analysis/release-0.10.1-release-notes.md). A validação do instalador
 e o recibo da publicação são independentes.
 
-Distribuição durante o empacotamento: `dist/release-0.10.1`. O instalador é
+A `v0.10.1` foi publicada stable/latest no commit `6f906af3f7795030a2e3f9f6eb8f4d1a1a40f08f`.
+O [recibo remoto](analysis/release-0.10.1-publication-verification.json) confirma
+28/28 anexos por tamanho e SHA-256, com `release.json` e `SHA256SUMS` baixados
+e idênticos byte a byte. A instalação real permanece manual.
+
+O destino local é `Desktop/CatHorizon-0.10.1/CatHorizon-Setup.exe`, único arquivo
+da pasta, com 352.746.496 bytes e SHA-256
+`e09149a7578c453bc15e47ecefd8ceb9ec08e8146c1ed9058ef695a76d0e58f1`.
+O aplicativo em uso não foi encerrado nem atualizado.
+
+Distribuição durante o empacotamento: `dist/release-0.10.1`, removida após a
+conferência remota. Para usar os comandos abaixo, baixe os anexos da release
+em uma pasta nova e substitua `dist/release-0.10.1` nos comandos abaixo pela
+pasta escolhida. O instalador é
 `CatHorizon-Setup.exe`; os arquivos de distribuição são `CatHorizon-Payload.zip`
 e `CatHorizon-Source.zip`. O payload tem 39 arquivos. Valide a pasta final com:
 
@@ -26,6 +39,21 @@ pelo **X**; na 0.10.0, use **Ctrl+Shift+Q**. Na 0.10.1 também é possível usar
 Os manifestos `release.json` e `SHA256SUMS` são verificados offline. A prova do
 wizard WebView2 intercepta a instalação e não altera o computador. Instalação
 real, publicação remota e QA nativo hospedado têm recibos separados.
+
+### Limpeza identificada e preservação
+
+Os [dois escopos de limpeza](analysis/release-0.10.1-cleanup-preservation.json)
+removeram 31.290 arquivos gerados, 37.717.174.821 bytes lógicos. A conferência
+antes/depois aprovou 13.322 inputs públicos, 13.323 arquivos do snapshot e 40
+arquivos instalados. Foram arquivados 42 logs e os metadados necessários.
+Perfil, DB, JSONC e referências externas ficaram fora da seleção, sem leitura.
+Os totais não medem espaço físico liberado. Fontes e dependências preservadas
+continuam disponíveis para desenvolvimento; outputs locais removidos não são
+pré-requisito para reconstruções futuras.
+
+Tag, Source ZIP e 28 anexos mantêm o freeze pré-publicação. Estes textos e
+recibos posteriores atualizam somente a branch; o [recibo documental final](analysis/release-0.10.1-docs-published-final.json)
+identifica essa revisão, sem recompor os pacotes.
 
 ## CatHorizon 0.8.2 — tamanho do chat e estabilidade geral
 

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "version": "0.10.1",
+  "phase": "post-publication-delivery-review",
+  "coordinator": "Integração, commit e push do snapshot validado, publicação e conferência remota, entrega manual e limpeza identificada.",
+  "release_commit": "6f906af3f7795030a2e3f9f6eb8f4d1a1a40f08f",
+  "original_team_receipt": "analysis/release-0.10.1-team.json",
+  "availability": "Os cinco responsáveis anteriores concluíram antes da publicação. O checkpoint não continha seus IDs; cinco sessões de revisão foram recompostas e todas devolveram resultados. Os mesmos cinco revisores foram reutilizados após a correção do modelo solicitada pelo usuário.",
+  "model_selection": {
+    "initial_requested": "12zx/gpt-6.3-astra#max",
+    "latest_requested": "ominiai/gpt-6.1-sol#max",
+    "catalog_confirmed": true,
+    "same_five_sessions_received_correction": true,
+    "new_12zx_calls_after_correction": 0,
+    "limit": "O modelo e a variante foram argumentos explícitos das chamadas. Não se atesta o esforço físico remoto nem se reatribui o provedor de execuções já iniciadas."
+  },
+  "auxiliaries": [
+    {
+      "number": 1,
+      "scope": "Procedência e entrega congelada",
+      "status": "completed",
+      "result": "Nenhum bloqueador no escopo. Reconferiu 1.830 fontes e 2.986 assets, manifesto/motor, baseline de 26 blobs, 369 registros históricos, versão 0.10.1 e WIRE_VERSION=2.3.0. Não reexecutou a entrega integral nem validou o remoto."
+    },
+    {
+      "number": 2,
+      "scope": "Evidências de abas, Enhancer e esforço",
+      "status": "completed",
+      "result": "Nenhum bloqueador no escopo. Revisou 12 casos de abas, 34 de Enhancer, 18 de esforço nas duas rotas e sete turnos. Distinguiu recuperação automática/opt-in, fechamento intencional, edição concorrente e esforço manual/automático. Revisão estática dos recibos e harnesses, sem nova execução."
+    },
+    {
+      "number": 3,
+      "scope": "Host e instalador",
+      "status": "completed",
+      "result": "Nenhum bloqueador no escopo. Conferiu vínculos dos recibos de host/motor/payload/Setup, minimização e saída natural na VM e 13 checks do wizard sem instalar. O Explorer visual não foi clicado; o atalho abriu confirmação e foi cancelado, sem aceite pelo atalho na VM."
+    },
+    {
+      "number": 4,
+      "scope": "Segurança e recibos da limpeza",
+      "status": "completed",
+      "result": "Confirmou a ordem recover antes da limpeza geral, gates de publicação/Setup e total disjunto. Exigiu preservar logs e inventário individual, feito pelo wrapper privado. Encontrou uma comparação estrita que recusaria os recibos novos; somente o wrapper foi corrigido e passou em oito testes offline. Tools e artefatos publicados ficaram intactos."
+    },
+    {
+      "number": 5,
+      "scope": "Publicação e documentos",
+      "status": "completed",
+      "result": "Nenhum bloqueador novo nos verificadores/docs. Revisou os guards de inventário de 28 anexos, digest/tamanho e igualdade dos manifestos, fluxo de promoção e Setup sem instalação. Alertou para concluir verificação local antes da limpeza e atualizar deliveryInputs dos documentos da branch. Na revisão posterior, delimitou esse escopo estático e pediu instrução explícita para substituir o caminho do download nos comandos; a coordenação ajustou os textos. Não consultou o remoto nem executou rehash ou mutações remotas."
+    }
+  ],
+  "coordinator_verification": {
+    "publication_receipt": "analysis/release-0.10.1-publication-verification.json",
+    "assets_matched": 28,
+    "downloaded_manifests_byte_equal": true,
+    "standalone_setup_sha256": "e09149a7578c453bc15e47ecefd8ceb9ec08e8146c1ed9058ef695a76d0e58f1",
+    "cleanup_receipt": "analysis/release-0.10.1-cleanup-preservation.json",
+    "public_inputs_preserved": 13322,
+    "snapshot_files_preserved": 13323,
+    "installed_package_files_preserved": 40,
+    "cleanup_total_files": 31290,
+    "cleanup_total_logical_bytes": 37717174821,
+    "build_logs_archived": 42
+  },
+  "workflow_limits": {
+    "skills_used": ["100x-continue", "caveman", "ultracave"],
+    "superpowers_available": false,
+    "ai_memory_tools_available": false,
+    "dedicated_100x_judge_configured": false,
+    "dedicated_100x_review_call": "configured:false; via:none",
+    "formal_100x_finish": "Refused by finish --check: missing property ledger, recorded polish passes and required run fields. No approvals or failure demonstrations were fabricated.",
+    "scope": "As cinco revisões do projeto não são rodadas do juiz dedicado 100x nem reexecuções de todos os testes."
+  },
+  "scope": "Recibo da branch após a publicação; não modifica o registro original da equipe, a tag, o ZIP de fontes ou os 28 anexos. Nenhuma instalação pessoal, inferência externa, leitura de perfil/DB/JSONC ou encerramento do aplicativo ativo. Bytes de limpeza são lógicos, não espaço físico."
+}

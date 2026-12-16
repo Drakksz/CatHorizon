@@ -12,6 +12,8 @@
 
 Peça a um agente para explicar o código do seu projeto, corrigir um erro ou escrever testes. Você escolhe o modelo, define as permissões das ferramentas e pode retomar uma conversa depois. No **CatHorizon Studio**, acompanhe o consumo de tokens e personalize a interface.
 
+Versão estável: [0.10.1 para Windows x64](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.1).
+
 ## Primeiros passos
 
 1. No Windows 10 ou 11 x64 com WebView2 Runtime, baixe `CatHorizon-Setup.exe` na [página de download](https://github.com/Drakksz/CatHorizon/releases/latest). [Confira o SHA-256](ENTREGA.md#conferir-o-download) antes de executar o instalador. Para usar o terminal, marque **Comando no Terminal**.

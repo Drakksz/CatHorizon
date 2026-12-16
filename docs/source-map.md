@@ -4,6 +4,8 @@
 
 Os destinos abaixo identificam seções de `source/packages/v5-web/assets/docs/index.html`. Os caminhos `_assets/` são relativos a `source/packages/v5-web/assets/`. O mapa descreve o código-fonte da `0.10.1`.
 
+A tag [v0.10.1](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.1) permanece no commit `6f906af3f7795030a2e3f9f6eb8f4d1a1a40f08f`, com o [freeze dos oito textos](../analysis/release-0.10.1-docs-final.json) e os pacotes originais. O [recibo posterior](../analysis/release-0.10.1-docs-published-final.json) identifica os documentos atuais da branch. A [limpeza identificada](../analysis/release-0.10.1-cleanup-preservation.json) removeu outputs gerados após conferir os anexos remotos; fontes e inputs compilados foram preservados.
+
 | Seção | Onde conferir o comportamento |
 | --- | --- |
 | PowerShell (`#instalacao-powershell`) | `native/installer/ui/index.html` oferece **Comando no Terminal**. `tools/package_release.py` gera `bin/cathorizon.cmd` e `CatHorizon-CLI.cmd`. O comando `cathorizon` sem argumentos inicia a interface de terminal em `source/packages/cli/src/commands/handlers/default.ts`. Na instalação padrão, `Start-Process "$env:LOCALAPPDATA\Programs\CatHorizon\CatHorizon.exe"` inicia o host gráfico. |

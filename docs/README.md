@@ -11,6 +11,8 @@ A página de ajuda fica em `source/packages/v5-web/assets/docs/index.html`. Para
 
 A versão no cabeçalho e no rodapé identifica o conteúdo dos guias. Os resultados de validação e publicação de versões anteriores pertencem ao histórico abaixo.
 
+A [verificação remota da 0.10.1](../analysis/release-0.10.1-publication-verification.json) registra a publicação stable/latest e 28 anexos conferidos. Tag, Source ZIP e anexos preservam o freeze pré-publicação; estes documentos atualizam somente a branch. O HTML incorporado ao motor não foi alterado após o build. A [revisão documental final](../analysis/release-0.10.1-docs-published-final.json) vincula os textos à publicação e à limpeza posterior.
+
 ## Histórico da 0.9.0 à 0.8.1
 
 Os guias incorporados à [v0.9.0](https://github.com/Drakksz/CatHorizon/releases/tag/v0.9.0) correspondem ao motor publicado. A [verificação remota](../analysis/release-0.9.0-publication-verification.json) registra os 24 anexos.

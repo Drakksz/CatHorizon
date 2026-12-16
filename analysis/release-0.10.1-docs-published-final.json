@@ -1,0 +1,136 @@
+{
+  "evidence": [
+    {
+      "bytes": 9135,
+      "path": "analysis/release-0.10.1-publication-verification.json",
+      "sha256": "ce2d8c74de7ff8f3f2c46fbccbd204fb6c8c3a59e39c7f6d8f218c28cc8b14e2"
+    },
+    {
+      "bytes": 4842,
+      "path": "analysis/release-0.10.1-cleanup.json",
+      "sha256": "47671ada077935833290c5d74e42699d6074149d89421d0a6c56dec462dc79e6"
+    },
+    {
+      "bytes": 267,
+      "path": "analysis/release-0.10.1-cleanup-failed-packaging.json",
+      "sha256": "acbd8d50de772aed562600521c26a2146f091aa22ea3b5c259eeb1603e1f138b"
+    },
+    {
+      "bytes": 927,
+      "path": "analysis/release-0.10.1-cleanup-preservation.json",
+      "sha256": "760409b023f6313b11cde750b369321bb92d12e51c21c4242ba28c8d9017645e"
+    },
+    {
+      "bytes": 4947,
+      "path": "analysis/release-0.10.1-delivery-review.json",
+      "sha256": "1ec90fd242161d2296e19ba30a8aa18b9453ae95c6e823abe50832d37781889f"
+    }
+  ],
+  "phase": "post-publication-branch-docs",
+  "pre_publication_freeze": {
+    "bytes": 1392,
+    "path": "analysis/release-0.10.1-docs-final.json",
+    "sha256": "40b45d6d997d3211279b23ed61cd5b14dea4d00f31317642915617e7c810e5b9"
+  },
+  "previous_post_publication_documents": {
+    "bytes": 3395,
+    "path": "analysis/release-0.10.1-docs-published.json",
+    "sha256": "113071f2765e8028070af425833cdb7e7cbc0571d1720c4783be1ead428f52a9"
+  },
+  "previous_release_subjects": [
+    {
+      "bytes": 143989,
+      "path": "AGENTS.md",
+      "sha256": "a7c2dad0b70af49ea934de6d7eecd8a338aa9bab79ceadcc09b44cf00af84a5e"
+    },
+    {
+      "bytes": 63325,
+      "path": "README.md",
+      "sha256": "b143f3b0967f530e6b9c11593ff382050da500e5ffe26594e094c8f39ffda2a5"
+    },
+    {
+      "bytes": 67886,
+      "path": "USO.md",
+      "sha256": "739c2a1c6eb8633981d361602e383c56e20ae2ea8287ad4c3f64437998c0247b"
+    },
+    {
+      "bytes": 92125,
+      "path": "ENTREGA.md",
+      "sha256": "17053d823e8ef951dbbcc4aba5ff337014c7edbc120f2ec663b6eb7bf38aca0a"
+    },
+    {
+      "bytes": 27742,
+      "path": "docs/README.md",
+      "sha256": "b42ca0bafefa7460e8a01b512fd831ea3ad33876bae19b23ed9107f796135016"
+    },
+    {
+      "bytes": 38370,
+      "path": "docs/source-map.md",
+      "sha256": "539bb62ea740221d59f6fa7d7244b3ffaf8f686e26d5e80eb560963a8eb139e9"
+    },
+    {
+      "bytes": 5102,
+      "path": "analysis/version-0.10.0-validation.md",
+      "sha256": "8171ef99db0b29b55c3dae4322c28a30ab09a6e010ca195e282bce26143d7e7b"
+    },
+    {
+      "bytes": 2309,
+      "path": "analysis/release-0.10.0-release-notes.md",
+      "sha256": "e605160babbca8564ac91cb999fefecad863ccaaa08a13d42158cecc0b1c0de8"
+    }
+  ],
+  "publication": {
+    "assets_verified": 28,
+    "commit": "6f906af3f7795030a2e3f9f6eb8f4d1a1a40f08f",
+    "receipt": "analysis/release-0.10.1-publication-verification.json",
+    "receipt_sha256": "ce2d8c74de7ff8f3f2c46fbccbd204fb6c8c3a59e39c7f6d8f218c28cc8b14e2",
+    "repository": "Drakksz/CatHorizon",
+    "tag": "v0.10.1"
+  },
+  "recorded_at_utc": "2026-12-16T16:51:39.533050+00:00",
+  "schema_version": 1,
+  "scope": "Branch documents after publication and cleanup; tag, Source ZIP and 28 attachments unchanged.",
+  "subjects": [
+    {
+      "bytes": 148087,
+      "path": "AGENTS.md",
+      "sha256": "9a407a1f34ef67743dd19f047fe720a7dfbfdca7bfe37eca06231a9a0d9bd303"
+    },
+    {
+      "bytes": 2715,
+      "path": "README.md",
+      "sha256": "e1a8f9323e2f6c952e597984b3ce49738a88018e817c5cf7f0f8f16a40a6e4ce"
+    },
+    {
+      "bytes": 69283,
+      "path": "USO.md",
+      "sha256": "6d7a632529b7d66158d404b37c13b1e889c81d0f012f0ea198857920c49b8190"
+    },
+    {
+      "bytes": 93891,
+      "path": "ENTREGA.md",
+      "sha256": "66106cd2e1839c95bebabca507126d55c11f4dfcfae412d95f856363b01faa2d"
+    },
+    {
+      "bytes": 28168,
+      "path": "docs/README.md",
+      "sha256": "bf9f9300dd843c4795ababa18c61c61f7522eb8a77a7941e19cd44a7ac9b1928"
+    },
+    {
+      "bytes": 39070,
+      "path": "docs/source-map.md",
+      "sha256": "1207a383b597751e920b8d6954b0948f39e1140e17eb854337d649fe8eda7d6e"
+    },
+    {
+      "bytes": 9652,
+      "path": "analysis/version-0.10.1-validation.md",
+      "sha256": "cf20110ea30f58adf48655d4eec9fb11125c6c168449b940029f09b874a88001"
+    },
+    {
+      "bytes": 2719,
+      "path": "analysis/release-0.10.1-release-notes.md",
+      "sha256": "88e136a008ce0fbf4b61738ca42a351eab1a1bd7d41bfded7dc430b42262649a"
+    }
+  ],
+  "version": "0.10.1"
+}

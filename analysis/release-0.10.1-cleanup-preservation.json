@@ -1,0 +1,21 @@
+{
+  "build_logs_archived": 42,
+  "expected_new_cleanup_receipts": 2,
+  "failed_packaging_bytes": 1352125781,
+  "failed_packaging_files": 43,
+  "general_cleanup_bytes": 36365049040,
+  "general_cleanup_files": 31247,
+  "installed_package_files_matched": 40,
+  "public_inputs_matched": 13322,
+  "recorded_at_utc": "2026-12-16T16:45:07.779374+00:00",
+  "schema_version": 1,
+  "scope": "Disjoint generated output selections only. Public inputs and installed package compared before/after. Profile, DB, original JSONC and reference originals excluded from all selections and not read. Logical bytes are not physical disk space.",
+  "selected_files_absent": 31247,
+  "setup_sha256": "e09149a7578c453bc15e47ecefd8ceb9ec08e8146c1ed9058ef695a76d0e58f1",
+  "snapshot_files_matched": 13323,
+  "success": true,
+  "total_files": 31290,
+  "total_logical_bytes": 37717174821,
+  "unselected_generated_files_matched": 0,
+  "version": "0.10.1"
+}

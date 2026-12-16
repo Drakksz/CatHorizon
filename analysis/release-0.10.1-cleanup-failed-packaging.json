@@ -1,0 +1,10 @@
+{
+  "bytes": 1352125781,
+  "executed": true,
+  "files": 43,
+  "preserved_files": 2,
+  "recorded_at_utc": "2026-12-16T16:28:53.200522+00:00",
+  "schema_version": 1,
+  "scope": "Failed Python 3.14 generated package copies only; logical bytes.",
+  "version": "0.10.1"
+}
