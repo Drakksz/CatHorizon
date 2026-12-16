@@ -8,8 +8,8 @@
   "files": [
     {
       "path": "AGENTS.md",
-      "size": 148087,
-      "sha256": "9a407a1f34ef67743dd19f047fe720a7dfbfdca7bfe37eca06231a9a0d9bd303"
+      "size": 19626,
+      "sha256": "67413d2017213d040d2987b8779688c46e761d81bacd3dead4a6bd8d66f9227a"
     },
     {
       "path": "ENTREGA.md",
@@ -30,6 +30,11 @@
       "path": "USO.md",
       "size": 69283,
       "sha256": "6d7a632529b7d66158d404b37c13b1e889c81d0f012f0ea198857920c49b8190"
+    },
+    {
+      "path": "analysis/AGENTS-0.10.1-anterior.md",
+      "size": 148087,
+      "sha256": "9a407a1f34ef67743dd19f047fe720a7dfbfdca7bfe37eca06231a9a0d9bd303"
     },
     {
       "path": "analysis/STATUS.md",
@@ -55,6 +60,11 @@
       "path": "analysis/agent-freegg-live.json",
       "size": 6240,
       "sha256": "f4fad0eb258b8ac7030d619a0b0bc78fe84e60cc65ecd8fddc4dc94f21183247"
+    },
+    {
+      "path": "analysis/agent-guide-0.10.1.json",
+      "size": 4293,
+      "sha256": "6082d8d21cabfe0c6ef613d0e6644cb566cd61c606811c04b4e0e0f38ef5f000"
     },
     {
       "path": "analysis/agent-installer-review.json",
@@ -3770,6 +3780,11 @@
       "path": "docs/README.md",
       "size": 28168,
       "sha256": "bf9f9300dd843c4795ababa18c61c61f7522eb8a77a7941e19cd44a7ac9b1928"
+    },
+    {
+      "path": "docs/continuacao.md",
+      "size": 5759,
+      "sha256": "b827d30b2bb25cf1f0d51be23a4c817603d416a1483ca39087c1e6eadf4c2ba8"
     },
     {
       "path": "docs/source-map.md",

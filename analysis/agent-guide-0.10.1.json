@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "version": "0.10.1",
+  "scope": "documentation-only",
+  "purpose": "Novo guia ativo, preservação integral do anterior e prompt para continuar em outro chat.",
+  "baseline_commit": "0ccf82ce89d062130e8a9095a90de15341f3d9a9",
+  "unchanged_release_tag": "v0.10.1",
+  "unchanged_tag_commit": "6f906af3f7795030a2e3f9f6eb8f4d1a1a40f08f",
+  "subjects": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 19626,
+      "sha256": "67413d2017213d040d2987b8779688c46e761d81bacd3dead4a6bd8d66f9227a",
+      "public_identity": {
+        "bytes": 19626,
+        "sha256": "67413d2017213d040d2987b8779688c46e761d81bacd3dead4a6bd8d66f9227a"
+      }
+    },
+    {
+      "path": "docs/continuacao.md",
+      "bytes": 5759,
+      "sha256": "b827d30b2bb25cf1f0d51be23a4c817603d416a1483ca39087c1e6eadf4c2ba8",
+      "public_identity": {
+        "bytes": 5759,
+        "sha256": "b827d30b2bb25cf1f0d51be23a4c817603d416a1483ca39087c1e6eadf4c2ba8"
+      }
+    },
+    {
+      "path": "analysis/AGENTS-0.10.1-anterior.md",
+      "bytes": 148087,
+      "sha256": "9a407a1f34ef67743dd19f047fe720a7dfbfdca7bfe37eca06231a9a0d9bd303",
+      "public_identity": {
+        "bytes": 148087,
+        "sha256": "9a407a1f34ef67743dd19f047fe720a7dfbfdca7bfe37eca06231a9a0d9bd303"
+      }
+    }
+  ],
+  "validation": {
+    "command": "py -3.13 -B analysis/qa-0101-agent-guide/check.py",
+    "result": "passed",
+    "archive_byte_equal_to_baseline": true,
+    "other_baseline_public_files_unchanged": 13326,
+    "local_links_verified": 13,
+    "active_guide_lines": 139,
+    "active_guide_reduction_percent": 86.75,
+    "readme_build_anchor_preserved": true,
+    "private_session_handoff_excluded_from_export": true
+  },
+  "auxiliary_model_requested": "ominiai/gpt-6.1-sol#max",
+  "auxiliaries": [
+    {
+      "number": 1,
+      "scope": "Compatibilidade, provedores e procedência",
+      "status": "completed",
+      "result": "Revisou dez invariantes: WIRE_VERSION, JSONC, credenciais, contratos por provedor, Infinite restrito, gateway, privacidade, origens/licenças, hashes por arquivo e freeze. A coordenação preservou essas regras no guia novo. Somente leitura."
+    },
+    {
+      "number": 2,
+      "scope": "Produto e sessões",
+      "status": "completed",
+      "result": "Revisou janela, recuperação automática versus legado opt-in, Enhancer, edição concorrente, privacidade, esforço, marca, Auto JB e guia manual. Delimitou os testes históricos da 0.10.1 sem criar novas pendências. Somente leitura."
+    },
+    {
+      "number": 3,
+      "scope": "Host, instalação, build e rede",
+      "status": "completed",
+      "result": "Revisou proteção do aplicativo ativo, ciclo de janela, ferramentas/lock, versões, outputs removidos, build serial, IPC, rede, VM e limites das provas. A coordenação manteve esses contratos, inclusive rollback de instalação bloqueada. Somente leitura."
+    },
+    {
+      "number": 4,
+      "scope": "Segurança da publicação documental",
+      "status": "completed",
+      "result": "Confirmou exportação automática de AGENTS, docs e relatórios raiz, sem delivery-only ou alteração de integration.json. Orientou cópia histórica exata, distinção local/pública, recibo sem ciclos e preservação dos selados. Somente leitura."
+    },
+    {
+      "number": 5,
+      "scope": "Continuidade entre chats",
+      "status": "completed",
+      "result": "Definiu os itens mínimos de retomada: entrega concluída, commits históricos versus HEAD, identidade do Setup, outputs removidos, equipe atual, 100x recusado e ausência de nova tarefa funcional. Alertou contra transformar o guia antigo em fila de trabalho. Somente leitura."
+    }
+  ],
+  "publication_scope": "Somente branch pelo snapshot github/. Não altera tag, anexos, executáveis, Source ZIP, manifesto compilado ou recibos anteriores. O commit que contém este recibo não integra seus próprios subjects.",
+  "limits": "Validação documental e conferência de hashes, sem executar produto, instalar, encerrar aplicativo ou acessar perfil/DB/JSONC. A variante solicitada não atesta esforço físico remoto. Nenhum handoff ai-memory foi gravado: a ferramenta não está disponível; prompt e IDs foram guardados em arquivos locais, com a parte privada fora da exportação."
+}
