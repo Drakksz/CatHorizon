@@ -64,13 +64,36 @@ const unreachableSchedule = Schedule.max([
 // dead provider hold a call for most of an hour. Cap those attempts well below it.
 const MAX_TIMEOUT_RETRIES = 3
 
+// Gateway failures have a finite budget even when a proxy changes the HTTP or
+// SSE error shape. Keep canonical auth, quota and other 5xx classification intact.
+export const isUpstreamFailure = (cause: AIError) => {
+  const reason = cause.reason
+  if (reason._tag !== "ProviderInternal" && reason._tag !== "UnknownProvider") return false
+  if (cause.status === 502 || cause.status === 503 || cause.status === 504) return true
+  if (/^\s*(?:upstream_error\b|upstream request failed\b)/i.test(reason.message)) return true
+  // AIError.code exposes the first code; a Responses event can carry a second
+  // discriminator in response.error.type alongside a different primary code.
+  const upstream = /"(?:type|code)"\s*:\s*"upstream_error"/i
+  return upstream.test(reason.body ?? "") || upstream.test(reason.message) || cause.code?.toLowerCase() === "upstream_error"
+}
+
+export const UPSTREAM_RETRY_MAX_DELAY_MS = 10_000
+
 export const policy = Effect.gen(function* () {
   const step = yield* Schedule.toStep(schedule)
   const unreachable = yield* Schedule.toStep(unreachableSchedule)
   let attempt = 1
   let timeouts = 0
+  let gatewayRetried = false
   return (input: Input) =>
     Effect.gen(function* () {
+      // Once a gateway has failed, permit at most one replay for this step,
+      // even if the next failure changes shape. Never shorten Retry-After.
+      if (gatewayRetried) return undefined
+      if (isUpstreamFailure(input.cause)) {
+        gatewayRetried = true
+        if (!input.retry || attempt !== 1 || (input.cause.retryAfterMs ?? 0) > UPSTREAM_RETRY_MAX_DELAY_MS) return undefined
+      }
       const now = yield* Clock.currentTimeMillis
       // Unreachable failures don't spend the general allowance, so a flaky link that also drops streams keeps it.
       const next = yield* (input.retry && isUnreachable(input.cause) ? unreachable : step)(now, input).pipe(
@@ -78,11 +101,13 @@ export const policy = Effect.gen(function* () {
       )
       if (!next) return undefined
       const [, duration] = next
+      const delay = Math.ceil(Duration.toMillis(duration))
+      if (gatewayRetried && delay > UPSTREAM_RETRY_MAX_DELAY_MS) return undefined
       attempt++
       if (input.cause.reason._tag === "Transport" && input.cause.reason.code === "Timeout") timeouts++
       return {
         attempt,
-        delay: Math.ceil(Duration.toMillis(duration)),
+        delay,
         retry: input.retry && timeouts <= MAX_TIMEOUT_RETRIES,
       }
     })

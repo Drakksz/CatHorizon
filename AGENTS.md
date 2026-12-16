@@ -1,12 +1,22 @@
 # CatHorizon — orientações para agentes
 
+## Preferências permanentes e versão 0.10.1
+
+- Coordene o trabalho com os mesmos cinco auxiliares, usando o esforço máximo disponível em cada um. Use `100x`, `Superpowers` e `ultracave` (ultracaveman) quando disponíveis. Registre limitações reais. Responda de forma curta em português brasileiro.
+- Ao atingir 100 mil tokens de contexto, compacte o histórico do agente se o ambiente permitir. Caso contrário, resuma decisões, evidências e próximos passos. Não confunda essa preferência com truncar conversas do produto.
+- Trabalhe na fonte atual. Apresente o programa e a logo no README; mantenha o histórico nas releases e os detalhes em `docs/` e `analysis/`. Publique cada atualização validada no GitHub. Deixe apenas o instalador mais recente na entrega local. Limpe saídas de build identificadas após verificar os anexos remotos; preserve fontes, perfil, originais e evidências.
+- A `0.10.1` é uma correção compatível sobre a `0.10.0` instalada. Preserve `WIRE_VERSION=2.3.0`. Verifique a repetição de `upstream_error`, a restauração de chats, o Enhancer automático, o seletor de esforço e o alinhamento da logo no terminal.
+- Janela Windows: não injete botões **Sair** ou **×** no aplicativo. O **X** nativo e **Alt+F4** minimizam para a barra de tarefas sem interromper tarefas. **Exit** no menu do ícone na barra de tarefas e **Ctrl+Shift+Q** pedem confirmação e salvam antes do encerramento. Verifique também cancelamento e restauração da janela maximizada.
+
+O build `20261216-112948-9921fa` foi conferido contra 1.830 fontes e 2.986 assets. A validação da `0.10.1` passou nos 12 cenários de abas, 18 de esforço, 34 do Enhancer, 24 verificações de API, sete turnos e seis casos de falha do provedor em loopback. A [prova Windows](analysis/release-0.10.1-native-smoke.json) usa o comando do menu e o fechamento nativo. O assistente passou em 13 verificações sem instalar. Consulte [validação](analysis/version-0.10.1-validation.md) e [equipe](analysis/release-0.10.1-team.json). Após selecionar o motor, use somente `tools/sync_0101_provenance.py --delivery-only --compiled-inputs analysis/release-0.10.1-engine-inputs.json` com as evidências de entrega. `tools/run_0101_hosted.ps1` é exclusivo da VM descartável da branch `qa/desktop-0101`.
+
 ## GitHub CLI no Windows — antes de pedir login
 
 Quando a tarefa exigir GitHub, confira a conta com `gh api user --hostname github.com --jq .login`. Se o `gh` não encontrar o login, verifique se o CatHorizon definiu `XDG_CONFIG_HOME` como `%LOCALAPPDATA%\CatHorizon\config`. Nesse caso, o `gh` procura a configuração na pasta interna antes de consultar `%APPDATA%\GitHub CLI`.
 
 Se o XDG for interno e não houver `GH_CONFIG_DIR` nem outra configuração explícita do GitHub, defina `GH_CONFIG_DIR` como `Join-Path $env:APPDATA 'GitHub CLI'` apenas no ambiente do processo filho `gh`. Repita a verificação e use o mesmo ajuste em cada nova chamada necessária. Preserve `XDG_CONFIG_HOME` e o ambiente permanente. Não leia nem copie tokens. Só peça novo login se a autenticação estiver ausente ou inválida no perfil correto. Falhas de rede ou de permissão no repositório não bastam para concluir isso.
 
-## Versão 0.10.0 — continuidade da janela e esforço por modelo
+## Histórico da 0.10.0 — continuidade da janela e esforço por modelo
 
 Minor compatível sobre a `0.9.0`. O host mantém uma janela por perfil. Com a interface carregada, **X** e **Alt+F4** minimizam. **Sair** e **Ctrl+Shift+Q** pedem confirmação antes de interromper as tarefas. A reabertura tenta recuperar abas e rascunhos locais; não reinicia tarefas. O arquivo `state/desktop-workspace.json` contém dados privados e tem limite total de 8 MiB. O guia só abre em **Studio > Uso & Handoff > Reabrir guia**. Os comandos de terminal e janela estão em [USO](USO.md#abrir-pelo-powershell).
 

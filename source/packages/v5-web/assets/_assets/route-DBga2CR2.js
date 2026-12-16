@@ -30397,6 +30397,8 @@ function fP(e, t) {
     delivery: t.delivery,
     selected,
     variantOnly: c,
+    // Capture the review with the edit, before a pending mutation restores the editor.
+    reviewed: t.reviewedText === i,
     prompt: t.prompt,
     raw: i,
     text: i.trim(),
@@ -30941,6 +30943,7 @@ function zP(e) {
       // for the full payload, but never read the editor again after confirmation.
       const admission = item => {
         const body = i.variantOnly ? queueReplay(e.sessionID, item.payload) : HP(e.sessionID, item, i.raw, parts);
+        if (i.reviewed) body.metadata = { ...body.metadata, promptEnhancerReviewed: true };
         const model = body.metadata?.model;
         if (sameQueueModel(model, i.selected)) {
           body.metadata = { ...body.metadata, model: { ...model, variant: i.selected.variant } };
@@ -31049,9 +31052,10 @@ function zP(e) {
     delivery: () => l().delivery,
     alternate: () => l().alternate,
     editing: () => l().editing,
-    confirmEdit: t => h({
+    confirmEdit: (t, reviewedText) => h({
       type: `edit.confirm`,
       delivery: t,
+      reviewedText,
       reverted: b(),
       model: queueEditSelection(e.controls().model),
       prompt: Ae(e.draft.current()),

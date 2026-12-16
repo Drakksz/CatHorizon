@@ -13,6 +13,7 @@ import { SessionMessage } from "../message.js"
 import { SessionSchema } from "../schema.js"
 
 export { isRetryable }
+export const isUpstreamFailure = ModelRetry.isUpstreamFailure
 
 interface Input {
   readonly cause: AIError
@@ -50,7 +51,10 @@ export const policy = (sessionID: SessionSchema.ID) =>
           Number.isFinite(event.decision.delay) && event.decision.delay >= 0
             ? Math.ceil(event.decision.delay)
             : next.delay
-        return { retry: true as const, attempt: next.attempt, delay: normalized }
+        const upstream = isUpstreamFailure(input.cause)
+        const delay = upstream ? Math.max(next.delay, normalized) : normalized
+        if (upstream && delay > ModelRetry.UPSTREAM_RETRY_MAX_DELAY_MS) return { retry: false as const }
+        return { retry: true as const, attempt: next.attempt, delay }
       })
   })
 

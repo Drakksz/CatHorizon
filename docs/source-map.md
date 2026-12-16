@@ -1,13 +1,14 @@
 # Fontes dos guias CatHorizon
 
-## Contratos da 0.10.0
+## Contratos da 0.10.1
 
-Os destinos abaixo identificam seções de `source/packages/v5-web/assets/docs/index.html`. Os caminhos `_assets/` são relativos a `source/packages/v5-web/assets/`. O mapa descreve o código-fonte, sem atribuir à `0.10.0` resultados de versões anteriores.
+Os destinos abaixo identificam seções de `source/packages/v5-web/assets/docs/index.html`. Os caminhos `_assets/` são relativos a `source/packages/v5-web/assets/`. O mapa descreve o código-fonte da `0.10.1`.
 
 | Seção | Onde conferir o comportamento |
 | --- | --- |
 | PowerShell (`#instalacao-powershell`) | `native/installer/ui/index.html` oferece **Comando no Terminal**. `tools/package_release.py` gera `bin/cathorizon.cmd` e `CatHorizon-CLI.cmd`. O comando `cathorizon` sem argumentos inicia a interface de terminal em `source/packages/cli/src/commands/handlers/default.ts`. Na instalação padrão, `Start-Process "$env:LOCALAPPDATA\Programs\CatHorizon\CatHorizon.exe"` inicia o host gráfico. |
-| Janela (`#instalacao-janela`) | Em `native/desktop/src/`, `bridge.js` e `desktop.rs` tratam **X** e **Alt+F4** como minimizar na barra de tarefas quando a janela principal está carregada. `paths.rs` e `instance.rs` identificam o perfil e restauram a janela existente; `native/installer/src/windows/launch.ps1` usa `--activate-existing` no atalho. **Sair** e **Ctrl+Shift+Q** pedem confirmação antes de encerrar e interromper as tarefas. |
+| Janela (`#instalacao-janela`) | `native/desktop/src/desktop.rs` minimiza pelo **X** nativo após a carga. `taskbar.rs` oferece **Exit** na barra de tarefas e na área de notificação. `instance.rs` encaminha `--request-exit` ao perfil ativo. A confirmação e o salvamento usam `bridge.js`, assim como **Ctrl+Shift+Q**. O atalho em `native/installer/src/windows/launch.ps1` usa `--activate-existing`. |
+| Falhas do provedor | `source/packages/core/src/model-retry.ts` limita falhas do gateway; `session/runner/step.ts` preserva a resposta parcial e `session/runner/retry.ts` aplica a espera. `tools/check_0101_runtime.py` simula a API Responses. |
 | Recuperação (`#sessoes-recuperacao`) | `_assets/cathorizon-ui-bootstrap.js` chama `startWorkspace` de `_assets/cathorizon-workspace.js` antes de abrir o editor. `workspaceGet` e `workspaceSet` em `native/desktop/src/bridge.js` e `desktop.rs` leem e gravam `state/desktop-workspace.json` no perfil. Na abertura, o módulo associa as abas locais ao motor atual, recupera a aba ativa e repõe os rascunhos em `opencode-drafts`. O limite de 8 MiB vale para a cópia completa em JSON. |
 | Guia interativo (`#studio-perfil`) | `_assets/cathorizon-studio.js` abre o guia em **Studio > Uso & Handoff > Reabrir guia**. `_assets/cathorizon-onboarding.js` registra a abertura manual sem iniciar o guia na primeira visita. |
 | Esforço (`#inicio-esforco`) | `_assets/cathorizon-effort.js` filtra níveis desativados, preserva identificadores próprios e exibe todos os níveis disponíveis. `_assets/logo-_3Tz97HL.js` e `_assets/logo-C5YwOsu_.js` ligam a escolha ao editor. Selecionar um nível manual desativa o máximo automático. |

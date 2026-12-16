@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "version": "0.10.1",
+  "coordinator": "Integração, política de repetição, host Windows, compilação, testes do pacote e distribuição.",
+  "availability": "Após falhas de disponibilidade e de seleção de modelo nas primeiras tentativas, os cinco auxiliares originais concluíram seus escopos na retomada. As tentativas sem resultado não foram contabilizadas como validação.",
+  "auxiliaries": [
+    {
+      "number": 1,
+      "scope": "Procedência e registro da fonte",
+      "status": "completed",
+      "result": "25 contratos offline, baseline de 26 blobs e nove releases. A coordenação vinculou 28 alterações e quatro registros de autoria, incluindo o teste de Enhancer confirmado pelo autor."
+    },
+    {
+      "number": 2,
+      "scope": "Recuperação da janela e das conversas",
+      "status": "completed",
+      "result": "Reproduziu a perda da prévia no Início e identificou a diferença entre o recibo anterior e o arquivo de teste alterado. A coordenação corrigiu a referência a empty e o tratamento do espelho vazio; 12 cenários aprovados nos assets compilados."
+    },
+    {
+      "number": 3,
+      "scope": "Marca no terminal e apresentação pública",
+      "status": "completed",
+      "result": "Logo em células de terminal, alinhamento adaptativo e README de produto. 79 testes, 57.897 asserções, 22 quadros e 13 referências conferidas."
+    },
+    {
+      "number": 4,
+      "scope": "Enhancer e edição de mensagens na fila",
+      "status": "completed",
+      "result": "Corrigiu revisão automática, identificação de falha, cancelamento e marca de revisão na fila. 58 testes Bun, 518 asserções e quatro testes Node. A coordenação confirmou os 34 casos no frontend compilado."
+    },
+    {
+      "number": 5,
+      "scope": "Seletor de esforço e revisão independente da entrega",
+      "status": "completed",
+      "result": "Unificou os níveis, verificou teclado, troca de modelo e fila. A revisão detectou campos específicos da fila, cobertura parcial, vínculo do workflow e confirmação de contingência. A coordenação atualizou os validadores. As duas rotas passaram nos 18 casos compilados."
+    }
+  ],
+  "evidence": ["analysis/release-0.10.1-compiled-contracts.json", "analysis/release-0.10.1-compiled-ui.json", "analysis/release-0.10.1-native-smoke.json", "analysis/release-0.10.1-setup-ui.json"],
+  "scope": "Resultados da integração antes da publicação. Instalação pessoal e inferência em serviços externos não foram executadas."
+}

@@ -1,13 +1,13 @@
 # Documentação própria CatHorizon
 
-## Guias da 0.10.0
+## Guias da 0.10.1
 
-A página de ajuda fica em `source/packages/v5-web/assets/docs/index.html`. Para consultá-la sem iniciar o aplicativo, siga a [prévia isolada](#prévia-isolada). Consulte também o [guia de uso](../USO.md) e o [mapa de fontes](source-map.md#contratos-da-0100).
+A página de ajuda fica em `source/packages/v5-web/assets/docs/index.html`. Para consultá-la sem iniciar o aplicativo, siga a [prévia isolada](#prévia-isolada). Consulte também o [guia de uso](../USO.md) e o [mapa de fontes](source-map.md#contratos-da-0101).
 
-- **Instalação e atualização** (`#instalacao-powershell` e `#instalacao-janela`): no PowerShell, `cathorizon` inicia a interface de terminal; `Start-Process "$env:LOCALAPPDATA\Programs\CatHorizon\CatHorizon.exe"` abre a janela gráfica na instalação padrão. **X** e **Alt+F4** minimizam a janela principal já carregada na barra de tarefas. Reabrir no mesmo perfil restaura a janela. **Sair** e **Ctrl+Shift+Q** pedem confirmação antes de interromper as tarefas.
+- **Instalação e atualização** (`#instalacao-powershell` e `#instalacao-janela`): no PowerShell, `cathorizon` inicia a interface de terminal; `Start-Process "$env:LOCALAPPDATA\Programs\CatHorizon\CatHorizon.exe"` abre a janela gráfica na instalação padrão. **X** e **Alt+F4** minimizam a janela principal carregada. Reabrir no mesmo perfil restaura a janela. **Exit** no menu da barra de tarefas e **Ctrl+Shift+Q** pedem confirmação.
 - **Sessões e agentes** (`#sessoes-recuperacao`): a recuperação local das abas e do texto dos rascunhos após a saída não reinicia tarefas interrompidas.
 - **Studio, pets e tokens** (`#studio-perfil`): o guia interativo é manual, inclusive no primeiro uso. O caminho é **Studio > Uso & Handoff > Reabrir guia**.
-- **Primeiros passos** (`#inicio-esforco`): **Níveis do modelo** mostra os níveis disponíveis no modelo atual. **Ultra Max** acompanha a troca de modelo. Uma escolha manual desativa o ajuste até que o usuário selecione **Ultra Max** novamente.
+- **Primeiros passos** (`#inicio-esforco`): o seletor reúne os níveis de raciocínio disponíveis. **Ultra Max** acompanha a troca de modelo. Uma escolha manual desativa o ajuste até que o usuário selecione **Ultra Max** novamente.
 
 A versão no cabeçalho e no rodapé identifica o conteúdo dos guias. Os resultados de validação e publicação de versões anteriores pertencem ao histórico abaixo.
 

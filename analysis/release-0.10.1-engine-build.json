@@ -1,0 +1,32 @@
+{
+  "artifacts": [
+    {
+      "bytes": 310228480,
+      "path": "cathorizon.exe",
+      "sha256": "27a9b0923058c4012dbb9051800d390bb3f9ddfd4af5a499d8b7ae523d8af1b9"
+    },
+    {
+      "bytes": 310228480,
+      "path": "opencode.exe",
+      "sha256": "27a9b0923058c4012dbb9051800d390bb3f9ddfd4af5a499d8b7ae523d8af1b9"
+    }
+  ],
+  "baseCommit": "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+  "buildRevision": "20261216-112948-9921fa",
+  "bun": "1.4.4",
+  "command": "powershell -NoProfile -File tools/build_source.ps1 -Target Cli -Version 0.10.1",
+  "dependenciesInstalled": false,
+  "exitCode": 0,
+  "finished": "2026-12-16T11:31:01.1158105-03:00",
+  "local_build_result_sha256": "7e0ad410af20752ee895bb8d68656f480026db054f590c320d58aacbcf873358",
+  "productStarted": false,
+  "responsible": "coordinator",
+  "schema_version": 1,
+  "started": "2026-12-16T11:29:48.6037027-03:00",
+  "success": true,
+  "target": "Cli",
+  "testsRun": false,
+  "variant": "V5",
+  "verification": "analysis/release-0.10.1-engine-verification.json",
+  "version": "0.10.1"
+}

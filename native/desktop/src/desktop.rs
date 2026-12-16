@@ -228,6 +228,7 @@ enum HostEvent {
     Ipc { raw: String, origin: String },
     External(String),
     PageLoaded(String),
+    ExitDispatched(u64, bool),
 }
 
 enum FrontendState {
@@ -258,6 +259,32 @@ struct Theme {
 
 pub fn activate_existing() -> Result<bool> {
     crate::instance::activate_existing(&AppPaths::discover()?.root)
+}
+
+pub fn request_exit() -> Result<bool> {
+    crate::instance::request_exit(&AppPaths::discover()?.root)
+}
+
+fn minimize(window: &Window) {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{IsIconic, ShowWindow, SW_MINIMIZE};
+    // Always act on the current HWND state, including after Explorer restores
+    // a maximized window. A second close message must not toggle it back.
+    unsafe {
+        let hwnd = window.hwnd() as _;
+        if IsIconic(hwnd) == 0 {
+            ShowWindow(hwnd, SW_MINIMIZE);
+        }
+    }
+}
+
+fn confirm_unavailable_exit(window: &Window) -> bool {
+    rfd::MessageDialog::new()
+        .set_parent(window)
+        .set_title("Sair do CatHorizon?")
+        .set_description("A interface não respondeu. Não foi possível confirmar o salvamento das abas e rascunhos. Sair interrompe as tarefas em andamento. Deseja sair mesmo assim?")
+        .set_buttons(rfd::MessageButtons::YesNo)
+        .show()
+        == rfd::MessageDialogResult::Yes
 }
 
 pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
@@ -332,6 +359,10 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
         .build(&window)
         .context("WebView2 could not start. Install Microsoft Edge WebView2 Runtime")?;
     activation.attach(window.hwnd())?;
+    let mut taskbar =
+        crate::taskbar::Taskbar::attach(window.hwnd(), APP_USER_MODEL_ID, &paths.root);
+    let mut exit_pending: Option<(u64, Instant)> = None;
+    let mut exit_number = 0u64;
     window.set_visible(true);
     let stop = Arc::new(AtomicBool::new(false));
     let worker_stop = stop.clone();
@@ -401,13 +432,21 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
             // dialogs and tab-close actions never trigger this main-window policy.
             Event::WindowEvent { window_id, event: WindowEvent::CloseRequested, .. } if window_id == window.id() => {
                 if frontend.minimize_on_close() {
-                    window.set_minimized(true);
+                    minimize(&window);
                 } else {
                     shutdown = Some(Shutdown::Quit);
                 }
             }
             Event::UserEvent(HostEvent::External(value)) => {
                 if let Ok(url) = ipc::external_url(&value) { let _ = crate::platform::open(std::ffi::OsStr::new(url.as_str())); }
+            }
+            Event::UserEvent(HostEvent::ExitDispatched(number, ok)) => {
+                if exit_pending.is_some_and(|(id, _)| id == number) {
+                    exit_pending = None;
+                    if !ok && confirm_unavailable_exit(&window) {
+                        shutdown = Some(Shutdown::Quit);
+                    }
+                }
             }
             Event::UserEvent(HostEvent::PageLoaded(url)) => {
                 // Pairing redirects to the server's actual frontend. A failed pairing page
@@ -422,6 +461,9 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
                     Ok(request) => {
                         let id = request.id.clone();
                         let result = if same_origin(&source, &origin) && request.token == token {
+                            if matches!(request.method, Method::ConfirmDialog) {
+                                exit_pending = None;
+                            }
                             handle(request, &paths, &window, &mut shutdown)
                         } else { Err(anyhow::anyhow!("Untrusted IPC origin or capability")) };
                         let _ = resolve(&webview, Response::from_result(id, result));
@@ -437,7 +479,35 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
                 }
             }
             Event::MainEventsCleared => {
+                use crate::taskbar::Action;
                 activation.restore_if_requested();
+                let action = taskbar.update(window.is_minimized());
+                let ask_exit = activation.exit_requested() || action == Some(Action::AskExit);
+                if ask_exit || action == Some(Action::Restore) {
+                    activation.restore();
+                }
+                if ask_exit && exit_pending.is_none() {
+                    exit_number += 1;
+                    let number = exit_number;
+                    let sender = proxy.clone();
+                    // A minimized WebView is restored before dispatch. Never use
+                    // the unconfirmed programmatic quit path for a shell command.
+                    let dispatched = frontend.minimize_on_close() && webview.evaluate_script_with_callback(
+                        "(() => { const h = window.__CATHORIZON_NATIVE__; if (!h?.requestExit) return false; void h.requestExit(); return true; })()",
+                        move |value| { let _ = sender.send_event(HostEvent::ExitDispatched(number, value == "true")); },
+                    ).is_ok();
+                    if dispatched {
+                        exit_pending = Some((number, Instant::now()));
+                    } else if confirm_unavailable_exit(&window) {
+                        shutdown = Some(Shutdown::Quit);
+                    }
+                }
+                if exit_pending.is_some_and(|(_, start)| start.elapsed() >= Duration::from_secs(5)) {
+                    exit_pending = None;
+                    if confirm_unavailable_exit(&window) {
+                        shutdown = Some(Shutdown::Quit);
+                    }
+                }
                 while let Ok(status) = status_rx.try_recv() {
                     match status {
                         Status::Ready { url, username_compatibility } => {
@@ -474,6 +544,7 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
             *control_flow = ControlFlow::Exit;
         }
     });
+    drop(taskbar);
     drop(activation);
     stop.store(true, Ordering::Release);
     worker
@@ -898,7 +969,7 @@ fn handle(
         }
         Method::Minimize => {
             ipc::no_arguments(request.params)?;
-            window.set_minimized(true);
+            minimize(window);
             Ok(json!({"ok":true}))
         }
         Method::Quit | Method::Restart => {

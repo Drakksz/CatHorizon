@@ -133,7 +133,7 @@ dependencies = [
 
 [[package]]
 name = "cathorizon-desktop"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "anyhow",
  "base64",
@@ -146,6 +146,7 @@ dependencies = [
  "tempfile",
  "ureq",
  "url",
+ "windows",
  "windows-sys 0.59.0",
  "wry",
 ]

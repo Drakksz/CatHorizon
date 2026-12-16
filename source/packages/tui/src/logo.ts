@@ -1,41 +1,52 @@
-/**
- * The CatHorizon wordmark, drawn in block cells so it renders crisply
- * on any terminal that supports Unicode block elements.
- *
- * `wide` is the full 90-column CatHorizon cat art, used whenever the
- * terminal is at least 90 columns wide. Every row is padded to exactly 90
- * columns so the renderer keeps every line aligned without wrapping.
- *
- * `left` and `right` are drawn side by side on narrower terminals (< 90 cols):
- * `left` paints `CAT` in the muted foreground and `right` paints `HORIZON` in
- * the base foreground and bold.
- */
-export const logo = {
-  /** Drawn as one wordmark when the terminal is wide enough for the full 90-col row. */
-  wide: [
-    "                            /\\_/\\",
-    "                           ( o.o )",
-    "                            > ^ <",
-    "",
-    "                      C A T H O R I Z O N",
-    "",
-    "",
-  ].map((line) => line.padEnd(90)),
-  left: [
-    "           ",
-    "█▀▀ █▀█ ▀█▀",
-    "█__ █▀█ _█_",
-    "▀▀▀ ▀_▀ _▀_",
-  ],
-  right: [
-    "                           ",
-    "█_█ █▀█ █▀▄ _█_ ▀▀█ █▀█ █▀▄",
-    "█▀█ █_█ █▀▄ _█_ _█_ █_█ █_█",
-    "▀_▀ ▀▀▀ ▀_▀ ▀▀▀ ▀▀▀ ▀▀▀ ▀_▀",
-  ],
+import { stringWidth } from "./util/string-width"
+
+// Pixel reductions of assets/cathorizon-cat.png. Two pixels per cell keep
+// the ears, sunglasses, paws and horizon diamond square in a terminal.
+// Store just the ink bounds; the surrounding surface owns the alignment.
+const large = [
+  "█▄▄        ▄▄█",
+  "▄█ ▀█▄▄▄▄▄▄█▀ █▄",
+  "██▄▄▄██████▄▄▄██",
+  "█▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀█",
+  "▄██ ▀▄  ▄██▄  ▀▄ ██▄",
+  "▄████▄ ▀▄█▀▀█▄▀ ▄████▄",
+  "▄█▄▄███▀████▀███▄▄█▄",
+  "▄██▀█▀██▄▀██████▀▄██▀█▀██▄",
+  "█▀▀ ▀ ▀▀▄█▀▀  ▀▀█▄▀▀ ▀ ▀▀█",
+  "▄█▀  ▄▄███▀ ▄▄▄▄▄▄ ▀███▄▄  ▀█▄",
+  "▀█▄ ▀▀█████ ▄  ▀▀  ▄ █████▀▀ ▄█▀",
+  "▀█▄   ▀▀██▄▄█▄▄█▄▄██▀▀   ▄█▀",
+  "▀▀████▀▀",
+]
+
+const medium = [
+  "█▄▄    ▄▄█",
+  "█▀ ██████ ▀█",
+  "█▀▀▀▀▀▀▀▀▀▀█",
+  "██ ▀▄ ██ ▀▄ ██",
+  "▀████▀█▄▄█▀████▀",
+  "▄▀▀ ▀▄▄▀▀▀▀▄▄▀ ▀▀▄",
+  "▀▄  ▀██ ▀▀▄▄ ██▀  ▄▀",
+  "▀▀██▀▀",
+]
+
+const small = ["█▄    ▄█", "▄█▄████▄█▄", "▄█ ▄ ██ ▄ █▄", "▄██▀▄▄▀██▄", "▄▀ █ ▄▄ █ ▀▄", "▀██▀"]
+const tiny = ["█▄  ▄█", "█▀▀▀▀▀▀█", "▀█▄▀▀▄█▀", "▀██▀"]
+
+export const wordmark = "CatHorizon"
+
+export function centerLine(text: string, width: number) {
+  return " ".repeat(Math.max(0, Math.floor((width - stringWidth(text)) / 2))) + text
 }
 
+export function catRows(width: number, height: number) {
+  return [large, medium, small, tiny].find(
+    (rows) => rows.length <= height && rows.every((row) => stringWidth(row) <= width),
+  ) ?? []
+}
+
+// The CLI update footer has a fixed four-column slot, separate from Home.
 export const go = {
   left: ["    ", "█▀▀▀", "█_^█", "▀▀▀▀"],
-  right: ["    ", "█▀▀█", "█__█", "▀▀▀▀"],
+  right: ["    ", "█▄▄█", "█▀▀█", " ▀▀ "],
 }

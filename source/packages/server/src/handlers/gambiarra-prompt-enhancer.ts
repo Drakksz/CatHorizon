@@ -105,8 +105,14 @@ export const GambiarraPromptEnhancerLayer = HttpRouter.use((router) =>
         const attachmentNames = Array.isArray(body.attachmentNames)
           ? body.attachmentNames.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
           : undefined
-        const result = yield* Effect.promise(() =>
+        // The toggle may have changed in another editor while this request loaded
+        // its context. A manual preview is independent of automatic activation.
+        if (body.force === false && !GambiarraPromptEnhancer.enabled()) {
+          return HttpServerResponse.jsonUnsafe({ ok: false, errorCode: "enhancer_disabled" })
+        }
+        const result = yield* Effect.promise((signal) =>
           GambiarraPromptEnhancer.enhance({
+            signal,
             text,
             sessionID,
             historyRevision: context?.historyRevision,

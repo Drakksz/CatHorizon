@@ -11,6 +11,8 @@ pub mod paths;
 #[cfg(windows)]
 pub mod platform;
 pub mod sidecar;
+#[cfg(windows)]
+mod taskbar;
 
 pub const BUILD_VERSION: &str = concat!(
     env!("CARGO_PKG_VERSION"),

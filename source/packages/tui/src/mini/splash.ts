@@ -1,10 +1,9 @@
 // Entry and exit splash banners for direct interactive mode scrollback.
 //
-// The entry header is a single flex row; the exit banner retains its cell-based
-// logo and resume information. Both become immutable terminal history.
+// Both banners become immutable terminal history. Center the cat independently
+// of the variable-width directory, title and session command.
 import {
   BoxRenderable,
-  type ColorInput,
   TextAttributes,
   TextRenderable,
   StyledText,
@@ -15,7 +14,7 @@ import {
 } from "@opentui/core"
 import { Locale } from "../util/locale"
 import { stringWidth } from "../util/string-width"
-import { go } from "../logo"
+import { catRows, centerLine, wordmark } from "../logo"
 import { monoTruncate } from "./mono"
 import type { RunSplashTheme } from "./theme"
 
@@ -36,35 +35,6 @@ type SplashWriterInput = SplashInput & {
 export type SplashMeta = {
   title: string
   session_id: string
-}
-
-type Cell = {
-  char: string
-  mark: "text" | "full" | "mix" | "top"
-}
-
-function cells(line: string): Cell[] {
-  const list: Cell[] = []
-  for (const char of line) {
-    if (char === "_") {
-      list.push({ char: " ", mark: "full" })
-      continue
-    }
-
-    if (char === "^") {
-      list.push({ char: "▀", mark: "mix" })
-      continue
-    }
-
-    if (char === "~") {
-      list.push({ char: "▀", mark: "top" })
-      continue
-    }
-
-    list.push({ char, mark: "text" })
-  }
-
-  return list
 }
 
 function title(text: string | undefined, mono = false): string {
@@ -95,147 +65,54 @@ function title(text: string | undefined, mono = false): string {
   return mono ? monoTruncate(value, SPLASH_TITLE_LIMIT, true) : Locale.truncate(value, SPLASH_TITLE_LIMIT)
 }
 
-function write(
-  root: BoxRenderable,
-  ctx: ScrollbackRenderContext,
-  line: {
-    left: number
-    top: number
-    text: string
-    fg: ColorInput
-    bg?: ColorInput
-    attrs?: number
-  },
-): void {
-  if (line.left >= ctx.width) {
-    return
-  }
-
-  root.add(
-    new TextRenderable(ctx.renderContext, {
-      position: "absolute",
-      left: line.left,
-      top: line.top,
-      width: Math.max(1, ctx.width - line.left),
-      height: 1,
-      wrapMode: "none",
-      content: line.text,
-      fg: line.fg,
-      bg: line.bg,
-      attributes: line.attrs,
-    }),
-  )
+// Keep the animated header and its final scrollback snapshot the same height.
+// Short terminals need the input and status rows more than the full icon.
+export function splashArt(width: number, mono?: boolean, terminalHeight = 24) {
+  return mono ? [] : catRows(width, Math.min(8, terminalHeight - 7)).map((row) => centerLine(row, width))
 }
 
-function push(
-  lines: Array<{ left: number; top: number; text: string; fg: ColorInput; bg?: ColorInput; attrs?: number }>,
-  left: number,
-  top: number,
-  text: string,
-  fg: ColorInput,
-  bg?: ColorInput,
-  attrs?: number,
-): void {
-  lines.push({ left, top, text, fg, bg, attrs })
-}
-
-function draw(
-  lines: Array<{ left: number; top: number; text: string; fg: ColorInput; bg?: ColorInput; attrs?: number }>,
-  row: string,
-  input: {
-    left: number
-    top: number
-    fg: ColorInput
-    shadow: ColorInput
-    attrs?: number
-  },
-) {
-  let x = input.left
-  for (const cell of cells(row)) {
-    if (cell.mark === "full" || cell.mark === "mix") {
-      push(lines, x, input.top, cell.char, input.fg, input.shadow, input.attrs)
-      x += 1
-      continue
-    }
-
-    if (cell.mark === "top") {
-      push(lines, x, input.top, cell.char, input.shadow, undefined, input.attrs)
-      x += 1
-      continue
-    }
-
-    push(lines, x, input.top, cell.char, input.fg, undefined, input.attrs)
-    x += 1
+function banner(ctx: ScrollbackRenderContext, theme: RunSplashTheme, art: string[], bodyHeight: number): ScrollbackSnapshot {
+  const width = Math.max(1, ctx.width)
+  const height = 1 + art.length + bodyHeight
+  const root = new BoxRenderable(ctx.renderContext, {
+    width,
+    height,
+    paddingTop: 1,
+    flexDirection: "column",
+    overflow: "hidden",
+  })
+  if (art.length) {
+    root.add(new TextRenderable(ctx.renderContext, {
+      width, height: art.length, wrapMode: "none", fg: theme.right,
+      content: art.join("\n"),
+    }))
   }
+  return { root, width, height, rowColumns: width, startOnNewLine: true, trailingNewline: false }
 }
 
 function buildExit(input: SplashWriterInput, ctx: ScrollbackRenderContext): ScrollbackSnapshot {
   const width = Math.max(1, ctx.width)
   const meta = splashMeta(input)
-  const lines: Array<{ left: number; top: number; text: string; fg: ColorInput; bg?: ColorInput; attrs?: number }> = []
-  const left = input.theme.left
-  const right = input.theme.right
-  const leftShadow = input.theme.leftShadow
-  const mark = input.mono ? ["[L]"] : go.right.slice(1)
-  const top = 1
-  const body_left = (mark[0]?.length ?? 0) + 2
-  const session = "Session  "
   const label = "Continue "
-  const command = `larpcode mini -s ${meta.session_id}`
-  const wide = body_left + stringWidth(label + command) <= width
-  const commandHeight = wide ? 1 : Math.ceil(stringWidth(command) / width)
-
-  if (wide) {
-    for (let i = 0; i < mark.length; i += 1) {
-      draw(lines, mark[i] ?? "", {
-        left: 0,
-        top: top + i,
-        fg: left,
-        shadow: leftShadow,
-      })
-    }
-
-    if (input.showSession !== false) {
-      push(lines, body_left, top, session, left)
-      push(lines, body_left + session.length, top, meta.title, right, undefined, TextAttributes.BOLD)
-    }
-    push(lines, body_left, top + 1, label, left)
+  const command = `cathorizon mini -s ${meta.session_id}`
+  const wide = stringWidth(label + command) <= width
+  const showSession = wide && input.showSession !== false
+  const commandHeight = Math.ceil(stringWidth(command) / width)
+  const snapshot = banner(ctx, input.theme, splashArt(width, input.mono), Number(showSession) + commandHeight)
+  if (showSession) {
+    const session = "Session  "
+    const title = Locale.takeWidth(meta.title, width - stringWidth(session))
+    snapshot.root.add(new TextRenderable(ctx.renderContext, {
+      width, height: 1, wrapMode: "none",
+      content: new StyledText([fg(input.theme.left)(session), fg(input.theme.right)(title)]),
+    }))
   }
-
-  const height = top + (wide ? Math.max(mark.length, 2) : commandHeight)
-  const root = new BoxRenderable(ctx.renderContext, {
-    position: "absolute",
-    left: 0,
-    top: 0,
-    width,
-    height,
-  })
-
-  for (const line of lines) {
-    write(root, ctx, line)
-  }
-  root.add(
-    new TextRenderable(ctx.renderContext, {
-      position: "absolute",
-      left: wide ? body_left + label.length : 0,
-      top: wide ? top + 1 : top,
-      width: wide ? width - body_left - label.length : width,
-      height: commandHeight,
-      wrapMode: "char",
-      content: command,
-      fg: right,
-      attributes: TextAttributes.BOLD,
-    }),
-  )
-
-  return {
-    root,
-    width,
-    height,
-    rowColumns: width,
-    startOnNewLine: true,
-    trailingNewline: false,
-  }
+  snapshot.root.add(new TextRenderable(ctx.renderContext, {
+    width, height: commandHeight, wrapMode: "char",
+    content: new StyledText([fg(input.theme.left)(wide ? label : ""), fg(input.theme.right)(command)]),
+    attributes: TextAttributes.BOLD,
+  }))
+  return snapshot
 }
 
 export function splashMeta(input: SplashInput): SplashMeta {
@@ -249,27 +126,24 @@ export function entrySplash(input: {
   version: string
   detail?: string
   mono?: boolean
+  terminalHeight?: number
   theme: RunSplashTheme
 }): ScrollbackWriter {
   return (ctx) => {
     const width = Math.max(1, ctx.width)
     const layout = entrySplashLayout({ ...input, width })
-    const root = new BoxRenderable(ctx.renderContext, {
-      width,
-      height: 2,
-      paddingTop: 1,
-      flexDirection: "row",
-      overflow: "hidden",
-    })
-    root.add(
+    const snapshot = banner(ctx, input.theme, splashArt(width, input.mono, input.terminalHeight), 1)
+    const left = Math.floor((width - stringWidth(layout.label + layout.metadata)) / 2)
+    snapshot.root.add(
       new TextRenderable(ctx.renderContext, {
         content: new StyledText([fg(input.theme.right)(layout.label), fg(input.theme.left)(layout.metadata)]),
-        width,
+        marginLeft: left,
+        width: width - left,
         height: 1,
         wrapMode: "none",
       }),
     )
-    return { root, width, height: 2, rowColumns: width, startOnNewLine: true, trailingNewline: false }
+    return snapshot
   }
 }
 
@@ -285,9 +159,10 @@ export function entrySplashLayout(input: { width: number; version: string; detai
     .map((_, index) => ellipsis + slash + segments.slice(index + 1).join(slash))
     .reverse()
     .filter((path) => stringWidth(path) < stringWidth(detail))
-  let layout = { label: Locale.takeWidth("larpcode mini", input.width), version: "", path: "", metadata: "" }
+  const name = `${wordmark} mini`
+  let layout = { label: Locale.takeWidth(name, input.width), version: "", path: "", metadata: "" }
   const stages = [
-    { label: `${input.mono ? "[L]" : "▪"} larpcode mini` },
+    { label: `${input.mono ? "[C]" : "▪"} ${name}` },
     ...(leaf ? [{ path: leaf }] : []),
     ...(input.version ? [{ version: input.version }] : []),
     ...paths.concat(detail ? [detail] : []).map((path) => ({ path })),

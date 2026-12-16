@@ -1,0 +1,97 @@
+{
+  "cleanup": {
+    "exited": true,
+    "tree_termination_confirmed": true
+  },
+  "compiled_inputs_sha256": "244bf677bfd411b65d4560e4e6ee829b39f61594e902158cde2b0ecdda2f51cc",
+  "effort_fixture": {
+    "cleanup": {
+      "exited": true,
+      "forced_owned_job": true,
+      "tree_termination_confirmed": true
+    },
+    "compiled_inputs_sha256": "244bf677bfd411b65d4560e4e6ee829b39f61594e902158cde2b0ecdda2f51cc",
+    "engine_sha256": "27a9b0923058c4012dbb9051800d390bb3f9ddfd4af5a499d8b7ae523d8af1b9",
+    "gateway_posts": {
+      "deferred": 1,
+      "partial": 1,
+      "persistent": 2,
+      "plain503": 2,
+      "recover": 2,
+      "refused": 1
+    },
+    "harness_sha256": "6c94a2ed135bfa23d25bf39493fd5fd3388f183a5e36b14ff2fa3355b577046e",
+    "phase": "complete",
+    "queued_during_active_turn": true,
+    "report_sha256": "151b98a97b1aca5215413c6bed40ced6d92fcdce05ce7b7d4f6ae6112ade9ee2",
+    "scope": "Synthetic loopback Responses HTTP and SSE with fixed model and effort; no external inference.",
+    "success": true,
+    "turns": [
+      {
+        "assistant": "xhigh",
+        "delivery": "steer",
+        "requested": "xhigh",
+        "root": "xhigh",
+        "updates": []
+      },
+      {
+        "assistant": "max",
+        "delivery": "steer",
+        "requested": "max",
+        "root": "max",
+        "updates": []
+      },
+      {
+        "assistant": "max",
+        "delivery": "steer",
+        "requested": "max",
+        "root": "max",
+        "updates": []
+      },
+      {
+        "assistant": "xhigh",
+        "delivery": "steer",
+        "requested": "xhigh",
+        "root": "xhigh",
+        "updates": []
+      },
+      {
+        "assistant": "max",
+        "delivery": "queue",
+        "requested": "max",
+        "root": "max",
+        "updates": []
+      },
+      {
+        "assistant": "xhigh",
+        "delivery": "steer",
+        "requested": "xhigh",
+        "root": "xhigh",
+        "updates": []
+      },
+      {
+        "assistant": "max",
+        "delivery": "queue",
+        "requested": "max",
+        "root": "max",
+        "updates": []
+      }
+    ],
+    "utc": "2026-12-16T14:34:59.291377+00:00",
+    "version": "0.10.1"
+  },
+  "engine_sha256": "27a9b0923058c4012dbb9051800d390bb3f9ddfd4af5a499d8b7ae523d8af1b9",
+  "isolated_profile": true,
+  "passed": 24,
+  "real_pc_actions": 0,
+  "remote_model_calls": 0,
+  "report_sha256": "45cbcfa2b2bfc2d0239fabb15e7edd195a951a51c0408a52f66a1500d480d099",
+  "responsible": "coordinator",
+  "runtime_tool": "tools/check_current_runtime.py",
+  "schema_version": 1,
+  "success": true,
+  "timestamp": "2026-12-16T14:34:59.451509+00:00",
+  "total": 24,
+  "version": "0.10.1",
+  "version_argument": "--version 0.10.1"
+}

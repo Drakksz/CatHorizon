@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "product": "CatHorizon",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "reference_version": "5.0.1",
   "reference_revision": "5.0.1-recovered.2",
   "reference_assembly_sha256": "f308b5ed41bef1452443e5441d82e9fe91a63f4d79ad248deea4dc42a8eba20d",
@@ -10957,8 +10957,8 @@
       "scaffold_sha256": null,
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "948e19b42a9258a42c8e468bd7c5f5843f4b4be201308378eac2029a13d806c3",
-      "final_bytes": 38158,
+      "final_sha256": "4899a8408a235526e6faa7bd3bda6886062d21f8a1fd50ef7c92961c506f9015",
+      "final_bytes": 41516,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/gambiarra-prompt-enhancer.ts",
       "module_index": 401,
@@ -11957,14 +11957,14 @@
       "scaffold_sha256": "f5cbb9266c07b5f21b07bb1d2346887291da7366eb0a0c5b29422cb97d06f56d",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "346b6116cea6aaa0d3aaf569e054f0f2dba2fd10351741820d76921fa0ab6ad9",
-      "final_bytes": 6280,
+      "final_sha256": "29fe7b778b936af927b989e502e47117235f70f2d58ecad841493ff7becfe386",
+      "final_bytes": 7732,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/model-retry.ts",
       "module_index": 398,
       "sourcemap_occurrence_id": "occ_206be4f6d2b05728935edb15d5e94b6175f2877644ae4732860171dcc7d6a24f",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/model.ts",
@@ -15977,14 +15977,14 @@
       "scaffold_sha256": "020de213ba996c3c4a522170be3108a15d6a02207cc9428d684b15b27670217d",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "7d810092f26a00672b41b6279227a81ab58785dec0d5d031b4de5d68532f8df6",
-      "final_bytes": 2798,
+      "final_sha256": "80b1c5875a65353dac52d033a988c97bcc4a32824cf41e9afe36a01ef4071cf3",
+      "final_bytes": 3088,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/session/runner/retry.ts",
       "module_index": 412,
       "sourcemap_occurrence_id": "occ_0850d87f54c7f174f73e4a5f948f868a3f959173a960dc7bb2ef51bec72e2871",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/core/src/session/runner/step.ts",
@@ -15997,8 +15997,8 @@
       "scaffold_sha256": "93c4d9805efa94f487affb430583628c182d0d6948d60f4ca3954db5d3fd1d8e",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "debb2ea06d13cbb1669bca22d1d86db0341f60cf6bd18ee4dd7d00e231b08c53",
-      "final_bytes": 23356,
+      "final_sha256": "9fb3af132951e4adf69885878743a9cc584dac49ceea9a071812ac0347323b73",
+      "final_bytes": 23447,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/core/src/session/runner/step.ts",
       "module_index": 412,
@@ -22772,8 +22772,8 @@
       "scaffold_sha256": null,
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "828b8e853e85fde8d8d9eebd7a5dd589063130157be62f991c04052579e9f9e4",
-      "final_bytes": 5375,
+      "final_sha256": "0fbeeb8397c9bb7b8219b3261f182f008f7af6b5dd1f7b26b227b1c0ed894e99",
+      "final_bytes": 5743,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/server/src/handlers/gambiarra-prompt-enhancer.ts",
       "module_index": 412,
@@ -24892,14 +24892,14 @@
       "scaffold_sha256": "4e65475f629267e750c5cfcc3ae466ceed79170cbcf3c0565b154844c8c511a0",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "aab134216777f0e6159cff2ebd01563920bdb366752ad95e50cfcc65f5666e4c",
-      "final_bytes": 4779,
+      "final_sha256": "65adc9fc7919f87ba6375df80e7bde10d7996da25e4dbeebb85853e1e3dfedc2",
+      "final_bytes": 1574,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/tui/src/component/logo.tsx",
       "module_index": 202,
       "sourcemap_occurrence_id": "occ_0c72e678f5e6f34063649249a88c6bf1a73c32fffb4a3e0eaff8619936c05e66",
       "transformed_jsx": true,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/tui/src/component/masked-text.ts",
@@ -26912,8 +26912,8 @@
       "scaffold_sha256": "169153a2604ba5f4873f0b569b5f89f5941da874cc709e0b386830efdeddcb2d",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "a6cd9335d30a76affdb53985ec85da5b45a88abc8c1a5a042a08d9f487c02121",
-      "final_bytes": 1442,
+      "final_sha256": "4d96fd0d79108c665219c23845c7caa593c9492bf6ac7458036e8613c7ca0cef",
+      "final_bytes": 2360,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/tui/src/logo.ts",
       "module_index": 192,
@@ -27112,14 +27112,14 @@
       "scaffold_sha256": "e4cbfe6041151063bb700b287e88898d193cdd464440a09f38c14db7e438770d",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "2cb65310cc60705d084953829aa9645a001ea885ea2c72f7e299abe9f4af0712",
-      "final_bytes": 36049,
+      "final_sha256": "cb1fe14b11bd05a82f7acbf9db028835816b398a150ccd22215c5390c2971ef6",
+      "final_bytes": 36264,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/tui/src/mini/footer.ts",
       "module_index": 645,
       "sourcemap_occurrence_id": "occ_794e6927760c6aba00507e211d5d20050d997243245926d73c961cc9facaf686",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/tui/src/mini/footer.view.tsx",
@@ -27132,14 +27132,14 @@
       "scaffold_sha256": "090098d679e7ee2ad3a2d366594f923a05ae4290cbfd0855bca0d3ce9d41821f",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "f5dae8b5e5e507f7ed2219c6a3e65e8407a5dcc2d1a2ab5367058e2a7570c4ee",
-      "final_bytes": 44667,
+      "final_sha256": "3ce5e790b143c8042b3d99ce67f831a825de4b34bc8debe463a5bd15c96159d7",
+      "final_bytes": 45338,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/tui/src/mini/footer.view.tsx",
       "module_index": 645,
       "sourcemap_occurrence_id": "occ_794e6927760c6aba00507e211d5d20050d997243245926d73c961cc9facaf686",
       "transformed_jsx": true,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/tui/src/mini/footer.width.ts",
@@ -27472,14 +27472,14 @@
       "scaffold_sha256": "a2e25018732891a122696a15bb8fd30caf5821a7f22dad9897491c0fe1a61566",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "beb228c3bb4cb174ae3edc80b1c1eb18c4cb95551dbed2154c7b196c1996caaf",
-      "final_bytes": 8013,
+      "final_sha256": "59d3a307812be3c492b4240505056c4324e21dd0ab7cd6d0c5cc6b830994f681",
+      "final_bytes": 6114,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/tui/src/mini/splash.ts",
       "module_index": 428,
       "sourcemap_occurrence_id": "occ_624fddb633f00a88f4815af305ed32ccabcf19fa79cc055b8c86cd7dcd8e7cbe",
       "transformed_jsx": false,
-      "final_state": "matches_sealed_reference"
+      "final_state": "cathorizon_adaptation"
     },
     {
       "path": "packages/tui/src/mini/stream-v2.fragment.ts",
@@ -29732,8 +29732,8 @@
       "scaffold_sha256": "f10ab6202542b25d24214927a0398bb62bbb4d9af4a783f2a35335ce6b2af2f9",
       "action": "import",
       "upstreamVersion": "5.0.1",
-      "final_sha256": "f10ab6202542b25d24214927a0398bb62bbb4d9af4a783f2a35335ce6b2af2f9",
-      "final_bytes": 1518,
+      "final_sha256": "9cc5a14d554000ad4eda06184a3f0794e26503290c79fbffaca7fafac9847791",
+      "final_bytes": 1189,
       "license_note": "NOASSERTION_for_current_exclusive_material_existing_notices_preserved",
       "source_path": "raw/source-tree/packages/tui/src/util/presentation.ts",
       "module_index": 214,
@@ -30974,8 +30974,8 @@
   "extraction_evidence": "ev_44ea639a96b7788d6464c5b2108f37047041280ff80dc3ab63529215a5de6734",
   "license_policy": "NOASSERTION for recovered material unless a specific preserved notice establishes its license",
   "final_state_counts": {
-    "cathorizon_adaptation": 93,
-    "matches_sealed_reference": 1448
+    "cathorizon_adaptation": 99,
+    "matches_sealed_reference": 1442
   },
   "hashes_synchronized": true
 }

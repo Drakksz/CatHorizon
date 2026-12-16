@@ -1,4 +1,4 @@
-# Usar CatHorizon — 0.10.0
+# Usar CatHorizon — 0.10.1
 
 Em [Releases](https://github.com/Drakksz/CatHorizon/releases), confira a versão e baixe `CatHorizon-Setup.exe` para Windows x64. O instalador já inclui o conteúdo de `CatHorizon-Payload.zip`. [Como conferir o download](ENTREGA.md#conferir-o-download).
 
@@ -23,9 +23,13 @@ O guia interativo não aparece automaticamente, nem na primeira abertura. Para i
 ## Minimizar ou sair
 
 - **Para deixar as tarefas em execução**, clique no **X** da janela principal ou pressione **Alt+F4**. Com a interface carregada, a janela minimiza na barra de tarefas. Clique no ícone, use o atalho ou execute novamente o comando da janela. No mesmo perfil, o CatHorizon restaura a janela existente.
-- **Para encerrar**, clique em **Sair** ou pressione **Ctrl+Shift+Q**. A confirmação interrompe as tarefas em andamento. Se quiser mantê-las, cancele e minimize. Se aparecer um aviso de falha ao salvar, cancele a saída e guarde o texto antes de tentar novamente.
+- **Para encerrar**, clique com o botão direito no ícone do CatHorizon na barra de tarefas e escolha **Exit**. Com a janela minimizada, o menu também fica no ícone do gato perto do relógio, inclusive entre os ícones ocultos. Na janela, use **Ctrl+Shift+Q**. Se confirmar, as tarefas em andamento param. Se aparecer um aviso de falha ao salvar, cancele a saída e guarde o texto antes de tentar novamente.
+
+Para atualizar a partir da `0.10.0`, aguarde as tarefas terminarem, guarde rascunhos importantes e use **Ctrl+Shift+Q** na janela antiga. Só abra o instalador depois de confirmar a saída. A opção **Exit** chega na `0.10.1`.
 
 Ao abrir a janela depois de sair, o CatHorizon tenta recuperar as abas do motor local, a conversa ativa e o texto dos rascunhos no mesmo perfil. A cópia de recuperação em `%LOCALAPPDATA%\CatHorizon\state\desktop-workspace.json` tem limite de **8 MiB no total**. Ela pode conter texto não enviado e anexos. Mantenha esse arquivo privado. Confira o texto e os anexos antes de enviar. A recuperação não retoma tarefas interrompidas.
+
+Se a versão anterior deixou a lista de abas vazia, abra **Início > Reabrir conversas recentes**. Marque as conversas desejadas e clique em **Abrir selecionadas**. A lista oferece até oito conversas locais; as demais continuam no histórico. A partir da 0.10.1, voltar ao Início mantém a prévia, enquanto fechar a última aba registra que a janela deve reabrir vazia.
 
 ## Perguntas no chat
 
@@ -44,7 +48,7 @@ Leia o enunciado e escolha uma opção ou digite uma resposta própria. Para sel
 
 ### Níveis de esforço
 
-Clique no nível de esforço ao lado do modelo, por exemplo **Padrão**. **Níveis do modelo** lista todos os níveis disponíveis, inclusive os nomes próprios do provedor. A lista varia com o modelo selecionado.
+Clique no nível de esforço ao lado do modelo. O seletor mostra os níveis de raciocínio disponíveis para o modelo atual, inclusive os nomes próprios do provedor.
 
 - **Ultra Max** escolhe automaticamente o maior nível reconhecido a cada troca de modelo. Por exemplo, se o primeiro oferece `max` e o segundo vai até `xhigh`, a indicação muda de **Ultra Max · max** para **Ultra Max · xhigh**. Ao voltar ao primeiro, o ajuste volta a `max`.
 - **Escolha manual:** clique no nível desejado na lista. Isso desativa o máximo automático, mesmo que você escolha `max`. Para reativá-lo, selecione **Ultra Max** no controle de esforço.
@@ -53,6 +57,10 @@ Clique no nível de esforço ao lado do modelo, por exemplo **Padrão**. **Níve
 Ao trocar de `xhigh` para `max` no Xingchi com a API Responses, o CatHorizon envia o nível atual em `reasoning.effort`. Se a conexão declarar suporte a atualizações de esforço no histórico, o pedido pode trazer o nível inicial nesse campo e o atual em `configuration_update`. O editor mostra a variante do catálogo. Um limite informado em execução pode reduzir `max` para `xhigh`, por exemplo. A indicação não mede o processamento interno do provedor.
 
 Uma mudança de esforço vale para o próximo pedido. Se o modelo já estiver gerando uma resposta, a mudança não altera o pedido enviado. Quando o limite de saída é atingido antes de aparecer texto, as novas tentativas da conversa mantêm a escolha explícita, dentro dos limites do modelo.
+
+### Se o provedor falhar
+
+Para `upstream_error`, HTTP 502, 503 ou 504 identificados como falhas do provedor, o chat faz no máximo uma nova tentativa por etapa. Uma resposta já iniciada fica disponível para conferência. Se o provedor recusar a repetição ou pedir mais de dez segundos de espera, o CatHorizon mostra a falha. Confira a resposta e as ações já concluídas antes de reenviar.
 
 ## Infinity Matrix e pets
 

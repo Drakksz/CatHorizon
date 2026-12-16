@@ -223,6 +223,17 @@ fn shortcut_probe_distinguishes_absence_from_invalid_invocation_without_startup(
     };
     assert_eq!(run(&[]), Some(3));
     assert_eq!(run(&["unexpected"]), Some(1));
+    for (arguments, code) in [
+        (&["--request-exit"][..], 3),
+        (&["--request-exit", "extra"][..], 1),
+    ] {
+        let result = std::process::Command::new(env!("CARGO_BIN_EXE_CatHorizon"))
+            .env("LOCALAPPDATA", temp.path())
+            .args(arguments)
+            .output()
+            .unwrap();
+        assert_eq!(result.status.code(), Some(code));
+    }
     assert!(!temp.path().join("CatHorizon").exists());
 }
 

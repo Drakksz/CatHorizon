@@ -14,7 +14,7 @@ const theme = {
 }
 
 async function renderSplash(writer: ScrollbackWriter, width: number) {
-  const app = await createTestRenderer({ width, height: 8, footerHeight: 4 })
+  const app = await createTestRenderer({ width, height: 24, footerHeight: 4 })
   try {
     const snapshot = writer({
       width,
@@ -43,11 +43,12 @@ async function renderSplash(writer: ScrollbackWriter, width: number) {
 test.each([
   { width: 80, mono: false, detail: "~/src/wt/oc-mini-v2", metadata: " vlocal · ~/src/wt/oc-mini-v2" },
   { width: 80, mono: true, detail: "~/src/wt/oc-mini-v2", metadata: " vlocal - ~/src/wt/oc-mini-v2" },
-  { width: 20, mono: false, detail: "/home/研究/長いディレクトリ/画面/設定/界e\u0301🙂", metadata: " · 界e\u0301🙂" },
+  { width: 28, mono: false, detail: "/home/研究/長いディレクトリ/画面/設定/界e\u0301🙂", metadata: " · 界e\u0301🙂" },
 ])("entry renders metadata with distinct foreground roles (%o)", async (input) => {
   const result = await renderSplash(entrySplash({ ...input, version: "local", theme }), input.width)
-  const label = `${input.mono ? "[O]" : marker} oc mini`
-  expect(result.rows).toEqual(["", label + input.metadata])
+  const label = `${input.mono ? "[C]" : marker} CatHorizon mini`
+  expect(result.rows.at(-1)?.trimStart()).toBe(label + input.metadata)
+  expect(result.rows.some((row) => row.includes("█"))).toBe(!input.mono)
   const labelStyle = result.spans.find((span) => span.text === label)
   expect(labelStyle?.width).toBe(stringWidth(label))
   expect(labelStyle?.fg.intent).toBe("default")
@@ -59,14 +60,14 @@ test.each([
 })
 
 test.each([
-  { width: 20, mono: false, version: "local", expected: `${marker} oc mini` },
-  { width: 22, mono: false, version: "local", expected: `${marker} oc mini · oc-mini-v2` },
-  { width: 29, mono: false, version: "local", expected: `${marker} oc mini vlocal · oc-mini-v2` },
-  { width: 31, mono: false, version: "local", expected: `${marker} oc mini vlocal · …/oc-mini-v2` },
-  { width: 20, mono: false, version: preview, expected: `${marker} oc mini` },
-  { width: 24, mono: false, version: preview, expected: `${marker} oc mini · oc-mini-v2` },
-  { width: 24, mono: true, version: preview, expected: "[O] oc mini - oc-mini-v2" },
-  { width: 32, mono: false, version: preview, expected: `${marker} oc mini · oc-mini-v2` },
+  { width: 20, mono: false, version: "local", expected: `${marker} CatHorizon mini` },
+  { width: 30, mono: false, version: "local", expected: `${marker} CatHorizon mini · oc-mini-v2` },
+  { width: 37, mono: false, version: "local", expected: `${marker} CatHorizon mini vlocal · oc-mini-v2` },
+  { width: 39, mono: false, version: "local", expected: `${marker} CatHorizon mini vlocal · …/oc-mini-v2` },
+  { width: 20, mono: false, version: preview, expected: `${marker} CatHorizon mini` },
+  { width: 32, mono: false, version: preview, expected: `${marker} CatHorizon mini · oc-mini-v2` },
+  { width: 32, mono: true, version: preview, expected: "[C] CatHorizon mini - oc-mini-v2" },
+  { width: 40, mono: false, version: preview, expected: `${marker} CatHorizon mini · oc-mini-v2` },
 ])("entry progressively admits the basename, whole version, and parent directories (%o)", (input) => {
   const layout = entrySplashLayout({ ...input, detail: "~/src/wt/oc-mini-v2" })
   expect(layout.label + layout.metadata).toBe(input.expected)
@@ -111,8 +112,8 @@ test.each([false, true])("entry layout preserves admitted information at every w
         }
         if (layout.version && detail) expect(layout.path).not.toBe("")
         if (layout.path) expect(suffix(detail!)).toEndWith(suffix(layout.path))
-        const marked = `${mono ? "[O]" : marker} oc mini`
-        expect(layout.label).toBe(stringWidth(marked) <= width ? marked : "oc mini".slice(0, width))
+        const marked = `${mono ? "[C]" : marker} CatHorizon mini`
+        expect(layout.label).toBe(stringWidth(marked) <= width ? marked : "CatHorizon mini".slice(0, width))
         previous = layout
       }
       expect(previous.path).toBe(detail ?? "")
@@ -122,7 +123,7 @@ test.each([false, true])("entry layout preserves admitted information at every w
 })
 
 test.each([false, true])("entry skips abbreviated paths that are longer than the full path (mono=%s)", (mono) => {
-  const label = `${mono ? "[O]" : marker} oc mini`
+  const label = `${mono ? "[C]" : marker} CatHorizon mini`
   const metadata = mono ? " vlocal - a/b/c" : " vlocal · a/b/c"
   expect(
     entrySplashLayout({ width: stringWidth(label + metadata), version: "local", detail: "a/b/c", mono }),
@@ -175,22 +176,24 @@ test.each(
     exitSplash({ ...input, title: "Review mini layout", session_id: sessionID, theme }),
     input.width,
   )
-  const command = `opencode mini -s ${sessionID}`
-  const commandRows =
-    input.width >= 80 ? [result.rows[2].slice(result.rows[2].indexOf("opencode"))] : result.rows.slice(1)
+  const command = `cathorizon mini -s ${sessionID}`
+  const first = result.rows.findIndex((line) => line.includes("cathorizon"))
+  expect(first).toBeGreaterThan(0)
+  const commandRows = result.rows.slice(first)
+  commandRows[0] = commandRows[0]!.slice(commandRows[0]!.indexOf("cathorizon"))
   const reconstructed = commandRows
     .map((row, index) => (index < commandRows.length - 1 ? row.padEnd(input.width) : row))
     .join("")
   expect(reconstructed).toBe(command)
   if (input.width >= 80) {
-    expect(result.rows[1].startsWith(input.mono ? "[O]" : "█▀▀█")).toBe(true)
-    expect(result.rows[1].includes("Session  Review mini layout")).toBe(input.showSession)
-    expect(result.rows[2]).toContain("Continue " + command)
+    expect(result.rows.includes("Session  Review mini layout")).toBe(input.showSession)
+    expect(result.rows.at(-1)).toContain("Continue " + command)
   } else {
-    expect(result.rows.join("\n")).not.toMatch(/Session|Continue|Review mini layout|█|\[O\]/)
-    expect(result.rows).toHaveLength(1 + Math.ceil(command.length / input.width))
+    expect(result.rows.join("\n")).not.toMatch(/Session|Continue|Review mini layout/)
+    expect(commandRows).toHaveLength(Math.ceil(command.length / input.width))
   }
+  expect(result.rows.some((row) => row.includes("█"))).toBe(!input.mono)
   if (input.mono) expect(result.rows.join("")).not.toMatch(/[^\x20-\x7e]/)
-  expect(result.spans.find((span) => span.text.includes("opencode"))?.fg.intent).toBe("default")
-  expect(result.spans.find((span) => span.text.includes("opencode"))?.fg.toInts()).toEqual(theme.right.toInts())
+  expect(result.spans.find((span) => span.text.includes("cathorizon"))?.fg.intent).toBe("default")
+  expect(result.spans.find((span) => span.text.includes("cathorizon"))?.fg.toInts()).toEqual(theme.right.toInts())
 })

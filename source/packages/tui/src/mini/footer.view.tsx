@@ -20,7 +20,7 @@ import { RGBA, TextBuffer, TextBufferView } from "@opentui/core";
 import { For, Match, Show, Switch, createEffect, createMemo, createSignal, onCleanup } from "solid-js";
 import { OneCellSpinner } from "../component/one-cell-spinner";
 import { WORK_SPINNERS, SEED_LAUNCH, SEED_MONO } from "../ui/one-cell-motion";
-import { entrySplashLayout } from "./splash";
+import { entrySplashLayout, splashArt } from "./splash";
 import { RUN_SUBAGENT_PANEL_ROWS, RunAgentSelectBody, RunCommandMenuBody, RunModelSelectBody, RunQueuedPromptSelectBody, RunSettingsBody, RunSubagentSelectBody, RunVariantSelectBody } from "./footer.command";
 import { FOOTER_MENU_ROWS, RunFooterMenu } from "./footer.menu";
 import { RunFooterSubagentBody } from "./footer.subagent";
@@ -58,6 +58,7 @@ export function RunFooterView(props) {
   const renderer = useRenderer();
   const term = useTerminalDimensions();
   const width = createMemo(() => term().width);
+  const startupArt = createMemo(() => props.startup?.() ? splashArt(term().width, props.mono, renderer.terminalHeight) : []);
   const startup = createMemo(() => {
     const value = props.startup?.();
     return value ? entrySplashLayout({
@@ -560,6 +561,20 @@ export function RunFooterView(props) {
     _$setProp(_el$, "padding", 0);
     _$insert(_el$, _$createComponent(Show, {
       get when() {
+        return startupArt().length > 0;
+      },
+      get children() {
+        const art = _$createElement("text");
+        _$setProp(art, "wrapMode", "none");
+        _$setProp(art, "flexShrink", 0);
+        _$setProp(art, "selectable", false);
+        _$effect(() => _$setProp(art, "fg", runTheme().splash.right));
+        _$insert(art, () => startupArt().join("\n"));
+        return art;
+      }
+    }), null);
+    _$insert(_el$, _$createComponent(Show, {
+      get when() {
         return startup();
       },
       children: layout => (() => {
@@ -568,6 +583,7 @@ export function RunFooterView(props) {
           _el$6 = _$createElement("span");
         _$insertNode(_el$4, _el$5);
         _$setProp(_el$4, "id", "mini-startup");
+        _$setProp(_el$4, "justifyContent", "center");
         _$setProp(_el$4, "height", 1);
         _$setProp(_el$4, "flexShrink", 0);
         _$setProp(_el$4, "flexDirection", "row");

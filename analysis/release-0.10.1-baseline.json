@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "product": "CatHorizon",
+  "version": "0.10.1",
+  "scope": "Published 0.10.0 identities for migration only. No 0.10.1 build, validation or publication is implied.",
+  "previous_product_version": "0.10.0",
+  "previous_build_revision": "0100-stable-candidate-8",
+  "published_documentation_commit": "912fde58df3c5b7edea42d72311c7dd75fe7d21e",
+  "published_tag_commit": "65ac91141a94386aac0f016d7d8388ed890bdb9b",
+  "previous_integration": {
+    "path": "source/packages/v5-recovery/integration.json",
+    "sha256": "89f873227d991d8e1b6ec8db5d8baa3458fdcee82d9a146a3cf57779248a26fa",
+    "bytes": 1418495,
+    "git_blob": "5475cec931a0148a7710aafaaaa9fe1f6a2691fd"
+  },
+  "tag_integration": {
+    "path": "source/packages/v5-recovery/integration.json",
+    "sha256": "89f873227d991d8e1b6ec8db5d8baa3458fdcee82d9a146a3cf57779248a26fa",
+    "bytes": 1418495,
+    "git_blob": "5475cec931a0148a7710aafaaaa9fe1f6a2691fd"
+  },
+  "previous_web_provenance": {
+    "path": "source/packages/v5-web/provenance.json",
+    "sha256": "908d32d5358ea4744e247949aea38eb2622fe577603fc7ff1c9caf1b56c5af56",
+    "bytes": 1779392,
+    "git_blob": "a63594cac8ff017c57ba64e045bdc9c9c7a3dd2d"
+  },
+  "previous_compiled_manifest_sha256": "611ee8d169a0049c78ab8644ee7b1df3de353f7b2d6ce2363af9107eec54250a",
+  "previous_compiled_manifest_bytes": 893191,
+  "previous_compiled_manifest_git_blob": "8f3d4d5e3061d78a2cda3530da4be5a61d78cbdb",
+  "published_docs_receipt": {
+    "path": "analysis/release-0.10.0-docs-published.json",
+    "sha256": "e327efcad1e6010dab67dfdee335ce5155f6eda3d321b5d24452da2f83ecacee",
+    "bytes": 3395,
+    "git_blob": "fc1cfd42c1a9fa01e4c42a5cc144cdcb93e1ef0b"
+  },
+  "pre_publication_freeze": {
+    "path": "analysis/release-0.10.0-docs-final.json",
+    "sha256": "55918235742f94735961effc3f02fa18232cb91b04fb9942f062f1b287bacd88",
+    "bytes": 1393,
+    "git_blob": "74a7a704d8260eba3fd5d4b1bd61172b88f112d6"
+  },
+  "publication_receipt": {
+    "path": "analysis/release-0.10.0-publication-verification.json",
+    "sha256": "966b902be7cb58c6463b10812f5926f1fee2907ac78d996471ae828ad75960b3",
+    "bytes": 9137,
+    "git_blob": "fb043dc37e77dd846c673fdfd54772d703e83e43"
+  },
+  "documents": "Use docs-final.subjects for the tag and docs-published.subjects for the branch. Shared documents may change in 0.10.1.",
+  "canonicalization": "SHA-256 of compact UTF-8 JSON with sorted keys. Historical delivery rows use casefolded paths; MIT rows use exact paths. Ordered history includes previousProductRelease.",
+  "historical_delivery_inputs": 369,
+  "historical_delivery_sha256": "dbccbd14af53dbce71bc8fa9cfaf8920c0142495a02d51a82a253fd3ebf79cf0",
+  "historical_releases_sha256": "024c8d362686003184fdcb28e12e5f78b93cac9126962830b80d23fdaa06bdcc",
+  "mit_source": "Replay the pinned 0.10.0 registrations and exact authorship proofs over the 0.9.0 maps; verify both complete inventories.",
+  "previous_manual_adaptations_mit_count": 41,
+  "previous_manual_adaptations_mit_sha256": "f4dbb35382f5ed758c0c12904e432e8527263ba6df10d0e64ad79eb83e9b1d10",
+  "previous_web_mit_count": 17,
+  "previous_web_mit_sha256": "8df25b18b331e53cda139666461e466adfb4694d791ade3808982e7787738a10"
+}

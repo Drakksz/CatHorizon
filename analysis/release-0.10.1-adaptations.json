@@ -1,0 +1,198 @@
+[
+  {
+    "path": "packages/cli/script/v5-web-assets.ts",
+    "reason": "0.10.1 standalone V5 inventory version check",
+    "sha256": "4078eb157f04f2b455075acbd1863abcdc1b3d51fc9f5822b187f96700a87e68",
+    "bytes": 2376
+  },
+  {
+    "path": "packages/core/src/cathorizon-prompt-enhancer.ts",
+    "reason": "0.10.1 Portuguese phrasing for short local rewrite requests",
+    "sha256": "1bdef37f74fe9e2982873ba53a25c38d76f74e4a13dff76f709eb5040c751a94",
+    "bytes": 23693
+  },
+  {
+    "path": "packages/core/src/gambiarra-prompt-enhancer.ts",
+    "reason": "0.10.1 bound rewrite waits and distinguish cancellation, echoes and local fallback",
+    "sha256": "4899a8408a235526e6faa7bd3bda6886062d21f8a1fd50ef7c92961c506f9015",
+    "bytes": 41516
+  },
+  {
+    "path": "packages/core/src/model-retry.ts",
+    "reason": "0.10.1 share one retry budget across upstream failure representations",
+    "sha256": "29fe7b778b936af927b989e502e47117235f70f2d58ecad841493ff7becfe386",
+    "bytes": 7732
+  },
+  {
+    "path": "packages/core/src/session/runner/retry.ts",
+    "reason": "0.10.1 preserve the upstream retry delay across runner hooks",
+    "sha256": "80b1c5875a65353dac52d033a988c97bcc4a32824cf41e9afe36a01ef4071cf3",
+    "bytes": 3088
+  },
+  {
+    "path": "packages/core/src/session/runner/step.ts",
+    "reason": "0.10.1 stop automatic upstream replay after output starts",
+    "sha256": "9fb3af132951e4adf69885878743a9cc584dac49ceea9a071812ac0347323b73",
+    "bytes": 23447
+  },
+  {
+    "path": "packages/core/test/cathorizon-0101-enhancer.test.ts",
+    "reason": "0.10.1 offline Enhancer tests for echoes, fallback, cancellation, deadlines and saved activation",
+    "sha256": "db449a266e44456693bba0acab3f1131ccadf7515ce2aa4e2d62cd9b764eb916",
+    "bytes": 12061,
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "authorshipEvidence": {
+      "path": "analysis/release-0.10.1-independent-authorship.json",
+      "sha256": "a654807e1cff16762e89ae0b4ea43507b6c1441eae021c94f61a901bfa1d569b"
+    }
+  },
+  {
+    "path": "packages/core/test/cathorizon-upstream.test.ts",
+    "reason": "0.10.1 gateway retry budget and Retry-After regression tests",
+    "sha256": "4cad80984ee4136774f00c2af7a476e53a08975e379d873d12de2b9cfc97a4a2",
+    "bytes": 4394,
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "authorshipEvidence": {
+      "path": "analysis/release-0.10.1-independent-authorship.json",
+      "sha256": "a654807e1cff16762e89ae0b4ea43507b6c1441eae021c94f61a901bfa1d569b"
+    }
+  },
+  {
+    "path": "packages/server/src/handlers/gambiarra-prompt-enhancer.ts",
+    "reason": "0.10.1 recheck automatic activation and propagate cancellation",
+    "sha256": "0fbeeb8397c9bb7b8219b3261f182f008f7af6b5dd1f7b26b227b1c0ed894e99",
+    "bytes": 5743
+  },
+  {
+    "path": "packages/tui/src/component/logo.tsx",
+    "reason": "0.10.1 terminal logo rendering and alignment",
+    "sha256": "65adc9fc7919f87ba6375df80e7bde10d7996da25e4dbeebb85853e1e3dfedc2",
+    "bytes": 1574
+  },
+  {
+    "path": "packages/tui/src/logo.ts",
+    "reason": "0.10.1 terminal logo alignment",
+    "sha256": "4d96fd0d79108c665219c23845c7caa593c9492bf6ac7458036e8613c7ca0cef",
+    "bytes": 2360
+  },
+  {
+    "path": "packages/tui/src/mini/footer.ts",
+    "reason": "0.10.1 reserve startup rows for the mini banner using terminal dimensions",
+    "sha256": "cb1fe14b11bd05a82f7acbf9db028835816b398a150ccd22215c5390c2971ef6",
+    "bytes": 36264
+  },
+  {
+    "path": "packages/tui/src/mini/footer.view.tsx",
+    "reason": "0.10.1 render the mini startup art and center its header",
+    "sha256": "3ce5e790b143c8042b3d99ce67f831a825de4b34bc8debe463a5bd15c96159d7",
+    "bytes": 45338
+  },
+  {
+    "path": "packages/tui/src/mini/splash.ts",
+    "reason": "0.10.1 center the CatHorizon mini entry and exit banners independently of session metadata",
+    "sha256": "59d3a307812be3c492b4240505056c4324e21dd0ab7cd6d0c5cc6b830994f681",
+    "bytes": 6114
+  },
+  {
+    "path": "packages/tui/src/util/presentation.ts",
+    "reason": "0.10.1 terminal wordmark in the session summary",
+    "sha256": "9cc5a14d554000ad4eda06184a3f0794e26503290c79fbffaca7fafac9847791",
+    "bytes": 1189
+  },
+  {
+    "path": "packages/tui/test/logo.test.ts",
+    "reason": "0.10.1 terminal wordmark width and alignment regressions",
+    "sha256": "adc820b1c3742a4032118ef0425db823a71be58528babb513affc3ae7a80d96c",
+    "bytes": 1260
+  },
+  {
+    "path": "packages/tui/test/mini/footer.test.ts",
+    "reason": "0.10.1 verify the centered CatHorizon mini header and its position in scrollback",
+    "sha256": "1bb3475c68ed1512005b82ccce2c7b526f525a978c0ca38bec543344f2b521e6",
+    "bytes": 16228
+  },
+  {
+    "path": "packages/tui/test/mini/splash.test.ts",
+    "reason": "0.10.1 mini terminal banner and session continuation regressions",
+    "sha256": "91a841cda3d055baaf2db529b47f32dbd028049c178c54409a23820c224f9320",
+    "bytes": 8943
+  },
+  {
+    "path": "packages/tui/test/util/presentation.test.ts",
+    "reason": "0.10.1 terminal session summary formatting regressions",
+    "sha256": "bddc32f4488c54355ad95ab3c5eebc1e8f84c56a4ec8027f9a24ef75bbda2b5f",
+    "bytes": 1636
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-effort.js",
+    "reason": "0.10.1 unify native effort choices, manual levels and automatic maximum",
+    "sha256": "bcd1458b2302e5b1653e5d231afa5510416ba3f54a5a793c6339f287e4b42bbd",
+    "bytes": 25395,
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "authorshipEvidence": {
+      "path": "analysis/release-0.10.1-independent-authorship.json",
+      "sha256": "a654807e1cff16762e89ae0b4ea43507b6c1441eae021c94f61a901bfa1d569b"
+    }
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-studio.css",
+    "reason": "0.10.1 responsive styles for the shared effort picker",
+    "sha256": "379fb1e370585d66f87a8c7aab3c9ff16554ad4d23d59e1601213d5acd9fe16d",
+    "bytes": 52762
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-workspace.js",
+    "reason": "0.10.1 restore local tabs, previews, drafts and the active selection",
+    "sha256": "52fee241afcf8b9be618e1c2fd67e2e5497e0f14dad0acd36a4273c71f37292f",
+    "bytes": 23294,
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "authorshipEvidence": {
+      "path": "analysis/release-0.10.1-independent-authorship.json",
+      "sha256": "a654807e1cff16762e89ae0b4ea43507b6c1441eae021c94f61a901bfa1d569b"
+    }
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/index-DQ8o4doe.js",
+    "reason": "0.10.1 alternate V5 entry and desktop tab integration",
+    "sha256": "33ebf1c545ba9fd56e3902b21532e86ecbde727fb5c56ba7fd0271621c562742",
+    "bytes": 1408505
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/index-DwT3m3xH.js",
+    "reason": "0.10.1 primary V5 entry and desktop tab integration",
+    "sha256": "6043b61edcead14302f8054c37715757b53b5fb246c8a9abb7517f28a8228df5",
+    "bytes": 1424187
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/logo-C5YwOsu_.js",
+    "reason": "0.10.1 alternate composer integration with the shared effort picker",
+    "sha256": "2347bf46dba55c5c019b1ec239a6211e8eed7c402c0b36228f7ccb5d888fcc3e",
+    "bytes": 375579
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+    "reason": "0.10.1 unify reasoning choices and coordinate automatic Enhancer review, cancellation and queue submission",
+    "sha256": "c301508cd85765ae3f489aee36832ba79d2a8175e2b953065499c677d1fed912",
+    "bytes": 438348
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/route-DBga2CR2.js",
+    "reason": "0.10.1 persist the prompt review marker with the confirmed composer edit",
+    "sha256": "34b66c09ed99145fc190662120ee06aa271d11e1636a8d0d7c82228d51e528d5",
+    "bytes": 1092918
+  },
+  {
+    "path": "packages/v5-web/assets/docs/index.html",
+    "reason": "0.10.1 embedded user guide and version update",
+    "sha256": "185284a141a73040e783e038db610a1b7499e063d9809447e5e847ba24be89db",
+    "bytes": 57168
+  }
+]

@@ -1,17 +1,17 @@
-# CatHorizon 0.10.0 — entrega Windows x64
+# CatHorizon 0.10.1 — entrega Windows x64
 
-Esta entrega está em validação final. A publicação só deve ser declarada depois
-de conferir o recibo remoto, a tag, os 28 anexos e os hashes contra a cópia local.
-Consulte os [resultados e limites](analysis/version-0.10.0-validation.md) e as
-[notas da versão](analysis/release-0.10.0-release-notes.md).
+Use o [instalador da versão 0.10.1](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.1).
+Consulte os [resultados e limites](analysis/version-0.10.1-validation.md) e as
+[notas da versão](analysis/release-0.10.1-release-notes.md). A validação do instalador
+e o recibo da publicação são independentes.
 
-Distribuição final: `dist/release-0.10.0`. O instalador é
+Distribuição durante o empacotamento: `dist/release-0.10.1`. O instalador é
 `CatHorizon-Setup.exe`; os arquivos de distribuição são `CatHorizon-Payload.zip`
 e `CatHorizon-Source.zip`. O payload tem 39 arquivos. Valide a pasta final com:
 
 ```powershell
-python -B tools/verify_release.py dist/release-0.10.0
-bun tools/check_0100_updater.ts dist/release-0.10.0
+python -B tools/verify_release.py dist/release-0.10.1
+bun tools/check_0101_updater.ts dist/release-0.10.1
 ```
 
 ### Conferir o download
@@ -20,7 +20,8 @@ No PowerShell, abra a pasta do download e execute:
 `Get-FileHash .\CatHorizon-Setup.exe -Algorithm SHA256`. Compare o resultado
 com `SHA256SUMS` antes de abrir o instalador. Não instale por cima de uma janela
 em uso. Conclua as tarefas e guarde os rascunhos importantes. Na 0.9.0, feche
-pelo **X**; na 0.10.0, use **Sair**, pois o **X** apenas minimiza a janela carregada.
+pelo **X**; na 0.10.0, use **Ctrl+Shift+Q**. Na 0.10.1 também é possível usar
+**Exit** no menu do ícone da barra de tarefas. Confirme a saída antes de atualizar.
 
 Os manifestos `release.json` e `SHA256SUMS` são verificados offline. A prova do
 wizard WebView2 intercepta a instalação e não altera o computador. Instalação

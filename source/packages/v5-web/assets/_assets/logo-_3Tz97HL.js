@@ -915,10 +915,6 @@ function ur(e) {
 function fr(e) {
   return Effort.resolveVariant(e);
 }
-function pr(e) {
-  let t = fr(e);
-  return e.variants[t ? e.variants.indexOf(t) + 1 : 0];
-}
 var mr = 1e4,
   hr = Object.freeze([]);
 function gr(e) {
@@ -1519,7 +1515,7 @@ var {
             choice: e ? {
               providerID: e.provider.id,
               modelID: e.id,
-              variant: lr(U.variant.current())
+              variant: Effort.automatic() ? Sr(T(), k(), j.current()?.name, S) : lr(U.variant.current())
             } : void 0
           };
         },
@@ -1611,7 +1607,9 @@ var {
               });
               return;
             }
-            z(e, r ? lr(U.variant.current()) : or), d() && !r && z(e, lr(U.variant.current())), o.setVisibility(e, !0), t?.recent && o.recent.push(e);
+            if (!r) z(e, or);
+            if (!Effort.automatic() && (r || d())) z(e, lr(U.variant.current()));
+            o.setVisibility(e, !0), t?.recent && o.recent.push(e);
           });
         },
         visible(e) {
@@ -1654,12 +1652,7 @@ var {
             });
           },
           cycle() {
-            let e = this.list();
-            e.length !== 0 && this.set(pr({
-              variants: e,
-              selected: lr(this.current()),
-              configured: void 0
-            }));
+            Effort.cycle(this);
           }
         }
       };
@@ -5135,7 +5128,13 @@ async function ls(e, t, n) {
       },
       prepare: o ? void 0 : () => s ??= a()
     };
-  await e.data.session.prompt(c).catch(() => e.data.session.prompt(c)), e.data.session.acceptSend(e.id);
+  // A lost acknowledgement is not permission to replay a confirmed prompt.
+  // Let the existing admission check restore the draft for an explicit retry.
+  await e.data.session.prompt(c).catch(error => {
+    if (t.reviewed) throw error;
+    return e.data.session.prompt(c);
+  });
+  e.data.session.acceptSend(e.id);
 }
 async function us(e, t) {
   let n = await Promise.all(t.images.map(async e => ({
@@ -5612,7 +5611,7 @@ function gs(e, t) {
             let r = t?.queue;
             if (!r?.undoing()) {
               if (r?.editing()) {
-                r.confirmEdit(n?.alternate ? `steer` : `queue`);
+                r.confirmEdit(n?.alternate ? `steer` : `queue`, n?.reviewedText);
                 return;
               }
               if (n?.alternate && E() === `normal` && j()) {
@@ -8193,7 +8192,7 @@ function ll(e) {
             a = e && r?.provider.id === e.providerID && r.id === e.modelID;
           i.model.set(e ? {
             ...e,
-            variant: a ? x.variant.current() ?? null : void 0
+            variant: !a ? void 0 : Effort.automatic() ? i.model.current()?.variant : x.variant.current() ?? null
           } : void 0), e && (n.setVisibility(e, !0), t?.recent && n.recent.push(e));
         });
       },
@@ -8260,12 +8259,7 @@ function ll(e) {
           });
         },
         cycle() {
-          let e = this.list();
-          e.length !== 0 && this.set(pr({
-            variants: e,
-            selected: lr(this.current()),
-            configured: void 0
-          }));
+          Effort.cycle(this);
         }
       }
     };
@@ -9029,10 +9023,11 @@ function enhancerPreferences(server) {
     const request = load = new AbortController();
     setSaving(true);
     pending = fetch(new URL(`/_larpcode/prompt-enhancer`, active.http.url), {
-      headers: Iu(active), signal: AbortSignal.any([request.signal, AbortSignal.timeout(6000)])
+      cache: `no-store`, headers: Iu(active), signal: AbortSignal.any([request.signal, AbortSignal.timeout(6000)])
     }).then(async response => {
       const result = response.ok && await response.json();
-      if (request !== load || typeof result?.enabled !== `boolean`) return;
+      if (request !== load) return;
+      if (result?.ok !== true || typeof result.enabled !== `boolean`) throw new Error();
       setEnabled(result.enabled);
       setMode(result.mode || `auto`);
       setModes(Array.isArray(result.modes) && result.modes.length ? result.modes : yu);
@@ -9049,6 +9044,9 @@ function enhancerPreferences(server) {
     server();
     setReady(false);
     setEnabled(false);
+    setRules(``);
+    setModes(yu);
+    setMode(`auto`);
     setSaving(false);
     refresh();
     s(() => { load?.abort(); load = pending = undefined; });
@@ -9093,7 +9091,8 @@ async function Lu(e, t, n) {
     }),
     signal: n
   });
-  return r.ok ? await r.json() : null;
+  if (!r.ok) throw Object.assign(new Error(`Enhancer HTTP ${r.status}`), { status: r.status });
+  return r.json();
 }
 async function markReviewed(server, text, sessionID, signal) {
   const response = await fetch(new URL(`/_larpcode/prompt-enhancer/enhance`, server.http.url), {
@@ -9115,10 +9114,11 @@ function zu(e) {
       let t = !i();
       p(!0);
       try {
-        let n = await fetch(new URL(`/_larpcode/prompt-enhancer?enabled=${+!!t}`, e.http.url), {
+        let n = await fetch(new URL(`/_larpcode/prompt-enhancer`, e.http.url), {
           method: `POST`,
           signal: AbortSignal.timeout(6000),
-          headers: A(e)
+          headers: { ...A(e), 'content-type': `application/json` },
+          body: JSON.stringify({ enabled: t })
         });
         if (!n.ok) throw new Error();
         let r = await n.json();
@@ -9127,7 +9127,7 @@ function zu(e) {
       } catch {
         enhancerNotice(`Não foi possível alterar o Enhancer. Tente novamente.`);
       } finally {
-        p(!1);
+        if (k() === e) p(!1);
       }
     },
     P = async e => {
@@ -9151,7 +9151,7 @@ function zu(e) {
         } catch {
           enhancerNotice(`Não foi possível salvar o modo. Tente novamente.`);
         } finally {
-          p(!1);
+          if (k() === t) p(!1);
         }
       }
     },
@@ -9428,14 +9428,9 @@ function Bu(e) {
 var Vu = x(`<svg><g><rect class=gb-brain-sheen x=-14 y=3 width=14 height=26 rx=4></svg>`, !1, !0, !1),
   Hu = x(`<svg viewBox="0 0 36 32"fill=none aria-hidden=true><defs><linearGradient x1=18 y1=5 x2=18 y2=27 gradientUnits=userSpaceOnUse><stop offset=0% stop-color=currentColor stop-opacity=1></stop><stop offset=68% stop-color=currentColor stop-opacity=0.95></stop><stop offset=100% stop-color=currentColor stop-opacity=0.8></stop></linearGradient><linearGradient x1=0% y1=0% x2=100% y2=20%><stop offset=0% stop-color=#ffffff stop-opacity=0></stop><stop offset=46% stop-color=#ffffff stop-opacity=0.55></stop><stop offset=54% stop-color=#ffffff stop-opacity=0.72></stop><stop offset=100% stop-color=#ffffff stop-opacity=0></stop></linearGradient><mask maskUnits=userSpaceOnUse x=0 y=0 width=36 height=32><rect x=0 y=0 width=36 height=32 fill=#ffffff></rect><g stroke=#000000 stroke-width=1.38 stroke-linecap=round stroke-linejoin=round fill=none><path d="M14.9 9.4C13.2 9.7 12.2 11.0 12.6 12.5"></path><path d="M9.0 14.5C11.0 14.4 12.7 15.3 13.6 16.9C14.1 17.7 15.0 18.1 16.2 18.0"></path><path d="M14.8 22.1C13.1 22.3 11.7 21.5 11.1 20.1"></path><path d="M21.1 9.4C22.8 9.7 23.8 11.0 23.4 12.5"></path><path d="M27.0 14.5C25.0 14.4 23.3 15.3 22.4 16.9C21.9 17.7 21.0 18.1 19.8 18.0"></path><path d="M21.2 22.1C22.9 22.3 24.3 21.5 24.9 20.1"></path></g></mask><clipPath><path d="M16.9 7.6C16.4 5.9 14.3 5.2 12.6 6.0C11.1 6.7 10.3 8.1 10.4 9.5C8.5 10.0 7.3 11.7 7.6 13.7C6.5 15.0 6.5 17.3 7.8 18.7C7.4 20.8 8.7 22.8 10.8 23.4C11.6 25.3 13.9 26.2 15.8 25.3C16.5 24.9 16.9 24.2 16.9 23.2Z"></path><path d="M19.1 7.6C19.6 5.9 21.7 5.2 23.4 6.0C24.9 6.7 25.7 8.1 25.6 9.5C27.5 10.0 28.7 11.7 28.4 13.7C29.5 15.0 29.5 17.3 28.2 18.7C28.6 20.8 27.3 22.8 25.2 23.4C24.4 25.3 22.1 26.2 20.2 25.3C19.5 24.9 19.1 24.2 19.1 23.2Z"></path></clipPath></defs><g class=gb-brain-glints><path class="gb-brain-glint gb-brain-glint-a"d="M31.4 3.4L32.0 5.3L33.9 5.9L32.0 6.5L31.4 8.4L30.8 6.5L28.9 5.9L30.8 5.3Z"fill=currentColor></path><path class="gb-brain-glint gb-brain-glint-b"d="M4.6 22.4L5.05 23.8L6.45 24.25L5.05 24.7L4.6 26.1L4.15 24.7L2.75 24.25L4.15 23.8Z"fill=currentColor></path><circle class="gb-brain-glint gb-brain-glint-c"cx=5.2 cy=7.2 r=0.85 fill=currentColor></circle><circle class="gb-brain-glint gb-brain-glint-d"cx=31.5 cy=24.5 r=0.7 fill=currentColor></circle></g><g class=gb-brain-body><path d="M16.9 7.6C16.4 5.9 14.3 5.2 12.6 6.0C11.1 6.7 10.3 8.1 10.4 9.5C8.5 10.0 7.3 11.7 7.6 13.7C6.5 15.0 6.5 17.3 7.8 18.7C7.4 20.8 8.7 22.8 10.8 23.4C11.6 25.3 13.9 26.2 15.8 25.3C16.5 24.9 16.9 24.2 16.9 23.2Z"></path><path d="M19.1 7.6C19.6 5.9 21.7 5.2 23.4 6.0C24.9 6.7 25.7 8.1 25.6 9.5C27.5 10.0 28.7 11.7 28.4 13.7C29.5 15.0 29.5 17.3 28.2 18.7C28.6 20.8 27.3 22.8 25.2 23.4C24.4 25.3 22.1 26.2 20.2 25.3C19.5 24.9 19.1 24.2 19.1 23.2Z"></path></g><g class=gb-brain-synapse fill=currentColor><circle cx=18 cy=13.2 r=0.72></circle><circle cx=18 cy=18.8 r=0.72>`),
   Uu = x(`<canvas class=gb-effort-capsule-canvas aria-hidden=true>`),
-  Wu = x(`<div class=gb-effort-desc>`),
-  Gu = x(`<div class=gb-effort-popover role=dialog><div class=gb-effort-pop-head><div class=gb-effort-title-group><span class=gb-effort-pop-kicker></span><span class=gb-effort-pop-value></span></div><button type=button class=gb-effort-info-btn><svg viewBox="0 0 16 16" fill=none class=size-3.5 stroke=currentColor stroke-width=1.35 aria-hidden=true><circle cx=8 cy=8 r=6.25></circle><path d="M8 7.2v3.6" stroke-linecap=round></path><circle cx=8 cy=5.1 r=0.7 fill=currentColor stroke=none></circle></svg></button></div><div class=gb-effort-axis><span></span><span></span></div><div class=gb-effort-capsule role=slider tabindex=0 aria-valuemin=0><div class=gb-effort-capsule-inner><div class=gb-effort-capsule-notches aria-hidden=true></div></div><div class=gb-effort-brain-thumb></div></div><div class=gb-effort-stops>`),
+  Gu = x(`<div class=gb-effort-popover role=dialog><div class=gb-effort-pop-head><div class=gb-effort-title-group><span class=gb-effort-pop-kicker></span><span class=gb-effort-pop-value></span></div><button type=button class=gb-effort-info-btn><svg viewBox="0 0 16 16" fill=none class=size-3.5 stroke=currentColor stroke-width=1.35 aria-hidden=true><circle cx=8 cy=8 r=6.25></circle><path d="M8 7.2v3.6" stroke-linecap=round></path><circle cx=8 cy=5.1 r=0.7 fill=currentColor stroke=none></circle></svg></button></div><div class=gb-effort-capsule role=slider tabindex=0 aria-valuemin=0><div class=gb-effort-capsule-inner><div class=gb-effort-capsule-notches aria-hidden=true></div></div><div class=gb-effort-brain-thumb></div></div></div>`),
   Ku = x(`<div class=gb-effort-wrap><button type=button class=gb-effort-pill aria-haspopup=dialog><span class=gb-effort-bars aria-hidden=true></span><span class=gb-effort-label>`),
   qu = x(`<span class=gb-effort-bar-seg>`),
-  Ju = x(`<span class=gb-effort-capsule-dot>`),
-  Yu = x(`<span class=gb-effort-rec-tag aria-hidden=true>`),
-  Xu = x(`<button type=button class=gb-effort-stop-btn><span>`),
-  Zu = Effort.presets,
   effortHints = {
     adjust: `Clique para ajustar ou use a roda do mouse.`,
     'help.fast': `Máxima velocidade: resposta direta, concisa e menor latência.`,
@@ -9615,238 +9610,7 @@ function td(e) {
   })();
 }
 function nd(e) {
-  const control = e.control, effortLabel = control.label;
-  let [t, n] = l(!1),
-    [r, i] = l(!1),
-    [a, o] = l(null),
-    [c, f] = l(!1),
-    [p, h] = l({
-      left: 0,
-      bottom: 0
-    }),
-    g,
-    v,
-    x,
-    S = b(() => {
-      let t = e.control.current(),
-        n = Zu.findIndex(e => e.id === t);
-      return n >= 0 ? n : 2;
-    }),
-    E = b(() => {
-      let e = a();
-      return e === null ? S() / (Zu.length - 1) : e;
-    }),
-    D = b(() => control.mode() === `ultra_max`),
-    k = b(() => .86 + E() * .36),
-    j = t => {
-      let n = Zu[Math.max(0, Math.min(Zu.length - 1, Math.round(t)))];
-      if (!control.isPreferred(n.id)) control.onSelect(n.id);
-    },
-    M = () => {
-      if (!g) return;
-      h(Effort.position(g.getBoundingClientRect(), window.innerWidth, window.innerHeight));
-    },
-    P = () => {
-      t() || M(), n(e => !e);
-    },
-    F = e => {
-      e.preventDefault(), e.stopPropagation();
-      let t = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      if (Math.abs(t) < 1) return;
-      let n = t < 0 ? 1 : -1;
-      j(S() + n);
-    },
-    I = (e, t) => {
-      if (!x) return;
-      let n = x.getBoundingClientRect(),
-        r = Math.max(1, n.width - 40),
-        i = Math.max(0, Math.min(1, (e - (n.left + 20)) / r));
-      o(t ? null : i), j(i * (Zu.length - 1));
-    },
-    L = e => {
-      e.preventDefault(), e.stopPropagation(), e.currentTarget.setPointerCapture(e.pointerId), i(!0), I(e.clientX, !1);
-    },
-    R = e => {
-      r() && I(e.clientX, !1);
-    },
-    z = e => {
-      if (!r()) return;
-      let t = e.currentTarget;
-      t.hasPointerCapture(e.pointerId) && t.releasePointerCapture(e.pointerId), i(!1), I(e.clientX, !0);
-    };
-  return _(() => {
-    if (!t()) return;
-    M();
-    let e = e => {
-        let t = e.target;
-        t && (g?.contains(t) || v?.contains(t) || n(!1));
-      },
-      r = e => {
-        if (e.key === `Escape`) { e.preventDefault(); n(!1); g?.focus(); }
-      },
-      i = () => M();
-    window.addEventListener(`pointerdown`, e, !0), window.addEventListener(`keydown`, r), window.addEventListener(`resize`, i), s(() => {
-      window.removeEventListener(`pointerdown`, e, !0), window.removeEventListener(`keydown`, r), window.removeEventListener(`resize`, i);
-    });
-  }), (() => {
-    var n = Ku(),
-      i = n.firstChild,
-      a = i.firstChild,
-      s = a.nextSibling;
-    i.addEventListener(`wheel`, F), i.$$click = P;
-    y(() => {
-      w(i, `aria-description`, control.summary());
-      a.style.setProperty('--effort-count', String(Math.max(1, control.levels().length)));
-    });
-    var l = g;
-    return typeof l == `function` ? N(l, i) : g = i, C(i, m(ed, {
-      class: `gb-effort-pill-brain`,
-      get overdrive() {
-        return D();
-      }
-    }), a), C(a, m(u, {
-      get each() { return control.levels(); },
-      children: (id, index) => (() => {
-        var n = qu();
-        return Effort.indicateLevel(n, control, id, index), n;
-      })()
-    })), C(s, effortLabel), C(n, m(d, {
-      get when() {
-        return t();
-      },
-      get children() {
-        return m(O, {
-          get mount() {
-            return document.body;
-          },
-          get children() {
-            var e = Gu(),
-              t = e.firstChild,
-              n = t.firstChild,
-              i = n.firstChild.nextSibling,
-              a = n.nextSibling,
-              s = t.nextSibling.nextSibling,
-              l = s.firstChild,
-              h = l.firstChild,
-              g = l.nextSibling,
-              _ = s.nextSibling;
-            Effort.attachLevels(e, control, Rt, p, c);
-            s.addEventListener(`wheel`, F);
-            s.addEventListener(`keydown`, event => Effort.sliderKey(event, S(), j));
-            var b = v;
-            typeof b == `function` ? N(b, e) : v = e, C(i, effortLabel), a.$$click = () => f(e => !e), s.addEventListener(`pointercancel`, z), s.$$pointerup = z, s.$$pointermove = R, s.$$pointerdown = L;
-            var O = x;
-            return typeof O == `function` ? N(O, s) : x = s, C(l, m(td, {
-              ratio: E,
-              dragging: r
-            }), h), C(h, m(u, {
-              each: Zu,
-              children: (e, t) => {
-                let n = t() / (Zu.length - 1) * 100;
-                return (() => {
-                  var r = Ju();
-                  return A(r, `left`, `calc(20px + (100% - 40px) * ${n / 100})`), y(n => {
-                    var i = e.id === "default" ? `true` : `false`,
-                      a = t() / (Zu.length - 1) <= E() + .02 ? `true` : `false`;
-                    return i !== n.e && w(r, `data-center`, n.e = i), a !== n.t && w(r, `data-passed`, n.t = a), n;
-                  }, {
-                    e: void 0,
-                    t: void 0
-                  }), r;
-                })();
-              }
-            })), C(g, m(ed, {
-              class: `gb-effort-brain-svg`,
-              get overdrive() {
-                return D();
-              }
-            })), C(_, m(u, {
-              each: Zu,
-              children: (e, t) => (() => {
-                var n = Xu(),
-                  r = n.firstChild;
-                return n.$$click = () => {
-                  o(null), j(t());
-                }, C(r, () => control.text(e.id)), C(n, m(d, {
-                  get when() {
-                    return e.id === "default";
-                  },
-                  get children() {
-                    const tag = Yu();
-                    C(tag, () => control.text('recommended'));
-                    return tag;
-                  }
-                }), null), y(r => {
-                  var i = control.isPreferred(e.id) ? `true` : `false`,
-                    a = e.id === "default" ? `true` : `false`;
-                  w(n, `aria-pressed`, i);
-                  n.disabled = control.loading() && e.id !== 'ultra_max';
-                  return i !== r.e && w(n, `data-active`, r.e = i), a !== r.t && w(n, `data-center`, r.t = a), r;
-                }, {
-                  e: void 0,
-                  t: void 0
-                }), n;
-              })()
-            })), C(e, m(d, {
-              get when() {
-                return c();
-              },
-              get children() {
-                var e = Wu();
-                return C(e, control.description), e;
-              }
-            }), null), y(t => {
-              var n = D() ? `true` : `false`,
-                o = `${p().left}px`,
-                l = `${p().bottom}px`,
-                u = control.mode(),
-                d = c() ? `true` : `false`,
-                f = control.description(),
-                m = r() ? `true` : `false`,
-                h = D() ? `true` : `false`,
-                _ = Zu.length - 1,
-                v = S(),
-                y = effortLabel(),
-                b = D() ? `true` : `false`,
-                x = `calc(20px + (100% - 40px) * ${E()})`,
-                C = `translate(-50%, -50%) scale(${k().toFixed(3)})`;
-              return n !== t.e && w(e, `data-ultra`, t.e = n), o !== t.t && A(e, `left`, t.t = o), l !== t.a && A(e, `bottom`, t.a = l), u !== t.o && w(i, `data-tier`, t.o = u), d !== t.i && w(a, `data-active`, t.i = d), f !== t.n && w(a, `title`, t.n = f), m !== t.s && w(s, `data-dragging`, t.s = m), h !== t.h && w(s, `data-ultra`, t.h = h), _ !== t.r && w(s, `aria-valuemax`, t.r = _), v !== t.d && w(s, `aria-valuenow`, t.d = v), y !== t.l && w(s, `aria-valuetext`, t.l = y), b !== t.u && w(g, `data-ultra`, t.u = b), x !== t.c && A(g, `left`, t.c = x), C !== t.w && A(g, `transform`, t.w = C), t;
-            }, {
-              e: void 0,
-              t: void 0,
-              a: void 0,
-              o: void 0,
-              i: void 0,
-              n: void 0,
-              s: void 0,
-              h: void 0,
-              r: void 0,
-              d: void 0,
-              l: void 0,
-              u: void 0,
-              c: void 0,
-              w: void 0
-            }), e;
-          }
-        });
-      }
-    }), null), y(n => {
-      var r = t() ? `true` : `false`,
-        a = control.mode(),
-        o = D() ? `true` : `false`,
-        s = t(),
-        c = `${e.title ?? control.text('title')}: ${effortLabel()}`,
-        l = `${effortLabel()}\n${control.summary()}\n${control.text('adjust')}`;
-      return r !== n.e && w(i, `data-open`, n.e = r), a !== n.t && w(i, `data-tier`, n.t = a), o !== n.a && w(i, `data-ultra`, n.a = o), s !== n.o && w(i, `aria-expanded`, n.o = s), c !== n.i && w(i, `aria-label`, n.i = c), l !== n.n && w(i, `title`, n.n = l), n;
-    }, {
-      e: void 0,
-      t: void 0,
-      a: void 0,
-      o: void 0,
-      i: void 0,
-      n: void 0
-    }), n;
-  })();
+  return Effort.picker(e, { wrap: Ku, popover: Gu, marker: qu, MenuScroll: Rt, Brain: ed, Canvas: td });
 }
 k([`click`, `pointerdown`, `pointermove`, `pointerup`]);
 var rd = x(`<div data-component=attachment-card><span data-slot=attachment-card-title></span><span data-slot=attachment-card-subtitle>`);
@@ -10542,7 +10306,7 @@ function kf(e) {
     },
     draftScope = () => {
       const context = usageContext();
-      return JSON.stringify([context.sessionID ?? null, context.location?.directory, ee()?.http.url]);
+      return JSON.stringify([context.sessionID ?? null, context.location?.directory, ee()?.http.url, u.submit.queue?.editing()]);
     },
     editing = () => PromptReview.isReview(review()),
     canSend = () => !e.disabled && !e.readOnly && e.controller.canSubmit(),
@@ -10555,6 +10319,12 @@ function kf(e) {
       review().attempt?.abort();
       dispatchReview({ type });
       if (dialogs.active?.id === comparisonID) dialogs.close(comparisonID);
+    },
+    // Invalidate the attempt on the first edit, even if undo later restores
+    // the same text. Input may also arrive from a paste, IME or transcription.
+    draftEdited = () => {
+      if (processing()) reset();
+      else if (k() === `countdown`) pause();
     },
     replaceDraft = (text, parts) => {
       e.controller.onInput(text, [...parts, ...e.controller.attachments()], text.length);
@@ -10610,19 +10380,23 @@ function kf(e) {
       const text = e.controller.value();
       const skip = K() !== `normal` || !text.trim() || text.trimStart().startsWith(`/`) ||
         parseLocalAction(text) || /(?:^|\s)#(?:raw|noenhance|skip)\b/i.test(text);
-      if (skip || !server) {
+      if (skip) {
         if (manual) enhancerNotice(`Use o Enhancer em um rascunho de texto.`);
         else e.controller.submit(options);
         return;
       }
+      if (!server) return enhancerNotice(`Não foi possível carregar o Enhancer. Tente novamente ou use #raw para enviar sem revisão.`);
+      if (!manual && !canSend()) return;
       if (preferences.ready() && preferences.saving()) return enhancerNotice(`Aguarde enquanto o Enhancer salva suas preferências.`);
-      if (!manual && preferences.ready() && !preferences.enabled()) return e.controller.submit(options);
       const attempt = new AbortController();
       const original = { text, parts: e.controller.parts().filter(part => !q(part)).map(part => ({ ...part })),
-        scope: draftScope(), delivery: options };
+        scope: draftScope(), controller: e.controller, server, delivery: options };
       dispatchReview({ type: `start`, attempt, draft: original });
       try {
-        if (!preferences.ready()) {
+        // Each mounted composer may have an old copy. Never infer OFF from an
+        // unloaded or stale toggle, or send a draft to the Enhancer after OFF.
+        if (!manual || !preferences.ready()) {
+          const wasEnabled = preferences.ready() && preferences.enabled();
           await preferences.refresh();
           if (review().attempt !== attempt) return;
           if (!g?.isConnected || text !== e.controller.value() || original.scope !== draftScope() || e.disabled || e.readOnly) return reset();
@@ -10633,6 +10407,7 @@ function kf(e) {
           }
           if (!manual && !preferences.enabled()) {
             reset();
+            if (wasEnabled) return enhancerNotice(`O Enhancer foi desligado. Confirme o envio do original.`);
             if (canSend()) e.controller.submit(options);
             return;
           }
@@ -10648,21 +10423,39 @@ function kf(e) {
           attachmentNames: names.length ? names : undefined
         }, AbortSignal.any([attempt.signal, AbortSignal.timeout(22000)]));
         if (review().attempt !== attempt) return;
-        if (text !== e.controller.value() || original.scope !== draftScope() || K() !== `normal` || e.disabled || e.readOnly) return reset();
+        if (!g?.isConnected || text !== e.controller.value() || original.scope !== draftScope() || K() !== `normal` || e.disabled || e.readOnly) return reset();
+        if (!manual && result?.errorCode === `enhancer_disabled`) {
+          reset();
+          void preferences.refresh();
+          return enhancerNotice(`O Enhancer foi desligado. Confirme o envio do original.`);
+        }
         const next = typeof result?.enhanced === `string` ? result.enhanced : ``;
-        if (!result?.ok || !next.trim()) throw new Error();
-        if (result.skipped || next.trim() === text.trim()) {
+        if (result?.ok !== true || !next.trim() || (result.original !== undefined && result.original !== text)) throw new Error();
+        // Only intentional bypasses are eligible for direct delivery. A failed
+        // rewrite or an echo is not confirmation, even with auto-send enabled.
+        const bypass = result.engine === `bypass` && result.skipped === true && next === text &&
+          [`literal_prompt`, `trivial_greeting_or_ack`, `ultra_short_reply`, `too_long`, `already_structured`, `missing_context`].includes(result.skipReason);
+        if (bypass) {
           reset();
           if (manual) enhancerNotice(`O texto original foi mantido.`);
           else if (canSend()) e.controller.submit({ ...options, reviewedText: text });
           return;
         }
-        const parts = enhancedParts(next, original.parts);
-        if (!parts || next.trimStart().startsWith(`/`) || parseLocalAction(next)) throw new Error();
+        const changed = !result.skipped && next.trim() !== text.trim();
+        if (changed) {
+          const parts = enhancedParts(next, original.parts);
+          if (!parts || next.trimStart().startsWith(`/`) || parseLocalAction(next)) throw new Error();
+          replaceDraft(next, parts);
+        }
         const turn = result.turn === `followup` ? `Continuação` : result.turn === `initial` ? `Pedido inicial` : ``;
-        const detail = [turn, mode.shortName, result.engine === `local-compiler` ? `Local` : ``].filter(Boolean).join(` · `);
-        const automatic = !manual && autoSend() && !document.hidden && document.hasFocus() && !dialogs.active;
-        replaceDraft(next, parts);
+        const local = result.engine === `local-compiler`;
+        const status = [408, 502, 504].includes(result.fallbackStatus) ? ` (HTTP ${result.fallbackStatus})` : ``;
+        const reason = local && (result.fallbackReason === `timeout` ? `tempo esgotado` :
+          result.fallbackReason === `upstream_error` ? `IA indisponível${status}` :
+          result.fallbackReason === `upstream_timeout` ? `tempo esgotado no provedor${status}` :
+          result.fallbackReason === `unavailable` ? `IA indisponível` : result.fallbackReason === `unchanged` && changed ? `IA sem alteração` : ``);
+        const detail = [!changed && `Sem alteração`, turn, mode.shortName, local && `Local`, reason].filter(Boolean).join(` · `);
+        const automatic = changed && !manual && autoSend() && !document.hidden && document.hasFocus() && !dialogs.active;
         dispatchReview({ type: `proposal`, attempt, detail, automatic });
         if (document.activeElement === document.body && document.hasFocus() && !dialogs.active) g?.focus({ preventScroll: true });
         if (automatic) sendTimer = setInterval(() => {
@@ -10671,9 +10464,12 @@ function kf(e) {
           if (review().seconds > 1) dispatchReview({ type: `tick`, attempt });
           else void sendReviewed();
         }, 1000);
-      } catch {
+      } catch (error) {
         if (review().attempt !== attempt) return;
         dispatchReview({ type: `failed`, attempt });
+        if (error?.status === 502) return enhancerNotice(`Enhancer indisponível (HTTP 502)`);
+        if (error?.status === 504 || error?.status === 408) return enhancerNotice(`Tempo esgotado no provedor (HTTP ${error.status})`);
+        if (error?.name === `TimeoutError`) return enhancerNotice(`Tempo esgotado no Enhancer`);
         enhancerNotice(`Não foi possível melhorar o texto. O original foi mantido.`);
       }
     },
@@ -10689,7 +10485,7 @@ function kf(e) {
     };
   _(() => {
     const draft = review().draft;
-    if (draft && (draft.scope !== draftScope() || K() !== `normal`)) reset();
+    if (draft && (draft.controller !== e.controller || draft.server !== ee() || draft.scope !== draftScope() || K() !== `normal`)) reset();
   });
   r(() => {
     const shortcut = event => {
@@ -10960,7 +10756,8 @@ function kf(e) {
     var z = v;
     typeof z == `function` ? N(z, s) : v = s, s.addEventListener(`scroll`, ye), l.addEventListener(`focus`, () => e.controller.dispatch({
       type: `focus.editor`
-    })), l.addEventListener(`paste`, t => {
+    })), l.addEventListener(`compositionstart`, draftEdited), l.addEventListener(`paste`, t => {
+      draftEdited();
       e.controller.onPaste(t), requestAnimationFrame(() => {
         let e = window.getSelection();
         if (!g || !v || !e?.isCollapsed || !e.rangeCount || !g.contains(e.anchorNode)) return;
@@ -10970,6 +10767,7 @@ function kf(e) {
         t.bottom > n.bottom - 16 && (v.scrollTop += t.bottom - n.bottom + 16), t.top < n.top + 16 && (v.scrollTop += t.top - n.top - 16);
       });
     }), l.$$pointerup = xe, l.$$keyup = xe, l.$$beforeinput = e => {
+      draftEdited();
       e.inputType === `insertParagraph` && (e.preventDefault(), document.execCommand(`insertLineBreak`));
     }, l.$$keydown = t => {
       if (fe() && t.key === `Enter` && !t.metaKey && !t.ctrlKey) return;
@@ -10994,7 +10792,8 @@ function kf(e) {
         i = e.controller.parts();
       be = Ad(be, t.currentTarget.firstChild && _a(n) ? Sd : xd).state;
       let a = n.length === 1 ? n[0].content : n.map(e => e.content).join(``);
-      if (editing()) a.trim() ? pause() : reset();
+      draftEdited();
+      if (editing() && !a.trim()) reset();
       e.controller.onInput(a, i.some(q) ? [...n, ...i.filter(q)] : n, r);
     }, l.$$contextmenu = e => {
       let t = (e.target instanceof Element ? e.target : void 0)?.closest(`[data-mention="session"]`),
@@ -11308,7 +11107,7 @@ function kf(e) {
         x = t.t(`ui.promptInput.label`),
         C = c.popover.type === `history` ? f : void 0,
         D = K() === `normal` ? `auto` : `ltr`,
-        O = !e.disabled && !e.readOnly && (k() === `idle` || editing()),
+        O = !e.disabled && !e.readOnly,
         j = K() === `normal` ? `sentences` : `off`,
         M = K() === `normal` ? `on` : `off`,
         N = fe() ? `enter` : void 0,

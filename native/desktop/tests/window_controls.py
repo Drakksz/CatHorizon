@@ -26,7 +26,7 @@ window.testActions = [];
 window.ipc = {postMessage(raw) {
     const {id,method} = JSON.parse(raw);
     if (['confirmDialog','minimize','quit','restart'].includes(method)) testActions.push(method);
-    const result = method === 'confirmDialog' ? false : method === 'themeGet' ? null : {ok:true};
+    const result = method === 'confirmDialog' ? Boolean(window.allowExit) : method === 'themeGet' ? null : {ok:true};
     queueMicrotask(() => window.__catHorizonIpcResolve({id,ok:true,result}));
 }};
 '''
@@ -77,10 +77,9 @@ def exercise(page, shots):
     page.goto(ORIGIN + '/', wait_until='load')
     new = page.get_by_role('button', name='Nova sessão', exact=True).first
     expect(new).to_be_visible()
-    quit_button = page.get_by_role('button', name='Sair do CatHorizon', exact=True)
-    close_button = page.get_by_role('button', name='Minimizar na barra de tarefas', exact=True)
+    controls = page.locator('#cathorizon-window-controls,#cathorizon-window-quit,#cathorizon-window-close')
     editor = page.locator('[data-component=composer-editor]:visible').first
-    cases = [('home', 1280, 800), ('small-home', 626, 481), ('chat', 1280, 800),
+    cases = [('home', 1280, 800), ('small-home', 626, 481), ('chat', 1280, 800), ('maximized', 1920, 1009),
              ('compact', 626, 481), ('low', 626, 360), ('narrow', 360, 640), ('restored', 1280, 800)]
     for stage, width, height in cases:
         page.set_viewport_size({'width': width, 'height': height})
@@ -89,7 +88,7 @@ def exercise(page, shots):
             chat.ui.base.open_session(page, chat.SESSION)
             editor.click()
             editor.press_sequentially('Rascunho local')
-        expect(page.locator('#cathorizon-window-controls')).to_have_count(1)
+        expect(controls).to_have_count(0)
         expect(page.locator('#chStudioTrigger')).to_be_visible()
         page.screenshot(path=shots / (stage + '.png'), animations='disabled')
         # The floating buttons on Home move into the session header at desktop widths.
@@ -97,20 +96,25 @@ def exercise(page, shots):
             neighbor = page.locator(selector)
             neighbor.click(trial=True)
             assert neighbor.evaluate(MEASURE)['hit'], (stage, selector)
-        for target in (quit_button, close_button):
-            expect(target).to_be_visible()
-            row = target.evaluate(MEASURE)
-            print(stage, target.get_attribute('id'), json.dumps(row), flush=True)
-            assert all(row[k] for k in ('font', 'inView', 'fits', 'hit')), row
-            assert row['contrast'] >= 4.5 and float(row['line'].removesuffix('px')) >= 16, row
-            target.click(trial=True)
-        close_button.click()
-        quit_button.focus()
-        expect(quit_button).to_be_focused()
-        quit_button.press('Enter')
+        page.keyboard.press('Alt+F4')
+        page.keyboard.press('Control+Shift+q')
         assert page.evaluate('testActions.splice(0)') == ['minimize', 'confirmDialog']
+        print(stage, 'no in-app window buttons; shortcuts OK', flush=True)
         if not stage.endswith('home'):
             expect(editor).to_have_text('Rascunho local')
+
+    # Taskbar callbacks work even without a visible web header.
+    header = page.locator('header[data-slot=titlebar-v2]').first
+    header.evaluate("node => node.style.setProperty('display','none','important')")
+    page.screenshot(path=shots / 'hidden-header.png', animations='disabled')
+    assert not page.evaluate('() => window.__CATHORIZON_NATIVE__.requestExit()')['ok']
+    assert page.evaluate('testActions.splice(0)') == ['confirmDialog']
+    expect(editor).to_have_text('Rascunho local')
+    page.evaluate('''() => { window.allowExit = true; window.__CATHORIZON_FLUSH_UI__ = async () => {
+        testActions.push('saved'); return true;
+    }; }''')
+    page.evaluate('() => window.__CATHORIZON_NATIVE__.requestExit()')
+    assert page.evaluate('testActions.splice(0)') == ['confirmDialog','saved','quit']
 
 
 def main():
@@ -126,13 +130,13 @@ def main():
             return route.abort()
         MemoryHandler(fixture, route)
 
-    config = {'origin': ORIGIN, 'token': 'synthetic', 'version': '0.10.0+fixture'}
+    config = {'origin': ORIGIN, 'token': 'synthetic', 'version': '0.10.1+fixture'}
     script = IPC + BRIDGE.read_text(encoding='utf-8').replace('__BUILD_CONFIG__', json.dumps(config))
     scratch = Path(tempfile.gettempdir()) / 'opencode'
     shots = Path(tempfile.mkdtemp(prefix='cathorizon-controls-', dir=scratch if scratch.is_dir() else None))
     print('Private screenshots:', shots, flush=True)
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(args=['--disable-background-networking', '--disable-sync'])
+        browser = pw.chromium.launch(args=['--disable-background-networking', '--disable-sync', '--mute-audio'])
         with browser.new_context(offline=True, locale='pt-BR', viewport=chat.DESKTOP,
                                  service_workers='block', accept_downloads=False) as context:
             context.route('**/*', intercept)

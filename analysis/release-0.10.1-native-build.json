@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "version": "0.10.1",
+  "responsible": "coordinator",
+  "path": "dist/native/CatHorizon.exe",
+  "host_version": "0.10.1+local",
+  "product_version": "0.10.1",
+  "file_version": "0.10.1.0",
+  "bytes": 2168832,
+  "sha256": "c65738f6c0d88202062d006d4b8cf8e1aaa2144a5028226864565ebf49ad2b37",
+  "command": "powershell -NoProfile -File tools/build_native_desktop.ps1 -Configuration Release",
+  "bridge_tests_passed": 16,
+  "rust_tests_passed": 38,
+  "installer_library_tests_passed": 12,
+  "installer_library_command": "cargo test --offline --locked --no-default-features --lib --manifest-path native/installer/Cargo.toml",
+  "self_test_ok": true,
+  "engine_started": false,
+  "profile_modified": false,
+  "scope": "Native build, self-test and library tests. Shell link title and arguments checked via COM. Explorer presentation, WebView2 lifecycle and installation are separate."
+}

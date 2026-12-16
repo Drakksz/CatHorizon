@@ -191,8 +191,10 @@ const protectedText = /```|~~~|\b(?:examples?|exemplos?|input|output|entrada|sa�
 function directObjective(value: string, standalone: boolean) {
   if (/[?\r\n`"“”@<>]|\w\.\w|https?:|\w\(/i.test(value) || protectedText.test(value)) return value
   const draft = value.trim().replace(/^(?:(?:quero|gostaria) que (?:voc[eê]|vc)|i (?:need|want) you to|i(?:'d| would) like you to)\s+/i, "")
-  if (!/^(?:cri[ae]|adicion[ae]|implemente|ajust[ae]|corrija|refatore|explique|create|add|implement|adjust|fix|refactor|explain)\s+\S/i.test(draft)) return value
-  const direct = draft.replace(/^(cri|adicion|ajust)a(?= (?:um|uma|o|a) )/i, "$1e")
+  if (!/^(?:cri[ae]|adicion[ae]|implemente|ajust[ae]|arrum[ae]|melhor[ae]|consert[ae]|faz|faça|corrija|refatore|explique|create|add|implement|adjust|fix|refactor|explain)\s+\S/i.test(draft)) return value
+  const direct = draft
+    .replace(/^(cri|adicion|ajust|arrum|melhor|consert)a(?= (?:um|uma|os?|as?) )/i, "$1e")
+    .replace(/^faz(?= (?:um|uma|os?|as?) )/i, "faça")
   const sentence = direct[0].toUpperCase() + direct.slice(1)
   if (sentence === value.trim()) return value
   return standalone && /\p{L}$/u.test(sentence) ? sentence + "." : sentence

@@ -99,7 +99,6 @@ test("close and Alt+F4 minimize without flushing, quitting, or hijacking child w
   f.document.readyState = "loading";
   assert.equal(keydown(f, "F4", { altKey: true }), false);
   f.document.readyState = "complete";
-  f.document.getElementById = id => id === "cathorizon-window-close";
   assert.equal(keydown(f, "F4", { altKey: true, ctrlKey: true }), false);
   assert.equal(keydown(f, "F4", { altKey: true }), true);
   assert.equal(keydown(f, "F4", { altKey: true, repeat: true }), true);
@@ -120,6 +119,7 @@ test("Ctrl+Shift+Q serializes confirmation, cancellation, a delayed save and a s
   await nextTurn();
   assert.equal(save, undefined);
   assert.equal(f.messages.length, 0);
+  const taskbar = f.window.__CATHORIZON_NATIVE__.requestExit();
   shortcut();
   answer(f, "confirmDialog", true);
   await nextTurn();
@@ -129,7 +129,23 @@ test("Ctrl+Shift+Q serializes confirmation, cancellation, a delayed save and a s
   save({ ok: true });
   await nextTurn();
   answer(f, "quit");
+  await taskbar;
   assert.equal(f.messages.length, 0);
+});
+
+test("window controls remain usable with a saturated workspace request queue", async () => {
+  const f = context();
+  const host = f.window.__CATHORIZON_NATIVE__;
+  const pending = Array.from({ length: 64 }, () => host.workspaceGet());
+  const blocked = Promise.allSettled(pending);
+  const close = host.close();
+  keydown(f, "q", { ctrlKey: true, shiftKey: true });
+  const queued = f.messages.splice(0);
+  for (const m of queued) f.window.__catHorizonIpcResolve({id:m.id, ok:true, result:m.method === 'confirmDialog' ? false : {ok:true}});
+  await blocked;
+  assert.equal((await close).ok, true);
+  assert.deepEqual(queued.slice(-2).map(m => m.method), ['minimize', 'confirmDialog']);
+  assert.ok(queued.length <= 64);
 });
 
 test("explicit quit and restart await the UI hook, and remain available on older frontends", async () => {

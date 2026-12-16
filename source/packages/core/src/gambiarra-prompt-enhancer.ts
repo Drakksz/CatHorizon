@@ -82,6 +82,7 @@ export interface EnhancePromptInput {
   recentHistory?: readonly RecentHistoryTurn[]
   attachmentNames?: readonly string[]
   force?: boolean
+  signal?: AbortSignal
 }
 
 export interface EnhancePromptResult {
@@ -94,6 +95,8 @@ export interface EnhancePromptResult {
   turn: PromptTurn
   language: "pt" | "en"
   engine: "kilo-auto" | "vireonix" | "pollinations" | "ovhcloud" | "local-compiler" | "bypass"
+  fallbackReason?: "unavailable" | "upstream_error" | "upstream_timeout" | "timeout" | "unchanged"
+  fallbackStatus?: 408 | 502 | 504
   durationMs: number
   contextSummary: string
 }
@@ -792,6 +795,27 @@ const SECONDARY_FALLBACK_BACKENDS: readonly FastBackend[] = [
   },
 ]
 
+// Keep only the classification, never provider error bodies, in diagnostics.
+class EnhancerUpstreamFailure extends Error {
+  constructor(readonly kind: "upstream_error" | "upstream_timeout", readonly status?: EnhancePromptResult["fallbackStatus"]) {
+    super(kind)
+  }
+}
+
+function upstreamFailure(value: unknown) {
+  if (!value || typeof value !== "object") return undefined
+  const error = (value as { error?: unknown }).error
+  if (!error || typeof error !== "object") return undefined
+  const row = error as { type?: unknown; code?: unknown; status?: unknown }
+  const kinds = [row.type, row.code, row.status]
+    .filter((item): item is string => typeof item === "string")
+    .map((item) => item.trim().toLowerCase())
+  if (kinds.some((kind) => kind === "upstream_error" || kind === "bad_gateway" || kind === "502")) return "upstream_error" as const
+  if (kinds.some((kind) => kind === "timeout" || kind === "request_timeout" || kind === "504" || kind === "408")) {
+    return "upstream_timeout" as const
+  }
+}
+
 async function callEnhancerBackend(
   backend: FastBackend,
   systemPrompt: string,
@@ -818,6 +842,8 @@ async function callEnhancerBackend(
     }),
     signal,
   })
+  if (res.status === 502) throw new EnhancerUpstreamFailure("upstream_error", res.status)
+  if (res.status === 408 || res.status === 504) throw new EnhancerUpstreamFailure("upstream_timeout", res.status)
   if (!res.ok) throw new Error(`${backend.id} HTTP ${res.status}`)
   const json = (await res.json()) as {
     error?: unknown
@@ -828,6 +854,8 @@ async function callEnhancerBackend(
       message?: { error?: unknown; refusal?: unknown; content?: string | Array<{ type?: string; text?: string }> }
     }>
   }
+  const failure = upstreamFailure(json)
+  if (failure) throw new EnhancerUpstreamFailure(failure)
   const choice = json.choices?.[0]
   const message = choice?.message
   if (
@@ -845,7 +873,12 @@ async function callEnhancerBackend(
       }).join("")
     : raw
   const text = typeof content === "string" ? unwrapEnhancedOutput(content) : ""
-  if (!preservesDraft(input.text, text, plan, input.attachmentNames)) throw new Error(`${backend.id} invalid rewrite`)
+  signal.throwIfAborted()
+  // An exact echo, including a short one, isn't a rewrite. Let the caller wait
+  // for its sibling without sharing this draft with more providers on that basis.
+  if (text !== input.text.trim() && !preservesDraft(input.text, text, plan, input.attachmentNames)) {
+    throw new Error(`${backend.id} invalid rewrite`)
+  }
   return { engine: backend.id, text }
 }
 
@@ -866,6 +899,7 @@ export function buildDeterministicEnhancedPrompt(
 }
 
 export async function enhance(input: EnhancePromptInput): Promise<EnhancePromptResult> {
+  input.signal?.throwIfAborted()
   const t0 = Date.now()
   const state = getState()
   const mode: PromptEnhancerMode = input.mode && isValidMode(input.mode) ? input.mode : state.mode
@@ -902,26 +936,53 @@ export async function enhance(input: EnhancePromptInput): Promise<EnhancePromptR
   const systemPrompt = buildEnhancerSystemPrompt(mode, intent, state.customInstructions, plan)
   const userMessage = buildEnhancerUserMessage(original, ws, plan.history, input.attachmentNames)
 
+  let timedOut = false
+  let upstream: EnhancerUpstreamFailure | undefined
   const raceWithTimeout = async (backends: readonly FastBackend[], timeoutMs: number) => {
-    const controllers = backends.map(() => new AbortController())
+    input.signal?.throwIfAborted()
+    const group = new AbortController()
+    const cancel = () => group.abort()
+    const stopped = new Promise<undefined>(resolve => {
+      group.signal.addEventListener("abort", () => resolve(undefined), { once: true })
+    })
+    input.signal?.addEventListener("abort", cancel, { once: true })
     const timer = setTimeout(() => {
-      for (const c of controllers) c.abort()
+      timedOut = true
+      cancel()
     }, timeoutMs)
+    let echoed = false
     try {
-      return await Promise.any(
-        backends.map((b, i) => callEnhancerBackend(b, systemPrompt, userMessage, input, plan, controllers[i]!.signal)),
-      )
+      const requests = backends.map(async backend => {
+        const candidate = await callEnhancerBackend(backend, systemPrompt, userMessage, input, plan, group.signal)
+        if (candidate.text !== original.trim()) return candidate
+        echoed = true
+        throw new Error("Unchanged draft")
+      })
+      // Bound the wait even when a transport doesn't honour abort during body reads.
+      const completed = Promise.any(requests).catch((error: unknown) => {
+        if (error instanceof AggregateError) {
+          for (const item of error.errors) {
+            if (item instanceof EnhancerUpstreamFailure && (!upstream?.status || item.status)) upstream = item
+          }
+        }
+        return undefined
+      })
+      const winner = await Promise.race([completed, stopped])
+      return { winner, echoed }
     } finally {
       clearTimeout(timer)
-      for (const c of controllers) c.abort()
+      input.signal?.removeEventListener("abort", cancel)
+      cancel()
     }
   }
 
-  function result(text: string, engine: EnhancePromptResult["engine"]): EnhancePromptResult {
+  function result(text: string, engine: EnhancePromptResult["engine"], fallbackReason?: EnhancePromptResult["fallbackReason"],
+    fallbackStatus?: EnhancePromptResult["fallbackStatus"]): EnhancePromptResult {
+    input.signal?.throwIfAborted()
     const skipped = text.trim() === original.trim()
     const enhanced = skipped ? original : text
     // An unsuccessful local fallback must not suppress a later retry of this draft.
-    if (!skipped || engine !== "local-compiler") markEnhanced(enhanced, input.sessionID, input.historyRevision)
+    if (!skipped) markEnhanced(enhanced, input.sessionID, input.historyRevision)
     return {
       original,
       enhanced,
@@ -932,14 +993,25 @@ export async function enhance(input: EnhancePromptInput): Promise<EnhancePromptR
       intent,
       language: lang,
       engine,
+      ...(fallbackReason && { fallbackReason }),
+      ...(fallbackStatus && { fallbackStatus }),
       durationMs: Date.now() - t0,
       contextSummary,
     }
   }
 
+  let unchanged = false
   for (const [backends, timeout] of [[PRIMARY_RACE_BACKENDS, 9_500], [SECONDARY_FALLBACK_BACKENDS, 5_000]] as const) {
-    const winner = await raceWithTimeout(backends, timeout).catch(() => undefined)
+    const { winner, echoed } = await raceWithTimeout(backends, timeout)
+    input.signal?.throwIfAborted()
     if (winner) return result(winner.text, winner.engine)
+    if (echoed) {
+      unchanged = true
+      break
+    }
   }
-  return result(buildDeterministicEnhancedPrompt(original, mode, intent, lang, ws, input.attachmentNames, plan), "local-compiler")
+  // A typed error inside a 200 response is not evidence of an HTTP 502/504.
+  const reason = timedOut ? "timeout" : upstream?.kind ?? (unchanged ? "unchanged" : "unavailable")
+  const local = buildDeterministicEnhancedPrompt(original, mode, intent, lang, ws, input.attachmentNames, plan)
+  return result(local, "local-compiler", reason, timedOut ? undefined : upstream?.status)
 }

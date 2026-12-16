@@ -406,10 +406,6 @@ function lr(e) {
 function dr(e) {
   return Effort.resolveVariant(e);
 }
-function fr(e) {
-  let t = dr(e);
-  return e.variants[t ? e.variants.indexOf(t) + 1 : 0];
-}
 var pr = 1e4,
   mr = Object.freeze([]);
 function hr(e) {
@@ -1010,7 +1006,7 @@ var {
             choice: e ? {
               providerID: e.provider.id,
               modelID: e.id,
-              variant: cr(U.variant.current())
+              variant: Effort.automatic() ? xr(T(), k(), j.current()?.name, S) : cr(U.variant.current())
             } : void 0
           };
         },
@@ -1102,7 +1098,9 @@ var {
               });
               return;
             }
-            z(e, r ? cr(U.variant.current()) : ar), d() && !r && z(e, cr(U.variant.current())), o.setVisibility(e, !0), t?.recent && o.recent.push(e);
+            if (!r) z(e, ar);
+            if (!Effort.automatic() && (r || d())) z(e, cr(U.variant.current()));
+            o.setVisibility(e, !0), t?.recent && o.recent.push(e);
           });
         },
         visible(e) {
@@ -1145,12 +1143,7 @@ var {
             });
           },
           cycle() {
-            let e = this.list();
-            e.length !== 0 && this.set(fr({
-              variants: e,
-              selected: cr(this.current()),
-              configured: void 0
-            }));
+            Effort.cycle(this);
           }
         }
       };
@@ -7673,7 +7666,7 @@ function cl(e) {
             a = e && r?.provider.id === e.providerID && r.id === e.modelID;
           i.model.set(e ? {
             ...e,
-            variant: a ? x.variant.current() ?? null : void 0
+            variant: !a ? void 0 : Effort.automatic() ? i.model.current()?.variant : x.variant.current() ?? null
           } : void 0), e && (n.setVisibility(e, !0), t?.recent && n.recent.push(e));
         });
       },
@@ -7740,12 +7733,7 @@ function cl(e) {
           });
         },
         cycle() {
-          let e = this.list();
-          e.length !== 0 && this.set(fr({
-            variants: e,
-            selected: cr(this.current()),
-            configured: void 0
-          }));
+          Effort.cycle(this);
         }
       }
     };
@@ -8861,16 +8849,11 @@ function au(e) {
 k([`input`, `keydown`]);
 var ou = x(`<svg viewBox="0 0 36 32"fill=none aria-hidden=true><g class=gb-brain-rays><line x1=5.5 y1=6.5 x2=2.5 y2=3.5 stroke=currentColor stroke-width=1.5 stroke-linecap=round></line><line x1=30.5 y1=6.5 x2=33.5 y2=3.5 stroke=currentColor stroke-width=1.5 stroke-linecap=round></line><line x1=3.5 y1=16 x2=0.8 y2=16 stroke=currentColor stroke-width=1.5 stroke-linecap=round></line><line x1=32.5 y1=16 x2=35.2 y2=16 stroke=currentColor stroke-width=1.5 stroke-linecap=round></line><line x1=5.5 y1=25.5 x2=2.5 y2=28.5 stroke=currentColor stroke-width=1.5 stroke-linecap=round></line><line x1=30.5 y1=25.5 x2=33.5 y2=28.5 stroke=currentColor stroke-width=1.5 stroke-linecap=round></line><rect x=16.8 y=0.6 width=2.4 height=2.4 rx=0.4 fill=currentColor></rect><rect x=16.8 y=29 width=2.4 height=2.4 rx=0.4 fill=currentColor></rect></g><path d="M16.9 6.2C14.7 5.6 12.1 6.7 11.4 8.9C9.3 9.2 7.8 11.1 8.1 13.3C6.8 14.5 6.6 16.6 7.7 18.1C7.1 20.1 8.2 22.3 10.3 22.9C11.1 25.1 13.8 26.2 16.2 25.5C16.7 25.3 17 24.9 17 24.4V6.8C17 6.5 16.95 6.3 16.9 6.2Z"fill=currentColor></path><path d="M19.1 6.2C21.3 5.6 23.9 6.7 24.6 8.9C26.7 9.2 28.2 11.1 27.9 13.3C29.2 14.5 29.4 16.6 28.3 18.1C28.9 20.1 27.8 22.3 25.7 22.9C24.9 25.1 22.2 26.2 19.8 25.5C19.3 25.3 19 24.9 19 24.4V6.8C19 6.5 19.05 6.3 19.1 6.2Z"fill=currentColor></path><g stroke=#050507 stroke-width=1.45 stroke-linecap=round stroke-linejoin=round fill=none><path d="M14.2 9.4C12.7 9.8 12.1 11.2 12.8 12.4"></path><path d="M10.4 14.2C11.7 14.1 12.9 14.9 13.3 16.1"></path><path d="M15.4 13.2C14.1 13.7 13.6 15.1 14.3 16.3C14.8 17.2 13.9 18.6 12.4 18.6"></path><path d="M10.5 19.7C11.6 20.8 13.4 20.9 14.7 20.1"></path><path d="M15.3 22.2C14.1 22.8 12.8 22.6 12.1 21.8"></path><path d="M21.8 9.4C23.3 9.8 23.9 11.2 23.2 12.4"></path><path d="M25.6 14.2C24.3 14.1 23.1 14.9 22.7 16.1"></path><path d="M20.6 13.2C21.9 13.7 22.4 15.1 21.7 16.3C21.2 17.2 22.1 18.6 23.6 18.6"></path><path d="M25.5 19.7C24.4 20.8 22.6 20.9 21.3 20.1"></path><path d="M20.7 22.2C21.9 22.8 23.2 22.6 23.9 21.8">`),
   su = x(`<canvas class=gb-effort-capsule-canvas aria-hidden=true>`),
-  cu = x(`<div class=gb-effort-desc>`),
-  lu = x(`<div class=gb-effort-popover role=dialog><div class=gb-effort-pop-head><div class=gb-effort-title-group><span class=gb-effort-pop-kicker></span><span class=gb-effort-pop-value></span></div><button type=button class=gb-effort-info-btn><svg viewBox="0 0 16 16" fill=none class=size-3.5 stroke=currentColor stroke-width=1.35 aria-hidden=true><circle cx=8 cy=8 r=6.25></circle><path d="M8 7.2v3.6" stroke-linecap=round></path><circle cx=8 cy=5.1 r=0.7 fill=currentColor stroke=none></circle></svg></button></div><div class=gb-effort-axis><span></span><span></span></div><div class=gb-effort-capsule role=slider tabindex=0 aria-valuemin=0><div class=gb-effort-capsule-inner><div class=gb-effort-capsule-notches aria-hidden=true></div></div><div class=gb-effort-brain-thumb></div></div><div class=gb-effort-stops>`),
+  lu = x(`<div class=gb-effort-popover role=dialog><div class=gb-effort-pop-head><div class=gb-effort-title-group><span class=gb-effort-pop-kicker></span><span class=gb-effort-pop-value></span></div><button type=button class=gb-effort-info-btn><svg viewBox="0 0 16 16" fill=none class=size-3.5 stroke=currentColor stroke-width=1.35 aria-hidden=true><circle cx=8 cy=8 r=6.25></circle><path d="M8 7.2v3.6" stroke-linecap=round></path><circle cx=8 cy=5.1 r=0.7 fill=currentColor stroke=none></circle></svg></button></div><div class=gb-effort-capsule role=slider tabindex=0 aria-valuemin=0><div class=gb-effort-capsule-inner><div class=gb-effort-capsule-notches aria-hidden=true></div></div><div class=gb-effort-brain-thumb></div></div></div>`),
   uu = x(`<div class=gb-effort-wrap><button type=button class=gb-effort-pill aria-haspopup=dialog><span class=gb-effort-bars aria-hidden=true></span><span class=gb-effort-label>`),
   du = x(`<span class=gb-effort-bar-seg>`),
-  fu = x(`<span class=gb-effort-capsule-dot>`),
-  pu = x(`<span class=gb-effort-rec-tag aria-hidden=true>`),
-  mu = x(`<button type=button class=gb-effort-stop-btn><span>`),
-  hu = Effort.presets,
   effortHints = {
-    adjust: `Clique para arrastar o cérebro ou use o scroll.`,
+    adjust: `Clique para ajustar ou use a roda do mouse.`,
     'help.fast': `Máxima velocidade: resposta direta, concisa e menor latência.`,
     'help.low': `Raciocínio leve e objetivo para tarefas rápidas do dia a dia.`,
     'help.default': `Recomendado: equilíbrio padrão do modelo sem sobrecarga.`,
@@ -8982,238 +8965,7 @@ function yu(e) {
   })();
 }
 function bu(e) {
-  const control = e.control, effortLabel = control.label;
-  let [t, n] = l(!1),
-    [r, i] = l(!1),
-    [a, o] = l(null),
-    [c, f] = l(!1),
-    [p, h] = l({
-      left: 0,
-      bottom: 0
-    }),
-    g,
-    v,
-    x,
-    S = b(() => {
-      let t = e.control.current(),
-        n = hu.findIndex(e => e.id === t);
-      return n >= 0 ? n : 2;
-    }),
-    E = b(() => {
-      let e = a();
-      return e === null ? S() / (hu.length - 1) : e;
-    }),
-    D = b(() => control.mode() === `ultra_max`),
-    k = b(() => .86 + E() * .36),
-    j = t => {
-      let n = hu[Math.max(0, Math.min(hu.length - 1, Math.round(t)))];
-      if (!control.isPreferred(n.id)) control.onSelect(n.id);
-    },
-    M = () => {
-      if (!g) return;
-      h(Effort.position(g.getBoundingClientRect(), window.innerWidth, window.innerHeight));
-    },
-    P = () => {
-      t() || M(), n(e => !e);
-    },
-    F = e => {
-      e.preventDefault(), e.stopPropagation();
-      let t = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      if (Math.abs(t) < 1) return;
-      let n = t < 0 ? 1 : -1;
-      j(S() + n);
-    },
-    I = (e, t) => {
-      if (!x) return;
-      let n = x.getBoundingClientRect(),
-        r = Math.max(1, n.width - 40),
-        i = Math.max(0, Math.min(1, (e - (n.left + 20)) / r));
-      o(t ? null : i), j(i * (hu.length - 1));
-    },
-    L = e => {
-      e.preventDefault(), e.stopPropagation(), e.currentTarget.setPointerCapture(e.pointerId), i(!0), I(e.clientX, !1);
-    },
-    R = e => {
-      r() && I(e.clientX, !1);
-    },
-    z = e => {
-      if (!r()) return;
-      let t = e.currentTarget;
-      t.hasPointerCapture(e.pointerId) && t.releasePointerCapture(e.pointerId), i(!1), I(e.clientX, !0);
-    };
-  return _(() => {
-    if (!t()) return;
-    M();
-    let e = e => {
-        let t = e.target;
-        t && (g?.contains(t) || v?.contains(t) || n(!1));
-      },
-      r = e => {
-        if (e.key === `Escape`) { e.preventDefault(); n(!1); g?.focus(); }
-      },
-      i = () => M();
-    window.addEventListener(`pointerdown`, e, !0), window.addEventListener(`keydown`, r), window.addEventListener(`resize`, i), s(() => {
-      window.removeEventListener(`pointerdown`, e, !0), window.removeEventListener(`keydown`, r), window.removeEventListener(`resize`, i);
-    });
-  }), (() => {
-    var n = uu(),
-      i = n.firstChild,
-      a = i.firstChild,
-      s = a.nextSibling;
-    i.addEventListener(`wheel`, F), i.$$click = P;
-    y(() => {
-      w(i, `aria-description`, control.summary());
-      a.style.setProperty('--effort-count', String(Math.max(1, control.levels().length)));
-    });
-    var l = g;
-    return typeof l == `function` ? N(l, i) : g = i, C(i, m(vu, {
-      class: `gb-effort-pill-brain`,
-      get overdrive() {
-        return D();
-      }
-    }), a), C(a, m(u, {
-      get each() { return control.levels(); },
-      children: (id, index) => (() => {
-        var n = du();
-        return Effort.indicateLevel(n, control, id, index), n;
-      })()
-    })), C(s, effortLabel), C(n, m(d, {
-      get when() {
-        return t();
-      },
-      get children() {
-        return m(O, {
-          get mount() {
-            return document.body;
-          },
-          get children() {
-            var e = lu(),
-              t = e.firstChild,
-              n = t.firstChild,
-              i = n.firstChild.nextSibling,
-              a = n.nextSibling,
-              s = t.nextSibling.nextSibling,
-              l = s.firstChild,
-              h = l.firstChild,
-              g = l.nextSibling,
-              _ = s.nextSibling;
-            Effort.attachLevels(e, control, Rt, p, c);
-            s.addEventListener(`wheel`, F);
-            s.addEventListener(`keydown`, event => Effort.sliderKey(event, S(), j));
-            var b = v;
-            typeof b == `function` ? N(b, e) : v = e, C(i, effortLabel), a.$$click = () => f(e => !e), s.addEventListener(`pointercancel`, z), s.$$pointerup = z, s.$$pointermove = R, s.$$pointerdown = L;
-            var O = x;
-            return typeof O == `function` ? N(O, s) : x = s, C(l, m(yu, {
-              ratio: E,
-              dragging: r
-            }), h), C(h, m(u, {
-              each: hu,
-              children: (e, t) => {
-                let n = t() / (hu.length - 1) * 100;
-                return (() => {
-                  var r = fu();
-                  return A(r, `left`, `calc(20px + (100% - 40px) * ${n / 100})`), y(n => {
-                    var i = e.id === "default" ? `true` : `false`,
-                      a = t() / (hu.length - 1) <= E() + .02 ? `true` : `false`;
-                    return i !== n.e && w(r, `data-center`, n.e = i), a !== n.t && w(r, `data-passed`, n.t = a), n;
-                  }, {
-                    e: void 0,
-                    t: void 0
-                  }), r;
-                })();
-              }
-            })), C(g, m(vu, {
-              class: `gb-effort-brain-svg`,
-              get overdrive() {
-                return D();
-              }
-            })), C(_, m(u, {
-              each: hu,
-              children: (e, t) => (() => {
-                var n = mu(),
-                  r = n.firstChild;
-                return n.$$click = () => {
-                  o(null), j(t());
-                }, C(r, () => control.text(e.id)), C(n, m(d, {
-                  get when() {
-                    return e.id === "default";
-                  },
-                  get children() {
-                    const tag = pu();
-                    C(tag, () => control.text('recommended'));
-                    return tag;
-                  }
-                }), null), y(r => {
-                  var i = control.isPreferred(e.id) ? `true` : `false`,
-                    a = e.id === "default" ? `true` : `false`;
-                  w(n, `aria-pressed`, i);
-                  n.disabled = control.loading() && e.id !== 'ultra_max';
-                  return i !== r.e && w(n, `data-active`, r.e = i), a !== r.t && w(n, `data-center`, r.t = a), r;
-                }, {
-                  e: void 0,
-                  t: void 0
-                }), n;
-              })()
-            })), C(e, m(d, {
-              get when() {
-                return c();
-              },
-              get children() {
-                var e = cu();
-                return C(e, control.description), e;
-              }
-            }), null), y(t => {
-              var n = D() ? `true` : `false`,
-                o = `${p().left}px`,
-                l = `${p().bottom}px`,
-                u = control.mode(),
-                d = c() ? `true` : `false`,
-                f = control.description(),
-                m = r() ? `true` : `false`,
-                h = D() ? `true` : `false`,
-                _ = hu.length - 1,
-                v = S(),
-                y = effortLabel(),
-                b = D() ? `true` : `false`,
-                x = `calc(20px + (100% - 40px) * ${E()})`,
-                C = `translate(-50%, -50%) scale(${k().toFixed(3)})`;
-              return n !== t.e && w(e, `data-ultra`, t.e = n), o !== t.t && A(e, `left`, t.t = o), l !== t.a && A(e, `bottom`, t.a = l), u !== t.o && w(i, `data-tier`, t.o = u), d !== t.i && w(a, `data-active`, t.i = d), f !== t.n && w(a, `title`, t.n = f), m !== t.s && w(s, `data-dragging`, t.s = m), h !== t.h && w(s, `data-ultra`, t.h = h), _ !== t.r && w(s, `aria-valuemax`, t.r = _), v !== t.d && w(s, `aria-valuenow`, t.d = v), y !== t.l && w(s, `aria-valuetext`, t.l = y), b !== t.u && w(g, `data-ultra`, t.u = b), x !== t.c && A(g, `left`, t.c = x), C !== t.w && A(g, `transform`, t.w = C), t;
-            }, {
-              e: void 0,
-              t: void 0,
-              a: void 0,
-              o: void 0,
-              i: void 0,
-              n: void 0,
-              s: void 0,
-              h: void 0,
-              r: void 0,
-              d: void 0,
-              l: void 0,
-              u: void 0,
-              c: void 0,
-              w: void 0
-            }), e;
-          }
-        });
-      }
-    }), null), y(n => {
-      var r = t() ? `true` : `false`,
-        a = control.mode(),
-        o = D() ? `true` : `false`,
-        s = t(),
-        c = `${e.title ?? control.text('title')}: ${effortLabel()}`,
-        l = `${effortLabel()}\n${control.summary()}\n${control.text('adjust')}`;
-      return r !== n.e && w(i, `data-open`, n.e = r), a !== n.t && w(i, `data-tier`, n.t = a), o !== n.a && w(i, `data-ultra`, n.a = o), s !== n.o && w(i, `aria-expanded`, n.o = s), c !== n.i && w(i, `aria-label`, n.i = c), l !== n.n && w(i, `title`, n.n = l), n;
-    }, {
-      e: void 0,
-      t: void 0,
-      a: void 0,
-      o: void 0,
-      i: void 0,
-      n: void 0
-    }), n;
-  })();
+  return Effort.picker(e, { wrap: uu, popover: lu, marker: du, MenuScroll: Rt, Brain: vu, Canvas: yu });
 }
 k([`click`, `pointerdown`, `pointermove`, `pointerup`]);
 var xu = x(`<div data-component=attachment-card><span data-slot=attachment-card-title></span><span data-slot=attachment-card-subtitle>`);

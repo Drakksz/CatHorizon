@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "version": "0.10.1",
+  "records": [
+    {
+      "path": "packages/core/test/cathorizon-0101-enhancer.test.ts",
+      "sha256": "db449a266e44456693bba0acab3f1131ccadf7515ce2aa4e2d62cd9b764eb916",
+      "bytes": 12061,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Independently authored CatHorizon tests use synthetic rewrite responses to check automatic activation, fallback, cancellation and stale results."
+    },
+    {
+      "path": "packages/core/test/cathorizon-upstream.test.ts",
+      "sha256": "4cad80984ee4136774f00c2af7a476e53a08975e379d873d12de2b9cfc97a4a2",
+      "bytes": 4394,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "CatHorizon regression cases use synthetic provider errors to exercise the per-step budget, Retry-After and hook decisions through the imported retry interfaces."
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-effort.js",
+      "sha256": "bcd1458b2302e5b1653e5d231afa5510416ba3f54a5a793c6339f287e4b42bbd",
+      "bytes": 25395,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Changes to the CatHorizon effort controller share a single ordered choice list across the picker, keyboard, wheel and drag controls. Templates, icons and animation supplied by the V5 entries are excluded."
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-workspace.js",
+      "sha256": "52fee241afcf8b9be618e1c2fd67e2e5497e0f14dad0acd36a4273c71f37292f",
+      "bytes": 23294,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "Changes to the CatHorizon workspace controller observe committed local tabs and previews, validate restored selections and retain active editor state. The V5 entry points are separate adaptations."
+    }
+  ]
+}

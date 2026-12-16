@@ -333,7 +333,8 @@ export const make = Effect.gen(function* () {
           return Outcome.ContentFiltered({ freshAssistant: hadAssistant })
         }
         const retry =
-          llmFailure && llmError && !isContextOverflowFailure(llmFailure)
+          llmFailure && llmError && !isContextOverflowFailure(llmFailure) &&
+          !(recorded.outputStarted && SessionRunnerRetry.isUpstreamFailure(llmFailure))
             ? yield* restore(
                 input.retry(
                   llmFailure,

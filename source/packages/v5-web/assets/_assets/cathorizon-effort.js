@@ -1,6 +1,6 @@
 // CatHorizon V5: shared by both catalog adapters and both composer entry points.
-import { T as createSignal, a as For, h as createComponent, x as renderEffect, y as createMemo } from './solid-DqNkeKnl.js';
-import { c as insert } from './web-9Hb5TzXy.js';
+import { P as onCleanup, T as createSignal, a as For, c as Show, h as createComponent, x as renderEffect, y as createMemo } from './solid-DqNkeKnl.js';
+import { c as insert, n as Portal } from './web-9Hb5TzXy.js';
 
 // Keep provider spelling and settings. ModelResolver interprets these two IDs
 // before attempting an exact lookup, so neither can select a concrete variant.
@@ -96,8 +96,8 @@ export function resolveVariant({ variants, selected, preferred, configured }) {
   if (tier === 'ultra_max') return firstAvailable(variants, maximum);
   const id = selected.type === 'default' ? undefined : selected.type === 'named' ? selected.value : preferred ?? configured;
   if (id && variants.includes(id)) return id;
-  const requested = typeof id === 'string' && id !== 'default' ? id.toLowerCase() : undefined;
-  return firstAvailable(variants, fallbacks.get(requested) ?? preferences.get(tier));
+  if (typeof id === 'string' && id) return firstAvailable(variants, fallbacks.get(id.toLowerCase()) ?? []);
+  return firstAvailable(variants, preferences.get(tier));
 }
 
 const commonKeys = {
@@ -111,7 +111,6 @@ const source = {
   levels: 'Model levels',
   empty: 'This model lists no effort levels. Requests use the model default.',
   unranked: 'No known maximum. Choose a level manually or use the model default.',
-  quicker: 'Faster', deeper: 'Smarter',
   adjust: 'Click to adjust or use the mouse wheel.',
   'help.fast': 'Prioritizes a direct answer with less reasoning.',
   'help.low': 'Uses light reasoning for quick tasks.',
@@ -121,22 +120,64 @@ const source = {
   'help.manual': 'You chose a specific level for this model. Select Ultra Max to return to automatic maximum.',
 };
 
+const captions = {
+  none: ['No reasoning', 'Sem raciocínio'], minimal: ['Minimal', 'Mínimo'],
+  balanced: ['Balanced', 'Equilibrado'], medium: ['Medium', 'Médio'],
+  thinking: ['Thinking', 'Reflexão'], xhigh: ['Very high', 'Muito alto'], max: ['Maximum', 'Máximo'],
+  automatic: ['Automatic', 'Automático'],
+};
+
 function translate(language, key, hints) {
+  if (key === 'manual') return language.t(commonKeys.manual) ?? 'Manual';
   if (commonKeys[key]) return language.t(commonKeys[key]);
+  if (Object.hasOwn(captions, key)) {
+    const [en, pt] = captions[key];
+    return language.tDynamic(`cathorizon.effort.${key}`, en) ??
+      (/^pt\b/i.test(language.intl?.() ?? language.locale?.()) ? pt : en);
+  }
   const value = language.tDynamic(`cathorizon.effort.${key}`, source[key]);
   if (value !== undefined) return value;
   if (key === 'help.manual') return language.t('ui.promptInput.chooseVariant');
   return hints?.[key] ?? source[key];
 }
 
-function sliderPosition(level) {
-  switch (level?.toLowerCase()) {
-    case 'none': case 'minimal': case 'fast': return 'fast';
-    case 'low': return 'low';
-    case 'high': case 'thinking': return 'high';
-    case 'xhigh': case 'max': case 'ultra_max': return 'ultra_max';
-    default: return 'default';
-  }
+// The two reserved IDs are policies, never provider variants. All other stops
+// are exact native IDs, including manual max and any provider-specific names.
+function ordered(ids) {
+  return [...ids].sort((a, b) => maximum.indexOf(b.toLowerCase()) - maximum.indexOf(a.toLowerCase()));
+}
+
+function choices(levels) {
+  return ['default', ...levels, 'ultra_max'];
+}
+
+function selectedChoice(level) {
+  return automatic() ? 'ultra_max' : level ?? 'default';
+}
+
+function choose(variant, id) {
+  if (id === 'ultra_max') return setTier(id);
+  if (id === 'default') return variant.set(undefined);
+  const ids = variant.list();
+  if (!ids.includes(id)) return;
+  // Keep the profile shortcuts when the model actually offers that stop.
+  // Never feed a concrete max into the legacy max -> ultra_max migration.
+  const tier = id === 'none' && !firstAvailable(ids, ['fast']) ? 'fast' : id;
+  variant.set(id, preferences.has(tier) ? tier : undefined);
+}
+
+export function cycle(variant) {
+  const levels = variant.list();
+  if (!levels.length) return;
+  const ids = choices(ordered(levels));
+  const index = ids.indexOf(selectedChoice(variant.current()));
+  choose(variant, ids[(index + 1) % ids.length]);
+}
+
+// Switching models while automatic must not turn the computed ceiling into a
+// saved manual override when another composer later turns automation off.
+export function automatic() {
+  return preference() === 'ultra_max';
 }
 
 export function createControl(model, language, keybind, hints) {
@@ -144,24 +185,35 @@ export function createControl(model, language, keybind, hints) {
   const levels = createMemo(() => {
     const data = model();
     const ids = data.preview?.variants ?? (data.loading ? [] : data.selection.variant.list());
-    // Light to heavy in the picker. Keep custom IDs stable after the ranked levels.
-    return [...ids].sort((a, b) => maximum.indexOf(b.toLowerCase()) - maximum.indexOf(a.toLowerCase()));
+    return ordered(ids);
   });
+  const options = createMemo(() => choices(levels()));
   const effective = createMemo(() => {
     const data = model();
     if (data.loading && !data.preview) return;
+    if (data.preview && automatic()) return firstAvailable(levels(), maximum);
     const level = data.preview ? data.preview.variant : data.selection.variant.current();
     return levels().includes(level) ? level : undefined;
   });
+  const current = createMemo(() => selectedChoice(effective()));
+  const index = createMemo(() => options().indexOf(current()));
   const mode = createMemo(() => {
     const tier = preference();
     if (tier === 'ultra_max') return tier;
     const level = effective();
-    return level && firstAvailable(levels(), preferences.get(tier)) !== level ? 'manual' : tier;
+    if (!level) return 'default';
+    return firstAvailable(levels(), preferences.get(tier)) === level ? tier : 'manual';
+  });
+  // A saved shortcut may resolve to a different native level on a new model.
+  // In that case the visible name must not claim the unavailable level.
+  const displayMode = createMemo(() => {
+    const tier = mode(), id = effective()?.toLowerCase();
+    if (!id || tier === 'ultra_max' || id === tier || tier === 'fast' && id === 'none') return tier;
+    return 'manual';
   });
   const label = createMemo(() => {
     const level = effective();
-    const name = text(mode());
+    const name = text(displayMode());
     if (level) return `${name} · ${level}`;
     if (mode() === 'default') return name;
     return `${name} · ${text(model().loading ? 'loading' : 'default')}`;
@@ -170,12 +222,35 @@ export function createControl(model, language, keybind, hints) {
     ? `${text('levels')}: ${language.list(levels()).join('')}`
     : text(model().loading ? 'loading' : 'empty'));
   return {
-    text, levels, effective, mode, label, keybind, summary,
-    options: () => presets,
-    current: () => mode() === 'manual' ? sliderPosition(effective()) : mode(),
-    description: () => text(`help.${mode()}`),
+    text, levels, effective, mode, label, keybind, summary, options, current, index,
+    description: () => text(`help.${displayMode()}`),
     loading: () => model().loading,
-    isPreferred: id => id === mode(),
+    isPreferred: id => id === current(),
+    caption(id) {
+      const key = id.toLowerCase();
+      if (key === 'none' && !firstAvailable(levels(), ['fast'])) return text('fast');
+      if (preferences.has(key) || maximum.includes(key)) return text(key);
+      return id;
+    },
+    detail(id) {
+      if (id === 'default') return text('recommended');
+      if (id === 'ultra_max') {
+        const ceiling = firstAvailable(levels(), maximum) ?? text(model().loading ? 'loading' : 'default');
+        return `${text('automatic')} · ${ceiling}`;
+      }
+      if (['max', 'xhigh'].includes(id.toLowerCase())) return `${text('manual')} · ${id}`;
+      return maximum.includes(id.toLowerCase()) || id.toLowerCase() === 'fast' ? id : text('manual');
+    },
+    choose(id) {
+      const data = model();
+      if (!options().includes(id) || (data.loading && id !== 'ultra_max')) return;
+      choose(data.selection.variant, id);
+    },
+    move(position) {
+      const ids = options();
+      const id = ids[Math.max(0, Math.min(ids.length - 1, Math.round(position)))];
+      if (id !== current()) this.choose(id);
+    },
     onSelect(id) {
       const data = model();
       if (!preferences.has(id)) return;
@@ -192,18 +267,17 @@ export function createControl(model, language, keybind, hints) {
   };
 }
 
-// A fixed width keeps the five presets aligned. On short screens reserve room
-// for at least one row of variants, then scroll the list rather than the page.
+// On short screens reserve room for the choices, then scroll the list rather than the page.
 export function position(rect, width, height) {
   const margin = 12;
-  const panelWidth = Math.min(384, Math.max(0, width - 2 * margin));
+  const panelWidth = Math.min(444, Math.max(0, width - 2 * margin));
   const left = Math.max(margin, Math.min(width - panelWidth - margin, rect.left + (rect.width - panelWidth) / 2));
   const bottom = Math.max(margin, Math.min(height - rect.top + 8, height - 320 - margin));
   return { left, bottom, width: panelWidth, maxHeight: Math.max(0, height - bottom - margin) };
 }
 
 function levelKey(event) {
-  const buttons = Array.from(event.currentTarget.querySelectorAll('button[data-ch-effort-level]:enabled'));
+  const buttons = Array.from(event.currentTarget.querySelectorAll('button:enabled'));
   const index = buttons.indexOf(event.target);
   if (index < 0 || event.altKey || event.metaKey || event.ctrlKey) return;
   const style = getComputedStyle(event.currentTarget);
@@ -224,13 +298,16 @@ function levelKey(event) {
   buttons[Math.max(0, Math.min(next, buttons.length - 1))].focus();
 }
 
-export function sliderKey(event, index, select) {
+export function sliderKey(event, index, select, length = presets.length) {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const rtl = event.currentTarget?.matches(':dir(rtl)');
   switch (event.key) {
-    case 'ArrowLeft': case 'ArrowDown': select(index - 1); break;
-    case 'ArrowRight': case 'ArrowUp': select(index + 1); break;
+    case 'ArrowLeft': select(index + (rtl ? 1 : -1)); break;
+    case 'ArrowRight': select(index + (rtl ? -1 : 1)); break;
+    case 'ArrowDown': select(index - 1); break;
+    case 'ArrowUp': select(index + 1); break;
     case 'Home': select(0); break;
-    case 'End': select(presets.length - 1); break;
+    case 'End': select(length - 1); break;
     default: return;
   }
   event.preventDefault();
@@ -252,35 +329,117 @@ export function indicateLevel(marker, control, id, index) {
 function levelButton(id, control) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.dataset.chEffortLevel = id;
-  button.title = id;
+  button.dataset.chEffortChoice = id;
+  if (isLevel(id)) button.dataset.chEffortLevel = id;
   const name = document.createElement('bdi');
-  name.textContent = id;
+  const detail = document.createElement('small');
   const check = document.createElement('span');
   check.setAttribute('aria-hidden', 'true');
   check.textContent = '✓';
-  button.append(check, name);
-  button.addEventListener('click', () => control.selectLevel(id));
+  button.append(check, name, detail);
+  button.addEventListener('click', () => control.choose(id));
   renderEffect(() => {
-    button.disabled = control.loading();
-    button.setAttribute('aria-pressed', String(id === control.effective()));
+    name.textContent = control.caption(id);
+    detail.textContent = control.detail(id);
+    button.setAttribute('aria-label', name.textContent);
+    button.setAttribute('aria-description', detail.textContent);
+    button.title = id === 'ultra_max' ? control.text('help.ultra_max') : detail.textContent;
+    button.disabled = control.loading() && id !== 'ultra_max';
+    button.setAttribute('aria-pressed', String(control.isPreferred(id)));
   });
   return button;
 }
 
-export function attachLevels(dialog, control, MenuScroll, geometry, expanded) {
+export function wheel(event, control) {
+  if (event.ctrlKey || event.metaKey || event.altKey || control.loading()) return;
+  const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+  if (Math.abs(delta) < 1) return;
+  event.preventDefault();
+  event.stopPropagation();
+  control.move(control.index() - Math.sign(delta));
+}
+
+// The rail is another way to operate the same ordered list, not a preset scale.
+// Dragging previews the position; only release commits, never intermediate IDs.
+function attachTrack(slider, control, Brain, Canvas) {
+  const track = slider.querySelector('.gb-effort-capsule-inner');
+  const notches = track.querySelector('.gb-effort-capsule-notches');
+  const thumb = slider.querySelector('.gb-effort-brain-thumb');
+  const [drag, setDrag] = createSignal();
+  const limit = () => control.options().length - 1;
+  const dragging = () => drag()?.options === control.options();
+  const ratio = () => dragging() ? drag().ratio : control.index() / limit();
+  const offset = fraction => `calc(20px + (100% - 40px) * ${fraction})`;
+  const fraction = event => {
+    const rect = slider.getBoundingClientRect();
+    const x = (event.clientX - rect.left - 20) / Math.max(1, rect.width - 40);
+    return Math.max(0, Math.min(1, slider.matches(':dir(rtl)') ? 1 - x : x));
+  };
+  slider.addEventListener('wheel', event => wheel(event, control), { passive: false });
+  slider.addEventListener('keydown', event => {
+    if (!control.loading()) sliderKey(event, control.index(), pos => control.move(pos), control.options().length);
+  });
+  slider.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary || control.loading()) return;
+    event.preventDefault();
+    slider.focus({ preventScroll: true });
+    slider.setPointerCapture(event.pointerId);
+    setDrag({ pointer: event.pointerId, options: control.options(), ratio: fraction(event) });
+  });
+  slider.addEventListener('pointermove', event => {
+    if (drag()?.pointer === event.pointerId && dragging()) setDrag({ ...drag(), ratio: fraction(event) });
+  });
+  slider.addEventListener('pointerup', event => {
+    if (drag()?.pointer !== event.pointerId) return;
+    const valid = dragging() && !control.loading();
+    setDrag(undefined);
+    if (valid) control.move(fraction(event) * limit());
+  });
+  const cancel = event => { if (drag()?.pointer === event.pointerId) setDrag(undefined); };
+  slider.addEventListener('pointercancel', cancel);
+  slider.addEventListener('lostpointercapture', cancel);
+  insert(track, createComponent(Canvas, { ratio, dragging }), notches);
+  insert(thumb, createComponent(Brain, {
+    class: 'gb-effort-brain-svg', get overdrive() { return automatic(); },
+  }));
+  insert(notches, createComponent(For, {
+    get each() { return control.options(); },
+    children(id, index) {
+      const dot = document.createElement('span');
+      dot.className = 'gb-effort-capsule-dot';
+      dot.dataset.center = String(id === 'default');
+      renderEffect(() => {
+        dot.style.left = offset(index() / limit());
+        dot.dataset.passed = String(index() / limit() <= ratio());
+      });
+      return dot;
+    },
+  }));
+  renderEffect(() => {
+    slider.setAttribute('aria-label', control.text('slider'));
+    slider.setAttribute('aria-valuemax', String(limit()));
+    slider.setAttribute('aria-valuenow', String(control.index()));
+    slider.setAttribute('aria-valuetext', control.label());
+    slider.setAttribute('aria-disabled', String(control.loading()));
+    slider.dataset.ultra = thumb.dataset.ultra = String(automatic());
+    slider.dataset.dragging = String(dragging());
+    thumb.style.left = offset(ratio());
+    thumb.style.transform = `translate(-50%, -50%) scale(${(.86 + ratio() * .36).toFixed(3)})`;
+  });
+}
+
+function attachLevels(dialog, control, MenuScroll, geometry, Brain, Canvas) {
+  const [expanded, setExpanded] = createSignal(false);
   const slider = dialog.querySelector('[role=slider]');
-  const axis = dialog.querySelector('.gb-effort-axis');
+  attachTrack(slider, control, Brain, Canvas);
   const kicker = dialog.querySelector('.gb-effort-pop-kicker');
   const info = dialog.querySelector('.gb-effort-info-btn');
+  info.addEventListener('click', () => setExpanded(value => !value));
   const value = dialog.querySelector('.gb-effort-pop-value');
   value.setAttribute('aria-live', 'polite');
   value.setAttribute('aria-atomic', 'true');
-  const heading = document.createElement('div');
-  heading.className = 'ch-effort-heading';
-  const title = document.createElement('span');
-  const mode = document.createElement('span');
-  heading.append(title, mode);
+  const description = document.createElement('p');
+  description.className = 'gb-effort-desc';
   const notice = document.createElement('p');
   notice.className = 'ch-effort-notice';
   const grid = document.createElement('div');
@@ -288,44 +447,45 @@ export function attachLevels(dialog, control, MenuScroll, geometry, expanded) {
   grid.setAttribute('role', 'group');
   grid.addEventListener('keydown', levelKey);
   insert(grid, createComponent(For, {
-    get each() { return control.levels(); },
+    get each() { return control.options(); },
     children: id => levelButton(id, control),
   }));
   let viewport;
   dialog.dataset.scrollable = '';
-  dialog.append(heading, createComponent(MenuScroll, {
+  dialog.append(notice, createComponent(MenuScroll, {
     class: 'ch-effort-scroll', viewportClass: 'ch-effort-viewport',
-    viewportRef: element => { viewport = element; }, children: [notice, grid],
-  }));
+    viewportRef: element => { viewport = element; }, children: grid,
+  }), description);
   renderEffect(() => {
     const size = geometry();
+    dialog.style.left = `${size.left}px`;
+    dialog.style.bottom = `${size.bottom}px`;
     dialog.style.width = `${size.width}px`;
     dialog.style.maxHeight = `${size.maxHeight}px`;
   });
   renderEffect(() => {
     const { text } = control;
     dialog.setAttribute('aria-label', text('title'));
+    dialog.dataset.ultra = String(automatic());
     kicker.textContent = text('slider');
-    value.title = control.label();
-    slider.setAttribute('aria-label', text('slider'));
+    value.dataset.tier = control.mode();
+    value.textContent = value.title = control.label();
     info.setAttribute('aria-label', text('about'));
     info.setAttribute('aria-expanded', String(expanded()));
-    axis.firstElementChild.textContent = text('quicker');
-    axis.lastElementChild.textContent = text('deeper');
-    grid.setAttribute('aria-label', text('levels'));
+    info.dataset.active = String(expanded());
+    description.textContent = info.title = control.description();
+    description.hidden = !expanded();
+    grid.setAttribute('aria-label', text('slider'));
     const count = control.levels().length;
-    const automatic = control.mode() === 'ultra_max';
-    title.textContent = text('levels');
-    mode.textContent = control.loading() ? text('loading') : control.effective() ? text(control.mode()) : text('default');
-    const unknown = automatic && !control.effective();
-    notice.hidden = control.loading() || (count > 0 && !unknown);
-    notice.textContent = !count ? text('empty') : unknown ? `${text('ultra_max')}: ${text('unranked')}` : '';
+    const unknown = automatic() && !control.effective();
+    notice.hidden = !control.loading() && count > 0 && !unknown;
+    notice.textContent = control.loading() ? text('loading') : !count ? text('empty') : unknown ? text('unranked') : '';
   });
   renderEffect(() => {
-    const selected = control.effective(), levels = control.levels();
+    const selected = control.current(), options = control.options(), size = geometry(), open = expanded();
     queueMicrotask(() => {
-      if (!viewport?.isConnected || selected !== control.effective() || levels !== control.levels()) return;
-      if (selected === undefined) { viewport.scrollTop = 0; return; }
+      if (!viewport?.isConnected || selected !== control.current() || options !== control.options() ||
+          size !== geometry() || open !== expanded()) return;
       const active = grid.querySelector('button[aria-pressed="true"]');
       if (!active) return;
       const box = active.getBoundingClientRect(), frame = viewport.getBoundingClientRect();
@@ -336,4 +496,74 @@ export function attachLevels(dialog, control, MenuScroll, geometry, expanded) {
   queueMicrotask(() => {
     if (dialog.isConnected) slider.focus({ preventScroll: true });
   });
+}
+
+// Both V5 entries supply their own original templates, icon and animation.
+// Keep the choice, the keyboard controls and the dialog lifecycle shared.
+export function picker(props, { wrap, popover, marker, MenuScroll, Brain, Canvas }) {
+  const control = props.control;
+  const root = wrap();
+  const pill = root.querySelector('.gb-effort-pill');
+  const bars = pill.querySelector('.gb-effort-bars');
+  const [open, setOpen] = createSignal(false);
+  pill.addEventListener('click', () => setOpen(value => !value));
+  pill.addEventListener('wheel', event => wheel(event, control), { passive: false });
+  insert(pill, createComponent(Brain, {
+    class: 'gb-effort-pill-brain', get overdrive() { return automatic(); },
+  }), bars);
+  insert(bars, createComponent(For, {
+    get each() { return control.levels(); },
+    children(id, index) {
+      const bar = marker();
+      indicateLevel(bar, control, id, index);
+      return bar;
+    },
+  }));
+  insert(pill.querySelector('.gb-effort-label'), control.label);
+  renderEffect(() => {
+    bars.style.setProperty('--effort-count', String(Math.max(1, control.levels().length)));
+    pill.dataset.open = String(open());
+    pill.dataset.tier = control.mode();
+    pill.dataset.ultra = String(automatic());
+    pill.setAttribute('aria-expanded', String(open()));
+    pill.setAttribute('aria-label', `${props.title ?? control.text('title')}: ${control.label()}`);
+    pill.setAttribute('aria-description', control.summary());
+    pill.title = `${control.label()}\n${control.summary()}\n${control.text('adjust')}`;
+  });
+  insert(root, createComponent(Show, {
+    get when() { return open(); },
+    get children() {
+      return createComponent(Portal, {
+        get children() {
+          const dialog = popover();
+          const bounds = () => position(pill.getBoundingClientRect(), window.innerWidth, window.innerHeight);
+          const [geometry, setGeometry] = createSignal(bounds());
+          const resize = () => setGeometry(bounds());
+          const outside = event => {
+            if (!pill.contains(event.target) && !dialog.contains(event.target)) setOpen(false);
+          };
+          const escape = event => {
+            if (event.key !== 'Escape') return;
+            event.preventDefault();
+            event.stopPropagation();
+            setOpen(false);
+            pill.focus({ preventScroll: true });
+          };
+          attachLevels(dialog, control, MenuScroll, geometry, Brain, Canvas);
+          window.addEventListener('pointerdown', outside, true);
+          window.addEventListener('focusin', outside, true);
+          window.addEventListener('keydown', escape, true);
+          window.addEventListener('resize', resize);
+          onCleanup(() => {
+            window.removeEventListener('pointerdown', outside, true);
+            window.removeEventListener('focusin', outside, true);
+            window.removeEventListener('keydown', escape, true);
+            window.removeEventListener('resize', resize);
+          });
+          return dialog;
+        },
+      });
+    },
+  }), null);
+  return root;
 }

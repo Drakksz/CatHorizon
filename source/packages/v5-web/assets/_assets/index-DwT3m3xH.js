@@ -1,7 +1,7 @@
 const __vite__mapDeps = (i, m = __vite__mapDeps, d = m.f || (m.f = ["_assets/call-BE-_-WWi.js", "_assets/dist-B9YgRPxJ.js", "_assets/rolldown-runtime-hePW80VL.js", "_assets/uuid-DhWL7h7D.js", "_assets/session-message-BRfjdhv1.js", "_assets/dialog-BSoKTrP-.js", "_assets/solid-DqNkeKnl.js", "_assets/web-9Hb5TzXy.js", "_assets/current-BIhNefvl.js", "_assets/store-Dd_eI9Ib.js", "_assets/icon-DBZoqc_u.js", "_assets/icon-BDQzFLnz.css", "_assets/helper-lIsiF35T.js", "_assets/dist-3e61_V1I.js", "_assets/eventListener-DveANrYu.js", "_assets/dist-QXOOOQd2.js", "_assets/dialog-CVhNi0n7.js", "_assets/JNCCF6MP-CT4mMYxX.js", "_assets/UKTBL2JL-DK19neNV.js", "_assets/dist-DugCKMb4.js", "_assets/dist-BhESyvBA.js", "_assets/i18n-Ce8SjTLp.js", "_assets/LP6E37CW-CwzTDif9.js", "_assets/toast-BWEndE8g.js", "_assets/reduced-nsQJmDHw.js", "_assets/toast-H4Zvf7UO.css", "_assets/button-JBQJKnwd.css", "_assets/language-BrHO2Rsk.js", "_assets/encode-DO9V0ZMq.js", "_assets/path-m0dFCAHb.js", "_assets/desktop-native-BhP_3w8L.js", "_assets/preload-helper-Czpn1I53.js", "_assets/health-B_M5r_k4.js", "_assets/promise-CKCZkyvx.js", "_assets/shared-events-BRO736Wd.js", "_assets/gui-B_ZczzYZ.js", "_assets/core-BXqU3ikT.js", "_assets/internal-DPEqReiF.js", "_assets/session-mention-CACczxAs.js", "_assets/host-C9-LjY3o.js", "_assets/fuzzysort-ukaRp9PC.js", "_assets/button-OngjAQ2b.js", "_assets/dialog-Doyo_TVA.js", "_assets/dialog-BUYQZsMU.css", "_assets/dist-BCzSB-0r.js", "_assets/menu-scroll-C9Vf7cAY.js", "_assets/menu-scroll-DvCj7oVt.css", "_assets/text-input-D5cDrw0p.js", "_assets/text-input-CcEpDKKM.css", "_assets/session-8b-msFne.js", "_assets/solid-DeAcEVSv.js", "_assets/persistent-pty-DnV75LQ0.js", "_assets/current-tool-state-DTLyKfXf.js", "_assets/current-Bctsudka.css", "_assets/divider-BR7Q3lBt.js", "_assets/divider-C-h6JRGT.css", "_assets/method-BdS442G5.js", "_assets/settings-CtvlOg5i.css", "_assets/command-palette-DWPF7Bzv.js", "_assets/host-apis-CxL00Ts6.js", "_assets/select-D_AClyqs.js", "_assets/ZZYKR3VO-C5ejgIrs.js", "_assets/YFEENJN5-Dn_ZlMzi.js", "_assets/OGE3DKII-DsLoLIY-.js", "_assets/SOM3K36D-C1_aAxJ-.js", "_assets/select-BnNxmmTo.css", "_assets/loop-BI4bKJ7M.js", "_assets/context-BRs7_cT0.js", "_assets/oc-2-DVRU0rgV.js", "_assets/motion-tuning-BWGaRYo_.js", "_assets/icon-button-tTjrRo1U.js", "_assets/icon-button-k4-w3twm.css", "_assets/loader-D-4iAQbB.js", "_assets/loader-g3VDrgIX.css", "_assets/project-avatar-CaT-rJv6.js", "_assets/project-avatar-BY0JVYFk.css", "_assets/tooltip-wFIVTIbq.js", "_assets/tooltip-CLbg2OhN.css", "_assets/menu-B1McHSKr.js", "_assets/VI7QYH27-YkSt2TIl.js", "_assets/menu-Bis7zRqw.css", "_assets/keybind-BdU4y62Y.js", "_assets/keybind-CLxpfiUC.css", "_assets/markdown-Xw_m6zO6.js", "_assets/builtin-Cn-9AMsG.js", "_assets/switch-BnJyeCOZ.js", "_assets/switch-Cjpukgb6.css", "_assets/palette-j3cmaOqN.js", "_assets/search-DjiAABzJ.js", "_assets/search-lrVr4suS.css", "_assets/dialog-DjAU2eLd.js", "_assets/time-D59Li_bU.js", "_assets/session-search-BsBR_Dt5.js", "_assets/command-search-AyN_HLEN.js", "_assets/tab-D27hTcaY.js", "_assets/sticky-accordion-header-DNo3gSPt.js", "_assets/UGE6PPGT-LoUT8twA.js", "_assets/file-BC3KQO-P.js", "_assets/appendItems-ZKfnZOLG.js", "_assets/unwrapDefault-ByDmBtHB.js", "_assets/line-comment-styles-DTQ2NmLf.js", "_assets/hastToHtml-Byx83-2F.js", "_assets/lib-DZiL5pxo.js", "_assets/worker-CqK5tiBT.js", "_assets/virtualizer-50u64xeC.js", "_assets/parseDiffFromFile-DZH6vXBV.js", "_assets/media-DLlXKv0u.js", "_assets/panel-4wG8ygaP.js", "_assets/bar-TTpUMWfA.js", "_assets/session-turn-BrWer4RF.js", "_assets/ghostty-web-_dDLb8Vl.js", "_assets/panel-OIl5pavE.js", "_assets/tabs-DWZmoxcf.js", "_assets/tabs-CyGMveLx.css", "_assets/browser-CtS8YPeC.js", "_assets/line-comment-DBd6-9yG.js", "_assets/machine-BJb30noj.js", "_assets/line-comment-CtNj53uH.css", "_assets/session-review-v2-1PnZuDXf.js", "_assets/session-review-v2-CAybd4vd.js", "_assets/session-review-v2-BjJ64mWN.css", "_assets/open-in-app-ARFcHBMr.js", "_assets/open-in-app-sdwqxKcO.css", "_assets/list-CbT2bx-v.js", "_assets/esm-BX2NXyDK.js", "_assets/iconResolver-LI_36__T.js", "_assets/tree-model-DCFbEdTu.js", "_assets/pierre-tree-BprpOcao.js", "_assets/FileTree-DFGAPl4p.js", "_assets/line-comment-annotations-v2-CSoWnYe0.js", "_assets/line-comment-annotations-BZHzt0e2.js", "_assets/preview-controls-Dh3weHb0.js", "_assets/preview-controls-ENoSD2dV.css", "_assets/mobile-BNVyaXEy.js", "_assets/resolve-link-MAQ1eE_E.js", "_assets/panel-EioxnLXt.js", "_assets/diff-changes-BvRRnTad.js", "_assets/diff-changes-kktMd8h_.css", "_assets/session-diff-DgRnwotL.js", "_assets/parts-CR0zQIGH.js", "_assets/mobile-DfGUT_ky.js", "_assets/settings-V7WpzQvB.js", "_assets/panel-DnXoH1vz.js", "_assets/mcp-sign-in-3nwQA2ye.js", "_assets/redirect-paste-DvQRzgZc.js", "_assets/error-details-RPM5-A4i.js", "_assets/truncated-text-DNIfSYrk.js", "_assets/truncated-text-C0uc212h.css", "_assets/location-menu-V3CDcboY.js", "_assets/location-workspace-DiBBNc0l.js", "_assets/model-BYDBBJ3u.js", "_assets/comment-DwrXZ4V9.js", "_assets/panel-B9FiouOD.js", "_assets/page-DflOujOy.js", "_assets/section-D5ZV-FVn.js", "_assets/actions-DE4hPwE1.js", "_assets/whats-new-BYCj9iHN.js", "_assets/dialog-HkuN3mVX.js", "_assets/row-_QJOM7En.js", "_assets/dialog-BVPDqcy6.js", "_assets/radio-B8yeFXzS.js", "_assets/radio-5xPa_fV5.css", "_assets/row-Cb5bbawW.js", "_assets/document-BwTLAu3b.js", "_assets/paper-BlZ8NG15.js", "_assets/pages-CBIK1yGi.js", "_assets/pages-DimXAW_5.css", "_assets/spreadsheet-CrxVqVOV.js", "_assets/presentation-GXIcHqgd.js", "_assets/panel-DuJr0A_f.js", "_assets/sources-BA-QyzzY.js", "_assets/sources-BZIk6a8l.css", "_assets/effect-CV8do2ZS.js", "_assets/route-DBga2CR2.js", "_assets/gambiarra-glitch-fx-BstKj5Fg.js", "_assets/textarea-CIBMZI2J.js", "_assets/textarea-DD_8TfUY.css", "_assets/models-CNcsiO2r.js", "_assets/image-studio-C7X_PFT9.js", "_assets/image-studio-D8yS4C8Q.css", "_assets/logo-_3Tz97HL.js", "_assets/comment-note-2jcFBhoj.js", "_assets/logo-DCH84Ql_.css", "_assets/checkbox-OY8VtjTU.js", "_assets/checkbox-D-KAzRNs.css", "_assets/row-CCchnG4P.js", "_assets/route-BXtzNFkT.css", "_assets/route-BjKTRUi0.js", "_assets/mcp-BBv9uyIO.js", "_assets/route-BngGIpde.css", "_assets/shell-LvijhyD3.js", "_assets/dialog-Dvko5aem.js", "_assets/text-field-Ca234CKw.js", "_assets/dialog-CVoJ3exU.css", "_assets/search-list-CMjucGTa.css", "_assets/mcp-dialog-C_Ey2gzn.js", "_assets/shell-CSTBkFyH.css", "_assets/route-DEVX_6oO.js", "_assets/screen-FRJlaiqP.js", "_assets/screen-CX78R48-.css"])) => i.map(i => d[i]);
 import { n as e } from "./rolldown-runtime-hePW80VL.js";
 import { OpenCodeImportDialog, openImportedConversation } from "./cathorizon-session-import.js";
-import { observeWorkspaceSession } from "./cathorizon-workspace.js";
+import { observeWorkspaceSession, workspaceRecovery } from "./cathorizon-workspace.js";
 import { A as t, B as n, C as r, E as i, F as a, H as o, L as s, M as c, N as l, P as u, R as d, S as f, T as p, U as m, V as h, _ as g, a as _, c as v, d as y, f as b, g as x, h as S, i as C, k as w, l as T, m as E, o as D, s as O, v as k, x as A, y as j } from "./solid-DqNkeKnl.js";
 import { _ as M, a as ee, c as N, d as te, f as P, g as ne, i as F, m as I, n as re, o as L, p as R, r as z, t as B, u as V, v as H } from "./web-9Hb5TzXy.js";
 import { _ as ie, g as ae, h as oe, i as se, n as ce, o as le, r as ue } from "./gambiarra-glitch-fx-BstKj5Fg.js";
@@ -8657,6 +8657,7 @@ function Hg(e) {
   });
 }
 function Ug(e) {
+  const recovery = workspaceRecovery(e, Ot(), h);
   let [t, n] = p(Uh),
     [r, i] = Gt({
       sessionID: void 0
@@ -8842,7 +8843,7 @@ function Ug(e) {
           get children() {
             var n = ug(),
               o = e.onSetContent;
-            return typeof o == `function` ? H(o, n) : e.onSetContent = n, N(n, S(D, {
+            return typeof o == `function` ? H(o, n) : e.onSetContent = n, N(n, recovery, null), N(n, S(D, {
               get each() {
                 return e.groups;
               },
@@ -8880,7 +8881,7 @@ function Ug(e) {
                   }))
                 })), A(() => ee(s, `flex min-w-0 flex-col gap-px pt-2 md:pt-4 ${o === e.groups.length - 1 ? `` : `mb-6`}`)), s;
               })()]
-            })), n;
+            }), null), n;
           }
         })];
       }
@@ -25529,10 +25530,10 @@ function iL() {
         clearTimeout(i), a.delete(e), d(t);
       });
     };
+  k(() => observeWorkspaceSession(l(), n, id => t.serverCtx(location.origin)?.data.session.get(id)));
   return k(() => {
     let r = e.route(),
       i = r.type === `session` ? t.serverCtx(r.server) : void 0;
-    observeWorkspaceSession(l(), c(), n.preview());
     d({
       type: `sync`,
       snapshot: {
@@ -42700,7 +42701,7 @@ var wZ = () => {
     let e = new URLSearchParams(location.search);
     e.has(`auth_token`) && (e.delete(`auth_token`), history.replaceState(null, ``, location.pathname + (e.size ? `?${e}` : ``) + location.hash));
   },
-  TZ = aZ("0.10.0");
+  TZ = aZ("0.10.1");
 SZ(), `serviceWorker` in navigator && window.addEventListener(`load`, () => {
   navigator.serviceWorker.getRegistrations().then(e => Promise.all(e.map(e => e.unregister()))).catch(() => {}), `caches` in window && caches.keys().then(e => Promise.all(e.map(e => caches.delete(e)))).catch(() => {});
 }, {

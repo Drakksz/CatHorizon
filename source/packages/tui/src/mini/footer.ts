@@ -38,7 +38,7 @@ import { monoSnapshot } from "./mono"
 import { RunScrollbackStream } from "./scrollback.surface"
 import { resolveRunTheme, type RunTheme } from "./theme"
 import { modelInfo } from "./variant.shared"
-import { entrySplash } from "./splash"
+import { entrySplash, splashArt } from "./splash"
 import { SEED_LAUNCH } from "../ui/one-cell-motion"
 import type {
   FooterApi,
@@ -399,6 +399,7 @@ export class RunFooter implements FooterApi {
     this.renderer.writeToScrollback(
       entrySplash({
         ...startup,
+        terminalHeight: this.renderer.terminalHeight,
         theme: this.theme().splash,
         mono: this.miniSettings().mono,
       }),
@@ -754,10 +755,13 @@ export class RunFooter implements FooterApi {
               : route === "subagent"
                 ? this.base + SUBAGENT_INSPECTOR_ROWS
                 : prompt.padding * 2 + 1 + this.rows
+    const startupRows = this.startup()
+      ? 1 + splashArt(this.renderer.terminalWidth, this.miniSettings().mono, this.renderer.terminalHeight).length
+      : 0
     const height = Math.max(
       1,
       Math.min(
-        desired + (this.startup() ? 1 : 0),
+        desired + startupRows,
         this.renderer.terminalHeight - (type === "prompt" && route === "composer" ? 1 : 0),
       ),
     )

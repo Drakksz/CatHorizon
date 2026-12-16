@@ -7,7 +7,9 @@
   const pending = new Map();
   let sequence = 0;
   const invoke = (method, params = {}) => new Promise((resolve, reject) => {
-    if (pending.size >= 64) return reject(new Error("Too many pending native requests"));
+    // Keep window commands reachable even when storage or file calls are stalled.
+    const priority = method === "minimize" || method === "confirmDialog" || method === "quit";
+    if (pending.size >= (priority ? 64 : 60)) return reject(new Error("Too many pending native requests"));
     const id = `ch_${++sequence}_${Date.now()}`;
     const timer = setTimeout(() => {
       pending.delete(id);
@@ -53,7 +55,7 @@
         exitPhase = "confirming";
         const confirmed = await invoke("confirmDialog", {
           title: "Sair do CatHorizon?",
-          message: "Sair interrompe as tarefas em andamento. Para mantê-las, use o × para minimizar. Deseja sair?",
+          message: "Sair interrompe as tarefas em andamento. Para mantê-las, minimize pelo X da janela. Deseja sair?",
         });
         if (confirmed !== true) return { ok: false };
       }
@@ -101,6 +103,7 @@
     saveFile: (opts, content) => invoke("saveFile", { ...(opts || {}), content }),
     minimize,
     close: minimize,
+    requestExit: () => requestExit("askToQuit"),
     quit: () => requestExit("quit"),
     restart: () => requestExit("restart"),
     workspaceGet: () => invoke("workspaceGet"),
@@ -130,86 +133,27 @@
     openWebsite: () => native.openExternal("https://github.com/Drakksz/CatHorizon"),
   });
 
-  const askToQuit = () => requestExit("askToQuit");
   const runWindowAction = action => action().catch(error => console.error("CatHorizon window:", error));
-
-  // V5 normally reserves 138px on Windows. On Home and compact layouts Studio,
-  // Pets and media float over this same strip; reserve space for both groups.
-  // The session toolbar keeps its own controls and native dialogs stay on top.
-  const installWindowControls = () => {
+  // The narrow Home header shares one row with the version badge. Move the
+  // floating media controls to a second row; window controls belong to Windows.
+  window.addEventListener("DOMContentLoaded", () => {
     const style = document.createElement("style");
-    style.textContent = `
-      #cathorizon-window-controls {
-        position:absolute; right:calc(100% - 100vw + 9px); top:50%; transform:translateY(-50%);
-        display:flex; align-items:center; gap:6px; z-index:21; app-region:no-drag;
+    style.textContent = `@media (max-width:540px) {
+      body:has(> .ch-st-trigger-floating) [data-slot="larpcode-version-badge"] {
+        left:auto; right:10px; translate:none; max-width:100px; overflow:hidden; text-overflow:ellipsis;
       }
-      #cathorizon-window-controls > button {
-        display:inline-flex; align-items:center; justify-content:center; min-height:28px; min-width:36px;
-        padding:3px 10px; border-radius:6px; border:1px solid currentColor; white-space:nowrap;
-        font:inherit; line-height:var(--line-height-compact,16px); cursor:pointer; app-region:no-drag;
-        color:ButtonText; background:ButtonFace; color:light-dark(#241e31,#faf8ff);
-        background-color:light-dark(#f5f3ff,#29243b); border-color:light-dark(#73688d,#a99cce);
+      body > :is(.ch-st-trigger-floating,.ch-md-trigger-floating) { top:35px; }
+      body:has(> .ch-st-trigger-floating) header[data-slot="titlebar-v2"] {
+        min-height:68px !important; max-width:calc(100vw - 196px) !important;
       }
-      #cathorizon-window-controls > button:focus-visible { outline:2px solid currentColor; outline-offset:-4px; }
-      #cathorizon-window-controls > button:hover { box-shadow:inset 0 0 0 1px currentColor; }
-      body:has(#cathorizon-window-controls) {
-        --ch-window-strip:106px;
-        --ch-floating-strip:0px;
-      }
-      body:has(#cathorizon-window-controls):has(> .ch-st-trigger-floating) { --ch-floating-strip:194px; }
-      body:has(#cathorizon-window-controls) > :is(.ch-st-trigger-floating,.ch-md-trigger-floating) {
-        translate:calc(-1 * var(--ch-window-strip)) 0;
-      }
-      body:has(#cathorizon-window-controls) [data-slot="larpcode-version-badge"] {
-        left:auto; right:calc(var(--ch-window-strip) + var(--ch-floating-strip)); translate:none;
-        top:12px; max-width:100px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-      }
-      header[data-slot="titlebar-v2"]:has(> #cathorizon-window-controls) {
-        max-width:calc(100vw - var(--ch-window-strip) - var(--ch-floating-strip) - 106px) !important;
-      }
-      @media (max-width:540px) {
-        body:has(#cathorizon-window-controls) [data-slot="larpcode-version-badge"] {
-          right:var(--ch-window-strip); top:6px; max-width:84px;
-        }
-        body:has(#cathorizon-window-controls) > :is(.ch-st-trigger-floating,.ch-md-trigger-floating) {
-          top:35px; translate:none;
-        }
-        body:has(#cathorizon-window-controls):has(> .ch-st-trigger-floating) header[data-slot="titlebar-v2"] {
-          min-height:68px !important; max-width:calc(100vw - 196px) !important;
-        }
-        body:has(> .ch-st-trigger-floating) #cathorizon-window-controls { top:16px; }
-      }`;
+    }`;
     document.head.append(style);
-    const group = document.createElement("div");
-    group.id = "cathorizon-window-controls";
-    group.setAttribute("role", "group");
-    group.setAttribute("aria-label", "Janela do CatHorizon");
-    const button = (id, text, label, shortcut, action) => {
-      const node = document.createElement("button");
-      node.id = `cathorizon-window-${id}`;
-      node.type = "button";
-      node.textContent = text;
-      node.title = `${label} (${shortcut})`;
-      node.setAttribute("aria-label", label);
-      node.setAttribute("aria-keyshortcuts", shortcut.replace("Ctrl", "Control"));
-      node.addEventListener("click", () => runWindowAction(action));
-      group.append(node);
-    };
-    button("quit", "Sair", "Sair do CatHorizon", "Ctrl+Shift+Q", askToQuit);
-    button("close", "×", "Minimizar na barra de tarefas", "Alt+F4", native.close);
-    const mount = () => {
-      if (!group.isConnected) document.querySelector('header[data-slot="titlebar-v2"]')?.append(group);
-    };
-    mount();
-    // The app mounts asynchronously and can replace the whole header on navigation.
-    new MutationObserver(mount).observe(document.body, { childList: true, subtree: true });
-  };
-  window.addEventListener("DOMContentLoaded", installWindowControls, { once: true });
+  }, { once: true });
   window.addEventListener("keydown", event => {
     // WebView2 can deliver this key to the document instead of the system menu.
     // During startup, leave the native cancellation path intact.
     if (event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.key === "F4" &&
-        document.readyState === "complete" && document.getElementById("cathorizon-window-close")) {
+        document.readyState === "complete") {
       event.preventDefault();
       event.stopImmediatePropagation();
       if (!event.repeat) runWindowAction(native.minimize);
@@ -218,7 +162,7 @@
     if (event.ctrlKey && event.shiftKey && !event.altKey && !event.metaKey && (event.key === "q" || event.key === "Q")) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      if (!event.repeat) runWindowAction(askToQuit);
+      if (!event.repeat) runWindowAction(native.requestExit);
       return;
     }
     if (event.key === "F11" && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey) {
