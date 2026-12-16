@@ -7,6 +7,10 @@ permissions:
 jobs:
   desktop:
     if: github.repository == 'Drakksz/CatHorizon' && github.actor == 'Drakksz' && github.triggering_actor == 'Drakksz' && !github.event.deleted
+    # The GitHub API restricts draft release assets to repository writers.
+    # Checkout does not persist credentials; only the download step uses GH_TOKEN.
+    permissions:
+      contents: write
     runs-on: windows-2025
     timeout-minutes: 20
     env:
