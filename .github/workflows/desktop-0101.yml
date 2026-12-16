@@ -1,0 +1,77 @@
+name: CatHorizon 0.10.1 desktop QA
+on:
+  push:
+    branches: ['qa/desktop-0101']
+permissions:
+  contents: read
+jobs:
+  desktop:
+    if: github.repository == 'Drakksz/CatHorizon' && github.actor == 'Drakksz' && github.triggering_actor == 'Drakksz' && !github.event.deleted
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      QA_PAYLOAD: 'dffa7891fba04e9a4329aaddaf461f3a47871e85553e76eca1476b27f5369343'
+      QA_HOST: 'c65738f6c0d88202062d006d4b8cf8e1aaa2144a5028226864565ebf49ad2b37'
+      QA_ENGINE: '27a9b0923058c4012dbb9051800d390bb3f9ddfd4af5a499d8b7ae523d8af1b9'
+      QA_TOOL: '8dcc5a138de50a2139dd48cb8190978817de0311db674a0835711c710e1f7fc7'
+      QA_ASSET: '890943689'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitattributes
+            /tools/check_0100_native.py
+            /tools/check_0100_hosted.py
+            /tools/check_0101_native.py
+            /tools/check_0101_hosted.py
+            /tools/run_0101_hosted.ps1
+            /tools/smoke_installer_ui.py
+            /tools/smoke_native.py
+            /tools/check_050_session_runtime.py
+            /tools/check_050_installed_ui.py
+            /tools/check_studio_020.py
+            /tools/run_050_installed_ui.py
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Prepare disposable Windows desktop
+        shell: pwsh
+        env:
+          QA_RUNNER: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $admin = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
+          if ($env:QA_RUNNER -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows' -or !$admin.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Disposable Windows runner required' }
+          function HasWebView {
+            foreach ($root in @(${env:ProgramFiles(x86)}, $env:ProgramFiles, $env:LOCALAPPDATA)) {
+              if (Test-Path "$root\Microsoft\EdgeWebView\Application\*\msedgewebview2.exe" -PathType Leaf) { return $true }
+            }
+            return $false
+          }
+          if (!(HasWebView)) {
+            $setup = Join-Path $env:RUNNER_TEMP 'MicrosoftEdgeWebview2Setup.exe'
+            Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $setup
+            $sig = Get-AuthenticodeSignature -LiteralPath $setup
+            if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch '(^|, )O=Microsoft Corporation(,|$)') { throw 'Invalid WebView2 signature' }
+            $install = Start-Process -FilePath $setup -ArgumentList '/silent','/install' -Wait -PassThru
+            if ($install.ExitCode -ne 0 -or !(HasWebView)) { throw 'WebView2 runtime unavailable' }
+          }
+          python -m pip install --disable-pip-version-check --only-binary=:all: playwright==1.55.0
+      - name: Verify draft payload
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path dist | Out-Null
+          $zip = 'dist/CatHorizon-Payload.zip'
+          gh api "repos/Drakksz/CatHorizon/releases/assets/$env:QA_ASSET" -H 'Accept: application/octet-stream' > $zip
+          if ($LASTEXITCODE -or (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $env:QA_PAYLOAD) { throw 'Draft download or digest failed' }
+      - name: Check native close, activation, Exit and draft recovery
+        shell: pwsh
+        env:
+          QA_RUNNER: ${{ runner.environment }}
+        run: python -B -X utf8 tools/check_0101_hosted.py --execute
