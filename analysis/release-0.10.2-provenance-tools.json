@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "version": "0.10.2",
+  "phase": "pre-build-tooling",
+  "responsible": "provenance_release",
+  "recorded_at_utc": "2026-12-16T23:35:30.155478+00:00",
+  "scope": "Local provenance tooling, immutable Git baseline and disposable synthetic migration cases. No product build, runtime, remote inference, publication or installation is asserted.",
+  "results": [
+    "Pinned 0.10.1 baseline recomputed from 43 local immutable Git blobs; historical publication and later documentation are separate identities.",
+    "17 distinct 0.10.2 migration contracts passed in the final full run; preceding runs are not added to that count.",
+    "Registration dry-run admitted four changed package inputs, one exact-byte independent MIT record, and no blocked paths.",
+    "Native build inputs cover 18 desktop files and 15 installer files; native QA inputs cover 6 desktop and 1 installer files separately.",
+    "Both Cargo lockfiles differ from the published Git baseline only in their own cathorizon-desktop or cathorizon-installer package version; dependency bytes are preserved."
+  ],
+  "baseline": {
+    "path": "analysis/release-0.10.2-baseline.json",
+    "bytes": 3586,
+    "sha256": "f0929b81dd8a366527886798cbdbc10cf77a56dcec618c3b29e9d22d90502c98",
+    "git_blobs_verified": 43,
+    "git_cross_verified": true,
+    "local_tag_ref_verified": false,
+    "remote_checked": false,
+    "historical_delivery_inputs": 411,
+    "previous_source_inputs": 1830,
+    "previous_web_inputs": 2986,
+    "previous_mit_sources": 43,
+    "previous_mit_assets": 17,
+    "frozen_helper_files": 11,
+    "tag_commit": "6f906af3f7795030a2e3f9f6eb8f4d1a1a40f08f",
+    "post_publication_documents_commit": "0ccf82ce89d062130e8a9095a90de15341f3d9a9",
+    "documentation_commit": "96abdcab5e79c5fc8389c0828ca84a2e98f42bff",
+    "compiled_manifest": {
+      "path": "analysis/release-0.10.1-engine-inputs.json",
+      "bytes": 893191,
+      "sha256": "244bf677bfd411b65d4560e4e6ee829b39f61594e902158cde2b0ecdda2f51cc"
+    }
+  },
+  "tests": {
+    "command": "py -3.13 -B tools/test_0102_provenance.py -q",
+    "distinct_cases": 17,
+    "passed": 17,
+    "failed": 0,
+    "seconds": 116.457,
+    "writes": "Disposable synthetic tree only; current product inventories and historical receipts are not modified by these tests.",
+    "cases": [
+      "pinned publication identity",
+      "private import isolation and version prefixes",
+      "atomic explicit evidence selection",
+      "CLI phase/freeze preconditions",
+      "new snapshot, preimages and repeated planning",
+      "immutable historical delivery metadata",
+      "exact baseline bytes",
+      "old revision and engine rejection",
+      "exact current MIT authorship bytes",
+      "duplicate or false authorship rejection",
+      "5.0.1 and 5.6.0 recovered origin protection",
+      "native build input drift",
+      "uncompiled reviewed input drift",
+      "registration receipt freeze",
+      "delivery-only inventory boundary",
+      "concurrent edit refusal",
+      "registration origin and path parsing"
+    ],
+    "initial_failure": {
+      "kind": "test expectation mismatch",
+      "cases_run": 17,
+      "failures": 1,
+      "seconds": 111.86,
+      "detail": "A reviewed test-source mutation was correctly rejected by exact-byte authorship before the later registration guard. The expected error pattern was corrected; no guard was relaxed."
+    }
+  },
+  "registration_dry_run": {
+    "written": false,
+    "tracked_package_files": 12170,
+    "registrations": 4,
+    "independent_mit_records": 1,
+    "blocked": [],
+    "review_sha256": "a634a0ad0c4efe9bbd0a5bada768db8d5fe73ac62b820b7ff933b94c012e3d8f",
+    "paths": [
+      "packages/cli/script/v5-web-assets.ts",
+      "packages/v5-web/assets/_assets/cathorizon-enhancer-machine.js",
+      "packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+      "packages/v5-web/assets/docs/index.html"
+    ],
+    "proposed_receipts": {
+      "analysis/release-0.10.2-independent-authorship.json": "c63040ee1bf06b6a068227586ad21683483df578ba18903425e74153989c2586",
+      "analysis/release-0.10.2-adaptations.json": "fd9cc476fd653a82eaeedcc2a9a4023744245c96cd519fbabcabbc9ae12374b0"
+    },
+    "authorship_basis_confirmed_by_source_owner": true,
+    "basis": "The CatHorizon controller was independently edited to add explicit retry transitions, retain the reviewed draft and delivery metadata, and restore the paused prior review after a failed retry. Existing recovered V5 composer code is a separate NOASSERTION adaptation; no recovered code is copied into this module."
+  },
+  "subjects": [
+    {
+      "path": "tools/sync_0102_provenance.py",
+      "bytes": 35002,
+      "sha256": "befb9164c5d495a5ce175b4c80b62c0791bc51266a7a049e068e901d9cfc6b64"
+    },
+    {
+      "path": "tools/register_0102_inputs.py",
+      "bytes": 16761,
+      "sha256": "19abb1c0bfdd4feb20380d3d7d8fb5d4eb927c9d9f81d6baa2fefbe9222c6748"
+    },
+    {
+      "path": "tools/test_0102_provenance.py",
+      "bytes": 20018,
+      "sha256": "932ddd825c7ff4bc44aa5dbd82ba4175245b00cbc279f1fb0376d98e11b2ea32"
+    }
+  ],
+  "limits": [
+    "The current release state was not queried remotely; local Git object identities are historical evidence.",
+    "Synthetic migration checks do not establish product behavior, complete licensing of recovered material, or runtime parity.",
+    "The coordinator must freeze final input bytes, write the reviewed registrations, inspect the full real migration plan and apply the seal before compiling.",
+    "The sampled product verification ledger generated by another auxiliary is independent evidence; this report does not claim formal completion of 100x."
+  ]
+}

@@ -178,7 +178,9 @@ unsafe extern "system" fn callback(
                 WM_LBUTTONUP | NIN_SELECT | KEY_SELECT => Some(Action::Restore),
                 _ => None,
             };
-            if action.is_some() {
+            // A trailing shell selection must not replace the Exit chosen in
+            // the popup before Tao consumes it after the nested menu loop.
+            if action.is_some() && PENDING.get() != Some(Action::AskExit) {
                 PENDING.set(action);
             }
         }
@@ -257,6 +259,31 @@ impl Drop for Taskbar {
         if self.attached {
             unsafe { RemoveWindowSubclass(self.data.hWnd, Some(callback), 1) };
         }
+    }
+}
+
+#[test]
+fn restore_notification_does_not_discard_a_pending_exit() {
+    let mut taskbar = Taskbar {
+        data: unsafe { std::mem::zeroed() },
+        visible: false,
+        attached: false,
+    };
+    for notification in [WM_LBUTTONUP, NIN_SELECT, KEY_SELECT] {
+        PENDING.set(Some(Action::AskExit));
+        let result = unsafe {
+            callback(
+                ptr::null_mut(),
+                NOTIFY,
+                ICON_ID as usize,
+                ((ICON_ID << 16) | notification) as isize,
+                1,
+                0,
+            )
+        };
+        assert_eq!(result, 0);
+        assert_eq!(taskbar.update(false), Some(Action::AskExit));
+        assert_eq!(taskbar.update(false), None);
     }
 }
 

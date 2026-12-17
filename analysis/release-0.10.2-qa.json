@@ -1,0 +1,470 @@
+{
+  "schema": 1,
+  "version": "0.10.2",
+  "utc": "2026-12-17T00:41:24.928086+00:00",
+  "agent": "qa_regressions",
+  "status": "passed-with-documented-environment-limits",
+  "scope": "Independent browser fixtures and bridge/machine regressions; no installation or personal application access.",
+  "results": {
+    "source_enhancer": {
+      "command": "py -3.13 -B tools/check_0102_enhancer.py",
+      "exit_code": 0,
+      "passed": 34,
+      "cases": [
+        "echo",
+        "timeout",
+        "unavailable",
+        "toggle-reload",
+        "rejected-save",
+        "stale-off",
+        "stale-on",
+        "cancel",
+        "direct",
+        "queue",
+        "queue-key",
+        "edit",
+        "edit-steer",
+        "edit-off",
+        "switch-edit",
+        "manual",
+        "auto",
+        "literal",
+        "raw",
+        "post-error",
+        "invalid-settings",
+        "disabled-on-preview",
+        "upstream_error",
+        "upstream-timeout",
+        "preview-timeout",
+        "session-502",
+        "local-502",
+        "local-upstream-timeout",
+        "local-408",
+        "local-typed",
+        "typing-502",
+        "typing-late",
+        "typing-settings",
+        "typing-mark"
+      ],
+      "chromium": "140.0.7339.16",
+      "assets": 199,
+      "screenshots": 14,
+      "evidence": {
+        "path": "analysis/qa-0102-enhancer/source-20261216-230325-739299/report.json",
+        "bytes": 35129,
+        "sha256": "bc13986a842a76ec8c67546e0ec5c548b05b6c07b6506b05293651d8291cb1d0"
+      },
+      "harness_sha256": "add18ec97386a33599a923383a9be6afdd01176d0cc16b15562eabf330c95265",
+      "inherited_harness": {
+        "path": "tools/check_0101_enhancer.py",
+        "sha256": "335cde46544b511d38d68d2783f79e4fff04e6516111e40359d25e17f5b96c49",
+        "banner_labels": {
+          "Local": "Revisão local sem IA",
+          "IA indisponível": "IA remota indisponível",
+          "IA indisponível (HTTP 502)": "IA remota indisponível (HTTP 502)"
+        }
+      },
+      "real_model_calls": 0
+    },
+    "source_recovery": {
+      "command": "py -3.13 -B tools/test_0102_enhancer_recovery.py",
+      "exit_code": 0,
+      "passed": 5,
+      "cases": [
+        "retry-success",
+        "retry-off",
+        "retry-cancel",
+        "retry-edit",
+        "retry-error"
+      ],
+      "chromium": "140.0.7339.16",
+      "assets": 199,
+      "screenshots": 6,
+      "evidence": {
+        "path": "analysis/qa-0102-enhancer/recovery-source-20261216-232231-823853/identity.json",
+        "bytes": 22346,
+        "sha256": "cbb1bd4ac2f86eee40054a049c939aee5e8be8e8f0879ce21ae3c4e6ce74ca22"
+      },
+      "case_evidence": {
+        "path": "analysis/qa-0102-enhancer/recovery-source-20261216-232231-823853/report.json",
+        "bytes": 1200,
+        "sha256": "495123a4464669af88affecb1c002bad8bf681f27479348004b3dc0c0e6b0cd9"
+      },
+      "checks": [
+        "labeled local fallback fixture followed by synthetic remote proposal",
+        "retry uses original draft and force:false",
+        "successful retry stays manual for more than five seconds",
+        "comparison preserves original; one explicit send retains review marker and model",
+        "persisted OFF prevents retry transport",
+        "Escape retains edited review and invalidates late response",
+        "concurrent input cancels attempt and preserves newer draft",
+        "failed retry retains review and restore-original action"
+      ],
+      "real_model_calls": 0
+    },
+    "bridge_and_machine": {
+      "command": "node --test tools/test_0102_enhancer_machine.cjs native/desktop/tests/bridge.cjs",
+      "exit_code": 0,
+      "bridge_passed": 17,
+      "machine_passed": 3,
+      "failed": 0,
+      "harnesses": [
+        {
+          "path": "native/desktop/tests/bridge.cjs",
+          "bytes": 14798,
+          "sha256": "40597a7d14cdc8da7c4f92dff1376592d109e2fd9ec51d45e0ae0041019c81e2"
+        },
+        {
+          "path": "tools/test_0102_enhancer_machine.cjs",
+          "bytes": 3221,
+          "sha256": "f69437f0e4fd777cc1923e748d5ba979aa96e116000bf9f368099c2ac24e10cb"
+        }
+      ]
+    },
+    "native_harness_review": {
+      "command": "py -3.13 -B tools/check_0102_native.py --help",
+      "exit_code": 0,
+      "harness": {
+        "path": "tools/check_0102_native.py",
+        "bytes": 13555,
+        "sha256": "465170e9383613ae70ff5848a2298ccfc975b1c8d793dc54e86292960e67219e"
+      },
+      "reviewed": [
+        "owned staged host and disposable profile only",
+        "owned confirmation must contain normal save-before-exit message",
+        "WM_CLOSE, Alt+F4 and Ctrl+Shift+Q cancel preserve draft",
+        "one --request-exit command reaches minimized instance",
+        "secondary Exit process cannot open another window or TCP connection",
+        "accepted WM_CLOSE and Alt+F4 are checked on two launches",
+        "cross-origin reopening requires draft persistence and natural process exit"
+      ],
+      "execution_status": "passed final compiled engine with a fresh disposable browser folder on reopen"
+    },
+    "historical_harness_preservation": {
+      "matched_current_publication_snapshot": true,
+      "files": [
+        {
+          "path": "tools/check_0101_enhancer.py",
+          "bytes": 29727,
+          "sha256": "335cde46544b511d38d68d2783f79e4fff04e6516111e40359d25e17f5b96c49"
+        },
+        {
+          "path": "tools/check_0101_native.py",
+          "bytes": 8713,
+          "sha256": "8dcc5a138de50a2139dd48cb8190978817de0311db674a0835711c710e1f7fc7"
+        },
+        {
+          "path": "tools/check_0100_native.py",
+          "bytes": 39605,
+          "sha256": "ed3475fdfcd2a15eb704da8a0e23551ae6730e72ec0d8dc820ebcfdc028fc964"
+        }
+      ]
+    },
+    "compiled_enhancer": {
+      "command": "py -3.13 -B tools/check_0102_enhancer.py --engine source/.cathorizon-build/20261216-203935-1d6915/cli/cli-windows-x64/bin/opencode.exe --engine-sha256 0754bfe9053dc050e9c3e4789520112d963c4eb64c80bc812b2fe3ac8c1fa7e0 --compiled-inputs source/.cathorizon-build/20261216-203935-1d6915/cli/cli-windows-x64/cathorizon-source-inputs.json --compiled-inputs-sha256 d63f23d496c0172f1b0a2d328c9d15f929f7eb9bad826bc7dffb02568093d7c5",
+      "exit_code": 0,
+      "passed": 34,
+      "cases": [
+        "echo",
+        "timeout",
+        "unavailable",
+        "toggle-reload",
+        "rejected-save",
+        "stale-off",
+        "stale-on",
+        "cancel",
+        "direct",
+        "queue",
+        "queue-key",
+        "edit",
+        "edit-steer",
+        "edit-off",
+        "switch-edit",
+        "manual",
+        "auto",
+        "literal",
+        "raw",
+        "post-error",
+        "invalid-settings",
+        "disabled-on-preview",
+        "upstream_error",
+        "upstream-timeout",
+        "preview-timeout",
+        "session-502",
+        "local-502",
+        "local-upstream-timeout",
+        "local-408",
+        "local-typed",
+        "typing-502",
+        "typing-late",
+        "typing-settings",
+        "typing-mark"
+      ],
+      "evidence": {
+        "path": "analysis/qa-0102-enhancer/engine-20261216-234842-648984/report.json",
+        "bytes": 34765,
+        "sha256": "9e0d63fdd70b39b6cce46965382f26384c0a35493f782e999da1ff854c7fe59f"
+      },
+      "harness_sha256": "add18ec97386a33599a923383a9be6afdd01176d0cc16b15562eabf330c95265",
+      "engine": {
+        "version": "0.10.2",
+        "sha256": "0754bfe9053dc050e9c3e4789520112d963c4eb64c80bc812b2fe3ac8c1fa7e0",
+        "manifest_sha256": "d63f23d496c0172f1b0a2d328c9d15f929f7eb9bad826bc7dffb02568093d7c5"
+      },
+      "assets": 199,
+      "screenshots": 14,
+      "chromium": "140.0.7339.16",
+      "cleanup": {
+        "exited": true,
+        "tree_termination_confirmed": true,
+        "scope": "private Job assigned before engine creation",
+        "forced_owned_job": true
+      },
+      "real_model_calls": 0
+    },
+    "compiled_recovery": {
+      "command": "py -3.13 -B tools/test_0102_enhancer_recovery.py --engine source/.cathorizon-build/20261216-203935-1d6915/cli/cli-windows-x64/bin/opencode.exe --engine-sha256 0754bfe9053dc050e9c3e4789520112d963c4eb64c80bc812b2fe3ac8c1fa7e0 --compiled-inputs source/.cathorizon-build/20261216-203935-1d6915/cli/cli-windows-x64/cathorizon-source-inputs.json --compiled-inputs-sha256 d63f23d496c0172f1b0a2d328c9d15f929f7eb9bad826bc7dffb02568093d7c5",
+      "exit_code": 0,
+      "passed": 5,
+      "cases": [
+        "retry-success",
+        "retry-off",
+        "retry-cancel",
+        "retry-edit",
+        "retry-error"
+      ],
+      "evidence": {
+        "path": "analysis/qa-0102-enhancer/recovery-engine-20261216-234842-650926/identity.json",
+        "bytes": 22717,
+        "sha256": "ef60c0fcf8952a015722e1653b4769ad8fcf56a21fd862c4011e89232dbf1176"
+      },
+      "harness_sha256": "9b35feb2cddb41204cadc92cd291446bbd59800936c810d0f0f87184324a826e",
+      "engine": {
+        "version": "0.10.2",
+        "sha256": "0754bfe9053dc050e9c3e4789520112d963c4eb64c80bc812b2fe3ac8c1fa7e0",
+        "manifest_sha256": "d63f23d496c0172f1b0a2d328c9d15f929f7eb9bad826bc7dffb02568093d7c5"
+      },
+      "assets": 199,
+      "screenshots": 6,
+      "chromium": "140.0.7339.16",
+      "cleanup": {
+        "exited": true,
+        "tree_termination_confirmed": true,
+        "scope": "private Job assigned before engine creation",
+        "forced_owned_job": true
+      },
+      "real_model_calls": 0
+    },
+    "native_runtime": {
+      "command": "py -3.13 -B tools/check_0102_native.py --execute --host dist/native/CatHorizon.exe --host-sha256 3d54ec8a261121cabd6b51b3c25b89aa2a633619d7a1058a39b8a0607798791c --engine source/.cathorizon-build/20261216-203935-1d6915/cli/cli-windows-x64/bin/opencode.exe --engine-sha256 0754bfe9053dc050e9c3e4789520112d963c4eb64c80bc812b2fe3ac8c1fa7e0 --deps dist/qa-0102-deps --output analysis/qa-0102-native/fresh-20261217-003015",
+      "exit_code": 0,
+      "evidence": {
+        "path": "analysis/qa-0102-native/fresh-20261217-003015/result.json",
+        "bytes": 5802,
+        "sha256": "119a5d89d7bec15082c740d43c1a44e9d7cb9d2f488bc52105415dd9f9fb4d06"
+      },
+      "harness": {
+        "path": "tools/check_0102_native.py",
+        "bytes": 13555,
+        "sha256": "465170e9383613ae70ff5848a2298ccfc975b1c8d793dc54e86292960e67219e"
+      },
+      "initial": {
+        "tcp_samples": 79,
+        "exit_code": 0,
+        "forced_cleanup": false,
+        "remaining_processes": 0,
+        "native_workspace_saved": true,
+        "normal_confirmation": true,
+        "confirmed_exit": "wm_close",
+        "quit_seconds": 0.869,
+        "maximized_restored": true,
+        "no_internal_buttons": true,
+        "close_cancelled": true,
+        "alt_f4_cancelled": true,
+        "shortcut_cancelled": true,
+        "fresh_browser_for_reopen": true,
+        "blocked_external": 0,
+        "blocked_submissions": 0,
+        "route_errors": 0,
+        "cdp_external_requests": 0,
+        "browser_switch_audit": {
+          "--disable-background-networking": true,
+          "--disable-component-update": true,
+          "--disable-sync": true,
+          "--disable-domain-reliability": true,
+          "--no-pings": true,
+          "--metrics-recording-only": true,
+          "--disable-quic": true,
+          "--mute-audio": true,
+          "--enable-automation": true,
+          "--disable-breakpad": true,
+          "--disable-crash-reporter": true,
+          "--disable-background-mode": true,
+          "--noerrdialogs": true,
+          "--no-service-autorun": true,
+          "requested_features_disabled": true,
+          "proxy_matches_reserved_sink": true,
+          "no_proxy_server_present": false,
+          "host_resolver_rules_present": true
+        }
+      },
+      "reopen": {
+        "tcp_samples": 41,
+        "exit_code": 0,
+        "forced_cleanup": false,
+        "remaining_processes": 0,
+        "native_workspace_saved": true,
+        "normal_confirmation": true,
+        "confirmed_exit": "alt_f4",
+        "quit_seconds": 0.44,
+        "maximized_restored": true,
+        "no_internal_buttons": true,
+        "new_origin": true,
+        "active_draft_restored": true,
+        "final_edit_restored": true,
+        "blocked_external": 0,
+        "blocked_submissions": 0,
+        "route_errors": 0,
+        "cdp_external_requests": 0,
+        "browser_switch_audit": {
+          "--disable-background-networking": true,
+          "--disable-component-update": true,
+          "--disable-sync": true,
+          "--disable-domain-reliability": true,
+          "--no-pings": true,
+          "--metrics-recording-only": true,
+          "--disable-quic": true,
+          "--mute-audio": true,
+          "--enable-automation": true,
+          "--disable-breakpad": true,
+          "--disable-crash-reporter": true,
+          "--disable-background-mode": true,
+          "--noerrdialogs": true,
+          "--no-service-autorun": true,
+          "requested_features_disabled": true,
+          "proxy_matches_reserved_sink": true,
+          "no_proxy_server_present": false,
+          "host_resolver_rules_present": true
+        }
+      },
+      "one_exit_command": {
+        "total_processes": 1,
+        "exit_code": 0,
+        "remaining_processes": 0,
+        "forced_cleanup": false,
+        "one_command_confirmed_and_cancelled": true
+      },
+      "same_instance": {
+        "second_process": {
+          "same_window": true,
+          "same_document": true,
+          "draft_preserved": true,
+          "total_processes": 1,
+          "exit_code": 0
+        },
+        "activate_existing": {
+          "same_window": true,
+          "same_document": true,
+          "draft_preserved": true,
+          "total_processes": 1,
+          "exit_code": 0
+        }
+      },
+      "screenshots": {
+        "draft.png": "ebd160d88385583d9a4d0264d8de8611bf34dea2cf6a5455dc8cce14b1f07e5d",
+        "restored.png": "c535e6a454618a4a7f8fab96a024bdb8c95c33b26a7305574890902f91bef7c0"
+      },
+      "disposable_removed": true,
+      "additional_qa_switches": [
+        "--enable-automation",
+        "--disable-breakpad",
+        "--disable-crash-reporter",
+        "--disable-background-mode",
+        "--noerrdialogs",
+        "--no-service-autorun",
+        "--disable-features=NetworkTimeServiceQuerying,OptimizationHints,MediaRouter"
+      ],
+      "network_guard": "Inherited full-job TCP endpoint checks remain unchanged, including shutdown."
+    }
+  },
+  "verification": {
+    "command": "100x verify run ch0102-enhancer-recovery; 100x verify status",
+    "exit_code": 0,
+    "states": {
+      "ch0102-enhancer-recovery": "holds",
+      "ch0102-enhancer-machine": "holds"
+    },
+    "strength": "sampled",
+    "note": "The verification rerun is not counted as additional distinct test cases."
+  },
+  "artifacts": {
+    "host": {
+      "path": "dist/native/CatHorizon.exe",
+      "bytes": 2168832,
+      "sha256": "3d54ec8a261121cabd6b51b3c25b89aa2a633619d7a1058a39b8a0607798791c"
+    },
+    "engine": {
+      "path": "source/.cathorizon-build/20261216-203935-1d6915/cli/cli-windows-x64/bin/opencode.exe",
+      "bytes": 310228992,
+      "sha256": "0754bfe9053dc050e9c3e4789520112d963c4eb64c80bc812b2fe3ac8c1fa7e0"
+    },
+    "compiled_inputs": {
+      "path": "source/.cathorizon-build/20261216-203935-1d6915/cli/cli-windows-x64/cathorizon-source-inputs.json",
+      "bytes": 893191,
+      "sha256": "d63f23d496c0172f1b0a2d328c9d15f929f7eb9bad826bc7dffb02568093d7c5"
+    }
+  },
+  "limits": [
+    "The 34 browser scenarios and five retry scenarios use synthetic API traffic; no real provider inference is asserted.",
+    "Source and compiled reruns are not added together as distinct test cases.",
+    "The final native run used a fresh WebView2 directory at reopen while retaining host state and settings. Reuse of the same browser folder did not pass the strict TCP guard in earlier attempts.",
+    "Earlier owned WebView2 processes opened external TCP 443 connections despite proxy and DNS switches. Exact request contents and cause remain unobserved; the final passing run does not erase those failures.",
+    "The final native run passed the unchanged full-job TCP guard, including shutdown, and removed its disposable stage after both natural exits. TCP sampling is not a firewall or a DNS/UDP audit.",
+    "Explorer physical menu gestures and personal installation were not tested. Exit was exercised through one real --request-exit command and the actual bridge.",
+    "The browser asset fixtures stop their own engine jobs explicitly; forced_owned_job in those receipts is distinct from natural native-host shutdown.",
+    "Private detailed receipts and screenshots require separate publication review."
+  ],
+  "pending": [],
+  "earlier_attempts": [
+    {
+      "evidence": {
+        "path": "analysis/qa-0102-native/preflight-20261216-234842.json",
+        "bytes": 722,
+        "sha256": "d4d93980f2fab9640fb24e072a36a7f2362ff993637b2ff496e02b1dc326c8aa"
+      },
+      "result": "Missing evidence parent; no application was launched."
+    },
+    {
+      "evidence": {
+        "path": "analysis/qa-0102-native/final-20261216-234130/result.json",
+        "bytes": 3509,
+        "sha256": "15f4d1d4b4b864f41a4a7ef79335332b1e2a8e3407e19ff8690df558cde9eeae"
+      },
+      "result": "WebView2 TCP 443 outside loopback observed during initial exit; guard failed and cleaned the owned job."
+    },
+    {
+      "evidence": {
+        "path": "analysis/qa-0102-native/flags-20261216-235945/result.json",
+        "bytes": 3866,
+        "sha256": "3cecdfb62ae89f9f5d9bdaea1effcbf49dc156caa324c719231082eb027176b4"
+      },
+      "result": "Additional child-only browser flags did not prevent the same shutdown TCP observation."
+    },
+    {
+      "evidence": {
+        "path": "analysis/qa-0102-native/audit-20261217-001825/result.json",
+        "bytes": 3571,
+        "sha256": "fae7fe83b65b27ff98f297cc56080ec39bc03f64b52751846a228a82611daa4a"
+      },
+      "result": "Harness required an exact --disable-features string; Edge combines feature names. Corrected to a subset check."
+    },
+    {
+      "evidence": {
+        "path": "analysis/qa-0102-native/audit-20261217-002440/result.json",
+        "bytes": 5189,
+        "sha256": "7b20bfa0c32902558b177cc3167b718df953f62562c0bfccd260257bfeb55238"
+      },
+      "result": "Initial shutdown succeeded naturally; reusing the WebView2 folder produced an external TCP observation before CDP attachment."
+    }
+  ]
+}

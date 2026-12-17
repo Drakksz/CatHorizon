@@ -1,0 +1,33 @@
+[
+  {
+    "path": "packages/cli/script/v5-web-assets.ts",
+    "reason": "0.10.2 standalone V5 inventory version check",
+    "sha256": "b7d68be7f94cde8b2dcd64dfc19f7905b5300480ef996787ebec7208b7bbb262",
+    "bytes": 2376
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-enhancer-machine.js",
+    "reason": "0.10.2 explicit retry preserves the reviewed draft, delivery metadata and paused review on failure",
+    "sha256": "21435fe7a3740aaa5bb1fce266fe1cc493892970f3a1c4a9344657db34bffd4e",
+    "bytes": 2452,
+    "origin": "independent_cathorizon_implementation",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "authorshipEvidence": {
+      "path": "analysis/release-0.10.2-independent-authorship.json",
+      "sha256": "c63040ee1bf06b6a068227586ad21683483df578ba18903425e74153989c2586"
+    }
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+    "reason": "0.10.2 expose remote review retry and explicit local or remote fallback status in the primary composer",
+    "sha256": "ab53d6529d18993cc74cf8f0fbbb91e81ce35b71fcfee98544bbadbdcf1080f1",
+    "bytes": 440501
+  },
+  {
+    "path": "packages/v5-web/assets/docs/index.html",
+    "reason": "0.10.2 embedded guide version and confirmed window exit instructions",
+    "sha256": "5f2f223ca7580ab01ff714b76ce0f690d8a9b80eeb5a0b2c43cfc26ab95defff",
+    "bytes": 57233
+  }
+]

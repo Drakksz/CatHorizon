@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "version": "0.10.2",
+  "phase": "validated-local-reinstallation",
+  "recorded_at_utc": "2026-12-17T01:47:48.586Z",
+  "success": true,
+  "installation": "%LOCALAPPDATA%/Programs/CatHorizon",
+  "setup": {
+    "bytes": 352745472,
+    "sha256": "ff73f6bc4b1f98445ee4d481fabf10a9aaa19c09eb2b0fdf584b3b519cca444a"
+  },
+  "gui": {
+    "version_observed": "0.10.2",
+    "completion_percent": 100,
+    "completion_text": "Instalação concluída. Opções selecionadas foram verificadas.",
+    "optimized_connection": false,
+    "desktop_shortcut": true,
+    "terminal_command": true
+  },
+  "installed_payload": {
+    "matched": 39,
+    "total": 39,
+    "all_exact": true,
+    "host_version_output": "CatHorizon 0.10.2+local",
+    "engine_version_output": "cathorizon v0.10.2"
+  },
+  "profile_preservation": {
+    "compared_files": 2714,
+    "byte_equal": 2712,
+    "operational_deltas": [
+      {
+        "kind": "installer-webview navigation log",
+        "result": "updated by Setup"
+      },
+      {
+        "kind": "ephemeral PTY service record",
+        "result": "removed after stopping the residual old engine"
+      }
+    ],
+    "skipped_locked": 1,
+    "locked_kind": "ephemeral PTY service lock",
+    "private_receipts_published": false,
+    "contents_exposed": false,
+    "scope": "Readable regular files outside WebView/cache directories. This is a bounded fingerprint, not a global atomic snapshot."
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "result": "refused before replacement",
+      "error": "Não foi possível preservar a instalação anterior: Acesso negado. (os error 5)"
+    },
+    {
+      "number": 2,
+      "result": "completed after stopping identified residual installed engine",
+      "residual_parent_exists": false,
+      "process_identity_rechecked": true,
+      "process_selected_by_name_only": false
+    }
+  ],
+  "limits": [
+    "Product was not launched after this installation.",
+    "No WARP installation, network route change or profile migration was requested through the installer.",
+    "Installation backup remains preserved; no cleanup was performed."
+  ]
+}

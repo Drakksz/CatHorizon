@@ -42,7 +42,7 @@
       return Promise.reject(error);
     }
   };
-  // A close gesture only minimizes. Confirmed exit, explicit native quit and
+  // A close gesture asks to exit. Confirmed exit, explicit native quit and
   // restart share one transition so a second action cannot overtake a save.
   let exitPhase = "idle";
   const requestExit = async (intent, version) => {
@@ -55,7 +55,7 @@
         exitPhase = "confirming";
         const confirmed = await invoke("confirmDialog", {
           title: "Sair do CatHorizon?",
-          message: "Sair interrompe as tarefas em andamento. Para mantê-las, minimize pelo X da janela. Deseja sair?",
+          message: "Sair interrompe as tarefas em andamento. Para mantê-las, use o botão de minimizar da janela. Deseja sair?",
         });
         if (confirmed !== true) return { ok: false };
       }
@@ -90,6 +90,7 @@
     }
   };
   const minimize = () => invoke("minimize");
+  const close = () => requestExit("askToQuit");
   const native = Object.freeze({
     version: config.version,
     implementation: "independent-cathorizon-host",
@@ -102,8 +103,8 @@
     pickFiles: opts => invoke("pickFiles", opts || {}),
     saveFile: (opts, content) => invoke("saveFile", { ...(opts || {}), content }),
     minimize,
-    close: minimize,
-    requestExit: () => requestExit("askToQuit"),
+    close,
+    requestExit: close,
     quit: () => requestExit("quit"),
     restart: () => requestExit("restart"),
     workspaceGet: () => invoke("workspaceGet"),
@@ -156,7 +157,7 @@
         document.readyState === "complete") {
       event.preventDefault();
       event.stopImmediatePropagation();
-      if (!event.repeat) runWindowAction(native.minimize);
+      if (!event.repeat) runWindowAction(native.requestExit);
       return;
     }
     if (event.ctrlKey && event.shiftKey && !event.altKey && !event.metaKey && (event.key === "q" || event.key === "Q")) {

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "version": "0.10.2",
+  "records": [
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-enhancer-machine.js",
+      "sha256": "21435fe7a3740aaa5bb1fce266fe1cc493892970f3a1c4a9344657db34bffd4e",
+      "bytes": 2452,
+      "origin": "independent_cathorizon_implementation",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "sourceRepresentation": "independently_authored_source",
+      "recoveredCodeCopied": false,
+      "basis": "The CatHorizon controller was independently edited to add explicit retry transitions, retain the reviewed draft and delivery metadata, and restore the paused prior review after a failed retry. Existing recovered V5 composer code is a separate NOASSERTION adaptation; no recovered code is copied into this module."
+    }
+  ]
+}

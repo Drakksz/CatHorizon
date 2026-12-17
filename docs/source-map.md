@@ -1,15 +1,19 @@
 # Fontes dos guias CatHorizon
 
-## Contratos da 0.10.1
+<a id="contratos-da-0101"></a>
 
-Os destinos abaixo identificam seções de `source/packages/v5-web/assets/docs/index.html`. Os caminhos `_assets/` são relativos a `source/packages/v5-web/assets/`. O mapa descreve o código-fonte da `0.10.1`.
+## Contratos da 0.10.2
 
-A tag [v0.10.1](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.1) permanece no commit `6f906af3f7795030a2e3f9f6eb8f4d1a1a40f08f`, com o [freeze dos oito textos](../analysis/release-0.10.1-docs-final.json) e os pacotes originais. O [recibo posterior](../analysis/release-0.10.1-docs-published-final.json) identifica os documentos atuais da branch. A [limpeza identificada](../analysis/release-0.10.1-cleanup-preservation.json) removeu outputs gerados após conferir os anexos remotos; fontes e inputs compilados foram preservados.
+Os destinos abaixo identificam seções de `source/packages/v5-web/assets/docs/index.html`. Os caminhos `_assets/` são relativos a `source/packages/v5-web/assets/`. O mapa descreve o código-fonte atual da `0.10.2`, incluindo o delta abaixo. A âncora `contratos-da-0101` permanece como compatibilidade para links anteriores.
+
+O delta `0.10.2` abrange `native/desktop/src/desktop.rs`, `bridge.js` e `taskbar.rs`: confirmação e salvamento ao fechar por X/Alt+F4, com `AskExit` preservado diante de restauração tardia. `_assets/logo-_3Tz97HL.js` e `_assets/cathorizon-enhancer-machine.js` identificam **Revisão local sem IA** e oferecem **Tentar IA novamente** sobre o prompt original, com OFF, edição concorrente, cancelamento e envio manual preservados. O core remoto permaneceu sem alterações. Confira os [resultados e limites](../analysis/version-0.10.2-validation.md) e o [recibo público de QA](../analysis/release-0.10.2-qa.json); publicação e instalação estão pendentes. Os assets de ajuda não foram editados nesta revisão documental.
+
+A tag histórica [v0.10.1](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.1) permanece no commit `6f906af3f7795030a2e3f9f6eb8f4d1a1a40f08f`, com o [freeze dos oito textos](../analysis/release-0.10.1-docs-final.json) e os pacotes originais. O [recibo posterior daquela versão](../analysis/release-0.10.1-docs-published-final.json) identifica os textos de então, não os documentos atuais `0.10.2`. A [limpeza identificada](../analysis/release-0.10.1-cleanup-preservation.json) permanece histórica; não deve ser repetida.
 
 | Seção | Onde conferir o comportamento |
 | --- | --- |
 | PowerShell (`#instalacao-powershell`) | `native/installer/ui/index.html` oferece **Comando no Terminal**. `tools/package_release.py` gera `bin/cathorizon.cmd` e `CatHorizon-CLI.cmd`. O comando `cathorizon` sem argumentos inicia a interface de terminal em `source/packages/cli/src/commands/handlers/default.ts`. Na instalação padrão, `Start-Process "$env:LOCALAPPDATA\Programs\CatHorizon\CatHorizon.exe"` inicia o host gráfico. |
-| Janela (`#instalacao-janela`) | `native/desktop/src/desktop.rs` minimiza pelo **X** nativo após a carga. `taskbar.rs` oferece **Exit** na barra de tarefas e na área de notificação. `instance.rs` encaminha `--request-exit` ao perfil ativo. A confirmação e o salvamento usam `bridge.js`, assim como **Ctrl+Shift+Q**. O atalho em `native/installer/src/windows/launch.ps1` usa `--activate-existing`. |
+| Janela (`#instalacao-janela`) | `native/desktop/src/desktop.rs` encaminha **X** e **Alt+F4** para confirmação e salvamento antes da saída. `taskbar.rs` oferece **Exit** na barra de tarefas e na área de notificação. `instance.rs` encaminha `--request-exit` ao perfil ativo. A confirmação e o salvamento usam `bridge.js`, assim como **Ctrl+Shift+Q**. O atalho em `native/installer/src/windows/launch.ps1` usa `--activate-existing`. |
 | Falhas do provedor | `source/packages/core/src/model-retry.ts` limita falhas do gateway; `session/runner/step.ts` preserva a resposta parcial e `session/runner/retry.ts` aplica a espera. `tools/check_0101_runtime.py` simula a API Responses. |
 | Recuperação (`#sessoes-recuperacao`) | `_assets/cathorizon-ui-bootstrap.js` chama `startWorkspace` de `_assets/cathorizon-workspace.js` antes de abrir o editor. `workspaceGet` e `workspaceSet` em `native/desktop/src/bridge.js` e `desktop.rs` leem e gravam `state/desktop-workspace.json` no perfil. Na abertura, o módulo associa as abas locais ao motor atual, recupera a aba ativa e repõe os rascunhos em `opencode-drafts`. O limite de 8 MiB vale para a cópia completa em JSON. |
 | Guia interativo (`#studio-perfil`) | `_assets/cathorizon-studio.js` abre o guia em **Studio > Uso & Handoff > Reabrir guia**. `_assets/cathorizon-onboarding.js` registra a abertura manual sem iniciar o guia na primeira visita. |

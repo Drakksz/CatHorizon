@@ -1,8 +1,8 @@
-# Usar CatHorizon — 0.10.1
+# Usar CatHorizon — 0.10.2
 
 Em [Releases](https://github.com/Drakksz/CatHorizon/releases), confira a versão e baixe `CatHorizon-Setup.exe` para Windows x64. O instalador já inclui o conteúdo de `CatHorizon-Payload.zip`. [Como conferir o download](ENTREGA.md#conferir-o-download).
 
-A [0.10.1](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.1) está publicada como estável. Na entrega deste computador, `Desktop/CatHorizon-0.10.1` contém somente o instalador conferido. A instalação continua manual; o aplicativo em uso não foi atualizado nem encerrado pela entrega.
+Este guia descreve a `0.10.2`, com QA compilado e nativo aprovado, distribuição conferida e [instalação GUI concluída em 100%](analysis/release-0.10.2-installation.json), com 39/39 arquivos do payload iguais aos instalados. A publicação permanece pendente; confira o estado e os artefatos na [entrega](ENTREGA.md) e na [validação](analysis/version-0.10.2-validation.md).
 
 ## Abrir pelo PowerShell
 
@@ -24,7 +24,7 @@ O guia interativo não aparece automaticamente, nem na primeira abertura. Para i
 
 ## Minimizar ou sair
 
-- **Para deixar as tarefas em execução**, clique no **X** da janela principal ou pressione **Alt+F4**. Com a interface carregada, a janela minimiza na barra de tarefas. Clique no ícone, use o atalho ou execute novamente o comando da janela. No mesmo perfil, o CatHorizon restaura a janela existente.
+- **Para deixar as tarefas em execução**, use o botão **Minimizar** da janela principal. O **X** e **Alt+F4** pedem confirmação, salvam e encerram o aplicativo. Clique no ícone, use o atalho ou execute novamente o comando da janela. No mesmo perfil, o CatHorizon restaura a janela existente.
 - **Para encerrar**, clique com o botão direito no ícone do CatHorizon na barra de tarefas e escolha **Exit**. Com a janela minimizada, o menu também fica no ícone do gato perto do relógio, inclusive entre os ícones ocultos. Na janela, use **Ctrl+Shift+Q**. Se confirmar, as tarefas em andamento param. Se aparecer um aviso de falha ao salvar, cancele a saída e guarde o texto antes de tentar novamente.
 
 Para atualizar a partir da `0.10.0`, aguarde as tarefas terminarem, guarde rascunhos importantes e use **Ctrl+Shift+Q** na janela antiga. Só abra o instalador depois de confirmar a saída. A opção **Exit** chega na `0.10.1`.
@@ -648,8 +648,9 @@ O wizard conserva as três opções do original:
   Abra outro terminal depois da instalação para usar `cathorizon`.
 
 Antes de atualizar, aguarde as tarefas terminarem e guarde os rascunhos importantes.
-Na `0.9.0`, feche a janela pelo **X**. Na `0.10.0`, escolha **Sair** ou pressione
-**Ctrl+Shift+Q** e confirme: o **X** minimiza a janela já carregada. Só então execute
+Na `0.9.0`, feche a janela pelo **X**. Na `0.10.0`, pressione **Ctrl+Shift+Q**
+e confirme a saída; **X** e **Alt+F4** apenas minimizam nessa versão. Na `0.10.2`,
+**X**, **Alt+F4**, **Exit** e **Ctrl+Shift+Q** pedem confirmação antes de sair. Só então execute
 `CatHorizon-Setup.exe`. A recuperação automática de abas depende de uma cópia
 salva pela `0.10.0` e não recupera rascunhos perdidos na versão anterior. Terminais e
 watchers que mantêm somente a pasta aberta podem continuar em execução. O

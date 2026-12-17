@@ -10106,6 +10106,7 @@ function zd(e) {
   };
 }
 const comparePromptButton = x(`<button type=button class=gb-pe-banner-btn aria-haspopup=dialog>Comparar`);
+const retryPromptButton = x(`<button type=button class=gb-pe-banner-btn title="Refazer o rascunho original com IA remota, sem envio automático">Tentar IA novamente`);
 const comparePromptPane = x(`<section class=ch-enhancer-pane><h3></h3><pre dir=auto tabindex=0 data-scrollable></pre></section>`);
 function PromptComparison(props) {
   const dialog = Ge();
@@ -10331,6 +10332,15 @@ function kf(e) {
       if (v) v.scrollTop = 0;
     },
     restore = () => {
+      const previous = review().previous;
+      if (previous) {
+        clearInterval(sendTimer);
+        const attempt = review().attempt;
+        attempt?.abort();
+        dispatchReview({ type: `failed`, attempt });
+        e.controller.restoreFocus();
+        return;
+      }
       const original = review().draft;
       if (editing() && original?.scope === draftScope()) replaceDraft(original.text, original.parts);
       reset();
@@ -10374,10 +10384,13 @@ function kf(e) {
         enhancerNotice(`Envio interrompido. Seu rascunho foi mantido.`);
       }
     },
-    improve = async (manual, options) => {
-      if (k() !== `idle` || e.readOnly || e.disabled) return;
+    improve = async (manual, options, retry = false) => {
+      if ((retry ? !editing() || !review().retryable : k() !== `idle`) || e.readOnly || e.disabled) return;
+      const previous = retry ? review() : undefined;
+      if (retry) pause();
       const server = ee();
-      const text = e.controller.value();
+      const current = e.controller.value();
+      const text = previous?.draft.text ?? current;
       const skip = K() !== `normal` || !text.trim() || text.trimStart().startsWith(`/`) ||
         parseLocalAction(text) || /(?:^|\s)#(?:raw|noenhance|skip)\b/i.test(text);
       if (skip) {
@@ -10388,24 +10401,30 @@ function kf(e) {
       if (!server) return enhancerNotice(`Não foi possível carregar o Enhancer. Tente novamente ou use #raw para enviar sem revisão.`);
       if (!manual && !canSend()) return;
       if (preferences.ready() && preferences.saving()) return enhancerNotice(`Aguarde enquanto o Enhancer salva suas preferências.`);
+      previous?.attempt?.abort();
       const attempt = new AbortController();
-      const original = { text, parts: e.controller.parts().filter(part => !q(part)).map(part => ({ ...part })),
+      const original = previous?.draft ?? { text, parts: e.controller.parts().filter(part => !q(part)).map(part => ({ ...part })),
         scope: draftScope(), controller: e.controller, server, delivery: options };
-      dispatchReview({ type: `start`, attempt, draft: original });
+      dispatchReview({ type: retry ? `retry` : `start`, attempt, draft: original });
       try {
         // Each mounted composer may have an old copy. Never infer OFF from an
         // unloaded or stale toggle, or send a draft to the Enhancer after OFF.
-        if (!manual || !preferences.ready()) {
+        if (!manual || retry || !preferences.ready()) {
           const wasEnabled = preferences.ready() && preferences.enabled();
           await preferences.refresh();
           if (review().attempt !== attempt) return;
-          if (!g?.isConnected || text !== e.controller.value() || original.scope !== draftScope() || e.disabled || e.readOnly) return reset();
+          if (!g?.isConnected || current !== e.controller.value() || original.scope !== draftScope() || e.disabled || e.readOnly) return reset();
           if (!preferences.ready()) {
-            reset();
+            if (retry) dispatchReview({ type: `failed`, attempt });
+            else reset();
             enhancerNotice(`Não foi possível carregar o Enhancer. Tente novamente ou use #raw para enviar sem revisão.`);
             return;
           }
-          if (!manual && !preferences.enabled()) {
+          if ((!manual || retry) && !preferences.enabled()) {
+            if (retry) {
+              dispatchReview({ type: `failed`, attempt });
+              return enhancerNotice(`O Enhancer está desligado. Ative-o para tentar a IA novamente.`);
+            }
             reset();
             if (wasEnabled) return enhancerNotice(`O Enhancer foi desligado. Confirme o envio do original.`);
             if (canSend()) e.controller.submit(options);
@@ -10417,20 +10436,28 @@ function kf(e) {
         const context = usageContext();
         const names = e.controller.attachments().map(item => item.filename || item.mime).filter(Boolean);
         const result = await Lu(server, {
-          text, mode: mode.id, force: manual,
+          text, mode: mode.id, force: retry ? false : manual,
           directory: context.location?.directory ?? te(),
           sessionID: context.sessionID ?? (e.controller.usageContext ? undefined : ne()),
           attachmentNames: names.length ? names : undefined
         }, AbortSignal.any([attempt.signal, AbortSignal.timeout(22000)]));
         if (review().attempt !== attempt) return;
-        if (!g?.isConnected || text !== e.controller.value() || original.scope !== draftScope() || K() !== `normal` || e.disabled || e.readOnly) return reset();
-        if (!manual && result?.errorCode === `enhancer_disabled`) {
-          reset();
+        if (!g?.isConnected || current !== e.controller.value() || original.scope !== draftScope() || K() !== `normal` || e.disabled || e.readOnly) return reset();
+        if ((!manual || retry) && result?.errorCode === `enhancer_disabled`) {
+          if (retry) dispatchReview({ type: `failed`, attempt });
+          else reset();
           void preferences.refresh();
-          return enhancerNotice(`O Enhancer foi desligado. Confirme o envio do original.`);
+          return enhancerNotice(retry ? `O Enhancer está desligado. Ative-o para tentar a IA novamente.` : `O Enhancer foi desligado. Confirme o envio do original.`);
         }
         const next = typeof result?.enhanced === `string` ? result.enhanced : ``;
         if (result?.ok !== true || !next.trim() || (result.original !== undefined && result.original !== text)) throw new Error();
+        const changed = !result.skipped && next.trim() !== text.trim();
+        const local = result.engine === `local-compiler`;
+        if (retry && (local || !changed || result.engine === `bypass`)) {
+          dispatchReview({ type: `failed`, attempt });
+          return enhancerNotice(local ? `A IA remota não retornou uma nova versão. Sua revisão foi mantida.` :
+            `A IA remota não alterou o rascunho. Sua revisão foi mantida.`);
+        }
         // Only intentional bypasses are eligible for direct delivery. A failed
         // rewrite or an echo is not confirmation, even with auto-send enabled.
         const bypass = result.engine === `bypass` && result.skipped === true && next === text &&
@@ -10441,22 +10468,21 @@ function kf(e) {
           else if (canSend()) e.controller.submit({ ...options, reviewedText: text });
           return;
         }
-        const changed = !result.skipped && next.trim() !== text.trim();
         if (changed) {
           const parts = enhancedParts(next, original.parts);
           if (!parts || next.trimStart().startsWith(`/`) || parseLocalAction(next)) throw new Error();
           replaceDraft(next, parts);
         }
         const turn = result.turn === `followup` ? `Continuação` : result.turn === `initial` ? `Pedido inicial` : ``;
-        const local = result.engine === `local-compiler`;
         const status = [408, 502, 504].includes(result.fallbackStatus) ? ` (HTTP ${result.fallbackStatus})` : ``;
-        const reason = local && (result.fallbackReason === `timeout` ? `tempo esgotado` :
-          result.fallbackReason === `upstream_error` ? `IA indisponível${status}` :
-          result.fallbackReason === `upstream_timeout` ? `tempo esgotado no provedor${status}` :
-          result.fallbackReason === `unavailable` ? `IA indisponível` : result.fallbackReason === `unchanged` && changed ? `IA sem alteração` : ``);
-        const detail = [!changed && `Sem alteração`, turn, mode.shortName, local && `Local`, reason].filter(Boolean).join(` · `);
+        const reason = local && (result.fallbackReason === `timeout` ? `IA remota: tempo esgotado` :
+          result.fallbackReason === `upstream_error` ? `IA remota indisponível${status}` :
+          result.fallbackReason === `upstream_timeout` ? `IA remota: tempo esgotado no provedor${status}` :
+          result.fallbackReason === `unavailable` ? `IA remota indisponível` : result.fallbackReason === `unchanged` && changed ? `IA remota sem alteração` : ``);
+        const detail = [!changed && `Sem alteração`, turn, mode.shortName, local && `Revisão local sem IA`, reason].filter(Boolean).join(` · `);
+        const retryable = local && [`unavailable`, `timeout`, `upstream_error`, `upstream_timeout`].includes(result.fallbackReason);
         const automatic = changed && !manual && autoSend() && !document.hidden && document.hasFocus() && !dialogs.active;
-        dispatchReview({ type: `proposal`, attempt, detail, automatic });
+        dispatchReview({ type: `proposal`, attempt, detail, automatic, retryable });
         if (document.activeElement === document.body && document.hasFocus() && !dialogs.active) g?.focus({ preventScroll: true });
         if (automatic) sendTimer = setInterval(() => {
           if (review().attempt !== attempt || k() !== `countdown`) return;
@@ -10470,7 +10496,8 @@ function kf(e) {
         if (error?.status === 502) return enhancerNotice(`Enhancer indisponível (HTTP 502)`);
         if (error?.status === 504 || error?.status === 408) return enhancerNotice(`Tempo esgotado no provedor (HTTP ${error.status})`);
         if (error?.name === `TimeoutError`) return enhancerNotice(`Tempo esgotado no Enhancer`);
-        enhancerNotice(`Não foi possível melhorar o texto. O original foi mantido.`);
+        enhancerNotice(retry ? `Não foi possível tentar a IA novamente. Sua revisão foi mantida.` :
+          `Não foi possível melhorar o texto. O original foi mantido.`);
       }
     },
     le = options => {
@@ -10676,7 +10703,14 @@ function kf(e) {
               const button = comparePromptButton();
               button.$$click = compare;
               return button;
-            })(), (() => {
+            })(), m(d, {
+              get when() { return review().retryable; },
+              get children() {
+                const button = retryPromptButton();
+                button.$$click = () => void improve(true, review().draft?.delivery, true);
+                return button;
+              }
+            }), (() => {
               var e = Bd();
               return e.$$click = restore, e;
             })(), m(d, {

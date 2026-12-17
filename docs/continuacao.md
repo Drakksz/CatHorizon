@@ -1,48 +1,58 @@
 # Continuar o CatHorizon em outro chat
 
-Copie o bloco abaixo para o novo chat. Ele restaura o contexto sem autorizar instalação, limpeza ou uma nova versão por conta própria.
+Copie o bloco abaixo. Ele registra o trabalho atual da `0.10.2`; confira os recibos antes de atualizar o estado.
 
 ```text
 Continue o projeto CatHorizon na pasta:
 %USERPROFILE%\Desktop\Nova pasta (6)\CatHorizon
 
-Leia primeiro AGENTS.md. Ele é o guia ativo novo. Consulte docs/continuacao.md e apenas os recibos necessários. Não carregue o histórico completo por padrão. analysis/AGENTS-0.10.1-anterior.md preserva o guia antigo como evidência, não como instrução atual.
+Leia AGENTS.md, este guia e apenas os recibos pertinentes. Trabalhe na árvore principal; github/ é o snapshot de publicação com Git próprio. Preserve alterações alheias, WIRE_VERSION=2.3.0, marca de gato e contratos existentes.
 
-Idioma: português brasileiro, respostas curtas. Para trabalho, use coordenador e cinco auxiliares em ominiai/gpt-6.1-sol#max. Não use 12zx ou Xingchi nos auxiliares. Reutilize as mesmas cinco sessões quando disponíveis; se faltarem os IDs, declare a limitação e recomponha a equipe, sem inventar continuidade. Não subdelegue recursivamente. Use 100x, Superpowers e ultracave/caveman quando disponíveis e aplicáveis; registre limites reais. Compacte o contexto do agente a partir de 100 mil tokens quando suportado, sem truncar conversas do produto.
+Idioma: português brasileiro, respostas curtas. Use 100x, Superpowers e ultracave/caveman quando disponíveis e aplicáveis. A equipe exigida é coordenador mais cinco auxiliares. A substituição do alias ominiai/gpt-6.1-sol#max por omniai/gpt-6.1-sol, com esforço solicitado max, foi autorizada pelo usuário. Use essa seleção nas próximas delegações do mesmo escopo e confirme a disponibilidade no executor; não use 12zx ou Xingchi nem peça novamente a autorização já registrada. O esforço físico remoto não foi verificado. Auxiliares não subdelegam.
 
-Estado registrado em 2026-12-16:
-- A 0.10.1 está entregue. Release stable/latest v0.10.1, commit da tag 6f906af3f7795030a2e3f9f6eb8f4d1a1a40f08f; 28/28 anexos por tamanho/SHA-256 e os dois manifestos baixados byte a byte. Reconferir antes de afirmar o estado atual.
-- O commit documental da entrega é 0ccf82ce89d062130e8a9095a90de15341f3d9a9. O novo AGENTS e este prompt são uma atualização documental posterior; confira o HEAD atual de github/, não faça reset para um SHA histórico.
-- Instalador entregue sozinho em %USERPROFILE%\Desktop\CatHorizon-0.10.1\CatHorizon-Setup.exe, 352746496 bytes, SHA-256 e09149a7578c453bc15e47ecefd8ceb9ec08e8146c1ed9058ef695a76d0e58f1.
-- A instalação pessoal não foi executada nem o aplicativo ativo encerrado. A 0.10.0 foi observada antes da entrega; não presuma qual está instalada agora. Não abra perfil, DB, JSONC ou credenciais para descobrir isso sem necessidade/autorização.
-- A limpeza identificada já terminou: 31290 arquivos e 37717174821 bytes lógicos em dois escopos disjuntos; 42 logs arquivados. Fontes públicas, snapshot e 40 arquivos instalados foram comparados antes/depois. Perfil/DB/JSONC/originais externos não foram lidos nem selecionados. Não repita a limpeza.
-- Builds e distribuições finais locais foram removidos. Para novo build, confira dependências atuais e obtenha helpers de payload publicado/verificado ou da instalação; não use caminhos de outputs apagados como se existissem.
-- Fonte atual em source/ e native/. github/ é o snapshot de publicação com Git próprio; github-publication/ não é o destino ativo. Preserve trabalho alheio, WIRE_VERSION=2.3.0, marca de gato, configuração e funcionalidades existentes.
+Equipe real em analysis/release-0.10.2-team.json:
+- /root: coordenador.
+- /root/host_exit: fechamento nativo, menu da barra de tarefas e salvamento.
+- /root/enhancer_product: Enhancer, recuperação e documentos de entrega.
+- /root/qa_regressions: regressões independentes de fonte e dos binários candidatos.
+- /root/provenance_release: versão, migração aditiva de procedência e recibos.
+- /root/compatibility_review: revisão independente de compatibilidade e código.
 
-Correções da 0.10.1: abas/prévia/rascunhos com recuperação opt-in do legado vazio, Enhancer automático/fila/edição concorrente, seletor único manual versus Ultra Max, até um retry por etapa em upstream_error/502/503/504 sem replay parcial, X/Alt+F4 minimizando e Exit confirmado, gato pixelado centralizado e README de produto. Não reimplemente isso sem reproduzir uma falha nova.
+Esses são os nomes canônicos deste harness, não UUIDs portáveis. O executor comporta três auxiliares simultâneos; os cinco participaram em fases. Reutilize sessões acessíveis. IDs históricos de outro executor não foram reutilizados; em outro chat, declare a limitação e recomponha a equipe sem alegar continuidade inexistente.
 
-Provas principais:
-1. analysis/version-0.10.1-validation.md
-2. analysis/release-0.10.1-publication-verification.json
-3. analysis/release-0.10.1-cleanup-preservation.json
-4. analysis/release-0.10.1-delivery-review.json
-5. analysis/release-0.10.1-docs-published-final.json (retrata os documentos anteriores, não os bytes do novo guia)
-6. analysis/agent-guide-0.10.1.json (identifica o guia novo, este prompt e a cópia histórica)
+Estado documental em 2026-12-16, após o freeze dos inputs compilados:
+- A 0.10.2 passou no QA compilado, no QA nativo, na conferência da distribuição e na instalação GUI em 100%. Publicação pendente; Source ZIP e manifestos serão reempacotados/reconferidos após estes ajustes. Não declare stable/latest ou upload concluídos.
+- Escopo nativo: X e Alt+F4 pedem confirmação, salvam e saem; minimizar mantém tarefas em execução. Exit no menu do ícone da barra de tarefas e Ctrl+Shift+Q usam o mesmo fluxo. AskExit tem prioridade sobre notificação tardia de restauração. Cancelar preserva janela e rascunho.
+- Escopo Enhancer: Revisão local sem IA identifica corretamente a proposta quando a tentativa remota falha. Tentar IA novamente refaz explicitamente a revisão remota do prompt original, sem envio automático nessa ação. Preserve OFF, original, proposta editável, cancelamento, edição concorrente, fila, promptEnhancerReviewed, esforço, provider e protocolo. A correção não amplia provedores nem muda a opção geral de envio automático.
+- Motor: 310228992 bytes, SHA-256 0754bfe9053dc050e9c3e4789520112d963c4eb64c80bc812b2fe3ac8c1fa7e0. Manifesto analysis/release-0.10.2-engine-inputs.json: 893191 bytes, SHA-256 d63f23d496c0172f1b0a2d328c9d15f929f7eb9bad826bc7dffb02568093d7c5, 1830 fontes e 2986 assets; runtime_parity_verified=false.
+- Setup instalado: dist/release-0.10.2/CatHorizon-Setup.exe, 352745472 bytes, SHA-256 ff73f6bc4b1f98445ee4d481fabf10a9aaa19c09eb2b0fdf584b3b519cca444a. Instalação em %LOCALAPPDATA%/Programs/CatHorizon com 39/39 arquivos do payload iguais; recibo analysis/release-0.10.2-installation.json. Perfil: 2714 comparados, 2712 inalterados, dois temporários mudaram/foram removidos; um lock PTY ocupado não foi hashado. Não declare perfil inteiro byte a byte.
 
-Os testes de produto são históricos e delimitados: abas 12, esforço 18, Enhancer 34, API 24, sete turnos/seis falhas locais; Windows hospedado 49826400349; wizard 13 sem instalação. Não declare inferência externa, instalação pessoal, paridade global ou teste novo com base nesses números.
+Provas novas e delimitadas:
+1. analysis/qa-0102-enhancer/engine-20261216-234842-648984/report.json: 34/34 com assets extraídos do motor exato.
+2. analysis/qa-0102-enhancer/recovery-engine-20261216-234842-650926/identity.json: 5/5 com o mesmo motor/manifesto. Casos retry-success, retry-off, retry-cancel, retry-edit e retry-error; o sucesso aguarda mais de cinco segundos e exige envio manual único.
+3. analysis/qa-0102-host-exit.json: 17 bridge e 39 Rust (15 unitários, 24 contratos). A execução de fonte ocorreu antes do bump do Cargo para 0.10.2.
+4. analysis/release-0.10.2-qa.json: recibo público consolidado, status passed-with-documented-environment-limits, SHA-256 1e5be2676472d7abe9dd511ba1856f4be1d263d8a3cba100582634ed38689633; inclui três novos testes da máquina de revisão, propriedades 100x e o QA nativo final. Substituiu o recibo intermediário no mesmo caminho; os runs brutos anteriores são evidência separada.
+5. analysis/release-0.10.2-provenance-tools.json: 17 contratos de procedência aprovados em árvore sintética descartável.
+6. analysis/release-0.10.2-review.json: revisão independente sem P0–P3 no escopo examinado; não é aprovação global de distribuição, publicação ou instalação.
+7. QA nativo fresco concluído em 2026-12-17T00:35:55Z (2026-12-16 local): host 3d54ec8a261121cabd6b51b3c25b89aa2a633619d7a1058a39b8a0607798791c e motor acima. Janela inicial: 79 amostras TCP, saída natural por X em 0.869 s, exit 0; reabertura com browser novo isolado: 41 amostras, saída natural por Alt+F4 em 0.44 s, exit 0. Zero endpoints externos observados e zero pedidos CDP externos. Rascunho, estado e maximização restaurados; cancelamentos, comando único de saída e reutilização da janela passaram. O recibo público consolidado acima identifica a execução.
 
-100x finish retornou 1 por registros ausentes; o produto foi entregue, mas o fluxo formal não foi concluído. O juiz dedicado não estava configurado. Superpowers e ai-memory não estavam disponíveis naquela execução; verifique disponibilidade atual sem inventar resultados. Não fabrique rodadas/ledger nem refaça o projeto para satisfazer o 100x sem pedido.
+Os 34+5 cenários compilados usam Chromium 140.0.7339.16 e API loopback sintética, com real_model_calls=0. Uma resposta do core remoto a prompt sintético foi observada separadamente no diagnóstico; isso não comprova disponibilidade contínua de upstream. O QA nativo usa WebView2 privado e rascunho sintético. TCP/CDP são amostras; não equivalem a firewall nem auditoria DNS/UDP. Gestos físicos de Explorer não foram comprovados. Perfis descartáveis e processos próprios foram removidos. Não some reexecuções como testes distintos.
 
-Ponto de retomada:
-Confira git -C github status --short --branch e git -C github log -3 --oneline. Se necessário, confira o remoto com autenticação correta: quando XDG_CONFIG_HOME apontar ao perfil interno do CatHorizon, GH_CONFIG_DIR=%APPDATA%\GitHub CLI somente no processo filho, sem ler tokens ou mudar ambiente permanente.
+Próximas etapas autorizadas no escopo atual, sob responsabilidade do coordenador:
+1. Reempacotar o Source ZIP de dist/release-0.10.2 e atualizar os manifestos após estes ajustes; reconferir os bytes finais com tools/verify_release.py e tools/check_0102_updater.ts. A distribuição anterior passou com Python 3.13; a tentativa Python 3.14 com ZIP diferente permanece falha, com output preservado.
+2. Revisar a seleção pública, sincronizar somente os deliveryInputs autorizados e gerar o snapshot conforme AGENTS.md. O Source ZIP pré-publicação terá identidade própria; preserve manifesto compilado, selos e binários.
+3. Publicar a atualização validada e conferir os anexos remotos por tamanho/SHA-256; comparar os dois manifestos baixados byte a byte. Push já autorizado. A instalação GUI já concluiu; não repita a operação sem necessidade nova.
 
-Não instale, encerre o aplicativo, gere build, publique nova release ou limpe arquivos apenas por este prompt. Não mova a tag nem substitua ZIP/anexos publicados. Atualizações validadas vão à branch pelo snapshot gerado na árvore principal, com commit/push normais e conferência.
+Não repita a release nem a limpeza da 0.10.1, não mova sua tag e não substitua seus anexos. Esta retomada não autoriza limpar outputs atuais ou ampliar o escopo funcional.
 
-Sem um novo pedido meu, apresente o estado em até seis linhas e aguarde. Quando eu fornecer a próxima tarefa, trabalhe no escopo dela com os cinco auxiliares e testes proporcionais; escolha nova versão apenas se houver nova entrega de produto.
+Não leia perfil, DB/WAL, JSONC privado, conversas ou tokens para fechar esta tarefa. Use perfis descartáveis nos testes. Não altere ambiente permanente nem encerre processos alheios. Encerre apenas processos de teste próprios e identificados.
+
+Antes de agir, confira git -C github status --short --branch, git -C github log -3 --oneline, os recibos finais existentes e analysis/version-0.10.2-validation.md. Se o coordenador já concluiu uma pendência, atualize o estado pela evidência nova e não repita a operação.
 ```
 
-## Notas para a retomada local
+## Referências atuais
 
-- Os cinco IDs acessíveis nesta sessão foram guardados em `analysis/qa-0101-agent-guide/handoff.private.json`, somente no computador original. Use-os se o harness permitir; em outro checkout, a ausência desse arquivo é esperada.
-- O novo guia substitui o arquivo operacional de 148 KB. A cópia histórica mantém os bytes e as referências originais, que eram relativas à raiz do projeto.
-- A próxima tarefa funcional ainda não foi definida. Criar este guia/prompt não é autorização para instalar o Setup nem para iniciar a `0.10.2`.
+- [Entrega candidata](../ENTREGA.md) e [notas 0.10.2](../analysis/release-0.10.2-release-notes.md).
+- [Validação e pendências](../analysis/version-0.10.2-validation.md), [equipe](../analysis/release-0.10.2-team.json) e [revisão independente](../analysis/release-0.10.2-review.json).
+- [Instalação GUI concluída e limites da preservação](../analysis/release-0.10.2-installation.json).
+- O arquivo de equipe é um registro intermediário dos papéis. Resultados posteriores constam nos recibos específicos da validação. O handoff privado 0.10.1 não contém IDs deste executor.

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "version": "0.10.2",
+  "requested_model": "ominiai/gpt-6.1-sol#max",
+  "selected_model": "omniai/gpt-6.1-sol",
+  "requested_reasoning_effort": "max",
+  "model_alias_authorized_by_user": true,
+  "physical_remote_effort_verified": false,
+  "previous_session_ids_reused": false,
+  "reason": "Historical IDs belong to another executor and are not accessible through the current harness.",
+  "concurrency_limit": 3,
+  "recursive_delegation": false,
+  "auxiliaries": [
+    {
+      "name": "host_exit",
+      "scope": "Native window, tray and save-before-exit",
+      "result": "Cause reproduced: close minimizes; Restore overwrites pending AskExit. Four source/test files changed. 17 bridge and 39 Rust tests passed.",
+      "evidence": "analysis/qa-0102-host-exit.json"
+    },
+    {
+      "name": "enhancer_product",
+      "scope": "Prompt Enhancer and recovery",
+      "result": "Misleading local fallback reproduced; explicit remote retry added. 34 existing and 5 recovery cases passed with compiled assets. OFF, edits, queue, cancel and manual send verified."
+    },
+    {
+      "name": "qa_regressions",
+      "scope": "Independent regressions",
+      "result": "Independent red/green and final compiled/native runtime passed. Native X/Alt+F4 natural exit, one-command Exit, saved draft and maximization verified; browser-fresh reopen isolation limit documented.",
+      "evidence": "analysis/release-0.10.2-qa.json"
+    },
+    {
+      "name": "provenance_release",
+      "scope": "Version and additive provenance migration",
+      "result": "Guarded additive provenance migrated; 17 contracts passed. Publication verifier passed 11 synthetic contracts; offline updater passed 4 synthetic cases. No historical tag or asset changed.",
+      "evidence": [
+        "analysis/release-0.10.2-provenance-tools.json",
+        "analysis/release-0.10.2-publication-tools.json"
+      ]
+    },
+    {
+      "name": "compatibility_review",
+      "scope": "Independent compatibility and code review",
+      "result": "Final independent review found no P1/P2 in the scoped native, Enhancer and provenance delta. Exact scope and test evidence retained in review receipt.",
+      "evidence": "analysis/release-0.10.2-review.json"
+    }
+  ],
+  "coordinator": "root",
+  "limits": [
+    "Counts describe specific runs, not full product verification.",
+    "No 0.10.1 release asset, tag or cleanup is repeated.",
+    "Installation is authorized only after validated final artifacts."
+  ],
+  "status": "five-auxiliary-tasks-completed"
+}

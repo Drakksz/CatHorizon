@@ -1,59 +1,41 @@
-# CatHorizon 0.10.1 — entrega Windows x64
+# CatHorizon 0.10.2 — entrega local Windows x64
 
-Use o [instalador da versão 0.10.1](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.1).
-Consulte os [resultados e limites](analysis/version-0.10.1-validation.md) e as
-[notas da versão](analysis/release-0.10.1-release-notes.md). A validação do instalador
-e o recibo da publicação são independentes.
+A `0.10.2` passou no QA compilado, no QA nativo e na conferência da distribuição. A [instalação GUI](analysis/release-0.10.2-installation.json) concluiu em 100%, com 39/39 arquivos do payload iguais em `%LOCALAPPDATA%/Programs/CatHorizon`. A publicação permanece pendente; o Source ZIP será reempacotado após estes ajustes documentais. Consulte os [resultados e limites](analysis/version-0.10.2-validation.md) e as [notas da versão](analysis/release-0.10.2-release-notes.md).
 
-A `v0.10.1` foi publicada stable/latest no commit `6f906af3f7795030a2e3f9f6eb8f4d1a1a40f08f`.
-O [recibo remoto](analysis/release-0.10.1-publication-verification.json) confirma
-28/28 anexos por tamanho e SHA-256, com `release.json` e `SHA256SUMS` baixados
-e idênticos byte a byte. A instalação real permanece manual.
+A [página prevista da 0.10.2](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.2) será o destino da entrega após publicação. Este documento não registra upload ou seleção stable/latest concluídos.
 
-O destino local é `Desktop/CatHorizon-0.10.1/CatHorizon-Setup.exe`, único arquivo
-da pasta, com 352.746.496 bytes e SHA-256
-`e09149a7578c453bc15e47ecefd8ceb9ec08e8146c1ed9058ef695a76d0e58f1`.
-O aplicativo em uso não foi encerrado nem atualizado.
+## Artefatos conferidos
 
-Distribuição durante o empacotamento: `dist/release-0.10.1`, removida após a
-conferência remota. Para usar os comandos abaixo, baixe os anexos da release
-em uma pasta nova e substitua `dist/release-0.10.1` nos comandos abaixo pela
-pasta escolhida. O instalador é
-`CatHorizon-Setup.exe`; os arquivos de distribuição são `CatHorizon-Payload.zip`
-e `CatHorizon-Source.zip`. O payload tem 39 arquivos. Valide a pasta final com:
+A distribuição está em `dist/release-0.10.2`; os candidatos de build permanecem identificados em `dist/candidate-0.10.2`. Setup, payload e conferência da distribuição passaram. O Source ZIP e os manifestos finais receberão novas identidades após o repack documental e serão reconferidos antes da publicação.
+
+| Item | Identidade conferida |
+| --- | --- |
+| Setup instalado | `CatHorizon-Setup.exe`, 352.745.472 bytes |
+| SHA-256 do Setup | `ff73f6bc4b1f98445ee4d481fabf10a9aaa19c09eb2b0fdf584b3b519cca444a` |
+| Motor selecionado | 310.228.992 bytes; SHA-256 `0754bfe9053dc050e9c3e4789520112d963c4eb64c80bc812b2fe3ac8c1fa7e0` |
+| Manifesto compilado | `analysis/release-0.10.2-engine-inputs.json`, 893.191 bytes; SHA-256 `d63f23d496c0172f1b0a2d328c9d15f929f7eb9bad826bc7dffb02568093d7c5` |
+| Inputs registrados | 1.830 fontes e 2.986 assets |
+
+Os assets extraídos desse motor passaram nos 34 casos do Enhancer e nos cinco de recuperação. Os cenários usam API loopback sintética e nenhum modelo remoto. Os resultados adicionais de fonte são 17 testes bridge, 39 Rust, três da máquina de revisão e 17 contratos de procedência. O QA nativo final também passou com host, motor e WebView2 isolados: saída natural por X/Alt+F4 e restauração de rascunho, estado e maximização. A validação detalha os limites dessas observações.
+
+## Fechamento pendente
+
+1. Reempacotar o Source ZIP e atualizar os manifestos finais após estes ajustes. A conferência anterior da distribuição passou com Python 3.13; repetir sobre os bytes finais:
 
 ```powershell
-python -B tools/verify_release.py dist/release-0.10.1
-bun tools/check_0101_updater.ts dist/release-0.10.1
+py -3.13 -B tools/verify_release.py dist/release-0.10.2
+bun tools/check_0102_updater.ts dist/release-0.10.2
 ```
+
+2. Publicar a versão validada, conferir cada anexo remoto por tamanho e SHA-256 e comparar `release.json`/`SHA256SUMS` baixados byte a byte. A instalação local concluída possui [recibo próprio](analysis/release-0.10.2-installation.json).
 
 ### Conferir o download
 
-No PowerShell, abra a pasta do download e execute:
-`Get-FileHash .\CatHorizon-Setup.exe -Algorithm SHA256`. Compare o resultado
-com `SHA256SUMS` antes de abrir o instalador. Não instale por cima de uma janela
-em uso. Conclua as tarefas e guarde os rascunhos importantes. Na 0.9.0, feche
-pelo **X**; na 0.10.0, use **Ctrl+Shift+Q**. Na 0.10.1 também é possível usar
-**Exit** no menu do ícone da barra de tarefas. Confirme a saída antes de atualizar.
+Após a publicação, execute `Get-FileHash .\CatHorizon-Setup.exe -Algorithm SHA256` na pasta baixada e compare com `SHA256SUMS` antes de abrir o instalador. Conclua as tarefas e guarde os rascunhos importantes antes de atualizar.
 
-Os manifestos `release.json` e `SHA256SUMS` são verificados offline. A prova do
-wizard WebView2 intercepta a instalação e não altera o computador. Instalação
-real, publicação remota e QA nativo hospedado têm recibos separados.
+Na 0.10.2, X e Alt+F4 pedem confirmação, salvam e saem; minimizar mantém as tarefas em execução. Exit no menu do ícone da barra de tarefas e Ctrl+Shift+Q usam a mesma confirmação. O QA nativo aprovado usa perfil descartável; gestos físicos do Explorer não foram comprovados. Prova do wizard, instalação real e publicação remota recebem evidências separadas.
 
-### Limpeza identificada e preservação
-
-Os [dois escopos de limpeza](analysis/release-0.10.1-cleanup-preservation.json)
-removeram 31.290 arquivos gerados, 37.717.174.821 bytes lógicos. A conferência
-antes/depois aprovou 13.322 inputs públicos, 13.323 arquivos do snapshot e 40
-arquivos instalados. Foram arquivados 42 logs e os metadados necessários.
-Perfil, DB, JSONC e referências externas ficaram fora da seleção, sem leitura.
-Os totais não medem espaço físico liberado. Fontes e dependências preservadas
-continuam disponíveis para desenvolvimento; outputs locais removidos não são
-pré-requisito para reconstruções futuras.
-
-Tag, Source ZIP e 28 anexos mantêm o freeze pré-publicação. Estes textos e
-recibos posteriores atualizam somente a branch; o [recibo documental final](analysis/release-0.10.1-docs-published-final.json)
-identifica essa revisão, sem recompor os pacotes.
+Estes documentos são posteriores ao freeze dos inputs compilados. O Source ZIP ainda não publicado será reempacotado com identidade própria; manifesto compilado, selos e binários permanecem preservados. A entrega, os anexos e a limpeza históricas da 0.10.1 permanecem intactos.
 
 ## CatHorizon 0.8.2 — tamanho do chat e estabilidade geral
 

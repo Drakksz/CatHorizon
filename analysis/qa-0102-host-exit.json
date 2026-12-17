@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "agent": "host_exit",
+  "targetRelease": "0.10.2",
+  "testedCargoVersion": "0.10.1, antes da sincronização de versão pelo coordenador",
+  "files": [
+    "native/desktop/src/desktop.rs",
+    "native/desktop/src/bridge.js",
+    "native/desktop/src/taskbar.rs",
+    "native/desktop/tests/bridge.cjs"
+  ],
+  "baseline": [
+    "CloseRequested carregado chamava minimize; close e Alt+F4 no bridge também minimizavam.",
+    "O callback real de notificações substituía AskExit por Restore antes de MainEventsCleared."
+  ],
+  "red": [
+    {
+      "command": "node --test --test-name-pattern 'close and Alt\\+F4' native/desktop/tests/bridge.cjs",
+      "exitCode": 1,
+      "passed": 0,
+      "failed": 1,
+      "result": "actual minimize, expected confirmDialog"
+    },
+    {
+      "command": "cargo test --locked --manifest-path native/desktop/Cargo.toml --lib taskbar::restore_notification_does_not_discard_a_pending_exit -- --exact",
+      "exitCode": 1,
+      "passed": 0,
+      "failed": 1,
+      "result": "left Some(Restore), right Some(AskExit)"
+    }
+  ],
+  "changes": [
+    "CloseRequested carregado compartilha o dispatcher requestExit existente.",
+    "close canônico, alias de compatibilidade e Alt+F4 confirmam e salvam antes de quit.",
+    "Minimizar permanece explícito; mensagem de confirmação orienta usar o botão minimizar.",
+    "AskExit tem prioridade sobre Restore tardio. Teste usa o callback real com WM_LBUTTONUP, NIN_SELECT e KEY_SELECT e verifica consumo único.",
+    "Testes do bridge verificam confirmação única, cancelar sem escrita, flush retardado e quit único."
+  ],
+  "green": [
+    {
+      "command": "node --test native/desktop/tests/bridge.cjs",
+      "exitCode": 0,
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "command": "cargo test --locked --manifest-path native/desktop/Cargo.toml",
+      "exitCode": 0,
+      "unit": 15,
+      "contracts": 24,
+      "failed": 0,
+      "environment": {
+        "RC": "C:/Program Files (x86)/Windows Kits/10/bin/10.0.26100.0/x64/rc.exe",
+        "scope": "Processo filho somente"
+      }
+    },
+    {
+      "command": "cargo fmt --check --manifest-path native/desktop/Cargo.toml",
+      "exitCode": 0
+    }
+  ],
+  "initialFailure": {
+    "command": "cargo test --manifest-path native/desktop/Cargo.toml --lib desktop::tests::close_preserves_only_a_loaded_workspace -- --exact",
+    "exitCode": 1,
+    "reason": "rc.exe indisponível no PATH do processo",
+    "resolution": "RC definido no processo com o SDK existente; sem instalação."
+  },
+  "properties": {
+    "level": "sampled",
+    "state": "exitPhase idle, confirming, flushing e quitting; estado carregado distingue salvamento de startup.",
+    "transitions": "Close, Alt+F4 e Exit confirmam; aceitação passa por flush antes de quit.",
+    "preconditions": "Uma saída em andamento bloqueia nova saída concorrente.",
+    "postconditions": "Cancelamento não grava nem envia quit.",
+    "invariants": "Minimizar mantém tarefas; AskExit sobrevive às notificações Restore e é consumido uma vez.",
+    "liveness": "Aceitação seguida de resolução bem-sucedida do flush alcança quit.",
+    "formal100x": "100x verify cover desktop.rs retornou NO RULE; referência properties lida, sem ledger formal ou reabertura do pipeline histórico."
+  },
+  "limits": [
+    "A sequência do callback foi reproduzida; o vínculo com os dois cliques físicos relatados no Explorer permanece inferência.",
+    "Runtime integrado WebView2/engine e interação física do Explorer não executados por este auxiliar.",
+    "Nenhum app pessoal foi aberto ou encerrado; nenhum Setup, release ou publicação executados.",
+    "cargo test produziu executáveis de teste/debug em native/desktop/target.",
+    "Startup/falha permanece cancelável sem aguardar interface indisponível.",
+    "window_controls.py e check_0101_native.py codificam política histórica; QA independente adapta o cenário novo.",
+    "contracts.rs:206 ainda comenta alias minimize; teste de rejeição do opcode close continua válido.",
+    "Versão e manifestos não alterados por este auxiliar; coordenador sincroniza 0.10.2."
+  ]
+}

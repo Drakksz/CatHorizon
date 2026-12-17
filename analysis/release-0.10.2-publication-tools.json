@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "version": "0.10.2",
+  "phase": "post-seal-verification-tooling",
+  "responsible": "provenance_release",
+  "recorded_at_utc": "2026-12-17T00:36:32.188578+00:00",
+  "scope": "New read-only publication verifier and faithful offline updater wrapper. No previously sealed tool, manifest or product source was changed.",
+  "results": [
+    "check_0102_updater.ts is byte-for-byte the 0101 wrapper after replacing only its two 0.10.1 version/tag literals with 0.10.2.",
+    "Eleven publication unit contracts passed with a fake GitHub API and disposable synthetic files; no GitHub request was performed.",
+    "Bun 1.4.4 accepted an inert synthetic PE header and rejected wrong version, checksum drift and bytes changed after the manifest, four cases total.",
+    "Three defects injected only into in-memory copies were detected: skipped asset downloads, accepted downloaded-byte mismatch and ignored manifest-byte mismatch.",
+    "The new verifier checks exact selection of 8 or 9 public filenames, metadata size and sha256 digest, downloads every remote asset, hashes each complete download, compares both manifests byte for byte, and checks the remote and local state again."
+  ],
+  "subjects": [
+    {
+      "path": "tools/check_0102_updater.ts",
+      "bytes": 1406,
+      "sha256": "56d75e52f7e12ec806356bce995a7535a8937d6c08fbf6f5e2893ae4b893896f"
+    },
+    {
+      "path": "tools/check_0102_publication.py",
+      "bytes": 17822,
+      "sha256": "6ac57060168d8030e44f2f588e5b4c8d62a926fd5c9f5b6c417b425bd3438992"
+    },
+    {
+      "path": "tools/test_0102_publication.py",
+      "bytes": 9538,
+      "sha256": "23e7aabc8900e2ba98178219576276a73a5df70851ad716cd698811e74f4b95f"
+    }
+  ],
+  "previously_sealed_tools_unchanged": [
+    {
+      "path": "tools/sync_0102_provenance.py",
+      "bytes": 35002,
+      "sha256": "befb9164c5d495a5ce175b4c80b62c0791bc51266a7a049e068e901d9cfc6b64"
+    },
+    {
+      "path": "tools/register_0102_inputs.py",
+      "bytes": 16761,
+      "sha256": "19abb1c0bfdd4feb20380d3d7d8fb5d4eb927c9d9f81d6baa2fefbe9222c6748"
+    },
+    {
+      "path": "tools/test_0102_provenance.py",
+      "bytes": 20018,
+      "sha256": "932ddd825c7ff4bc44aa5dbd82ba4175245b00cbc279f1fb0376d98e11b2ea32"
+    }
+  ],
+  "publication_unit_tests": {
+    "command": "py -3.13 -B tools/test_0102_publication.py -q",
+    "distinct_cases": 11,
+    "passed": 11,
+    "failed": 0,
+    "seconds": 0.705,
+    "cases": [
+      "all selected bytes downloaded and manifests compared",
+      "8/9 exact remote selection",
+      "digest/size/URL rejection before download",
+      "downloaded hash checked independently of API metadata",
+      "manifest byte comparison required",
+      "remote mutation refusal",
+      "local mutation refusal",
+      "expected commit refusal",
+      "child-only GitHub configuration and explicit authentication precedence",
+      "exclusive receipt publication preserves prior bytes",
+      "0101 updater wrapper remains identical except for version literals"
+    ]
+  },
+  "updater_synthetic_tests": {
+    "bun": "1.4.4",
+    "distinct_cases": 4,
+    "passed": 4,
+    "synthetic_setup_executed": false,
+    "isolated_xdg_directories": true,
+    "cases": [
+      {
+        "case": "valid-inert-pe",
+        "expected_exit": 0,
+        "observed_exit": 0
+      },
+      {
+        "case": "wrong-version",
+        "expected_exit": 1,
+        "observed_exit": 1
+      },
+      {
+        "case": "checksum-drift",
+        "expected_exit": 1,
+        "observed_exit": 1
+      },
+      {
+        "case": "setup-tampered-after-manifest",
+        "expected_exit": 1,
+        "observed_exit": 1
+      }
+    ]
+  },
+  "sampled_properties": {
+    "state": "Exactly 8 or 9 selected regular public files include the six canonical distribution files.",
+    "transition": "The verifier reads release metadata, validates identities, downloads every selected asset, compares bytes, rechecks state, then optionally writes one new receipt.",
+    "precondition": "The expected full commit, product version, account, stable latest release, exact attachment list and API size/digest must match before downloading.",
+    "postcondition": "A success receipt contains one matching downloaded SHA-256 and size per selected asset and exact release.json/SHA256SUMS comparisons.",
+    "invariant": "All GitHub commands use GET; parent environment, prior receipts, remote assets, tag and release remain unchanged.",
+    "liveness": "With responsive local files and GitHub reads/downloads completing within the deadlines, verification returns success or a bounded error."
+  },
+  "mutation_checks": [
+    {
+      "defect": "accepts_unequal_downloaded_bytes",
+      "test": "test_api_metadata_does_not_replace_downloaded_byte_verification",
+      "detected": true
+    },
+    {
+      "defect": "ignores_manifest_byte_comparison",
+      "test": "test_both_manifest_comparisons_are_required",
+      "detected": true
+    },
+    {
+      "defect": "omits_all_downloads",
+      "test": "test_all_assets_downloaded_and_manifests_compared_exactly",
+      "detected": true
+    }
+  ],
+  "commands": {
+    "updater": "<BUN_1_4_4> tools/check_0102_updater.ts dist/release-0.10.2",
+    "after_publication": "py -3.13 -B tools/check_0102_publication.py --directory dist/release-0.10.2 --assets-dir <ASSETS_DIR> --commit <FULL_TAG_COMMIT_SHA> --release-id <RELEASE_ID> --record"
+  },
+  "public_receipt": "analysis/release-0.10.2-publication-verification.json",
+  "public_url_roots": [
+    "https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.2",
+    "https://github.com/Drakksz/CatHorizon/releases/download/v0.10.2/"
+  ],
+  "limits": [
+    "The public URL roots describe where the coordinator will publish; their existence and contents were not queried.",
+    "No release asset, tag, remote publication state, real installer or product behavior was verified by these synthetic cases.",
+    "The publication verifier checks selected bytes and declarations; archive internals, installation and runtime QA remain separate evidence.",
+    "No formal whole-program or global licensing assurance is implied."
+  ]
+}

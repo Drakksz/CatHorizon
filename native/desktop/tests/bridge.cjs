@@ -84,27 +84,56 @@ function keydown({ listeners }, key, modifiers = {}) {
 
 const nextTurn = () => new Promise(resolve => setImmediate(resolve));
 
-test("close and Alt+F4 minimize without flushing, quitting, or hijacking child window.close", async () => {
+test("minimize keeps work running without flushing or hijacking child window.close", async () => {
   const f = context();
   let writes = 0;
   f.window.__CATHORIZON_FLUSH_UI__ = () => { writes++; };
   assert.equal(f.window.close, undefined);
   for (const bridge of [f.window.__CATHORIZON_NATIVE__, f.window.electron.larpcode]) {
-    for (const action of [bridge.close, bridge.minimize]) {
-      const pending = action();
-      answer(f, "minimize");
-      assert.equal((await pending).ok, true);
-    }
+    const pending = bridge.minimize();
+    answer(f, "minimize");
+    assert.equal((await pending).ok, true);
   }
-  f.document.readyState = "loading";
-  assert.equal(keydown(f, "F4", { altKey: true }), false);
-  f.document.readyState = "complete";
-  assert.equal(keydown(f, "F4", { altKey: true, ctrlKey: true }), false);
-  assert.equal(keydown(f, "F4", { altKey: true }), true);
-  assert.equal(keydown(f, "F4", { altKey: true, repeat: true }), true);
-  answer(f, "minimize");
   assert.equal(f.messages.length, 0);
   assert.equal(writes, 0);
+});
+
+test("close and Alt+F4 confirm once, cancel without writes, then save before a single quit", async () => {
+  for (const source of ["native", "legacy", "Alt+F4"]) {
+    const f = context();
+    let writes = 0, save;
+    f.window.__CATHORIZON_FLUSH_UI__ = () => {
+      writes++;
+      return new Promise(resolve => { save = resolve; });
+    };
+    const close = source === "native" ? () => f.window.__CATHORIZON_NATIVE__.close()
+      : source === "legacy" ? () => f.window.electron.larpcode.close()
+      : () => keydown(f, "F4", { altKey: true });
+    f.document.readyState = "loading";
+    assert.equal(keydown(f, "F4", { altKey: true }), false);
+    f.document.readyState = "complete";
+    assert.equal(keydown(f, "F4", { altKey: true, ctrlKey: true }), false);
+    const cancelled = close();
+    close();
+    assert.equal(keydown(f, "F4", { altKey: true, repeat: true }), true);
+    assert.match(answer(f, "confirmDialog", false).message, /interrompe/);
+    await cancelled;
+    await nextTurn();
+    assert.equal(writes, 0);
+    assert.equal(f.messages.length, 0);
+    const pending = close();
+    answer(f, "confirmDialog", true);
+    await nextTurn();
+    assert.equal(writes, 1);
+    close();
+    assert.equal(f.messages.length, 0);
+    save({ ok: true });
+    await nextTurn();
+    answer(f, "quit");
+    await pending;
+    await nextTurn();
+    assert.equal(f.messages.length, 0);
+  }
 });
 
 test("Ctrl+Shift+Q serializes confirmation, cancellation, a delayed save and a single quit", async () => {
@@ -138,12 +167,14 @@ test("window controls remain usable with a saturated workspace request queue", a
   const host = f.window.__CATHORIZON_NATIVE__;
   const pending = Array.from({ length: 64 }, () => host.workspaceGet());
   const blocked = Promise.allSettled(pending);
+  const minimize = host.minimize();
   const close = host.close();
   keydown(f, "q", { ctrlKey: true, shiftKey: true });
   const queued = f.messages.splice(0);
   for (const m of queued) f.window.__catHorizonIpcResolve({id:m.id, ok:true, result:m.method === 'confirmDialog' ? false : {ok:true}});
   await blocked;
-  assert.equal((await close).ok, true);
+  assert.equal((await minimize).ok, true);
+  assert.equal((await close).ok, false);
   assert.deepEqual(queued.slice(-2).map(m => m.method), ['minimize', 'confirmDialog']);
   assert.ok(queued.length <= 64);
 });

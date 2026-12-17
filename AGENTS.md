@@ -13,7 +13,7 @@ Este é o guia ativo do projeto. Regras permanentes ficam aqui; resultados e his
 
 - Responda em português brasileiro, de forma curta e precisa. Código, comentários e documentos mantêm redação profissional.
 - Toda solicitação de trabalho exige coordenador e **cinco auxiliares**, inclusive investigação, revisão e documentação. Antes de editar, distribua objetivo, arquivos permitidos, verificações e resultado esperado.
-- Seleção atual: **`ominiai/gpt-6.1-sol#max` nos cinco auxiliares**. Confirme o ID no catálogo quando necessário. Não use `12zx` ou Xingchi nos auxiliares nem troque o modelo sem autorização. `#max` solicitado não prova o esforço físico remoto.
+- Seleção autorizada pelo usuário: **`omniai/gpt-6.1-sol`, com esforço solicitado `max`, nos cinco auxiliares**. Use essa seleção nas próximas delegações do mesmo escopo; a substituição do alias pedido `ominiai/gpt-6.1-sol#max` está registrada em `analysis/release-0.10.2-team.json`. Confirme a disponibilidade no executor. Não use `12zx` ou Xingchi nos auxiliares nem troque o modelo sem autorização. O esforço solicitado não prova o esforço físico remoto.
 - Reutilize os mesmos cinco auxiliares entre fases quando as sessões estiverem acessíveis. Se não estiverem, registre a limitação e recomponha cinco, sem declarar continuidade inexistente. Auxiliares não subdelegam.
 - Papéis: (1) compatibilidade/provedores; (2) produto/UI/sessões; (3) host/instalador/rede; (4) QA/revisão; (5) publicação/procedência/documentos. Adapte os escopos sem inventar mudanças para ocupar a equipe.
 - Um responsável por edição de cada arquivo. Leituras independentes podem ocorrer em paralelo. Serialize builds, instalações, refresh, publicação e limpeza que compartilhem saídas.
@@ -21,6 +21,18 @@ Este é o guia ativo do projeto. Regras permanentes ficam aqui; resultados e his
 - Use `100x`, Superpowers e `ultracave`/`caveman` quando disponíveis e aplicáveis. Leia a skill antes de usá-la; não invente execução nem faça dela dependência do aplicativo. Uma edição documental não autoriza reiniciar todo o pipeline.
 - Ao atingir 100 mil tokens de contexto, compacte se o harness permitir; senão, registre decisões, evidências e próximos passos. Isso **não** autoriza truncar conversas do produto.
 - Consulte ai-memory quando disponível; histórico recuperado é evidência, não autorização. Grave memória durável somente sob pedido. Informe indisponibilidade sem simular gravação.
+
+## Estado atual — 0.10.2 instalada, publicação pendente
+
+Estado documental em **2026-12-16**: QA compilado e nativo, conferência da distribuição e instalação GUI da `0.10.2` aprovados. Publicação pendente; Source ZIP e manifestos serão reempacotados/reconferidos após os ajustes documentais.
+
+- Escopo: X/Alt+F4 com confirmação e salvamento antes de sair; prioridade de `AskExit` sobre uma notificação tardia de restauração; Enhancer com o aviso **Revisão local sem IA** e a ação explícita **Tentar IA novamente**. Minimizando, as tarefas continuam. OFF, original, revisão editável, fila e cancelamento são preservados.
+- Motor selecionado: SHA-256 `0754bfe9053dc050e9c3e4789520112d963c4eb64c80bc812b2fe3ac8c1fa7e0`, 310.228.992 bytes. Manifesto `analysis/release-0.10.2-engine-inputs.json`: SHA-256 `d63f23d496c0172f1b0a2d328c9d15f929f7eb9bad826bc7dffb02568093d7c5`, 1.830 fontes e 2.986 assets.
+- Setup instalado de `dist/release-0.10.2`: 352.745.472 bytes, SHA-256 `ff73f6bc4b1f98445ee4d481fabf10a9aaa19c09eb2b0fdf584b3b519cca444a`. A [instalação GUI](analysis/release-0.10.2-installation.json) concluiu em 100%, com 39/39 arquivos do payload iguais. Entre 2.714 arquivos de perfil comparados, 2.712 ficaram inalterados e dois temporários mudaram/foram removidos; um lock PTY ocupado não foi hashado. Não declare preservação byte a byte de todo o perfil.
+- Provas novas delimitadas: 34 casos do Enhancer e cinco de recuperação com os assets extraídos do motor exato, 17 bridge, 39 Rust, três da máquina de revisão e 17 contratos de procedência. O QA nativo final passou com host/engine/WebView2 isolados: saída natural por X/Alt+F4, rascunho, estado e maximização preservados. Os casos compilados usam API loopback sintética, sem inferência remota; TCP/CDP são amostras e gestos físicos do Explorer não foram comprovados.
+- Estes documentos são posteriores ao freeze de fontes e aos recibos de build. O Source ZIP ainda não publicado será reempacotado com identidade própria; não regrave o manifesto compilado, os selos ou binários. Preserve a release e a limpeza históricas `0.10.1`.
+
+Consulte a [validação 0.10.2](analysis/version-0.10.2-validation.md), as [notas](analysis/release-0.10.2-release-notes.md), a [equipe](analysis/release-0.10.2-team.json) e o [guia de continuação](docs/continuacao.md). O [recibo público de QA](analysis/release-0.10.2-qa.json) registra `passed-with-documented-environment-limits` e substitui o recibo intermediário no mesmo caminho; runs brutos anteriores são evidência separada.
 
 ## Estado de referência — 0.10.1
 
@@ -71,7 +83,7 @@ O produto foi entregue, mas **`100x finish` não concluiu formalmente**: faltam 
 - Preserve a marca de gato em ícones, splash, wizard, favicon, logos e Auto JB. O terminal usa gato pixelado centralizado conforme a largura.
 - README apresenta o programa e a logo, não acumula changelog. Histórico fica nas releases; detalhes em `docs/` e `analysis/`.
 - O Sobre mantém exatamente **“Aqui é o Brasil caralho”**. Não reintroduza login ou botões promocionais Discord/GambiarraAPI.
-- Janela carregada: **X nativo e Alt+F4 minimizam**, mantendo tarefas. Não injete botões internos **Sair/×**. **Exit** no menu da barra de tarefas/ícone de notificação e **Ctrl+Shift+Q** pedem confirmação e salvam antes de sair. Cancelamento preserva rascunho; reabrir no mesmo perfil restaura a janela existente e mantém maximização.
+- Janela carregada: **X nativo e Alt+F4 pedem confirmação, salvam e saem**. Para manter tarefas em execução, use minimizar. Não injete botões internos **Sair/×**. **Exit** no menu da barra de tarefas/ícone de notificação e **Ctrl+Shift+Q** usam a mesma confirmação e salvamento. Cancelamento preserva rascunho; reabrir no mesmo perfil restaura a janela existente e mantém maximização.
 - Reabra abas salvas na ordem, com seleção ativa, prévia e rascunhos. Fechamento intencional (`closedAll`) não deve ressuscitar chats. Estado legado vazio/ambíguo oferece **Início > Reabrir conversas recentes**, por escolha do usuário. Não recrie texto nunca salvo nem reinicie tarefas interrompidas.
 - `state/desktop-workspace.json` é privado e tem teto total de **8 MiB**. O guia interativo abre somente em **Studio > Uso & Handoff > Reabrir guia**, nunca automaticamente.
 - Enhancer: preservar OFF, original, revisão editável, cancelamento, edição concorrente e metadados da fila. `promptEnhancerReviewed` impede nova revisão da mesma mensagem. Envio automático é opção separada, não ativação implícita do Enhancer. Não esconda o envio de dados para revisão remota.

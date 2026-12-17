@@ -1,17 +1,21 @@
 # Documentação própria CatHorizon
 
-## Guias da 0.10.1
+## Guias da 0.10.2
 
-A página de ajuda fica em `source/packages/v5-web/assets/docs/index.html`. Para consultá-la sem iniciar o aplicativo, siga a [prévia isolada](#prévia-isolada). Consulte também o [guia de uso](../USO.md) e o [mapa de fontes](source-map.md#contratos-da-0101).
+A página de ajuda fica em `source/packages/v5-web/assets/docs/index.html`. Para consultá-la sem iniciar o aplicativo, siga a [prévia isolada](#prévia-isolada). Consulte também o [guia de uso](../USO.md) e o [mapa de fontes](source-map.md#contratos-da-0102).
 
-- **Instalação e atualização** (`#instalacao-powershell` e `#instalacao-janela`): no PowerShell, `cathorizon` inicia a interface de terminal; `Start-Process "$env:LOCALAPPDATA\Programs\CatHorizon\CatHorizon.exe"` abre a janela gráfica na instalação padrão. **X** e **Alt+F4** minimizam a janela principal carregada. Reabrir no mesmo perfil restaura a janela. **Exit** no menu da barra de tarefas e **Ctrl+Shift+Q** pedem confirmação.
+Esta revisão documental acompanha a `0.10.2`: X/Alt+F4 com confirmação e salvamento, prioridade de saída pendente e recuperação explícita do Enhancer. Os assets de ajuda incorporados mantêm os bytes selecionados no build; este ajuste dos guias Markdown não recompila nem modifica o HTML. QA compilado e nativo aprovados constam da [validação](../analysis/version-0.10.2-validation.md); a instalação local foi validada; a publicação está pendente.
+
+- **Instalação e atualização** (`#instalacao-powershell` e `#instalacao-janela`): no PowerShell, `cathorizon` inicia a interface de terminal; `Start-Process "$env:LOCALAPPDATA\Programs\CatHorizon\CatHorizon.exe"` abre a janela gráfica na instalação padrão. **X** e **Alt+F4** pedem confirmação, salvam e encerram a janela principal carregada. Reabrir no mesmo perfil restaura a janela. **Exit** no menu da barra de tarefas e **Ctrl+Shift+Q** usam a mesma confirmação.
 - **Sessões e agentes** (`#sessoes-recuperacao`): a recuperação local das abas e do texto dos rascunhos após a saída não reinicia tarefas interrompidas.
 - **Studio, pets e tokens** (`#studio-perfil`): o guia interativo é manual, inclusive no primeiro uso. O caminho é **Studio > Uso & Handoff > Reabrir guia**.
 - **Primeiros passos** (`#inicio-esforco`): o seletor reúne os níveis de raciocínio disponíveis. **Ultra Max** acompanha a troca de modelo. Uma escolha manual desativa o ajuste até que o usuário selecione **Ultra Max** novamente.
 
-A versão no cabeçalho e no rodapé identifica o conteúdo dos guias. Os resultados de validação e publicação de versões anteriores pertencem ao histórico abaixo.
+A versão no cabeçalho e no rodapé do HTML identifica seu conteúdo incorporado. Os resultados de validação e publicação de versões anteriores pertencem ao histórico abaixo.
 
-A [verificação remota da 0.10.1](../analysis/release-0.10.1-publication-verification.json) registra a publicação stable/latest e 28 anexos conferidos. Tag, Source ZIP e anexos preservam o freeze pré-publicação; estes documentos atualizam somente a branch. O HTML incorporado ao motor não foi alterado após o build. A [revisão documental final](../analysis/release-0.10.1-docs-published-final.json) vincula os textos à publicação e à limpeza posterior.
+## Histórico da 0.10.1
+
+A [verificação remota da 0.10.1](../analysis/release-0.10.1-publication-verification.json) registra a publicação stable/latest e 28 anexos conferidos daquela versão. Tag, Source ZIP e anexos preservam seu freeze pré-publicação. A [revisão documental final](../analysis/release-0.10.1-docs-published-final.json) identifica os textos daquela entrega e sua limpeza posterior; não identifica os bytes da revisão atual `0.10.2`.
 
 ## Histórico da 0.9.0 à 0.8.1
 

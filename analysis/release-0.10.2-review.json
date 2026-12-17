@@ -1,0 +1,396 @@
+{
+  "schema": 1,
+  "date": "2026-12-16T22:46:35.291274+00:00",
+  "agent": "compatibility_review",
+  "targetRelease": "0.10.2",
+  "baselineCommit": "96abdcab5e79c5fc8389c0828ca84a2e98f42bff",
+  "scope": "Revisão independente das fontes nativas, core Enhancer, delta final de retry da UI e plano de procedência 0.10.2. Somente o relatório e ferramentas descartáveis de revisão foram escritos por este auxiliar.",
+  "skillsRead": [
+    "100x",
+    "ultracave",
+    "100x-judge",
+    "superpowers:verification-before-completion"
+  ],
+  "workflowLimit": "Auxiliar não subdelegou nem reiniciou o pipeline 100x. Nenhuma aprovação formal ou esforço físico remoto é inferido do nome do modelo solicitado.",
+  "sourceIdentities": [
+    {
+      "path": "native/desktop/src/desktop.rs",
+      "sha256": "5b6e73bf33f87fb4d1e8e2f5f821cba0813fd143cba41dedc94508ef1888cd79",
+      "bytes": 40086
+    },
+    {
+      "path": "native/desktop/src/bridge.js",
+      "sha256": "51329bf10d6ccb1ea6655db8df8c4ff5581dcd0e1305a08eeaf0a74a47635a9a",
+      "bytes": 8317
+    },
+    {
+      "path": "native/desktop/src/taskbar.rs",
+      "sha256": "0728ea20e030fa58aae2be46f962cea70d9e7e8f83fa8430fd6ae000d4a75c30",
+      "bytes": 10655
+    },
+    {
+      "path": "native/desktop/tests/bridge.cjs",
+      "sha256": "40597a7d14cdc8da7c4f92dff1376592d109e2fd9ec51d45e0ae0041019c81e2",
+      "bytes": 14798
+    },
+    {
+      "path": "source/packages/core/src/gambiarra-prompt-enhancer.ts",
+      "sha256": "4899a8408a235526e6faa7bd3bda6886062d21f8a1fd50ef7c92961c506f9015",
+      "bytes": 41516
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/cathorizon-enhancer-machine.js",
+      "sha256": "21435fe7a3740aaa5bb1fce266fe1cc493892970f3a1c4a9344657db34bffd4e",
+      "bytes": 2452
+    },
+    {
+      "path": "source/packages/v5-web/assets/_assets/logo-_3Tz97HL.js",
+      "sha256": "ab53d6529d18993cc74cf8f0fbbb91e81ce35b71fcfee98544bbadbdcf1080f1",
+      "bytes": 440501
+    }
+  ],
+  "findings": [],
+  "findingsBySeverity": {
+    "P0": [],
+    "P1": [],
+    "P2": [],
+    "P3": []
+  },
+  "nativeReview": {
+    "verdict": "Nenhum defeito bloqueante encontrado no delta dos quatro arquivos revisados.",
+    "requirements": "O pedido atual confirmado de X/Alt+F4 confirmar, salvar e sair prevalece sobre a política histórica de minimizar.",
+    "closeRouting": {
+      "source": "native/desktop/src/desktop.rs:434",
+      "result": "Frontend carregado encaminha CloseRequested ao mesmo requestExit do Exit. Splash, loading e falha continuam canceláveis."
+    },
+    "taskRetention": {
+      "source": "native/desktop/src/desktop.rs:540",
+      "result": "Cancelamento não atribui Shutdown; minimize só usa SW_MINIMIZE. stop e saída do supervisor ocorrem após Shutdown. Não se inferiu retenção de tarefas reais a partir de fixtures."
+    },
+    "saveAndCancel": {
+      "source": "native/desktop/src/bridge.js:48",
+      "result": "exitPhase serializa close, Exit, quit, restart e instalação. Cancelar a primeira confirmação não chama flush. false, ok:false e rejeição exigem confirmação separada; cancelamento volta a idle sem quit. Repetição durante flush não ultrapassa o salvamento."
+    },
+    "compatibility": {
+      "source": "native/desktop/src/bridge.js:63",
+      "result": "Frontends antigos sem hook de flush conservam a saída disponível. Essa compatibilidade não comprova salvamento de rascunhos nesses frontends."
+    },
+    "dedupAndIpc": {
+      "sources": [
+        "native/desktop/src/bridge.js:9",
+        "native/desktop/src/bridge.js:22",
+        "native/desktop/src/desktop.rs:459",
+        "native/desktop/src/ipc.rs:24"
+      ],
+      "result": "IDs por chamada, descarte de respostas duplicadas/tardias, liberação após falha síncrona e reserva 60/64 confirmados em testes próprios. Origin, capability e allowlist IPC permanecem sem mudança."
+    },
+    "taskbarFix": {
+      "source": "native/desktop/src/taskbar.rs:181",
+      "result": "AskExit pendente não é substituído por WM_LBUTTONUP, NIN_SELECT ou KEY_SELECT tardio. Consumo único reproduzido pelo callback real em teste; relação com dois cliques físicos permanece inferência."
+    },
+    "uiFlushDeadline": {
+      "source": "source/packages/v5-web/assets/_assets/cathorizon-workspace.js:480",
+      "result": "O hook atual retorna false em até 3000 ms; o bridge exige nova decisão antes de descartar estado não confirmado."
+    }
+  },
+  "enhancerCoreReview": {
+    "source": "source/packages/core/src/gambiarra-prompt-enhancer.ts",
+    "sameBytesAsBaselinePublicationWorktree": true,
+    "transport": {
+      "source": "source/packages/core/src/gambiarra-prompt-enhancer.ts:771",
+      "result": "Fetch direto para backends públicos Kilo/Vireonix, depois Pollinations/OVH. O seletor/configuração de provedores do composer não é consultado; não há inferência local nem import de Provider/Config nesse módulo."
+    },
+    "deadlines": {
+      "source": "source/packages/core/src/gambiarra-prompt-enhancer.ts:1004",
+      "primaryMs": 9500,
+      "secondaryMs": 5000,
+      "measuredHangingTransportMs": 14501.45,
+      "result": "Promise.race limita a espera mesmo se fetch/body não respeitar abort; sucesso aborta irmãos. Os 14500 ms limitam as duas corridas, não todo trabalho síncrono de leitura/planejamento do contexto."
+    },
+    "localCondition": {
+      "source": "source/packages/core/src/gambiarra-prompt-enhancer.ts:1013",
+      "result": "local-compiler é usado quando nenhuma corrida gera reescrita válida. Echo preserva espera pelo irmão, mas não amplia para o segundo grupo; motivo pode ser unchanged. Falha, timeout e rewrite inválido também podem produzir fallback local. Bypass intencional retorna antes; cancelamento rejeita sem fallback nem marcação."
+    },
+    "privacyAndProviders": {
+      "source": "source/packages/core/src/gambiarra-prompt-enhancer.ts:827",
+      "result": "Mocks confirmaram os quatro URLs/modelos fixos, ausência de Authorization/x-api-key de contas configuradas e não vazamento de corpos de erro. Não houve contato com provedores reais nem leitura de tokens, JSONC ou DB pessoal. Disponibilidade pública atual não foi comprovada."
+    }
+  },
+  "enhancerUiReview": {
+    "status": "Delta final revisado; hashes iguais aos testes próprios anteriores. QA independente de browser em fonte lida; engine final permanece pendente.",
+    "source": [
+      "source/packages/v5-web/assets/_assets/cathorizon-enhancer-machine.js",
+      "source/packages/v5-web/assets/_assets/logo-_3Tz97HL.js"
+    ],
+    "observations": [
+      "Retry só começa em review retryable; pausa a contagem anterior, aborta a tentativa anterior e cria identidade nova. O botão chama improve(true, delivery, true), impedindo envio automático na nova proposta sem alterar o opt-in persistido.",
+      "O pedido remoto usa draft.text original. current captura a versão editada apenas para rejeitar mudanças concorrentes após refresh e resposta; guard também verifica controller, conexão, scope, modo normal, readOnly e disabled.",
+      "Retry sempre atualiza preferências e usa force:false. OFF antes do transporte restaura a revisão anterior sem envio; enhancer_disabled recebido do servidor também preserva previous. Edição, navegação ou disposal invalida a tentativa; respostas atrasadas não aplicam texto.",
+      "Escape/Cancelar durante retry aborta e retorna à revisão anterior em ready, sem contagem. Falha, eco, bypass ou novo fallback local também restauram previous sem substituir as edições atuais.",
+      "Sucesso mantém draft e delivery originais; proposta final remove previous e retryable. Comparar lê draft.text original e texto atual do controller, enquanto Restaurar original usa original.parts. O popup usa textContent para ambas as versões.",
+      "sendReviewed submete reviewedText atual e delivery original, mantém os guards de scope/edição e marca a revisão antes de enviar. Falha de envio mantém retryable; envio direto durante retry cancela a tentativa remota antes da submissão."
+    ],
+    "limit": "Parecer vinculado aos hashes registrados. Os 34 casos anteriores, cinco casos de recuperação ampliados e 20 Node foram resultados externos conferidos por recibos e leitura dos testes; não foram repetidos nem somados aos testes próprios. Fila+retry completo não foi executado por este auxiliar; retenção de delivery foi conferida na fonte e na máquina."
+  },
+  "tests": [
+    {
+      "name": "bridge-existing",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=spec",
+        "${PROJECT_ROOT}\\native\\desktop\\tests\\bridge.cjs"
+      ],
+      "exitCode": 0,
+      "passed": 17,
+      "failed": 0,
+      "evidence": "${USER_HOME}\\Documents\\Codex\\2026-12-16\\continue-o-cathorizon-em-c-users-2\\work\\review-0102-bridge-existing.log",
+      "note": "Reexecução para registro; não somada como testes distintos."
+    },
+    {
+      "name": "bridge-independent",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=spec",
+        "${USER_HOME}\\Documents\\Codex\\2026-12-16\\continue-o-cathorizon-em-c-users-2\\work\\review-0102-bridge.cjs"
+      ],
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0,
+      "evidence": "${USER_HOME}\\Documents\\Codex\\2026-12-16\\continue-o-cathorizon-em-c-users-2\\work\\review-0102-bridge-independent.log",
+      "note": "Reexecução para registro; não somada como testes distintos."
+    },
+    {
+      "name": "machine-independent",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=spec",
+        "${USER_HOME}\\Documents\\Codex\\2026-12-16\\continue-o-cathorizon-em-c-users-2\\work\\review-0102-machine.test.mjs"
+      ],
+      "exitCode": 0,
+      "passed": 4,
+      "failed": 0,
+      "evidence": "${USER_HOME}\\Documents\\Codex\\2026-12-16\\continue-o-cathorizon-em-c-users-2\\work\\review-0102-machine-independent.log",
+      "note": "Reexecução para registro; não somada como testes distintos."
+    },
+    {
+      "name": "enhancer-independent-offline",
+      "command": [
+        "${USER_HOME}\\AppData\\Local\\npm-cache\\_npx\\9ec17c29a94a501f\\node_modules\\bun\\bin\\bun.exe",
+        "test",
+        "--preload",
+        "${PROJECT_ROOT}\\tools\\test_current_integration.preload.ts",
+        "${USER_HOME}\\Documents\\Codex\\2026-12-16\\continue-o-cathorizon-em-c-users-2\\work\\review-0102-enhancer.test.ts"
+      ],
+      "exitCode": 0,
+      "passed": 8,
+      "failed": 0,
+      "assertions": 46,
+      "elapsedSeconds": 15.206,
+      "evidence": "${USER_HOME}\\Documents\\Codex\\2026-12-16\\continue-o-cathorizon-em-c-users-2\\work\\review-0102-enhancer-result.json",
+      "environment": {
+        "bun": "1.4.4 (38afee6c8)",
+        "childOnlyDisposableRoot": "${USER_HOME}\\Documents\\Codex\\2026-12-16\\continue-o-cathorizon-em-c-users-2\\work\\review-0102-isolated",
+        "guardBlocked": [],
+        "guardImports": 0,
+        "limitations": [
+          "JavaScript API interception, not an OS sandbox",
+          "Bun.fetch and Bun.dns are not instrumented"
+        ]
+      }
+    },
+    {
+      "name": "three-focused-preexisting-rust-tests",
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0,
+      "binary": "native/desktop/target/debug/deps/cathorizon_desktop-635622447d217b4f.exe",
+      "binarySha256": "75b2469752bd94b3b7c07adf7120eb288eabacf19d6f5c38f3b09df8853e2f72",
+      "exactFilters": [
+        "taskbar::restore_notification_does_not_discard_a_pending_exit",
+        "desktop::tests::only_a_loaded_frontend_can_save_before_exit",
+        "desktop::workspace_is_local_and_bad_writes_preserve_the_last_snapshot"
+      ],
+      "limit": "Execução nova de binário debug preexistente. Não prova recompilação da árvore final nem QA do pacote 0.10.2; nenhum cargo/build foi executado por este auxiliar."
+    }
+  ],
+  "externalAgentEvidence": [
+    {
+      "path": "analysis/qa-0102-host-exit.json",
+      "reported": "17 bridge e 39 Cargo",
+      "treatment": "Relato consultado; não contado como runtime integrado nem como testes próprios adicionais."
+    },
+    {
+      "path": "analysis/release-0.10.2-qa.json",
+      "sha256": "a2e4b4385be4c5d6243ae7586dbb3373c37c42544980ca31ccfecc661903e3fb",
+      "sourceEnhancer": {
+        "passed": 34,
+        "exitCode": 0
+      },
+      "sourceRecovery": {
+        "passed": 5,
+        "exitCode": 0,
+        "scope": "Original/Comparar, ausência de autoenvio >5s, envio manual único com displayText/model/promptEnhancerReviewed, OFF, Escape, edição e falha."
+      },
+      "node": {
+        "bridge": 17,
+        "machine": 3,
+        "failed": 0
+      },
+      "treatment": "Recibos externos lidos e hashes conferidos; não contados como execução própria ou testes adicionais. Fonte não prova engine compilado.",
+      "receiptsVerified": [
+        {
+          "kind": "source_enhancer",
+          "passed": 34,
+          "exitCode": 0,
+          "path": "analysis/qa-0102-enhancer/source-20261216-230325-739299/report.json",
+          "sha256": "bc13986a842a76ec8c67546e0ec5c548b05b6c07b6506b05293651d8291cb1d0",
+          "identityMatches": true
+        },
+        {
+          "kind": "source_recovery",
+          "passed": 5,
+          "exitCode": 0,
+          "path": "analysis/qa-0102-enhancer/recovery-source-20261216-232231-823853/identity.json",
+          "sha256": "cbb1bd4ac2f86eee40054a049c939aee5e8be8e8f0879ce21ae3c4e6ce74ca22",
+          "identityMatches": true
+        }
+      ]
+    }
+  ],
+  "pending": [
+    "QA integrada final do host/engine/WebView2 e confirmação física de Exit com um clique, X e Alt+F4 no pacote final.",
+    "Reexecutar as suítes de browser na identidade do engine compilado final; source QA e parecer de código já registrados.",
+    "Aplicação/revisão do selo final, hashes após build e publicação pertencem ao coordenador. Instalação fora do escopo deste auxiliar."
+  ],
+  "limits": [
+    "Nenhum install, stop do app pessoal, build, push, refresh, alteração de versão ou cleanup executado.",
+    "Sem perfil, conversas, JSONC, credenciais ou DB pessoal. Ambiente limpo no processo filho; OPENCODE_DB=:memory:.",
+    "Intercepção JavaScript de rede e escrita não é sandbox do sistema operacional; Bun.fetch e Bun.dns não são interceptados. Este módulo usou somente fetch global substituído por fixture.",
+    "Ausência de achados vale apenas para o escopo e as evidências registrados; não é aprovação global de release ou promessa de inferência remota."
+  ],
+  "provenanceReview": {
+    "verdict": "Nenhum P1/P2 encontrado no plano novo e nos registros finais conferidos.",
+    "method": "Leitura estática de sync_0102, register_0102 e contratos, seguida de auditoria somente leitura das identidades reais. Nenhum selo/aplicação/build executado.",
+    "identities": [
+      {
+        "path": "tools/sync_0102_provenance.py",
+        "sha256": "befb9164c5d495a5ce175b4c80b62c0791bc51266a7a049e068e901d9cfc6b64",
+        "bytes": 35002
+      },
+      {
+        "path": "tools/register_0102_inputs.py",
+        "sha256": "19abb1c0bfdd4feb20380d3d7d8fb5d4eb927c9d9f81d6baa2fefbe9222c6748",
+        "bytes": 16761
+      },
+      {
+        "path": "tools/test_0102_provenance.py",
+        "sha256": "932ddd825c7ff4bc44aa5dbd82ba4175245b00cbc279f1fb0376d98e11b2ea32",
+        "bytes": 20018
+      },
+      {
+        "path": "analysis/release-0.10.2-baseline.json",
+        "sha256": "f0929b81dd8a366527886798cbdbc10cf77a56dcec618c3b29e9d22d90502c98",
+        "bytes": 3586
+      },
+      {
+        "path": "analysis/release-0.10.2-adaptations.json",
+        "sha256": "fd9cc476fd653a82eaeedcc2a9a4023744245c96cd519fbabcabbc9ae12374b0",
+        "bytes": 1366
+      },
+      {
+        "path": "analysis/release-0.10.2-independent-authorship.json",
+        "sha256": "c63040ee1bf06b6a068227586ad21683483df578ba18903425e74153989c2586",
+        "bytes": 807
+      }
+    ],
+    "historicalGuards": {
+      "sources": [
+        "tools/sync_0102_provenance.py:218",
+        "tools/sync_0102_provenance.py:271",
+        "tools/sync_0102_provenance.py:326"
+      ],
+      "result": "Baseline e manifesto compilado 0.10.1 têm SHA-256 fixos; objetos Git vinculam tag, commits documentais e recibos. As 411 entradas históricas e seus bytes locais foram comparados com a integração do commit publicado e permanecem iguais. Helpers antigos conferidos; reconstrução MIT antiga é comparada com inventários completos pinados, sem confiar na nova linha como prova.",
+      "checkedInputs": 411,
+      "failures": []
+    },
+    "registrationGuards": {
+      "sources": [
+        "tools/register_0102_inputs.py:184",
+        "tools/register_0102_inputs.py:258",
+        "tools/sync_0102_provenance.py:439"
+      ],
+      "result": "Quatro registros correspondem aos bytes atuais; somente a máquina independente recebe MIT, com prova única c63040ee1bf06b6a068227586ad21683483df578ba18903425e74153989c2586. Bundle recuperado permanece registro sem nova alegação MIT. O gerador exige motivo e base explícita, recusa cópia exata conhecida e alterações entre review e write, e cria recibos sem sobrescrever os anteriores. O selo confere recibo, fonte e inventário, inclusive fontes omitidas pelo compilador.",
+      "count": 4,
+      "mitRecords": 1,
+      "failures": []
+    },
+    "phaseAndDriftGuards": {
+      "sources": [
+        "tools/sync_0102_provenance.py:397",
+        "tools/sync_0102_provenance.py:472",
+        "tools/sync_0102_provenance.py:487"
+      ],
+      "result": "Pré-build exige revisão nova, versão 0.10.2 e ausência do manifesto compilado final. Depois do build, delivery-only só pode escrever integração, exige o caminho exato do manifesto final e recusa motor histórico. Hashes separados de host, instalador e seus testes bloqueiam drift tardio; mudanças de recibo de fontes após o selo também são recusadas."
+    },
+    "limitations": [
+      "Auditoria não aplicou o selo nem repetiu a suíte de contratos; não substitui QA do motor/pacote final.",
+      "Git local e recibos históricos foram conferidos; nenhuma reconferência remota foi executada por este auxiliar."
+    ]
+  },
+  "finalPass": {
+    "utc": "2026-12-16T23:58:03.955947+00:00",
+    "previousReviewSha256": "b727f54cff41746cd70cfad4339103c77b0a3fb2ff112f698651d0880001adc8",
+    "diffMethod": "git -c core.autocrlf=false diff --no-index github/... source/...",
+    "diffExitCodeMeaning": "1: diferenças esperadas entre a publicação 0.10.1 e as fontes atuais; não foi uma falha de teste.",
+    "sourcesChangedSinceInitialReview": [],
+    "testSuitesRerun": false,
+    "readOnlyIdentityAudit": {
+      "command": "py -3.13 -B work/final-review-0102-audit.py",
+      "exitCode": 0,
+      "result": {
+        "utc": "2026-12-16T23:49:23.248726+00:00",
+        "readOnly": true,
+        "baselineCommit": "96abdcab5e79c5fc8389c0828ca84a2e98f42bff",
+        "baselineSha256": "f0929b81dd8a366527886798cbdbc10cf77a56dcec618c3b29e9d22d90502c98",
+        "historicalCompiledManifestSha256": "244bf677bfd411b65d4560e4e6ee829b39f61594e902158cde2b0ecdda2f51cc",
+        "frozenHelpersVerified": {
+          "tools/sync_0101_provenance.py": "ac5dfd3a5f85c345d26c4d8acc1db7edaa6e11406b6bc1ce6769ed9e1a1f3c63",
+          "tools/check_0101_baseline.py": "0f1f37def6667c3a9d1af98a88c96943a83ca62e9294d3b5c3c32ad6dfc65d7a"
+        },
+        "historicalInputsChecked": 411,
+        "historicalRowsAndLocalBytesFailures": [],
+        "registrationCount": 4,
+        "mitCount": 1,
+        "authorshipSha256": "c63040ee1bf06b6a068227586ad21683483df578ba18903425e74153989c2586",
+        "registrationFailures": [],
+        "sourcesChangedSinceInitialReview": [],
+        "qaReceipt": {
+          "path": "analysis/release-0.10.2-qa.json",
+          "sha256": "a2e4b4385be4c5d6243ae7586dbb3373c37c42544980ca31ccfecc661903e3fb"
+        },
+        "qaEvidenceRead": [
+          {
+            "kind": "source_enhancer",
+            "passed": 34,
+            "exitCode": 0,
+            "path": "analysis/qa-0102-enhancer/source-20261216-230325-739299/report.json",
+            "sha256": "bc13986a842a76ec8c67546e0ec5c548b05b6c07b6506b05293651d8291cb1d0",
+            "identityMatches": true
+          },
+          {
+            "kind": "source_recovery",
+            "passed": 5,
+            "exitCode": 0,
+            "path": "analysis/qa-0102-enhancer/recovery-source-20261216-232231-823853/identity.json",
+            "sha256": "cbb1bd4ac2f86eee40054a049c939aee5e8be8e8f0879ce21ae3c4e6ce74ca22",
+            "identityMatches": true
+          }
+        ],
+        "testSuitesRerun": false
+      }
+    }
+  }
+}

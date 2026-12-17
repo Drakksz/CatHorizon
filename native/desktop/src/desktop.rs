@@ -239,7 +239,7 @@ enum FrontendState {
 }
 
 impl FrontendState {
-    fn minimize_on_close(&self) -> bool {
+    fn workspace_ready(&self) -> bool {
         // Startup can be cancelled and a failed splash must remain dismissible.
         matches!(self, Self::Loaded)
     }
@@ -363,6 +363,7 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
         crate::taskbar::Taskbar::attach(window.hwnd(), APP_USER_MODEL_ID, &paths.root);
     let mut exit_pending: Option<(u64, Instant)> = None;
     let mut exit_number = 0u64;
+    let mut close_requested = false;
     window.set_visible(true);
     let stop = Arc::new(AtomicBool::new(false));
     let worker_stop = stop.clone();
@@ -431,8 +432,8 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
             // The system X, Alt+F4 and taskbar close all arrive here. Native child
             // dialogs and tab-close actions never trigger this main-window policy.
             Event::WindowEvent { window_id, event: WindowEvent::CloseRequested, .. } if window_id == window.id() => {
-                if frontend.minimize_on_close() {
-                    minimize(&window);
+                if frontend.workspace_ready() {
+                    close_requested = true;
                 } else {
                     shutdown = Some(Shutdown::Quit);
                 }
@@ -482,7 +483,8 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
                 use crate::taskbar::Action;
                 activation.restore_if_requested();
                 let action = taskbar.update(window.is_minimized());
-                let ask_exit = activation.exit_requested() || action == Some(Action::AskExit);
+                let shell_exit_requested = activation.exit_requested();
+                let ask_exit = std::mem::take(&mut close_requested) || shell_exit_requested || action == Some(Action::AskExit);
                 if ask_exit || action == Some(Action::Restore) {
                     activation.restore();
                 }
@@ -491,8 +493,8 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
                     let number = exit_number;
                     let sender = proxy.clone();
                     // A minimized WebView is restored before dispatch. Never use
-                    // the unconfirmed programmatic quit path for a shell command.
-                    let dispatched = frontend.minimize_on_close() && webview.evaluate_script_with_callback(
+                    // the unconfirmed programmatic quit path for a close gesture or shell command.
+                    let dispatched = frontend.workspace_ready() && webview.evaluate_script_with_callback(
                         "(() => { const h = window.__CATHORIZON_NATIVE__; if (!h?.requestExit) return false; void h.requestExit(); return true; })()",
                         move |value| { let _ = sender.send_event(HostEvent::ExitDispatched(number, value == "true")); },
                     ).is_ok();
@@ -630,11 +632,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn close_preserves_only_a_loaded_workspace() {
-        assert!(!FrontendState::Splash.minimize_on_close());
-        assert!(!FrontendState::Loading(Instant::now()).minimize_on_close());
-        assert!(FrontendState::Loaded.minimize_on_close());
-        assert!(!FrontendState::Failed.minimize_on_close());
+    fn only_a_loaded_frontend_can_save_before_exit() {
+        assert!(!FrontendState::Splash.workspace_ready());
+        assert!(!FrontendState::Loading(Instant::now()).workspace_ready());
+        assert!(FrontendState::Loaded.workspace_ready());
+        assert!(!FrontendState::Failed.workspace_ready());
     }
 
     #[test]

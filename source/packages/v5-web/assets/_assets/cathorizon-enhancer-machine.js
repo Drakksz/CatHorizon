@@ -16,13 +16,19 @@ export function transition(state, event) {
       ? { phase: 'loading', attempt: event.attempt, draft: event.draft }
       : state;
   }
+  if (event.type === 'retry') {
+    return isReview(state) && state.retryable
+      ? { phase: 'loading', attempt: event.attempt, draft: state.draft,
+          previous: { ...state, phase: 'ready', seconds: 0 } }
+      : state;
+  }
   if (event.type === 'pause') {
     return state.phase === 'countdown' ? { ...state, phase: 'ready', seconds: 0 } : state;
   }
   if (event.type === 'send') {
     if (!isReview(state) && state.phase !== 'reformulating' && state.phase !== 'loading') return state;
     return { phase: 'sending', attempt: event.attempt, draft: state.draft,
-      detail: state.detail, reviewed: isReview(state) };
+      detail: state.detail, retryable: state.retryable, reviewed: isReview(state) || !!state.previous, previous: state.previous };
   }
   if (state === idle || state.attempt !== event.attempt) return state;
   switch (event.type) {
@@ -30,14 +36,15 @@ export function transition(state, event) {
       return state.phase === 'loading' ? { ...state, phase: 'reformulating', detail: event.mode } : state;
     case 'proposal':
       if (state.phase !== 'reformulating') return state;
-      return { ...state, phase: event.automatic ? 'countdown' : 'ready',
-        detail: event.detail, seconds: event.automatic ? 5 : 0 };
+      return { phase: event.automatic ? 'countdown' : 'ready', attempt: state.attempt, draft: state.draft,
+        detail: event.detail, retryable: event.retryable === true, seconds: event.automatic ? 5 : 0 };
     case 'tick':
       return state.phase === 'countdown' && state.seconds > 1
         ? { ...state, seconds: state.seconds - 1 } : state;
     case 'failed':
+      if (state.previous) return state.previous;
       if (state.phase === 'sending' && state.reviewed) {
-        return { phase: 'ready', draft: state.draft, detail: state.detail, seconds: 0 };
+        return { phase: 'ready', draft: state.draft, detail: state.detail, retryable: state.retryable, seconds: 0 };
       }
       return isReview(state) ? state : idle;
     case 'sent':
