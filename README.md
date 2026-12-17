@@ -12,7 +12,7 @@
 
 Peça a um agente para explicar o código do seu projeto, corrigir um erro ou escrever testes. Você escolhe o modelo, define as permissões das ferramentas e pode retomar uma conversa depois. No **CatHorizon Studio**, acompanhe o consumo de tokens e personalize a interface.
 
-Versão em preparação para liberação estável: [0.10.2 para Windows x64](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.2). A instalação local foi validada; a publicação está pendente. Acompanhe a [validação da entrega](ENTREGA.md).
+Versão estável: [0.10.2 para Windows x64](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.2). Publicação e instalação local verificadas; consulte a [entrega](ENTREGA.md).
 
 ## Primeiros passos
 

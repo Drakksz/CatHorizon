@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "version": "0.10.2",
+  "phase": "post-publication-branch-docs",
+  "recorded_at_utc": "2026-12-17T02:36:52.568Z",
+  "publication": {
+    "tag": "v0.10.2",
+    "commit": "61e0983e30ce0735f7ce1d5af1d1ee05102a9d4b",
+    "release_id": 485731804,
+    "receipt": {
+      "path": "analysis/release-0.10.2-publication-verification.json",
+      "bytes": 5992,
+      "sha256": "72ac77ac8064e262d4c18b5fded6dc2f51a6a6e31944280c63e20a0a90862766"
+    },
+    "assets_verified": 9,
+    "all_assets_downloaded": true,
+    "downloaded_manifests_byte_equal": true
+  },
+  "installation": {
+    "path": "analysis/release-0.10.2-installation.json",
+    "bytes": 2129,
+    "sha256": "57606295ad48bf52248711c5a99ea30f1320a6032a5c34e17d4b93e5b8703ab3"
+  },
+  "subjects": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 22916,
+      "sha256": "5522647b4db1bc3fe3fdef550a32a202e33bb24eeca35ea85c830b11ca9be2c1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2826,
+      "sha256": "716588176ab102cb253ada22018916c65572c9945d2d734afd010f7336a40871"
+    },
+    {
+      "path": "USO.md",
+      "bytes": 69668,
+      "sha256": "1812d7f61b82fad531711dfc92f4c976d127606dc2802b024a68a1f18f680ade"
+    },
+    {
+      "path": "ENTREGA.md",
+      "bytes": 94444,
+      "sha256": "85f1ebe0038577e0f63ff7270a7bb73dd00563ef6cad1e7f7e5eaa09c2458328"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 28876,
+      "sha256": "ea99c8ca089a0c45cdc7ebbb2b34bc51251639d6e7a3f3f706fc3856a4deb2f2"
+    },
+    {
+      "path": "docs/continuacao.md",
+      "bytes": 8589,
+      "sha256": "81390b6a32469e40831f5e010bddf43f0992cb37b256e29c8f43f2089f203e89"
+    },
+    {
+      "path": "docs/source-map.md",
+      "bytes": 40185,
+      "sha256": "2fbcaf3001a44ec34641ef92ad61d2052f4154232a3af4e9d3b452e0fd483afa"
+    },
+    {
+      "path": "analysis/version-0.10.2-validation.md",
+      "bytes": 11305,
+      "sha256": "b71eff15e0c41420179c5612adb718d1ad1ac7a0593daf8801220a375750874b"
+    }
+  ],
+  "frozen": {
+    "compiled_input_manifest": {
+      "path": "analysis/release-0.10.2-engine-inputs.json",
+      "bytes": 893191,
+      "sha256": "d63f23d496c0172f1b0a2d328c9d15f929f7eb9bad826bc7dffb02568093d7c5"
+    },
+    "release_assets_modified": false,
+    "release_tag_modified": false,
+    "cleanup_performed": false
+  },
+  "scope": "Only branch documentation, public receipts and delivery inventory. Published binaries, source ZIP, notes, tag and historical 0.10.1 assets remain unchanged."
+}

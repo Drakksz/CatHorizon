@@ -1,6 +1,6 @@
-# CatHorizon 0.10.2 — validação do candidato
+# CatHorizon 0.10.2 — validação da entrega
 
-Estado documental em **2026-12-16**. **QA compilado, QA nativo final, conferência da distribuição e instalação GUI passaram**. A publicação permanece pendente; o Source ZIP e os manifestos serão reempacotados/reconferidos após estes ajustes. Os resultados abaixo não registram stable/latest, upload ou paridade global concluídos.
+Estado documental em **2026-12-16**. **QA compilado, QA nativo final, distribuição, instalação GUI e publicação conferidos**. O [recibo remoto](release-0.10.2-publication-verification.json) confirma stable/latest, 9/9 anexos baixados e conferidos e dois manifestos iguais byte a byte. Os resultados têm os alcances abaixo e não estabelecem paridade global. Esta revisão posterior atualiza somente a branch; o anexo publicado desta validação preserva os bytes do freeze da release.
 
 ## Artefatos identificados
 
@@ -10,8 +10,9 @@ Estado documental em **2026-12-16**. **QA compilado, QA nativo final, conferênc
 | [Manifesto dos inputs compilados](release-0.10.2-engine-inputs.json) | 893.191 | `d63f23d496c0172f1b0a2d328c9d15f929f7eb9bad826bc7dffb02568093d7c5` |
 | Host `dist/native/CatHorizon.exe` | 2.168.832 | `3d54ec8a261121cabd6b51b3c25b89aa2a633619d7a1058a39b8a0607798791c` |
 | Setup instalado `dist/release-0.10.2/CatHorizon-Setup.exe` | 352.745.472 | `ff73f6bc4b1f98445ee4d481fabf10a9aaa19c09eb2b0fdf584b3b519cca444a` |
+| Source ZIP publicado `CatHorizon-Source.zip` | 88.469.028 | `f635e34fb7e1941a0fe1cb6f4ddd80622d6a68d4f2ade8d5357945ebeaba9b15` |
 
-O manifesto identifica `0.10.2`, variante `v5`, **1.830 fontes e 2.986 assets**, e mantém `runtime_parity_verified=false`. Tamanho e SHA-256 do Setup foram conferidos diretamente durante a atualização documental. A distribuição final usa `dist/release-0.10.2` e passou com Python 3.13. A tentativa inicial com Python 3.14 produziu ZIP diferente e permanece registrada como falha, com seu output preservado. O Source ZIP será reempacotado após estes ajustes; sua identidade e a conferência final precisam acompanhar o repack. A instalação GUI já concluiu; a publicação continua pendente.
+O manifesto identifica `0.10.2`, variante `v5`, **1.830 fontes e 2.986 assets**, e mantém `runtime_parity_verified=false`. A distribuição final em `dist/release-0.10.2` passou com Python 3.13, incluindo o repack pré-publicação do Source ZIP. A tentativa inicial com Python 3.14 produziu ZIP diferente e permanece registrada como falha, com seu output preservado. O Setup entregue em `Desktop/CatHorizon-0.10.2/CatHorizon-Setup.exe` tem os mesmos 352.745.472 bytes e SHA-256 do anexo conferido.
 
 ## Resultados executados
 
@@ -70,13 +71,14 @@ O diagnóstico observou uma resposta do core remoto a um prompt sintético. Essa
 
 O core remoto do Enhancer permaneceu sem alterações nesta correção. Provider, protocolo, esforço, OFF, original, revisão editável, fila e cancelamento foram preservados. A revisão local é explicitamente identificada como sem IA; tentar novamente exige ação remota explícita e aguarda envio manual.
 
-## Fechamento pendente
+## Publicação e entrega conferidas
 
-1. Reempacotar o Source ZIP após estes ajustes documentais, atualizar as identidades dos manifestos finais e repetir `py -3.13 -B tools/verify_release.py dist/release-0.10.2` e `bun tools/check_0102_updater.ts dist/release-0.10.2`. A conferência anterior com Python 3.13 passou; a nova conferência deve identificar os bytes posteriores ao repack. Esta edição documental não executa os comandos de distribuição.
-2. Revisar a seleção pública, gerar o snapshot autorizado e registrar commit/tag/anexos. Conferir os anexos remotos por tamanho/SHA-256 e comparar `release.json`/`SHA256SUMS` baixados byte a byte. A publicação permanece pendente.
+O [verificador remoto](release-0.10.2-publication-verification.json) concluiu com `success=true` em `2026-12-17T02:17:20Z`, ainda 2026-12-16 local. A release `485731804` é stable/latest (`draft=false`, `prerelease=false`, `is_latest=true`); a tag `v0.10.2` aponta ao commit `61e0983e30ce0735f7ce1d5af1d1ee05102a9d4b`.
+
+Todos os **9/9 anexos foram baixados e conferidos por tamanho e SHA-256**. `release.json` e `SHA256SUMS` baixados coincidem byte a byte com os manifestos selecionados. O recibo confirma a lista exata de anexos e reconferiu metadados remotos e inputs locais após os downloads. Instalação e runtime permanecem demonstrados pelos recibos próprios, sem inferência a partir do upload.
 
 ## Identidade documental e histórico
 
-README, ENTREGA, AGENTS, continuação, estas notas e esta validação foram escritos após o freeze dos inputs compilados e dos recibos de build. O Source ZIP ainda não publicado será reempacotado com identidade própria; preserve manifesto compilado, selos e binários. Mudança posterior exige recibo compatível e preservação da evidência anterior.
+Esta revisão de README, USO, ENTREGA, AGENTS, guias e validação, junto aos recibos pós-publicação, atualiza somente a branch, com identidade própria. **Tag, Source ZIP, notas e os nove anexos publicados permanecem imutáveis**; o anexo publicado `version-0.10.2-validation.md` tem 10.900 bytes e SHA-256 `448534bacff42f71cb77c7a15b296cbaa84b9a6a6356bd181712c03e0f5c92cb`. Seus bytes retratam o freeze pré-publicação, não esta revisão da branch. Manifesto compilado, selos e binários não são regravados.
 
 A entrega, a tag, os anexos e a limpeza da `0.10.1` permanecem históricos. As seções inferiores de ENTREGA foram preservadas byte a byte. Consulte o [guia de continuação](../docs/continuacao.md) para retomar pelo estado real, sem repetir operações já concluídas pelo coordenador.

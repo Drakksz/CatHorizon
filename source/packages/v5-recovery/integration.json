@@ -22969,7 +22969,7 @@
     }
   ],
   "sourceArchive": {
-    "requiredInputFiles": 5074,
+    "requiredInputFiles": 5076,
     "missingOrExcluded": [],
     "externalRecoveredTreeRequiredForBuild": false,
     "compiledInputManifest": "analysis/release-0.10.2-engine-inputs.json",
@@ -23436,6 +23436,15 @@
       "publicReportSanitized": false
     },
     {
+      "path": "analysis/release-0.10.2-docs-published.json",
+      "sha256": "b40fd4583b2e5b8fa5e5d9481fc4f7e44fa54548f332d454a1e889f771944c55",
+      "bytes": 2488,
+      "reason": "Completed 0.10.2 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "b40fd4583b2e5b8fa5e5d9481fc4f7e44fa54548f332d454a1e889f771944c55",
+      "localBytes": 2488,
+      "publicReportSanitized": false
+    },
+    {
       "path": "analysis/release-0.10.2-independent-authorship.json",
       "sha256": "c63040ee1bf06b6a068227586ad21683483df578ba18903425e74153989c2586",
       "bytes": 807,
@@ -23469,6 +23478,15 @@
       "reason": "Completed 0.10.2 evidence selected by the coordinator; retain scope and failures",
       "localSha256": "d9c8bde67e48b3c742429cf74aa0d04e028c1ecb9d97e3253223ac4289c8cbd1",
       "localBytes": 6123,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.10.2-publication-verification.json",
+      "sha256": "72ac77ac8064e262d4c18b5fded6dc2f51a6a6e31944280c63e20a0a90862766",
+      "bytes": 5992,
+      "reason": "Completed 0.10.2 evidence selected by the coordinator; retain scope and failures",
+      "localSha256": "72ac77ac8064e262d4c18b5fded6dc2f51a6a6e31944280c63e20a0a90862766",
+      "localBytes": 5992,
       "publicReportSanitized": false
     },
     {
@@ -25957,11 +25975,11 @@
     },
     {
       "path": "analysis/version-0.10.2-validation.md",
-      "sha256": "448534bacff42f71cb77c7a15b296cbaa84b9a6a6356bd181712c03e0f5c92cb",
-      "bytes": 10900,
+      "sha256": "b71eff15e0c41420179c5612adb718d1ad1ac7a0593daf8801220a375750874b",
+      "bytes": 11305,
       "reason": "Completed 0.10.2 evidence selected by the coordinator; retain scope and failures",
-      "localSha256": "448534bacff42f71cb77c7a15b296cbaa84b9a6a6356bd181712c03e0f5c92cb",
-      "localBytes": 10900,
+      "localSha256": "b71eff15e0c41420179c5612adb718d1ad1ac7a0593daf8801220a375750874b",
+      "localBytes": 11305,
       "publicReportSanitized": false
     },
     {

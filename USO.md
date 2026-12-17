@@ -2,7 +2,7 @@
 
 Em [Releases](https://github.com/Drakksz/CatHorizon/releases), confira a versão e baixe `CatHorizon-Setup.exe` para Windows x64. O instalador já inclui o conteúdo de `CatHorizon-Payload.zip`. [Como conferir o download](ENTREGA.md#conferir-o-download).
 
-Este guia descreve a `0.10.2`, com QA compilado e nativo aprovado, distribuição conferida e [instalação GUI concluída em 100%](analysis/release-0.10.2-installation.json), com 39/39 arquivos do payload iguais aos instalados. A publicação permanece pendente; confira o estado e os artefatos na [entrega](ENTREGA.md) e na [validação](analysis/version-0.10.2-validation.md).
+Este guia descreve a `0.10.2`, [publicada stable/latest e conferida](analysis/release-0.10.2-publication-verification.json), com QA compilado e nativo aprovado e [instalação GUI concluída em 100%](analysis/release-0.10.2-installation.json), com 39/39 arquivos do payload iguais aos instalados. O Setup conferido está em `Desktop/CatHorizon-0.10.2/CatHorizon-Setup.exe`; confira suas identidades na [entrega](ENTREGA.md) e na [validação](analysis/version-0.10.2-validation.md). Estes textos posteriores atualizam somente a branch; tag, Source ZIP e anexos publicados permanecem imutáveis.
 
 ## Abrir pelo PowerShell
 

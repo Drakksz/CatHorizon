@@ -8,13 +8,13 @@
   "files": [
     {
       "path": "AGENTS.md",
-      "size": 22484,
-      "sha256": "2b71317d2a46d602b9295fdb5671fbfdda90b3ea76e17086fdc7c5845a7db316"
+      "size": 22916,
+      "sha256": "5522647b4db1bc3fe3fdef550a32a202e33bb24eeca35ea85c830b11ca9be2c1"
     },
     {
       "path": "ENTREGA.md",
-      "size": 94442,
-      "sha256": "cdfcf2d9ca400ecb549216e402df557018b7a417ab921e06da2e092e03587b46"
+      "size": 94444,
+      "sha256": "85f1ebe0038577e0f63ff7270a7bb73dd00563ef6cad1e7f7e5eaa09c2458328"
     },
     {
       "path": "LICENSE",
@@ -23,13 +23,13 @@
     },
     {
       "path": "README.md",
-      "size": 2894,
-      "sha256": "8044df6ebe1937f80c2d6b84b849bed6302e4f065230f5ada81a2f9bb30a6e0d"
+      "size": 2826,
+      "sha256": "716588176ab102cb253ada22018916c65572c9945d2d734afd010f7336a40871"
     },
     {
       "path": "USO.md",
-      "size": 69453,
-      "sha256": "6156d3588dc43367070a2c8123803ce95d67d3fe108e950388801ebbf73d3b47"
+      "size": 69668,
+      "sha256": "1812d7f61b82fad531711dfc92f4c976d127606dc2802b024a68a1f18f680ade"
     },
     {
       "path": "analysis/AGENTS-0.10.1-anterior.md",
@@ -1267,6 +1267,11 @@
       "sha256": "f0929b81dd8a366527886798cbdbc10cf77a56dcec618c3b29e9d22d90502c98"
     },
     {
+      "path": "analysis/release-0.10.2-docs-published.json",
+      "size": 2488,
+      "sha256": "b40fd4583b2e5b8fa5e5d9481fc4f7e44fa54548f332d454a1e889f771944c55"
+    },
+    {
       "path": "analysis/release-0.10.2-engine-inputs.json",
       "size": 893191,
       "sha256": "d63f23d496c0172f1b0a2d328c9d15f929f7eb9bad826bc7dffb02568093d7c5"
@@ -1290,6 +1295,11 @@
       "path": "analysis/release-0.10.2-publication-tools.json",
       "size": 6123,
       "sha256": "d9c8bde67e48b3c742429cf74aa0d04e028c1ecb9d97e3253223ac4289c8cbd1"
+    },
+    {
+      "path": "analysis/release-0.10.2-publication-verification.json",
+      "size": 5992,
+      "sha256": "72ac77ac8064e262d4c18b5fded6dc2f51a6a6e31944280c63e20a0a90862766"
     },
     {
       "path": "analysis/release-0.10.2-qa.json",
@@ -3673,8 +3683,8 @@
     },
     {
       "path": "analysis/version-0.10.2-validation.md",
-      "size": 10900,
-      "sha256": "448534bacff42f71cb77c7a15b296cbaa84b9a6a6356bd181712c03e0f5c92cb"
+      "size": 11305,
+      "sha256": "b71eff15e0c41420179c5612adb718d1ad1ac7a0593daf8801220a375750874b"
     },
     {
       "path": "analysis/version-0.2.0-validation.md",
@@ -3843,18 +3853,18 @@
     },
     {
       "path": "docs/README.md",
-      "size": 28674,
-      "sha256": "a48cec2800f5f2ba45180beb72a1988cc18328c591c67465cb9e14d17cfa18b2"
+      "size": 28876,
+      "sha256": "ea99c8ca089a0c45cdc7ebbb2b34bc51251639d6e7a3f3f706fc3856a4deb2f2"
     },
     {
       "path": "docs/continuacao.md",
-      "size": 8310,
-      "sha256": "2f06f521a47c43ce2fd729d5a47dd1d0b5bc6e83a8c39feb1e629eeea102db9b"
+      "size": 8589,
+      "sha256": "81390b6a32469e40831f5e010bddf43f0992cb37b256e29c8f43f2089f203e89"
     },
     {
       "path": "docs/source-map.md",
-      "size": 39979,
-      "sha256": "c1dc9328c6d7d77d617e90f70e7e7231f0f94d0e607d978b6618dd6ff0920576"
+      "size": 40185,
+      "sha256": "2fbcaf3001a44ec34641ef92ad61d2052f4154232a3af4e9d3b452e0fd483afa"
     },
     {
       "path": "native/desktop/Cargo.lock",
@@ -46828,8 +46838,8 @@
     },
     {
       "path": "source/packages/v5-recovery/integration.json",
-      "size": 1455926,
-      "sha256": "2673c05088c4f88179a2de458b94033a207c8886a97948550c8aa22a07ded6e7"
+      "size": 1456798,
+      "sha256": "05c863a156f797ef4d476c06c08ae986f2c098fb99cdf60332d1ac6820f506bc"
     },
     {
       "path": "source/packages/v5-recovery/provenance.json",
