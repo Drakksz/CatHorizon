@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "version": "0.10.4",
+  "phase": "validated-local-reinstallation",
+  "recorded_at_utc": "2026-12-18T02:55:18.708841+00:00",
+  "success": true,
+  "installation": "%LOCALAPPDATA%/Programs/CatHorizon",
+  "setup": {
+    "bytes": 355227136,
+    "sha256": "cfcdb1d2a50004c8ed2ff3eaed99b1d053c5ebb5c54d31ef72e91a79d4f33f21"
+  },
+  "mode": "native-installer-library-direct",
+  "mode_note": "Executed cathorizon_installer::windows::install on the verified CatHorizon-Payload.zip embedded in CatHorizon-Setup.exe because Edge WebView2 159.0.4402.55 ignored WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS for headless CDP automation.",
+  "options": {
+    "optimized_connection": false,
+    "desktop_shortcut": true,
+    "terminal_command": true
+  },
+  "installed_payload": {
+    "matched": 39,
+    "total": 39,
+    "all_exact": true,
+    "host_version_output": "CatHorizon 0.10.4+local",
+    "engine_version_output": "cathorizon v0.10.4"
+  },
+  "profile_preservation": {
+    "private_profile_selected": false,
+    "private_contents_read": false,
+    "scope": "Program files verified; no personal profile fingerprint or global byte equality is claimed."
+  },
+  "limits": [
+    "Interactive product window was not launched automatically after installation; host and engine --version commands were verified.",
+    "No WARP installation or route change selected.",
+    "Previous installation backup retained; no cleanup performed."
+  ]
+}

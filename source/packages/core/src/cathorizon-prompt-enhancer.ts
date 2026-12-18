@@ -268,9 +268,13 @@ const heading = Object.values(labels).flatMap((language) => Object.values(langua
 const briefBoundary = new RegExp(`(?:^|\\s)(?:## (?:${heading}) |(?:${heading}): )|</?(?:${Object.keys(labels.pt).join("|")})>|(?<=[.!?])\\s+`, "i")
 
 // Only reuse a simple noun phrase explicitly named by the latest user. Never copy an assistant proposal.
+const headingPrefix = new RegExp(`^(?:##\\s+(?:${heading})\\s+|(?:${heading}):\\s+)`, "i")
 function scopeTarget(plan: DraftPlan, lang: Language) {
   const prior = plan.history.findLast((turn) => turn.role === "user")
-  const [subject, ...details] = currentTopic(prior?.text ?? "").split(briefBoundary).map((part) => part.trim()).filter(Boolean)
+  const [subject, ...details] = currentTopic(prior?.text ?? "")
+    .split(briefBoundary)
+    .map((part) => part.trim().replace(headingPrefix, "").trim())
+    .filter(Boolean)
   if (!subject) return
   if (details.some((line) => !sectionFor(line) || promptAction(line)?.intent === "implement")) return
   if (lang === "pt") {

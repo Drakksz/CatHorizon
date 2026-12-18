@@ -2,7 +2,20 @@
 
 ## Prompt para o próximo chat
 
-Copie o bloco abaixo. A entrega 0.10.3 terminou; não retome as pendências históricas dos registros seguintes.
+Copie o bloco abaixo. A entrega `0.10.4` foi instalada e está sendo publicada; preserve as releases históricas `0.10.3`, `0.10.2` e `0.10.1`.
+
+```text
+Continue o CatHorizon em:
+C:\Users\Drakksz\Desktop\Nova pasta (6)\CatHorizon
+
+Leia AGENTS.md e docs/continuacao.md. Confira github/ e os recibos finais.
+A 0.10.4 está instalada em %LOCALAPPDATA%\Programs\CatHorizon (39/39 arquivos idênticos, host CatHorizon 0.10.4+local, motor cathorizon v0.10.4) e publicada em v0.10.4. Foram aplicados: correção de lag na troca de abas, pets Auto JB redesenhados, seta para baixo mantendo os pets visíveis, melhorias no Prompt Enhancer, painel Acesso e Permissões nativo nos temas escuro/claro/Studio/Auto JB e Auto-Compact adaptativo (UI e contexto).
+Use mais de cinco auxiliares em rodízio conforme o limite simultâneo para nova tarefa funcional. Responda em pt-BR, de forma curta. Trabalhe na árvore principal; github/ é o snapshot público com Git próprio.
+Preserve perfil, conversas, rascunhos e WIRE_VERSION=2.3.0. Não encerre nem reinstale o aplicativo sem novo pedido. Não repita publicação, build ou limpeza concluídos; não altere tags ou anexos publicados.
+Confira o estado atual e aguarde minha próxima tarefa.
+```
+
+## Registro anterior — 0.10.3 instalada e publicada
 
 ```text
 Continue o CatHorizon em:

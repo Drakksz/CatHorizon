@@ -121,8 +121,25 @@ function references(documents) {
   return keys;
 }
 
-async function readDrafts(editors) {
-  if (!editors.documents.size) return {documents: [], blobs: []};
+const blobBase64Cache = new Map();
+const MAX_BLOB_CACHE = 128;
+let draftsDirty = true;
+let draftsDirtyVersion = 0;
+let cachedDraftSignature = '';
+let cachedDraftResult = {documents: [], blobs: []};
+
+async function readDrafts(editors, force = false) {
+  const startVersion = draftsDirtyVersion;
+  if (!editors.documents.size) {
+    if (draftsDirtyVersion === startVersion) draftsDirty = false;
+    cachedDraftSignature = '';
+    cachedDraftResult = {documents: [], blobs: []};
+    return cachedDraftResult;
+  }
+  const sig = [...editors.documents].sort().join('\n');
+  if (!force && !draftsDirty && sig === cachedDraftSignature) {
+    return cachedDraftResult;
+  }
   const db = await drafts();
   const tx = db.transaction(['documents', 'blobs']);
   const store = tx.objectStore('documents');
@@ -131,13 +148,32 @@ async function readDrafts(editors) {
   const ids = [...references(documents)];
   const objects = await Promise.all(ids.map(key => result(tx.objectStore('blobs').get(key))));
   // Large texts use the same content-addressed blob store as file attachments.
-  if (objects.reduce((n, blob) => n + blob.size, 0) > limit * 0.75) throw Error('Workspace too large');
-  const blobs = await Promise.all(objects.map(async (blob, index) => {
+  if (objects.reduce((n, blob) => n + (blob?.size || 0), 0) > limit * 0.75) throw Error('Workspace too large');
+  const blobs = (await Promise.all(objects.map(async (blob, index) => {
+    if (!blob) return null;
+    const key = ids[index];
+    const cached = blobBase64Cache.get(key);
+    if (cached && cached.size === blob.size && cached.type === blob.type) {
+      blobBase64Cache.delete(key);
+      blobBase64Cache.set(key, cached);
+      return [key, blob.type, cached.encoded];
+    }
     const bytes = new Uint8Array(await blob.arrayBuffer());
     let text = '';
     for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i + 8192));
-    return [ids[index], blob.type, btoa(text)];
-  }));
+    const encoded = btoa(text);
+    if (blobBase64Cache.size >= MAX_BLOB_CACHE) {
+      const oldest = blobBase64Cache.keys().next().value;
+      if (oldest !== undefined) blobBase64Cache.delete(oldest);
+    }
+    blobBase64Cache.set(key, {size: blob.size, type: blob.type, encoded});
+    return [key, blob.type, encoded];
+  }))).filter(Boolean);
+  if (draftsDirtyVersion === startVersion) {
+    draftsDirty = false;
+    cachedDraftSignature = sig;
+    cachedDraftResult = {documents, blobs};
+  }
   return {documents, blobs};
 }
 
@@ -354,9 +390,16 @@ export function workspaceRecovery(home, manager, transition) {
   };
 }
 
-function changed() {
+function changed(debounceMs = 650) {
   revision++;
-  if (usable && !scheduled) scheduled = setTimeout(() => { scheduled = undefined; void flushWorkspace(); }, 650);
+  if (!usable) return;
+  if (scheduled) clearTimeout(scheduled);
+  scheduled = setTimeout(() => {
+    scheduled = undefined;
+    const run = () => { void flushWorkspace(false); };
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(run, {timeout: 350});
+    else run();
+  }, debounceMs);
 }
 
 // Observe the committed Tabs store, not the debounced localStorage mirror or
@@ -411,9 +454,11 @@ export function workspaceKey(key) {
 // edits a draft immediately after opening it. Never report an early success.
 export function trackWorkspaceWrite(key, operation) {
   if (!host()?.workspaceSet || !workspaceKey(key)) return;
+  if (key.endsWith(':prompt')) { draftsDirty = true; draftsDirtyVersion++; }
   const done = ok => {
     if (ok === false) failed.add(key);
     else failed.delete(key);
+    if (key.endsWith(':prompt')) { draftsDirty = true; draftsDirtyVersion++; }
     changed();
   };
   if (!(operation instanceof Promise)) return done(operation);
@@ -421,7 +466,7 @@ export function trackWorkspaceWrite(key, operation) {
   pending.add(write);
 }
 
-async function persist() {
+async function persist(forceDrafts = false) {
   do {
     for (const writer of writers) writer();
     if (pending.size) await Promise.all([...pending]);
@@ -429,7 +474,7 @@ async function persist() {
     if (pending.size) continue;
     if (failed.size) return false;
     const start = revision;
-    if (savedRevision === start) return true;
+    if (savedRevision === start && !forceDrafts) return true;
     if (!workspace) return false;
     // An initial empty mount is not a close. In particular, do not replace a
     // previous snapshot or manufacture one on a first visit to Home.
@@ -441,7 +486,7 @@ async function persist() {
     const panes = tabs.map(tab => regions[tabKey(tab)] ?? null);
     const editors = openEditors(tabs, info);
     const snapshot = {version: 1, tabs, active, info, panes,
-      choices: readSelections(editors), ...await readDrafts(editors)};
+      choices: readSelections(editors), ...await readDrafts(editors, forceDrafts)};
     if (!tabs.length) snapshot.closedAll = true;
     if (start !== revision || pending.size) continue;
     const bytes = JSON.stringify(snapshot);
@@ -452,15 +497,18 @@ async function persist() {
       lastWrite = bytes;
     }
     savedRevision = start;
+    forceDrafts = false;
     for (const writer of writers) writer();
   } while (pending.size || revision !== savedRevision);
   return true;
 }
 
 let saving;
-function flushWorkspace() {
+function flushWorkspace(forceDrafts = true) {
   if (!usable) return Promise.resolve(false);
-  return saving ??= persist().catch(() => false).finally(() => { saving = undefined; });
+  if (scheduled) { clearTimeout(scheduled); scheduled = undefined; }
+  if (forceDrafts) { draftsDirty = true; draftsDirtyVersion++; }
+  return saving ??= persist(forceDrafts).catch(() => false).finally(() => { saving = undefined; });
 }
 
 async function bounded(operation, ms) {

@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$EngineCli,
     [string]$NativeDesktop,
@@ -9,7 +9,7 @@ param(
     [string]$SourceBuildInputs,
     [string]$InstallerPath,
     [string]$InstallerSha256,
-    [string]$Version = '0.10.3',
+    [string]$Version = '0.10.4',
     [string]$OutputDirectory
 )
 

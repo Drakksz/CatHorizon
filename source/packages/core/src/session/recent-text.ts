@@ -3,9 +3,9 @@ export * as SessionRecentText from "./recent-text.js"
 import type { SessionMessage } from "./message.js"
 import type { SessionStored } from "./stored.js"
 
-const TOOL_OUTPUT_MAX_CHARS = 600
+const TOOL_OUTPUT_MAX_CHARS = 1_250
 const TOOL_INPUT_MAX_CHARS = 420
-const RECENT_KEPT_MAX_CHARS = 10_000
+const RECENT_KEPT_MAX_CHARS = 24_000
 
 /**
  * The text of the messages a summary compaction kept verbatim. History rebuilds it from `metadata.keepID`;

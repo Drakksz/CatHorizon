@@ -72,6 +72,10 @@ type ToolAggregate = {
 
 const decodeUsage = Schema.decodeUnknownOption(SessionEvent.UsageRecorded.data)
 const Window = 31 * 24 * 60 * 60 * 1_000
+const STATS_CACHE_TTL_MS = 30_000
+const STATS_CACHE_OPEN_END_TTL_MS = 5_000
+const STATS_CACHE_MAX = 32
+const statsCacheByDb = new WeakMap<object, Map<string, { stamp: string; expiresAt: number; result: unknown }>>()
 
 export class InvalidRangeError extends Schema.TaggedError<InvalidRangeError>()("SessionStats.InvalidRangeError", {
   from: Schema.Finite,
@@ -80,8 +84,34 @@ export class InvalidRangeError extends Schema.TaggedError<InvalidRangeError>()("
 
 export const get = Effect.fn("SessionStats.get")(function* (input: Input = {}) {
   const db = (yield* Database.Service).db
-  const to = input.to ?? Date.now()
+  const now = Date.now()
+  const to = input.to ?? now
   if (input.from !== undefined && input.from >= to) return yield* new InvalidRangeError({ from: input.from, to })
+  const toolMode = input.tools ?? "summary"
+  const stampRow = yield* db
+    .get<{ sc: number; su: number | null; mc: number; mt: number | null; pc: number; ec: number }>(
+      sql`
+      SELECT
+        (SELECT count(*) FROM ${SessionTable}) AS sc,
+        (SELECT max(time_updated) FROM ${SessionTable}) AS su,
+        (SELECT count(*) FROM ${SessionMessageTable}) AS mc,
+        (SELECT max(time_created) FROM ${SessionMessageTable}) AS mt,
+        (SELECT count(*) FROM ${SessionPartTable}) AS pc,
+        (SELECT count(*) FROM ${EventTable}) AS ec
+    `,
+    )
+    .pipe(Effect.orDie)
+  const stamp = `${stampRow?.sc ?? 0}:${stampRow?.su ?? 0}:${stampRow?.mc ?? 0}:${stampRow?.mt ?? 0}:${stampRow?.pc ?? 0}:${stampRow?.ec ?? 0}`
+  const cacheKey = JSON.stringify([input.projectID ?? null, input.timezone ?? null, toolMode, input.from ?? null, input.to ?? "now"])
+  let dbCache = statsCacheByDb.get(db)
+  if (!dbCache) {
+    dbCache = new Map()
+    statsCacheByDb.set(db, dbCache)
+  }
+  const hit = dbCache.get(cacheKey)
+  if (hit && hit.stamp === stamp && hit.expiresAt > now) {
+    return hit.result as any
+  }
   const project = input.projectID === undefined ? sql`` : sql`AND session.project_id = ${input.projectID}`
   const from =
     input.from ??
@@ -100,7 +130,6 @@ export const get = Effect.fn("SessionStats.get")(function* (input: Input = {}) {
       .pipe(Effect.orDie))?.time ??
     to
   const ranges = windows(from, to)
-  const toolMode = input.tools ?? "summary"
   const sessions = new Set<string>()
   const subagents = new Set<string>()
   const activity = new Map<string, number>()
@@ -346,7 +375,7 @@ export const get = Effect.fn("SessionStats.get")(function* (input: Input = {}) {
   })
 
   const days = [...activity.entries()].sort(([a], [b]) => a.localeCompare(b))
-  return {
+  const computed = {
     range: { from: DateTime.makeUnsafe(from), to: DateTime.makeUnsafe(to) },
     sessions: sessions.size,
     subagents: subagents.size,
@@ -380,6 +409,13 @@ export const get = Effect.fn("SessionStats.get")(function* (input: Input = {}) {
       .sort((a, b) => TokenUsage.total(b.tokens) - TokenUsage.total(a.tokens))
       .map((model) => ({ ...model, cost: Money.USD.make(model.cost) })),
   }
+  if (dbCache.size >= STATS_CACHE_MAX) {
+    const oldest = dbCache.keys().next().value
+    if (oldest !== undefined) dbCache.delete(oldest)
+  }
+  const ttl = input.to === undefined ? STATS_CACHE_OPEN_END_TTL_MS : STATS_CACHE_TTL_MS
+  dbCache.set(cacheKey, { stamp, expiresAt: Date.now() + ttl, result: computed })
+  return computed
 })
 
 function windows(from: number, to: number) {

@@ -305,8 +305,13 @@ function ue(e) {
     }
     e !== w && (w = e, x(!0), T && clearTimeout(T), T = setTimeout(() => x(!1), 650));
   }), o(() => {
+    const pref = pet();
+    const visible = pref.enabled && !pref.duo && ['cat', 'dog'].includes(pref.primary) &&
+      typeof document < 'u' && document.documentElement?.dataset?.chPetRenderer !== 'studio';
+    if (!visible) return;
     let e = S(),
       n = setInterval(() => {
+        if (document.hidden || document.documentElement?.dataset?.chPetRenderer === 'studio') return;
         p(e => (e + 1) % 8), e === `walking` && g(e => {
           if (_()) {
             let t = e - 6;

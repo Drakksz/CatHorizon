@@ -1,4 +1,15 @@
-# CatHorizon 0.10.3 — entrega Windows x64
+# CatHorizon 0.10.4 — entrega Windows x64
+
+A `0.10.4` foi compilada com Bun 1.4.4 e Rust/MSVC x64, verificada integralmente (`verify_release.py`) e instalada localmente em `%LOCALAPPDATA%/Programs/CatHorizon` com **39/39 arquivos** do payload idênticos (`CatHorizon 0.10.4+local` e `cathorizon v0.10.4`). Consulte as [notas 0.10.4](analysis/release-0.10.4-release-notes.md), a [validação](analysis/version-0.10.4-validation.md) e o [recibo de instalação](analysis/release-0.10.4-installation.json).
+
+| Item | Identidade conferida |
+| --- | --- |
+| Setup (`CatHorizon-Setup.exe`) | `355.227.136` bytes; SHA-256 `cfcdb1d2a50004c8ed2ff3eaed99b1d053c5ebb5c54d31ef72e91a79d4f33f21` |
+| Payload (`CatHorizon-Payload.zip`) | `353.419.023` bytes; SHA-256 `74e904e0fcc6d6feb2e39524a41f8a7ee1bdbc5419a9e222b3ce219c09dc717a` |
+| Motor (`opencode.exe`) | `310.260.224` bytes; SHA-256 `a68a9300b30424e17b261b3c7f8354e65a55efa4b6da0b73fcc2d0a618b0ead5` |
+| Manifesto compilado | `analysis/release-0.10.4-engine-inputs.json`, `893.193` bytes; SHA-256 `21abaa4b96552a66d6c4d3e1f72d52cc59621355589622cee0b4badcd9388ca8` |
+
+## Histórico — CatHorizon 0.10.3 — entrega Windows x64
 
 A 0.10.3 foi publicada stable/latest no commit 9eba26862c568abfadcb0f7d6362e9e8f725173f, release 487238295. O [recibo remoto](analysis/release-0.10.3-publication-verification.json) confirma nove anexos baixados e iguais por tamanho/SHA-256, com ambos os manifestos idênticos byte a byte. A instalação local foi concluída e verificada. Setup disponível também em Desktop/CatHorizon-0.10.3/CatHorizon-Setup.exe.
 

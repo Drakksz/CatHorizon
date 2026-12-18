@@ -13,7 +13,9 @@ import {
 } from "./cathorizon-prompt-enhancer.js"
 export type { PromptTurn, RecentHistoryTurn } from "./cathorizon-prompt-enhancer.js"
 
-const STATE_FILE = path.join(Global.Path.data, "gambiarra-prompt-enhancer.json")
+function stateFilePath(): string {
+  return path.join(Global.Path.data, "gambiarra-prompt-enhancer.json")
+}
 const MAX_CUSTOM_INSTRUCTIONS = 16_000
 
 export type PromptEnhancerMode = "auto" | "architect" | "surgical" | "ultra"
@@ -160,11 +162,12 @@ export function isValidMode(v: unknown): v is PromptEnhancerMode {
 }
 
 let cachedState: PromptEnhancerState | undefined
+let cachedStatePath: string | undefined
 
-function loadStateFromDisk(): PromptEnhancerState {
+function loadStateFromDisk(filePath = stateFilePath()): PromptEnhancerState {
   try {
-    if (fs.existsSync(STATE_FILE)) {
-      const parsed = JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) as Partial<PromptEnhancerState>
+    if (fs.existsSync(filePath)) {
+      const parsed = JSON.parse(fs.readFileSync(filePath, "utf8")) as Partial<PromptEnhancerState>
       return {
         enabled: parsed.enabled === true,
         mode: isValidMode(parsed.mode) ? parsed.mode : "auto",
@@ -181,7 +184,11 @@ function loadStateFromDisk(): PromptEnhancerState {
 }
 
 export function getState(): PromptEnhancerState {
-  if (!cachedState) cachedState = loadStateFromDisk()
+  const filePath = stateFilePath()
+  if (!cachedState || cachedStatePath !== filePath) {
+    cachedState = loadStateFromDisk(filePath)
+    cachedStatePath = filePath
+  }
   return { ...cachedState }
 }
 
@@ -198,8 +205,9 @@ export function updateState(patch: Partial<PromptEnhancerState>): PromptEnhancer
   if (typeof patch.customInstructions === "string") {
     next.customInstructions = patch.customInstructions.slice(0, MAX_CUSTOM_INSTRUCTIONS)
   }
-  fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true })
-  const temporary = `${STATE_FILE}.${crypto.randomUUID()}.tmp`
+  const filePath = stateFilePath()
+  fs.mkdirSync(path.dirname(filePath), { recursive: true })
+  const temporary = `${filePath}.${crypto.randomUUID()}.tmp`
   const fd = fs.openSync(temporary, "wx", 0o600)
   try {
     try {
@@ -207,12 +215,13 @@ export function updateState(patch: Partial<PromptEnhancerState>): PromptEnhancer
     } finally {
       fs.closeSync(fd)
     }
-    fs.renameSync(temporary, STATE_FILE)
+    fs.renameSync(temporary, filePath)
   } catch (error) {
     fs.rmSync(temporary, { force: true })
     throw error
   }
   cachedState = next
+  cachedStatePath = filePath
   return { ...next }
 }
 
@@ -237,7 +246,7 @@ function proseLanguage(prose: string) {
   const ptStrong =
     (
       low.match(
-        /\b(?:faz|fa[çc]a|cria|crie|arruma|conserta|melhora|coloca|adiciona|preciso|quero|deixa|como|para|com|sem|uma|uns|esse|essa|isso|aqui|agora|n[aã]o|sim|tbm|tamb[eé]m|pra|vc|voc[eê]|jogo|tela|bot[aã]o|erro|explique|explica|corrija|implemente|refatore|refatora|arquivos?|sistema|banco|placar|corrida|daora|bonito)\b/g,
+        /\b(?:faz|fa[çc]a|cria|crie|arruma|conserta|melhora|coloca|adiciona|preciso|quero|deixa|como|para|com|sem|uma|uns|esse|essa|isso|aqui|agora|n[aã]o|sim|tbm|tamb[eé]m|pra|vc|voc[eê]|jogo|tela|bot[aã]o|botoes|erro|explique|explica|corrija|corrige|implemente|refatore|refatora|arquivos?|sistema|banco|placar|corrida|daora|bonito|verifica|verifique|checa|cheque|ajusta|ajuste|analisa|analise|revisa|revise|valida|valide|mostra|mostre|lista|liste|busca|busque|procura|procure|atualiza|atualize|muda|mude|troca|troque|tira|tire|limpa|limpe|salva|salve|abre|abra|roda|rode|rotas?|saude|abas?|sess[aã]o|sess[oõ]es|p[aá]ginas?|fun[çc][aã]o|c[oó]digo|projeto|pasta|pelo|pela|pelos|pelas|das|numa|num|sobre|entre|depois|antes|quando|onde|porque|qual|quais|mais|menos|muito|pouco|tudo|nada|outro|outra|novo|nova|mesmo|mesma)\b/g,
       ) ?? []
     ).length + (low.match(/[ãõçáéíóúâêô]/g) ?? []).length
   const enStrong = (
@@ -553,18 +562,9 @@ export function harvestWorkspaceContext(
         timeout: 250,
         stdio: ["ignore", "pipe", "ignore"],
         encoding: "utf8",
+        windowsHide: true,
       }).trim()
       if (branchOut) gitBranch = branchOut
-      const stOut = execFileSync("git", ["status", "--short"], {
-        cwd: directory,
-        timeout: 250,
-        stdio: ["ignore", "pipe", "ignore"],
-        encoding: "utf8",
-      })
-      for (const line of stOut.split(/\r?\n/)) {
-        const trimmed = line.trim()
-        if (trimmed && gitDirtyFiles.length < 10) gitDirtyFiles.push(trimmed)
-      }
     } catch {
       /* ignore */
     }
@@ -670,7 +670,7 @@ function unwrapEnhancedOutput(raw: string): string {
     )
     .replace(/^(?:prompt\s+(?:melhorado|otimizado|aprimorado|enhanced|rewritten)\s*:\s*\n+)/i, "")
     .trim()
-  const fence = /^```(?:markdown|md|xml|text|prompt)?[ \t]*\r?\n([\s\S]*?)\r?\n```$/i.exec(out)
+  const fence = /^```(?:markdown|md|xml|text|txt|plaintext|prompt)?[ \t]*\r?\n([\s\S]*?)\r?\n```$/i.exec(out)
   return fence ? fence[1].trim() : out
 }
 
@@ -679,13 +679,24 @@ export function cleanEnhancedOutput(raw: string): string {
   return unwrapEnhancedOutput(raw).slice(0, MAX_ENHANCED_CHARS).trim()
 }
 
-function references(text: string) {
+const KNOWN_DOTTED_TECH = new Set([
+  "node.js", "next.js", "vue.js", "nuxt.js", "react.js", "express.js", "three.js",
+  "bun.sh", "solid.js", "alpine.js", "svelte.js", "chart.js", "d3.js", "e.g", "i.e",
+])
+
+function references(text: string, stripListMarkers = false) {
+  const source = stripListMarkers ? text.replace(/^[ \t]*\d+[.)][ \t]+/gm, "") : text
   const tokens = /(?:https?:\/\/|@|[a-z]:[\\/]|(?<!\S)[.~]*\/)[^\s`"'<>]+|\b[\w-]+(?:[\\/][\w.-]+)*\.[a-z][\w-]*\b|\b\d+(?:[.,]\d+)*[a-z]*\b%?|--[\w-]+/gi
-  return (text.match(tokens) ?? [])
+  return (source.match(tokens) ?? [])
     .map((token) => token.replace(/[.,;:!?)}\]]+$/, ""))
 }
 
-function preservesLiterals(original: string, text: string, attachments: readonly string[]) {
+function preservesLiterals(
+  original: string,
+  text: string,
+  attachments: readonly string[],
+  allowedContextTokens: readonly string[] = [],
+) {
   const literals = /(```|~~~)[\s\S]*?\1|`[^`\r\n]+`|"[^"\r\n]+"|“[^”\r\n]+”|(?<!\w)'[^'\r\n]+'(?!\w)|\b[\w.]+\([^()\r\n]*\)/gi
   for (const [literal] of original.matchAll(literals)) if (!text.includes(literal)) return false
   const examples = /\b(?:examples?|exemplos?|input|output|entrada|saída)[ \t]*:[^\r\n]*(?:\r?\n[^\r\n]+)*|^[ \t]*(?:(?:export )?(?:const|let|var) \w+\s*[:=]|(?:async )?(?:def|function) \w+\()[^\r\n]*/gim
@@ -693,29 +704,47 @@ function preservesLiterals(original: string, text: string, attachments: readonly
   for (const [identifier] of original.matchAll(/\b[a-z]\w*[A-Z_]\w*\b/g)) {
     if (!text.includes(identifier)) return false
   }
-  const expected = new Set(references(original))
-  const received = new Set(references(text))
-  for (const token of expected) if (!received.has(token)) return false
-  for (const token of received) if (!expected.has(token) && !attachments.includes(token)) return false
+  const expected = new Set(references(original, false))
+  const received = new Set(references(text, true))
+  const allowed = new Set([...attachments, ...allowedContextTokens])
+  for (const token of expected) {
+    if (received.has(token)) continue
+    const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    const flags = KNOWN_DOTTED_TECH.has(token.toLowerCase()) ? "i" : ""
+    if (!new RegExp(`(?<![A-Za-z0-9_.-])${escaped}(?![A-Za-z0-9_.-])`, flags).test(text)) return false
+  }
+  for (const token of received) {
+    if (!expected.has(token) && !allowed.has(token) && !KNOWN_DOTTED_TECH.has(token.toLowerCase())) return false
+  }
   return true
 }
 
 // Reject a lossy candidate before Promise.any can cancel a faithful sibling.
-function preservesDraft(original: string, text: string, plan: DraftPlan, attachments: readonly string[] = []) {
+function preservesDraft(
+  original: string,
+  text: string,
+  plan: DraftPlan,
+  attachments: readonly string[] = [],
+  allowedContextTokens: readonly string[] = [],
+  mode: PromptEnhancerMode = "auto",
+) {
   const size = original.trim().length
   const shortUpdate = plan.kind !== "brief" && size <= 160 && !/[\r\n]/.test(original.trim())
-  if (text.length < (shortUpdate ? 8 : 24) || text.length > MAX_ENHANCED_CHARS || text.length * 2 < size) return false
-  if (shortUpdate && (text.length > size + 90 || /[\r\n]|^#|^<(?:objective|context|requirements|constraints|verification)>/i.test(text))) return false
+  const minLen = shortUpdate ? 8 : Math.min(24, Math.max(10, Math.floor(size * 0.8)))
+  if (text.length < minLen || text.length > MAX_ENHANCED_CHARS || text.length * 2 < size) return false
+  const shortLimit = plan.kind === "update" && mode !== "auto" ? size + 180 : size + 90
+  if (shortUpdate && (text.length > shortLimit || /[\r\n]|^#|^<(?:objective|context|requirements|constraints|verification)>/i.test(text))) return false
   if (plan.kind !== "brief" && !preservesUpdate(original, text, plan)) return false
   if (plan.kind === "correction" && references(original).join("\n") !== references(text).join("\n")) return false
   const failure = /^(?:[!/$]|<\/?think\b|<!doctype|<html\b|\{\s*"error"\s*:|(?:error|erro|http)\s*[:\d]|internal server error|bad gateway|rate limit|too many requests|service unavailable)/i
-  if (failure.test(text) || hasOpenFence(text) || !preservesLiterals(original, text, attachments)) return false
+  if (failure.test(text) || hasOpenFence(text) || !preservesLiterals(original, text, attachments, allowedContextTokens)) return false
   const sections = /<(\/?)(objective|context|requirements|constraints|verification)>/gi
   const open: string[] = []
   const prose = promptProse(text)
   for (const [, closing, section] of prose.matchAll(sections)) {
-    if (!closing) open.push(section)
-    else if (open.pop() !== section) return false
+    const tag = section.toLowerCase()
+    if (!closing) open.push(tag)
+    else if (open.pop() !== tag) return false
   }
   if (open.length) return false
   const before = promptProse(original)
@@ -728,7 +757,12 @@ function preservesDraft(original: string, text: string, plan: DraftPlan, attachm
   if (!language && outputLanguage && !/\p{Script=Latin}/u.test(before)) return false
   const intent = promptAction(before)?.intent
   const next = promptAction(after)?.intent
-  if (intent && next && intent !== "general" && next !== "general" && intent !== next) return false
+  const compatibleIntents = (a: string, b: string) =>
+    a === b ||
+    (a === "debug" && b === "implement") ||
+    (a === "implement" && (b === "debug" || b === "refactor")) ||
+    (a === "refactor" && b === "implement")
+  if (intent && next && intent !== "general" && next !== "general" && !compatibleIntents(intent, next)) return false
   const edits = /\b(?:implemente|corrija|edite|altere|modifique|execute|rode|implement|fix|edit|modify|run)\b/i
   if (intent === "explain") {
     if (!edits.test(before) && edits.test(after)) return false
@@ -752,12 +786,17 @@ function preservesDraft(original: string, text: string, plan: DraftPlan, attachm
   const negative = language === "pt" ? /\b(?:não|nao|sem|nunca|jamais)\b/gi : /\b(?:not|no|never|without|\w+n['’]t)\b/gi
   const lost = (before.match(negative)?.length ?? 0) - (after.match(negative)?.length ?? 0)
   if (lost > 0) {
-    const preserve = /\b(?:sem|without)\s+(?:mudar|alterar|modificar|changing|modifying)\b/i
-    if (lost !== 1 || !preserve.test(before) || !/\b(?:preserv|mant|keep)/i.test(after)) return false
+    const preserve = /\b(?:sem|without)\s+(?:mudar|alterar|modificar|mexer|tocar|changing|modifying|touching)\b/i
+    const symptom = /\b(?:n[aã]o\s+(?:funciona|abre|fecha|carrega|responde|consigo|aparece)|doesn['’]t\s+work|not\s+working|can['’]t)\b/i
+    const prohibition = /\b(?:n[aã]o\s+(?:edite|altere|mude|modifique|remova|apague|toque|mexa)|sem\s+(?:editar|alterar|mudar|modificar)|do\s+not\s+(?:edit|change|modify|remove)|without\s+(?:editing|changing|modifying))\b/i
+    const keptPreserve = preserve.test(before) && /\b(?:preserv|mant|keep)/i.test(after)
+    const rephrasedSymptom = !prohibition.test(before) && symptom.test(before) && /\b(?:falh|erro|bug|problema|corrij|consert|fix|fail|broken|issue)\w*/i.test(after)
+    if (lost !== 1 || (!keptPreserve && !rephrasedSymptom)) return false
   }
-  for (const condition of [/(?:^|\s)(?:só|apenas|somente|exclusivamente|only|solely|exclusively)(?!\p{L})/iu, /\b(?:se|if|unless|exceto|except)\b/i]) {
-    if (condition.test(before) && !condition.test(after)) return false
-  }
+  const exclusivity = /(?:^|\s)(?:só|apenas|somente|exclusivamente|only|solely|exclusively)(?!\p{L})/iu
+  if (exclusivity.test(before) && !exclusivity.test(after)) return false
+  const conditional = /(?:^|[.!?;,]\s*|\b(?:e|ou|mas)\s+)se\s+|\b(?:if|unless|exceto|except)\b/i
+  if (conditional.test(before) && !conditional.test(after)) return false
   return true
 }
 
@@ -766,14 +805,21 @@ type FastBackend = {
   url: string
   model: string
   headers?: Record<string, string>
+  disableThinking?: boolean
+  maxWireChars?: number
 }
 
 const PRIMARY_RACE_BACKENDS: readonly FastBackend[] = [
   {
     id: "kilo-auto",
     url: "https://api.kilo.ai/api/gateway/chat/completions",
-    model: "kilo-auto/free",
-    headers: { "HTTP-Referer": "https://opencode.ai/", "X-Title": "opencode" },
+    model: "stealth/tinsel-alpha",
+    headers: {
+      Authorization: "Bearer anonymous",
+      "HTTP-Referer": "https://opencode.ai/",
+      "X-Title": "opencode",
+    },
+    disableThinking: true,
   },
   {
     id: "vireonix",
@@ -786,12 +832,14 @@ const SECONDARY_FALLBACK_BACKENDS: readonly FastBackend[] = [
   {
     id: "pollinations",
     url: "https://text.pollinations.ai/openai",
-    model: "openai",
+    model: "openai-fast",
+    maxWireChars: 14_500,
   },
   {
     id: "ovhcloud",
     url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
     model: "Qwen3.5-9B",
+    disableThinking: true,
   },
 ]
 
@@ -822,24 +870,51 @@ async function callEnhancerBackend(
   userMessage: string,
   input: EnhancePromptInput,
   plan: DraftPlan,
+  mode: PromptEnhancerMode,
+  allowedContextTokens: readonly string[],
   signal: AbortSignal,
 ): Promise<{ engine: FastBackend["id"]; text: string }> {
+  let effectiveSystem = systemPrompt
+  let effectiveUser = userMessage
+  if (backend.maxWireChars && effectiveSystem.length + effectiveUser.length > backend.maxWireChars) {
+    effectiveUser = effectiveUser.replace(/<workspace_context>[\s\S]*?<\/workspace_context>\s*/i, "")
+    if (effectiveSystem.length + effectiveUser.length > backend.maxWireChars) {
+      const budget = Math.max(1_600, backend.maxWireChars - effectiveUser.length)
+      if (effectiveSystem.length > budget) {
+        const rulesIdx = effectiveSystem.indexOf("<user_custom_enhancer_rules>")
+        const rulesTail = rulesIdx >= 0 ? effectiveSystem.slice(rulesIdx) : ""
+        const headBudget = Math.max(800, budget - rulesTail.length - 2)
+        const head = effectiveSystem.slice(0, headBudget)
+        const cutAt = head.lastIndexOf("\n")
+        effectiveSystem = `${(cutAt > 600 ? head.slice(0, cutAt) : head).trimEnd()}${rulesTail ? `\n${rulesTail}` : ""}`
+      }
+    }
+    if (effectiveSystem.length + effectiveUser.length > backend.maxWireChars) {
+      throw new Error(`${backend.id} wire budget exceeded`)
+    }
+  }
+  const payload: Record<string, unknown> = {
+    model: backend.model,
+    temperature: 0.35,
+    max_tokens: 1200,
+    stream: false,
+    messages: [
+      { role: "system", content: effectiveSystem },
+      { role: "user", content: effectiveUser },
+    ],
+  }
+  if (backend.disableThinking) {
+    payload.reasoning = { enabled: false }
+    payload.chat_template_kwargs = { enable_thinking: false }
+  }
   const res = await fetch(backend.url, {
     method: "POST",
     headers: {
+      accept: "application/json",
       "content-type": "application/json",
       ...(backend.headers ?? {}),
     },
-    body: JSON.stringify({
-      model: backend.model,
-      temperature: 0.35,
-      max_tokens: 1200,
-      stream: false,
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: userMessage },
-      ],
-    }),
+    body: JSON.stringify(payload),
     signal,
   })
   if (res.status === 502) throw new EnhancerUpstreamFailure("upstream_error", res.status)
@@ -850,7 +925,7 @@ async function callEnhancerBackend(
     status?: string
     choices?: Array<{
       error?: unknown
-      finish_reason?: string
+      finish_reason?: string | null
       message?: { error?: unknown; refusal?: unknown; content?: string | Array<{ type?: string; text?: string }> }
     }>
   }
@@ -861,7 +936,7 @@ async function callEnhancerBackend(
   if (
     json.error || choice?.error || !message || message.error || message.refusal ||
     (json.status && /^(?:error|failed|incomplete|cancelled)$/i.test(json.status)) ||
-    (choice.finish_reason !== undefined && !["stop", "end_turn", "completed"].includes(choice.finish_reason))
+    (choice.finish_reason !== undefined && choice.finish_reason !== null && !["stop", "end_turn", "completed"].includes(choice.finish_reason))
   ) throw new Error(`${backend.id} incomplete response`)
   const raw = message.content
   const content = Array.isArray(raw)
@@ -876,7 +951,7 @@ async function callEnhancerBackend(
   signal.throwIfAborted()
   // An exact echo, including a short one, isn't a rewrite. Let the caller wait
   // for its sibling without sharing this draft with more providers on that basis.
-  if (text !== input.text.trim() && !preservesDraft(input.text, text, plan, input.attachmentNames)) {
+  if (text !== input.text.trim() && !preservesDraft(input.text, text, plan, input.attachmentNames, allowedContextTokens, mode)) {
     throw new Error(`${backend.id} invalid rewrite`)
   }
   return { engine: backend.id, text }
@@ -935,6 +1010,7 @@ export async function enhance(input: EnhancePromptInput): Promise<EnhancePromptR
   const contextSummary = summarizeWorkspaceContext(ws)
   const systemPrompt = buildEnhancerSystemPrompt(mode, intent, state.customInstructions, plan)
   const userMessage = buildEnhancerUserMessage(original, ws, plan.history, input.attachmentNames)
+  const allowedContextTokens = ws ? references(formatWorkspaceForMetaPrompt(ws, original)) : []
 
   let timedOut = false
   let upstream: EnhancerUpstreamFailure | undefined
@@ -946,14 +1022,16 @@ export async function enhance(input: EnhancePromptInput): Promise<EnhancePromptR
       group.signal.addEventListener("abort", () => resolve(undefined), { once: true })
     })
     input.signal?.addEventListener("abort", cancel, { once: true })
+    let roundTimedOut = false
     const timer = setTimeout(() => {
+      roundTimedOut = true
       timedOut = true
       cancel()
     }, timeoutMs)
     let echoed = false
     try {
       const requests = backends.map(async backend => {
-        const candidate = await callEnhancerBackend(backend, systemPrompt, userMessage, input, plan, group.signal)
+        const candidate = await callEnhancerBackend(backend, systemPrompt, userMessage, input, plan, mode, allowedContextTokens, group.signal)
         if (candidate.text !== original.trim()) return candidate
         echoed = true
         throw new Error("Unchanged draft")
@@ -968,7 +1046,7 @@ export async function enhance(input: EnhancePromptInput): Promise<EnhancePromptR
         return undefined
       })
       const winner = await Promise.race([completed, stopped])
-      return { winner, echoed }
+      return { winner, echoed, roundTimedOut }
     } finally {
       clearTimeout(timer)
       input.signal?.removeEventListener("abort", cancel)
@@ -1001,8 +1079,10 @@ export async function enhance(input: EnhancePromptInput): Promise<EnhancePromptR
   }
 
   let unchanged = false
-  for (const [backends, timeout] of [[PRIMARY_RACE_BACKENDS, 9_500], [SECONDARY_FALLBACK_BACKENDS, 5_000]] as const) {
-    const { winner, echoed } = await raceWithTimeout(backends, timeout)
+  let lastRoundTimedOut = false
+  for (const [backends, timeout] of [[PRIMARY_RACE_BACKENDS, 9_500], [SECONDARY_FALLBACK_BACKENDS, 8_500]] as const) {
+    const { winner, echoed, roundTimedOut } = await raceWithTimeout(backends, timeout)
+    lastRoundTimedOut = roundTimedOut
     input.signal?.throwIfAborted()
     if (winner) return result(winner.text, winner.engine)
     if (echoed) {
@@ -1011,7 +1091,8 @@ export async function enhance(input: EnhancePromptInput): Promise<EnhancePromptR
     }
   }
   // A typed error inside a 200 response is not evidence of an HTTP 502/504.
-  const reason = timedOut ? "timeout" : upstream?.kind ?? (unchanged ? "unchanged" : "unavailable")
+  const effectiveTimeout = lastRoundTimedOut || (timedOut && !upstream)
+  const reason = effectiveTimeout ? "timeout" : upstream?.kind ?? (unchanged ? "unchanged" : "unavailable")
   const local = buildDeterministicEnhancedPrompt(original, mode, intent, lang, ws, input.attachmentNames, plan)
-  return result(local, "local-compiler", reason, timedOut ? undefined : upstream?.status)
+  return result(local, "local-compiler", reason, effectiveTimeout ? undefined : upstream?.status)
 }

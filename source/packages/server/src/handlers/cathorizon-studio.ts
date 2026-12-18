@@ -2,6 +2,7 @@ import { CatHorizonScanner } from "@opencode/core/cathorizon-scanner"
 import { CatHorizonStudioCatalog } from "@opencode/core/cathorizon-studio-catalog"
 import { CatHorizonStudioMedia } from "@opencode/core/cathorizon-studio-media"
 import { CatHorizonStudioState } from "@opencode/core/cathorizon-studio-state"
+import { GambiarraPromptEnhancer } from "@opencode/core/gambiarra-prompt-enhancer"
 import { enhancePrompt } from "@opencode/core/cathorizon-prompt-enhancer"
 import { Effect } from "effect"
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"
@@ -44,13 +45,22 @@ export const CatHorizonStudioLayer = HttpRouter.use((router) =>
     yield* router.add(
       "GET",
       "/_larpcode/studio/state",
-      Effect.sync(() =>
-        HttpServerResponse.jsonUnsafe({
+      Effect.sync(() => {
+        const state = CatHorizonStudioState.getState()
+        const pe = GambiarraPromptEnhancer.getState()
+        return HttpServerResponse.jsonUnsafe({
           ok: true,
-          state: CatHorizonStudioState.getState(),
+          state: {
+            ...state,
+            promptEnhancer: {
+              ...state.promptEnhancer,
+              enabled: pe.enabled,
+              mode: pe.mode,
+            },
+          },
           statePath: CatHorizonStudioState.stateFilePath(),
-        }),
-      ),
+        })
+      }),
     )
 
     yield* router.add(
@@ -72,6 +82,17 @@ export const CatHorizonStudioLayer = HttpRouter.use((router) =>
         if (saved._tag === "Failure") {
           const msg = saved.failure instanceof Error ? saved.failure.message : String(saved.failure)
           return jsonError(400, "studio_state_error", msg)
+        }
+        if (
+          input.reset === true ||
+          (input.promptEnhancer && typeof input.promptEnhancer === "object" && !Array.isArray(input.promptEnhancer))
+        ) {
+          const pe = saved.success.promptEnhancer
+          try {
+            GambiarraPromptEnhancer.updateState({ enabled: pe.enabled, mode: pe.mode })
+          } catch {
+            /* Keep Studio save successful if Enhancer mirror fails. */
+          }
         }
         return HttpServerResponse.jsonUnsafe({ ok: true, state: saved.success })
       }),

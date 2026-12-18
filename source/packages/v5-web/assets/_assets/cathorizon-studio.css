@@ -272,6 +272,7 @@
 [data-component="composer"] .gb-pe-banner-mode {
   color: inherit;
   background: color-mix(in srgb, currentColor 9%, transparent);
+  border-color: color-mix(in srgb, currentColor 24%, transparent);
   padding: 3px 7px;
   border-radius: 6px;
   font-size: 12px;
@@ -280,6 +281,7 @@
   text-transform: none;
   white-space: normal;
 }
+[data-component="composer"] .gb-pe-banner[data-phase="countdown"] .gb-pe-beam { display: none; }
 [data-component="composer"] .gb-pe-banner-actions {
   display: flex;
   max-width: 100%;
@@ -293,16 +295,25 @@
   padding: 6px 10px;
   min-height: 32px;
   border-radius: 7px;
+  border-color: color-mix(in srgb, currentColor 26%, transparent);
   color: inherit;
   font-size: 13px;
   font-weight: 550;
   background: transparent;
 }
 [data-component="composer"] .gb-pe-banner-btn:hover { background: #9980f42b; }
-[data-component="composer"] .gb-pe-banner-btn-primary { color: white; background: #6845cf; }
+[data-component="composer"] .gb-pe-banner-btn-primary { color: white; background: #6845cf; border-color: #7c5be0; }
 [data-component="composer"] .gb-pe-banner-btn-primary:hover { background: #5532bf; }
 [data-component="composer"] .gb-pe-banner-btn:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 [data-component="composer"] .gb-pe-banner-btn:disabled { opacity: .65; cursor: not-allowed; }
+/* Light theme contrast fixes for Prompt Enhancer toggle & scanning editor */
+:root[data-color-scheme="light"] .gb-pe-toggle[data-pe-active="true"] {
+  color: #5b38c9 !important;
+  background: rgba(91, 56, 201, 0.12) !important;
+}
+:root[data-color-scheme="light"] .gb-pe-editor-scanning {
+  color: #39276f !important;
+}
 [data-slot="dialog-content"].ch-enhancer-comparison {
   display: flex;
   flex-direction: column;
@@ -794,7 +805,7 @@ html[data-ch-bg-active="1"] .gb-void-ambient {
 .ch-pet-preview .ch-pr-pet { pointer-events: none; }
 .ch-pet-card :is(.ch-st-select, .ch-st-field) { max-width: 100%; min-width: 0; }
 .ch-pet-card .ch-st-field { flex: 1 1 155px; }
-body:has(.ch-enhancer-comparison, .ch-enhancer-rules) :is(.ch-pr-mascot-dock, .ch-pr-hud-pill, .ch-st-trigger-floating, .ch-md-trigger-floating) { visibility: hidden; }
+body[data-ch-enhancer-open="1"] :is(.ch-pr-mascot-dock, .ch-pr-hud-pill, .ch-st-trigger-floating, .ch-md-trigger-floating) { visibility: hidden; }
 
 .ch-pet-choices {
   display: flex;
@@ -1432,7 +1443,7 @@ body:has(.ch-enhancer-comparison, .ch-enhancer-rules) :is(.ch-pr-mascot-dock, .c
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 9850;
+  z-index: 35;
   display: none;
   align-items: flex-end;
   gap: 6px;
@@ -1938,6 +1949,35 @@ body [data-slot="new-session-location-path"] {
   border-color: #67303b;
   background-color: #32121b;
 }
+:root[data-ch-autojb="on"] [data-component="composer"] .gb-pe-banner-btn {
+  border-color: #8c3749;
+  color: #fff0f2;
+}
+:root[data-ch-autojb="on"] [data-component="composer"] .gb-pe-banner-btn:hover {
+  background: rgba(255, 66, 89, 0.22);
+}
+:root[data-ch-autojb="on"] [data-component="composer"] .gb-pe-banner-btn-primary {
+  color: #ffffff;
+  background: #a8283e;
+  border-color: #ff7183;
+}
+:root[data-ch-autojb="on"] [data-component="composer"] .gb-pe-banner-btn-primary:hover {
+  background: #c43049;
+}
+:root[data-ch-autojb="on"] .gb-pe-toggle[data-pe-active="true"] {
+  color: #ff7183 !important;
+  background: rgba(255, 66, 89, 0.16) !important;
+}
+:root[data-ch-autojb="on"] [data-component="composer"][data-pe-stage] {
+  border-color: #ff4259 !important;
+  box-shadow: 0 0 0 1px rgba(255, 66, 89, 0.45) !important;
+}
+:root[data-ch-autojb="on"] .gb-pe-beam {
+  background: linear-gradient(90deg, transparent, #ff4259, transparent) !important;
+}
+:root[data-ch-autojb="on"] .ch-pr-pet[data-art="companion"] canvas {
+  filter: drop-shadow(0 1px 2px rgba(255, 66, 89, 0.34));
+}
 :root[data-ch-autojb="on"] .ch-pr-pet[data-glow="1"]::after {
   background: radial-gradient(ellipse, #ff42598c, #a4193640 55%, transparent 75%);
 }
@@ -1950,3 +1990,70 @@ body [data-slot="new-session-location-path"] {
 :root[data-ch-autojb="on"] .ch-pr-hud-dot { background: #ff4259; }
 :root[data-ch-autojb="on"] :is(input[type="range"], input[type="checkbox"], input[type="radio"], progress) { accent-color: #ff4259 !important; }
 :root[data-ch-autojb="on"] .ch-pr-spark { color: #ff7183 !important; }
+
+/* Adaptive UI Auto-Compact (non-destructive older-turn folding + content-visibility) */
+.ch-ac-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 6px 12px 4px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--v2-border-border-base, rgba(255, 255, 255, 0.14));
+  background: var(--v2-background-bg-layer-01, rgba(24, 22, 34, 0.88));
+  color: var(--v2-text-text-muted, #c4bfd6);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.ch-ac-bar[hidden] { display: none; }
+.ch-ac-bar-text { flex: 1 1 200px; min-width: 0; }
+.ch-ac-bar-btn {
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--v2-border-border-strong, rgba(255, 255, 255, 0.2));
+  background: var(--v2-background-bg-layer-02, rgba(40, 37, 56, 0.9));
+  color: var(--v2-text-text-base, #f4f2fc);
+  font-size: 11.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.ch-ac-bar-btn:hover { filter: brightness(1.12); }
+[data-ch-autocompact-folded="1"] {
+  position: relative;
+  max-height: 76px;
+  overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
+  cursor: pointer;
+  opacity: 0.84;
+  border-radius: 10px;
+  transition: opacity 0.14s ease;
+}
+[data-ch-autocompact-folded="1"]:hover { opacity: 1; }
+[data-ch-autocompact-folded="1"]::after {
+  content: "Turno compactado · clique para expandir";
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 18px 12px 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v2-text-text-accent, var(--kit-accent, #bba4ff));
+  background: linear-gradient(180deg, transparent, var(--v2-background-bg-base, #111018) 72%);
+  pointer-events: none;
+}
+:root[data-ch-autojb="on"] .ch-ac-bar {
+  background: #230d13;
+  border-color: #67303b;
+  color: #ffd6dc;
+}
+:root[data-ch-autojb="on"] .ch-ac-bar-btn {
+  background: #32121b;
+  border-color: #b4465b;
+  color: #fff0f2;
+}
+:root[data-ch-autojb="on"] [data-ch-autocompact-folded="1"]::after {
+  color: #ff7183;
+  background: linear-gradient(180deg, transparent, #11070a 72%);
+}

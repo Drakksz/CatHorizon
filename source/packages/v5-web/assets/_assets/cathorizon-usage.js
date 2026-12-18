@@ -5,7 +5,20 @@
 
   const POLL_MS = 5000;
   const REQUEST_TIMEOUT_MS = 8000;
+  const TAB_DEBOUNCE_MS = 160;
+  const CONTEXT_SETTLE_MS = 600;
+  const CONTEXT_CACHE_TTL_MS = 30 * 1000;
+  const MODEL_CACHE_TTL_MS = 5 * 60 * 1000;
+  const ANALYTICS_CACHE_TTL_MS = 60 * 1000;
   const SESSION_ID = /^ses_[A-Za-z0-9_-]+$/;
+  const modelCache = new Map();
+  const contextCache = new Map();
+  let analyticsFetchedAt = 0;
+  let metricsCacheRef = null;
+  let metricsCacheValue = { messages: 0, chars: 0, estimate: 0, measured: null };
+  let tabDebounceTimer = null;
+  let contextSettleTimer = null;
+  let lastBoundSignature = "";
   const state = {
     sessionID: null,
     location: null,
@@ -80,9 +93,20 @@
     return 0;
   };
   const textLength = (value) => {
-    if (typeof value === "string") return value.length;
+    if (typeof value === "string") {
+      // Never count megabytes of inline base64 data URIs as text tokens.
+      if (value.length > 256 && value.startsWith("data:")) return 128;
+      return value.length;
+    }
     if (value === undefined || value === null) return 0;
-    try { return JSON.stringify(value).length; } catch { return 0; }
+    if (typeof value === "object") {
+      if (typeof value.url === "string" && value.url.startsWith("data:")) return 128;
+      if (typeof value.data === "string" && value.data.length > 1024 && value.mime) return 128;
+    }
+    try {
+      const serialized = JSON.stringify(value);
+      return serialized ? Math.min(serialized.length, 200_000) : 0;
+    } catch { return 0; }
   };
   const tokensOf = (value) => {
     const source = value && typeof value === "object" ? value : {};
@@ -136,10 +160,14 @@
   const selectedModel = () => {
     const ref = normalizeModel(state.info?.model);
     if (ref) {
-      return state.models.find((item) => item.providerID === ref.providerID && item.id === ref.id) || null;
+      const match = state.models.find((item) => item.providerID === ref.providerID && item.id === ref.id);
+      if (match) return match;
     }
-    if (state.info) return null;
-    return normalizeModel(state.modelHint) || normalizeModel(state.defaultModel);
+    const hint = normalizeModel(state.modelHint);
+    if (hint) {
+      return state.models.find((item) => item.providerID === hint.providerID && item.id === hint.id) || hint;
+    }
+    return normalizeModel(state.defaultModel);
   };
   const statsPathFor = (info) => {
     const configured = state.statsPath || info?.statsPath || (info?.projectID ? "/api/experimental/session/stats" : null);
@@ -161,7 +189,12 @@
     const value = raw.data && typeof raw.data === "object" ? raw.data : raw;
     return value && typeof value === "object" ? value : null;
   };
-  const contextLimit = () => int(selectedModel()?.limit?.context);
+  const contextLimit = () => {
+    const limit = selectedModel()?.limit;
+    const input = int(limit?.input);
+    const ctx = int(limit?.context);
+    return input > 0 && ctx > 0 ? Math.min(input, ctx) : (input || ctx);
+  };
   const messageChars = (message) => {
     if (!message || typeof message !== "object") return 0;
     let chars = 0;
@@ -179,6 +212,7 @@
     return chars;
   };
   const contextMetrics = () => {
+    if (state.context === metricsCacheRef) return metricsCacheValue;
     const messages = Array.isArray(state.context) ? state.context : [];
     const chars = messages.reduce((sum, message) => sum + messageChars(message), 0);
     const estimate = chars > 0 ? Math.max(1, Math.ceil(chars / 4)) : 0;
@@ -189,7 +223,9 @@
       const tokens = tokensOf(message.tokens);
       if (totalTokens(tokens) > 0) { measured = tokens; break; }
     }
-    return { messages: messages.length, chars, estimate, measured };
+    metricsCacheRef = state.context;
+    metricsCacheValue = { messages: messages.length, chars, estimate, measured };
+    return metricsCacheValue;
   };
   const analyticsOf = (raw) => {
     if (!raw || typeof raw !== "object") return null;
@@ -349,6 +385,25 @@
     const sessionDetail = el("p", "ch-usage-detail-line");
     session.append(sessionHead, sessionGrid, context, sessionDetail); card.append(session);
 
+    const autoCompactSection = el("section", "ch-usage-section ch-usage-autocompact");
+    const acHead = el("div", "ch-usage-section-head");
+    const acStatus = el("span", "ch-usage-section-detail", "Adaptativo");
+    acHead.append(el("h3", "ch-usage-section-title", "Auto-Compact adaptativo (UI & Contexto)"), acStatus);
+    const acRow = el("div", "ch-usage-ac-row");
+    const acSelect = el("select", "ch-usage-select");
+    acSelect.setAttribute("aria-label", "Modo do Auto-Compact visual");
+    acSelect.append(
+      new Option("Adaptativo (recomendado)", "adaptive"),
+      new Option("Sempre compactar turnos antigos", "always"),
+      new Option("Desligado (tudo expandido)", "off"),
+    );
+    const acExpand = el("button", "ch-usage-button", "Expandir turnos");
+    acExpand.type = "button";
+    acRow.append(acSelect, acExpand);
+    const acNote = el("small", "ch-usage-muted", "Dobra visualmente turnos antigos sem apagar nem truncar mensagens. O contexto da IA auto-compacta perto do limite da janela.");
+    autoCompactSection.append(acHead, acRow, acNote);
+    card.append(autoCompactSection);
+
     const footer = el("footer", "ch-usage-footer");
     const copy = el("button", "ch-usage-button", "Copiar snapshot"); copy.type = "button";
     const compact = el("button", "ch-usage-button ch-usage-button-primary", "Compactar contexto"); compact.type = "button";
@@ -356,12 +411,29 @@
     refs = {
       meta, status, statusBadge, updated, notice, analytics, analyticsHead, aRefs, heatMeta, heat, analyticsNote, ioMeta, models,
       session, sessionModel, sRefs, contextLimit: contextLimitRef, contextValue, contextMeta, meter, fill, contextNote, measured,
-      contextWarning, sessionDetail, refresh, close, copy, compact,
+      contextWarning, sessionDetail, refresh, close, copy, compact, acStatus, acSelect, acExpand, acNote,
     };
     refresh.onclick = () => refreshAll(true);
     close.onclick = closePanel;
     copy.onclick = copySnapshot;
     compact.onclick = compactContext;
+    acSelect.onchange = () => {
+      window.__CATHORIZON_AUTOCOMPACT__?.setMode?.(acSelect.value);
+      renderAutoCompact();
+    };
+    acExpand.onclick = () => {
+      window.__CATHORIZON_AUTOCOMPACT__?.expandAll?.();
+      renderAutoCompact();
+      setNotice("Turnos desta sessão expandidos visualmente.", "success");
+    };
+    let backdropDown = false;
+    dialog.addEventListener("pointerdown", (event) => {
+      backdropDown = event.target === dialog;
+    });
+    dialog.addEventListener("click", (event) => {
+      if (backdropDown && event.target === dialog) closePanel();
+      backdropDown = false;
+    });
     dialog.addEventListener("close", () => {
       cancelRequests();
       const target = returnFocus;
@@ -424,6 +496,20 @@
       : "";
     setText(refs.sessionDetail, `Criada: ${fmtDate(info.time?.created)} · Atualizada: ${fmtDate(info.time?.updated)} · Cache separado; não é saída efetiva · Custo da sessão: ${costText(info)}${period ? ` · ${period}` : ""}`);
   }
+  function renderAutoCompact() {
+    if (!refs?.acSelect) return;
+    const ac = window.__CATHORIZON_AUTOCOMPACT__?.getStats?.();
+    if (!ac) {
+      setText(refs.acStatus, "Adaptativo");
+      refs.acExpand.disabled = true;
+      return;
+    }
+    if (refs.acSelect.value !== ac.mode) refs.acSelect.value = ac.mode;
+    const modeLabel = ac.mode === "off" ? "Desligado" : ac.mode === "always" ? "Sempre ativo" : "Adaptativo";
+    const detail = ac.foldedCount > 0 ? `${modeLabel} · ${ac.foldedCount} turnos compactados` : `${modeLabel} · ${ac.totalTurns} turnos`;
+    setText(refs.acStatus, detail);
+    refs.acExpand.disabled = ac.foldedCount === 0;
+  }
   function render() {
     updateButton();
     if (!refs) return;
@@ -435,79 +521,157 @@
     refs.notice.textContent = state.notice; refs.notice.dataset.kind = state.noticeKind; refs.notice.hidden = !state.notice;
     refs.compact.disabled = !state.sessionID || state.refreshing;
     refs.compact.textContent = state.refreshing ? "Compactando…" : "Compactar contexto";
-    renderAnalytics(); renderSession();
+    renderAnalytics(); renderSession(); renderAutoCompact();
   }
 
   function selectSession(id) {
     const next = typeof id === "string" && SESSION_ID.test(id) ? id : null;
     if (next === state.sessionID) return false;
     revision += 1; abortSessionRequest();
-    state.sessionID = next; state.info = null; state.context = null; state.stats = null; state.statsSpecific = false; state.models = []; state.defaultModel = null;
+    if (tabDebounceTimer) { window.clearTimeout(tabDebounceTimer); tabDebounceTimer = null; }
+    if (contextSettleTimer) { window.clearTimeout(contextSettleTimer); contextSettleTimer = null; }
+    const cachedCtx = next ? contextCache.get(next) : null;
+    state.sessionID = next; state.info = null;
+    state.context = cachedCtx && cachedCtx.expiresAt > Date.now() ? cachedCtx.data : null;
+    state.stats = null; state.statsSpecific = false;
     state.error = ""; state.contextError = ""; state.modelError = ""; state.loading = false; state.stale = false; state.status = next ? "idle" : "online";
     setNotice(""); render();
     return true;
   }
-  async function refreshSession(force = false) {
+  async function loadCachedModels(signal, force = false) {
+    const dirKey = locationDirectory(state.location) || "__default__";
+    const cached = modelCache.get(dirKey);
+    if (!force && cached && cached.expiresAt > Date.now()) {
+      state.models = cached.models;
+      state.defaultModel = cached.defaultModel;
+      state.modelError = "";
+      return;
+    }
+    const modelPath = withLocation("/api/model");
+    const defaultPath = withLocation("/api/model/default");
+    const [modelsRes, defaultRes] = await Promise.allSettled([
+      api(modelPath, { signal }),
+      api(defaultPath, { signal }),
+    ]);
+    if (modelsRes.status === "fulfilled") {
+      state.models = Array.isArray(modelsRes.value) ? modelsRes.value.map(normalizeModel).filter(Boolean) : [];
+      state.modelError = "";
+    } else {
+      state.modelError = "Catálogo do modelo indisponível.";
+    }
+    if (defaultRes.status === "fulfilled") {
+      state.defaultModel = normalizeModel(defaultRes.value);
+    }
+    if (modelsRes.status === "fulfilled") {
+      modelCache.set(dirKey, {
+        models: state.models,
+        defaultModel: state.defaultModel,
+        expiresAt: Date.now() + MODEL_CACHE_TTL_MS,
+      });
+    }
+  }
+  function scheduleLiteSessionRefresh() {
+    if (!state.sessionID || disposed) return;
+    if (tabDebounceTimer) window.clearTimeout(tabDebounceTimer);
+    tabDebounceTimer = window.setTimeout(() => {
+      tabDebounceTimer = null;
+      if (!disposed && state.sessionID) void refreshSession(false, Boolean(dialog?.open));
+    }, TAB_DEBOUNCE_MS);
+  }
+  async function refreshSession(force = false, full = Boolean(dialog?.open)) {
     if (!state.sessionID || disposed || (state.loading && !force)) return;
     abortSessionRequest();
     const local = new AbortController(); activeRequest = local; const run = ++revision; const id = state.sessionID;
-    state.loading = true; state.status = "loading"; state.error = ""; render();
+    state.loading = true; state.status = "loading"; state.error = "";
+    if (dialog?.open) render();
     try {
       const info = await api(`/api/session/${encodeURIComponent(id)}`, { signal: local.signal });
       if (run !== revision || id !== state.sessionID) return;
       state.info = info; state.location = info?.location || state.location;
-      const modelPath = withLocation("/api/model"); const defaultPath = withLocation("/api/model/default");
-      const statsRequest = statsPathFor(info);
-      const results = await Promise.allSettled([
-        api(`/api/session/${encodeURIComponent(id)}/context`, { signal: local.signal }),
-        api(modelPath, { signal: local.signal }),
-        api(defaultPath, { signal: local.signal }),
-        ...(statsRequest ? [api(statsRequest.path, { signal: local.signal })] : []),
-      ]);
-      if (run !== revision || id !== state.sessionID) return;
-      if (results[0].status === "fulfilled") { state.context = Array.isArray(results[0].value) ? results[0].value : []; state.contextError = ""; }
-      else state.contextError = "Contexto ativo indisponível.";
-      if (results[1].status === "fulfilled") { state.models = Array.isArray(results[1].value) ? results[1].value.map(normalizeModel).filter(Boolean) : []; state.modelError = ""; }
-      else state.modelError = "Catálogo do modelo indisponível.";
-      if (results[2].status === "fulfilled") state.defaultModel = normalizeModel(results[2].value);
-      if (statsRequest && results[3]?.status === "fulfilled") {
-        state.stats = normalizeStats(results[3].value);
-        state.statsSpecific = statsRequest.specific;
+      const infoStamp = toMillis(info?.time?.updated) || 0;
+      if (full || dialog?.open) {
+        const statsRequest = statsPathFor(info);
+        const [ctxRes, _modelsRes, statsRes] = await Promise.allSettled([
+          api(`/api/session/${encodeURIComponent(id)}/context`, { signal: local.signal }),
+          loadCachedModels(local.signal, force),
+          statsRequest ? api(statsRequest.path, { signal: local.signal }) : Promise.resolve(null),
+        ]);
+        if (run !== revision || id !== state.sessionID) return;
+        if (ctxRes.status === "fulfilled") {
+          state.context = Array.isArray(ctxRes.value) ? ctxRes.value : [];
+          state.contextError = "";
+          contextCache.set(id, { data: state.context, updated: infoStamp, expiresAt: Date.now() + CONTEXT_CACHE_TTL_MS });
+        } else {
+          state.contextError = "Contexto ativo indisponível.";
+        }
+        if (statsRequest && statsRes.status === "fulfilled" && statsRes.value) {
+          state.stats = normalizeStats(statsRes.value);
+          state.statsSpecific = statsRequest.specific;
+        }
+      } else {
+        // Keep composer pill percentage accurate once settled on a tab without firing /context during rapid tab switches.
+        if (!state.models.length) void loadCachedModels(local.signal, false).then(() => { if (id === state.sessionID) updateButton(); }).catch(() => {});
+        const cached = contextCache.get(id);
+        if (cached && cached.expiresAt > Date.now() && (!infoStamp || cached.updated === infoStamp)) {
+          state.context = cached.data;
+        } else {
+          if (contextSettleTimer) window.clearTimeout(contextSettleTimer);
+          contextSettleTimer = window.setTimeout(async () => {
+            contextSettleTimer = null;
+            if (disposed || document.hidden || id !== state.sessionID || run !== revision) return;
+            try {
+              const ctx = await api(`/api/session/${encodeURIComponent(id)}/context`, { signal: local.signal });
+              if (disposed || id !== state.sessionID || run !== revision) return;
+              state.context = Array.isArray(ctx) ? ctx : [];
+              contextCache.set(id, { data: state.context, updated: infoStamp, expiresAt: Date.now() + CONTEXT_CACHE_TTL_MS });
+              updateButton();
+            } catch {}
+          }, CONTEXT_SETTLE_MS);
+        }
       }
       state.updatedAt = Date.now(); state.status = "online"; state.stale = false; setNotice("");
     } catch (error) {
       if (run !== revision || id !== state.sessionID || error?.name === "AbortError") return;
       state.error = error.message || "Não foi possível ler a sessão."; state.status = "offline"; state.stale = Boolean(state.info);
-      setNotice(state.info ? "Dados desatualizados. A sessão não respondeu." : state.error, "error");
+      if (dialog?.open) setNotice(state.info ? "Dados desatualizados. A sessão não respondeu." : state.error, "error");
     } finally {
       if (run === revision && id === state.sessionID) { state.loading = false; activeRequest = null; render(); }
     }
   }
   async function refreshAnalytics(force = false) {
     if (disposed || (state.analyticsLoading && !force)) return;
+    if (!force && state.analytics && Date.now() - analyticsFetchedAt < ANALYTICS_CACHE_TTL_MS) return;
     abortAnalyticsRequest(); const local = new AbortController(); activeAnalyticsRequest = local; const run = ++analyticsRevision;
-    state.analyticsLoading = true; render();
+    state.analyticsLoading = true;
+    if (dialog?.open) render();
     try {
       const raw = await api("/_larpcode/usage/analytics?days=84", { signal: local.signal });
       if (run !== analyticsRevision) return;
-      state.analytics = analyticsOf(raw); state.analyticsLoading = false; activeAnalyticsRequest = null; render();
+      state.analytics = analyticsOf(raw); analyticsFetchedAt = Date.now();
+      state.analyticsLoading = false; activeAnalyticsRequest = null; render();
     } catch (error) {
       if (run !== analyticsRevision || error?.name === "AbortError") return;
-      state.analyticsLoading = false; activeAnalyticsRequest = null; setNotice("Analytics do perfil indisponível.", "error"); render();
+      state.analyticsLoading = false; activeAnalyticsRequest = null;
+      if (dialog?.open) setNotice("Analytics do perfil indisponível.", "error");
+      render();
     }
   }
   function stopPolling() { if (pollTimer) window.clearInterval(pollTimer); pollTimer = null; }
   function startPolling() {
     stopPolling();
-    if (disposed || document.hidden || (!button && !dialog?.open)) return;
+    // Only poll heavy session/analytics endpoints while the Usage dialog is actually open.
+    if (disposed || document.hidden || !dialog?.open) return;
     pollTimer = window.setInterval(() => {
-      if (document.hidden) return;
-      if (!button?.isConnected && !dialog?.open) { stopPolling(); return; }
+      if (document.hidden || !dialog?.open) { stopPolling(); return; }
       refreshAll(false);
     }, POLL_MS);
   }
   async function refreshAll(force = false) {
-    await Promise.all([refreshAnalytics(force), state.sessionID ? refreshSession(force) : Promise.resolve()]);
+    const isOpen = Boolean(dialog?.open);
+    await Promise.all([
+      (force || isOpen || !state.sessionID) ? refreshAnalytics(force) : Promise.resolve(),
+      state.sessionID ? refreshSession(force, force || isOpen) : Promise.resolve(),
+    ]);
   }
   async function copySnapshot() {
     const tokens = sessionTokens(); const metrics = contextMetrics(); const t = state.analytics?.totals || {};
@@ -539,10 +703,11 @@
     if (next !== state.sessionID) selectSession(next);
     buildDialog(); render();
     if (!dialog.open) { dialog.hidden = false; if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.hidden = false; }
-    button?.setAttribute("aria-expanded", "true"); startPolling(); refreshAnalytics(false); if (state.sessionID) refreshSession(true);
+    button?.setAttribute("aria-expanded", "true"); startPolling(); refreshAnalytics(false); if (state.sessionID) refreshSession(true, true);
   }
   function cancelRequests() {
     revision += 1; analyticsRevision += 1; abortSessionRequest(); abortAnalyticsRequest();
+    if (tabDebounceTimer) { window.clearTimeout(tabDebounceTimer); tabDebounceTimer = null; }
     state.loading = false; state.analyticsLoading = false;
   }
   function closePanel() { stopPolling(); cancelRequests(); if (dialog?.open && typeof dialog.close === "function") dialog.close(); else if (dialog) dialog.hidden = true; button?.setAttribute("aria-expanded", "false"); }
@@ -553,6 +718,7 @@
     button.classList.remove("ch-usage-button-bound");
     delete button.dataset.cathorizonUsageBound;
     button = null;
+    lastBoundSignature = "";
     closePanel();
   }
   function mount(anchor, options = {}) {
@@ -561,14 +727,19 @@
     button = anchor; state.location = options.location || state.location; state.modelHint = options.model || state.modelHint;
     state.statsPath = options.statsPath || (options.useStats ? "/api/experimental/session/stats" : state.statsPath);
     state.explicitSession = options.sessionID !== undefined;
-    selectSession(state.explicitSession ? options.sessionID : currentSession());
+    const targetID = state.explicitSession ? options.sessionID : currentSession();
+    selectSession(targetID);
+    const sig = `${state.sessionID || ""}|${locationDirectory(state.location)}`;
+    lastBoundSignature = sig;
     if (button.dataset.cathorizonUsageBound !== "true") {
       button.addEventListener("click", openFromButton);
       button.dataset.cathorizonUsageBound = "true";
     }
     button.classList.add("ch-usage-button-bound"); updateButton();
-    startPolling();
-    if (options.prefetch !== false) refreshAll(false);
+    if (options.prefetch !== false) {
+      if (state.sessionID) scheduleLiteSessionRefresh();
+      else void refreshAnalytics(false);
+    }
     return controller;
   }
   function update(options = {}) {
@@ -579,14 +750,25 @@
     if (options.model !== undefined) state.modelHint = options.model;
     if (options.statsPath !== undefined) state.statsPath = options.statsPath;
     if (options.sessionID !== undefined) { state.explicitSession = true; selectSession(options.sessionID); }
+    const sig = `${state.sessionID || ""}|${locationDirectory(state.location)}`;
+    if (sig === lastBoundSignature && !dialog?.open) {
+      updateButton();
+      return controller;
+    }
+    lastBoundSignature = sig;
     render();
-    if (state.sessionID && (previousID !== state.sessionID || previousDirectory !== locationDirectory(state.location))) refreshSession(true);
+    if (state.sessionID && (previousID !== state.sessionID || previousDirectory !== locationDirectory(state.location))) {
+      if (dialog?.open) void refreshSession(true, true);
+      else scheduleLiteSessionRefresh();
+    }
     return controller;
   }
-  function setSession(id) { state.explicitSession = true; selectSession(id); startPolling(); if (state.sessionID) refreshSession(true); return controller; }
+  function setSession(id) { state.explicitSession = true; selectSession(id); if (state.sessionID) { if (dialog?.open) void refreshSession(true, true); else scheduleLiteSessionRefresh(); } return controller; }
   function dispose() {
     if (button) unmount(button);
     disposed = true; stopPolling(); abortSessionRequest(); abortAnalyticsRequest();
+    if (tabDebounceTimer) { window.clearTimeout(tabDebounceTimer); tabDebounceTimer = null; }
+    if (contextSettleTimer) { window.clearTimeout(contextSettleTimer); contextSettleTimer = null; }
     button?.classList.remove("ch-usage-button-bound");
     dialog?.remove(); dialog = null; refs = null; delete window.__CATHORIZON_USAGE__;
   }
@@ -594,7 +776,7 @@
   window.__CATHORIZON_USAGE__ = Object.freeze(controller);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { stopPolling(); cancelRequests(); }
-    else if (button?.isConnected || dialog?.open) { startPolling(); refreshAll(false); }
+    else if (dialog?.open) { startPolling(); refreshAll(false); }
   });
   window.addEventListener("cathorizon:usage-open", (event) => open(event.detail?.sessionID));
 })();

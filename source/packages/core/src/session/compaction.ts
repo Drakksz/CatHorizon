@@ -269,7 +269,7 @@ export const layer = Layer.effect(
 
     const state = State.create<Settings, Editor>({
       name: "session-compaction",
-      initial: () => ({ auto: true, buffer: "20%", keep: 6_000, precompute: false }),
+      initial: () => ({ auto: true, keep: 6_000, precompute: false }),
       editor: (settings) => ({
         configure: (update) => {
           Object.assign(settings, update)
@@ -360,12 +360,26 @@ export const layer = Layer.effect(
      * On a small window the lead is at most half the room the cycle started with, so the summary still covers more
      * than the previous one.
      */
-    const hasEnoughHistoryToCompact = (messages: ReadonlyArray<SessionMessage.Info>) => {
+    const hasEnoughHistoryToCompact = (
+      context: SessionContext.Loaded,
+      ceiling?: number,
+      estimate?: Estimate,
+    ) => {
+      const messages = context.messages
+      const isPredefined = CathorizonInfinite.isPredefinedProvider(context.model.ref.providerID)
+      if (!isPredefined) {
+        // Private providers preserve normal auto-compaction without Infinite heuristics or artificial turn floors.
+        return splitConversation(messages, state.get().keep) !== undefined
+      }
+      // If context already meets or exceeds the model ceiling (e.g. large paste or heavy tool output in turns 1-3),
+      // never block auto-compaction behind turn counts.
+      if (ceiling !== undefined && estimate !== undefined && total(estimate) >= ceiling) {
+        return splitConversation(messages, state.get().keep) !== undefined
+      }
       const userCount = messages.filter((m) => m.type === "user").length
       const assistantCount = messages.filter((m) => m.type === "assistant" && !m.error).length
       if (userCount < 4 || assistantCount < 3) return false
-      // Measure after GambiarraBackendContext slimming so static system/tool definitions or
-      // already-slimmed historical tool outputs never trigger premature auto-compaction.
+      // Measure after GambiarraBackendContext slimming for Infinite predefined providers only.
       const slimmed = GambiarraBackendContext.optimizeSessionTranscript({ messages })
       const historyTokens = Token.estimate(
         slimmed.messages.map(SessionRecentText.messageToText).filter(Boolean).join("\n\n"),
@@ -386,10 +400,10 @@ export const layer = Layer.effect(
       if (!settings.precompute || !settings.auto) return
       const context = yield* load
       if (context.model.compaction?.type === "native") return
-      if (!hasEnoughHistoryToCompact(context.messages)) return
       const ceiling = calculateCeiling(context.model.limit, settings.buffer)
       if (!Number.isFinite(ceiling)) return
       const estimate = given ?? estimatePrompt(context)
+      if (!hasEnoughHistoryToCompact(context, ceiling, estimate)) return
       if (due(context, ceiling, estimate)) return
       const first = context.messages.find((message) => hasMeasuredPrompt(message, context.model.ref))
       const cycleStart = first?.type === "assistant" && first.tokens ? promptTokens(first.tokens) : 0
@@ -470,14 +484,15 @@ export const layer = Layer.effect(
 
     const due = (context: SessionContext.Loaded, ceiling: number, estimate?: Estimate) => {
       const messages = context.messages
-      if (!hasEnoughHistoryToCompact(messages)) return false
+      const resolvedEstimate = estimate ?? estimatePrompt(context)
+      if (!hasEnoughHistoryToCompact(context, ceiling, resolvedEstimate)) return false
       // A compaction just completed; let the runner rebuild the request from it first.
       const last = messages.at(-1)
       if (last?.type === "compaction" && last.status === "completed") return false
       // An encrypted native window estimates as nothing, so wait for a response to measure it.
       const measured = messages.findLastIndex((message) => hasMeasuredPrompt(message, context.model.ref))
       if (measured < messages.findLastIndex(SessionHistory.isNativeCompaction)) return false
-      return total(estimate ?? estimatePrompt(context)) >= ceiling
+      return total(resolvedEstimate) >= ceiling
     }
 
     /**
@@ -537,6 +552,8 @@ export const layer = Layer.effect(
 
       // Hooks saw the request without the summary prompt, so it is appended here. A reply that ignores the
       // template gets one reminder before it counts as a failure.
+      const allowLocalFallback =
+        trigger.reason !== "manual" && CathorizonInfinite.isPredefinedProvider(context.model.ref.providerID)
       const send = (request: LLMRequest, size?: Estimate) =>
         Effect.gen(function* () {
           const prompted = fitOutput(
@@ -546,7 +563,7 @@ export const layer = Layer.effect(
           )
           const reply = yield* stream(context, prompted, prepared.options, background)
           if (filled(reply.text)) return reply
-          if (reply.text.trim().length >= 40) {
+          if (allowLocalFallback && reply.text.trim().length >= 40) {
             return { text: buildFallbackTemplateSummary(messages, reply.text) }
           }
 
@@ -557,9 +574,17 @@ export const layer = Layer.effect(
           )
           const retry = yield* stream(context, nudged, prepared.options, background)
           if (filled(retry.text)) return retry
-          return {
-            text: buildFallbackTemplateSummary(messages, retry.text.trim() || reply.text.trim()),
+          if (allowLocalFallback) {
+            return {
+              text: buildFallbackTemplateSummary(messages, retry.text.trim() || reply.text.trim()),
+            }
           }
+          return yield* Effect.fail<Failure>({
+            error: {
+              type: "compaction.failed",
+              message: "The model did not return a structured summary",
+            },
+          })
         })
 
       const overhead = Token.estimate(prompt) + Token.estimate(NUDGE)
@@ -572,7 +597,7 @@ export const layer = Layer.effect(
         trigger.reason === "overflow"
           ? budget
           : Math.max(budget, summaryRoom(context.model.limit, prepared.request.maxTokens))
-      const result = yield* deliver(
+      const delivered = deliver(
         trigger,
         prepared,
         budget - overhead,
@@ -585,14 +610,17 @@ export const layer = Layer.effect(
           text: trigger.reason === "overflow",
         },
         background,
-      ).pipe(
-        Effect.catch(() =>
-          Effect.succeed<Result>({ text: buildFallbackTemplateSummary(messages) }),
-        ),
-        Effect.catchCauseIf(
-          (cause) => !Cause.hasInterrupts(cause),
-          () => Effect.succeed<Result>({ text: buildFallbackTemplateSummary(messages) }),
-        ),
+      )
+      const result = yield* (
+        allowLocalFallback
+          ? delivered.pipe(
+              Effect.catch(() => Effect.succeed<Result>({ text: buildFallbackTemplateSummary(messages) })),
+              Effect.catchCauseIf(
+                (cause) => !Cause.hasInterrupts(cause),
+                () => Effect.succeed<Result>({ text: buildFallbackTemplateSummary(messages) }),
+              ),
+            )
+          : delivered
       )
       if (!keepID) return result
       // A compaction hook may choose its own kept range.
@@ -1216,29 +1244,42 @@ export const estimatePrompt = (context: SessionContext.Loaded): Estimate => {
   const tokens = anchor.tokens
   const rawMeasured = tokens.input + tokens.cache.read + tokens.cache.write + tokens.output + tokens.reasoning
   const deltaEstimated = unmeasured.reduce((sum, message) => sum + estimateMessage(message), 0)
-  // Because GambiarraBackendContext slims historical tool payloads and old reasoning on the backend,
-  // the actual outgoing request (`fullEstimated`) is often 70-85% smaller than an older turn's cumulative
-  // `rawMeasured`. Never overestimate above 1.15x of the actual slimmed request size.
-  const maxRealisticMeasured = Math.ceil(fullEstimated * 1.15)
+  // Only Infinite predefined providers slim historical tool payloads with GambiarraBackendContext.
+  // Private providers must preserve true measured token counts + unmeasured delta.
+  if (CathorizonInfinite.isPredefinedProvider(context.model.ref.providerID)) {
+    const maxRealisticMeasured = Math.ceil(fullEstimated * 1.15)
+    return {
+      measured: Math.min(rawMeasured, maxRealisticMeasured),
+      estimated: rawMeasured > maxRealisticMeasured ? 0 : deltaEstimated,
+    }
+  }
   return {
-    measured: Math.min(rawMeasured, maxRealisticMeasured),
-    estimated: rawMeasured > maxRealisticMeasured ? 0 : deltaEstimated,
+    measured: rawMeasured,
+    estimated: deltaEstimated,
   }
 }
 
 /**
- * The largest request the model takes while leaving room for its reply: `RESERVE_SHARE` of the window, or
- * `RESERVE_MIN` when that is more. A summary request that must be shrunk is aimed at the same size. A window too small
- * to give up `RESERVE_MIN` keeps `RESERVE_SHARE`.
+ * The largest request the model takes while leaving room for its reply: adaptive reserve based on window size
+ * (15% `RESERVE_SHARE` for standard windows, capped at 80k on >= 500k windows so 1M models avoid premature compaction,
+ * or `RESERVE_MIN` when that is more). A window too small to give up `RESERVE_MIN` keeps `RESERVE_SHARE`.
  */
+const MAX_ADAPTIVE_RESERVE = 80_000
 const calculateCeiling = (limit: SessionContext.Loaded["model"]["limit"], buffer: Settings["buffer"]) => {
   // With no window at all, only a provider rejection can limit the request.
   const window = inputWindow(limit)
   if (window <= 0) return Number.POSITIVE_INFINITY
-  const tokens = typeof buffer === "string" ? Math.round((window * Number.parseFloat(buffer)) / 100) : buffer
+  const explicit = buffer !== undefined && buffer !== "adaptive"
+  const tokens = explicit
+    ? typeof buffer === "string"
+      ? Math.round((window * Number.parseFloat(buffer)) / 100)
+      : buffer
+    : undefined
   // A buffer that leaves no room, such as one set for a larger model, is ignored.
-  if (tokens !== undefined && tokens < window) return window - tokens
-  return window - Math.max(Math.floor(window * RESERVE_SHARE), window >= 2 * RESERVE_MIN ? RESERVE_MIN : 0)
+  if (tokens !== undefined && Number.isFinite(tokens) && tokens < window) return window - tokens
+  const shareReserve = Math.floor(window * RESERVE_SHARE)
+  const boundedReserve = buffer === "adaptive" && window >= 500_000 ? Math.min(shareReserve, MAX_ADAPTIVE_RESERVE) : shareReserve
+  return window - Math.max(boundedReserve, window >= 2 * RESERVE_MIN ? RESERVE_MIN : 0)
 }
 
 /**

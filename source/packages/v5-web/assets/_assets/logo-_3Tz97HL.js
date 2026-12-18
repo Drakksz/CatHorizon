@@ -8582,6 +8582,8 @@ var Il = x(`<span class="gb-jb-label whitespace-nowrap text-[12px]">Auto JB`),
   eu = x(`<div class=flex-1>`),
   tu = x(`<div class="rounded-[6px] border border-v2-border-border-muted bg-v2-state-bg-danger/10 px-3 py-2 text-[12px] text-v2-state-fg-danger"> `),
   nu = x(`<option>`);
+const abliteratedCache = new Map();
+const ABLITERATED_TTL_MS = 15000;
 function ru(e) {
   let t = Et(),
     n = ut(),
@@ -8611,22 +8613,34 @@ function ru(e) {
       let r = new URL(t, n);
       return e.model?.providerID && r.searchParams.set(`provider`, e.model.providerID), e.model?.modelID && r.searchParams.set(`model`, e.model.modelID), r;
     },
-    R = async () => {
+    applyJb = n => {
+      let r = n.enabled === !0;
+      c(r), P(r), N(n.custom === !0), x(n.selection ?? `auto`), w(n.smartAuto === !0), E(Array.isArray(n.profiles) ? n.profiles : []), O(Array.isArray(n.installed) ? n.installed : []), A(n.active), p(!0);
+    },
+    R = async (force = !1) => {
       let e = F();
-      if (e?.http?.url) try {
-        let t = await fetch(L(`/_larpcode/abliterated`, e.http.url), {
+      if (!e?.http?.url) return;
+      let url = L(`/_larpcode/abliterated`, e.http.url),
+        key = url.toString(),
+        cached = abliteratedCache.get(key);
+      if (!force && cached && cached.expires > Date.now()) {
+        applyJb(cached.data);
+        return;
+      }
+      try {
+        let t = await fetch(url, {
           headers: I(e)
         });
         if (!t.ok) return;
-        let n = await t.json(),
-          r = n.enabled === !0;
-        c(r), P(r), N(n.custom === !0), x(n.selection ?? `auto`), w(n.smartAuto === !0), E(Array.isArray(n.profiles) ? n.profiles : []), O(Array.isArray(n.installed) ? n.installed : []), A(n.active), p(!0);
+        let n = await t.json();
+        abliteratedCache.set(key, { data: n, expires: Date.now() + ABLITERATED_TTL_MS });
+        applyJb(n);
       } catch {}
     };
   _(() => {
-    e.model?.providerID, e.model?.modelID, F() && R();
+    e.model?.providerID, e.model?.modelID, F() && R(!1);
   }), r(() => {
-    let e = () => void R();
+    let e = () => { abliteratedCache.clear(); void R(!0); };
     window.addEventListener(`gambiarracode:jb-updated`, e), s(() => window.removeEventListener(`gambiarracode:jb-updated`, e));
   });
   let z = async () => {
@@ -8642,6 +8656,7 @@ function ru(e) {
         if (!n.ok) return;
         let r = await n.json();
         if (r.ok) {
+          abliteratedCache.clear();
           let e = r.enabled === !0;
           c(e), P(e);
         }
@@ -8745,6 +8760,7 @@ function ru(e) {
         })()];
       }
     }), null), C(e, m(X, {
+      modal: !1,
       placement: `top-end`,
       gutter: 8,
       get children() {
@@ -9049,7 +9065,22 @@ function enhancerPreferences(server) {
     setMode(`auto`);
     setSaving(false);
     refresh();
-    s(() => { load?.abort(); load = pending = undefined; });
+    const syncOther = ev => {
+      const detail = ev?.detail;
+      if (detail && typeof detail === `object`) {
+        if (typeof detail.enabled === `boolean`) setEnabled(detail.enabled);
+        if (typeof detail.mode === `string` && detail.mode) setMode(detail.mode);
+        if (typeof detail.customInstructions === `string`) setRules(detail.customInstructions);
+        setReady(true);
+      } else {
+        void refresh();
+      }
+    };
+    window.addEventListener(`cathorizon:enhancer-updated`, syncOther);
+    s(() => {
+      window.removeEventListener(`cathorizon:enhancer-updated`, syncOther);
+      load?.abort(); load = pending = undefined;
+    });
   });
   return { enabled, setEnabled, mode, setMode, modes, rules, setRules, ready, saving, setSaving, selected, refresh };
 }
@@ -9123,7 +9154,10 @@ function zu(e) {
         if (!n.ok) throw new Error();
         let r = await n.json();
         if (!r.ok || r.enabled !== t) throw new Error();
-        if (k() === e) a(r.enabled);
+        if (k() === e) {
+          a(r.enabled);
+          window.dispatchEvent(new CustomEvent(`cathorizon:enhancer-updated`, { detail: { enabled: r.enabled, mode: r.mode, customInstructions: r.customInstructions } }));
+        }
       } catch {
         enhancerNotice(`Não foi possível alterar o Enhancer. Tente novamente.`);
       } finally {
@@ -9146,8 +9180,12 @@ function zu(e) {
               mode: e
             })
           });
-          if (!response.ok || (await response.json()).mode !== e) throw new Error();
-          if (k() === t) x(e);
+          const body = response.ok ? await response.json() : null;
+          if (!body || body.mode !== e) throw new Error();
+          if (k() === t) {
+            x(e);
+            window.dispatchEvent(new CustomEvent(`cathorizon:enhancer-updated`, { detail: { enabled: body.enabled, mode: e, customInstructions: body.customInstructions } }));
+          }
         } catch {
           enhancerNotice(`Não foi possível salvar o modo. Tente novamente.`);
         } finally {
@@ -9158,11 +9196,13 @@ function zu(e) {
     F = () => {
       if (!e.disabled && !f()) e.improve?.();
     };
-  let I = () => {
+  let I = async () => {
       let e = k();
       if (!e?.http?.url) return;
+      await j?.();
       let t = e.http.url,
         r = A(e);
+      document.body.dataset.chEnhancerOpen = `1`;
       n.show(() => m(Bu, {
         get initialValue() {
           return E();
@@ -9180,11 +9220,20 @@ function zu(e) {
               customInstructions: e
             })
           });
-          if (!response.ok || (await response.json()).customInstructions !== e) throw new Error();
-          if (k()?.http.url === t) D(e);
+          const body = response.ok ? await response.json() : null;
+          if (!body || body.customInstructions !== e) throw new Error();
+          if (k()?.http.url === t) {
+            D(e);
+            window.dispatchEvent(new CustomEvent(`cathorizon:enhancer-updated`, { detail: { enabled: body.enabled, mode: body.mode, customInstructions: e } }));
+          }
         }
-      }));
+      }), () => {
+        delete document.body.dataset.chEnhancerOpen;
+      });
     };
+  s(() => {
+    delete document.body.dataset.chEnhancerOpen;
+  });
   return (() => {
     var t = hu();
     return C(t, m(Y, {
@@ -9231,6 +9280,7 @@ function zu(e) {
         })()];
       }
     }), null), C(t, m(X, {
+      modal: !1,
       placement: `top-end`,
       gutter: 8,
       get children() {
@@ -10201,24 +10251,48 @@ var Bd = x(`<button type=button class=gb-pe-banner-btn title="Recuperar o rascun
   Ef = 6,
   Df = 28,
   Of = 80;
-// Keep structured mentions and offsets when replacing the text of a draft. If a
-// reference disappeared, the proposed rewrite cannot safely replace the draft.
+// Keep structured mentions and offsets even when the AI reorders mentions cleanly.
 function enhancedParts(text, parts) {
+  const structured = parts.filter(part => part.type !== `text` && !q(part));
+  if (!structured.length) return text ? [{ type: `text`, content: text, start: 0, end: text.length }] : [];
+  const used = [];
+  const placed = [];
+  const overlaps = (from, to) => used.some(([a, b]) => from < b && to > a);
+  const isWordChar = ch => Boolean(ch && /[A-Za-z0-9_.\-/]/.test(ch));
+  const ordered = structured.map((part, idx) => ({ part, idx })).sort((a, b) => (b.part.content?.length || 0) - (a.part.content?.length || 0) || a.idx - b.idx);
+  for (const { part } of ordered) {
+    if (!part.content) return;
+    let cursor = 0, found = -1, fallback = -1;
+    while (cursor <= text.length) {
+      const idx = text.indexOf(part.content, cursor);
+      if (idx < 0) break;
+      const end = idx + part.content.length;
+      if (!overlaps(idx, end)) {
+        if (fallback < 0) fallback = idx;
+        if (!isWordChar(text[idx - 1]) && !isWordChar(text[end])) { found = idx; break; }
+      }
+      cursor = idx + 1;
+    }
+    const chosen = found >= 0 ? found : fallback;
+    if (chosen < 0) return;
+    const end = chosen + part.content.length;
+    used.push([chosen, end]);
+    placed.push({ ...part, start: chosen, end });
+  }
+  placed.sort((a, b) => a.start - b.start);
   const result = [];
   let start = 0;
-  function append(end) {
-    if (end > start) result.push({ type: `text`, content: text.slice(start, end), start, end });
+  for (const part of placed) {
+    if (part.start > start) result.push({ type: `text`, content: text.slice(start, part.start), start, end: part.start });
+    result.push(part);
+    start = part.end;
   }
-  for (const part of parts) {
-    if (part.type === `text` || q(part)) continue;
-    const index = part.content && text.indexOf(part.content, start);
-    if (typeof index !== `number` || index < 0) return;
-    append(index);
-    start = index + part.content.length;
-    result.push({ ...part, start: index, end: start });
-  }
-  append(text.length);
+  if (text.length > start) result.push({ type: `text`, content: text.slice(start), start, end: text.length });
   return result;
+}
+function hasExplicitBypassTag(text) {
+  const stripped = text.replace(/(```|~~~)[\s\S]*?(?:\1|$)|`[^`\r\n]*`/g, ` `);
+  return /(?:^|\s)#(?:raw|noenhance|skip)\b/i.test(stripped);
 }
 function kf(e) {
   let t = qe(),
@@ -10253,6 +10327,7 @@ function kf(e) {
     F = () => review().detail ?? ``,
     processing = () => k() === `loading` || k() === `reformulating` || k() === `sending`,
     sendTimer,
+    restoredOriginal = null,
     usageButton,
     usageController,
     usageAnchor,
@@ -10324,6 +10399,7 @@ function kf(e) {
     // Invalidate the attempt on the first edit, even if undo later restores
     // the same text. Input may also arrive from a paste, IME or transcription.
     draftEdited = () => {
+      restoredOriginal = null;
       if (processing()) reset();
       else if (k() === `countdown`) pause();
     },
@@ -10342,7 +10418,11 @@ function kf(e) {
         return;
       }
       const original = review().draft;
-      if (editing() && original?.scope === draftScope()) replaceDraft(original.text, original.parts);
+      if (editing() && original?.scope === draftScope()) {
+        replaceDraft(original.text, original.parts);
+        // Allow immediately submitting the restored original without trapping in a re-enhance loop.
+        restoredOriginal = { text: original.text, scope: original.scope };
+      }
       reset();
       e.controller.restoreFocus();
     },
@@ -10352,12 +10432,14 @@ function kf(e) {
       pause();
       const current = e.controller.value();
       const detail = F();
+      document.body.dataset.chEnhancerOpen = `1`;
       dialogs.show(() => m(PromptComparison, {
         original: draft.text, current, detail,
         restore: () => {
           if (draft === review().draft && current === e.controller.value()) restore();
         }
       }), () => {
+        delete document.body.dataset.chEnhancerOpen;
         if (g?.isConnected && !dialogs.active && draft.scope === draftScope()) e.controller.restoreFocus();
       }, comparisonID);
     },
@@ -10386,13 +10468,14 @@ function kf(e) {
     },
     improve = async (manual, options, retry = false) => {
       if ((retry ? !editing() || !review().retryable : k() !== `idle`) || e.readOnly || e.disabled) return;
+      restoredOriginal = null;
       const previous = retry ? review() : undefined;
       if (retry) pause();
       const server = ee();
       const current = e.controller.value();
       const text = previous?.draft.text ?? current;
       const skip = K() !== `normal` || !text.trim() || text.trimStart().startsWith(`/`) ||
-        parseLocalAction(text) || /(?:^|\s)#(?:raw|noenhance|skip)\b/i.test(text);
+        parseLocalAction(text) || hasExplicitBypassTag(text);
       if (skip) {
         if (manual) enhancerNotice(`Use o Enhancer em um rascunho de texto.`);
         else e.controller.submit(options);
@@ -10404,7 +10487,8 @@ function kf(e) {
       previous?.attempt?.abort();
       const attempt = new AbortController();
       const original = previous?.draft ?? { text, parts: e.controller.parts().filter(part => !q(part)).map(part => ({ ...part })),
-        scope: draftScope(), controller: e.controller, server, delivery: options };
+        scope: draftScope(), controller: e.controller, server, delivery: options, manualOrigin: manual === true };
+      const isManualOrigin = original.manualOrigin === true;
       dispatchReview({ type: retry ? `retry` : `start`, attempt, draft: original });
       try {
         // Each mounted composer may have an old copy. Never infer OFF from an
@@ -10420,7 +10504,7 @@ function kf(e) {
             enhancerNotice(`Não foi possível carregar o Enhancer. Tente novamente ou use #raw para enviar sem revisão.`);
             return;
           }
-          if ((!manual || retry) && !preferences.enabled()) {
+          if ((!manual || (retry && !isManualOrigin)) && !preferences.enabled()) {
             if (retry) {
               dispatchReview({ type: `failed`, attempt });
               return enhancerNotice(`O Enhancer está desligado. Ative-o para tentar a IA novamente.`);
@@ -10436,14 +10520,14 @@ function kf(e) {
         const context = usageContext();
         const names = e.controller.attachments().map(item => item.filename || item.mime).filter(Boolean);
         const result = await Lu(server, {
-          text, mode: mode.id, force: retry ? false : manual,
+          text, mode: mode.id, force: retry ? isManualOrigin : manual,
           directory: context.location?.directory ?? te(),
           sessionID: context.sessionID ?? (e.controller.usageContext ? undefined : ne()),
           attachmentNames: names.length ? names : undefined
         }, AbortSignal.any([attempt.signal, AbortSignal.timeout(22000)]));
         if (review().attempt !== attempt) return;
         if (!g?.isConnected || current !== e.controller.value() || original.scope !== draftScope() || K() !== `normal` || e.disabled || e.readOnly) return reset();
-        if ((!manual || retry) && result?.errorCode === `enhancer_disabled`) {
+        if ((!manual || (retry && !isManualOrigin)) && result?.errorCode === `enhancer_disabled`) {
           if (retry) dispatchReview({ type: `failed`, attempt });
           else reset();
           void preferences.refresh();
@@ -10508,6 +10592,12 @@ function kf(e) {
         }
         return sendReviewed(options);
       }
+      if (restoredOriginal && restoredOriginal.scope === draftScope() && restoredOriginal.text === e.controller.value()) {
+        const text = restoredOriginal.text;
+        restoredOriginal = null;
+        return e.controller.submit({ ...options, reviewedText: text });
+      }
+      restoredOriginal = null;
       return improve(false, options);
     };
   _(() => {
@@ -10985,7 +11075,7 @@ function kf(e) {
       },
       "aria-label": `Acesso`,
       title: `Acesso e permissões`,
-      onClick: () => window.__CATHORIZON_ACCESS__?.open(),
+      onClick: () => window.__CATHORIZON_ACCESS__?.open(usageContext().sessionID ?? ne()),
       children: `Acesso`
     }), null), C(P, (() => {
       const button = usageComposerButton();

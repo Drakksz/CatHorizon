@@ -1,10 +1,16 @@
-# Usar CatHorizon 0.10.3
+# Usar CatHorizon 0.10.4
 
-Este guia acompanha a **0.10.3, instalada localmente e publicada stable/latest**. A [publicação conferida](analysis/release-0.10.3-publication-verification.json) registra nove anexos iguais por tamanho e SHA-256. Consulte as [notas](analysis/release-0.10.3-release-notes.md) e a [validação](analysis/version-0.10.3-validation.md) para conferir o escopo e as provas disponíveis.
+Este guia acompanha a **0.10.4, instalada localmente e preparada para publicação stable/latest**. Consulte as [notas](analysis/release-0.10.4-release-notes.md), a [validação](analysis/version-0.10.4-validation.md) e o [recibo de instalação](analysis/release-0.10.4-installation.json) para conferir o escopo e as provas disponíveis.
 
 Em [Releases](https://github.com/Drakksz/CatHorizon/releases), confira a versão e baixe `CatHorizon-Setup.exe` para Windows x64. O instalador já inclui o conteúdo de `CatHorizon-Payload.zip`. [Como conferir o download](ENTREGA.md#conferir-o-download).
 
-## Fluidez na 0.10.3
+## Novidades na 0.10.4
+
+- **Troca de abas mais fluida**: gravação assíncrona do workspace nativo, fim da tempestade de requisições/polling do painel de Uso com modal fechado, cache LRU de anexos em rascunho e encerramento do timer legado de pet SVG oculto.
+- **Pets Auto JB e menus da barra inferior**: arte refinada de gato e cachorro no modo Auto JB ligado e menus suspensos que não escondem mais os pets ao clicar na seta para baixo.
+- **Prompt Enhancer, Acesso nativo e Auto-Compact adaptativo**: melhorias de confiabilidade/PT-BR no Enhancer, painel Acesso e Permissões integrado aos temas escuro, claro, Studio e Auto JB vermelho, e Auto-Compact adaptativo na interface (recolhimento visual reversível por turno) e no backend sem truncamento de resumo.
+
+## Histórico — Fluidez na 0.10.3
 
 A correção interrompe o ciclo contínuo de atualização do cartão de atividade do HUD na tela inicial quando os dados permanecem iguais. Novos dados, navegação e restauração continuam atualizando a interface, sem remover recursos.
 

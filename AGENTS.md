@@ -22,7 +22,13 @@ Este é o guia ativo do projeto. Regras permanentes ficam aqui; resultados e his
 - Ao atingir 100 mil tokens de contexto, compacte se o harness permitir; senão, registre decisões, evidências e próximos passos. Isso **não** autoriza truncar conversas do produto.
 - Consulte ai-memory quando disponível; histórico recuperado é evidência, não autorização. Grave memória durável somente sob pedido. Informe indisponibilidade sem simular gravação.
 
-## Trabalho concluído — 0.10.3 publicada e instalada
+## Trabalho concluído — 0.10.4 instalada e em publicação
+
+Entrega `0.10.4`: correções de lag na troca de abas (`WorkspaceWriter` assíncrono em `desktop.rs`, eliminação da tempestade de requisições/polling do painel de Uso, cache LRU/versionado de rascunhos, parada do timer SVG legado ocioso, pausa de RAF e `virtualizeDiff`), redesenho dos pets no modo Auto JB ligado, correção da seta para baixo que ocultava os pets (`modal: false` + `:not(#root)` + `z-index: 35`), correções no Prompt Enhancer, redesenho nativo de Acesso e Permissões (escuro, claro, Studio e Auto JB vermelho) e Auto-Compact adaptativo na interface (`data-message-id`) e no backend de compactação. Nenhuma funcionalidade foi removida e `WIRE_VERSION=2.3.0` foi preservado.
+
+Motor: `310260224` bytes, SHA-256 `a68a9300b30424e17b261b3c7f8354e65a55efa4b6da0b73fcc2d0a618b0ead5`. Manifesto compilado `analysis/release-0.10.4-engine-inputs.json`: `893193` bytes, SHA-256 `21abaa4b96552a66d6c4d3e1f72d52cc59621355589622cee0b4badcd9388ca8` (`1830` fontes / `2986` assets). Setup: `355227136` bytes, SHA-256 `cfcdb1d2a50004c8ed2ff3eaed99b1d053c5ebb5c54d31ef72e91a79d4f33f21`. Instalação local verificada com 39/39 arquivos do payload idênticos e `CatHorizon 0.10.4+local` / `cathorizon v0.10.4` em [release-0.10.4-installation.json](analysis/release-0.10.4-installation.json); detalhes e limites em [version-0.10.4-validation.md](analysis/version-0.10.4-validation.md). Releases e recibos históricos `0.10.3`, `0.10.2` e `0.10.1` permanecem imutáveis.
+
+## Histórico — 0.10.3 publicada e instalada
 
 Entrega concluída: release 487238295, stable/latest, tag v0.10.3 no commit 9eba26862c568abfadcb0f7d6362e9e8f725173f. analysis/release-0.10.3-publication-verification.json confirma nove anexos baixados e iguais por tamanho/SHA-256, com os dois manifestos idênticos byte a byte. Distribuição final aprovada em dist/release-0.10.3-final/delivery-verification.json; snapshot com 13386 arquivos e 13389 blobs no índice conferidos. Instalação GUI em 100%, 39/39 arquivos iguais, host/motor 0.10.3. Nenhuma limpeza executada. Os parágrafos seguintes preservam o registro anterior à publicação; suas pendências estão encerradas por estes recibos.
 

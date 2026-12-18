@@ -1,5 +1,6 @@
 import { Effect, Schema } from "effect"
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"
+import { CatHorizonStudioState } from "@opencode/core/cathorizon-studio-state"
 import { GambiarraPromptEnhancer } from "@opencode/core/gambiarra-prompt-enhancer"
 import { SessionPrompt } from "@opencode/core/session/prompt"
 import { SessionID } from "@opencode/schema/session-id"
@@ -53,6 +54,18 @@ export const GambiarraPromptEnhancerLayer = HttpRouter.use((router) =>
         let state: GambiarraPromptEnhancer.PromptEnhancerState
         try {
           state = Object.keys(patch).length ? GambiarraPromptEnhancer.updateState(patch) : GambiarraPromptEnhancer.getState()
+          if (typeof patch.enabled === "boolean" || patch.mode) {
+            try {
+              CatHorizonStudioState.updateState({
+                promptEnhancer: {
+                  ...(typeof patch.enabled === "boolean" ? { enabled: state.enabled } : {}),
+                  ...(patch.mode ? { mode: state.mode } : {}),
+                },
+              })
+            } catch {
+              /* Studio preference sync is best-effort; canonical Enhancer state already saved. */
+            }
+          }
         } catch {
           return HttpServerResponse.jsonUnsafe({ ok: false, error: "Não foi possível salvar as preferências do Enhancer." }, { status: 500 })
         }
@@ -86,6 +99,10 @@ export const GambiarraPromptEnhancerLayer = HttpRouter.use((router) =>
           return HttpServerResponse.jsonUnsafe({ ok: false, error: "Sessão inválida" }, { status: 400 })
         }
         const sessionID = id || undefined
+        // Check automatic activation before loading 24 messages from SQLite.
+        if (body.markOnly !== true && body.force === false && !GambiarraPromptEnhancer.enabled()) {
+          return HttpServerResponse.jsonUnsafe({ ok: false, errorCode: "enhancer_disabled" })
+        }
         const context = sessionID ? yield* SessionPrompt.loadEnhancerContext(sessionID, body.markOnly === true) : undefined
         if (body.markOnly === true) {
           GambiarraPromptEnhancer.markEnhanced(text, sessionID, context?.historyRevision)
@@ -110,20 +127,27 @@ export const GambiarraPromptEnhancerLayer = HttpRouter.use((router) =>
         if (body.force === false && !GambiarraPromptEnhancer.enabled()) {
           return HttpServerResponse.jsonUnsafe({ ok: false, errorCode: "enhancer_disabled" })
         }
-        const result = yield* Effect.promise((signal) =>
-          GambiarraPromptEnhancer.enhance({
-            signal,
-            text,
-            sessionID,
-            historyRevision: context?.historyRevision,
-            directory: sessionID ? context?.directory : directory,
-            mode,
-            recentHistory: context?.recentHistory,
-            attachmentNames,
-            force: body.force !== false,
+        const enhanced = yield* Effect.result(
+          Effect.tryPromise({
+            try: (signal) =>
+              GambiarraPromptEnhancer.enhance({
+                signal,
+                text,
+                sessionID,
+                historyRevision: context?.historyRevision,
+                directory: context?.directory ?? directory,
+                mode,
+                recentHistory: context?.recentHistory,
+                attachmentNames,
+                force: body.force !== false,
+              }),
+            catch: (cause) => cause,
           }),
         )
-        return HttpServerResponse.jsonUnsafe({ ok: true, ...result })
+        if (enhanced._tag === "Failure") {
+          return HttpServerResponse.jsonUnsafe({ ok: false, error: "Não foi possível melhorar o prompt." }, { status: 500 })
+        }
+        return HttpServerResponse.jsonUnsafe({ ok: true, ...enhanced.success })
       }),
     )
   }),

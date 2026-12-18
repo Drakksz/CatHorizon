@@ -18161,9 +18161,15 @@ var jj = jn({
         type: `disposed`
       }));
       let h = j(() => wj(c(), i()));
+      const worktreeRefreshAt = new Map();
       k(() => {
         let e = a()?.project.id;
-        !e || !s() || n.ctx.sync.worktrees.list(e).then(() => n.ctx.sync.worktrees.refresh(e));
+        if (!e || !s()) return;
+        const now = Date.now();
+        const prev = worktreeRefreshAt.get(e) ?? 0;
+        if (now - prev < 30000) return;
+        worktreeRefreshAt.set(e, now);
+        n.ctx.sync.worktrees.list(e).then(() => n.ctx.sync.worktrees.refresh(e)).catch(() => { worktreeRefreshAt.delete(e); });
       });
       let g = j(() => t.ensureDirSdkContext(a()?.directory ?? i().directory));
       return j(() => ({
@@ -25511,7 +25517,8 @@ function iL() {
             });
             return e.data.session.remember(n), n;
           },
-          a = await i(n.sessionID).catch(() => e.data.session.get(n.sessionID));
+          cached = e.data.session.get(n.sessionID),
+          a = cached ?? await i(n.sessionID).catch(() => e.data.session.get(n.sessionID));
         if (!a) throw Error(`Session not found`);
         return ge(a, t => {
           let n = e.data.session.get(t);
@@ -25845,10 +25852,11 @@ function UL(e) {
                   return B();
                 },
                 onNavigate: (e, n) => {
-                  t?.(), T.select(e), n?.scrollIntoView({
+                  window.dispatchEvent(new Event(`cathorizon:tab-switch`));
+                  t?.(), T.select(e), n && requestAnimationFrame(() => n.scrollIntoView({
                     behavior: `instant`,
                     block: `nearest`
-                  });
+                  }));
                 },
                 onClose: e => {
                   let t = E.findIndex(t => Pe(t) === Pe(e));
@@ -26261,9 +26269,10 @@ function UL(e) {
                           return B();
                         },
                         onNavigate: (e, t) => {
-                          T.select(e), t?.scrollIntoView({
+                          window.dispatchEvent(new Event(`cathorizon:tab-switch`));
+                          T.select(e), t && requestAnimationFrame(() => t.scrollIntoView({
                             behavior: `instant`
-                          });
+                          }));
                         },
                         onClose: e => {
                           let t = E.findIndex(t => Pe(t) === Pe(e));

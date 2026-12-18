@@ -3038,6 +3038,7 @@ function Wl(e) {
       get children() {
         var t = sl();
         return j(t, y(Q, {
+          modal: !1,
           gutter: 4,
           placement: `top-end`,
           onOpenChange: t => e.onMenuOpenChange?.(t),
@@ -6487,7 +6488,7 @@ function Kp(e) {
                                     },
                                     onOpenChange: t => e.onToolOpenChange?.(r().id, t),
                                     deferContent: !0,
-                                    virtualizeDiff: !1,
+                                    virtualizeDiff: !0,
                                     get onContentRendered() {
                                       return e.onSizeChange;
                                     }
@@ -6782,7 +6783,7 @@ function Jp(e) {
         return e.onFileOpenChange;
       },
       deferContent: !0,
-      virtualizeDiff: !1,
+      virtualizeDiff: !0,
       get onContentRendered() {
         return e.onSizeChange;
       }
@@ -8720,7 +8721,7 @@ function ym(e) {
             return e.onToolOpenChange;
           },
           deferContent: !0,
-          virtualizeDiff: !1,
+          virtualizeDiff: !0,
           get onContentRendered() {
             return e.onContentRendered;
           }
@@ -8932,11 +8933,10 @@ function zm() {
         type: `compact.settled`,
         actionsWidth: 0
       },
+      lastHeaderHeight = ``,
+      rafId = 0,
       a = () => {
-        const headerHeight = `${n.getBoundingClientRect().height}px`;
-        const fade = n.closest(`[data-session-title]`)?.nextElementSibling;
-        if (fade?.classList.contains(`session-header-fade`)) fade.style.setProperty(`--ch-session-header-height`, headerHeight);
-        n.closest(`[data-slot="session-timeline-scroll"]`)?.style.setProperty(`--session-header-height`, headerHeight);
+        if (!n?.isConnected) return;
         let a = n.querySelector(`.session-header-location`),
           s = n.querySelector(`.session-header-title`),
           c = n.querySelector(`.session-header-title-measure > span`),
@@ -8944,23 +8944,43 @@ function zm() {
           u = n.querySelector(`[data-slot="session-location-trigger"]`),
           d = u?.querySelector(`[data-slot="session-location-project"]`),
           f = u?.querySelector(`[data-slot="session-location-worktree"]`);
-        if (!a || !s || !c || !u || !d || !n.clientWidth) return;
-        let p = Number.parseFloat(getComputedStyle(u).columnGap),
-          m = getComputedStyle(a).maxInlineSize;
-        r.locationWidth = a.getBoundingClientRect().width, r.titleBoxWidth = s.getBoundingClientRect().width, r.titleWidth = Bm(s, c), r.projectWidth = d.getBoundingClientRect().width + p, r.worktreeWidth = f ? f.getBoundingClientRect().width + p : 0, r.hasWorktree = !!f, r.limit = m === `none` ? 1 / 0 : Number.parseFloat(m) * (m.endsWith(`%`) ? n.getBoundingClientRect().width / 100 : 1), r.hasActions = !!l, r.actionsWidth = l?.getBoundingClientRect().width ?? 0;
+        // Batch all layout reads BEFORE any CSS property writes to avoid write->read reflow thrashing.
+        const nRect = n.getBoundingClientRect();
+        const headerHeight = `${nRect.height}px`;
+        const hasMeasure = Boolean(a && s && c && u && d && n.clientWidth);
+        if (hasMeasure) {
+          let p = Number.parseFloat(getComputedStyle(u).columnGap),
+            m = getComputedStyle(a).maxInlineSize;
+          r.locationWidth = a.getBoundingClientRect().width, r.titleBoxWidth = s.getBoundingClientRect().width, r.titleWidth = Bm(s, c), r.projectWidth = d.getBoundingClientRect().width + p, r.worktreeWidth = f ? f.getBoundingClientRect().width + p : 0, r.hasWorktree = !!f, r.limit = m === `none` ? 1 / 0 : Number.parseFloat(m) * (m.endsWith(`%`) ? nRect.width / 100 : 1), r.hasActions = !!l, r.actionsWidth = l?.getBoundingClientRect().width ?? 0;
+        }
+        if (headerHeight !== lastHeaderHeight) {
+          lastHeaderHeight = headerHeight;
+          const fade = n.closest(`[data-session-title]`)?.nextElementSibling;
+          if (fade?.classList.contains(`session-header-fade`)) fade.style.setProperty(`--ch-session-header-height`, headerHeight);
+          n.closest(`[data-slot="session-timeline-scroll"]`)?.style.setProperty(`--session-header-height`, headerHeight);
+        }
+        if (!hasMeasure) return;
         let h = o(e),
           g = Im(h, r);
         g !== h && (t(g), g.status === `compact` && g.expandedWidth !== void 0 && (i.actionsWidth = l?.getBoundingClientRect().width ?? 0, t(Im(g, i))));
       },
-      s = new ResizeObserver(a),
+      scheduleA = () => {
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          a();
+        });
+      },
+      s = new ResizeObserver(scheduleA),
       c = () => {
-        s.disconnect(), s.observe(n), n.querySelectorAll(`.session-header-location, .session-location-label, .session-header-title > *, .session-header-title-measure > span, .session-header-actions`).forEach(e => s.observe(e)), a();
+        s.disconnect(), s.observe(n), n.querySelectorAll(`.session-header-location, .session-location-label, .session-header-title > *, .session-header-title-measure > span, .session-header-actions`).forEach(e => s.observe(e)), scheduleA();
       },
       l = new MutationObserver(c);
     l.observe(n, {
       childList: !0,
       subtree: !0
     }), c(), u(() => {
+      if (rafId) cancelAnimationFrame(rafId), rafId = 0;
       s.disconnect(), l.disconnect();
     });
   }), {
@@ -11074,7 +11094,7 @@ function Dg(e) {
           fileOpen: t => e.disclosure.value(m(t)),
           onFileOpenChange: (t, n) => e.disclosure.set(m(t), n),
           deferContent: !0,
-          virtualizeDiff: !1,
+          virtualizeDiff: !0,
           get onContentRendered() {
             return r.onSizeChange;
           }
@@ -13774,7 +13794,7 @@ function gy(e) {
             return e.onToolOpenChange;
           },
           deferContent: !0,
-          virtualizeDiff: !1,
+          virtualizeDiff: !0,
           get onContentRendered() {
             return e.onContentRendered;
           }
@@ -13866,7 +13886,7 @@ function vy(e) {
         return e.onFileOpenChange;
       },
       deferContent: !0,
-      virtualizeDiff: !1,
+      virtualizeDiff: !0,
       get onContentRendered() {
         return e.onSizeChange;
       }
@@ -15306,7 +15326,7 @@ function wb(e) {
           fileOpen: t => e.disclosure.value(p(t)),
           onFileOpenChange: (t, n) => e.disclosure.set(p(t), n),
           deferContent: !0,
-          virtualizeDiff: !1,
+          virtualizeDiff: !0,
           get onContentRendered() {
             return r.onSizeChange;
           }
@@ -17000,9 +17020,22 @@ function gS(e) {
           let a = w();
           L.scrollAdjustment !== 0 && a && (n <= 0 || t <= 0 || Ux(e.follow.peek()) && t <= a.clientHeight) && Ee(), !i && (Ux(e.follow.peek()) || Ee(), e.follow.dispatch(a && Wx(e.follow.peek()) && Me(a) ? cS : sS));
         }), Le(_x));
-      }, ux(t, ge, () => {
-        n() && (G?.querySelectorAll(`[data-index]`).forEach(K.measureElement), e.follow.following() && K.scrollToEnd(), Le(_x));
-      })),
+      }, (() => {
+        let lastWidth = 0;
+        return ux(t, ge, () => {
+          if (!n()) return;
+          const cw = w()?.clientWidth ?? 0;
+          if (cw && cw !== lastWidth) {
+            lastWidth = cw;
+            requestAnimationFrame(() => {
+              if (n() && G?.isConnected) G.querySelectorAll(`[data-index]`).forEach(K.measureElement);
+            });
+          }
+          e.follow.following() && K.scrollToEnd();
+          Le(_x);
+          window.__CATHORIZON_AUTOCOMPACT__?.sync?.();
+        });
+      })()),
       initialOffset: () => e.follow.following() ? 2 ** 53 - 1 : 0,
       initialMeasurementsCache: v,
       estimateSize: () => iS,

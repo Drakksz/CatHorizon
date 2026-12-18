@@ -1,19 +1,387 @@
-/* Standalone access panel, scoped to its own classes. */
-.cathorizon-access { position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(580px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto;padding:24px;border:1px solid #696974;border-radius:16px;background:#18181f;color:#f4f4f6;font:14px/1.5 system-ui;color-scheme:dark }
-.cathorizon-access::backdrop { background:#0009 }
-.cathorizon-access h2 { margin:0;font-size:20px }
-.cathorizon-access p { color:#c8c8d1 }
-.cathorizon-access-head { display:flex;justify-content:space-between;gap:12px;align-items:center }
-.cathorizon-access button,.cathorizon-access select { padding:8px 12px;border:1px solid #737381;border-radius:8px;background:#30303c;color:inherit;font:inherit }
-.cathorizon-access button { cursor:pointer }
-.cathorizon-access button:disabled { opacity:.5;cursor:default }
-.cathorizon-access fieldset { border:0;padding:0;margin:16px 0 }
-.cathorizon-access legend { font-weight:600;margin-bottom:8px }
-.cathorizon-access-choice { display:flex;gap:12px;padding:12px;margin-bottom:7px;border:1px solid #50505d;border-radius:9px;cursor:pointer }
-.cathorizon-access-choice:has(input:checked) { border-color:#a8b9ff;background:#252b42 }
-.cathorizon-access-choice input { margin-top:5px;accent-color:#a8b9ff }
-.cathorizon-access-choice strong,.cathorizon-access-choice small { display:block }
-.cathorizon-access-choice small { color:#c4c4cf;margin-top:3px }
-.cathorizon-access-consent { display:flex;gap:10px;align-items:flex-start }
-.cathorizon-access-save { width:100%;margin-top:8px }
-.cathorizon-access :focus-visible { outline:2px solid #b7c6ff;outline-offset:3px }
+/* CatHorizon native-themed Access & Permissions dialog, scoped to .cathorizon-access. */
+.cathorizon-access {
+  --ch-acc-bg: var(--v2-background-bg-deep, var(--background-strong, #12111a));
+  --ch-acc-surface: var(--v2-background-bg-layer-01, var(--surface-raised-base, #1b1926));
+  --ch-acc-surface-2: var(--v2-background-bg-layer-02, var(--surface-raised-strong, #242233));
+  --ch-acc-fg: var(--v2-text-text-base, var(--text-base, #f4f2fc));
+  --ch-acc-muted: var(--v2-text-text-muted, var(--text-weak, #b4aec8));
+  --ch-acc-faint: var(--v2-text-text-faint, var(--text-weaker, #8d87a2));
+  --ch-acc-border: var(--v2-border-border-base, var(--border-base, rgba(255, 255, 255, 0.14)));
+  --ch-acc-border-strong: var(--v2-border-border-strong, var(--border-strong-base, rgba(255, 255, 255, 0.24)));
+  --ch-acc-accent: var(--kit-accent, var(--v2-background-bg-accent, #8b68f4));
+  --ch-acc-accent-text: var(--v2-text-text-accent, var(--kit-accent, #bba4ff));
+  --ch-acc-on-accent: var(--kit-on-accent, var(--v2-text-text-contrast, #ffffff));
+  --ch-acc-focus: var(--v2-border-border-focus, var(--kit-accent, #bba4ff));
+  --ch-acc-danger: var(--v2-state-fg-danger, #f87171);
+
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 0;
+  border: 1px solid var(--ch-acc-border-strong);
+  border-radius: 16px;
+  background: var(--ch-acc-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--ch-acc-fg);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.56), 0 0 0 1px color-mix(in srgb, var(--ch-acc-accent) 16%, transparent);
+  font: 13px/1.48 var(--font-family-text, var(--font-family-sans, system-ui, -apple-system, sans-serif));
+  color-scheme: dark;
+}
+
+.cathorizon-access::backdrop {
+  background: rgba(6, 5, 12, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.cathorizon-access-shell {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cathorizon-access-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ch-acc-border);
+}
+
+.cathorizon-access-title-wrap {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cathorizon-access-eyebrow {
+  margin: 0;
+  color: var(--ch-acc-accent-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cathorizon-access h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--ch-acc-fg);
+}
+
+.cathorizon-access-lead {
+  margin: 0;
+  color: var(--ch-acc-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.cathorizon-access-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.cathorizon-access-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ch-acc-accent) 42%, var(--ch-acc-border));
+  background: color-mix(in srgb, var(--ch-acc-accent) 14%, var(--ch-acc-surface));
+  color: var(--ch-acc-fg);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cathorizon-access-badge[data-preset="blocked"] {
+  border-color: color-mix(in srgb, var(--ch-acc-danger) 55%, var(--ch-acc-border));
+  background: color-mix(in srgb, var(--ch-acc-danger) 15%, var(--ch-acc-surface));
+}
+
+.cathorizon-access-scope-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--ch-acc-border);
+  background: var(--ch-acc-surface);
+}
+
+.cathorizon-access-scope-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-weight: 600;
+  color: var(--ch-acc-fg);
+}
+
+.cathorizon-access-context {
+  margin: 0;
+  color: var(--ch-acc-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.cathorizon-access button,
+.cathorizon-access select {
+  padding: 7px 12px;
+  border: 1px solid var(--ch-acc-border-strong);
+  border-radius: 8px;
+  background: var(--ch-acc-surface-2);
+  color: var(--ch-acc-fg);
+  font: 550 12.5px/1.3 var(--font-family-text, var(--font-family-sans, system-ui, sans-serif));
+  transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease, filter 0.14s ease;
+}
+
+.cathorizon-access select {
+  min-width: 170px;
+  cursor: pointer;
+}
+
+.cathorizon-access select option {
+  background: var(--ch-acc-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--ch-acc-fg);
+}
+
+.cathorizon-access button {
+  cursor: pointer;
+}
+
+.cathorizon-access button:hover:enabled,
+.cathorizon-access select:hover:enabled {
+  border-color: color-mix(in srgb, var(--ch-acc-accent) 60%, var(--ch-acc-border-strong));
+  background: color-mix(in srgb, var(--ch-acc-accent) 12%, var(--ch-acc-surface-2));
+}
+
+.cathorizon-access button:disabled,
+.cathorizon-access select:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.cathorizon-access fieldset {
+  border: 0;
+  padding: 0;
+  margin: 2px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cathorizon-access legend {
+  font-weight: 650;
+  font-size: 12.5px;
+  color: var(--ch-acc-fg);
+  margin-bottom: 6px;
+}
+
+.cathorizon-access-choice {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 11px 13px;
+  border: 1px solid var(--ch-acc-border);
+  border-radius: 10px;
+  background: var(--ch-acc-surface);
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.cathorizon-access-choice:hover {
+  border-color: var(--ch-acc-border-strong);
+  background: color-mix(in srgb, var(--ch-acc-fg) 4%, var(--ch-acc-surface));
+}
+
+.cathorizon-access-choice:has(input:checked) {
+  border-color: var(--ch-acc-accent);
+  background: color-mix(in srgb, var(--ch-acc-accent) 16%, var(--ch-acc-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ch-acc-accent) 32%, transparent);
+}
+
+.cathorizon-access-choice[data-preset="blocked"]:has(input:checked) {
+  border-color: var(--ch-acc-danger);
+  background: color-mix(in srgb, var(--ch-acc-danger) 15%, var(--ch-acc-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ch-acc-danger) 28%, transparent);
+}
+
+.cathorizon-access-choice input {
+  margin: 3px 0 0;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  accent-color: var(--ch-acc-accent);
+  cursor: pointer;
+}
+
+.cathorizon-access-choice[data-preset="blocked"] input {
+  accent-color: var(--ch-acc-danger);
+}
+
+.cathorizon-access-choice strong,
+.cathorizon-access-choice small {
+  display: block;
+}
+
+.cathorizon-access-choice strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ch-acc-fg);
+}
+
+.cathorizon-access-choice small {
+  color: var(--ch-acc-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.cathorizon-access-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ch-acc-border);
+}
+
+.cathorizon-access-consent {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  cursor: pointer;
+  color: var(--ch-acc-fg);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.cathorizon-access-consent input {
+  margin: 2px 0 0;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  accent-color: var(--ch-acc-accent);
+  cursor: pointer;
+}
+
+.cathorizon-access-status {
+  margin: 0;
+  color: var(--ch-acc-muted);
+  font-size: 12px;
+  min-height: 18px;
+}
+
+.cathorizon-access-status[data-kind="error"] {
+  color: var(--ch-acc-danger);
+}
+
+.cathorizon-access-save {
+  width: 100%;
+  padding: 9px 14px;
+  font-weight: 650;
+  border-color: var(--ch-acc-accent);
+  background: var(--ch-acc-accent);
+  color: var(--ch-acc-on-accent);
+}
+
+.cathorizon-access-save:hover:enabled {
+  border-color: var(--ch-acc-accent);
+  background: var(--ch-acc-accent);
+  filter: brightness(1.08);
+}
+
+.cathorizon-access-save:disabled {
+  border-color: var(--ch-acc-border);
+  background: var(--ch-acc-surface-2);
+  color: var(--ch-acc-muted);
+  opacity: 0.65;
+}
+
+.cathorizon-access :focus-visible {
+  outline: 2px solid var(--ch-acc-focus);
+  outline-offset: 2px;
+}
+
+/* Light theme refinement */
+:root[data-color-scheme="light"] .cathorizon-access {
+  color-scheme: light;
+  --ch-acc-bg: #ffffff;
+  --ch-acc-surface: #f5f4f9;
+  --ch-acc-surface-2: #eae8f2;
+  --ch-acc-fg: #171624;
+  --ch-acc-muted: #4d4a63;
+  --ch-acc-faint: #6d6984;
+  --ch-acc-border: rgba(23, 22, 36, 0.14);
+  --ch-acc-border-strong: rgba(23, 22, 36, 0.24);
+  --ch-acc-accent: #5b38c9;
+  --ch-acc-accent-text: #5b38c9;
+  box-shadow: 0 20px 60px rgba(15, 14, 28, 0.18);
+}
+
+:root[data-color-scheme="light"] .cathorizon-access::backdrop {
+  background: rgba(15, 14, 28, 0.36);
+}
+
+/* Auto JB Crimson theme integration (zero blue/purple accents) */
+:root[data-ch-autojb="on"] .cathorizon-access {
+  --ch-acc-bg: #190a0e;
+  --ch-acc-surface: #230d13;
+  --ch-acc-surface-2: #32121b;
+  --ch-acc-fg: #fff0f2;
+  --ch-acc-muted: #cda9b0;
+  --ch-acc-faint: #a77e87;
+  --ch-acc-border: #67303b;
+  --ch-acc-border-strong: #b4465b;
+  --ch-acc-accent: #ff4259;
+  --ch-acc-accent-text: #ff7183;
+  --ch-acc-on-accent: #ffffff;
+  --ch-acc-focus: #ff7183;
+  --ch-acc-danger: #ff7183;
+  color-scheme: dark;
+}
+
+:root[data-ch-autojb="on"] .cathorizon-access::backdrop {
+  background: rgba(18, 4, 8, 0.74);
+}
+
+/* Subtle active state indicator on the composer Acesso trigger */
+[data-slot="composer-access"][data-access-preset="blocked"] {
+  color: var(--v2-state-fg-danger, #f87171) !important;
+}
+
+@media (max-width: 520px) {
+  .cathorizon-access-shell {
+    padding: 16px;
+  }
+  .cathorizon-access-head {
+    flex-wrap: wrap;
+  }
+  .cathorizon-access-scope-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cathorizon-access select {
+    width: 100%;
+  }
+}

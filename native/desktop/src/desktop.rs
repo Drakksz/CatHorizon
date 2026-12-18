@@ -12,7 +12,7 @@ use std::{
     path::{Path, PathBuf},
     sync::{
         atomic::{AtomicBool, Ordering},
-        mpsc, Arc,
+        mpsc, Arc, Condvar, Mutex,
     },
     thread,
     time::{Duration, Instant},
@@ -225,10 +225,136 @@ pub fn verify_staged_installer(paths: &AppPaths, version: &str) -> Result<PathBu
 
 #[derive(Debug)]
 enum HostEvent {
-    Ipc { raw: String, origin: String },
+    Ipc {
+        raw: String,
+        origin: String,
+    },
+    WorkspaceSaved {
+        id: String,
+        result: std::result::Result<Value, String>,
+    },
     External(String),
     PageLoaded(String),
     ExitDispatched(u64, bool),
+}
+
+struct WorkspacePending {
+    latest: Option<(Value, Vec<u8>)>,
+    waiters: Vec<String>,
+    closed: bool,
+    in_flight: Option<Value>,
+}
+
+struct WorkspaceWriter {
+    shared: Arc<(Mutex<WorkspacePending>, Condvar)>,
+    thread: Option<thread::JoinHandle<()>>,
+}
+
+impl WorkspaceWriter {
+    fn spawn(dir: PathBuf, proxy: tao::event_loop::EventLoopProxy<HostEvent>) -> Self {
+        let shared = Arc::new((
+            Mutex::new(WorkspacePending {
+                latest: None,
+                waiters: Vec::new(),
+                closed: false,
+                in_flight: None,
+            }),
+            Condvar::new(),
+        ));
+        let worker_shared = Arc::clone(&shared);
+        let thread = thread::spawn(move || {
+            let (lock, cv) = &*worker_shared;
+            loop {
+                let (bytes, waiters) = {
+                    let mut guard = match lock.lock() {
+                        Ok(guard) => guard,
+                        Err(poisoned) => poisoned.into_inner(),
+                    };
+                    while guard.latest.is_none() && !guard.closed {
+                        guard = match cv.wait(guard) {
+                            Ok(guard) => guard,
+                            Err(poisoned) => poisoned.into_inner(),
+                        };
+                    }
+                    let Some((snapshot, bytes)) = guard.latest.take() else {
+                        break;
+                    };
+                    let waiters = std::mem::take(&mut guard.waiters);
+                    guard.in_flight = Some(snapshot);
+                    (bytes, waiters)
+                };
+                let outcome = save_workspace_bytes(&dir, &bytes).map_err(|err| format!("{err:#}"));
+                {
+                    let mut guard = match lock.lock() {
+                        Ok(guard) => guard,
+                        Err(poisoned) => poisoned.into_inner(),
+                    };
+                    guard.in_flight = None;
+                }
+                for id in waiters {
+                    let _ = proxy.send_event(HostEvent::WorkspaceSaved {
+                        id,
+                        result: outcome.clone(),
+                    });
+                }
+            }
+        });
+        Self {
+            shared,
+            thread: Some(thread),
+        }
+    }
+
+    fn enqueue(&self, id: String, snapshot: Value) -> Result<()> {
+        let bytes = serialize_workspace(&snapshot)?;
+        let (lock, cv) = &*self.shared;
+        let mut guard = match lock.lock() {
+            Ok(guard) => guard,
+            Err(poisoned) => poisoned.into_inner(),
+        };
+        guard.latest = Some((snapshot, bytes));
+        guard.waiters.push(id);
+        cv.notify_one();
+        Ok(())
+    }
+
+    fn latest_snapshot(&self) -> Option<Value> {
+        let (lock, _) = &*self.shared;
+        let guard = match lock.lock() {
+            Ok(guard) => guard,
+            Err(poisoned) => poisoned.into_inner(),
+        };
+        guard
+            .latest
+            .as_ref()
+            .map(|(snapshot, _)| snapshot.clone())
+            .or_else(|| guard.in_flight.clone())
+    }
+
+    fn shutdown_and_join(&mut self) {
+        let (lock, cv) = &*self.shared;
+        {
+            let mut guard = match lock.lock() {
+                Ok(guard) => guard,
+                Err(poisoned) => poisoned.into_inner(),
+            };
+            guard.closed = true;
+            cv.notify_one();
+        }
+        if let Some(handle) = self.thread.take() {
+            let _ = handle.join();
+        }
+    }
+
+    fn finish(mut self) {
+        self.shutdown_and_join();
+    }
+}
+
+impl Drop for WorkspaceWriter {
+    fn drop(&mut self) {
+        self.shutdown_and_join();
+    }
 }
 
 enum FrontendState {
@@ -326,6 +452,7 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
     let configuration = json!({"origin":origin,"token":token,"version":crate::BUILD_VERSION});
     let script = BRIDGE.replace("__BUILD_CONFIG__", &serde_json::to_string(&configuration)?);
     let proxy = event_loop.create_proxy();
+    let workspace_writer = WorkspaceWriter::spawn(paths.state.clone(), proxy.clone());
     let navigation_origin = origin.clone();
     let external_proxy = proxy.clone();
     let ipc_proxy = proxy.clone();
@@ -456,18 +583,39 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
                     frontend = FrontendState::Loaded;
                 }
             }
+            Event::UserEvent(HostEvent::WorkspaceSaved { id, result }) => {
+                let outcome = result.map_err(|message| anyhow::anyhow!(message));
+                let _ = resolve(&webview, Response::from_result(id, outcome));
+            }
             Event::UserEvent(HostEvent::Ipc { raw, origin: source }) => {
                 let request = ipc::parse(&raw);
                 match request {
                     Ok(request) => {
                         let id = request.id.clone();
-                        let result = if same_origin(&source, &origin) && request.token == token {
-                            if matches!(request.method, Method::ConfirmDialog) {
-                                exit_pending = None;
+                        if same_origin(&source, &origin) && request.token == token {
+                            if matches!(request.method, Method::WorkspaceSet) {
+                                if let Err(error) = workspace_writer.enqueue(id.clone(), request.params) {
+                                    let _ = resolve(&webview, Response::from_result(id, Err(error)));
+                                }
+                            } else if matches!(request.method, Method::WorkspaceGet) {
+                                let result = ipc::no_arguments(request.params).and_then(|_| {
+                                    if let Some(cached) = workspace_writer.latest_snapshot() {
+                                        Ok(cached)
+                                    } else {
+                                        load_workspace(&paths.state)
+                                    }
+                                });
+                                let _ = resolve(&webview, Response::from_result(id, result));
+                            } else {
+                                if matches!(request.method, Method::ConfirmDialog) {
+                                    exit_pending = None;
+                                }
+                                let result = handle(request, &paths, &window, &mut shutdown);
+                                let _ = resolve(&webview, Response::from_result(id, result));
                             }
-                            handle(request, &paths, &window, &mut shutdown)
-                        } else { Err(anyhow::anyhow!("Untrusted IPC origin or capability")) };
-                        let _ = resolve(&webview, Response::from_result(id, result));
+                        } else {
+                            let _ = resolve(&webview, Response::from_result(id, Err(anyhow::anyhow!("Untrusted IPC origin or capability"))));
+                        }
                     }
                     Err(error) => {
                         // Recover only a syntactically valid ID; never execute any part of an invalid request.
@@ -548,6 +696,7 @@ pub fn run(paths: AppPaths, adjacent_engine: PathBuf) -> Result<()> {
     });
     drop(taskbar);
     drop(activation);
+    workspace_writer.finish();
     stop.store(true, Ordering::Release);
     worker
         .join()
@@ -812,21 +961,30 @@ fn load_workspace(dir: &Path) -> Result<Value> {
     Ok(value)
 }
 
-fn save_workspace(dir: &Path, snapshot: Value) -> Result<Value> {
-    validate_workspace(&snapshot)?;
-    let bytes = serde_json::to_vec(&snapshot)?;
+fn serialize_workspace(snapshot: &Value) -> Result<Vec<u8>> {
+    validate_workspace(snapshot)?;
+    let bytes = serde_json::to_vec(snapshot)?;
     ensure!(
         bytes.len() <= WORKSPACE_LIMIT,
         "Desktop workspace too large"
     );
+    Ok(bytes)
+}
+
+fn save_workspace_bytes(dir: &Path, bytes: &[u8]) -> Result<Value> {
     let path = dir.join("desktop-workspace.json");
     reject_links(&path)?;
     let mut file = tempfile::NamedTempFile::new_in(dir)?;
-    file.write_all(&bytes)?;
+    file.write_all(bytes)?;
     file.as_file().sync_all()?;
     reject_links(&path)?;
     file.persist(path).context("Persist desktop workspace")?;
     Ok(json!({"ok":true}))
+}
+
+fn save_workspace(dir: &Path, snapshot: Value) -> Result<Value> {
+    let bytes = serialize_workspace(&snapshot)?;
+    save_workspace_bytes(dir, &bytes)
 }
 
 #[test]

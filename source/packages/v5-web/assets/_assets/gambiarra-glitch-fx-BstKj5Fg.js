@@ -780,11 +780,12 @@ function Se() {
       g = 0,
       _ = 0,
       v = !document.hasFocus(),
+      haloReady = !1,
       y = () => {
         let t = e.getBoundingClientRect();
         s = t.left, c = t.top, !(t.width <= 0 || t.height <= 0) && (a = t.width, o = t.height, e.width = Math.max(1, Math.floor(a)), e.height = Math.max(1, Math.floor(o)), r.setTransform(1, 0, 0, 1, 0, 0));
       },
-      b = new ResizeObserver(y);
+      b = new ResizeObserver(() => { y(); if (haloReady) wakeHalo(); });
     b.observe(e), y();
     let x = e.parentElement,
       S = () => {
@@ -813,22 +814,38 @@ function Se() {
       O = () => {
         v = !1, y();
       };
+    let navPauseUntil = 0;
+    const isHaloPaused = () => {
+      let t = document.documentElement;
+      return document.hidden || v || t.dataset.motion === `reduce` || t.getAttribute(`data-gb-lite`) === `on` || a <= 0 || o <= 0;
+    };
+    const wakeHalo = () => {
+      if (haloReady && !i && !isHaloPaused()) i = requestAnimationFrame(k);
+    };
+    const onTabSwitchHalo = () => { navPauseUntil = performance.now() + 180; };
+    const onVisHalo = () => { if (document.hidden && i) { cancelAnimationFrame(i); i = 0; } else wakeHalo(); };
+    const onFocusHalo = () => { O(); wakeHalo(); };
+    const onBlurHalo = () => { D(); if (i) { cancelAnimationFrame(i); i = 0; } };
+    const haloAttrObs = new MutationObserver(wakeHalo);
+    haloAttrObs.observe(document.documentElement, { attributes: !0, attributeFilter: [`data-motion`, `data-gb-lite`, `data-gb-jb`] });
     window.addEventListener(`pointermove`, w, {
       passive: !0
     }), window.addEventListener(`keydown`, T, {
       passive: !0
-    }), window.addEventListener(`gambiarra:jb-changed`, E), window.addEventListener(`blur`, D, {
+    }), window.addEventListener(`gambiarra:jb-changed`, E), window.addEventListener(`blur`, onBlurHalo, {
       passive: !0
-    }), window.addEventListener(`focus`, O, {
+    }), window.addEventListener(`focus`, onFocusHalo, {
       passive: !0
-    });
+    }), document.addEventListener(`visibilitychange`, onVisHalo), window.addEventListener(`cathorizon:tab-switch`, onTabSwitchHalo);
     let k = e => {
-      i = requestAnimationFrame(k);
+      i = 0;
       let t = document.documentElement;
-      if (document.hidden || v || t.dataset.motion === `reduce` || t.getAttribute(`data-gb-lite`) === `on` || a <= 0 || o <= 0) {
+      if (isHaloPaused()) {
         h = e;
         return;
       }
+      i = requestAnimationFrame(k);
+      if (e < navPauseUntil) { h = e; return; }
       if (e - g < 33) return;
       g = e;
       let n = h ? Math.min(.05, Math.max(0, (e - h) * .001)) : .033;
@@ -881,8 +898,10 @@ function Se() {
       }
       r.globalAlpha = 1;
     };
-    i = requestAnimationFrame(k), n(() => {
-      cancelAnimationFrame(i), b.disconnect(), x?.removeEventListener(`focusin`, S), x?.removeEventListener(`focusout`, C), window.removeEventListener(`pointermove`, w), window.removeEventListener(`keydown`, T), window.removeEventListener(`gambiarra:jb-changed`, E), window.removeEventListener(`blur`, D), window.removeEventListener(`focus`, O);
+    haloReady = !0, wakeHalo(), n(() => {
+      haloReady = !1;
+      if (i) cancelAnimationFrame(i), i = 0;
+      haloAttrObs.disconnect(), b.disconnect(), x?.removeEventListener(`focusin`, S), x?.removeEventListener(`focusout`, C), window.removeEventListener(`pointermove`, w), window.removeEventListener(`keydown`, T), window.removeEventListener(`gambiarra:jb-changed`, E), window.removeEventListener(`blur`, onBlurHalo), window.removeEventListener(`focus`, onFocusHalo), document.removeEventListener(`visibilitychange`, onVisHalo), window.removeEventListener(`cathorizon:tab-switch`, onTabSwitchHalo);
     });
   }), (() => {
     var e = ge(),
@@ -947,27 +966,49 @@ function Ce() {
       };
     y(), window.addEventListener(`resize`, y);
     let b = !document.hasFocus(),
+      navPauseUntil = 0,
+      isVoidPaused = () => document.hidden || b || e.dataset.motion === `reduce` || e.getAttribute(`data-gb-lite`) === `on` || e.getAttribute(`data-gb-matrix`) === `off` || e.dataset.chBgActive === `1`,
+      wakeVoid = () => {
+        if (!r && !isVoidPaused()) r = requestAnimationFrame(E);
+      },
       x = () => {
         b = !0;
+        if (r) cancelAnimationFrame(r), r = 0;
       },
       S = () => {
         b = !1;
-      };
+        wakeVoid();
+      },
+      onVisVoid = () => {
+        if (document.hidden) { if (r) cancelAnimationFrame(r), r = 0; }
+        else wakeVoid();
+      },
+      onTabSwitchVoid = () => {
+        navPauseUntil = performance.now() + 200;
+      },
+      voidAttrObs = new MutationObserver(wakeVoid);
+    voidAttrObs.observe(e, { attributes: !0, attributeFilter: [`data-motion`, `data-gb-lite`, `data-gb-matrix`, `data-ch-bg-active`, `data-gb-jb`] });
     window.addEventListener(`blur`, x, {
       passive: !0
     }), window.addEventListener(`focus`, S, {
       passive: !0
-    });
+    }), document.addEventListener(`visibilitychange`, onVisVoid), window.addEventListener(`cathorizon:tab-switch`, onTabSwitchVoid);
     let C = !1,
       w = 0,
       T = 0,
       E = n => {
-        if (r = requestAnimationFrame(E), document.hidden || b || e.dataset.motion === `reduce` || e.getAttribute(`data-gb-lite`) === `on` || e.getAttribute(`data-gb-matrix`) === `off`) {
+        r = 0;
+        if (isVoidPaused()) {
           d = n;
           return;
         }
-        n - w > 250 && (w = n, C = !!document.querySelector(`[data-component="dialog-v2"], [role="dialog"]`));
-        let m = C ? 80 : 33;
+        r = requestAnimationFrame(E);
+        if (n < navPauseUntil) {
+          d = n;
+          return;
+        }
+        n - w > 600 && (w = n, C = !!document.querySelector(`[data-component="dialog-v2"], [role="dialog"], dialog[open]`));
+        let m = C ? 96 : 33;
         if (n - T < m) return;
         T = n;
         let h = d ? Math.min(.05, Math.max(0, (n - d) * .001)) : .016;
@@ -1053,8 +1094,9 @@ function Ce() {
         }
         S.globalAlpha = 1;
       };
-    r = requestAnimationFrame(E), n(() => {
-      cancelAnimationFrame(r), window.removeEventListener(`pointermove`, h), window.removeEventListener(`pointerdown`, g), window.removeEventListener(`gambiarra:jb-changed`, _), window.removeEventListener(`resize`, y), window.removeEventListener(`blur`, x), window.removeEventListener(`focus`, S);
+    wakeVoid(), n(() => {
+      if (r) cancelAnimationFrame(r), r = 0;
+      voidAttrObs.disconnect(), window.removeEventListener(`pointermove`, h), window.removeEventListener(`pointerdown`, g), window.removeEventListener(`gambiarra:jb-changed`, _), window.removeEventListener(`resize`, y), window.removeEventListener(`blur`, x), window.removeEventListener(`focus`, S), document.removeEventListener(`visibilitychange`, onVisVoid), window.removeEventListener(`cathorizon:tab-switch`, onTabSwitchVoid);
     });
   }), i(a, {
     fallback: [],

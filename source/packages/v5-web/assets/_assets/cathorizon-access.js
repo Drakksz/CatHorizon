@@ -9,6 +9,12 @@
     ["ask", "Perguntar sempre", "Pede autorização em cada operação, inclusive quando existe aprovação salva. Restrições explícitas continuam valendo."],
     ["blocked", "Bloqueado", "Bloqueia as operações das ferramentas neste escopo. Não encerra ações que já começaram."],
   ];
+  const sourceLabels = {
+    session: "Sessão",
+    parent: "Herdado",
+    profile: "Perfil",
+    existing: "Regras atuais",
+  };
   let dialog, sessionID = null, state = null, sequence = 0, returnFocus = null;
   const element = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -16,9 +22,21 @@
     if (className) node.className = className;
     return node;
   };
+  const presetLabel = (value) => (presets.find(([key]) => key === (value || "")) || presets[0])[1];
   function currentSession() {
-    const match = /(?:\/session\/|\/s\/)(ses_[A-Za-z0-9_-]+)/.exec(location.pathname + location.hash);
+    const match = /(?:\/session\/|\/s\/)(ses_[A-Za-z0-9_-]+)/.exec(location.pathname + location.hash + location.search);
     return match ? match[1] : null;
+  }
+  function notifyAccessChanged(next) {
+    if (!next) return;
+    try {
+      const effective = next.effective || "";
+      for (const btn of document.querySelectorAll('[data-slot="composer-access"]')) {
+        btn.dataset.accessPreset = effective || "default";
+        btn.title = "Acesso e permissões · Atual: " + presetLabel(effective);
+      }
+      window.dispatchEvent(new CustomEvent("cathorizon:access-changed", { detail: { sessionID, state: next } }));
+    } catch {}
   }
   async function request(method, body) {
     const query = method === "GET" && sessionID ? "?sessionID=" + encodeURIComponent(sessionID) : "";
@@ -35,29 +53,59 @@
     dialog = element("dialog", undefined, "cathorizon-access");
     dialog.id = "cathorizon-access-dialog";
     dialog.setAttribute("aria-labelledby", "cathorizon-access-title");
+    const shell = element("div", undefined, "cathorizon-access-shell");
     const head = element("div", undefined, "cathorizon-access-head");
+    const titleWrap = element("div", undefined, "cathorizon-access-title-wrap");
+    const eyebrow = element("p", "CAT HORIZON · PERMISSÕES", "cathorizon-access-eyebrow");
     const title = element("h2", "Acesso e permissões"); title.id = "cathorizon-access-title";
+    titleWrap.append(eyebrow, title);
+    const headActions = element("div", undefined, "cathorizon-access-head-actions");
+    const badge = element("span", "", "cathorizon-access-badge");
+    badge.id = "cathorizon-access-badge";
+    badge.hidden = true;
     const close = element("button", "Fechar"); close.type = "button"; close.onclick = () => dialog.close();
-    head.append(title, close); dialog.append(head);
-    dialog.append(element("p", "Escolha explicitamente o acesso. Nenhuma opção eleva privilégios do Windows ou altera suas regras manuais."));
-    const label = element("label", "Aplicar em ");
+    headActions.append(badge, close);
+    head.append(titleWrap, headActions);
+    shell.append(head);
+    shell.append(element("p", "Escolha explicitamente o acesso. Nenhuma opção eleva privilégios do Windows ou altera suas regras manuais.", "cathorizon-access-lead"));
+
+    const scopeBox = element("div", undefined, "cathorizon-access-scope-box");
+    const label = element("label", "Aplicar em ", "cathorizon-access-scope-row");
     const scope = element("select"); scope.id = "cathorizon-access-scope";
     scope.append(new Option("Perfil deste app", "profile"), new Option("Esta sessão", "session"));
-    label.append(scope); dialog.append(label);
-    const context = element("p", "", "cathorizon-access-context"); dialog.append(context);
+    label.append(scope);
+    const context = element("p", "", "cathorizon-access-context");
+    scopeBox.append(label, context);
+    shell.append(scopeBox);
+
     const choices = element("fieldset"); choices.append(element("legend", "Nível de acesso"));
     for (const [value, name, description] of presets) {
       const row = element("label", undefined, "cathorizon-access-choice");
+      row.dataset.preset = value || "default";
       const input = element("input"); input.type = "radio"; input.name = "cathorizon-access-preset"; input.value = value;
       const copy = element("span"); copy.append(element("strong", name), element("small", description));
       row.append(input, copy); choices.append(row);
     }
-    dialog.append(choices);
+    shell.append(choices);
+
+    const footer = element("div", undefined, "cathorizon-access-footer");
     const consent = element("label", undefined, "cathorizon-access-consent");
     const checked = element("input"); checked.type = "checkbox"; checked.id = "cathorizon-access-confirm";
-    consent.append(checked, element("span", "Confirmo a mudança de acesso neste escopo.")); dialog.append(consent);
-    const status = element("p", ""); status.id = "cathorizon-access-status"; status.setAttribute("role", "status"); dialog.append(status);
+    consent.append(checked, element("span", "Confirmo a mudança de acesso neste escopo."));
+    const status = element("p", "", "cathorizon-access-status"); status.id = "cathorizon-access-status"; status.setAttribute("role", "status");
     const save = element("button", "Salvar acesso", "cathorizon-access-save"); save.type = "button"; save.disabled = true;
+    footer.append(consent, status, save);
+    shell.append(footer);
+    dialog.append(shell);
+
+    const updateBadge = () => {
+      if (!state) { badge.hidden = true; return; }
+      const effective = state.effective || "";
+      const src = sourceLabels[state.source] || "";
+      badge.dataset.preset = effective || "default";
+      badge.textContent = src && state.source !== "existing" ? presetLabel(effective) + " · " + src : presetLabel(effective);
+      badge.hidden = false;
+    };
     const render = () => {
       if (!sessionID) scope.value = "profile";
       const selected = state && (scope.value === "session" ? state.session : state.profile);
@@ -66,6 +114,7 @@
       context.textContent = sessionID ? "Sessão: " + sessionID + ". Sem preset próprio, ela herda o perfil ou a sessão de origem." : "Nenhuma sessão selecionada. O perfil será aplicado às sessões sem escolha própria.";
       checked.checked = false;
       save.disabled = true;
+      updateBadge();
     };
     scope.onchange = render;
     choices.onchange = () => { checked.checked = false; save.disabled = true; };
@@ -80,26 +129,45 @@
         const next = await request("PATCH", { scope: scope.value, ...(selectedID ? { sessionID: selectedID } : {}), preset: preset.value || null, confirmed: true });
         if (revision !== sequence) return;
         state = next;
+        status.dataset.kind = "ok";
         status.textContent = "Acesso salvo. Regras manuais e aprovações anteriores preservadas.";
         render();
+        notifyAccessChanged(state);
       } catch (error) {
-        if (revision === sequence) { checked.checked = false; save.disabled = true; status.textContent = error.message; }
+        if (revision === sequence) {
+          checked.checked = false; save.disabled = true;
+          status.dataset.kind = "error";
+          status.textContent = error.message;
+        }
       } finally {
         if (revision === sequence) { scope.disabled = false; choices.disabled = !state; checked.disabled = !state; }
       }
     };
-    dialog.append(save);
     dialog.load = async () => {
       const revision = ++sequence;
       state = null; save.disabled = true; scope.disabled = true; choices.disabled = true; checked.disabled = true;
-      checked.checked = false; status.textContent = "Lendo permissões…";
+      checked.checked = false; badge.hidden = true; status.dataset.kind = "info"; status.textContent = "Lendo permissões…";
       try {
         const next = await request("GET");
         if (revision !== sequence) return;
-        state = next; render(); status.textContent = "Atual: " + (presets.find(([value]) => value === (state.effective || "")) || presets[0])[1] + ".";
-      } catch (error) { if (revision === sequence) status.textContent = error.message; }
-      finally { if (revision === sequence) { scope.disabled = false; choices.disabled = !state; checked.disabled = !state; } }
+        state = next; render();
+        status.dataset.kind = "info";
+        status.textContent = "Atual: " + presetLabel(state.effective || "") + ".";
+        notifyAccessChanged(state);
+      } catch (error) {
+        if (revision === sequence) { status.dataset.kind = "error"; status.textContent = error.message; }
+      } finally {
+        if (revision === sequence) { scope.disabled = false; choices.disabled = !state; checked.disabled = !state; }
+      }
     };
+    let backdropDown = false;
+    dialog.addEventListener("pointerdown", (event) => {
+      backdropDown = event.target === dialog;
+    });
+    dialog.addEventListener("click", (event) => {
+      if (backdropDown && event.target === dialog) dialog.close();
+      backdropDown = false;
+    });
     dialog.addEventListener("close", () => {
       const target = returnFocus;
       returnFocus = null;
@@ -120,6 +188,19 @@
     if (!dialog.open) dialog.showModal();
     dialog.load();
   }
-  window.__CATHORIZON_ACCESS__ = { open, setSession(id) { sessionID = typeof id === "string" && /^ses_[A-Za-z0-9_-]+$/.test(id) ? id : null; if (dialog?.open) dialog.load(); } };
+  window.__CATHORIZON_ACCESS__ = {
+    open,
+    setSession(id) {
+      const next = typeof id === "string" && /^ses_[A-Za-z0-9_-]+$/.test(id) ? id : null;
+      if (next !== sessionID) {
+        sessionID = next;
+        for (const trigger of document.querySelectorAll('[data-slot="composer-access"]')) {
+          trigger.removeAttribute("data-access-preset");
+          trigger.title = "Configurar acesso e permissões";
+        }
+      }
+      if (dialog?.open) dialog.load();
+    },
+  };
   window.addEventListener("cathorizon:access-open", event => open(event.detail?.sessionID));
 })();

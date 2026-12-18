@@ -578,17 +578,32 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
 
   function companionShades(ctx, ink, fur, blink, sleeping, jump, autoJB = false) {
     ctx.save();
+    if (autoJB) {
+      if (sleeping) {
+        companionPath(ctx, "M168 174 Q196 187 224 177 M344 174 Q316 187 288 177", null, ink, 9);
+        companionPath(ctx, "M162 150 Q194 156 222 167 M350 150 Q318 156 290 167", null, ink, 7);
+      } else if (jump) {
+        companionPath(ctx, "M166 180 Q196 150 226 178 M346 180 Q316 150 286 178", null, ink, 9);
+        companionPath(ctx, "M162 142 Q195 148 224 160 M350 142 Q317 148 288 160", null, ink, 8);
+      } else if (blink) {
+        companionPath(ctx, "M166 168 Q196 182 226 174 M346 168 Q316 182 286 174", null, ink, 9);
+        companionPath(ctx, "M162 144 Q195 150 224 162 M350 144 Q317 150 288 162", null, ink, 8);
+      } else {
+        // Crisp expressive devil eyes directly on the crimson face — no clunky sunglasses bar.
+        companionPath(ctx, "M164 156 Q198 158 225 171 Q218 193 189 192 Q165 189 164 156 Z", "#fef08a", ink, 7.5);
+        companionPath(ctx, "M348 156 Q314 158 287 171 Q294 193 323 192 Q347 189 348 156 Z", "#fef08a", ink, 7.5);
+        companionOval(ctx, 198, 175, 8, 11.5, ink);
+        companionOval(ctx, 314, 175, 8, 11.5, ink);
+        companionOval(ctx, 191, 168, 4.5, 4.5, "#ffffff");
+        companionOval(ctx, 307, 168, 4.5, 4.5, "#ffffff");
+        companionPath(ctx, "M162 141 Q195 147 224 160 M350 141 Q317 147 288 160", null, ink, 8.5);
+      }
+      ctx.restore();
+      return;
+    }
     if (sleeping) ctx.translate(0, -42);
     companionPath(ctx, "m143 144 104 0 9 10 9-10h104v21h-13v24h-12v13h-55v-13h-12v-24h-42v24h-12v13h-55v-13h-12v-24h-13Z", ink);
-    if (autoJB) {
-      if (blink || sleeping) {
-        companionPath(ctx, "M171 169 219 183 M341 169 293 183", null, "#ffe599", 9);
-      } else {
-        companionPath(ctx, "M168 157 224 172 217 190 177 179Z M344 157 288 172 295 190 335 179Z", "#ffe599");
-        companionPath(ctx, "M197 167 198 183 M315 167 314 183", null, ink, 7);
-      }
-      companionPath(ctx, "M159 128 228 151 M353 128 284 151", null, ink, 13);
-    } else if (blink || jump) {
+    if (blink || jump) {
       companionPath(ctx, jump ? "M172 180 Q195 151 218 180 M294 180 Q317 151 340 180"
         : "M172 170 Q195 192 218 170 M294 170 Q317 192 340 170", null, fur, 10);
     } else {
@@ -605,8 +620,7 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
       }
     }
     ctx.restore();
-    if (sleeping) companionPath(ctx, autoJB ? "M168 177 222 190 M344 177 290 190"
-      : "M168 177 Q195 199 222 177 M290 177 Q317 199 344 177", null, ink, 10);
+    if (sleeping) companionPath(ctx, "M168 177 Q195 199 222 177 M290 177 Q317 199 344 177", null, ink, 10);
   }
 
   function drawCompanion(canvas, kind, blink, step, jump, scale, activity = {}) {
@@ -633,7 +647,9 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     ctx.lineJoin = "round";
     const cat = kind === "cat";
     const autoJB = activity.autoJB === true;
-    const ink = "#080808", fur = autoJB ? "#ef4444" : "#f8f8fa", shade = autoJB ? "#991b1b" : "#a5a5af";
+    const ink = "#080808", fur = autoJB ? "#ef2f45" : "#f8f8fa", shade = autoJB ? "#9f1229" : "#a5a5af";
+    const dogMuzzle = autoJB ? "#fb7185" : shade;
+    const emblemTone = autoJB ? "#ffd6dc" : fur;
     const outline = Math.max(9, 1.1 / unit), detail = Math.max(6, 0.85 / unit);
     const sleeping = activity.mode === "sleeping";
     const walking = activity.mode === "walking";
@@ -651,9 +667,11 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     if (cat) {
       companionPath(ctx, "M350 275 Q423 265 401 192 C394 172 383 144 400 125 Q411 113 422 125 Q427 132 421 143 Q416 154 427 182 C452 247 426 302 368 307Z", fur, ink, outline);
       companionPath(ctx, "M400 155 Q396 141 406 129 Q417 122 417 135 Q410 145 414 153Z", shade);
+      if (autoJB) companionPath(ctx, "M411 104 L434 123 L416 144 L397 125 Z", "#7f1022", ink, detail + 1);
     } else {
       companionPath(ctx, "M369 267 Q403 264 409 213 C413 190 439 197 439 221 Q441 290 376 302Z", fur, ink, outline);
       companionPath(ctx, "M413 230 Q413 199 425 205 Q436 207 434 235Z", shade);
+      if (autoJB) companionPath(ctx, "M422 184 L441 202 L425 219 L407 201 Z", "#7f1022", ink, detail + 1);
     }
     ctx.restore();
 
@@ -663,6 +681,24 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     ctx.rotate(sleeping ? -0.08 : stride * 0.002);
     ctx.scale(1, sleeping ? 0.89 : 1);
     ctx.translate(-256, -245);
+    if (autoJB) {
+      // Draw sleek crimson-obsidian devil horns behind the scalp silhouette so they grow organically from the crown.
+      const hornPath = cat
+        ? "M208 100 C196 68 184 44 199 20 C210 42 229 58 244 92 Z"
+        : "M186 98 C168 70 160 42 179 20 C193 41 214 56 229 90 Z";
+      const hornRidge = cat
+        ? "M206 78 C201 58 196 41 202 29 C208 45 220 58 230 80 Z"
+        : "M185 76 C176 56 174 39 182 28 C191 44 206 56 215 78 Z";
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.translate(256, 0);
+        ctx.scale(side, 1);
+        ctx.translate(-256, 0);
+        companionPath(ctx, hornPath, "#6e0c20", ink, outline);
+        companionPath(ctx, hornRidge, "#ff4d63");
+        ctx.restore();
+      }
+    }
     if (cat) {
       companionPath(ctx, "M135 170 151 39Q153 29 163 36L227 86Q256 75 285 86L349 36Q359 29 361 39L377 170Q399 191 379 222L354 259Q313 290 256 289 199 290 158 259L133 222Q113 191 135 170Z", fur, ink, outline);
       companionPath(ctx, "m155 139 9-71 43 35Z m150-36 43-35 9 71Z", shade);
@@ -682,38 +718,36 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
         ctx.restore();
       }
       companionPath(ctx, "M126 173 Q131 67 237 64 L226 46 Q255 41 283 65 Q382 70 386 173 C405 267 326 287 256 287 C186 287 107 267 126 173Z", fur, ink, outline);
-      companionOval(ctx, 256, 227, 63, 40, shade);
+      companionOval(ctx, 256, 227, autoJB ? 54 : 63, autoJB ? 32 : 40, dogMuzzle);
       if (!sleeping && !autoJB) {
         companionPath(ctx, "M236 234 Q234 261 256 261 Q278 261 276 234Z", fur, ink, detail);
         companionPath(ctx, "M256 233v12", null, ink, detail);
       }
       if (!autoJB) companionPath(ctx, "M213 224 Q229 248 256 228 Q283 248 299 224 M256 228v-10", null, ink, detail + 1);
       companionPath(ctx, "M230 204 C230 190 282 190 282 204 Q280 220 256 225 Q232 220 230 204Z", ink);
-      companionPath(ctx, "M242 204l11-2", null, fur, detail);
+      companionPath(ctx, "M242 204l11-2", null, autoJB ? "#ffd6dc" : fur, detail);
     }
     if (autoJB) {
-      // Head-local paths follow the existing sleep tilt, walk and jump poses.
-      // Reuse the Path2D cache instead of adding assets, filters or another clock.
-      for (const side of [-1, 1]) {
-        ctx.save();
-        ctx.translate(256, 0);
-        ctx.scale(side, 1);
-        ctx.translate(-256, 0);
-        companionPath(ctx, "M190 105 C164 88 162 54 181 24 C176 56 199 64 218 71 L224 100 Q207 114 190 105Z", "#fff1cc", ink, outline);
-        companionPath(ctx, "M176 57 Q179 80 202 91 L219 97 211 103 Q184 96 176 75Z", "#f59e0b");
-        ctx.restore();
-      }
-      companionPath(ctx, "M216 228 Q256 248 296 228 L287 252 Q256 272 225 252Z", ink);
-      companionPath(ctx, "M230 237 236 254 247 244Z M266 244 276 254 282 236Z", "#fff1cc");
+      // Cheeky proportionate devil smirk + twin crisp fangs well above the chest emblem.
+      companionPath(ctx, "M222 232 Q242 246 256 236 Q270 246 290 232", null, ink, detail + 1.5);
+      companionPath(ctx, "M231 236 L236 249 L243 240 Z M281 236 L276 249 L269 240 Z", "#fff8f8", ink, 3.5);
     }
     companionShades(ctx, ink, fur, blink && !sleeping, sleeping, jump && !sleeping, autoJB);
     ctx.restore();
 
-    companionPath(ctx, "M256 266 340 310 256 355 172 310Z", fur, ink, outline);
-    companionOval(ctx, 256, 310, 31, 31, ink);
-    companionPath(ctx, "M225 303 Q255 294 287 311", null, fur, detail + 1);
-    companionPath(ctx, "M247 308l3 7 8 2-6 5 1 8-6-4-7 4 2-8-6-5 8-2Z", fur);
-    companionOval(ctx, 269, 322, 4, 4, fur);
+    if (autoJB) {
+      companionPath(ctx, "M256 272 334 312 256 352 178 312Z", fur, ink, outline);
+      companionOval(ctx, 256, 312, 29, 29, ink);
+      companionPath(ctx, "M228 306 Q256 297 284 313", null, emblemTone, detail + 1);
+      companionPath(ctx, "M247 310l3 7 8 2-6 5 1 8-6-4-7 4 2-8-6-5 8-2Z", emblemTone);
+      companionOval(ctx, 269, 324, 4, 4, emblemTone);
+    } else {
+      companionPath(ctx, "M256 266 340 310 256 355 172 310Z", fur, ink, outline);
+      companionOval(ctx, 256, 310, 31, 31, ink);
+      companionPath(ctx, "M225 303 Q255 294 287 311", null, fur, detail + 1);
+      companionPath(ctx, "M247 308l3 7 8 2-6 5 1 8-6-4-7 4 2-8-6-5 8-2Z", fur);
+      companionOval(ctx, 269, 322, 4, 4, fur);
+    }
     for (const side of [-1, 1]) {
       ctx.save();
       ctx.translate(256, 7 - Math.max(0, side * stride) - (jump ? 16 : 0));
@@ -834,7 +868,8 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
       '[data-cathorizon-pet-host]',
     ]) {
       for (const node of document.querySelectorAll(selector)) {
-        if (node.closest('[aria-hidden="true"]')) continue;
+        // Ignore Kobalte ariaHideOutside setting aria-hidden="true" on #root when dropdown menus open.
+        if (node.closest('[aria-hidden="true"]:not(#root)')) continue;
         const r = visiblePetBounds(node);
         if (r && r.right - r.left > 40 && r.bottom - r.top > 20) return { comp: node, bounds: r };
       }
@@ -891,6 +926,7 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     };
   }
 
+  let cachedDockW = 0, cachedDockH = 0, cachedDockSig = "", lastDockLeft = "", lastDockTop = "", lastDockDisplay = "";
   function positionMascotDock() {
     const anchor = disposed || !state.mascot.enabled ? null : findVisibleComposer();
     const comp = anchor?.comp ?? null;
@@ -900,14 +936,20 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
       if (comp) petResize?.observe(comp);
     }
     if (!comp) {
-      mascotDock.style.display = "none";
+      if (lastDockDisplay !== "none") { mascotDock.style.display = "none"; lastDockDisplay = "none"; }
       return;
     }
     const r = anchor.bounds;
     const panel = comp.closest('[data-slot="session-chat-panel"]');
-    mascotDock.style.display = "flex";
-    const dockW = mascotDock.offsetWidth || 60;
-    const dockH = mascotDock.offsetHeight || 55;
+    const sig = mascotDock.dataset.sig || "";
+    if (!cachedDockW || !cachedDockH || cachedDockSig !== sig) {
+      if (lastDockDisplay !== "flex") { mascotDock.style.display = "flex"; lastDockDisplay = "flex"; }
+      cachedDockW = mascotDock.offsetWidth || 60;
+      cachedDockH = mascotDock.offsetHeight || 55;
+      cachedDockSig = sig;
+    }
+    const dockW = cachedDockW;
+    const dockH = cachedDockH;
     let left = r.right - dockW - 18;
     if (state.mascot.position === "left") left = r.left + 18;
     else if (state.mascot.position === "center") left = (r.left + r.right - dockW) / 2;
@@ -922,11 +964,14 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
           const box = node.getBoundingClientRect();
           return box.right > left - 6 && box.left < left + dockW + 6 && box.bottom > top - 8 && box.top < bottom + 8 && visiblePetBounds(node);
         })) {
-      mascotDock.style.display = "none";
+      if (lastDockDisplay !== "none") { mascotDock.style.display = "none"; lastDockDisplay = "none"; }
       return;
     }
-    mascotDock.style.left = left + "px";
-    mascotDock.style.top = top + "px";
+    if (lastDockDisplay !== "flex") { mascotDock.style.display = "flex"; lastDockDisplay = "flex"; }
+    const nextLeft = left + "px";
+    const nextTop = top + "px";
+    if (lastDockLeft !== nextLeft) { mascotDock.style.left = nextLeft; lastDockLeft = nextLeft; }
+    if (lastDockTop !== nextTop) { mascotDock.style.top = nextTop; lastDockTop = nextTop; }
     return comp;
   }
 
@@ -969,7 +1014,7 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
         });
         mascotDock.appendChild(wrap);
         petSlots.push(slot);
-        drawPet(cv, kind, false, 0, false, state.mascot.scale || 1);
+        drawPet(cv, kind, false, 0, false, state.mascot.scale || 1, companionActivity(findVisibleComposer()?.comp ?? null));
       });
     }
     positionMascotDock();
@@ -1744,6 +1789,9 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
           className: "ch-st-btn",
           onClick: async () => {
             await patchStudioState({ reset: true });
+            try {
+              window.dispatchEvent(new CustomEvent("cathorizon:enhancer-updated", { detail: { enabled: false, mode: "auto" } }));
+            } catch {}
             renderAppearanceTab();
           },
         }, "Restaurar Padrão"),
@@ -2752,6 +2800,7 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
         if (!reply.ok || !reply.data?.state?.promptEnhancer) throw new Error("Não foi possível salvar.");
         state.promptEnhancer = reply.data.state.promptEnhancer;
         applyVisualState();
+        window.dispatchEvent(new CustomEvent("cathorizon:enhancer-updated", { detail: state.promptEnhancer }));
         message.textContent = "Preferência salva.";
       } catch {
         enabled.checked = state.promptEnhancer.enabled;
@@ -3004,6 +3053,7 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
         gwBox,
       ),
       promptEnhancerCard(),
+      autoCompactCard(),
       el("div", { className: "ch-st-card" },
         el("div", { className: "ch-st-card-head" },
           el("h3", { className: "ch-st-card-title" }, "Diagnóstico Unificado & Reparos Seguros"),
@@ -3021,23 +3071,248 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     loadUpdates();
   }
 
+  // ===================== ADAPTIVE UI AUTO-COMPACT (ZERO REMOVAL) =====================
+  const AC_KEY = "cathorizon:ui-autocompact:v1";
+  let acConfig = { mode: "adaptive", keepRecent: 4 };
+  try {
+    const raw = JSON.parse(localStorage.getItem(AC_KEY) || "null");
+    if (raw && typeof raw === "object") {
+      if (raw.mode === "adaptive" || raw.mode === "always" || raw.mode === "off") acConfig.mode = raw.mode;
+      const keep = Number(raw.keepRecent);
+      if (Number.isInteger(keep) && keep >= 2 && keep <= 12) acConfig.keepRecent = keep;
+    }
+  } catch {}
+  let acLongTaskPressure = 0;
+  let acLastPressureAt = 0;
+  let acLastStats = { mode: acConfig.mode, keepRecent: acConfig.keepRecent, totalTurns: 0, foldedCount: 0, pressure: 0 };
+  let acSyncTimer = null;
+  let acBanner = null;
+  let acPerfObserver = null;
+  if (typeof PerformanceObserver === "function") {
+    try {
+      acPerfObserver = new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (entry.duration >= 85) {
+            acLongTaskPressure = Math.min(6, acLongTaskPressure + 1);
+            acLastPressureAt = Date.now();
+          }
+        }
+      });
+      acPerfObserver.observe({ type: "longtask", buffered: false });
+    } catch {}
+  }
+
+  function onAutoCompactClick(event) {
+    const folded = event.target instanceof Element ? event.target.closest('[data-ch-autocompact-folded="1"]') : null;
+    if (!folded) return;
+    const msgId = folded.getAttribute("data-message-id");
+    if (msgId) {
+      const panel = folded.closest('[data-slot="session-chat-panel"]') || document;
+      for (const peer of panel.querySelectorAll(`[data-message-id="${CSS.escape(msgId)}"]`)) {
+        peer.dataset.chAutocompactPinned = "1";
+        delete peer.dataset.chAutocompactFolded;
+      }
+    } else {
+      folded.dataset.chAutocompactPinned = "1";
+      delete folded.dataset.chAutocompactFolded;
+    }
+    scheduleAutoCompactSync(60);
+  }
+  document.addEventListener("click", onAutoCompactClick);
+
+  function saveAutoCompactConfig() {
+    try { localStorage.setItem(AC_KEY, JSON.stringify(acConfig)); } catch {}
+  }
+
+  function getTimelineTurnGroups() {
+    const containers = document.querySelectorAll('[data-slot="session-chat-panel"]');
+    let bestPanel = null;
+    let bestNodes = [];
+    for (const panel of containers) {
+      if (!panel.isConnected || panel.closest('[hidden],[inert]')) continue;
+      const nodes = [...panel.querySelectorAll('[data-component="session-turn"], [data-slot="session-turn-item"], [data-timeline-virtual-content] > [data-index]')];
+      if (nodes.length > bestNodes.length) {
+        bestNodes = nodes;
+        bestPanel = panel;
+      }
+    }
+    const groups = [];
+    const byMsg = new Map();
+    for (const node of bestNodes) {
+      const msgId = node.getAttribute("data-message-id") || node.querySelector?.("[data-message-id]")?.getAttribute("data-message-id");
+      if (msgId) {
+        let list = byMsg.get(msgId);
+        if (!list) {
+          list = [];
+          byMsg.set(msgId, list);
+          groups.push(list);
+        }
+        list.push(node);
+      } else {
+        groups.push([node]);
+      }
+    }
+    return { panel: bestPanel, groups };
+  }
+
+  function ensureAutoCompactBanner(panel) {
+    if (!panel) return null;
+    if (!acBanner) {
+      acBanner = el("div", { className: "ch-ac-bar", role: "status" });
+      const text = el("span", { className: "ch-ac-bar-text" });
+      const expandBtn = el("button", { type: "button", className: "ch-ac-bar-btn", onClick: () => expandAllTurns() }, "Expandir tudo");
+      const toggleBtn = el("button", { type: "button", className: "ch-ac-bar-btn", onClick: () => {
+        setAutoCompactMode(acConfig.mode === "off" ? "adaptive" : "off");
+      } });
+      acBanner.append(text, expandBtn, toggleBtn);
+      acBanner._text = text;
+      acBanner._expand = expandBtn;
+      acBanner._toggle = toggleBtn;
+    }
+    if (acBanner.parentElement !== panel) panel.prepend(acBanner);
+    return acBanner;
+  }
+
+  function syncAutoCompact() {
+    if (disposed || document.hidden) return;
+    if (acLongTaskPressure > 0 && acLastPressureAt && Date.now() - acLastPressureAt > 15000) {
+      acLongTaskPressure = Math.max(0, acLongTaskPressure - 1);
+      acLastPressureAt = Date.now();
+    }
+    const { panel, groups } = getTimelineTurnGroups();
+    const total = groups.length;
+    if (!total) {
+      if (acBanner?.isConnected) acBanner.hidden = true;
+      acLastStats = { mode: acConfig.mode, keepRecent: acConfig.keepRecent, totalTurns: 0, foldedCount: 0, pressure: acLongTaskPressure };
+      return;
+    }
+    const scroller = panel?.querySelector('[data-slot="session-messages"], [data-timeline-scroll]') || panel;
+    const scrolledUp = Boolean(scroller && scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight > 360);
+    const panelRect = panel ? panel.getBoundingClientRect() : null;
+    const openTabs = document.querySelectorAll('[data-slot="tab"], [role="tab"]').length;
+    const heavy = total >= 20 || openTabs >= 6 || acLongTaskPressure >= 2;
+    const shouldFold = acConfig.mode === "always"
+      ? total > acConfig.keepRecent
+      : acConfig.mode === "adaptive" && (total > Math.max(8, acConfig.keepRecent + 3) || (heavy && total > acConfig.keepRecent));
+    const effectiveKeep = acConfig.mode === "adaptive" && heavy ? Math.max(2, Math.min(acConfig.keepRecent, 3)) : acConfig.keepRecent;
+    const cutoff = shouldFold ? Math.max(0, total - effectiveKeep) : 0;
+    let foldedCount = 0;
+    for (let i = 0; i < total; i++) {
+      const group = groups[i];
+      const activeOrStreaming = group.some((n) => n.matches('[data-status="running"],[data-streaming="true"],[aria-busy="true"]') || Boolean(n.querySelector?.('[data-status="running"],[data-streaming="true"],[aria-busy="true"]')));
+      const pinned = group.some((n) => n.dataset.chAutocompactPinned === "1");
+      const readingInView = scrolledUp && panelRect && group.some((n) => {
+        if (n.dataset.chAutocompactFolded === "1") return false;
+        const r = n.getBoundingClientRect();
+        return r.height > 0 && r.bottom > panelRect.top + 8 && r.top < panelRect.bottom - 8;
+      });
+      const shouldBeFolded = i < cutoff && !activeOrStreaming && !pinned && !readingInView;
+      if (shouldBeFolded) foldedCount++;
+      for (const node of group) {
+        if (!node || !node.isConnected) continue;
+        if (shouldBeFolded) {
+          if (node.dataset.chAutocompactFolded !== "1") node.dataset.chAutocompactFolded = "1";
+        } else if (node.dataset.chAutocompactFolded === "1") {
+          delete node.dataset.chAutocompactFolded;
+        }
+      }
+    }
+    acLastStats = { mode: acConfig.mode, keepRecent: effectiveKeep, totalTurns: total, foldedCount, pressure: acLongTaskPressure };
+    if (foldedCount > 0 && panel) {
+      const bar = ensureAutoCompactBanner(panel);
+      if (bar) {
+        bar.hidden = false;
+        bar._text.textContent = `Auto-Compact (${acConfig.mode === "always" ? "sempre" : "adaptativo"}): ${foldedCount} turnos antigos compactados para fluidez`;
+        bar._toggle.textContent = "Desativar";
+      }
+    } else if (acBanner?.isConnected) {
+      acBanner.hidden = true;
+    }
+  }
+
+  function scheduleAutoCompactSync(delay = 180) {
+    if (disposed) return;
+    if (acSyncTimer) clearTimeout(acSyncTimer);
+    acSyncTimer = setTimeout(() => {
+      acSyncTimer = null;
+      requestAnimationFrame(syncAutoCompact);
+    }, delay);
+  }
+
+  function expandAllTurns() {
+    for (const node of document.querySelectorAll('[data-ch-autocompact-folded="1"]')) {
+      node.dataset.chAutocompactPinned = "1";
+      delete node.dataset.chAutocompactFolded;
+    }
+    syncAutoCompact();
+  }
+
+  function setAutoCompactMode(mode, keepRecent) {
+    if (mode === "adaptive" || mode === "always" || mode === "off") acConfig.mode = mode;
+    if (Number.isInteger(keepRecent) && keepRecent >= 2 && keepRecent <= 12) acConfig.keepRecent = keepRecent;
+    if (acConfig.mode !== "off") {
+      for (const node of document.querySelectorAll('[data-ch-autocompact-pinned="1"]')) {
+        delete node.dataset.chAutocompactPinned;
+      }
+    }
+    saveAutoCompactConfig();
+    syncAutoCompact();
+  }
+
+  function autoCompactCard() {
+    const modeSelect = el("select", { className: "ch-st-select", "aria-label": "Modo do Auto-Compact UI" },
+      el("option", { value: "adaptive", selected: acConfig.mode === "adaptive" }, "Adaptativo (auto-ajusta sob carga)"),
+      el("option", { value: "always", selected: acConfig.mode === "always" }, "Sempre compactar turnos antigos"),
+      el("option", { value: "off", selected: acConfig.mode === "off" }, "Desligado (manter tudo expandido)"),
+    );
+    const keepSelect = el("select", { className: "ch-st-select", "aria-label": "Turnos recentes abertos" },
+      ...[2, 4, 6, 8].map((n) => el("option", { value: String(n), selected: acConfig.keepRecent === n }, `Manter últimos ${n} turnos abertos`)),
+    );
+    const status = el("span", { className: "ch-st-muted", role: "status" },
+      acLastStats.foldedCount > 0 ? `${acLastStats.foldedCount} turnos compactados nesta sessão.` : "Sem perda de conteúdo: clique em qualquer turno compactado para expandir.");
+    const apply = () => {
+      setAutoCompactMode(modeSelect.value, Number(keepSelect.value));
+      status.textContent = `Salvo (${modeSelect.value}, últimos ${keepSelect.value} abertos).`;
+    };
+    modeSelect.addEventListener("change", apply);
+    keepSelect.addEventListener("change", apply);
+    const expandBtn = el("button", { type: "button", className: "ch-st-btn", onClick: () => { expandAllTurns(); status.textContent = "Todos os turnos visíveis foram expandidos."; } }, "Expandir sessão atual");
+    return el("section", { className: "ch-st-card" },
+      el("h3", { className: "ch-st-card-title" }, "Auto-Compact Adaptativo (Desempenho da Interface)"),
+      el("div", { className: "ch-st-row" }, modeSelect, keepSelect, expandBtn),
+      el("p", { className: "ch-st-muted" }, "Compacta visualmente turnos antigos quando a conversa ou as abas ficam pesadas, sem remover nem truncar nenhuma mensagem."),
+      status,
+    );
+  }
+
+  window.__CATHORIZON_AUTOCOMPACT__ = Object.freeze({
+    getStats: () => ({ ...acLastStats }),
+    setMode: setAutoCompactMode,
+    expandAll: expandAllTurns,
+    sync: () => scheduleAutoCompactSync(40),
+  });
+
   // --- Mount Triggers cleanly without disturbing SolidJS ---
   function isVisibleNode(node) {
     if (!node || !node.isConnected) return false;
     const r = node.getBoundingClientRect();
-    return Boolean(r.width && r.height && r.top >= 0 && r.top < window.innerHeight && !node.closest("[hidden],[aria-hidden=true],[inert]"));
+    return Boolean(r.width && r.height && r.top >= 0 && r.top < window.innerHeight && !node.closest("[hidden],[aria-hidden=true]:not(#root),[inert]"));
   }
 
   function mountTriggers() {
     if (disposed || !document.body) return;
     const hosts = [...document.querySelectorAll(".session-header-actions")]
       .filter(isVisibleNode)
-      .sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right);
-    const host = hosts[0] || document.body;
+      .map((node) => ({ node, right: node.getBoundingClientRect().right }))
+      .sort((a, b) => b.right - a.right);
+    const host = hosts[0]?.node || document.body;
     const floating = host === document.body;
-    studioTrigger.classList.toggle("ch-st-trigger-floating", floating);
-    petsTrigger.classList.toggle("ch-st-trigger-floating", floating);
-    mediaTrigger.classList.toggle("ch-md-trigger-floating", floating);
+    if (studioTrigger.classList.contains("ch-st-trigger-floating") !== floating) {
+      studioTrigger.classList.toggle("ch-st-trigger-floating", floating);
+      petsTrigger.classList.toggle("ch-st-trigger-floating", floating);
+      mediaTrigger.classList.toggle("ch-md-trigger-floating", floating);
+    }
+    if (studioTrigger.parentNode === host && petsTrigger.parentNode === host && mediaTrigger.parentNode === host) return;
     if (studioTrigger.parentNode !== host) host.prepend(studioTrigger);
     if (petsTrigger.parentNode !== host) host.prepend(petsTrigger);
     if (mediaTrigger.parentNode !== host) host.prepend(mediaTrigger);
@@ -3048,12 +3323,13 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
 
   function isStudioDomNode(node) {
     const element = node.nodeType === 1 ? node : node.parentElement;
-    return Boolean(element && (studioDomRoots.some((root) => root === element || root.contains(element)) || element.closest(".ch-pr-home-card,.ch-pr-rim-line,.ch-pr-rim-spot")));
+    return Boolean(element && (studioDomRoots.some((root) => root === element || root.contains(element)) || element.closest(".ch-pr-home-card,.ch-pr-rim-line,.ch-pr-rim-spot,.ch-ac-bar")));
   }
 
   function needsDomSync(mutations) {
     for (const mutation of mutations) {
       if (isStudioDomNode(mutation.target)) continue;
+      if (mutation.target.nodeType === 1 && mutation.target.closest?.('[data-component="session-turn"],[data-slot="session-messages"],[data-timeline-virtual-content]')) continue;
       for (const node of [...mutation.addedNodes, ...mutation.removedNodes]) {
         if (node.nodeType !== 1) continue;
         if (isStudioDomNode(node)) {
@@ -3078,6 +3354,7 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
       if (state.prism.enabled) syncComposerRim();
       if (state.mascot.enabled) syncMascots();
       if (state.hud.enabled && state.hud.showHomeCard) syncHomeUsageCard();
+      if (typeof scheduleAutoCompactSync === "function") scheduleAutoCompactSync(160);
     });
   }
 
@@ -3105,8 +3382,14 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     if (mediaOpen) placeMediaPanel();
     mountTriggers();
   };
+  let scrollQueued = false;
   const onScroll = () => {
-    if (state.mascot.enabled) positionMascotDock();
+    if (!state.mascot.enabled || scrollQueued || disposed) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      scrollQueued = false;
+      if (!disposed && state.mascot.enabled) positionMascotDock();
+    });
   };
   const onMouseMove = (e) => {
     if (!state.prism.enabled || document.hidden || winBlurred) return;
@@ -3237,6 +3520,11 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
       mo.disconnect();
       clearInterval(petTimer);
       clearInterval(hudTimer);
+      clearTimeout(acSyncTimer);
+      if (acPerfObserver) { try { acPerfObserver.disconnect(); } catch {} acPerfObserver = null; }
+      document.removeEventListener("click", onAutoCompactClick);
+      if (acBanner) acBanner.remove();
+      delete window.__CATHORIZON_AUTOCOMPACT__;
       stopAsciiLoop(true);
       stopPreviewLoop();
       stopCatalogPoll();

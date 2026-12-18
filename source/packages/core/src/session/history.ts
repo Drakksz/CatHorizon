@@ -279,8 +279,8 @@ const withRecentText = Effect.fnUntraced(function* (
   const kept = yield* Effect.forEach(yield* withParts(db, rows), decodeStoredRow, { concurrency: 1 })
   const rawRecent = kept.map(SessionRecentText.messageToText).filter(Boolean).join("\n\n")
   const recent =
-    rawRecent.length > 8_000
-      ? `...[earlier recent turns archived in summary]...\n${rawRecent.slice(-8_000)}`
+    rawRecent.length > 24_000
+      ? `...[earlier recent turns archived in summary]...\n${rawRecent.slice(-24_000)}`
       : rawRecent
   return [{ ...first, message: { ...compaction, metadata: { ...compaction.metadata, recent } } }, ...entries.slice(1)]
 })
