@@ -1,10 +1,22 @@
 # Documentação própria CatHorizon
 
-## Guias da 0.10.2
+## Guias do candidato 0.10.3 instalado localmente
 
-A página de ajuda fica em `source/packages/v5-web/assets/docs/index.html`. Para consultá-la sem iniciar o aplicativo, siga a [prévia isolada](#prévia-isolada). Consulte também o [guia de uso](../USO.md) e o [mapa de fontes](source-map.md#contratos-da-0102).
+A página de ajuda fica em `source/packages/v5-web/assets/docs/index.html`. Para consultá-la sem iniciar o aplicativo, siga a [prévia isolada](#prévia-isolada). Consulte também o [guia de uso](../USO.md) e o [mapa de fontes](source-map.md).
 
-Esta revisão documental acompanha a `0.10.2`: X/Alt+F4 com confirmação e salvamento, prioridade de saída pendente e recuperação explícita do Enhancer. Os assets de ajuda incorporados mantêm os bytes selecionados no build; este ajuste dos guias Markdown não recompila nem modifica o HTML. QA compilado e nativo e instalação local aprovados constam da [validação](../analysis/version-0.10.2-validation.md). O [recibo remoto](../analysis/release-0.10.2-publication-verification.json) confirma stable/latest e 9/9 anexos baixados e conferidos. Estes textos posteriores atualizam somente a branch; tag, Source ZIP e anexos publicados permanecem imutáveis.
+Esta revisão documental acompanha o **candidato `0.10.3`, instalado localmente**. A correção interrompe o ciclo contínuo de atualização do cartão do HUD na tela inicial quando os dados permanecem iguais, preservando os recursos e as atualizações após novos dados, navegação e restauração.
+
+Com **Auto JB** ligado, a interface recebe uma paleta temporária vermelha e o gato e o cachorro da dupla ficam vermelhos, com chifres, sobrancelhas inclinadas e presas. Poses, carinho e seleção de pets, incluindo OFF, são preservados. Ao desligar Auto JB, as cores e preferências anteriores retornam, sem gravar outro tema nem alterar o esforço escolhido. Os demais desenhos dos pets são mantidos.
+
+O QA de fonte aprovou sete cenários e o CSS final passou nove asserções com assets reais e API local sintética, sem inferência remota ou leitura do perfil pessoal.
+
+O motor `0.10.3` compilado passou **8/8 cenários**. No host nativo, a saída natural ocorreu em **1,398 s** por **X** e **0,54 s** por **Alt+F4**, com restauração da janela e do rascunho. O Setup candidato também foi compilado.
+
+A [reinstalação GUI](../analysis/release-0.10.3-installation.json) foi concluída em **100%**, com **39/39 arquivos** do payload idênticos aos instalados. A conferência por `--version` registrou `CatHorizon 0.10.3+local` no host e `cathorizon v0.10.3` no motor. A distribuição final e a publicação permanecem pendentes.
+
+O `CatHorizon-Setup.exe` candidato tem **352.750.080 bytes** e SHA-256 `7c713260df5b799dea401783860333323bcfe1f1e92f94bb99590da79ae63bc4`. As fontes finais informadas para esta rodada têm SHA-256 `252032e35a8848801ea2bac8b0a44472f14fd64ed5ddaf562c1044846714781e` no JavaScript e `1f1d0cf34c9d315c2b845fe290a219940009cceb058e36005b57d5c76ead9e04` no CSS.
+
+Consulte as [notas](../analysis/release-0.10.3-release-notes.md) e a [validação 0.10.3](../analysis/version-0.10.3-validation.md). Este ajuste dos guias Markdown não recompila nem modifica o HTML incorporado.
 
 - **Instalação e atualização** (`#instalacao-powershell` e `#instalacao-janela`): no PowerShell, `cathorizon` inicia a interface de terminal; `Start-Process "$env:LOCALAPPDATA\Programs\CatHorizon\CatHorizon.exe"` abre a janela gráfica na instalação padrão. **X** e **Alt+F4** pedem confirmação, salvam e encerram a janela principal carregada. Reabrir no mesmo perfil restaura a janela. **Exit** no menu da barra de tarefas e **Ctrl+Shift+Q** usam a mesma confirmação.
 - **Sessões e agentes** (`#sessoes-recuperacao`): a recuperação local das abas e do texto dos rascunhos após a saída não reinicia tarefas interrompidas.
@@ -13,9 +25,13 @@ Esta revisão documental acompanha a `0.10.2`: X/Alt+F4 com confirmação e salv
 
 A versão no cabeçalho e no rodapé do HTML identifica seu conteúdo incorporado. Os resultados de validação e publicação de versões anteriores pertencem ao histórico abaixo.
 
+## Histórico da 0.10.2
+
+A `0.10.2` incluiu X/Alt+F4 com confirmação e salvamento, prioridade de saída pendente e recuperação explícita do Enhancer. O QA compilado e nativo e a instalação local aprovados daquela entrega constam da [validação 0.10.2](../analysis/version-0.10.2-validation.md). O [recibo remoto](../analysis/release-0.10.2-publication-verification.json) registrou stable/latest e 9/9 anexos baixados e conferidos. Tag, Source ZIP e anexos publicados permanecem imutáveis.
+
 ## Histórico da 0.10.1
 
-A [verificação remota da 0.10.1](../analysis/release-0.10.1-publication-verification.json) registra a publicação stable/latest e 28 anexos conferidos daquela versão. Tag, Source ZIP e anexos preservam seu freeze pré-publicação. A [revisão documental final](../analysis/release-0.10.1-docs-published-final.json) identifica os textos daquela entrega e sua limpeza posterior; não identifica os bytes da revisão atual `0.10.2`.
+A [verificação remota da 0.10.1](../analysis/release-0.10.1-publication-verification.json) registra a publicação stable/latest e 28 anexos conferidos daquela versão. Tag, Source ZIP e anexos preservam seu freeze pré-publicação. A [revisão documental final](../analysis/release-0.10.1-docs-published-final.json) identifica os textos daquela entrega e sua limpeza posterior; não identifica os bytes da revisão atual `0.10.3`.
 
 ## Histórico da 0.9.0 à 0.8.1
 

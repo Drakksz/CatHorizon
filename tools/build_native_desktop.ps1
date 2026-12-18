@@ -1,6 +1,7 @@
 param(
     [ValidateSet('Debug', 'Release')][string]$Configuration = 'Release',
-    [switch]$SkipTests
+    [switch]$SkipTests,
+    [string]$OutputDirectory
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -51,7 +52,7 @@ try {
         if (-not $selfTest.ok -or $selfTest.engine_started -or $selfTest.profile_modified) { throw 'Invalid native desktop self-test result' }
         Write-Output $selfTestOutput.Trim()
     } finally { $smoke.Dispose() }
-    $output = Join-Path $root 'dist\native'
+    $output = if ($OutputDirectory) { [IO.Path]::GetFullPath($OutputDirectory) } else { Join-Path $root 'dist\native' }
     New-Item -ItemType Directory -Force $output | Out-Null
     Copy-Item -LiteralPath $binary -Destination (Join-Path $output 'CatHorizon.exe') -Force
     Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $output 'CatHorizon.exe') | Select-Object Path, Hash

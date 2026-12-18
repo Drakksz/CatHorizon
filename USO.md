@@ -1,8 +1,18 @@
-# Usar CatHorizon — 0.10.2
+# Usar CatHorizon — candidato 0.10.3 instalado localmente
+
+Este guia acompanha o **candidato `0.10.3`, instalado localmente**. A distribuição final e a publicação dessa versão permanecem pendentes. Consulte as [notas](analysis/release-0.10.3-release-notes.md) e a [validação](analysis/version-0.10.3-validation.md) para conferir o escopo e as provas disponíveis.
 
 Em [Releases](https://github.com/Drakksz/CatHorizon/releases), confira a versão e baixe `CatHorizon-Setup.exe` para Windows x64. O instalador já inclui o conteúdo de `CatHorizon-Payload.zip`. [Como conferir o download](ENTREGA.md#conferir-o-download).
 
-Este guia descreve a `0.10.2`, [publicada stable/latest e conferida](analysis/release-0.10.2-publication-verification.json), com QA compilado e nativo aprovado e [instalação GUI concluída em 100%](analysis/release-0.10.2-installation.json), com 39/39 arquivos do payload iguais aos instalados. O Setup conferido está em `Desktop/CatHorizon-0.10.2/CatHorizon-Setup.exe`; confira suas identidades na [entrega](ENTREGA.md) e na [validação](analysis/version-0.10.2-validation.md). Estes textos posteriores atualizam somente a branch; tag, Source ZIP e anexos publicados permanecem imutáveis.
+## Fluidez no candidato 0.10.3
+
+A correção interrompe o ciclo contínuo de atualização do cartão de atividade do HUD na tela inicial quando os dados permanecem iguais. Novos dados, navegação e restauração continuam atualizando a interface, sem remover recursos.
+
+O QA de fonte aprovou sete cenários; o CSS final passou nove asserções. Os ensaios usaram assets reais, API local, conversas e ponte nativa sintéticas, sem inferência remota ou leitura do perfil pessoal. As provas e seus limites estão na [validação 0.10.3](analysis/version-0.10.3-validation.md).
+
+O motor `0.10.3` compilado passou **8/8 cenários**. No host nativo, a saída natural ocorreu em **1,398 s** por **X** e **0,54 s** por **Alt+F4**, com restauração da janela e do rascunho. O Setup candidato também foi compilado.
+
+A [reinstalação GUI](analysis/release-0.10.3-installation.json) foi concluída em **100%**, com **39/39 arquivos** do payload idênticos aos instalados. A conferência por `--version` registrou `CatHorizon 0.10.3+local` no host e `cathorizon v0.10.3` no motor.
 
 ## Abrir pelo PowerShell
 
@@ -68,6 +78,12 @@ Para `upstream_error`, HTTP 502, 503 ou 504 identificados como falhas do provedo
 
 - Em **Configurações > Aparência**, escolha **Infinity Matrix V5** ou Aurora, Órbita, Solar, Sakura e Glacial. O controle **Matrix animada de fundo** permite usar qualquer paleta sem a chuva.
 - Abra **Pets** e escolha **Gato**, **Cachorro** ou **Gato + cachorro**. A prévia acompanha as opções de escala, posição e brilho. Os pets ficam na janela do aplicativo e saem do caminho durante as perguntas. **Desativar pets** mantém a escolha depois de recarregar.
+
+No candidato `0.10.3`, ligar **Auto JB** aplica vermelho temporário à interface, incluindo compositor, esforço, menus, configurações e Studio. O gato e o cachorro da dupla ficam vermelhos, com chifres, sobrancelhas inclinadas e presas; poses e carinho permanecem disponíveis. Ao desligar Auto JB, a paleta e as preferências anteriores são restauradas, sem gravar outro tema nem alterar o esforço escolhido. A seleção de pets e a opção **Desativar pets** continuam preservadas; os demais desenhos são mantidos.
+
+## Histórico 0.10.2
+
+A `0.10.2` foi [publicada stable/latest e conferida](analysis/release-0.10.2-publication-verification.json), com QA compilado e nativo aprovado e [instalação GUI concluída em 100%](analysis/release-0.10.2-installation.json), com 39/39 arquivos do payload iguais aos instalados. O Setup daquela entrega foi registrado em `Desktop/CatHorizon-0.10.2/CatHorizon-Setup.exe`; suas identidades constam da [entrega](ENTREGA.md) e da [validação 0.10.2](analysis/version-0.10.2-validation.md). Tag, Source ZIP e anexos publicados permanecem imutáveis.
 
 ## Histórico 0.9.0
 

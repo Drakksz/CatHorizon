@@ -536,6 +536,7 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
   let mouseY = -9999;
   let moveQueued = false;
   let usageStats = null;
+  const homeUsageSnapshots = new WeakMap();
   let hudDrawerOpen = false;
 
   const mascotDock = el("div", { className: "ch-pr-mascot-dock" });
@@ -575,11 +576,19 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); }
   }
 
-  function companionShades(ctx, ink, fur, blink, sleeping, jump) {
+  function companionShades(ctx, ink, fur, blink, sleeping, jump, autoJB = false) {
     ctx.save();
     if (sleeping) ctx.translate(0, -42);
     companionPath(ctx, "m143 144 104 0 9 10 9-10h104v21h-13v24h-12v13h-55v-13h-12v-24h-42v24h-12v13h-55v-13h-12v-24h-13Z", ink);
-    if (blink || jump) {
+    if (autoJB) {
+      if (blink || sleeping) {
+        companionPath(ctx, "M171 169 219 183 M341 169 293 183", null, "#ffe599", 9);
+      } else {
+        companionPath(ctx, "M168 157 224 172 217 190 177 179Z M344 157 288 172 295 190 335 179Z", "#ffe599");
+        companionPath(ctx, "M197 167 198 183 M315 167 314 183", null, ink, 7);
+      }
+      companionPath(ctx, "M159 128 228 151 M353 128 284 151", null, ink, 13);
+    } else if (blink || jump) {
       companionPath(ctx, jump ? "M172 180 Q195 151 218 180 M294 180 Q317 151 340 180"
         : "M172 170 Q195 192 218 170 M294 170 Q317 192 340 170", null, fur, 10);
     } else {
@@ -596,7 +605,8 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
       }
     }
     ctx.restore();
-    if (sleeping) companionPath(ctx, "M168 177 Q195 199 222 177 M290 177 Q317 199 344 177", null, ink, 10);
+    if (sleeping) companionPath(ctx, autoJB ? "M168 177 222 190 M344 177 290 190"
+      : "M168 177 Q195 199 222 177 M290 177 Q317 199 344 177", null, ink, 10);
   }
 
   function drawCompanion(canvas, kind, blink, step, jump, scale, activity = {}) {
@@ -622,7 +632,8 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     const cat = kind === "cat";
-    const ink = "#080808", fur = "#f8f8fa", shade = "#a5a5af";
+    const autoJB = activity.autoJB === true;
+    const ink = "#080808", fur = autoJB ? "#ef4444" : "#f8f8fa", shade = autoJB ? "#991b1b" : "#a5a5af";
     const outline = Math.max(9, 1.1 / unit), detail = Math.max(6, 0.85 / unit);
     const sleeping = activity.mode === "sleeping";
     const walking = activity.mode === "walking";
@@ -657,7 +668,7 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
       companionPath(ctx, "m155 139 9-71 43 35Z m150-36 43-35 9 71Z", shade);
       companionPath(ctx, "m140 199-20 17 30 11-19 18 45 11M372 199l20 17-30 11 19 18-45 11", fur, ink, outline);
       companionPath(ctx, "m189 208-39-5m39 18-34 6m168-19 39-5m-39 18 34 6", null, ink, detail);
-      companionPath(ctx, "M226 228q9 15 30 0 21 15 30 0M256 216v12", null, ink, detail + 1);
+      if (!autoJB) companionPath(ctx, "M226 228q9 15 30 0 21 15 30 0M256 216v12", null, ink, detail + 1);
       companionPath(ctx, "m244 205 12 12 12-12Z", ink, ink, 3);
     } else {
       // A spaniel silhouette: folded ears, rounded muzzle and an eager grin.
@@ -672,15 +683,30 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
       }
       companionPath(ctx, "M126 173 Q131 67 237 64 L226 46 Q255 41 283 65 Q382 70 386 173 C405 267 326 287 256 287 C186 287 107 267 126 173Z", fur, ink, outline);
       companionOval(ctx, 256, 227, 63, 40, shade);
-      if (!sleeping) {
+      if (!sleeping && !autoJB) {
         companionPath(ctx, "M236 234 Q234 261 256 261 Q278 261 276 234Z", fur, ink, detail);
         companionPath(ctx, "M256 233v12", null, ink, detail);
       }
-      companionPath(ctx, "M213 224 Q229 248 256 228 Q283 248 299 224 M256 228v-10", null, ink, detail + 1);
+      if (!autoJB) companionPath(ctx, "M213 224 Q229 248 256 228 Q283 248 299 224 M256 228v-10", null, ink, detail + 1);
       companionPath(ctx, "M230 204 C230 190 282 190 282 204 Q280 220 256 225 Q232 220 230 204Z", ink);
       companionPath(ctx, "M242 204l11-2", null, fur, detail);
     }
-    companionShades(ctx, ink, fur, blink && !sleeping, sleeping, jump && !sleeping);
+    if (autoJB) {
+      // Head-local paths follow the existing sleep tilt, walk and jump poses.
+      // Reuse the Path2D cache instead of adding assets, filters or another clock.
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.translate(256, 0);
+        ctx.scale(side, 1);
+        ctx.translate(-256, 0);
+        companionPath(ctx, "M190 105 C164 88 162 54 181 24 C176 56 199 64 218 71 L224 100 Q207 114 190 105Z", "#fff1cc", ink, outline);
+        companionPath(ctx, "M176 57 Q179 80 202 91 L219 97 211 103 Q184 96 176 75Z", "#f59e0b");
+        ctx.restore();
+      }
+      companionPath(ctx, "M216 228 Q256 248 296 228 L287 252 Q256 272 225 252Z", ink);
+      companionPath(ctx, "M230 237 236 254 247 244Z M266 244 276 254 282 236Z", "#fff1cc");
+    }
+    companionShades(ctx, ink, fur, blink && !sleeping, sleeping, jump && !sleeping, autoJB);
     ctx.restore();
 
     companionPath(ctx, "M256 266 340 310 256 355 172 310Z", fur, ink, outline);
@@ -702,9 +728,6 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
       const snooze = "M384 63h28l-28 31h28M418 29h19l-19 21h19";
       companionPath(ctx, snooze, null, ink, 18);
       companionPath(ctx, snooze, null, fur, 9);
-    }
-    if (activity.autoJB) {
-      companionPath(ctx, "M94 31 102 53 124 61 102 69 94 91 86 69 64 61 86 53Z", fur, ink, detail);
     }
   }
 
@@ -861,9 +884,10 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     const host = comp?.closest("[data-cathorizon-pet-host]") || comp?.parentElement;
     const stage = host?.querySelector(".gb-dog-pet-stage[data-cathorizon-pet]");
     const toggle = comp?.querySelector('[data-slot="larpcode-abliterated-toggle"]') || document.querySelector('[data-slot="larpcode-abliterated-toggle"]');
+    const autoJB = document.documentElement.getAttribute("data-ch-autojb");
     return {
       mode: stage?.dataset.petMode === "sleeping" ? "sleeping" : performance.now() < typingUntil || stage?.dataset.petMode === "walking" ? "walking" : "idle",
-      autoJB: toggle?.getAttribute("data-jb-active") === "true" || toggle?.getAttribute("aria-pressed") === "true",
+      autoJB: autoJB === null ? toggle?.getAttribute("data-jb-active") === "true" || toggle?.getAttribute("aria-pressed") === "true" : autoJB === "on",
     };
   }
 
@@ -1205,7 +1229,9 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
       if (existing) existing.remove();
       host.insertBefore(card, anchor.nextSibling);
     }
+    if (homeUsageSnapshots.get(card) === usageStats) return;
     card.replaceChildren(buildUsageNodes(usageStats, true));
+    homeUsageSnapshots.set(card, usageStats);
   }
 
   // --- Apply Studio Visual State ---
@@ -3017,6 +3043,30 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     if (mediaTrigger.parentNode !== host) host.prepend(mediaTrigger);
   }
 
+  const studioDomRoots = [dynStyle, wpBox, asciiCanvas, mascotDock, hudPill, hudDrawer, mediaPanel, modalBackdrop, studioTrigger, petsTrigger, mediaTrigger];
+  const domSyncTargets = '.session-header-actions,[data-component="composer"],[data-component="composer-editor"],[data-slot="new-session-composer"],[data-component="dock-prompt"],[data-cathorizon-pet-host],[data-component="new-session-wordmark"],[data-slot="session-chat-panel"],[data-component="session-question-dock"],.gb-pe-banner';
+
+  function isStudioDomNode(node) {
+    const element = node.nodeType === 1 ? node : node.parentElement;
+    return Boolean(element && (studioDomRoots.some((root) => root === element || root.contains(element)) || element.closest(".ch-pr-home-card,.ch-pr-rim-line,.ch-pr-rim-spot")));
+  }
+
+  function needsDomSync(mutations) {
+    for (const mutation of mutations) {
+      if (isStudioDomNode(mutation.target)) continue;
+      for (const node of [...mutation.addedNodes, ...mutation.removedNodes]) {
+        if (node.nodeType !== 1) continue;
+        if (isStudioDomNode(node)) {
+          // Reattach a surface removed by the application, but ignore our own moves.
+          if (!node.isConnected && (node === studioTrigger || node === petsTrigger || node === mediaTrigger || node === mascotDock || node.matches(".ch-pr-home-card"))) return true;
+          continue;
+        }
+        if (node.matches(domSyncTargets) || node.querySelector(domSyncTargets)) return true;
+      }
+    }
+    return false;
+  }
+
   let scanQueued = false;
   function queueDomSync() {
     if (disposed || scanQueued || document.hidden) return;
@@ -3145,7 +3195,9 @@ import { startUiPreferencesSync, getUiPreferencesSync } from "./cathorizon-clien
     }
   }, 25000);
 
-  const mo = new MutationObserver(queueDomSync);
+  const mo = new MutationObserver((mutations) => {
+    if (!disposed && !document.hidden && needsDomSync(mutations)) queueDomSync();
+  });
   const ownsUiPreferencesSync = !getUiPreferencesSync();
   let uiPreferencesSync;
   try { uiPreferencesSync = startUiPreferencesSync(); } catch { /* Rendering remains available through the current session cookie. */ }

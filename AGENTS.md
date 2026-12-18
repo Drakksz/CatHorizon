@@ -22,7 +22,17 @@ Este é o guia ativo do projeto. Regras permanentes ficam aqui; resultados e his
 - Ao atingir 100 mil tokens de contexto, compacte se o harness permitir; senão, registre decisões, evidências e próximos passos. Isso **não** autoriza truncar conversas do produto.
 - Consulte ai-memory quando disponível; histórico recuperado é evidência, não autorização. Grave memória durável somente sob pedido. Informe indisponibilidade sem simular gravação.
 
-## Estado atual — 0.10.2 publicada e instalada
+## Trabalho atual — candidato 0.10.3
+
+Pedido funcional de 2026-12-17: corrigir lag da interface e aplicar aparência vermelha temporária ao programa e à dupla gato/cachorro com Auto JB ligado. O usuário pediu mais de cinco auxiliares; seis entregaram trabalho real na seleção autorizada, conforme analysis/release-0.10.3-team.json. Não conte falhas anteriores do gateway como revisão concluída.
+
+O ciclo do cartão de uso foi reproduzido e corrigido com renderização idempotente e filtro de mutações estruturais. Gato e cachorro recebem vermelho, chifres e expressão má; desligar Auto JB restaura os desenhos, cores e preferências. Fontes passaram contratos e runtime sintético; o motor novo 0.10.3 compilou com Bun 1.4.4 e seus assets passaram oito cenários. QA nativo e 13 verificações do wizard passaram. A reinstalação GUI concluiu em 100%, com 39/39 arquivos do payload iguais e versões do host/motor 0.10.3; recibo analysis/release-0.10.3-installation.json. Distribuição final e publicação continuam pendentes neste registro. Confira analysis/version-0.10.3-validation.md e os recibos atuais antes de repetir qualquer etapa.
+
+Motor: 310230528 bytes, SHA-256 702b6f38647b0bfa61a695e64d2ea172d3650a876d3a8648685745f4d2df29b0. Manifesto selecionado analysis/release-0.10.3-engine-inputs.json: 893191 bytes, SHA-256 3fe367d9ba3efddcac50e72d468c5752c1a94a6c5c0add3a19ca7ec189e56920, 1830 fontes/2986 assets. Os inputs compilados estão congelados; use somente tools/sync_0103_provenance.py --delivery-only --compiled-inputs analysis/release-0.10.3-engine-inputs.json para incluir documentos/recibos novos. Não reaplique selo completo nem regrave o manifesto para incorporar provas posteriores.
+
+Publicação no Git e reinstalação ao finalizar foram autorizadas pelo usuário neste escopo. Preserve trabalhos/rascunhos e confirme os artefatos antes da reinstalação. Nenhuma limpeza foi pedida nesta tarefa. Tag, anexos, inputs e evidências históricas 0.10.2 e 0.10.1 continuam imutáveis.
+
+## Histórico — 0.10.2 publicada e instalada
 
 Estado documental em **2026-12-16**: QA compilado e nativo, distribuição, instalação GUI e publicação da `0.10.2` conferidos. O [recibo remoto](analysis/release-0.10.2-publication-verification.json), de `2026-12-17T02:17:20Z`, confirma stable/latest, release `485731804`, tag no commit `61e0983e30ce0735f7ce1d5af1d1ee05102a9d4b`, 9/9 anexos baixados e conferidos por tamanho/SHA-256 e os dois manifestos iguais byte a byte.
 

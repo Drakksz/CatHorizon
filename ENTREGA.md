@@ -1,4 +1,12 @@
-# CatHorizon 0.10.2 — entrega Windows x64
+# CatHorizon 0.10.3 — candidato Windows x64
+
+A correção de lag elimina o ciclo de reconstrução do cartão de atividade. Auto JB aplica vermelho temporário à interface e deixa gato e cachorro vermelhos, com chifres e expressão má. Desligar restaura a aparência e as preferências. Consulte as [notas 0.10.3](analysis/release-0.10.3-release-notes.md) e a [validação](analysis/version-0.10.3-validation.md).
+
+O motor compilado passou oito cenários; host e wizard foram conferidos separadamente. A [reinstalação local](analysis/release-0.10.3-installation.json) concluiu em 100%, com 39/39 arquivos do payload iguais e host/motor 0.10.3. A distribuição final e a publicação estão pendentes neste registro; o download stable continua 0.10.2 até a confirmação remota.
+
+Setup selecionado: 352.750.080 bytes, SHA-256 7c713260df5b799dea401783860333323bcfe1f1e92f94bb99590da79ae63bc4. Perfil pessoal não foi lido ou submetido a fingerprint nesta entrega. O backup da instalação anterior foi preservado; nenhuma limpeza foi executada.
+
+## Histórico — CatHorizon 0.10.2
 
 A `0.10.2` foi publicada stable/latest e [conferida remotamente](analysis/release-0.10.2-publication-verification.json): 9/9 anexos baixados e iguais por tamanho/SHA-256, com `release.json` e `SHA256SUMS` idênticos byte a byte. A [instalação GUI](analysis/release-0.10.2-installation.json) concluiu em 100%, com 39/39 arquivos do payload iguais em `%LOCALAPPDATA%/Programs/CatHorizon`. Consulte os [resultados e limites](analysis/version-0.10.2-validation.md) e as [notas da versão](analysis/release-0.10.2-release-notes.md).
 

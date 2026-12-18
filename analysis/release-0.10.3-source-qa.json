@@ -1,0 +1,37 @@
+{
+  "version": "0.10.3",
+  "phase": "source-only",
+  "success": true,
+  "level": "sampled",
+  "dom_checks": 29,
+  "dom_seeded_defects_detected": 7,
+  "palette_properties": 6,
+  "palette_seeded_defects_detected": 6,
+  "initial_runtime_scenarios": 7,
+  "final_css_assertions": 9,
+  "final_joint_appearance_scenarios": 4,
+  "real_model_calls": 0,
+  "reports": [
+    {
+      "path": "analysis/qa-0103-dom/contracts.json",
+      "bytes": 6152,
+      "sha256": "2a563ea5aa060ac3076d48fac89dcf803f1e6ad9be26f74eccc26f9d96c36cf0"
+    },
+    {
+      "path": "analysis/qa-0103-runtime/source-fixed-20261217-233157-887284/report.json",
+      "bytes": 61507,
+      "sha256": "d487ff3d9f8bac9d178bb67e169cf54d739fd90c6640ef01f29072f33ca77a26"
+    },
+    {
+      "path": "analysis/qa-0103-runtime/surfaces-final-20261217-234055-713465/report.json",
+      "bytes": 43040,
+      "sha256": "70e1aa9d1dc7aa4dcabb26d54ae30d739c85bf070ab180a9606855709ddd9275"
+    },
+    {
+      "path": "analysis/qa-0103-runtime/system-properties-20261217-235613-620437/report.json",
+      "bytes": 65840,
+      "sha256": "906345d186621127ba35598e7b0c1cd105ba60a6c1ab32c05e1754efefa94e89"
+    }
+  ],
+  "limits": "Real static assets with synthetic loopback API, conversations and native bridge. Final appearance run uses the current harness with optional compiled-engine pins; no engine selected in this source run. Vertical sidebar absent from this layout. Timings are bounded samples, not universal app latency."
+}

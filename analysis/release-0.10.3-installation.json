@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "version": "0.10.3",
+  "phase": "validated-local-reinstallation",
+  "recorded_at_utc": "2026-12-18T00:22:52.199992+00:00",
+  "success": true,
+  "installation": "%LOCALAPPDATA%/Programs/CatHorizon",
+  "setup": {
+    "bytes": 352750080,
+    "sha256": "7c713260df5b799dea401783860333323bcfe1f1e92f94bb99590da79ae63bc4"
+  },
+  "gui": {
+    "version_observed": "0.10.3",
+    "completion_percent": 100,
+    "completion_text": "Instalação concluída. Opções selecionadas foram verificadas.",
+    "optimized_connection": false,
+    "desktop_shortcut": true,
+    "terminal_command": true
+  },
+  "installed_payload": {
+    "matched": 39,
+    "total": 39,
+    "all_exact": true,
+    "host_version_output": "CatHorizon 0.10.3+local",
+    "engine_version_output": "cathorizon v0.10.3"
+  },
+  "profile_preservation": {
+    "private_profile_selected": false,
+    "private_contents_read": false,
+    "scope": "Program files verified; no personal profile fingerprint or global byte equality is claimed."
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "result": "completed",
+      "prior_application": "Alt+F4 requested; installed host and engine absent before Setup"
+    }
+  ],
+  "limits": [
+    "Interactive product window was not launched after installation; only host and engine version commands ran.",
+    "No WARP installation or route change selected.",
+    "Previous installation backup retained; no cleanup performed."
+  ]
+}

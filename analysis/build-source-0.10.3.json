@@ -1,0 +1,36 @@
+{
+    "source":  "ArthurSimin/GambiarraInfinite",
+    "baseCommit":  "8a6028339bb8fe66312945ca4d6727fccd39cbc1",
+    "provenance":  "Public MIT base plus recovered V5 source integration; see sourceProvenance for per-file origins.",
+    "reconstruction":  "V5 stored-source differences with verified reconstructed web assets; not the original binary.",
+    "buildRevision":  "20261217-210011-19a6dc",
+    "variant":  "V5",
+    "sourceProvenance":  "${PROJECT_ROOT}\\source\\packages\\v5-recovery\\provenance.json",
+    "webProvenance":  "${PROJECT_ROOT}\\source\\packages\\v5-web\\provenance.json",
+    "target":  "Cli",
+    "version":  "0.10.3",
+    "bun":  "1.4.4",
+    "started":  "2026-12-17T21:00:11.9147759-03:00",
+    "finished":  "2026-12-17T21:01:28.0509907-03:00",
+    "success":  true,
+    "exitCode":  0,
+    "failure":  null,
+    "log":  "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261217-210011-19a6dc\\build.log",
+    "webOutput":  "${PROJECT_ROOT}\\source\\packages\\v5-web\\assets",
+    "desktopOutput":  null,
+    "artifacts":  [
+                      {
+                          "path":  "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261217-210011-19a6dc\\cli\\cli-windows-x64\\bin\\cathorizon.exe",
+                          "sha256":  "702B6F38647B0BFA61A695E64D2EA172D3650A876D3A8648685745F4D2DF29B0",
+                          "bytes":  310230528
+                      },
+                      {
+                          "path":  "${PROJECT_ROOT}\\source\\.cathorizon-build\\20261217-210011-19a6dc\\cli\\cli-windows-x64\\bin\\opencode.exe",
+                          "sha256":  "702B6F38647B0BFA61A695E64D2EA172D3650A876D3A8648685745F4D2DF29B0",
+                          "bytes":  310230528
+                      }
+                  ],
+    "testsRun":  false,
+    "productStarted":  false,
+    "dependenciesInstalled":  false
+}

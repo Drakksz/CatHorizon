@@ -1,0 +1,32 @@
+[
+  {
+    "path": "packages/cli/script/v5-web-assets.ts",
+    "reason": "0.10.3 standalone V5 inventory version check",
+    "sha256": "cabd7d6d6184213a3ed204dcb3782c1885e84372018b5c3e27eb25e4eedade4c",
+    "bytes": 2376
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-studio.css",
+    "reason": "0.10.3 bounded theme and palette visual updates",
+    "sha256": "1f1d0cf34c9d315c2b845fe290a219940009cceb058e36005b57d5c76ead9e04",
+    "bytes": 58050
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/cathorizon-studio.js",
+    "reason": "0.10.3 bound studio visual updates and preserve pets behavior and preferences",
+    "sha256": "252032e35a8848801ea2bac8b0a44472f14fd64ed5ddaf562c1044846714781e",
+    "bytes": 152232
+  },
+  {
+    "path": "packages/v5-web/assets/_assets/gambiarra-glitch-fx-BstKj5Fg.js",
+    "reason": "0.10.3 bound decorative visual effects and animation work",
+    "sha256": "9ac46b3a3c6abcc5908560e23d0bf4f138404498de2388c5b53a7a2c1de64c05",
+    "bytes": 34685
+  },
+  {
+    "path": "packages/v5-web/assets/docs/index.html",
+    "reason": "0.10.3 embedded guide version alignment",
+    "sha256": "4c3c73ede114b67e26821ece206ab5b3edefdd00ba6f0649429c8c7dabbe7707",
+    "bytes": 57233
+  }
+]

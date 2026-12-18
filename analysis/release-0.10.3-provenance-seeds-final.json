@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "version": "0.10.3",
+  "scope": "Six deliberate defects in disposable copies of the exact final 0103 tooling; no product or historical inputs were modified.",
+  "subjects": [
+    {
+      "path": "tools/sync_0103_provenance.py",
+      "bytes": 35290,
+      "sha256": "fdbffc392a1e9e4f0bd9338a10e561712244ac778c30a272b7b4beeb8c34569d"
+    },
+    {
+      "path": "tools/register_0103_inputs.py",
+      "bytes": 17541,
+      "sha256": "39c42807505b5faa86d8ec9d56b54632fca23a74a92d6ae41d018a495190edf1"
+    },
+    {
+      "path": "tools/test_0103_provenance.py",
+      "bytes": 28309,
+      "sha256": "604151e88c06292d9fe7976199958a0766f6a9e7e19b13bfe1cacf7e1848d1f2"
+    }
+  ],
+  "results": [
+    {
+      "defect": "registration-scope",
+      "test": "BaselineContracts.test_registration_scope_admits_assigned_inputs_and_refuses_an_unrelated_package",
+      "exit_code": 1,
+      "caught": true,
+      "seconds": 1.256,
+      "failure_lines": [
+        "FAIL: test_registration_scope_admits_assigned_inputs_and_refuses_an_unrelated_package (__main__.BaselineContracts.test_registration_scope_admits_assigned_inputs_and_refuses_an_unrelated_package)",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "defect": "compiled-input-boundary",
+      "test": "BaselineContracts.test_compiled_input_outside_task_scope_must_keep_its_published_bytes",
+      "exit_code": 1,
+      "caught": true,
+      "seconds": 0.933,
+      "failure_lines": [
+        "FAIL: test_compiled_input_outside_task_scope_must_keep_its_published_bytes (__main__.BaselineContracts.test_compiled_input_outside_task_scope_must_keep_its_published_bytes)",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "defect": "recovered-license",
+      "test": "RegistrationContracts.test_reason_and_claim_cannot_relicense_existing_recovered_studio",
+      "exit_code": 1,
+      "caught": true,
+      "seconds": 1.526,
+      "failure_lines": [
+        "FAIL: test_reason_and_claim_cannot_relicense_existing_recovered_studio (__main__.RegistrationContracts.test_reason_and_claim_cannot_relicense_existing_recovered_studio)",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "defect": "renamed-copy",
+      "test": "RegistrationContracts.test_renamed_copy_of_newly_edited_noassertion_input_is_rejected",
+      "exit_code": 1,
+      "caught": true,
+      "seconds": 1.494,
+      "failure_lines": [
+        "FAIL: test_renamed_copy_of_newly_edited_noassertion_input_is_rejected (__main__.RegistrationContracts.test_renamed_copy_of_newly_edited_noassertion_input_is_rejected)",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "defect": "exclusive-receipts",
+      "test": "RegistrationContracts.test_real_git_review_preserves_noassertion_and_publishes_exclusively",
+      "exit_code": 1,
+      "caught": true,
+      "seconds": 1.832,
+      "failure_lines": [
+        "FAIL: test_real_git_review_preserves_noassertion_and_publishes_exclusively (__main__.RegistrationContracts.test_real_git_review_preserves_noassertion_and_publishes_exclusively)",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "defect": "composer-normalization",
+      "test": "RegistrationContracts.test_composer_normalization_exception_refuses_semantic_edits",
+      "exit_code": 1,
+      "caught": true,
+      "seconds": 1.392,
+      "failure_lines": [
+        "FAIL: test_composer_normalization_exception_refuses_semantic_edits (__main__.RegistrationContracts.test_composer_normalization_exception_refuses_semantic_edits)",
+        "FAILED (failures=1)"
+      ]
+    }
+  ],
+  "caught": 6,
+  "total": 6,
+  "previous_run": "analysis/release-0.10.3-provenance-seeds.json"
+}

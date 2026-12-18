@@ -1,5 +1,17 @@
 # Continuar o CatHorizon em outro chat
 
+## Trabalho atual: candidato 0.10.3
+
+Pedido novo de 2026-12-17: corrigir lag e troca de abas; Auto JB ligado deixa a interface vermelha e o gato/cachorro vermelhos, com chifres e expressão má. Seis auxiliares reais trabalharam com omniai/gpt-6.1-sol e esforço solicitado max, em fases de até três simultâneos. A equipe e as indisponibilidades anteriores estão em analysis/release-0.10.3-team.json.
+
+O ciclo do cartão de uso foi corrigido. Fontes e assets do motor novo passaram no QA de DOM, aparência ON/OFF e navegação sintética. Motor 310230528 bytes, SHA-256 702b6f38647b0bfa61a695e64d2ea172d3650a876d3a8648685745f4d2df29b0; manifesto analysis/release-0.10.3-engine-inputs.json, SHA-256 3fe367d9ba3efddcac50e72d468c5752c1a94a6c5c0add3a19ca7ec189e56920. QA nativo e 13 verificações do wizard aprovados. A reinstalação local concluiu em 100%, com 39/39 arquivos do payload iguais e host/motor 0.10.3; recibo analysis/release-0.10.3-installation.json. Distribuição final e publicação ainda estão pendentes neste registro; confira analysis/version-0.10.3-validation.md antes de agir.
+
+Não reinicie etapas concluídas. Os inputs compilados 0.10.3 estão congelados: atualizações posteriores são delivery-only com tools/sync_0103_provenance.py e o manifesto selecionado. O usuário já autorizou subir no Git e reinstalar ao finalizar; não peça novamente. Não execute limpeza nova. Preserve perfil e trabalhos pessoais e encerre somente processos de QA próprios, exceto o fluxo de atualização explicitamente autorizado ao finalizar.
+
+O bloco abaixo documenta a entrega anterior 0.10.2. Suas proibições de repetir a entrega continuam válidas; não cancelam o pedido funcional novo 0.10.3.
+
+## Referência histórica 0.10.2
+
 Copie o bloco abaixo. Ele registra o trabalho atual da `0.10.2`; confira os recibos antes de atualizar o estado.
 
 ```text

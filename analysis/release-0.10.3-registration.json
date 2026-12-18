@@ -1,0 +1,11 @@
+{
+  "version": "0.10.3",
+  "operation": "register_0103_inputs.py --write",
+  "exit_code": 1,
+  "status": "duplicate-write-refused",
+  "reason": "Registration output already exists; preserve the previous freeze",
+  "review_sha256": "de009d38202406a9c64e43b968e51f52b611e5ccd4e67c03718d884751ad5ce6",
+  "existing_adaptations_sha256": "5ef6aa7e772387cb344f6b8a698271722de8ffeeb0b814c64c8a88066e51fb33",
+  "existing_authorship_sha256": "e52c9ae35fed8da5a2a8e259223e2c6c329c8401e6dfb889206a1ffb6e938d6f",
+  "explanation": "The release auxiliary completed the authorized exclusive registration first. The coordinator duplicate was rejected; both existing outputs match the reviewed identities. No overwrite or retry."
+}

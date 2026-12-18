@@ -1,0 +1,62 @@
+{
+  "version": "0.10.3",
+  "baseline_commit": "b233a6bfa7ea95f50b65355f71008c8e127687a0",
+  "tracked_packages_files": 12170,
+  "files": [
+    {
+      "path": "packages/cli/script/v5-web-assets.ts",
+      "change": "modified",
+      "sha256": "cabd7d6d6184213a3ed204dcb3782c1885e84372018b5c3e27eb25e4eedade4c",
+      "bytes": 2376,
+      "previous_sha256": "b7d68be7f94cde8b2dcd64dfc19f7905b5300480ef996787ebec7208b7bbb262",
+      "tag": "preserve",
+      "reason": "0.10.3 standalone V5 inventory version check"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-studio.css",
+      "change": "modified",
+      "sha256": "1f1d0cf34c9d315c2b845fe290a219940009cceb058e36005b57d5c76ead9e04",
+      "bytes": 58050,
+      "previous_sha256": "379fb1e370585d66f87a8c7aab3c9ff16554ad4d23d59e1601213d5acd9fe16d",
+      "tag": "NOASSERTION",
+      "reason": "0.10.3 bounded theme and palette visual updates"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/cathorizon-studio.js",
+      "change": "modified",
+      "sha256": "252032e35a8848801ea2bac8b0a44472f14fd64ed5ddaf562c1044846714781e",
+      "bytes": 152232,
+      "previous_sha256": "39bec16b85ca1b68ee531bd265daa05936372de97e2bfa39700021fec71e8c5d",
+      "tag": "NOASSERTION",
+      "reason": "0.10.3 bound studio visual updates and preserve pets behavior and preferences"
+    },
+    {
+      "path": "packages/v5-web/assets/_assets/gambiarra-glitch-fx-BstKj5Fg.js",
+      "change": "modified",
+      "sha256": "9ac46b3a3c6abcc5908560e23d0bf4f138404498de2388c5b53a7a2c1de64c05",
+      "bytes": 34685,
+      "previous_sha256": "bdb306d90e3cbe10b774a976d24026e0df9d10ee04646e0ead2b2ab844d3cf33",
+      "tag": "NOASSERTION",
+      "reason": "0.10.3 bound decorative visual effects and animation work"
+    },
+    {
+      "path": "packages/v5-web/assets/docs/index.html",
+      "change": "modified",
+      "sha256": "4c3c73ede114b67e26821ece206ab5b3edefdd00ba6f0649429c8c7dabbe7707",
+      "bytes": 57233,
+      "previous_sha256": "5f2f223ca7580ab01ff714b76ce0f690d8a9b80eeb5a0b2c43cfc26ab95defff",
+      "tag": "NOASSERTION",
+      "reason": "0.10.3 embedded guide version and palette performance guidance"
+    }
+  ],
+  "blocked": [],
+  "registrations": 5,
+  "mit_records": 0,
+  "confirmation": "--write confirms the reviewed reasons and independent MIT records, including no copied recovered code.",
+  "output_sha256": {
+    "analysis/release-0.10.3-independent-authorship.json": "e52c9ae35fed8da5a2a8e259223e2c6c329c8401e6dfb889206a1ffb6e938d6f",
+    "analysis/release-0.10.3-adaptations.json": "1ecc47295a086a86159d6bc064cf7ca7e2d5170d92b3c296a53c909c0d884c51"
+  },
+  "review_sha256": "c35927f25badcc5e4fa6f94e388205035b7c4135e93ce48a08d09cdacef0ce51",
+  "written": []
+}

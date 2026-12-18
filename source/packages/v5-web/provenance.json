@@ -1,6 +1,6 @@
 {
   "product": "CatHorizon V5",
-  "version": "0.10.2",
+  "version": "0.10.3",
   "upstreamVersion": "5.0.1",
   "representation": "Reconstructed deployment assets with readable generated JavaScript; original frontend TSX and sourcemaps unavailable",
   "artifact": {
@@ -5237,8 +5237,8 @@
       "path": "_assets/cathorizon-studio.css",
       "origin": "cathorizon_adaptation_of_recovered_source",
       "license": "NOASSERTION",
-      "sha256": "379fb1e370585d66f87a8c7aab3c9ff16554ad4d23d59e1601213d5acd9fe16d",
-      "bytes": 52762,
+      "sha256": "1f1d0cf34c9d315c2b845fe290a219940009cceb058e36005b57d5c76ead9e04",
+      "bytes": 58050,
       "transformation": "Original CatHorizon 0.2.0 web asset (MIT; OpenNexus-inspired designs attributed in notices/OpenNexus-LICENSE)",
       "additionalReferenceVersion": "5.6.0",
       "sourceRepresentation": "adapted_generated_web_asset_not_original_tsx"
@@ -5247,8 +5247,8 @@
       "path": "_assets/cathorizon-studio.js",
       "origin": "cathorizon_adaptation_of_recovered_source",
       "license": "NOASSERTION",
-      "sha256": "39bec16b85ca1b68ee531bd265daa05936372de97e2bfa39700021fec71e8c5d",
-      "bytes": 149102,
+      "sha256": "252032e35a8848801ea2bac8b0a44472f14fd64ed5ddaf562c1044846714781e",
+      "bytes": 152232,
       "transformation": "Original CatHorizon 0.2.0 web asset (MIT; OpenNexus-inspired designs attributed in notices/OpenNexus-LICENSE)",
       "additionalReferenceVersion": "5.6.0",
       "sourceRepresentation": "adapted_generated_web_asset_not_original_tsx"
@@ -15112,8 +15112,8 @@
       "license": "NOASSERTION",
       "upstreamVersion": "5.0.1",
       "transformation": "Recovered generated web asset; CatHorizon branding, Studio, version and CSP adaptations where final hash differs; original TSX unavailable",
-      "sha256": "bdb306d90e3cbe10b774a976d24026e0df9d10ee04646e0ead2b2ab844d3cf33",
-      "bytes": 34367
+      "sha256": "9ac46b3a3c6abcc5908560e23d0bf4f138404498de2388c5b53a7a2c1de64c05",
+      "bytes": 34685
     },
     {
       "path": "_assets/gambiarra-glitch-fx-C27E4U0G.js",
@@ -32619,7 +32619,7 @@
     {
       "path": "docs/index.html",
       "license": "NOASSERTION",
-      "sha256": "5f2f223ca7580ab01ff714b76ce0f690d8a9b80eeb5a0b2c43cfc26ab95defff",
+      "sha256": "4c3c73ede114b67e26821ece206ab5b3edefdd00ba6f0649429c8c7dabbe7707",
       "bytes": 57233,
       "origin": "cathorizon_adaptation_of_recovered_source",
       "additionalReferenceVersion": "5.6.0",

@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "version": "0.10.3",
+  "recorded_at_utc": "2026-12-18T00:31:50.043Z",
+  "status": "passed-with-documented-environment-limits",
+  "success": true,
+  "phase": "candidate-compiled-native-setup-ui-installed",
+  "scope": "Consolidação dos recibos existentes de fonte, assets compilados, host nativo descartável, interface do Setup candidato e reinstalação local. Não constitui nova execução de testes.",
+  "consolidation_only": true,
+  "runtime_parity_verified": false,
+  "artifacts": {
+    "engine": {
+      "path": "source/.cathorizon-build/20261217-210011-19a6dc/cli/cli-windows-x64/bin/opencode.exe",
+      "bytes": 310230528,
+      "sha256": "702b6f38647b0bfa61a695e64d2ea172d3650a876d3a8648685745f4d2df29b0"
+    },
+    "compiled_inputs": {
+      "path": "analysis/release-0.10.3-engine-inputs.json",
+      "bytes": 893191,
+      "sha256": "3fe367d9ba3efddcac50e72d468c5752c1a94a6c5c0add3a19ca7ec189e56920"
+    },
+    "host": {
+      "path": "dist/native-0.10.3/CatHorizon.exe",
+      "bytes": 2168832,
+      "sha256": "f1e2f146563d7884a370eda638b5dc1ce3505fbd0ff8183a18063ea02525c4a3"
+    }
+  },
+  "results": {
+    "source_contracts": {
+      "level": "sampled",
+      "source_summary": {
+        "path": "analysis/release-0.10.3-source-qa.json",
+        "bytes": 1515,
+        "sha256": "94dfd959da25c233caa3119eb484608c3138433a82ae714195c8d8a9329f8f73"
+      },
+      "dom": {
+        "passed": 29,
+        "total": 29,
+        "properties": 7,
+        "seeded_defects_detected": 7,
+        "evidence": {
+          "path": "analysis/qa-0103-dom/contracts.json",
+          "bytes": 6152,
+          "sha256": "2a563ea5aa060ac3076d48fac89dcf803f1e6ad9be26f74eccc26f9d96c36cf0"
+        },
+        "tested_studio_sha256": "252032e35a8848801ea2bac8b0a44472f14fd64ed5ddaf562c1044846714781e",
+        "tested_studio_matches_compiled_manifest": true,
+        "scope": "Funções reais do Studio e DOM em Chromium descartável, com dados sintéticos e frames controlados."
+      },
+      "palette": {
+        "passed": 6,
+        "total": 6,
+        "seeded_defects_detected": 6,
+        "source_summary_reported_success": true,
+        "harness": {
+          "path": "tools/check_0103_palette.cjs",
+          "bytes": 3655,
+          "sha256": "e53486fdf56e3e0f12b2f7739f51f23f40bffcb9572ac79c80714f5dd093969e"
+        },
+        "seeded_defect_receipts": [
+          {
+            "path": "verify/red/ch0103-palette-state.txt",
+            "bytes": 71,
+            "sha256": "4593823be6ed2cf2099e5b0f35a22badce88bca5a1e3015562115f9da9638dd7"
+          },
+          {
+            "path": "verify/red/ch0103-palette-transition.txt",
+            "bytes": 110,
+            "sha256": "141443c77c7b73b23f802f9e14d8752cde90ea4cb5a500f70fcf24ca330915a4"
+          },
+          {
+            "path": "verify/red/ch0103-palette-precondition.txt",
+            "bytes": 123,
+            "sha256": "6178485392aa37b495a24b49c843a6f0237bbaffbcf17639f40d68930e39ccc9"
+          },
+          {
+            "path": "verify/red/ch0103-palette-postcondition.txt",
+            "bytes": 113,
+            "sha256": "34f46248cbf7a54a4ba878e4018c8921511059441e8447161e2b5a00a5bc8988"
+          },
+          {
+            "path": "verify/red/ch0103-palette-invariant.txt",
+            "bytes": 102,
+            "sha256": "3a58cc555c0cc542c3d5f9e7646be7b9e4f6a3522996b36dc0058883443d648a"
+          },
+          {
+            "path": "verify/red/ch0103-palette-liveness.txt",
+            "bytes": 94,
+            "sha256": "65c1b7223d00544ba9a5d619a682eb86462afb5720f96b73a52598033b6fa728"
+          }
+        ],
+        "scope": "Funções reais de sinalização Auto JB em contexto JavaScript isolado; inclui ambiente sem DOM."
+      }
+    },
+    "baseline": {
+      "evidence": {
+        "path": "analysis/qa-0103-runtime/baseline-full-20261217-233003-260455/report.json",
+        "bytes": 61673,
+        "sha256": "7a5d617adfbd68982bc39fa56418528fa78b33cb2998c320f1f991da4cfc9b98"
+      },
+      "label": "Snapshot público anterior; falha reproduzida, sem contagem como aprovação do candidato",
+      "idle_hud": {
+        "observation_ms": 1510.4,
+        "home_card_rebuilds": 85,
+        "layout_count": 87,
+        "task_duration_seconds": 1.526797,
+        "recalc_style_count": 89,
+        "animation_callbacks": 255
+      }
+    },
+    "compiled_runtime": {
+      "status": "passed",
+      "passed": 8,
+      "total": 8,
+      "cases": [
+        "idle-hud",
+        "idle-disabled",
+        "idle-unavailable",
+        "navigation",
+        "appearance",
+        "appearance-preserve",
+        "appearance-custom",
+        "appearance-custom-preserve"
+      ],
+      "assertions_passed": 40,
+      "evidence": {
+        "path": "analysis/qa-0103-runtime/compiled-final-20261218-000230-363930/report.json",
+        "bytes": 72379,
+        "sha256": "b5b59d1e401194e508f70e2542a19574cec805dacf382ba6b099e39b483771cb"
+      },
+      "chromium": "140.0.7339.16",
+      "distinct_assets": 208,
+      "screenshots": 37,
+      "engine_sha256": "702b6f38647b0bfa61a695e64d2ea172d3650a876d3a8648685745f4d2df29b0",
+      "compiled_inputs_sha256": "3fe367d9ba3efddcac50e72d468c5752c1a94a6c5c0add3a19ca7ec189e56920",
+      "served_assets_match_selected_manifest": true,
+      "assets_changed_during_run": false,
+      "harness_sha256_at_execution": "dbb219e4e859321d3ca4e4aa88c6c35645ae9e9c342c82cb9a24829a21da2ead",
+      "current_harness": {
+        "path": "tools/check_0103_runtime.py",
+        "bytes": 27028,
+        "sha256": "27a91952b267480a5fc3fb7fadc39c39025f1ac3b959fab4a1d6d1b111a18b4e"
+      },
+      "harness_changed_since_run": true,
+      "harness_identity_limit": "Resultado vinculado ao hash do harness registrado na execução; não atribuído aos bytes posteriores do arquivo.",
+      "real_model_calls": 0,
+      "api": "synthetic-loopback",
+      "conversations": "synthetic",
+      "native_bridge": "synthetic",
+      "idle_hud": {
+        "observation_ms": 1503.9,
+        "home_card_rebuilds": 0,
+        "layout_count": 0,
+        "task_duration_seconds": 0.339767,
+        "recalc_style_count": 93,
+        "animation_callbacks": 182
+      },
+      "navigation": {
+        "switches": 12,
+        "drafts_history_and_tab_order_preserved": true,
+        "sample_min_ms": 210.9,
+        "sample_max_ms": 314.2,
+        "measurement": "Inclui click/actionability do Playwright, asserções de rota/histórico/rascunho e dois frames; não é latência pura de entrada.",
+        "idle_after_navigation_layout_count": 37,
+        "idle_after_navigation_home_card_rebuilds": 0
+      },
+      "appearance": {
+        "scenarios": 4,
+        "cat_and_dog_red_pixels": true,
+        "off_restores_canvas_hashes_and_sampled_palette": true,
+        "saved_theme_and_pet_preferences_preserved": true,
+        "native_range_red_accents": 6,
+        "tested_css_surfaces": [
+          "composer",
+          "effort",
+          "studio",
+          "conversation"
+        ],
+        "css_blue_probe": "alpha > .08; blue - red > 55; blue >= green - 10; amostras de temas salvos e bytes de imagens/canvas fora do probe CSS.",
+        "vertical_sidebar_exercised": false
+      },
+      "cleanup": {
+        "exited": true,
+        "tree_termination_confirmed": true,
+        "scope": "private Job assigned before engine creation",
+        "forced_owned_job": true
+      }
+    },
+    "native_runtime": {
+      "status": "passed",
+      "step": "complete",
+      "evidence": {
+        "path": "analysis/qa-0103-native-20261218-000535-227253/result.json",
+        "bytes": 5802,
+        "sha256": "b6cc9c89494a44a981492bb8564e34726d87003e4cadf74573591fd53a5c2cdb"
+      },
+      "harness_sha256_at_execution": "7480f502d753689901db7d95b785b53f572094bea80233d8b78602085fa664cc",
+      "phases": {
+        "initial": {
+          "forced_cleanup": false,
+          "tcp_samples": 103,
+          "blocked_external": 0,
+          "blocked_submissions": 0,
+          "route_errors": 0,
+          "cdp_external_requests": 0,
+          "identity_verified": true,
+          "normal_confirmation": true,
+          "close_cancelled": true,
+          "alt_f4_cancelled": true,
+          "shortcut_cancelled": true,
+          "maximized_restored": true,
+          "confirmed_exit": "wm_close",
+          "quit_seconds": 1.398,
+          "fresh_browser_for_reopen": true,
+          "remaining_processes": 0,
+          "exit_code": 0,
+          "native_workspace_saved": true
+        },
+        "reopen": {
+          "forced_cleanup": false,
+          "tcp_samples": 44,
+          "blocked_external": 0,
+          "blocked_submissions": 0,
+          "route_errors": 0,
+          "cdp_external_requests": 0,
+          "identity_verified": true,
+          "new_origin": true,
+          "active_draft_restored": true,
+          "final_edit_restored": true,
+          "maximized_restored": true,
+          "normal_confirmation": true,
+          "confirmed_exit": "alt_f4",
+          "quit_seconds": 0.54,
+          "remaining_processes": 0,
+          "exit_code": 0,
+          "native_workspace_saved": true
+        }
+      },
+      "second_process_same_window_document_and_draft": true,
+      "activate_existing_same_window_document_and_draft": true,
+      "one_request_exit_command_confirmed_and_cancelled": true,
+      "disposable_removed": true,
+      "os_firewall_installed": false,
+      "physical_explorer_gesture_exercised": false,
+      "scope": "Host/engine/WebView2 em job e perfil descartáveis. WM_CLOSE e Alt+F4 com confirmação, salvamento e saída natural; nenhuma instalação nesta execução."
+    },
+    "candidate_setup_ui": {
+      "status": "passed",
+      "phase": "complete",
+      "evidence": {
+        "path": "analysis/qa-0103-setup-final/report.json",
+        "bytes": 10770,
+        "sha256": "61ddc94ef3a4c982d1b09b6e3a6e28bb8b246034ee94790ecc483e3c71846670"
+      },
+      "checks_passed": 13,
+      "checks_total": 13,
+      "candidate_setup": {
+        "path": "dist/candidate-0.10.3/CatHorizon-Setup.exe",
+        "bytes": 352750080,
+        "sha256": "7c713260df5b799dea401783860333323bcfe1f1e92f94bb99590da79ae63bc4"
+      },
+      "payload": {
+        "bytes": 350941683,
+        "sha256": "7b25236044ab09d72448554412c0b5a4f4329217cb8634367c237ce82acd4055"
+      },
+      "package_manifest_sha256": "d31d4f81e8637528250f75aca6f49ee96d3b679fd93e8bc9d2d18ff06f0caac8",
+      "exact_payload_bytes_embedded": true,
+      "installation_executed": false,
+      "launch_executed": false,
+      "product_modified": false,
+      "original_install_function_invocations": 2,
+      "native_install_transport_invoked": false,
+      "cleanup": {
+        "forced_owned_job": true,
+        "root_exit_code": 0,
+        "root_stopped": true
+      },
+      "scope": "Interface real do Setup candidato e captura JS do IPC; sem clicar no botão de instalação ou invocar transporte nativo de instalação nesta execução."
+    },
+    "build_receipts": {
+      "source": {
+        "path": "analysis/build-source-0.10.3.json",
+        "bytes": 2132,
+        "sha256": "c05cb4f78641dc81416b79e6960eadee6b116cab84aafc145111bb96e20d8239"
+      },
+      "engine_selection": {
+        "path": "analysis/release-0.10.3-engine-verification.json",
+        "bytes": 321,
+        "sha256": "156a09c4212d68834999c0e56996b56316549a1a76e09f7412c56b503922fefa"
+      },
+      "native": {
+        "path": "analysis/release-0.10.3-native-build.json",
+        "bytes": 651,
+        "sha256": "8765be7830051658f0c5cc163042626f6c8fc6eb6248dbb26c68767ccfb572da"
+      },
+      "native_checks_reported": {
+        "bridge": 17,
+        "rust_unit": 15,
+        "rust_contract": 24,
+        "self_test": true,
+        "engine_started": false,
+        "profile_modified": false
+      }
+    },
+    "local_installation": {
+      "status": "passed",
+      "phase": "validated-local-reinstallation",
+      "evidence": {
+        "path": "analysis/release-0.10.3-installation.json",
+        "bytes": 1496,
+        "sha256": "9c39606f0b635b3236cd3b984555eb31bd90e911e3658547815b2a42332df231"
+      },
+      "setup": {
+        "bytes": 352750080,
+        "sha256": "7c713260df5b799dea401783860333323bcfe1f1e92f94bb99590da79ae63bc4"
+      },
+      "setup_matches_tested_candidate": true,
+      "gui": {
+        "version_observed": "0.10.3",
+        "completion_percent": 100,
+        "optimized_connection": false,
+        "desktop_shortcut": true,
+        "terminal_command": true
+      },
+      "installed_payload": {
+        "matched": 39,
+        "total": 39,
+        "all_exact": true,
+        "host_version_output": "CatHorizon 0.10.3+local",
+        "engine_version_output": "cathorizon v0.10.3"
+      },
+      "profile_preservation": {
+        "private_profile_selected": false,
+        "private_contents_read": false,
+        "scope": "Program files verified; no personal profile fingerprint or global byte equality is claimed."
+      },
+      "interactive_product_window_launched_after_installation": false,
+      "host_and_engine_version_commands_executed": true,
+      "limits": [
+        "Interactive product window was not launched after installation; only host and engine version commands ran.",
+        "No WARP installation or route change selected.",
+        "Previous installation backup retained; no cleanup performed."
+      ],
+      "scope": "Reinstalação local concluída pela GUI, payload conferido e comandos de versão executados. O aplicativo interativo não foi reaberto após instalar; nenhum perfil pessoal foi selecionado ou lido."
+    }
+  },
+  "pending": {
+    "final_distribution": "Aguardar conferência e recibo próprios do coordenador.",
+    "publication": "Não verificada por este recibo; aguardar recibo público de publicação."
+  },
+  "limits": [
+    "Contratos de fonte e defeitos introduzidos são propriedades amostradas; não demonstram paridade integral.",
+    "Os oito cenários compilados usam assets reais do motor selecionado, API loopback, conversas e ponte nativa sintéticas; zero chamadas reais de modelo.",
+    "Comparação ociosa de aproximadamente 1,5 segundo: os demais timers, frames e recálculos continuam presentes. Não prova custo ocioso nulo, ausência de vazamento ou desempenho universal.",
+    "Tempos de navegação incluem automação e asserções. A amostra após navegação ainda contém layouts, sem reconstrução do card.",
+    "O motor usado para extração dos assets teve término controlado do job próprio; o QA nativo terminou naturalmente em ambas as fases. São processos e evidências diferentes.",
+    "TCP e CDP são amostras; flags, proxy não ouvinte e bloqueio CDP após attach não são firewall de SO nem auditoria DNS/UDP.",
+    "WM_CLOSE cobre a via de fechamento do X; o gesto físico do Explorer/menu da barra de tarefas não foi comprovado. Exit foi exercitado pelo comando real --request-exit.",
+    "Wizard aprovado verifica UI do candidato e captura JavaScript. A instalação real tem recibo separado; nenhum desses resultados demonstra conexão WARP/Tor.",
+    "A instalação conferiu 39 arquivos de programa e os comandos de versão. A janela interativa não foi reaberta após instalar; nenhum fingerprint de perfil pessoal ou igualdade global dos seus bytes é afirmado.",
+    "Recibos são referenciados por caminho relativo, tamanho e SHA-256; ambientes, caminhos de perfis e capturas privadas não são incorporados ao recibo público.",
+    "Pacote final e publicação continuam dependentes dos recibos próprios do coordenador. As releases anteriores permanecem imutáveis."
+  ]
+}

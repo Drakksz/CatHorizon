@@ -24,7 +24,12 @@ function x() {
 var [S, C] = r(b()),
   [w, T] = r(x());
 function E(e, t = w()) {
-  typeof document > `u` || document.documentElement.setAttribute(`data-gb-jb`, e && t ? `on` : `off`);
+  if (typeof document > `u`) return;
+  const root = document.documentElement;
+  // The temporary application palette follows Auto JB without changing saved themes.
+  const active = e ? `on` : `off`, accent = e && t ? `on` : `off`;
+  if (root.getAttribute(`data-ch-autojb`) !== active) root.setAttribute(`data-ch-autojb`, active);
+  if (root.getAttribute(`data-gb-jb`) !== accent) root.setAttribute(`data-gb-jb`, accent);
 }
 E(S(), w());
 function D() {

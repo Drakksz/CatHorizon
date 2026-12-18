@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "version": "0.10.3",
+  "scope": "Five deliberate defects in disposable copies of the 0103 tooling; no product or historical inputs were modified.",
+  "results": [
+    {
+      "defect": "registration-scope",
+      "test": "BaselineContracts.test_registration_scope_admits_assigned_inputs_and_refuses_an_unrelated_package",
+      "exit_code": 1,
+      "caught": true,
+      "seconds": 0.881,
+      "failure_lines": [
+        "FAIL: test_registration_scope_admits_assigned_inputs_and_refuses_an_unrelated_package (__main__.BaselineContracts.test_registration_scope_admits_assigned_inputs_and_refuses_an_unrelated_package)",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "defect": "compiled-input-boundary",
+      "test": "BaselineContracts.test_compiled_input_outside_task_scope_must_keep_its_published_bytes",
+      "exit_code": 1,
+      "caught": true,
+      "seconds": 0.732,
+      "failure_lines": [
+        "FAIL: test_compiled_input_outside_task_scope_must_keep_its_published_bytes (__main__.BaselineContracts.test_compiled_input_outside_task_scope_must_keep_its_published_bytes)",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "defect": "recovered-license",
+      "test": "RegistrationContracts.test_reason_and_claim_cannot_relicense_existing_recovered_studio",
+      "exit_code": 1,
+      "caught": true,
+      "seconds": 1.415,
+      "failure_lines": [
+        "FAIL: test_reason_and_claim_cannot_relicense_existing_recovered_studio (__main__.RegistrationContracts.test_reason_and_claim_cannot_relicense_existing_recovered_studio)",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "defect": "renamed-copy",
+      "test": "RegistrationContracts.test_renamed_copy_of_newly_edited_noassertion_input_is_rejected",
+      "exit_code": 1,
+      "caught": true,
+      "seconds": 1.392,
+      "failure_lines": [
+        "FAIL: test_renamed_copy_of_newly_edited_noassertion_input_is_rejected (__main__.RegistrationContracts.test_renamed_copy_of_newly_edited_noassertion_input_is_rejected)",
+        "FAILED (failures=1)"
+      ]
+    },
+    {
+      "defect": "exclusive-receipts",
+      "test": "RegistrationContracts.test_real_git_review_preserves_noassertion_and_publishes_exclusively",
+      "exit_code": 1,
+      "caught": true,
+      "seconds": 1.471,
+      "failure_lines": [
+        "FAIL: test_real_git_review_preserves_noassertion_and_publishes_exclusively (__main__.RegistrationContracts.test_real_git_review_preserves_noassertion_and_publishes_exclusively)",
+        "FAILED (failures=1)"
+      ]
+    }
+  ],
+  "caught": 5,
+  "total": 5
+}

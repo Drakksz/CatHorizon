@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "version": "0.10.3",
+  "phase": "pre-build-tooling-and-registration",
+  "responsible": "/root/release_0103",
+  "recorded_at_utc": "2026-12-17T23:56:27.803755+00:00",
+  "scope": "Additive provenance tooling, immutable published Git baseline, disposable contract tests and five reviewed pre-build source registrations. Product compilation, runtime QA, distribution, installation and publication remain separate coordinator work.",
+  "subjects": [
+    {
+      "path": "tools/sync_0103_provenance.py",
+      "bytes": 35290,
+      "sha256": "fdbffc392a1e9e4f0bd9338a10e561712244ac778c30a272b7b4beeb8c34569d"
+    },
+    {
+      "path": "tools/register_0103_inputs.py",
+      "bytes": 17541,
+      "sha256": "39c42807505b5faa86d8ec9d56b54632fca23a74a92d6ae41d018a495190edf1"
+    },
+    {
+      "path": "tools/test_0103_provenance.py",
+      "bytes": 28309,
+      "sha256": "604151e88c06292d9fe7976199958a0766f6a9e7e19b13bfe1cacf7e1848d1f2"
+    }
+  ],
+  "baseline": {
+    "path": "analysis/release-0.10.3-baseline.json",
+    "bytes": 3407,
+    "sha256": "b0c02067fd3ba3e41088577d15e29c7ee9c061e754ad40d6ffc900e8f56ecdb3",
+    "git_blobs_verified": 31,
+    "historical_delivery_inputs": 433,
+    "previous_source_inputs": 1830,
+    "previous_web_inputs": 2986,
+    "previous_mit_sources": 43,
+    "previous_mit_assets": 17,
+    "tag_commit": "61e0983e30ce0735f7ce1d5af1d1ee05102a9d4b",
+    "documentation_commit": "b233a6bfa7ea95f50b65355f71008c8e127687a0",
+    "compiled_manifest": {
+      "path": "analysis/release-0.10.2-engine-inputs.json",
+      "bytes": 893191,
+      "sha256": "d63f23d496c0172f1b0a2d328c9d15f929f7eb9bad826bc7dffb02568093d7c5"
+    },
+    "remote_checked": false
+  },
+  "tests": {
+    "command": "py -3.13 -B tools/test_0103_provenance.py -q",
+    "distinct_cases": 27,
+    "passed": 27,
+    "failed": 0,
+    "seconds": 111.1,
+    "cases": [
+      "test_cli_requires_correct_phase_and_freeze",
+      "test_compiled_input_outside_task_scope_must_keep_its_published_bytes",
+      "test_composer_line_ending_normalization_is_admitted",
+      "test_composer_normalization_exception_refuses_semantic_edits",
+      "test_delivery_only_updates_delivery_and_never_compiled_inventories",
+      "test_duplicate_or_false_current_authorship_rejected",
+      "test_exact_baseline_and_version_required",
+      "test_explicit_current_evidence_is_bounded_and_atomic",
+      "test_generator_blocks_explicit_reason_outside_task_boundary",
+      "test_generator_does_not_grant_mit_by_reason_or_renamed_copy",
+      "test_historical_delivery_metadata_and_bytes_are_immutable",
+      "test_mit_requires_exact_current_authorship_bytes",
+      "test_native_inputs_include_installer_and_prevent_late_drift",
+      "test_new_snapshot_preimages_and_repeat",
+      "test_old_revision_and_old_engine_rejected",
+      "test_private_chain_keeps_history_and_old_tools_frozen",
+      "test_published_baseline_is_read_only_and_cross_checked",
+      "test_published_branch_and_tag_documents_keep_separate_identities",
+      "test_real_git_review_preserves_noassertion_and_publishes_exclusively",
+      "test_reason_and_claim_cannot_relicense_existing_recovered_studio",
+      "test_recovered_501_and_reference_560_remain_noassertion",
+      "test_registration_receipt_cannot_change_in_delivery",
+      "test_registration_scope_admits_assigned_inputs_and_refuses_an_unrelated_package",
+      "test_renamed_copy_of_newly_edited_noassertion_input_is_rejected",
+      "test_reviewed_source_drift_blocks_delivery",
+      "test_source_registration_cannot_broaden_task_boundary",
+      "test_transaction_rejects_concurrent_native_change"
+    ],
+    "write_scope": "Disposable synthetic trees and Git repositories only. The baseline contract performs read-only current-project checks.",
+    "earlier_runs_not_added": [
+      {
+        "distinct_cases": 20,
+        "passed": 20,
+        "seconds": 110.697
+      },
+      {
+        "distinct_cases": 25,
+        "passed": 25,
+        "seconds": 113.039
+      }
+    ],
+    "preceding_failures": [
+      {
+        "kind": "missing implementation",
+        "detail": "Initial baseline contract failed because the 0103 synchronizer did not exist."
+      },
+      {
+        "kind": "scope guard and fixture corrections",
+        "detail": "The first 20-case run exposed the missing direct registration boundary guard; two fixture selectors were corrected without weakening production guards."
+      },
+      {
+        "kind": "composer normalization boundary",
+        "detail": "A new negative contract reproduced acceptance of a semantic composer edit under the line-ending-only exception. The registration guard now compares CRLF/LF-normalized bytes against the immutable Git blob."
+      }
+    ]
+  },
+  "seeded_defects": {
+    "path": "analysis/release-0.10.3-provenance-seeds-final.json",
+    "bytes": 3653,
+    "sha256": "8a0a8e6e8c14e7d3f1afe5996f4af91d805c56b19386f2a58cc345e3c62e96fc",
+    "caught": 6,
+    "total": 6,
+    "previous_run_preserved": "analysis/release-0.10.3-provenance-seeds.json"
+  },
+  "registration": {
+    "review_sha256": "de009d38202406a9c64e43b968e51f52b611e5ccd4e67c03718d884751ad5ce6",
+    "registrations": 5,
+    "independent_mit_records": 0,
+    "blocked": [],
+    "written_by": "/root/release_0103",
+    "adaptations": {
+      "path": "analysis/release-0.10.3-adaptations.json",
+      "bytes": 1226,
+      "sha256": "5ef6aa7e772387cb344f6b8a698271722de8ffeeb0b814c64c8a88066e51fb33"
+    },
+    "independent_authorship": {
+      "path": "analysis/release-0.10.3-independent-authorship.json",
+      "bytes": 66,
+      "sha256": "e52c9ae35fed8da5a2a8e259223e2c6c329c8401e6dfb889206a1ffb6e938d6f"
+    },
+    "paths": [
+      "packages/cli/script/v5-web-assets.ts",
+      "packages/v5-web/assets/_assets/cathorizon-studio.css",
+      "packages/v5-web/assets/_assets/cathorizon-studio.js",
+      "packages/v5-web/assets/_assets/gambiarra-glitch-fx-BstKj5Fg.js",
+      "packages/v5-web/assets/docs/index.html"
+    ],
+    "existing_recovered_origins_preserved": true
+  },
+  "readonly_real_plan": {
+    "applied": false,
+    "revision": "0103-stable-candidate-1",
+    "git_cross_verified": true,
+    "registered_inputs_verified": 5,
+    "unchanged_outside_scope_compiled_inputs": 4802,
+    "delivery_inputs": 460,
+    "required_inputs": 5084,
+    "dependency_alignment": true,
+    "lock_modified": false,
+    "planned_writes": [
+      "source/packages/v5-recovery/current-integration.json",
+      "source/packages/v5-recovery/integration.json",
+      "source/packages/v5-recovery/provenance.json",
+      "source/packages/v5-recovery/resources.json",
+      "source/packages/v5-web/provenance.json"
+    ],
+    "selected_extra_evidence": [
+      "analysis/release-0.10.3-adaptations.json",
+      "analysis/release-0.10.3-independent-authorship.json",
+      "analysis/release-0.10.3-provenance-seeds.json",
+      "analysis/release-0.10.3-provenance-seeds-final.json"
+    ],
+    "counts_scope": "This read-only plan excludes this report and any later coordinator-selected QA evidence; final delivery counts must be recomputed."
+  },
+  "native_inputs": {
+    "desktop_build": 19,
+    "desktop_tests": 6,
+    "installer_build": 15,
+    "installer_tests": 1,
+    "build_script_pinned": "tools/build_native_desktop.ps1"
+  },
+  "limits": [
+    "The tests and deliberate defects are sampled contracts, not global source/runtime equivalence or complete licensing proof.",
+    "No product build, seal apply, current inventory rewrite, installation, cleanup or remote release operation was performed by this auxiliary.",
+    "The 100x property ledger and formal finish state are separate coordinator evidence."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "version": "0.10.3",
+  "success": true,
+  "host": {
+    "path": "dist/native-0.10.3/CatHorizon.exe",
+    "sha256": "f1e2f146563d7884a370eda638b5dc1ce3505fbd0ff8183a18063ea02525c4a3",
+    "bytes": 2168832
+  },
+  "checks": {
+    "bridge": 17,
+    "rust_unit": 15,
+    "rust_contract": 24,
+    "self_test": true,
+    "engine_started": false,
+    "profile_modified": false
+  },
+  "log": {
+    "path": "analysis/build-native-0.10.3.log",
+    "sha256": "b2fcd3678fe0e53b993d1a82dea8d4e7ee4564c4b628d03c600c3243298bc9ad"
+  },
+  "limits": "Build and self-test only; no installed app or new engine runtime exercised by this receipt."
+}

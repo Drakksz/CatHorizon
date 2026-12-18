@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "version": "0.10.3",
+  "requested_model": "ominiai/gpt-6.1-sol#max",
+  "selected_model": "omniai/gpt-6.1-sol",
+  "requested_reasoning_effort": "max",
+  "model_alias_authorized_by_user": true,
+  "physical_remote_effort_verified": false,
+  "concurrency_limit": 3,
+  "recursive_delegation": false,
+  "required_auxiliaries": 6,
+  "coordinator": "/root",
+  "auxiliaries": [
+    {
+      "name": "perf_dom",
+      "scope": "Studio DOM cycle, state contracts and global pet signal",
+      "result": "Idempotent activity card and structural mutation filtering implemented. 29 sampled checks and seven seeded defects passed. Pet drawing and existing timer preserved.",
+      "evidence": "analysis/qa-0103-dom/contracts.json"
+    },
+    {
+      "name": "qa_runtime",
+      "scope": "Independent Chromium runtime, synthetic navigation, palette and pet restoration",
+      "result": "Baseline reproduced; seven source scenarios passed. Final CSS nine assertions passed, including six red ranges and OFF restoration. Vertical sidebar absent from tested layout.",
+      "evidence": "analysis/qa-0103-runtime/surfaces-final-20261217-234055-713465/report.json"
+    },
+    {
+      "name": "release_0103",
+      "scope": "Additive provenance migration, bounded registration and synthetic contract tests",
+      "result": "Additive migration completed: 27 final contracts passed and six seeded defects detected. Five source registrations created exclusively with zero new MIT claims. Coordinator duplicate registration was rejected with matching existing receipts. No seal, build or publication by this auxiliary.",
+      "evidence": "analysis/release-0.10.3-provenance-seeds-final.json"
+    },
+    {
+      "name": "review_0103",
+      "scope": "Independent review of the three UI production files",
+      "result": "No supported P0-P3 finding in the examined delta. Final CSS identity matched its runtime evidence. Cat and dog only; no global product assurance.",
+      "evidence": "analysis/review-0.10.3-code.md"
+    },
+    {
+      "name": "animation_0103",
+      "scope": "Independent animation, timer and lifecycle review",
+      "result": "No new timer or animation frame loop. Existing hidden/blur and reduced-motion behavior reviewed; existing partial suspension limits recorded. No fresh performance measurement.",
+      "evidence": "analysis/review-0.10.3-animation.md"
+    },
+    {
+      "name": "docs_0103",
+      "scope": "User documentation and history preservation",
+      "result": "USO.md and docs/README.md updated for the candidate. Fifteen static checks, 52 local links and preserved historical sections checked. Delivery statuses remain explicitly pending.",
+      "evidence": "USO.md"
+    }
+  ],
+  "earlier_gateway_failures": "Several earlier helper briefings returned unavailable or empty through the gateway and are not counted as validation. Six distinct auxiliaries delivered the actual work listed here.",
+  "scope": "Lag correction and red Auto JB appearance requested in the current task; prior 0.10.2 release, installation and cleanup are historical."
+}
