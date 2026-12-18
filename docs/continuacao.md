@@ -1,6 +1,21 @@
 # Continuar o CatHorizon em outro chat
 
-## Trabalho atual: candidato 0.10.3
+## Prompt para o próximo chat
+
+Copie o bloco abaixo. A entrega 0.10.3 terminou; não retome as pendências históricas dos registros seguintes.
+
+```text
+Continue o CatHorizon em:
+C:\Users\Drakksz\Desktop\Nova pasta (6)\CatHorizon
+
+Leia AGENTS.md e docs/continuacao.md. Confira github/ e os recibos finais.
+A 0.10.3 está instalada e publicada stable/latest, release 487238295, tag no commit 9eba26862c568abfadcb0f7d6362e9e8f725173f. A correção de lag e o visual Auto JB vermelho com gato/cachorro de chifres foram concluídos. Nove anexos remotos conferidos; instalação com 39/39 arquivos iguais.
+Use mais de cinco auxiliares omniai/gpt-6.1-sol com esforço max, em rodízio conforme o limite simultâneo, para nova tarefa funcional. Responda em pt-BR, de forma curta. Trabalhe na árvore principal; github/ é o snapshot público com Git próprio.
+Preserve perfil, conversas, rascunhos e WIRE_VERSION=2.3.0. Não encerre nem reinstale o aplicativo sem novo pedido. Não repita publicação, build ou limpeza concluídos; não altere tags ou anexos publicados.
+Confira o estado atual e aguarde minha próxima tarefa.
+```
+
+## Registro do candidato 0.10.3 antes da publicação
 
 Pedido novo de 2026-12-17: corrigir lag e troca de abas; Auto JB ligado deixa a interface vermelha e o gato/cachorro vermelhos, com chifres e expressão má. Seis auxiliares reais trabalharam com omniai/gpt-6.1-sol e esforço solicitado max, em fases de até três simultâneos. A equipe e as indisponibilidades anteriores estão em analysis/release-0.10.3-team.json.
 

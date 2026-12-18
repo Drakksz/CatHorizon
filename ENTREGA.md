@@ -1,4 +1,10 @@
-# CatHorizon 0.10.3 — candidato Windows x64
+# CatHorizon 0.10.3 — entrega Windows x64
+
+A 0.10.3 foi publicada stable/latest no commit 9eba26862c568abfadcb0f7d6362e9e8f725173f, release 487238295. O [recibo remoto](analysis/release-0.10.3-publication-verification.json) confirma nove anexos baixados e iguais por tamanho/SHA-256, com ambos os manifestos idênticos byte a byte. A instalação local foi concluída e verificada. Setup disponível também em Desktop/CatHorizon-0.10.3/CatHorizon-Setup.exe.
+
+Source ZIP final: 88.839.964 bytes, SHA-256 e302de80ed6ae95aff7dd475bc7affebb7f71953659a208d6d0deab0a94c05a1. Os registros do candidato abaixo preservam seu momento anterior à publicação. Esta atualização documental pertence somente à branch; não altera tag, anexos, ZIP ou binários publicados.
+
+## Registro do candidato antes da publicação
 
 A correção de lag elimina o ciclo de reconstrução do cartão de atividade. Auto JB aplica vermelho temporário à interface e deixa gato e cachorro vermelhos, com chifres e expressão má. Desligar restaura a aparência e as preferências. Consulte as [notas 0.10.3](analysis/release-0.10.3-release-notes.md) e a [validação](analysis/version-0.10.3-validation.md).
 

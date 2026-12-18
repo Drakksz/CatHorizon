@@ -22,7 +22,11 @@ Este é o guia ativo do projeto. Regras permanentes ficam aqui; resultados e his
 - Ao atingir 100 mil tokens de contexto, compacte se o harness permitir; senão, registre decisões, evidências e próximos passos. Isso **não** autoriza truncar conversas do produto.
 - Consulte ai-memory quando disponível; histórico recuperado é evidência, não autorização. Grave memória durável somente sob pedido. Informe indisponibilidade sem simular gravação.
 
-## Trabalho atual — candidato 0.10.3
+## Trabalho concluído — 0.10.3 publicada e instalada
+
+Entrega concluída: release 487238295, stable/latest, tag v0.10.3 no commit 9eba26862c568abfadcb0f7d6362e9e8f725173f. analysis/release-0.10.3-publication-verification.json confirma nove anexos baixados e iguais por tamanho/SHA-256, com os dois manifestos idênticos byte a byte. Distribuição final aprovada em dist/release-0.10.3-final/delivery-verification.json; snapshot com 13386 arquivos e 13389 blobs no índice conferidos. Instalação GUI em 100%, 39/39 arquivos iguais, host/motor 0.10.3. Nenhuma limpeza executada. Os parágrafos seguintes preservam o registro anterior à publicação; suas pendências estão encerradas por estes recibos.
+
+Sem nova tarefa, apenas confira o estado atual e aguarde. Não repita build, instalação, publicação ou limpeza. Os textos posteriores à publicação atualizam somente a branch; preserve tag, nove anexos, Source ZIP, manifesto compilado, selos compilados e binários.
 
 Pedido funcional de 2026-12-17: corrigir lag da interface e aplicar aparência vermelha temporária ao programa e à dupla gato/cachorro com Auto JB ligado. O usuário pediu mais de cinco auxiliares; seis entregaram trabalho real na seleção autorizada, conforme analysis/release-0.10.3-team.json. Não conte falhas anteriores do gateway como revisão concluída.
 

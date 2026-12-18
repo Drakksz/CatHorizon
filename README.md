@@ -12,7 +12,7 @@
 
 Peça a um agente para explicar o código do seu projeto, corrigir um erro ou escrever testes. Você escolhe o modelo, define as permissões das ferramentas e pode retomar uma conversa depois. No **CatHorizon Studio**, acompanhe o consumo de tokens e personalize a interface.
 
-Versão estável: [0.10.2 para Windows x64](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.2). Publicação e instalação local verificadas; consulte a [entrega](ENTREGA.md).
+Versão estável: [0.10.3 para Windows x64](https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.3). Publicação e instalação local verificadas; consulte a [entrega](ENTREGA.md). Corrigido o ciclo de atualização que provocava lag; Auto JB aplica vermelho à interface e à dupla gato/cachorro com chifres e expressão má.
 
 ## Primeiros passos
 

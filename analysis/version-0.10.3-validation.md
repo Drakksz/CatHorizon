@@ -1,5 +1,11 @@
 # Validação CatHorizon 0.10.3
 
+## Conclusão após publicação
+
+Distribuição final aprovada: payload com 39 arquivos; Source ZIP e snapshot com 13386 arquivos e 13389 entradas Git conferidas. Release 487238295, stable/latest, tag v0.10.3 no commit 9eba26862c568abfadcb0f7d6362e9e8f725173f. O [recibo remoto](release-0.10.3-publication-verification.json) confirma nove anexos baixados e iguais por tamanho/SHA-256, além de release.json e SHA256SUMS idênticos byte a byte. Instalação local concluída conforme recibo próprio. Setup entregue também em Desktop/CatHorizon-0.10.3/CatHorizon-Setup.exe.
+
+Source ZIP publicado: 88839964 bytes, SHA-256 e302de80ed6ae95aff7dd475bc7affebb7f71953659a208d6d0deab0a94c05a1. Esta seção posterior pertence somente à branch; a cópia anexada à release preserva o freeze anterior à publicação. As pendências do registro abaixo foram encerradas. Não reempacotar ou substituir anexos para incorporar este relato.
+
 ## Escopo e estado
 
 Correção do ciclo de sincronização da tela inicial e aparência Auto JB solicitadas em 2026-12-17. Fonte, motor compilado, host nativo, interface do Setup candidato e reinstalação local possuem recibos aprovados. Distribuição final e publicação continuam pendentes de conferência pelo coordenador. A consolidação está em [release-0.10.3-qa.json](release-0.10.3-qa.json), com status `passed-with-documented-environment-limits`, identidades dos recibos e limites de cobertura. A revisão destes arquivos não conta como nova execução de testes.

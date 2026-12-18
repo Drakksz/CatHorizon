@@ -1,6 +1,8 @@
 # Documentação própria CatHorizon
 
-## Guias do candidato 0.10.3 instalado localmente
+## Guias da 0.10.3 instalada e publicada
+
+A 0.10.3 está stable/latest, com nove anexos baixados e conferidos por tamanho/SHA-256; veja o [recibo remoto](../analysis/release-0.10.3-publication-verification.json). A distribuição final foi aprovada e a instalação local concluiu em 100%. Os parágrafos do candidato abaixo registram as verificações anteriores à publicação, sem criar pendências novas.
 
 A página de ajuda fica em `source/packages/v5-web/assets/docs/index.html`. Para consultá-la sem iniciar o aplicativo, siga a [prévia isolada](#prévia-isolada). Consulte também o [guia de uso](../USO.md) e o [mapa de fontes](source-map.md).
 

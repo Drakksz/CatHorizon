@@ -1,10 +1,10 @@
-# Usar CatHorizon — candidato 0.10.3 instalado localmente
+# Usar CatHorizon 0.10.3
 
-Este guia acompanha o **candidato `0.10.3`, instalado localmente**. A distribuição final e a publicação dessa versão permanecem pendentes. Consulte as [notas](analysis/release-0.10.3-release-notes.md) e a [validação](analysis/version-0.10.3-validation.md) para conferir o escopo e as provas disponíveis.
+Este guia acompanha a **0.10.3, instalada localmente e publicada stable/latest**. A [publicação conferida](analysis/release-0.10.3-publication-verification.json) registra nove anexos iguais por tamanho e SHA-256. Consulte as [notas](analysis/release-0.10.3-release-notes.md) e a [validação](analysis/version-0.10.3-validation.md) para conferir o escopo e as provas disponíveis.
 
 Em [Releases](https://github.com/Drakksz/CatHorizon/releases), confira a versão e baixe `CatHorizon-Setup.exe` para Windows x64. O instalador já inclui o conteúdo de `CatHorizon-Payload.zip`. [Como conferir o download](ENTREGA.md#conferir-o-download).
 
-## Fluidez no candidato 0.10.3
+## Fluidez na 0.10.3
 
 A correção interrompe o ciclo contínuo de atualização do cartão de atividade do HUD na tela inicial quando os dados permanecem iguais. Novos dados, navegação e restauração continuam atualizando a interface, sem remover recursos.
 
