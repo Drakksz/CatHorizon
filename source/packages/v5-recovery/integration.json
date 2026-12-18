@@ -22978,7 +22978,7 @@
     }
   ],
   "sourceArchive": {
-    "requiredInputFiles": 5103,
+    "requiredInputFiles": 5104,
     "missingOrExcluded": [],
     "externalRecoveredTreeRequiredForBuild": false,
     "compiledInputManifest": "analysis/release-0.10.4-engine-inputs.json",
@@ -23640,6 +23640,15 @@
       "reason": "CatHorizon 0.10.4 validated local installation receipt",
       "localSha256": "f20efa9af61f29951c03a9e7e880baf2ffbf7f56d1de5fce6049c12156b754e9",
       "localBytes": 1440,
+      "publicReportSanitized": false
+    },
+    {
+      "path": "analysis/release-0.10.4-publication-verification.json",
+      "sha256": "40bd01b64896227c459fbb649f2b7edd36591ed3e1b8b7273a0b8ed4913cb465",
+      "bytes": 5134,
+      "reason": "CatHorizon 0.10.4 remote GitHub publication verification receipt",
+      "localSha256": "40bd01b64896227c459fbb649f2b7edd36591ed3e1b8b7273a0b8ed4913cb465",
+      "localBytes": 5134,
       "publicReportSanitized": false
     },
     {
@@ -26128,11 +26137,11 @@
     },
     {
       "path": "analysis/version-0.10.4-validation.md",
-      "sha256": "98116c83e2283dd50a7e24d403eaf540f8a13d090f160aadd752b6495d13f4b1",
-      "bytes": 4525,
-      "reason": "CatHorizon 0.10.4 validation and limits summary",
-      "localSha256": "98116c83e2283dd50a7e24d403eaf540f8a13d090f160aadd752b6495d13f4b1",
-      "localBytes": 4525,
+      "sha256": "4a37285a88455302fdddd8c0d218b843a809c4ac31ba073c4359ecb0accda8aa",
+      "bytes": 5081,
+      "reason": "CatHorizon 0.10.4 validation and post-publication summary",
+      "localSha256": "4a37285a88455302fdddd8c0d218b843a809c4ac31ba073c4359ecb0accda8aa",
+      "localBytes": 5081,
       "publicReportSanitized": false
     },
     {

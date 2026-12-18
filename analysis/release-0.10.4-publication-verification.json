@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "version": "0.10.4",
+  "tag": "v0.10.4",
+  "repository": "Drakksz/CatHorizon",
+  "commit": "808c8725b06cce746b04a8e00c22812444dda7d6",
+  "release_id": 487330001,
+  "release_url": "https://github.com/Drakksz/CatHorizon/releases/tag/v0.10.4",
+  "draft": false,
+  "prerelease": false,
+  "is_latest": true,
+  "success": true,
+  "verified_at_utc": "2026-12-18T03:01:59.706250+00:00",
+  "assets": [
+    {
+      "name": "CatHorizon-Payload.zip",
+      "bytes": 353419023,
+      "sha256": "74e904e0fcc6d6feb2e39524a41f8a7ee1bdbc5419a9e222b3ce219c09dc717a",
+      "remote_size": 353419023,
+      "remote_sha256": "74e904e0fcc6d6feb2e39524a41f8a7ee1bdbc5419a9e222b3ce219c09dc717a",
+      "downloaded_size": 353419023,
+      "downloaded_sha256": "74e904e0fcc6d6feb2e39524a41f8a7ee1bdbc5419a9e222b3ce219c09dc717a",
+      "download_url": "https://github.com/Drakksz/CatHorizon/releases/download/v0.10.4/CatHorizon-Payload.zip",
+      "matched": true
+    },
+    {
+      "name": "CatHorizon-Setup.exe",
+      "bytes": 355227136,
+      "sha256": "cfcdb1d2a50004c8ed2ff3eaed99b1d053c5ebb5c54d31ef72e91a79d4f33f21",
+      "remote_size": 355227136,
+      "remote_sha256": "cfcdb1d2a50004c8ed2ff3eaed99b1d053c5ebb5c54d31ef72e91a79d4f33f21",
+      "downloaded_size": 355227136,
+      "downloaded_sha256": "cfcdb1d2a50004c8ed2ff3eaed99b1d053c5ebb5c54d31ef72e91a79d4f33f21",
+      "download_url": "https://github.com/Drakksz/CatHorizon/releases/download/v0.10.4/CatHorizon-Setup.exe",
+      "matched": true
+    },
+    {
+      "name": "CatHorizon-Source.zip",
+      "bytes": 89011171,
+      "sha256": "ac964b5e514f3ce1c5c05c407d4534140ff15c7f28273baa779b7b41831bded1",
+      "remote_size": 89011171,
+      "remote_sha256": "ac964b5e514f3ce1c5c05c407d4534140ff15c7f28273baa779b7b41831bded1",
+      "downloaded_size": 89011171,
+      "downloaded_sha256": "ac964b5e514f3ce1c5c05c407d4534140ff15c7f28273baa779b7b41831bded1",
+      "download_url": "https://github.com/Drakksz/CatHorizon/releases/download/v0.10.4/CatHorizon-Source.zip",
+      "matched": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 267,
+      "sha256": "d4b32068d9402924c0fafb30278b66271d1bbe09f567983b064d7bff8948db27",
+      "remote_size": 267,
+      "remote_sha256": "d4b32068d9402924c0fafb30278b66271d1bbe09f567983b064d7bff8948db27",
+      "downloaded_size": 267,
+      "downloaded_sha256": "d4b32068d9402924c0fafb30278b66271d1bbe09f567983b064d7bff8948db27",
+      "download_url": "https://github.com/Drakksz/CatHorizon/releases/download/v0.10.4/SHA256SUMS",
+      "matched": true
+    },
+    {
+      "name": "integrity-verification.json",
+      "bytes": 1789,
+      "sha256": "6d0b388151bb1e967930a54adc6466809323d52d1fd0705645ae900da1b6c856",
+      "remote_size": 1789,
+      "remote_sha256": "6d0b388151bb1e967930a54adc6466809323d52d1fd0705645ae900da1b6c856",
+      "downloaded_size": 1789,
+      "downloaded_sha256": "6d0b388151bb1e967930a54adc6466809323d52d1fd0705645ae900da1b6c856",
+      "download_url": "https://github.com/Drakksz/CatHorizon/releases/download/v0.10.4/integrity-verification.json",
+      "matched": true
+    },
+    {
+      "name": "release-0.10.4-installation.json",
+      "bytes": 1440,
+      "sha256": "f20efa9af61f29951c03a9e7e880baf2ffbf7f56d1de5fce6049c12156b754e9",
+      "remote_size": 1440,
+      "remote_sha256": "f20efa9af61f29951c03a9e7e880baf2ffbf7f56d1de5fce6049c12156b754e9",
+      "downloaded_size": 1440,
+      "downloaded_sha256": "f20efa9af61f29951c03a9e7e880baf2ffbf7f56d1de5fce6049c12156b754e9",
+      "download_url": "https://github.com/Drakksz/CatHorizon/releases/download/v0.10.4/release-0.10.4-installation.json",
+      "matched": true
+    },
+    {
+      "name": "release.json",
+      "bytes": 4154,
+      "sha256": "341930f6acac70c23ab477b221c9dbdc5af77277ffffc354f0399404da35d7a3",
+      "remote_size": 4154,
+      "remote_sha256": "341930f6acac70c23ab477b221c9dbdc5af77277ffffc354f0399404da35d7a3",
+      "downloaded_size": 4154,
+      "downloaded_sha256": "341930f6acac70c23ab477b221c9dbdc5af77277ffffc354f0399404da35d7a3",
+      "download_url": "https://github.com/Drakksz/CatHorizon/releases/download/v0.10.4/release.json",
+      "matched": true
+    },
+    {
+      "name": "version-0.10.4-validation.md",
+      "bytes": 4525,
+      "sha256": "98116c83e2283dd50a7e24d403eaf540f8a13d090f160aadd752b6495d13f4b1",
+      "remote_size": 4525,
+      "remote_sha256": "98116c83e2283dd50a7e24d403eaf540f8a13d090f160aadd752b6495d13f4b1",
+      "downloaded_size": 4525,
+      "downloaded_sha256": "98116c83e2283dd50a7e24d403eaf540f8a13d090f160aadd752b6495d13f4b1",
+      "download_url": "https://github.com/Drakksz/CatHorizon/releases/download/v0.10.4/version-0.10.4-validation.md",
+      "matched": true
+    }
+  ],
+  "assets_count": 8,
+  "assets_matched": 8,
+  "assets_downloaded": 8,
+  "exact_attachment_list": true,
+  "downloaded_manifests_byte_equal": true,
+  "manifest_byte_comparisons": {
+    "SHA256SUMS": true,
+    "release.json": true
+  },
+  "account_verified": true,
+  "scope": "Exact selected local distribution and public GitHub asset bytes; all 8 remote assets downloaded and stream-hashed."
+}

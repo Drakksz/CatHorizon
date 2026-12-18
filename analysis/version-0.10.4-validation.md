@@ -1,5 +1,9 @@
 # CatHorizon 0.10.4 — validação e entrega
 
+## Publicação conferida (atualização pós-publicação na branch)
+
+Release `487330001`, stable/latest, tag `v0.10.4` no commit `808c8725b06cce746b04a8e00c22812444dda7d6`. O [recibo remoto](release-0.10.4-publication-verification.json) confirma 8/8 anexos baixados e idênticos por tamanho/SHA-256, com `release.json` e `SHA256SUMS` iguais byte a byte. Source ZIP publicado: `89.011.171` bytes, SHA-256 `ac964b5e514f3ce1c5c05c407d4534140ff15c7f28273baa779b7b41831bded1`. Esta seção atualiza somente a branch; a tag e os anexos permanecem imutáveis.
+
 ## Resumo do escopo
 
 Entrega da versão `0.10.4` cobrindo seis frentes sem remoção de recursos nem alteração de `WIRE_VERSION=2.3.0`: redução de lag na troca de abas, redesenho dos pets no modo Auto JB ligado, correção da seta para baixo que ocultava os pets, correções no Prompt Enhancer, integração visual nativa do painel Acesso e Permissões (escuro, claro, Studio e Auto JB vermelho) e Auto-Compact adaptativo na interface e no backend de compactação.

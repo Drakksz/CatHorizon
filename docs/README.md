@@ -1,8 +1,8 @@
 # Documentação própria CatHorizon
 
-## Guias da 0.10.4 instalada
+## Guias da 0.10.4 instalada e publicada
 
-A `0.10.4` foi compilada, verificada e instalada localmente (`39/39` arquivos idênticos, `CatHorizon 0.10.4+local`, `cathorizon v0.10.4`). Inclui troca de abas assíncrona/sem tempestade de requisições, pets Auto JB refinados, correção da seta para baixo mantendo os pets visíveis, melhorias no Prompt Enhancer, painel Acesso e Permissões nativo em todos os temas e Auto-Compact adaptativo. Consulte as [notas](../analysis/release-0.10.4-release-notes.md), a [validação](../analysis/version-0.10.4-validation.md) e o [recibo de instalação](../analysis/release-0.10.4-installation.json).
+A `0.10.4` foi compilada, verificada, instalada localmente (`39/39` arquivos idênticos, `CatHorizon 0.10.4+local`, `cathorizon v0.10.4`) e publicada **stable/latest** em `v0.10.4` (release `487330001`, 8/8 anexos conferidos em [release-0.10.4-publication-verification.json](../analysis/release-0.10.4-publication-verification.json)). Inclui troca de abas assíncrona/sem tempestade de requisições, pets Auto JB refinados, correção da seta para baixo mantendo os pets visíveis, melhorias no Prompt Enhancer, painel Acesso e Permissões nativo em todos os temas e Auto-Compact adaptativo. Consulte as [notas](../analysis/release-0.10.4-release-notes.md), a [validação](../analysis/version-0.10.4-validation.md) e o [recibo de instalação](../analysis/release-0.10.4-installation.json).
 
 ## Histórico — Guias da 0.10.3 instalada e publicada
 

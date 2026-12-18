@@ -8,13 +8,13 @@
   "files": [
     {
       "path": "AGENTS.md",
-      "size": 27414,
-      "sha256": "965480181801877d91dfb5c6b49d742267871280a3295abe79a18d9d75b0229d"
+      "size": 27943,
+      "sha256": "07863f18bc278bfd8228bcae4be9fced474e20120c66bd769eadbdc64aa6e1ca"
     },
     {
       "path": "ENTREGA.md",
-      "size": 97398,
-      "sha256": "cbfea6a9ef5118d0c7b27ccdb26b06402fbaf396b898ea0113054121ff042f18"
+      "size": 97826,
+      "sha256": "5aee79c1bdff4a8a68366361db6280b0e3a1f21ff1af193dc17ce42c7b8a9d69"
     },
     {
       "path": "LICENSE",
@@ -28,8 +28,8 @@
     },
     {
       "path": "USO.md",
-      "size": 72352,
-      "sha256": "7b91a6bbc09cbfa211ec868470786e4f1e3fe729fd04bd6217e844e223255a09"
+      "size": 72518,
+      "sha256": "f20707af78c44dabb04028723eb4bdf374458120f6ee725894c411fb09a151de"
     },
     {
       "path": "analysis/AGENTS-0.10.1-anterior.md",
@@ -1420,6 +1420,11 @@
       "path": "analysis/release-0.10.4-installation.json",
       "size": 1440,
       "sha256": "f20efa9af61f29951c03a9e7e880baf2ffbf7f56d1de5fce6049c12156b754e9"
+    },
+    {
+      "path": "analysis/release-0.10.4-publication-verification.json",
+      "size": 5134,
+      "sha256": "40bd01b64896227c459fbb649f2b7edd36591ed3e1b8b7273a0b8ed4913cb465"
     },
     {
       "path": "analysis/release-0.10.4-release-notes.md",
@@ -3808,8 +3813,8 @@
     },
     {
       "path": "analysis/version-0.10.4-validation.md",
-      "size": 4525,
-      "sha256": "98116c83e2283dd50a7e24d403eaf540f8a13d090f160aadd752b6495d13f4b1"
+      "size": 5081,
+      "sha256": "4a37285a88455302fdddd8c0d218b843a809c4ac31ba073c4359ecb0accda8aa"
     },
     {
       "path": "analysis/version-0.2.0-validation.md",
@@ -3978,13 +3983,13 @@
     },
     {
       "path": "docs/README.md",
-      "size": 31737,
-      "sha256": "2430fbc28167319b200d8feaff2c9abff11ef0080a7a35737ecb29a76cb4a5c6"
+      "size": 31944,
+      "sha256": "765b282440a0813c82d23102d6bcefd2418c01d513c4ea57867bf15252102922"
     },
     {
       "path": "docs/continuacao.md",
-      "size": 12704,
-      "sha256": "f262d087818fc10379154e2a13875c85fc22eb7489846a53a83513354e8fddf1"
+      "size": 12868,
+      "sha256": "71158f7f9c79d9bf6e3193c07143769327b3ab2498726f5252e8e8e3e6d469ce"
     },
     {
       "path": "docs/source-map.md",
@@ -46963,8 +46968,8 @@
     },
     {
       "path": "source/packages/v5-recovery/integration.json",
-      "size": 1469675,
-      "sha256": "43aff23ebb8aea35b18adfda63fc9aea14ad5803131fa10d85710f90738125b5"
+      "size": 1470110,
+      "sha256": "60cbec3e3289a990a4ec11869a0b1d300ab492d9388058f08c7b22f1a9d0c366"
     },
     {
       "path": "source/packages/v5-recovery/provenance.json",

@@ -1,6 +1,6 @@
 # Usar CatHorizon 0.10.4
 
-Este guia acompanha a **0.10.4, instalada localmente e preparada para publicação stable/latest**. Consulte as [notas](analysis/release-0.10.4-release-notes.md), a [validação](analysis/version-0.10.4-validation.md) e o [recibo de instalação](analysis/release-0.10.4-installation.json) para conferir o escopo e as provas disponíveis.
+Este guia acompanha a **0.10.4, instalada localmente e publicada stable/latest** (release `487330001`, tag `v0.10.4`). A [publicação conferida](analysis/release-0.10.4-publication-verification.json) registra 8/8 anexos baixados e idênticos por tamanho e SHA-256. Consulte as [notas](analysis/release-0.10.4-release-notes.md), a [validação](analysis/version-0.10.4-validation.md) e o [recibo de instalação](analysis/release-0.10.4-installation.json) para conferir o escopo e as provas disponíveis.
 
 Em [Releases](https://github.com/Drakksz/CatHorizon/releases), confira a versão e baixe `CatHorizon-Setup.exe` para Windows x64. O instalador já inclui o conteúdo de `CatHorizon-Payload.zip`. [Como conferir o download](ENTREGA.md#conferir-o-download).
 
